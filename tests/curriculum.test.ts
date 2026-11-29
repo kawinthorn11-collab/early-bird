@@ -38,8 +38,8 @@ assert.ok(!myPlan({ ...defaultProfile(), track: 'normal' }).some((t) => t.items.
 
 // term dates: cohort 1/1 starts in June 2027 with the preparatory term 1/1 (BU prints only the month);
 // term 1/2 is the university's semester 1, 16 Aug – 5 Dec 2027
-assert.deepEqual(defaultTermDates('y1t1-1'), { start: '2027-06-01', end: '2027-07-31', estimate: true, startKnown: false }, '1/1 starts in June, day not printed');
-assert.deepEqual(defaultTermDates('y1t1-2'), { start: '2027-08-16', end: '2027-12-05', estimate: false, startKnown: true }, '1/2 is the printed semester 1');
+assert.deepEqual(defaultTermDates('y1t1-1'), { start: '2027-06-07', end: '2027-07-31', estimate: false, startKnown: true }, '1/1 as printed in the cohort 1/1 class schedule');
+assert.deepEqual(defaultTermDates('y1t1-2'), { start: '2027-08-16', end: '2027-12-04', estimate: false, startKnown: true }, '1/2 as printed in the cohort 1/1 class schedule');
 assert.deepEqual(defaultTermDates('y1t2'), { start: '2028-01-10', end: '2028-05-14', estimate: false, startKnown: true });
 assert.deepEqual(defaultTermDates('y1s'), { start: '2028-06-12', end: '2028-08-06', estimate: false, startKnown: true });
 assert.deepEqual(defaultTermDates('y2t1'), { start: '2028-08-16', end: '2028-12-05', estimate: true, startKnown: false }, 'later years shift by one year and are estimates');

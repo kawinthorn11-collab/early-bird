@@ -1,3 +1,4 @@
+import { classesOf, DAY_TH } from './timetable';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore, finishUnit } from './store';
 import { usePlan, readiness } from './usePlan';
@@ -41,6 +42,11 @@ export function CoursePage({ code }: { code: string }) {
           {term && <li>{term.label} · {thaiRange(term.start, term.end)}{term.estimate ? ' (ค่าประมาณ)' : ''}</li>}
           {mode && <li className={`status ${mode}`}>{MODE[mode]}</li>}
         </ul>
+        {classesOf(c.code).length > 0 && (
+          <ul className="chips-row class-chips" aria-label="ตารางเรียน">
+            {classesOf(c.code).map((x) => <li key={`${x.day}-${x.start}`}>กลุ่ม {x.section} · {DAY_TH[x.day]} {x.start}–{x.end} · {x.room}</li>)}
+          </ul>
+        )}
         {(c.prerequisite.length > 0 || next.length > 0) && (
           <p className="prereqs">
             {c.prerequisite.map((x) => <a key={x} className="prereq" href={`#/course/${x}`}><span aria-hidden="true">←</span> ต้องผ่าน {x} ก่อน</a>)}

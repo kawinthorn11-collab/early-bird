@@ -12,17 +12,17 @@ const unitsOf = (code: string) => (Y1.has(code) ? [1, 2, 3, 4, 5].map((n) => `${
 {
   const s = preStudy('2026-11-23', terms, unitsOf, {});
   assert.equal(s.nextStart?.term.id, 'y1t1-1');
-  assert.equal(s.nextStart?.days, 190, '190 days until 1/1 opens on 1 Jun 2027');
+  assert.equal(s.nextStart?.days, 196, '196 days until 1/1 opens on Mon 7 Jun 2027');
   assert.equal(s.termStatus['y1t1-1'], 'pre-study');
   assert.equal(s.termStatus['y1t1-2'], 'pre-study', '1/2 courses are prepared before the semester opens too');
   assert.equal(s.termStatus['y1t2'], 'later');
   assert.equal(s.courseMode.GE011, 'pre-study');
   assert.equal(s.courseMode.ENL102, 'later');
   assert.deepEqual(s.queue.slice(0, 6).map((q) => q.unitId), ['GE011-U1', 'GE011-U2', 'GE011-U3', 'GE011-U4', 'GE011-U5', 'ENL181-U1']);
-  assert.ok(s.queue.slice(0, 30).every((q) => q.prepBy === '2027-06-01'), 'all 30 units of 1/1 and 1/2 are due by 1 Jun');
+  assert.ok(s.queue.slice(0, 30).every((q) => q.prepBy === '2027-06-07'), 'all 30 units of 1/1 and 1/2 are due by 7 Jun');
   assert.deepEqual(s.todayUnits.map((q) => q.unitId), ['GE011-U1'], "a fresh start has today's new unit");
   assert.equal(s.pace?.perDay, 1);
-  // 30 units in 190 days, or 60 units by 10 Jan 2028: one unit every 6 days covers both
+  // 30 units in 196 days, or 60 units by 10 Jan 2028: one unit every 6 days covers both
   assert.equal(s.pace?.everyDays, 6);
   assert.deepEqual([...s.unlocked], ['GE011-U1'], 'only today\'s unit is open before anything is done');
 }
@@ -48,7 +48,7 @@ const unitsOf = (code: string) => (Y1.has(code) ? [1, 2, 3, 4, 5].map((n) => `${
 
 // behind schedule: two weeks before term with 30 units left needs more than one unit a day
 {
-  const s = preStudy('2027-05-18', terms, unitsOf, {});
+  const s = preStudy('2027-05-24', terms, unitsOf, {});
   assert.equal(s.pace?.everyDays, 1);
   assert.equal(s.pace?.perDay, 3, '30 units in 14 days');
   assert.deepEqual(s.todayUnits.map((q) => q.unitId), ['GE011-U1', 'GE011-U2', 'GE011-U3']);
@@ -56,7 +56,7 @@ const unitsOf = (code: string) => (Y1.has(code) ? [1, 2, 3, 4, 5].map((n) => `${
 
 // after 1/1 starts: its courses become review (all units open); 1/2 is now prepared before 16 Aug; semester 2 waits
 {
-  const s = preStudy('2027-06-10', terms, unitsOf, {});
+  const s = preStudy('2027-06-14', terms, unitsOf, {});
   assert.equal(s.termStatus['y1t1-1'], 'now');
   assert.equal(s.courseMode.GE011, 'review');
   assert.equal(s.courseMode.ENL181, 'review');

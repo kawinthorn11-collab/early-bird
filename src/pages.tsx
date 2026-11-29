@@ -3,6 +3,7 @@ import { useStore, dateKey, defaultSettings } from './store';
 import { usePlan, readiness } from './usePlan';
 import { COHORTS, TRACKS, ESTIMATE_NOTE, SLOTS, SLOT_RULE_TH, calendar, courseByCode, defaultTermDates, itemCode, slotOptions, termOfCourse, totalCredits, type Cohort, type PlanItem, type Term, type Track } from './curriculum';
 import { unitById } from './courses';
+import { timetable, nextClass, DAY_TH } from './timetable';
 import { daysBetween, thaiDate, thaiRange, isISODate } from './dates';
 import type { TermStatus } from './schedule';
 import { Pip } from './characters';
@@ -74,6 +75,8 @@ export function Home() {
         )}
         <PrepCard />
       </section>
+
+      <ClassCard />
 
       {preparing.length > 0 && (
         <section>
@@ -271,6 +274,42 @@ function PlanRow({ it, at, terms, order }: { it: PlanItem; at: number; terms: Te
   );
 }
 
+/** Cohort 1/1's real weekly classes for term 1/1, with the next one counted down. */
+function ClassCard() {
+  const { terms } = usePlan();
+  const term = terms.find((t) => t.id === timetable.half);
+  if (!term) return null;
+  const now = new Date();
+  const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const next = nextClass(dateKey(), time, term);
+  if (!next && dateKey() > term.end) return null;
+  const days = next ? daysBetween(dateKey(), next.date) : 0;
+  return (
+    <section className="card class-card">
+      <h2>ตารางเรียน{shortTerm(term)} <small className="muted">{thaiRange(term.start, term.end)}</small></h2>
+      {next && (
+        <p className="class-next">
+          <span className="next-tag">คาบถัดไป</span>
+          <b>{next.slot.code} {courseName(next.slot.code)}</b>
+          <span>{DAY_TH[next.slot.day]} {thaiDate(next.date)} · {next.slot.start}–{next.slot.end} · ห้อง {next.slot.room}</span>
+          <span className="cal-when">{days === 0 ? 'วันนี้' : `อีก ${days} วัน`}</span>
+        </p>
+      )}
+      <ol className="class-week">
+        {timetable.classes.map((c) => (
+          <li key={`${c.code}-${c.day}-${c.start}`}>
+            <span className="class-day">{DAY_TH[c.day]}</span>
+            <span className="class-time">{c.start}–{c.end}</span>
+            <a href={`#/course/${c.code}`}><b>{c.code}</b> {courseName(c.code)}</a>
+            <small className="muted">กลุ่ม {c.section} · ห้อง {c.room}</small>
+          </li>
+        ))}
+      </ol>
+      <p className="small muted">{timetable.rooms_th} · {timetable.exams_th}</p>
+    </section>
+  );
+}
+
 /* ---------------- ปฏิทิน ---------------- */
 type CalTermId = (typeof calendar.terms)[number]['id'];
 const cellEnd = (c: { from: string; to?: string }) => c.to ?? c.from;
@@ -315,7 +354,7 @@ export function CalendarPage() {
               );
             })}
           </ol>
-          {prep && <p className="small">ระบบใช้วันภาค 1/1 เป็น {thaiRange(prep.start, prep.end)}{prep.edited ? ' (ตามที่คุณแก้)' : ` (${ESTIMATE_NOTE})`} <button className="link" onClick={() => go('/settings')}>แก้วัน</button></p>}
+          {prep && <p className="small">ระบบใช้วันภาค 1/1 เป็น {thaiRange(prep.start, prep.end)}{prep.edited ? ' (ตามที่คุณแก้)' : prep.estimate ? ` (${ESTIMATE_NOTE})` : ' (ตามตารางเรียนที่ได้รับ)'} <button className="link" onClick={() => go('/settings')}>แก้วัน</button></p>}
         </section>
       )}
       {upcoming && (
@@ -394,7 +433,7 @@ export function SettingsPage() {
         </Card>
         <Card>
           <h3>วันเปิดและปิดภาค</h3>
-          <p className="small muted">ค่าเริ่มต้นมาจากปฏิทิน 2570 และหน้ารับสมัคร Dek70: ภาค 1/1 (ภาคเตรียมความพร้อม) เริ่มเรียนมิถุนายน 2570 ยังไม่ประกาศวันที่ ระบบนับจาก 1 มิ.ย. ถึง 31 ก.ค. ไว้ก่อน ({ESTIMATE_NOTE}) ภาค 1/2 คือภาคเรียนที่ 1 ของมหาวิทยาลัย 16 ส.ค. ถึง 5 ธ.ค. 2570 ปี 2 ถึง 4 เลื่อนไปปีละ 1 ปี แก้ได้เมื่อมหาวิทยาลัยประกาศ</p>
+          <p className="small muted">ปี 1 ใช้วันจากตารางเรียนประจำภาค 1/2570 ของรุ่น 1/1: ภาค 1/1 เรียน 7 มิ.ย. ถึง 31 ก.ค. 2570 ภาค 1/2 เรียน 16 ส.ค. ถึง 4 ธ.ค. 2570 ภาค 2 และฤดูร้อนใช้ปฏิทินการศึกษา 2570 ปี 2 ถึง 4 เลื่อนไปปีละ 1 ปี ({ESTIMATE_NOTE}) แก้ได้เมื่อมหาวิทยาลัยประกาศ</p>
           <ol className="date-list">
             {terms.map((t) => (
               <li key={t.id} className="date-row">

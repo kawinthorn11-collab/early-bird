@@ -82,7 +82,9 @@ const freshDate = (key: string) => {
   if (!it) throw new Error(`calendar.json freshman has no "${key}"`);
   return it.from;
 };
+// cohort 1/1's own class schedule prints both halves of semester 1 (7 Jun to 31 Jul, 16 Aug to 4 Dec 2570)
 const PREP = { start: freshDate('t1-1-start'), end: freshDate('t1-1-end') };
+const HALF2 = { start: freshDate('t1-2-start'), end: freshDate('t1-2-end') };
 
 export const ESTIMATE_NOTE = 'ค่าประมาณ ยืนยันที่ registration.bu.ac.th';
 
@@ -92,13 +94,11 @@ export function defaultTermDates(id: string): TermDates & { estimate: boolean; s
   const shift = yearOf(id) - 1;
   const base: Record<Season, TermDates> = {
     't1-1': PREP,
-    't1-2': SEM1,
+    't1-2': HALF2,
     t1: SEM1, t2: SEM2, s: SUMMER,
   };
   const b = base[season];
-  // BU prints only the month 1/1 starts and not its end; 1/2 is semester 1, printed in full
-  const prep = season === 't1-1';
-  return { start: addYears(b.start, shift), end: addYears(b.end, shift), estimate: shift > 0 || prep, startKnown: shift === 0 && !prep };
+  return { start: addYears(b.start, shift), end: addYears(b.end, shift), estimate: shift > 0, startKnown: shift === 0 };
 }
 
 /* ---------- the resolved plan ---------- */
