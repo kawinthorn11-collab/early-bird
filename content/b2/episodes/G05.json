@@ -1,0 +1,47 @@
+{
+  "id": "G05", "week": 7, "level": "A2", "track": "grammar",
+  "title_th": "เปรียบเทียบ: กว่า และ ที่สุด",
+  "title_en": "Comparatives and superlatives",
+  "goal_th": "สร้างขั้นกว่าและขั้นสุดได้ถูกทั้งคำสั้นและคำยาว ใช้ than, the, as … as และ much/a bit ขยายได้",
+  "scenes": [
+    { "k": "title", "big": "Bigger, Better, The Best", "sub": "ขั้นกว่า และ ขั้นสุด",
+      "say": ["สวัสดีค่ะ วันนี้เรื่องการเปรียบเทียบ เช่น ถูกกว่า เร็วที่สุด ดีเท่ากัน ใช้ได้ทั้งตอนพูดเรื่องร้านอาหาร และตอนเขียนบรรยายกราฟใน IELTS ด้วยค่ะ"] },
+    { "k": "formula", "head": "สูตร",
+      "rows": [["คำสั้น (1 พยางค์)", "adj + er + than / the + adj + est"], ["คำยาว (2+ พยางค์)", "more + adj + than / the most + adj"], ["เท่ากัน", "as + adj + as"]],
+      "say": ["คำสั้นพยางค์เดียว เติม er แล้วตามด้วย than ขั้นสุดใช้ the กับ est", "คำยาวสองพยางค์ขึ้นไป ใช้ more และ the most", "ถ้าเท่ากันใช้ as คุณศัพท์ as ค่ะ"] },
+    { "k": "points", "head": "กฎสะกด",
+      "items": ["cheap → **cheaper** → the **cheapest**", "big → **bigger** (ซ้ำตัวท้าย)", "easy → **easier** (y → ier)", "คำ -y 2 พยางค์ใช้ -er: happy → **happier**", "expensive → **more expensive**"],
+      "say": ["กฎสะกดคล้ายการเติม ed", "คำสั้นที่ลงท้ายสระเสียงสั้นกับพยัญชนะซ้ำตัวท้าย เช่น bigger hotter", "และคำที่ลงท้ายด้วย y แม้มีสองพยางค์ ก็เปลี่ยนเป็น ier ได้ เช่น easier happier"] },
+    { "k": "compare", "head": "ตัวพิเศษต้องจำ",
+      "a": { "title": "ขั้นกว่า", "items": ["good → **better**", "bad → **worse**", "far → **farther/further**", "many/much → **more**"] },
+      "b": { "title": "ขั้นสุด", "items": ["the **best**", "the **worst**", "the **farthest**", "the **most**"] },
+      "say": ["มีคำพิเศษไม่กี่คำต้องจำ good better best และ bad worse worst ใช้บ่อยที่สุด อย่าเผลอพูด gooder หรือ more good นะคะ"] },
+    { "k": "chart", "head": "ลองเทียบค่าเดินทาง (บาท)", "kind": "bar", "labels": ["Bus", "BTS", "Taxi", "Motorbike"], "series": [{ "name": "ค่าเดินทาง", "data": [15, 47, 120, 60] }], "unit": "บาท",
+      "say": ["ลองดูกราฟค่าเดินทางไปมหาวิทยาลัย", "รถเมล์ถูกที่สุด the bus is the cheapest แท็กซี่แพงที่สุด the taxi is the most expensive", "และ BTS แพงกว่ารถเมล์มาก the BTS is much more expensive than the bus"] },
+    { "k": "examples", "head": "ขยายให้ชัด", "v": "george",
+      "items": [["The BTS is **much faster than** the bus.", "much = มาก"], ["This room is **a bit bigger than** that one.", "a bit = นิดหน่อย"], ["Thai food is **not as spicy as** I expected.", "not as … as = ไม่… เท่า"], ["It's **the best** café **on** campus.", "ขั้นสุดใน... ใช้ in/on"], ["**The more** you practise, **the better** you get.", "ยิ่ง… ยิ่ง…"]],
+      "say": ["ระดับ B1 ขึ้นไป ต้องขยายการเปรียบเทียบได้ เช่น much a bit not as as และยิ่งยิ่ง ฟังแล้วพูดตามค่ะ"] },
+    { "k": "fix", "head": "พลาดบ่อย",
+      "items": [["She is more taller than me.", "She is **taller** than me.", "ห้ามใช้ more กับ -er ซ้อน"], ["This is the most cheap one.", "This is **the cheapest** one.", "คำสั้นใช้ -est"], ["He is tall than his brother.", "He is **taller than** his brother.", "มี than ต้องเป็นขั้นกว่า"], ["It's the best in the world restaurant.", "It's **the best restaurant in the world**.", "the best + นาม + in ..."]],
+      "say": ["อย่าใช้ more คู่กับ er ซ้อนกัน", "และถ้ามีคำว่า than คุณศัพท์ต้องเป็นขั้นกว่าเสมอค่ะ"] },
+    { "k": "exam", "q": "This is ___ hotel I have ever stayed in.", "o": ["the more comfortable", "more comfortable", "the most comfortable", "most comfortable than"], "a": 2, "why": "I have ever … บอกขั้นสุด + คำยาว → the most comfortable",
+      "say": ["ข้อสอบชอบใช้ประโยค I have ever ตามหลังขั้นสุด", "comfortable เป็นคำยาว จึงตอบ the most comfortable ค่ะ"] },
+    { "k": "tip", "text": "เห็น **than** → ขั้นกว่า · เห็น **the … in/of / ever** → ขั้นสุด",
+      "say": ["เคล็ดลับทำข้อสอบ เห็น than คือขั้นกว่า เห็น the กับ in of หรือ ever คือขั้นสุดค่ะ"] }
+  ],
+  "quiz": [
+    { "q": "My phone is ___ than yours.", "o": ["old", "older", "oldest", "more old"], "a": 1, "why": "than + คำสั้น → older" },
+    { "q": "This is the ___ exam of the semester.", "o": ["difficulter", "more difficult", "most difficult", "difficult"], "a": 2, "why": "the + คำยาว → most difficult" },
+    { "q": "Today is ___ than yesterday.", "o": ["hotter", "hoter", "more hot", "hottest"], "a": 0, "why": "hot → hotter (ซ้ำ t)" },
+    { "q": "Her English is ___ than mine.", "o": ["gooder", "more good", "best", "better"], "a": 3, "why": "good → better" },
+    { "q": "The test was not as hard ___ I thought.", "o": ["than", "as", "like", "so"], "a": 1, "why": "not as … as" },
+    { "q": "It's the ___ day of my life!", "o": ["happiest", "happier", "most happy", "happyest"], "a": 0, "why": "happy → the happiest" },
+    { "q": "Taxis are ___ more expensive than buses.", "o": ["very", "much", "too", "so"], "a": 1, "why": "ขยายขั้นกว่าด้วย much/far/a lot ไม่ใช้ very" },
+    { "q": "The traffic today is ___ than last week.", "o": ["bad", "worst", "worse", "badder"], "a": 2, "why": "bad → worse (มี than)" },
+    { "q": "He is the tallest student ___ our class.", "o": ["of", "on", "at", "in"], "a": 3, "why": "ขั้นสุด + in + กลุ่ม/สถานที่" },
+    { "q": "The more you read, ___ your vocabulary becomes.", "o": ["the bigger", "bigger", "the biggest", "more big"], "a": 0, "why": "The more …, the + ขั้นกว่า" }
+  ],
+  "notes": [
+    { "h": "ภาษาบรรยายกราฟ (ใช้ใน IELTS Task 1)", "items": ["A is twice as expensive as B.", "A is slightly/considerably cheaper than B.", "A was the highest, while D was the lowest."] }
+  ]
+}

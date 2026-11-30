@@ -1,0 +1,300 @@
+{
+ "id": "I04",
+ "week": 42,
+ "level": "B2",
+ "track": "ielts",
+ "title_th": "IELTS Writing Task 1: บรรยายกราฟใน 20 นาที",
+ "title_en": "IELTS Writing Task 1: describing charts",
+ "goal_th": "เขียน Task 1 ครบ 4 ส่วน (intro, overview, body 2 ย่อหน้า) เลือกข้อมูลเด่นมาเปรียบเทียบ และใช้ภาษาบรรยายตัวเลขได้แม่น",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Writing Task 1",
+   "sub": "150 คำ 20 นาที โครงที่ใช้ได้ทุกกราฟ",
+   "say": [
+    "สวัสดีค่ะ Writing Task 1 ให้เวลาประมาณยี่สิบนาที เขียนอย่างน้อยหนึ่งร้อยห้าสิบคำ บรรยายกราฟ ตาราง แผนที่ หรือกระบวนการ วันนี้เราจะได้โครงสี่ย่อหน้าที่ใช้ได้กับทุกโจทย์ค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "โครง 4 ย่อหน้า",
+   "rows": [
+    [
+     "1. Introduction",
+     "paraphrase โจทย์ 1 ประโยค"
+    ],
+    [
+     "2. Overview",
+     "แนวโน้มหลัก 2 อย่าง (ไม่มีตัวเลข)"
+    ],
+    [
+     "3. Body 1",
+     "รายละเอียด + ตัวเลข กลุ่มที่ 1"
+    ],
+    [
+     "4. Body 2",
+     "รายละเอียด + ตัวเลข กลุ่มที่ 2"
+    ]
+   ],
+   "say": [
+    "โครงมีสี่ย่อหน้า ย่อหน้าแรกเขียนโจทย์ใหม่ด้วยคำของเราหนึ่งประโยค",
+    "ย่อหน้าที่สองคือ overview บอกแนวโน้มหลักสองอย่าง ไม่ต้องใส่ตัวเลข",
+    "ย่อหน้าสามและสี่ ลงรายละเอียดพร้อมตัวเลข แบ่งข้อมูลเป็นสองกลุ่มค่ะ"
+   ]
+  },
+  {
+   "k": "chart",
+   "head": "ตัวอย่างโจทย์: ผู้ใช้จักรยานเช่าในเมือง (พันครั้ง/เดือน)",
+   "kind": "bar",
+   "labels": [
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "series": [
+    {
+     "name": "Weekdays",
+     "data": [
+      40,
+      55,
+      70,
+      95
+     ]
+    },
+    {
+     "name": "Weekends",
+     "data": [
+      30,
+      32,
+      28,
+      35
+     ]
+    }
+   ],
+   "say": [
+    "ดูกราฟตัวอย่าง การเช่าจักรยานวันธรรมดาเพิ่มขึ้นทุกปี จากสี่หมื่นเป็นเก้าหมื่นห้าพันครั้ง",
+    "ส่วนวันหยุดค่อนข้างคงที่ อยู่ราวสามหมื่นครั้ง",
+    "นี่แหละคือสองแนวโน้มหลักที่ต้องใส่ใน overview ค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Intro + Overview",
+   "v": "lily",
+   "items": [
+    [
+     "The bar chart **compares** the number of bike rentals on weekdays and weekends in a city **between 2022 and 2025**.",
+     "Intro: paraphrase"
+    ],
+    [
+     "**Overall**, weekday rentals rose significantly over the period, **while** weekend rentals remained relatively stable.",
+     "Overview: 2 แนวโน้ม"
+    ],
+    [
+     "**It is also clear that** weekday use was higher than weekend use in every year.",
+     "Overview: ข้อเปรียบเทียบ"
+    ]
+   ],
+   "say": [
+    "ฟังบทนำและ overview สังเกตว่า overview ไม่มีตัวเลขเลย มีแต่แนวโน้มและการเปรียบเทียบ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Body",
+   "v": "lily",
+   "items": [
+    [
+     "Weekday rentals **stood at** 40,000 **in 2022** and **climbed steadily to** 70,000 by 2024.",
+     "ตัวเลขเริ่ม + แนวโน้ม"
+    ],
+    [
+     "**The sharpest increase** came in 2025, when the figure **reached** 95,000.",
+     "จุดเด่น"
+    ],
+    [
+     "**By contrast**, weekend rentals **fluctuated between** 28,000 **and** 35,000.",
+     "เปรียบเทียบอีกกลุ่ม"
+    ]
+   ],
+   "say": [
+    "ฟังย่อหน้า body เลือกตัวเลขที่สำคัญ ไม่ต้องใส่ทุกตัว และใช้คำเปรียบเทียบอย่าง by contrast ค่ะ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "พลาดบ่อย",
+   "items": [
+    [
+     "The graph shows the number of bike rentals… (ลอกโจทย์ทั้งประโยค)",
+     "The bar chart **compares** how many bikes were rented…",
+     "ต้อง paraphrase"
+    ],
+    [
+     "I think people like cycling more.",
+     "(ตัดทิ้ง)",
+     "Task 1 ห้ามใส่ความเห็น"
+    ],
+    [
+     "In 2022 40, in 2023 55, in 2024 70…",
+     "Weekday rentals **climbed steadily from 40,000 to 70,000**.",
+     "ไม่ไล่ตัวเลขทีละตัว"
+    ]
+   ],
+   "say": [
+    "สามข้อห้าม ห้ามลอกโจทย์ทั้งประโยค ห้ามใส่ความเห็นส่วนตัว และห้ามไล่ตัวเลขทีละตัวโดยไม่มีการเปรียบเทียบค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "ประเภทอื่นที่อาจเจอ",
+   "items": [
+    "**Process:** ใช้ passive + First, Next, Finally",
+    "**Map:** ใช้ was replaced by, was converted into, to the north of",
+    "**Pie chart:** ใช้ accounted for, the largest proportion",
+    "**Table:** เลือกค่าสูงสุด/ต่ำสุด/ที่เปลี่ยนมากสุด"
+   ],
+   "say": [
+    "นอกจากกราฟยังมีแบบกระบวนการที่ใช้ passive แบบแผนที่ที่ใช้คำว่า was replaced by",
+    "แบบวงกลมใช้ accounted for และแบบตาราง ให้เลือกค่าสูงสุด ต่ำสุด และที่เปลี่ยนมากที่สุดค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ใช้เวลา: **3 นาทีวางแผน** (หา 2 แนวโน้ม) · **15 นาทีเขียน** · **2 นาทีตรวจ** (-s, คำนำหน้า, ตัวเลข)",
+   "say": [
+    "แบ่งเวลา สามนาทีวางแผนหาสองแนวโน้ม สิบห้านาทีเขียน และสองนาทีตรวจ เน้นตรวจ s ท้ายคำนาม คำนำหน้า และตัวเลขให้ตรงกราฟค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What is the minimum word count for Task 1?",
+   "o": [
+    "100",
+    "250",
+    "200",
+    "150"
+   ],
+   "a": 3,
+   "why": "อย่างน้อย 150 คำ"
+  },
+  {
+   "q": "The overview should contain:",
+   "o": [
+    "the main trends",
+    "all the numbers",
+    "your opinion",
+    "a conclusion with advice"
+   ],
+   "a": 0,
+   "why": "overview = แนวโน้มหลัก"
+  },
+  {
+   "q": "The best introduction is:",
+   "o": [
+    "copying the question exactly",
+    "a paraphrase of the question",
+    "a personal story",
+    "a list of numbers"
+   ],
+   "a": 1,
+   "why": "paraphrase โจทย์"
+  },
+  {
+   "q": "\"Weekend rentals ___ between 28,000 and 35,000.\"",
+   "o": [
+    "were fluctuated",
+    "fluctuate",
+    "fluctuated",
+    "fluctuating"
+   ],
+   "a": 2,
+   "why": "อดีต → fluctuated"
+  },
+  {
+   "q": "\"___, weekday rentals rose, while weekend rentals stayed stable.\"",
+   "o": [
+    "To be honest",
+    "In my opinion",
+    "Firstly of all",
+    "Overall"
+   ],
+   "a": 3,
+   "why": "เปิด overview → Overall"
+  },
+  {
+   "q": "Which should NOT appear in Task 1?",
+   "o": [
+    "personal opinions",
+    "numbers",
+    "comparisons",
+    "trends"
+   ],
+   "a": 0,
+   "why": "ห้ามใส่ความเห็น"
+  },
+  {
+   "q": "For a process diagram, you mostly use:",
+   "o": [
+    "the future perfect",
+    "the passive voice",
+    "reported speech",
+    "questions"
+   ],
+   "a": 1,
+   "why": "process → passive"
+  },
+  {
+   "q": "\"Coal ___ for 40% of energy production.\"",
+   "o": [
+    "made",
+    "took",
+    "accounted",
+    "counted"
+   ],
+   "a": 2,
+   "why": "account for = คิดเป็น"
+  },
+  {
+   "q": "\"The old factory was ___ into a shopping mall.\"",
+   "o": [
+    "converting",
+    "conversion",
+    "convert",
+    "converted"
+   ],
+   "a": 3,
+   "why": "was converted into (map)"
+  },
+  {
+   "q": "\"___ contrast, weekend use changed little.\"",
+   "o": [
+    "By",
+    "On",
+    "For",
+    "At"
+   ],
+   "a": 0,
+   "why": "By contrast (หรือ In contrast) = ในทางกลับกัน"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ประโยคเปิด Overview",
+   "items": [
+    "Overall, it is clear that …",
+    "In general, … while …",
+    "The most noticeable trend is …"
+   ]
+  },
+  {
+   "h": "คำประมาณตัวเลข",
+   "items": [
+    "just over / just under / approximately / roughly",
+    "nearly doubled / tripled / fell by half / a quarter of"
+   ]
+  }
+ ]
+}

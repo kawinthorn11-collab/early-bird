@@ -1,0 +1,315 @@
+{
+ "id": "X02",
+ "week": 23,
+ "level": "B1",
+ "track": "toeic",
+ "title_th": "TOEIC Part 1–2: ดูรูป และคำถามคำตอบ",
+ "title_en": "TOEIC Part 1 Photographs & Part 2 Question–Response",
+ "goal_th": "รู้กับดักของ Part 1 และ 2 ฟังคำแรกของคำถามให้ทัน และตัดตัวเลือกที่เสียงคล้ายแต่ความหมายผิดได้",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Part 1 & Part 2",
+   "sub": "31 ข้อแรก เก็บคะแนนให้เต็มที่สุด",
+   "say": [
+    "สวัสดีค่ะ พาร์ตหนึ่งกับสองเป็นข้อสั้น ๆ สามสิบเอ็ดข้อ ถ้ารู้กับดัก จะเก็บคะแนนได้เกือบเต็ม วันนี้เรามาฝึกฟังแบบคนออกข้อสอบคิดกันค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Part 1: ก่อนเสียงเริ่ม",
+   "items": [
+    "ดูรูป 3 วินาที: **ใคร ทำอะไร อยู่ที่ไหน มีของอะไร**",
+    "คนเดียว → ฟัง **กริยา -ing** (is typing, is holding)",
+    "ไม่มีคน → ฟัง **passive** (is being…, has been placed)",
+    "ตัดตัวเลือกที่พูดถึง **สิ่งที่ไม่มีในรูป**"
+   ],
+   "say": [
+    "ก่อนเสียงเริ่ม ดูรูปเร็ว ๆ แล้วถามตัวเองว่า ใคร ทำอะไร อยู่ที่ไหน มีของอะไรบ้าง",
+    "ถ้ามีคน ตั้งใจฟังกริยาเติม ing ถ้าไม่มีคน มักเป็นประโยค passive ที่บอกตำแหน่งของสิ่งของ",
+    "และตัดตัวเลือกที่พูดถึงสิ่งที่ไม่มีในรูปทิ้งทันทีค่ะ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "กับดักใหญ่ Part 1",
+   "a": {
+    "title": "is being + V3 (กำลังถูกทำ ต้องมีคนทำ)",
+    "items": [
+     "The chairs **are being stacked**.",
+     "→ ต้องเห็นคนกำลังซ้อนเก้าอี้"
+    ]
+   },
+   "b": {
+    "title": "has been / is + V3 (อยู่ในสภาพ)",
+    "items": [
+     "The chairs **have been stacked**.",
+     "→ เก้าอี้ซ้อนอยู่แล้ว ไม่มีคนก็ได้"
+    ]
+   },
+   "say": [
+    "กับดักที่หลอกคนเยอะที่สุด is being stacked แปลว่ากำลังถูกซ้อนอยู่ ต้องเห็นคนทำในรูป",
+    "แต่ have been stacked แปลว่าถูกซ้อนไว้แล้ว ไม่ต้องมีคนในรูปค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ประโยคบรรยายรูปแบบ TOEIC",
+   "v": "charlie",
+   "items": [
+    [
+     "A woman is typing on a laptop.",
+     "คนเดียว + -ing"
+    ],
+    [
+     "Some boxes have been stacked against the wall.",
+     "ไม่มีคน + passive"
+    ],
+    [
+     "The men are shaking hands.",
+     "หลายคน"
+    ],
+    [
+     "A bicycle is leaning against a tree.",
+     "ตำแหน่งของสิ่งของ"
+    ]
+   ],
+   "say": [
+    "ฟังสำเนียงออสเตรเลียแบบที่เจอในข้อสอบ TOEIC จริง ซึ่งมีทั้งอเมริกัน อังกฤษ แคนาดา และออสเตรเลีย"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Part 2: ฟังคำแรกให้ทัน",
+   "items": [
+    "**Who / Where / When / Why / How** → คำตอบต้องตรงชนิด",
+    "Yes/No question → คำตอบอาจไม่มี yes/no เลย",
+    "ตัวเลือกที่ **เสียงซ้ำกับคำถาม** มักผิด",
+    "คำตอบอ้อม ๆ มักถูก: I'm not sure. / Let me check."
+   ],
+   "say": [
+    "พาร์ตสองชี้ขาดที่คำแรกของคำถาม ถ้าได้ยิน where คำตอบต้องเป็นสถานที่ when ต้องเป็นเวลา",
+    "กับดักคือตัวเลือกที่มีคำซ้ำหรือเสียงคล้ายคำในคำถาม มักผิด",
+    "และคำตอบอ้อม ๆ อย่าง I'm not sure หรือ let me check มักเป็นคำตอบที่ถูกค่ะ"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "ลองฟัง 3 ข้อ",
+   "cast": [
+    {
+     "name": "Q",
+     "v": "will"
+    },
+    {
+     "name": "A",
+     "v": "lily"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "When does the training session start?",
+     "อบรมเริ่มเมื่อไร"
+    ],
+    [
+     1,
+     "Right after lunch.",
+     "หลังอาหารกลางวัน ✓ (เวลา)"
+    ],
+    [
+     0,
+     "Where should I put these files?",
+     "วางแฟ้มไว้ไหน"
+    ],
+    [
+     1,
+     "On my desk is fine.",
+     "บนโต๊ะได้เลย ✓ (สถานที่)"
+    ],
+    [
+     0,
+     "Why don't we order some pizza?",
+     "สั่งพิซซ่ากันไหม"
+    ],
+    [
+     1,
+     "That's a good idea.",
+     "ความคิดดี ✓ (ชวน ≠ ถามเหตุผล)"
+    ]
+   ],
+   "say": [
+    "ฟังสามข้อ ข้อสุดท้ายระวัง why don't we ไม่ได้ถามเหตุผล แต่เป็นการชวน จึงตอบว่า good idea ค่ะ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "ตัวเลือกหลอกที่เจอบ่อย",
+   "items": [
+    [
+     "Q: Where's the copier? A: Yes, I'll copy it.",
+     "A: **It's next to the elevator.**",
+     "copy/copier เสียงคล้าย แต่ไม่ตอบ where"
+    ],
+    [
+     "Q: Who's leading the meeting? A: At 3 o'clock.",
+     "A: **Ms. Chan is.**",
+     "who ต้องตอบเป็นคน"
+    ],
+    [
+     "Q: Did you call the client? A: The clients are here.",
+     "A: **I'll do it now.**",
+     "ตอบอ้อมแต่ตรงประเด็น"
+    ]
+   ],
+   "say": [
+    "สามแบบนี้คือกับดักคลาสสิก เสียงคล้าย ตอบผิดชนิด และคำซ้ำจากคำถาม ฝึกตัดทิ้งให้ไวค่ะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "(ฟัง) \"How long will the repairs take?\"",
+   "o": [
+    "About two hours.",
+    "Yes, they're long.",
+    "At the repair shop."
+   ],
+   "a": 0,
+   "why": "How long = ระยะเวลา → About two hours.",
+   "say": [
+    "ข้อสอบพาร์ตสอง คำถามว่า how long will the repairs take",
+    "ถามระยะเวลา คำตอบคือ about two hours ส่วนตัวเลือกอื่นเป็นกับดักเสียงซ้ำค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Part 2 ตั้งใจฟัง **คำแรก** ของคำถามเหมือนชีวิตขึ้นอยู่กับมัน แล้ว **ตัดตัวเลือกที่เสียงซ้ำ** ก่อน",
+   "say": [
+    "สรุป พาร์ตสองฟังคำแรกให้ชัด แล้วตัดตัวเลือกที่เสียงซ้ำทิ้งก่อน คะแนนจะขึ้นเร็วมากค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Photo: no people, chairs in rows. Which is most likely correct?",
+   "o": [
+    "The chairs are being moved.",
+    "People are cleaning the room.",
+    "A man is sitting on a chair.",
+    "The chairs have been arranged in rows."
+   ],
+   "a": 3,
+   "why": "ไม่มีคน → สภาพ passive (have been arranged)"
+  },
+  {
+   "q": "\"The windows are being cleaned\" means someone is ___.",
+   "o": [
+    "cleaning them now",
+    "not there",
+    "finished long ago",
+    "buying them"
+   ],
+   "a": 0,
+   "why": "is being + V3 = กำลังถูกทำ (ต้องมีคนทำ)"
+  },
+  {
+   "q": "Q: \"Who's in charge of the budget?\"",
+   "o": [
+    "It's too expensive.",
+    "Next Monday.",
+    "Mr. Wong is."
+   ],
+   "a": 2,
+   "why": "who → ตอบเป็นคน"
+  },
+  {
+   "q": "Q: \"Where did you park the car?\"",
+   "o": [
+    "Behind the building.",
+    "Yes, it's a nice park.",
+    "At 9 a.m."
+   ],
+   "a": 0,
+   "why": "where → สถานที่ (park เป็นกับดักเสียงซ้ำ)"
+  },
+  {
+   "q": "Q: \"Why don't we take a short break?\"",
+   "o": [
+    "Because I was late.",
+    "Sure, let's do that.",
+    "It broke yesterday."
+   ],
+   "a": 1,
+   "why": "Why don't we = ชวน → Sure"
+  },
+  {
+   "q": "Q: \"Have you sent the invoice yet?\"",
+   "o": [
+    "Send it to me.",
+    "An invoice is a bill.",
+    "I'm doing it now."
+   ],
+   "a": 2,
+   "why": "ตอบอ้อมแต่ตรงประเด็น"
+  },
+  {
+   "q": "Q: \"When is the report due?\"",
+   "o": [
+    "By Friday afternoon.",
+    "It's in the report.",
+    "Yes, it's due."
+   ],
+   "a": 0,
+   "why": "when → เวลา"
+  },
+  {
+   "q": "Q: \"Would you like tea or coffee?\"",
+   "o": [
+    "Yes, I would.",
+    "Coffee, please.",
+    "I like it."
+   ],
+   "a": 1,
+   "why": "คำถามให้เลือก → เลือกหนึ่งอย่าง ไม่ตอบ yes"
+  },
+  {
+   "q": "Q: \"Isn't the store open on Sundays?\"",
+   "o": [
+    "An open door.",
+    "I'll store them.",
+    "No, it's closed on weekends."
+   ],
+   "a": 2,
+   "why": "ตอบเนื้อหาจริง ไม่สนรูปปฏิเสธในคำถาม"
+  },
+  {
+   "q": "In Part 1, an option that mentions something NOT in the photo is:",
+   "o": [
+    "usually wrong",
+    "usually correct",
+    "always correct",
+    "a passive sentence"
+   ],
+   "a": 0,
+   "why": "พูดถึงสิ่งที่ไม่มีในรูป → ตัดทิ้ง"
+  }
+ ],
+ "notes": [
+  {
+   "h": "คำตอบอ้อมที่มักถูกใน Part 2",
+   "items": [
+    "I'm not sure. / I have no idea.",
+    "Let me check. / I'll ask Sarah.",
+    "It hasn't been decided yet.",
+    "Didn't you get the email?"
+   ]
+  },
+  {
+   "h": "คำกริยาที่เจอบ่อยใน Part 1",
+   "items": [
+    "lean against, be stacked, be arranged, be displayed",
+    "hand out, point at, reach for, examine, board (ขึ้นยานพาหนะ)"
+   ]
+  }
+ ]
+}

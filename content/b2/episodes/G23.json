@@ -1,0 +1,290 @@
+{
+ "id": "G23",
+ "week": 41,
+ "level": "B2",
+ "track": "grammar",
+ "title_th": "เขียนแบบวิชาการ: คำนามวลี และการแปลงคำ",
+ "title_en": "Academic style: noun phrases and nominalisation",
+ "goal_th": "สร้างคำนามจากกริยาและคุณศัพท์ได้ (word formation) และเขียนประโยคแบบวิชาการด้วยคำนามวลีที่กระชับ",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Nominalisation",
+   "sub": "เขียนให้ดูเป็นวิชาการด้วยคำนาม",
+   "say": [
+    "สวัสดีค่ะ ภาษาพูดใช้กริยาเยอะ แต่ภาษาวิชาการใช้คำนามเยอะ การแปลงกริยาเป็นคำนาม เรียกว่า nominalisation ทำให้งานเขียน IELTS ดูเป็นวิชาการทันที และเป็นพื้นฐานของโจทย์ชนิดคำใน TOEIC ด้วยค่ะ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "พูด vs เขียนวิชาการ",
+   "a": {
+    "title": "ภาษาพูด (กริยา)",
+    "items": [
+     "Prices **rose** quickly, so people **were worried**.",
+     "If we **reduce** waste, the city will be cleaner."
+    ]
+   },
+   "b": {
+    "title": "ภาษาวิชาการ (คำนาม)",
+    "items": [
+     "**The rapid rise in prices** caused **public concern**.",
+     "**A reduction in waste** would lead to **a cleaner city**."
+    ]
+   },
+   "say": [
+    "ดูความต่าง ภาษาพูดบอกว่าราคาขึ้นเร็ว คนเลยกังวล",
+    "ภาษาวิชาการแปลงเป็นคำนามวลี the rapid rise in prices caused public concern สั้นกว่า และดูเป็นทางการกว่ามากค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "หางคำนามจากกริยา",
+   "rows": [
+    [
+     "-tion / -sion",
+     "reduce → reduction, decide → decision"
+    ],
+    [
+     "-ment",
+     "develop → development, improve → improvement"
+    ],
+    [
+     "-ance / -ence",
+     "perform → performance, depend → dependence"
+    ],
+    [
+     "-al / -ure",
+     "arrive → arrival, fail → failure"
+    ]
+   ],
+   "say": [
+    "หางคำนามจากกริยาที่ใช้บ่อย tion sion เช่น reduction decision",
+    "ment เช่น development improvement ance ence เช่น performance",
+    "และ al กับ ure เช่น arrival failure ค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "หางคำนามจากคุณศัพท์",
+   "rows": [
+    [
+     "-ity",
+     "able → ability, popular → popularity"
+    ],
+    [
+     "-ness",
+     "aware → awareness, happy → happiness"
+    ],
+    [
+     "-ce",
+     "important → importance, different → difference"
+    ],
+    [
+     "-th",
+     "strong → strength, long → length"
+    ]
+   ],
+   "say": [
+    "คำนามจากคุณศัพท์ ity เช่น ability popularity ness เช่น awareness",
+    "ce เช่น importance difference และ th เช่น strength length ค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "แปลงเป็นวิชาการ",
+   "v": "george",
+   "items": [
+    [
+     "The government decided… → **The government's decision** to…",
+     "decide → decision"
+    ],
+    [
+     "People are becoming more aware… → **There is growing awareness** of…",
+     "aware → awareness"
+    ],
+    [
+     "Technology has developed rapidly → **The rapid development of technology**",
+     "develop → development"
+    ],
+    [
+     "It is important to… → **The importance of** …ing cannot be overstated.",
+     "important → importance"
+    ]
+   ],
+   "say": [
+    "ฟังการแปลงประโยคเป็นคำนามวลี ใช้ในบทนำและบทสรุปของเรียงความได้เลยค่ะ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "พลาดบ่อย",
+   "items": [
+    [
+     "The develop of technology…",
+     "The **development** of technology…",
+     "หลัง the ต้องเป็นนาม"
+    ],
+    [
+     "There is a lot of important in education.",
+     "Education is of great **importance**.",
+     "important เป็นคุณศัพท์"
+    ],
+    [
+     "The increase of prices…",
+     "The increase **in** prices…",
+     "increase/rise/fall + in"
+    ]
+   ],
+   "say": [
+    "ระวังบุพบท increase rise fall ตามด้วย in เมื่อบอกสิ่งที่เพิ่มขึ้น เช่น an increase in prices ค่ะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "The ___ of the new policy surprised many employees.",
+   "o": [
+    "introduce",
+    "introductory",
+    "introduction",
+    "introduced"
+   ],
+   "a": 2,
+   "why": "หลัง The + ก่อน of → noun: introduction",
+   "say": [
+    "โจทย์ชนิดคำ หลัง the และก่อน of ต้องเป็นคำนาม",
+    "ตอบ introduction ค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "จดศัพท์เป็น **ครอบครัวคำ**: decide · decision · decisive · decisively แทนการจดคำเดียว",
+   "say": [
+    "เทคนิคจดศัพท์ ให้จดเป็นครอบครัวคำ กริยา นาม คุณศัพท์ และ adverb ช่วยทั้ง TOEIC พาร์ตห้า และ IELTS lexical resource ค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "There has been a significant ___ in air quality.",
+   "o": [
+    "improve",
+    "improving",
+    "improved",
+    "improvement"
+   ],
+   "a": 3,
+   "why": "a + adj + noun → improvement"
+  },
+  {
+   "q": "Public ___ of climate change is growing.",
+   "o": [
+    "awareness",
+    "aware",
+    "awarely",
+    "awared"
+   ],
+   "a": 0,
+   "why": "เป็นประธาน → noun awareness"
+  },
+  {
+   "q": "The ___ of the train was delayed by an hour.",
+   "o": [
+    "arrive",
+    "arrival",
+    "arriving",
+    "arrived"
+   ],
+   "a": 1,
+   "why": "the … of → noun arrival"
+  },
+  {
+   "q": "Which is the most academic sentence?",
+   "o": [
+    "Prices went up a lot, so people got angry.",
+    "Prices up, people angry.",
+    "The sharp increase in prices led to public anger.",
+    "People got angry because prices went up a lot."
+   ],
+   "a": 2,
+   "why": "ใช้คำนามวลี + led to"
+  },
+  {
+   "q": "The company's ___ to close the factory was criticised.",
+   "o": [
+    "decide",
+    "decisive",
+    "decided",
+    "decision"
+   ],
+   "a": 3,
+   "why": "possessive + noun → decision"
+  },
+  {
+   "q": "There was a rapid rise ___ the number of tourists.",
+   "o": [
+    "in",
+    "of",
+    "on",
+    "at"
+   ],
+   "a": 0,
+   "why": "a rise in …"
+  },
+  {
+   "q": "The ___ of the bridge is 2 kilometres.",
+   "o": [
+    "long",
+    "length",
+    "lengthen",
+    "longly"
+   ],
+   "a": 1,
+   "why": "long → length"
+  },
+  {
+   "q": "Poor ___ in exams can be caused by stress.",
+   "o": [
+    "perform",
+    "performer",
+    "performance",
+    "performed"
+   ],
+   "a": 2,
+   "why": "adj + noun → performance"
+  },
+  {
+   "q": "The ___ of the project depends on teamwork.",
+   "o": [
+    "successfully",
+    "succeed",
+    "successful",
+    "success"
+   ],
+   "a": 3,
+   "why": "the … of → noun success"
+  },
+  {
+   "q": "Which word is a noun?",
+   "o": [
+    "popularity",
+    "popular",
+    "popularly",
+    "popularize"
+   ],
+   "a": 0,
+   "why": "-ity → noun"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ครอบครัวคำที่ใช้บ่อยใน IELTS",
+   "items": [
+    "economy · economic · economical · economically",
+    "environment · environmental · environmentally",
+    "benefit · beneficial · beneficially",
+    "efficiency · efficient · efficiently"
+   ]
+  }
+ ]
+}

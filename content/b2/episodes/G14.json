@@ -1,0 +1,297 @@
+{
+ "id": "G14",
+ "week": 20,
+ "level": "B1",
+ "track": "grammar",
+ "title_th": "ประโยคถูกกระทำ (Passive Voice)",
+ "title_en": "The passive: is made, was built, has been sent",
+ "goal_th": "เปลี่ยนประโยคกรรตุเป็นกรรมวาจกได้ใน present, past และ present perfect และรู้ว่าเมื่อไรควรใช้",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "It was made in Thailand",
+   "sub": "เมื่อสิ่งที่ถูกทำ สำคัญกว่าคนทำ",
+   "say": [
+    "สวัสดีค่ะ ประโยคถูกกระทำหรือ passive voice ใช้เยอะมากในภาษาเขียน รายงาน ข่าว และ TOEIC Part 5 กับ 6 วันนี้จะเห็นว่าสูตรมีแค่อันเดียว ที่เหลือคือเปลี่ยน verb to be ตามกาลค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "สูตรเดียว",
+   "rows": [
+    [
+     "passive",
+     "S + be + V3 (+ by …)"
+    ],
+    [
+     "present",
+     "is/are + V3"
+    ],
+    [
+     "past",
+     "was/were + V3"
+    ],
+    [
+     "present perfect",
+     "has/have been + V3"
+    ],
+    [
+     "modal",
+     "will/can/must + be + V3"
+    ]
+   ],
+   "say": [
+    "สูตรหลักคือ verb to be ตามด้วยกริยาช่องสาม",
+    "เปลี่ยนกาลที่ตัว be อย่างเดียว is are was were has been will be",
+    "ส่วนกริยาช่องสามอยู่เหมือนเดิมเสมอค่ะ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "active → passive",
+   "a": {
+    "title": "Active (ใครทำ)",
+    "items": [
+     "The company **hires** 50 students.",
+     "Someone **stole** my bike.",
+     "They **have cancelled** the class."
+    ]
+   },
+   "b": {
+    "title": "Passive (อะไรถูกทำ)",
+    "items": [
+     "50 students **are hired**.",
+     "My bike **was stolen**.",
+     "The class **has been cancelled**."
+    ]
+   },
+   "say": [
+    "ดูการเปลี่ยน กรรมของประโยค active ย้ายมาเป็นประธาน แล้วกริยากลายเป็น be บวกช่องสาม",
+    "ถ้าไม่รู้หรือไม่สำคัญว่าใครทำ ไม่ต้องใส่ by เลย เช่น my bike was stolen ไม่รู้ว่าใครขโมย"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "ใช้เมื่อไร",
+   "items": [
+    "ไม่รู้ว่าใครทำ: My phone **was stolen**.",
+    "คนทำไม่สำคัญ/ชัดอยู่แล้ว: English **is spoken** worldwide.",
+    "ภาษาทางการ/รายงาน: The results **were analysed**.",
+    "เลี่ยงการโทษคน: Mistakes **were made**."
+   ],
+   "say": [
+    "ใช้ passive เมื่อไม่รู้ว่าใครทำ หรือคนทำไม่สำคัญ",
+    "ใช้มากในภาษาวิชาการและรายงาน ซึ่งจะเจอตอนเขียนรายงานในมหาวิทยาลัย และ IELTS Writing Task 1 แบบอธิบายกระบวนการค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ฟังแล้วพูดตาม",
+   "v": "george",
+   "items": [
+    [
+     "Rice **is grown** in many parts of Thailand.",
+     "present"
+    ],
+    [
+     "This temple **was built** in the 18th century.",
+     "past"
+    ],
+    [
+     "Your order **has been shipped**.",
+     "present perfect"
+    ],
+    [
+     "The report **must be submitted** by Friday.",
+     "modal"
+    ],
+    [
+     "The meeting **will be held** in Room 5.",
+     "future"
+    ]
+   ],
+   "say": [
+    "ฟังห้าประโยค เป็นภาษาที่เจอในอีเมลและประกาศจริง"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "พลาดบ่อย",
+   "items": [
+    [
+     "The letter was send yesterday.",
+     "The letter was **sent** yesterday.",
+     "หลัง be ใช้ V3"
+    ],
+    [
+     "The problem was happened.",
+     "The problem **happened**.",
+     "happen ไม่มีกรรม ทำ passive ไม่ได้"
+    ],
+    [
+     "English is speak here.",
+     "English is **spoken** here.",
+     "speak → spoken"
+    ],
+    [
+     "The room cleaned every day.",
+     "The room **is cleaned** every day.",
+     "ห้ามลืม be"
+    ]
+   ],
+   "say": [
+    "ข้อที่สองสำคัญมาก กริยาที่ไม่มีกรรมอย่าง happen arrive die ทำเป็น passive ไม่ได้ คนไทยชอบพูดว่า was happened เพราะแปลจากคำว่า ถูก ค่ะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "All applications ___ by the end of the month.",
+   "o": [
+    "must receive",
+    "must be received",
+    "must receiving",
+    "must been received"
+   ],
+   "a": 1,
+   "why": "ใบสมัครถูกรับ → passive + modal: must be received",
+   "say": [
+    "ข้อนี้ใบสมัครไม่ได้รับอะไร แต่ถูกรับ จึงต้องเป็น passive",
+    "หลัง must ใช้ be บวกช่องสาม ตอบ must be received ค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ถามว่า **ประธานทำเอง หรือ ถูกทำ?** ถ้าถูกทำ → be + V3",
+   "say": [
+    "เคล็ดลับทำข้อสอบ ถามว่าประธานทำเองได้ไหม ใบสมัครรับเองไม่ได้ แปลว่าถูกทำ ใช้ passive ค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "This bridge ___ in 1932.",
+   "o": [
+    "built",
+    "has built",
+    "is building",
+    "was built"
+   ],
+   "a": 3,
+   "why": "สะพานถูกสร้างในอดีต → was built"
+  },
+  {
+   "q": "English ___ in many countries.",
+   "o": [
+    "speaks",
+    "is speaking",
+    "is spoken",
+    "spoke"
+   ],
+   "a": 2,
+   "why": "ภาษาถูกพูด → is spoken"
+  },
+  {
+   "q": "Your package ___ already ___ .",
+   "o": [
+    "has / sent",
+    "has / been sent",
+    "is / sending",
+    "was / send"
+   ],
+   "a": 1,
+   "why": "present perfect passive → has been sent"
+  },
+  {
+   "q": "The results will ___ next week.",
+   "o": [
+    "be announced",
+    "announce",
+    "announced",
+    "been announced"
+   ],
+   "a": 0,
+   "why": "will + be + V3"
+  },
+  {
+   "q": "The accident ___ at 6 p.m.",
+   "o": [
+    "was happened",
+    "has happened by",
+    "is happened",
+    "happened"
+   ],
+   "a": 3,
+   "why": "happen ไม่มีกรรม ไม่ใช้ passive"
+  },
+  {
+   "q": "The windows ___ every Monday.",
+   "o": [
+    "clean",
+    "cleaning",
+    "are cleaned",
+    "are clean"
+   ],
+   "a": 2,
+   "why": "ถูกทำความสะอาดเป็นประจำ → are cleaned"
+  },
+  {
+   "q": "The novel was written ___ a famous Thai author.",
+   "o": [
+    "from",
+    "by",
+    "with",
+    "of"
+   ],
+   "a": 1,
+   "why": "บอกผู้กระทำ → by"
+  },
+  {
+   "q": "Cars ___ in this factory since 1995.",
+   "o": [
+    "have been made",
+    "made",
+    "are making",
+    "have made"
+   ],
+   "a": 0,
+   "why": "since → present perfect passive"
+  },
+  {
+   "q": "The meeting ___ because the manager was sick.",
+   "o": [
+    "cancelled",
+    "was cancel",
+    "has cancel",
+    "was cancelled"
+   ],
+   "a": 3,
+   "why": "ถูกยกเลิก → was cancelled"
+  },
+  {
+   "q": "Smoking is not ___ inside the building.",
+   "o": [
+    "allow",
+    "allowing",
+    "allowed",
+    "allows"
+   ],
+   "a": 2,
+   "why": "is not + V3 → allowed"
+  }
+ ],
+ "notes": [
+  {
+   "h": "V3 ที่เจอบ่อยใน passive",
+   "items": [
+    "hold-held, send-sent, build-built, pay-paid, make-made",
+    "write-written, give-given, choose-chosen, steal-stolen, know-known"
+   ]
+  },
+  {
+   "h": "it is said that …",
+   "items": [
+    "It is said that… = เขาว่ากันว่า (ใช้ในงานเขียนวิชาการ ระดับ B2 ดูตอน G22)"
+   ]
+  }
+ ]
+}

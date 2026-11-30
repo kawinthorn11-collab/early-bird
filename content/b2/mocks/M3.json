@@ -1,0 +1,65 @@
+{
+  "id": "M3", "week": 39, "exam": "ielts",
+  "title_th": "ด่านวัดผล 3: IELTS ฉบับย่อ",
+  "minutes": 60,
+  "intro_th": "ข้อสอบจำลองสไตล์ IELTS Academic ฉบับย่อ: Listening, Reading แบบ True/False/Not Given, Writing Task 1 และ Speaking Part 1 แต่งขึ้นใหม่ทั้งหมดเพื่อฝึก ไม่ใช่ข้อสอบจริง ของจริงข้อเติมคำต้องเขียนเอง ที่นี่เป็นตัวเลือกเพื่อฝึกจับคำตอบก่อน",
+  "sections": [
+    {
+      "title": "Listening Part 1 · สมัครคอร์สว่ายน้ำ",
+      "how_th": "อ่านคำถาม 5 ข้อก่อน แล้วฟัง ระวังผู้พูดเปลี่ยนคำตอบ",
+      "audio": [
+        ["jess", "Good afternoon, Riverside Sports Centre. How can I help you?"],
+        ["will", "Hi. I'd like to sign up for the beginner swimming course."],
+        ["jess", "Of course. Can I take your full name?"],
+        ["will", "It's Daniel Morgan. That's M-O-R-G-A-N."],
+        ["jess", "Thank you. The beginner course runs on Tuesday or Thursday evenings. Which would you prefer?"],
+        ["will", "Tuesday, please. Oh, wait. I have a class on Tuesdays. Thursday would be better."],
+        ["jess", "No problem. Classes start at seven fifteen and last for forty-five minutes. The course is eight weeks long, and the fee is ninety-six pounds."],
+        ["will", "Do I need to bring anything?"],
+        ["jess", "Just a swimming cap. Goggles are optional, and towels are provided."]
+      ],
+      "qs": [
+        { "q": "Surname: ___", "o": ["Morgen", "Morgan", "Mogan", "Morgann"], "a": 1, "why": "สะกด M-O-R-G-A-N" },
+        { "q": "Day of the class: ___", "o": ["Tuesday", "Thursday", "Tuesday and Thursday", "Saturday"], "a": 1, "why": "แก้จาก Tuesday เป็น Thursday (Oh, wait…)" },
+        { "q": "Start time: ___", "o": ["7:15", "7:45", "7:50", "8:15"], "a": 0, "why": "seven fifteen" },
+        { "q": "Course fee: £___", "o": ["69", "96", "90", "86"], "a": 1, "why": "ninety-six pounds" },
+        { "q": "Students must bring a ___.", "o": ["towel", "pair of goggles", "swimming cap", "water bottle"], "a": 2, "why": "Just a swimming cap (goggles optional, towels provided)" }
+      ]
+    },
+    {
+      "title": "Reading · Rooftop Farms",
+      "how_th": "อ่านบทความวิชาการสั้น แล้วตอบ True / False / Not Given และคำถามปรนัย (เวลาแนะนำ 15 นาที)",
+      "passage": "**Rooftop Farms: Food from the Sky**\nAs cities grow, the amount of land available for farming near urban centres continues to shrink. One solution that has attracted attention in recent years is the rooftop farm: a garden or greenhouse built on top of an existing building. Supporters argue that these farms can provide fresh vegetables to city residents while making use of space that would otherwise be empty.\nRooftop farms offer several environmental benefits. Plants absorb heat from the sun, which can help to keep the building below cooler during hot months. In addition, soil and plants can hold rainwater, reducing the pressure on drainage systems during heavy storms. Because the food is grown close to where it is eaten, less fuel is needed for transport.\nHowever, rooftop farming is not without challenges. Not every building is strong enough to support the weight of wet soil, and checking or strengthening a roof can be expensive. Water must often be pumped upwards, and strong winds at height can damage young plants. For these reasons, many rooftop farms grow light, fast-growing crops such as lettuce and herbs rather than heavy fruit trees.\nThe economic picture is also mixed. Some rooftop farms sell their produce to nearby restaurants, which are willing to pay higher prices for vegetables picked on the same day. Others operate mainly as community or educational projects, where the aim is to teach residents about growing food rather than to make a profit.\nResearchers generally agree that rooftop farms alone cannot feed a large city. Nevertheless, they may play a useful role in reconnecting city dwellers with the source of their food.",
+      "qs": [
+        { "q": "Land for farming near cities is becoming smaller.", "o": ["True", "False", "Not Given"], "a": 0, "why": "the amount of land … continues to shrink" },
+        { "q": "Rooftop plants can help keep buildings cooler.", "o": ["True", "False", "Not Given"], "a": 0, "why": "can help to keep the building below cooler" },
+        { "q": "Most rooftop farms in Asia grow rice.", "o": ["True", "False", "Not Given"], "a": 2, "why": "บทความไม่พูดถึงเอเชียหรือข้าว → Not Given" },
+        { "q": "All buildings can safely support a rooftop farm.", "o": ["True", "False", "Not Given"], "a": 1, "why": "Not every building is strong enough → ขัดแย้ง = False" },
+        { "q": "Restaurants pay more for vegetables picked the same day.", "o": ["True", "False", "Not Given"], "a": 0, "why": "willing to pay higher prices for vegetables picked on the same day" },
+        { "q": "Why do many rooftop farms grow lettuce and herbs?", "o": ["They are the most expensive crops.", "They are light and grow quickly.", "Restaurants do not want fruit.", "They need no water."], "a": 1, "why": "light, fast-growing crops" },
+        { "q": "What is the main aim of some community rooftop projects?", "o": ["To make a large profit", "To educate residents", "To replace supermarkets", "To sell fruit trees"], "a": 1, "why": "the aim is to teach residents … rather than to make a profit" },
+        { "q": "What do researchers conclude?", "o": ["Rooftop farms can feed whole cities.", "Rooftop farms should be banned.", "Rooftop farms cannot feed a large city alone but are still useful.", "Rooftop farms are too dangerous."], "a": 2, "why": "cannot feed a large city … Nevertheless, … a useful role" }
+      ]
+    },
+    {
+      "title": "Writing Task 1 · บรรยายตาราง",
+      "how_th": "ใช้เวลา 20 นาที เขียนอย่างน้อย 150 คำ แล้วเทียบกับคำตอบตัวอย่างและเช็กลิสต์",
+      "qs": [],
+      "task": {
+        "prompt": "The table below shows the average number of hours per week that students at one university spent on three activities in 2015 and 2025.\n\n| Activity | 2015 | 2025 |\n| Studying alone | 14 | 10 |\n| Online learning | 3 | 12 |\n| Part-time work | 6 | 9 |\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+        "model": "The table compares how many hours per week students at a university spent studying alone, learning online and doing part-time work in 2015 and 2025.\nOverall, online learning saw the most dramatic change, rising to become one of the main activities, while time spent studying alone fell. Part-time work also increased, although less significantly.\nIn 2015, studying alone was by far the most common activity, at 14 hours per week. By 2025, however, this figure had dropped to 10 hours. In contrast, online learning grew fourfold, from just 3 hours to 12 hours, overtaking independent study.\nAs for part-time work, students spent 6 hours per week on jobs in 2015. This rose moderately to 9 hours in 2025, which was still the lowest of the three activities.\nIn summary, the decade saw a clear shift from traditional self-study towards online learning, together with a small rise in working hours.",
+        "check_th": ["มีประโยคแนะนำที่ paraphrase โจทย์ ไม่ลอกทั้งประโยค", "มีย่อหน้า Overview บอกแนวโน้มหลัก (online พุ่ง, studying alone ลด)", "ใช้ตัวเลขจริงจากตารางพร้อมหน่วย", "มีคำเปรียบเทียบ: fell / rose / overtook / in contrast", "ไม่ใส่ความเห็นส่วนตัว", "อย่างน้อย 150 คำ"]
+      }
+    },
+    {
+      "title": "Speaking Part 1 · คำถามเรื่องตัวเอง",
+      "how_th": "ตอบออกเสียงแต่ละข้อ 2–3 ประโยค (ตอบ + เหตุผล + ตัวอย่าง) แล้วดูคำตอบตัวอย่าง",
+      "qs": [],
+      "task": {
+        "prompt": "1. Do you work or are you a student?\n2. What do you like most about your studies?\n3. How do you usually spend your weekends?\n4. Do you prefer reading books or watching videos to learn something new? Why?",
+        "model": "1. I'm a student. I'm in my first year at Bangkok University, majoring in English, and I've been studying there since June.\n2. What I like most is the speaking classes, because we discuss real topics. For example, last week we debated whether university classes should be online.\n3. I usually catch up on sleep on Saturday mornings, and then I meet my friends at a café. On Sundays I try to watch a film in English without subtitles.\n4. It depends on the topic, but generally I prefer videos. They're more visual, so I remember things better. Having said that, books go into more detail, so I read when I need to understand something deeply.",
+        "check_th": ["ทุกคำตอบยาว 2–3 ประโยค ไม่ใช่ yes/no", "ใช้กาลหลากหลาย (present perfect continuous, past, present)", "มีตัวเลือกคำเชื่อม: because, so, having said that", "ไม่ท่องจำ ฟังเป็นธรรมชาติ", "ออกเสียงท้ายคำชัด เช่น -s, -ed"]
+      }
+    }
+  ]
+}

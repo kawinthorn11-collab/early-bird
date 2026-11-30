@@ -1,4 +1,6 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
+// Home teaser for the A2→B2 course, kept out of the first download
+const B2Teaser = lazy(() => import('./B2Page').then((m) => ({ default: m.B2Teaser })));
 import { useStore, dateKey, defaultSettings } from './store';
 import { usePlan, readiness } from './usePlan';
 import { COHORTS, TRACKS, ESTIMATE_NOTE, SLOTS, SLOT_RULE_TH, calendar, courseByCode, defaultTermDates, itemCode, slotOptions, termOfCourse, totalCredits, type Cohort, type PlanItem, type Term, type Track } from './curriculum';
@@ -76,6 +78,7 @@ export function Home() {
         <PrepCard />
       </section>
 
+      <Suspense fallback={null}><B2Teaser /></Suspense>
       <ClassCard />
 
       {preparing.length > 0 && (

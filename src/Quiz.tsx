@@ -60,7 +60,8 @@ export function QuestionCard({ q, onAnswered, context }: { q: MCQ; onAnswered: (
 export function Quiz({ items, onDone, title, srsKeys, context, onIndex }: {
   items: MCQ[]; onDone: (score: number, total: number) => void; title?: string; srsKeys?: string[]; context?: (q: MCQ) => ReactNode; onIndex?: (i: number) => void;
 }) {
-  const qs = useMemo(() => items.map(shuffled), [items]);
+  // True/False/Not Given keeps its fixed order, like the real IELTS paper
+  const qs = useMemo(() => items.map((q) => (q.options.some((o) => /^not given$/i.test(o)) ? q : shuffled(q))), [items]);
   const { update } = useStore();
   const [i, setI] = useState(0);
   const [score, setScore] = useState(0);

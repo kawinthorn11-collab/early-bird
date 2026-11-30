@@ -1,0 +1,47 @@
+{
+  "id": "G07", "week": 10, "level": "A2", "track": "grammar",
+  "title_th": "Present Perfect ปะทะ Past Simple",
+  "title_en": "Present Perfect vs Past Simple, for & since",
+  "goal_th": "เลือก Present Perfect หรือ Past Simple จากคำบอกเวลา และใช้ for/since บอกระยะเวลาถึงปัจจุบันได้",
+  "scenes": [
+    { "k": "title", "big": "Perfect vs Past", "sub": "ศึกใหญ่ของคนไทย จบในตอนนี้",
+      "say": ["สวัสดีค่ะ สัปดาห์นี้เป็นตอนสำคัญมาก เราจะตัดสินศึกระหว่าง Present Perfect กับ Past Simple ที่ข้อสอบทุกสนามชอบออก ตั้งใจฟังนะคะ"] },
+    { "k": "compare", "head": "กฎทอง",
+      "a": { "title": "Past Simple", "items": ["เวลา **จบแล้ว** ชัดเจน", "yesterday, last year, in 2023, ago", "When…?"] },
+      "b": { "title": "Present Perfect", "items": ["เวลา **ยังไม่จบ** / ไม่บอกเวลา", "ever, never, already, yet, so far", "for, since, this week (ยังไม่จบ)"] },
+      "say": ["กฎทองมีข้อเดียว ถ้ามีเวลาในอดีตที่จบแล้ว ใช้ Past Simple", "ถ้าไม่บอกเวลา หรือช่วงเวลายังไม่จบ ใช้ Present Perfect", "คำถามที่ขึ้นต้นด้วย when ก็ใช้ Past Simple เพราะถามหาเวลาที่ชัดเจนค่ะ"] },
+    { "k": "timeline", "head": "for vs since",
+      "marks": [{ "label": "since 2023 (จุดเริ่ม)", "at": 20 }, { "label": "for 3 years (ระยะ)", "at": 20, "to": 60 }],
+      "say": ["for กับ since ใช้บอกว่าทำมานานแค่ไหนจนถึงตอนนี้", "since ตามด้วยจุดเริ่มต้น เช่น since 2023 since Monday", "for ตามด้วยระยะเวลา เช่น for three years for two hours"] },
+    { "k": "examples", "head": "ฟังเทียบ", "v": "strict",
+      "items": [["I **have lived** in Bangkok **for** five years.", "ยังอยู่จนถึงตอนนี้"], ["I **lived** in Chiang Mai **for** two years.", "เคยอยู่ ตอนนี้ไม่อยู่แล้ว"], ["She **has known** him **since** high school.", "รู้จักตั้งแต่ ม.ปลาย"], ["**When did** you **start** learning English?", "When → Past Simple"], ["I**'ve read** three books **this month**.", "เดือนนี้ยังไม่จบ"]],
+      "say": ["ฟังสองประโยคแรกให้ดี ใช้ for เหมือนกัน แต่ความหมายต่างกันมาก ประโยคแรกยังอยู่ ประโยคที่สองย้ายออกไปแล้วค่ะ"] },
+    { "k": "dialogue", "head": "สัมภาษณ์งานพาร์ตไทม์",
+      "cast": [{ "name": "Manager", "v": "george" }, { "name": "Pete", "v": "will" }],
+      "turns": [[0, "Have you ever worked in a café?", "เคยทำงานคาเฟ่ไหม"], [1, "Yes, I have. I worked at a coffee shop last summer.", "เคยครับ ทำร้านกาแฟเมื่อหน้าร้อนที่แล้ว"], [0, "How long did you work there?", "ทำนานแค่ไหน"], [1, "For three months. And I've worked at a bookstore since January.", "สามเดือนครับ และทำที่ร้านหนังสือตั้งแต่มกราคม"]],
+      "say": ["ฟังการสัมภาษณ์งาน สังเกตว่าเปิดด้วย Present Perfect แล้วถามต่อรายละเอียดด้วย Past Simple"] },
+    { "k": "fix", "head": "พลาดบ่อย",
+      "items": [["I have seen him yesterday.", "I **saw** him yesterday.", "yesterday = จบแล้ว"], ["I live here since 2020.", "I**'ve lived** here since 2020.", "since → present perfect"], ["I've studied English since three years.", "I've studied English **for** three years.", "ระยะเวลาใช้ for"], ["When have you arrived?", "When **did** you **arrive**?", "When → Past Simple"]],
+      "say": ["ข้อผิดอันดับหนึ่งคือ have seen คู่กับ yesterday", "ข้อสองคือใช้ present simple กับ since ซึ่งคนไทยพูดบ่อยมาก ต้องเป็น have lived ค่ะ"] },
+    { "k": "exam", "q": "Mr. Tanaka ___ for this company since 2019.", "o": ["works", "worked", "has worked", "is working"], "a": 2, "why": "since 2019 = จากอดีตถึงตอนนี้ → has worked",
+      "say": ["ข้อสอบ TOEIC แบบนี้ออกบ่อย เห็นคำว่า since 2019 ทันที", "ตอบ has worked ค่ะ"] },
+    { "k": "tip", "text": "หาคำบอกเวลาก่อน: **ago / last / in 2023 / When** → Past · **for / since / ever / yet / so far** → Perfect",
+      "say": ["เคล็ดลับในห้องสอบ วงคำบอกเวลาก่อนทุกครั้ง แล้วข้อนี้จะเหลือแค่การจับคู่ค่ะ"] }
+  ],
+  "quiz": [
+    { "q": "I ___ to Hua Hin two weeks ago.", "o": ["have gone", "went", "have been", "go"], "a": 1, "why": "two weeks ago → Past Simple" },
+    { "q": "She has been a teacher ___ 2018.", "o": ["for", "ago", "since", "from"], "a": 2, "why": "จุดเริ่ม 2018 → since" },
+    { "q": "We've known each other ___ ten years.", "o": ["for", "since", "ago", "during"], "a": 0, "why": "ระยะเวลา → for" },
+    { "q": "___ did you graduate from high school?", "o": ["How long", "Since when", "When", "How long ago since"], "a": 2, "why": "ถามเวลาที่จบแล้ว → When + did" },
+    { "q": "I ___ my homework yet.", "o": ["didn't finish", "don't finish", "not finished", "haven't finished"], "a": 3, "why": "yet → present perfect" },
+    { "q": "He ___ in London when he was a child.", "o": ["lived", "has lived", "lives", "have lived"], "a": 0, "why": "when he was a child = อดีตที่จบแล้ว" },
+    { "q": "So far this year, our team ___ five new members.", "o": ["hired", "hires", "has hired", "is hiring"], "a": 2, "why": "so far this year = ยังไม่จบ → has hired" },
+    { "q": "I ___ him since we were in grade 5.", "o": ["know", "knew", "am knowing", "have known"], "a": 3, "why": "since + จุดเริ่ม → have known" },
+    { "q": "\"How long ___ you lived here?\" \"For six months.\"", "o": ["did", "have", "do", "are"], "a": 1, "why": "ยังอยู่ถึงตอนนี้ → How long have you lived" },
+    { "q": "The meeting ___ at 9 a.m. this morning.", "o": ["started", "has started", "starts", "has start"], "a": 0, "why": "at 9 a.m. = เวลาชัดที่จบแล้ว → started" }
+  ],
+  "notes": [
+    { "h": "since + …", "items": ["since 2020 / since Monday / since 8 o'clock", "since I was a child / since I came to BU (+ Past Simple)"] },
+    { "h": "for + …", "items": ["for two hours / for three days / for ages / for a long time"] }
+  ]
+}

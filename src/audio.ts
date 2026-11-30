@@ -3,7 +3,8 @@
 export const HAS_SERVER = import.meta.env.DEV;
 export const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
 
-export type Voice = 'guide' | 'kind' | 'strict' | 'asian' | 'reader';
+/** guide/ake speak Thai; the rest are English voices (see VOICES in scripts/generate-audio.mjs). */
+export type Voice = 'guide' | 'ake' | 'kind' | 'strict' | 'asian' | 'reader' | 'will' | 'jess' | 'charlie' | 'lily' | 'george';
 
 /** djb2 hash — must match scripts/lib.mjs so the generator and the app agree on file names. */
 export function audioKey(voice: string, text: string, slow = false) {
@@ -18,6 +19,18 @@ const loadManifest = (): Promise<Record<string, string>> =>
   manifest ? Promise.resolve(manifest) : fetch(asset('audio/manifest.json')).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((m: Record<string, string>) => (manifest = m));
 loadManifest();
 
+// One shared element for every clip: iOS Safari lets an element play without a fresh tap only after a tap has started it once.
+const player = typeof Audio === 'undefined' ? null : new Audio();
+const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+let unlocked = false;
+export function unlockAudio() {
+  if (!player || unlocked) return;
+  unlocked = true;
+  player.src = SILENT;
+  player.play().catch(() => { unlocked = false; });
+}
+if (typeof window !== 'undefined') for (const ev of ['click', 'touchend']) addEventListener(ev, unlockAudio, { capture: true });
+
 let current: HTMLAudioElement | null = null;
 export function stopAll() {
   current?.pause(); current = null;
@@ -29,28 +42,36 @@ export async function hasFile(voice: Voice, text: string, slow = false) {
 }
 
 /** Speak text. Resolves when playback ends. */
-export async function speak(text: string, voice: Voice = 'reader', opts: { slow?: boolean; lang?: 'en' | 'th' } = {}): Promise<void> {
+type SpeakOpts = { slow?: boolean; lang?: 'en' | 'th'; rate?: number; onStart?: (seconds: number) => void };
+export async function speak(text: string, voice: Voice = 'reader', opts: SpeakOpts = {}): Promise<void> {
   stopAll();
   const m = await loadManifest();
   const file = m[audioKey(voice, text, opts.slow)] ?? (opts.slow ? m[audioKey(voice, text)] : undefined);
-  if (file) {
-    const a = new Audio(asset(`audio/${file}`));
-    if (opts.slow && !m[audioKey(voice, text, true)]) a.playbackRate = 0.75;
+  if (file && player) {
+    const a = player;
+    const rate = (opts.slow && !m[audioKey(voice, text, true)] ? 0.75 : 1) * (opts.rate ?? 1);
+    a.onended = a.onerror = null;
+    a.src = asset(`audio/${file}`);
+    a.defaultPlaybackRate = a.playbackRate = rate;
+    a.onloadedmetadata = () => { a.playbackRate = rate; opts.onStart?.(a.duration / rate); };
     current = a;
-    return new Promise((res) => { a.onended = () => res(); a.onerror = () => res(); a.play().catch(() => res()); });
+    // if the browser still blocks playback, wait about as long as the line would take so scenes don't race ahead
+    return new Promise((res) => { a.onended = () => res(); a.onerror = () => res(); a.play().catch(() => setTimeout(res, 1000 + text.length * 80)); });
   }
   return webSpeak(text, voice, opts);
 }
 
-function webSpeak(text: string, voice: Voice, opts: { slow?: boolean; lang?: 'en' | 'th' }) {
+function webSpeak(text: string, voice: Voice, opts: SpeakOpts) {
   if (!('speechSynthesis' in window)) return Promise.resolve();
-  const lang = opts.lang ?? (voice === 'guide' ? 'th' : 'en');
+  const lang = opts.lang ?? (voice === 'guide' || voice === 'ake' ? 'th' : 'en');
   const u = new SpeechSynthesisUtterance(text);
-  const want = lang === 'th' ? 'th' : voice === 'strict' ? 'en-GB' : 'en-US';
+  const want = lang === 'th' ? 'th' : ['strict', 'reader', 'lily', 'george'].includes(voice) ? 'en-GB' : voice === 'charlie' ? 'en-AU' : 'en-US';
   const vs = speechSynthesis.getVoices();
   u.voice = vs.find((v) => v.lang.startsWith(want)) ?? vs.find((v) => v.lang.startsWith(lang)) ?? null;
   u.lang = u.voice?.lang ?? (lang === 'th' ? 'th-TH' : 'en-US');
-  u.rate = opts.slow ? 0.7 : 0.95;
+  u.rate = (opts.slow ? 0.7 : 0.95) * (opts.rate ?? 1);
+  const est = (lang === 'th' ? text.length / 13 : text.length / 14) / (opts.rate ?? 1);
+  u.onstart = () => opts.onStart?.(est);
   return new Promise<void>((res) => { u.onend = () => res(); u.onerror = () => res(); speechSynthesis.speak(u); setTimeout(res, 2000 + text.length * 140); });
 }
 

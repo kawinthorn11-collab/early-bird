@@ -1,0 +1,285 @@
+{
+ "id": "G24",
+ "week": 43,
+ "level": "B2",
+ "track": "grammar",
+ "title_th": "เน้นให้มีพลัง: Cleft sentences และ Inversion",
+ "title_en": "Emphasis: cleft sentences and inversion",
+ "goal_th": "เน้นข้อมูลด้วย What I need is… / It was … that… และใช้ inversion พื้นฐาน (Not only…, Rarely…, Never have I…) ในงานเขียนและการพูดระดับ B2",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "What I really need is...",
+   "sub": "เน้นประโยคแบบเจ้าของภาษา",
+   "say": [
+    "สวัสดีค่ะ ตอนนี้เราเป็น B2 แล้ว มาเรียนเทคนิคเน้นประโยคที่ทำให้การพูดและเขียนมีพลัง และเป็นโครงสร้างที่ผู้สอบ IELTS มองหาเวลาให้คะแนนไวยากรณ์ระดับสูงค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Cleft: What…",
+   "rows": [
+    [
+     "ปกติ",
+     "I need more practice."
+    ],
+    [
+     "เน้น",
+     "What I need is + more practice."
+    ],
+    [
+     "เน้นการกระทำ",
+     "What I did was + (to) call the manager."
+    ]
+   ],
+   "say": [
+    "โครงสร้างแรกขึ้นต้นด้วย what ประโยคปกติ I need more practice",
+    "เน้นเป็น what I need is more practice สิ่งที่ฉันต้องการคือการฝึกมากขึ้น ฟังชัดและหนักแน่นกว่ามากค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Cleft: It is/was … that…",
+   "rows": [
+    [
+     "ปกติ",
+     "Pete broke the window."
+    ],
+    [
+     "เน้นคน",
+     "It was **Pete** who broke the window."
+    ],
+    [
+     "เน้นเวลา",
+     "It was **in 2020** that I started learning English."
+    ]
+   ],
+   "say": [
+    "โครงสร้างที่สอง it was ตามด้วยสิ่งที่อยากเน้น แล้ว that หรือ who",
+    "เช่น it was Pete who broke the window คนที่ทำแตกคือพีท ไม่ใช่คนอื่นค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ฟังแล้วพูดตาม",
+   "v": "kind",
+   "items": [
+    [
+     "**What** I love about Bangkok **is** the street food.",
+     "เน้นสิ่งที่ชอบ"
+    ],
+    [
+     "**What** surprised me **was** how friendly everyone was.",
+     "เน้นสิ่งที่แปลกใจ"
+    ],
+    [
+     "**It was** my teacher **who** encouraged me to apply.",
+     "เน้นคน"
+    ],
+    [
+     "**The reason why** I chose English **is that** I love films.",
+     "เน้นเหตุผล"
+    ]
+   ],
+   "say": [
+    "ฟังสี่ประโยคนี้ ใช้ใน IELTS Speaking ได้ทุกพาร์ต"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Inversion: สลับกริยาช่วยมาข้างหน้า",
+   "rows": [
+    [
+     "Not only",
+     "Not only **did he** pass, but he also got an A."
+    ],
+    [
+     "Never",
+     "Never **have I** seen such a beautiful view."
+    ],
+    [
+     "Rarely / Seldom",
+     "Rarely **do we** get snow in Thailand."
+    ],
+    [
+     "Only then",
+     "Only then **did I** realise my mistake."
+    ]
+   ],
+   "say": [
+    "inversion คือขึ้นต้นด้วยคำเชิงปฏิเสธหรือจำกัด แล้วสลับกริยาช่วยขึ้นมาก่อนประธานเหมือนคำถาม",
+    "เช่น not only did he pass never have I seen rarely do we get",
+    "ใช้ไม่บ่อย แต่ใช้หนึ่งครั้งในเรียงความจะเด่นมากค่ะ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "พลาดบ่อย",
+   "items": [
+    [
+     "Not only he passed, but…",
+     "Not only **did he pass**, but…",
+     "ต้องสลับ did + S"
+    ],
+    [
+     "What I need are more time.",
+     "What I need **is** more time.",
+     "What-clause ใช้ is"
+    ],
+    [
+     "Never I have seen…",
+     "Never **have I** seen…",
+     "กริยาช่วยก่อนประธาน"
+    ]
+   ],
+   "say": [
+    "ข้อพลาดหลักคือลืมสลับกริยาช่วย เพราะไม่ใช่ประโยคคำถาม แต่ต้องเรียงเหมือนคำถามค่ะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "Not only ___ the deadline, but they also stayed under budget.",
+   "o": [
+    "they met",
+    "did they meet",
+    "they did meet",
+    "met they"
+   ],
+   "a": 1,
+   "why": "Not only ขึ้นต้น → inversion: did + S + V1",
+   "say": [
+    "ข้อนี้ขึ้นต้นด้วย not only ต้องสลับกริยาช่วย",
+    "อดีตจึงใช้ did they meet ค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "อย่าใช้เยอะ: ในเรียงความ 1 ชิ้นใช้ **cleft 1 ครั้ง + inversion 1 ครั้ง** ก็พอ ใช้มากไปจะดูฝืน",
+   "say": [
+    "ข้อควรระวัง อย่าใช้เยอะเกินไป เรียงความหนึ่งชิ้นใช้ cleft หนึ่งครั้ง inversion หนึ่งครั้งก็พอ เป็นธรรมชาติที่สุดค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "\"I need a holiday.\" → What I need ___ a holiday.",
+   "o": [
+    "are",
+    "was being",
+    "be",
+    "is"
+   ],
+   "a": 3,
+   "why": "What-clause + is"
+  },
+  {
+   "q": "It was my sister ___ told me the news.",
+   "o": [
+    "who",
+    "which",
+    "what",
+    "where"
+   ],
+   "a": 0,
+   "why": "เน้นคน → who/that"
+  },
+  {
+   "q": "Never ___ such a delicious meal.",
+   "o": [
+    "I have eaten",
+    "have I eaten",
+    "I ate",
+    "ate I"
+   ],
+   "a": 1,
+   "why": "Never + have + S + V3"
+  },
+  {
+   "q": "Rarely ___ late for class.",
+   "o": [
+    "she is",
+    "she was being",
+    "is she",
+    "does she is"
+   ],
+   "a": 2,
+   "why": "Rarely + be + S"
+  },
+  {
+   "q": "Not only ___ English, but she also speaks Chinese.",
+   "o": [
+    "she speaks",
+    "speaks she",
+    "she does speak",
+    "does she speak"
+   ],
+   "a": 3,
+   "why": "Not only + does + S + V1"
+  },
+  {
+   "q": "What surprised me ___ the price.",
+   "o": [
+    "was",
+    "were",
+    "is being",
+    "have been"
+   ],
+   "a": 0,
+   "why": "อดีต → was"
+  },
+  {
+   "q": "It was in 2019 ___ we first met.",
+   "o": [
+    "when it",
+    "that",
+    "which",
+    "who"
+   ],
+   "a": 1,
+   "why": "It was + เวลา + that"
+  },
+  {
+   "q": "Only after the meeting ___ the problem.",
+   "o": [
+    "I understood",
+    "I did understand",
+    "did I understand",
+    "understood I"
+   ],
+   "a": 2,
+   "why": "Only after … + inversion"
+  },
+  {
+   "q": "\"The reason why I left ___ that the pay was low.\"",
+   "o": [
+    "is because of",
+    "were",
+    "because",
+    "was"
+   ],
+   "a": 3,
+   "why": "The reason why … was that …"
+  },
+  {
+   "q": "Which sentence emphasises \"the food\"?",
+   "o": [
+    "What I love about Japan is the food.",
+    "I love the food in Japan.",
+    "The food I love Japan.",
+    "Japan loves food."
+   ],
+   "a": 0,
+   "why": "What-cleft เน้นส่วนท้าย"
+  }
+ ],
+ "notes": [
+  {
+   "h": "inversion อื่น ๆ",
+   "items": [
+    "Hardly had I sat down when the phone rang.",
+    "Under no circumstances should you share your password.",
+    "Should you need help, please call. (= If you need help)"
+   ]
+  }
+ ]
+}

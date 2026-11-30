@@ -1,0 +1,305 @@
+{
+ "id": "T05",
+ "week": 18,
+ "level": "B1",
+ "track": "talk",
+ "title_th": "แสดงความคิดเห็น เห็นด้วย ไม่เห็นด้วย อย่างสุภาพ",
+ "title_en": "Giving opinions, agreeing and disagreeing politely",
+ "goal_th": "เสนอความคิดเห็นพร้อมเหตุผล เห็นด้วยและไม่เห็นด้วยอย่างนุ่มนวล ใช้ได้ทั้งในห้องเรียนและ IELTS Speaking",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "In my opinion...",
+   "sub": "พูดความเห็น และเถียงแบบไม่ทะเลาะ",
+   "say": [
+    "สวัสดีค่ะ ในห้องเรียนเอกอังกฤษ อาจารย์จะถามความเห็นเราบ่อยมาก และในข้อสอบ IELTS Part 3 ก็ทั้งพาร์ตเลย วันนี้เราจะฝึกพูดความเห็นให้มีเหตุผล และไม่เห็นด้วยแบบไม่ทำให้ใครเสียหน้าค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "สูตรความเห็น O-R-E",
+   "rows": [
+    [
+     "Opinion",
+     "I think / In my opinion + ความเห็น"
+    ],
+    [
+     "Reason",
+     "because / The main reason is + เหตุผล"
+    ],
+    [
+     "Example",
+     "For example, + ตัวอย่างจริง"
+    ]
+   ],
+   "say": [
+    "สูตรพูดความเห็นให้ยาวและมีน้ำหนัก คือ O R E",
+    "บอกความเห็น ให้เหตุผล แล้วยกตัวอย่าง",
+    "แค่นี้คำตอบสั้น ๆ จะกลายเป็นคำตอบที่ยาวสามถึงสี่ประโยคทันทีค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ตัวอย่าง O-R-E",
+   "v": "lily",
+   "items": [
+    [
+     "In my opinion, students should have part-time jobs.",
+     "Opinion"
+    ],
+    [
+     "The main reason is that they learn to manage money.",
+     "Reason"
+    ],
+    [
+     "For example, my cousin saved enough to pay for a language course.",
+     "Example"
+    ]
+   ],
+   "say": [
+    "ฟังตัวอย่างคำตอบแบบ O R E ครบสามขั้น"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "เห็นด้วย",
+   "a": {
+    "title": "เห็นด้วยเต็มที่",
+    "items": [
+     "I completely agree.",
+     "Exactly!",
+     "That's a great point."
+    ]
+   },
+   "b": {
+    "title": "เห็นด้วยบางส่วน",
+    "items": [
+     "I agree up to a point, but…",
+     "That's true, but…",
+     "I see what you mean, however…"
+    ]
+   },
+   "say": [
+    "เวลาเห็นด้วยเต็มที่ พูดว่า I completely agree หรือ exactly",
+    "ถ้าเห็นด้วยแค่บางส่วน ใช้ that's true but หรือ I agree up to a point but ซึ่งฟังฉลาดและสุภาพมากค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "ไม่เห็นด้วยแบบนุ่ม",
+   "items": [
+    "**I'm not sure I agree.**",
+    "**I see your point, but** I think…",
+    "**I'm afraid I see it differently.**",
+    "หลีกเลี่ยง: ~~You're wrong.~~ ~~No!~~"
+   ],
+   "say": [
+    "การไม่เห็นด้วยในภาษาอังกฤษ มักเริ่มด้วยการยอมรับความเห็นอีกฝ่ายก่อน เช่น I see your point but",
+    "หรือ I'm afraid I see it differently",
+    "ห้ามพูดว่า you're wrong ตรง ๆ จะฟังก้าวร้าวมากค่ะ"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "ถกในห้องเรียน",
+   "cast": [
+    {
+     "name": "Teacher",
+     "v": "george"
+    },
+    {
+     "name": "Pete",
+     "v": "will"
+    },
+    {
+     "name": "Emma",
+     "v": "jess"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Should university classes be online?",
+     "เรียนออนไลน์ดีไหม"
+    ],
+    [
+     1,
+     "I think some classes should be online, because students can watch them again.",
+     "บางวิชาควรออนไลน์ เพราะดูซ้ำได้"
+    ],
+    [
+     2,
+     "That's true, but I think we learn more from talking face to face.",
+     "จริง แต่คิดว่าคุยกันต่อหน้าได้เรียนรู้มากกว่า"
+    ],
+    [
+     1,
+     "I see your point. Maybe a mix of both is the best answer.",
+     "เข้าใจ อาจผสมทั้งสองแบบดีที่สุด"
+    ],
+    [
+     2,
+     "Exactly! I completely agree.",
+     "ใช่เลย เห็นด้วยทุกอย่าง"
+    ]
+   ],
+   "say": [
+    "ฟังการถกเถียงในห้องเรียน สังเกตว่าไม่มีใครพูดว่าคุณผิดเลย"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "พลาดบ่อย",
+   "items": [
+    [
+     "I am agree.",
+     "I **agree**.",
+     "agree เป็นกริยาแท้"
+    ],
+    [
+     "In my opinion, I think…",
+     "**In my opinion**, … หรือ **I think** …",
+     "ใช้อันเดียวพอ ไม่ซ้ำ"
+    ],
+    [
+     "I'm not agree.",
+     "I **don't agree**. / I **disagree**.",
+     "ปฏิเสธใช้ don't"
+    ]
+   ],
+   "say": [
+    "I am agree เป็นข้อผิดยอดฮิตของคนไทยทุกระดับ เลิกใช้ตั้งแต่วันนี้นะคะ",
+    "และอย่าพูด in my opinion I think ซ้อนกัน เพราะความหมายซ้ำ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ฝึกตอบคำถามความเห็นวันละ 1 ข้อด้วย **O-R-E** จับเวลา 45 วินาที",
+   "say": [
+    "การบ้าน ตอบคำถามความเห็นวันละหนึ่งข้อ เช่น should students wear uniforms ใช้สูตร O R E ให้ได้สี่สิบห้าวินาทีค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "\"I ___ with you about this.\"",
+   "o": [
+    "am agree",
+    "am agreeing",
+    "agreeing",
+    "agree"
+   ],
+   "a": 3,
+   "why": "agree เป็นกริยาแท้ ไม่ใช้ am"
+  },
+  {
+   "q": "Which is the most polite way to disagree?",
+   "o": [
+    "You're wrong.",
+    "No way, that's stupid.",
+    "I see your point, but I think differently.",
+    "Stop talking."
+   ],
+   "a": 2,
+   "why": "ยอมรับก่อน แล้วค่อยแย้ง"
+  },
+  {
+   "q": "\"That's true, ___ it's also expensive.\"",
+   "o": [
+    "because",
+    "but",
+    "so",
+    "and so"
+   ],
+   "a": 1,
+   "why": "เห็นด้วยบางส่วนแล้วแย้ง → but"
+  },
+  {
+   "q": "Which phrase introduces an example?",
+   "o": [
+    "For example,",
+    "In my opinion,",
+    "However,",
+    "I agree."
+   ],
+   "a": 0,
+   "why": "For example ใช้ยกตัวอย่าง"
+  },
+  {
+   "q": "\"I agree ___ a point.\"",
+   "o": [
+    "to",
+    "on",
+    "until",
+    "up to"
+   ],
+   "a": 3,
+   "why": "I agree up to a point = เห็นด้วยบางส่วน"
+  },
+  {
+   "q": "\"I don't think it's a good idea.\" means:",
+   "o": [
+    "I agree it's good.",
+    "I don't know.",
+    "I think it's not a good idea.",
+    "It's a great idea."
+   ],
+   "a": 2,
+   "why": "I don't think … = คิดว่าไม่…"
+  },
+  {
+   "q": "\"The main reason ___ that it saves time.\"",
+   "o": [
+    "are",
+    "is",
+    "be",
+    "being"
+   ],
+   "a": 1,
+   "why": "The main reason is that …"
+  },
+  {
+   "q": "Which sentence is correct?",
+   "o": [
+    "I don't agree with that.",
+    "I'm not agree with that.",
+    "I not agree that.",
+    "I doesn't agree."
+   ],
+   "a": 0,
+   "why": "ปฏิเสธ → I don't agree"
+  },
+  {
+   "q": "\"___! That's exactly what I was thinking.\"",
+   "o": [
+    "I'm afraid",
+    "Excuse",
+    "Maybe not",
+    "Exactly"
+   ],
+   "a": 3,
+   "why": "Exactly! = ใช่เลย"
+  },
+  {
+   "q": "\"I'm ___ I see it differently.\" (สุภาพ)",
+   "o": [
+    "sorry that",
+    "fear",
+    "afraid",
+    "worry"
+   ],
+   "a": 2,
+   "why": "I'm afraid … = เกรงว่า… (นุ่มลง)"
+  }
+ ],
+ "notes": [
+  {
+   "h": "เริ่มความเห็นหลายแบบ (กันซ้ำใน IELTS)",
+   "items": [
+    "I believe… / I'd say… / Personally, I feel…",
+    "From my point of view, … / As far as I'm concerned, …",
+    "It seems to me that…"
+   ]
+  }
+ ]
+}

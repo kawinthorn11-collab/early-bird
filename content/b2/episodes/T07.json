@@ -1,0 +1,317 @@
+{
+ "id": "T07",
+ "week": 33,
+ "level": "B1",
+ "track": "talk",
+ "title_th": "พรีเซนต์ และบรรยายกราฟ",
+ "title_en": "Presentations and describing graphs",
+ "goal_th": "เปิด เชื่อม และปิดการพรีเซนต์ได้ และบรรยายแนวโน้มในกราฟด้วยคำกริยา คำวิเศษณ์ และตัวเลขได้ถูกต้อง",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "As you can see...",
+   "sub": "พรีเซนต์ให้มั่นใจ และอธิบายกราฟให้ชัด",
+   "say": [
+    "สวัสดีค่ะ เอกอังกฤษต้องพรีเซนต์บ่อยมาก และการบรรยายกราฟคือหัวใจของ IELTS Writing Task 1 วันนี้เราจะเรียนทั้งสองอย่างในตอนเดียวค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "โครงการพรีเซนต์",
+   "rows": [
+    [
+     "เปิด",
+     "Today I'm going to talk about + หัวข้อ"
+    ],
+    [
+     "บอกโครง",
+     "First, … Then, … Finally, …"
+    ],
+    [
+     "เปลี่ยนหัวข้อ",
+     "Moving on to + หัวข้อถัดไป"
+    ],
+    [
+     "ชี้ภาพ",
+     "As you can see in this chart, …"
+    ],
+    [
+     "ปิด",
+     "To sum up, … Thank you. Any questions?"
+    ]
+   ],
+   "say": [
+    "การพรีเซนต์ที่ดีบอกผู้ฟังตลอดว่าเราอยู่ตรงไหน",
+    "เปิดด้วย today I'm going to talk about บอกโครงด้วย first then finally",
+    "เปลี่ยนหัวข้อด้วย moving on to ชี้ภาพด้วย as you can see และปิดด้วย to sum up ค่ะ"
+   ]
+  },
+  {
+   "k": "chart",
+   "head": "ยอดสมาชิกชมรมภาษาอังกฤษ (คน)",
+   "kind": "line",
+   "labels": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun"
+   ],
+   "series": [
+    {
+     "name": "สมาชิก",
+     "data": [
+      20,
+      35,
+      60,
+      55,
+      55,
+      90
+     ]
+    }
+   ],
+   "say": [
+    "ดูกราฟนี้ สมาชิกชมรมเพิ่มขึ้นอย่างรวดเร็วตั้งแต่มกราคมถึงมีนาคม",
+    "จากนั้นลดลงเล็กน้อยในเดือนเมษายน คงที่ในเดือนพฤษภาคม และพุ่งสูงสุดที่เก้าสิบคนในเดือนมิถุนายน"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "คำบรรยายแนวโน้ม",
+   "a": {
+    "title": "ขึ้น",
+    "items": [
+     "rise / increase / grow",
+     "**rocket / soar** (พุ่งแรง)",
+     "reach a peak of (สูงสุด)"
+    ]
+   },
+   "b": {
+    "title": "ลง / คงที่",
+    "items": [
+     "fall / decrease / decline / drop",
+     "**plummet** (ดิ่งแรง)",
+     "remain stable / level off (คงที่)"
+    ]
+   },
+   "say": [
+    "คำกริยาขาขึ้น rise increase grow ถ้าพุ่งแรงใช้ soar หรือ rocket",
+    "ขาลง fall decrease decline ถ้าดิ่งแรงใช้ plummet",
+    "และถ้าคงที่ใช้ remain stable หรือ level off ค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "บอกระดับ",
+   "rows": [
+    [
+     "มาก/เร็ว",
+     "sharply / dramatically / significantly"
+    ],
+    [
+     "ปานกลาง",
+     "steadily / gradually"
+    ],
+    [
+     "น้อย",
+     "slightly / marginally"
+    ],
+    [
+     "รูปคำนาม",
+     "a sharp rise / a slight fall + in + สิ่งที่วัด"
+    ]
+   ],
+   "say": [
+    "เติมคำวิเศษณ์บอกระดับ sharply dramatically คือมาก steadily gradually คือค่อย ๆ slightly คือเล็กน้อย",
+    "และเขียนเป็นรูปคำนามได้ด้วย เช่น there was a sharp rise in membership ค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "บรรยายกราฟข้างบน",
+   "v": "lily",
+   "items": [
+    [
+     "Membership **rose sharply** from 20 to 60 between January and March.",
+     "from … to … between …"
+    ],
+    [
+     "It then **fell slightly** to 55 in April.",
+     "fell slightly"
+    ],
+    [
+     "The number **remained stable** in May.",
+     "คงที่"
+    ],
+    [
+     "Finally, it **reached a peak of** 90 in June.",
+     "จุดสูงสุด"
+    ]
+   ],
+   "say": [
+    "ฟังการบรรยายกราฟครบทุกช่วง ใช้โครงนี้ใน IELTS Task 1 ได้เลยค่ะ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "พลาดบ่อย",
+   "items": [
+    [
+     "The number was increased.",
+     "The number **increased**.",
+     "increase ไม่ต้องเป็น passive"
+    ],
+    [
+     "It rose sharp.",
+     "It rose **sharply**.",
+     "ขยายกริยาใช้ adverb"
+    ],
+    [
+     "There was a sharply rise.",
+     "There was a **sharp** rise.",
+     "ขยายนามใช้ adjective"
+    ],
+    [
+     "It rose to 20 percents.",
+     "It rose **to 20 percent**.",
+     "percent ไม่เติม s"
+    ]
+   ],
+   "say": [
+    "ข้อแรก increased ไม่ต้องใช้ was นำหน้า เพราะตัวเลขเพิ่มขึ้นเอง",
+    "และระวัง rose sharply ใช้ adverb แต่ a sharp rise ใช้ adjective ค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ทุกกราฟต้องมี **overview**: ภาพรวม 1–2 ประโยค เช่น *Overall, membership increased over the period.*",
+   "say": [
+    "เคล็ดลับสำคัญที่สุดของ IELTS Task 1 ต้องมี overview คือสรุปภาพรวมหนึ่งถึงสองประโยค ถ้าไม่มี คะแนนด้าน task achievement จะถูกจำกัดทันทีค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which phrase opens a presentation?",
+   "o": [
+    "To sum up,",
+    "Moving on to…",
+    "Any questions?",
+    "Today I'm going to talk about…"
+   ],
+   "a": 3,
+   "why": "เปิดหัวข้อ"
+  },
+  {
+   "q": "\"___ the next point, let's look at costs.\"",
+   "o": [
+    "Moving on to",
+    "In conclusion",
+    "First of all",
+    "As a result"
+   ],
+   "a": 0,
+   "why": "เปลี่ยนหัวข้อ → Moving on to"
+  },
+  {
+   "q": "Sales ___ sharply in 2025.",
+   "o": [
+    "were risen",
+    "rose",
+    "rised",
+    "was rose"
+   ],
+   "a": 1,
+   "why": "rise → rose (ไม่ใช้ passive)"
+  },
+  {
+   "q": "There was a ___ increase in prices.",
+   "o": [
+    "slightly",
+    "slightness",
+    "slight",
+    "slighted"
+   ],
+   "a": 2,
+   "why": "ขยายนาม → adjective"
+  },
+  {
+   "q": "The number of visitors ___ stable at 500.",
+   "o": [
+    "peaked",
+    "rose",
+    "dropped",
+    "remained"
+   ],
+   "a": 3,
+   "why": "remain stable = คงที่"
+  },
+  {
+   "q": "Profits fell ___ from $50,000 to $10,000.",
+   "o": [
+    "dramatically",
+    "slightly",
+    "steady",
+    "a little"
+   ],
+   "a": 0,
+   "why": "ลดลงมาก → dramatically"
+  },
+  {
+   "q": "\"It reached a ___ of 90 in June.\"",
+   "o": [
+    "top high",
+    "peak",
+    "rise",
+    "level"
+   ],
+   "a": 1,
+   "why": "reach a peak of = แตะจุดสูงสุด"
+  },
+  {
+   "q": "Which word means \"to fall very quickly\"?",
+   "o": [
+    "soar",
+    "level off",
+    "plummet",
+    "grow"
+   ],
+   "a": 2,
+   "why": "plummet = ดิ่งลงฮวบ"
+  },
+  {
+   "q": "Usage grew ___ 40% ___ 55%.",
+   "o": [
+    "in / at",
+    "at / on",
+    "by / of",
+    "from / to"
+   ],
+   "a": 3,
+   "why": "from … to …"
+  },
+  {
+   "q": "The best sentence to start an overview is:",
+   "o": [
+    "Overall, the number of users increased over the period.",
+    "In January it was 20.",
+    "I think the graph is nice.",
+    "The graph has many lines."
+   ],
+   "a": 0,
+   "why": "overview = ภาพรวมทั้งช่วงเวลา"
+  }
+ ],
+ "notes": [
+  {
+   "h": "บุพบทกับตัวเลข",
+   "items": [
+    "rose **by** 10% (เพิ่มขึ้น 10%)",
+    "rose **to** 60 (ขึ้นไปถึง 60)",
+    "**from** 20 **to** 60, **between** January **and** March",
+    "a rise **of** 10% / a rise **in** sales"
+   ]
+  }
+ ]
+}

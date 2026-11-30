@@ -1,0 +1,47 @@
+{
+  "id": "T02", "week": 6, "level": "A2", "track": "talk",
+  "title_th": "ขอความช่วยเหลือแบบสุภาพ และถามทาง",
+  "title_en": "Polite requests and asking for directions",
+  "goal_th": "ขอร้องและขอความช่วยเหลืออย่างสุภาพ ถามทางและเข้าใจคำบอกทางในมหาวิทยาลัยได้",
+  "scenes": [
+    { "k": "title", "big": "Could you help me?", "sub": "ขอแบบสุภาพ และถามทางในมหาลัย",
+      "say": ["สวัสดีค่ะ คนไทยสุภาพมากในภาษาไทย แต่พอพูดภาษาอังกฤษ บางทีฟังห้วนโดยไม่ตั้งใจ วันนี้เราจะฝึกขอร้องให้ฟังสุภาพ และถามทางในมหาวิทยาลัยกันค่ะ"] },
+    { "k": "formula", "head": "บันไดความสุภาพ",
+      "rows": [["ห้วน", "Give me + ..."], ["ธรรมดา", "Can you + V1 ?"], ["สุภาพ", "Could you + V1 ?"], ["สุภาพมาก", "Would you mind + V-ing ?"]],
+      "say": ["นี่คือบันไดความสุภาพ give me ฟังเหมือนสั่ง", "can you ใช้กับเพื่อนได้ could you สุภาพขึ้น ใช้กับอาจารย์หรือคนไม่รู้จัก", "would you mind สุภาพที่สุด แต่ตามด้วยกริยาเติม ing นะคะ"] },
+    { "k": "examples", "head": "ขอแบบสุภาพ", "v": "lily",
+      "items": [["Could you say that again, please?", "พูดอีกครั้งได้ไหมคะ"], ["Would you mind speaking a bit slower?", "รบกวนพูดช้าลงหน่อยได้ไหม"], ["Could I borrow your charger?", "ขอยืมที่ชาร์จได้ไหม"], ["Is it okay if I sit here?", "นั่งตรงนี้ได้ไหม"]],
+      "say": ["ฟังสี่ประโยคที่ใช้ได้ทุกวันในห้องเรียน"] },
+    { "k": "compare", "head": "ตอบ Would you mind ให้ถูก",
+      "a": { "title": "ยินดี (ไม่ว่าอะไร)", "items": ["**No, not at all.**", "No problem.", "Of course not."] },
+      "b": { "title": "ไม่สะดวก", "items": ["Actually, I'm sorry, ...", "I'd rather you didn't."] },
+      "say": ["ระวัง would you mind แปลตรงตัวว่า คุณจะรังเกียจไหม", "ถ้ายินดีช่วยต้องตอบว่า no not at all ไม่ใช่ yes เพราะ yes แปลว่ารังเกียจค่ะ"] },
+    { "k": "dialogue", "head": "ถามทางในมหาวิทยาลัย",
+      "cast": [{ "name": "Pete", "v": "will" }, { "name": "Staff", "v": "lily" }],
+      "turns": [[0, "Excuse me. Could you tell me where the library is?", "ขอโทษครับ ห้องสมุดอยู่ไหนครับ"], [1, "Sure. Go straight along this path and turn left at the cafeteria.", "ได้ค่ะ เดินตรงไปตามทางนี้ เลี้ยวซ้ายที่โรงอาหาร"], [0, "Turn left at the cafeteria. Okay.", "เลี้ยวซ้ายที่โรงอาหาร โอเคครับ"], [1, "Then it's the second building on your right, next to the bank.", "แล้วเป็นตึกที่สองทางขวา ติดกับธนาคาร"], [0, "Thank you so much. Is it far?", "ขอบคุณมาก ไกลไหมครับ"], [1, "Not really. About five minutes on foot.", "ไม่ไกล เดินห้านาที"]],
+      "say": ["ฟังพีทถามทาง สังเกตว่าเขาพูดทวนคำบอกทาง เพื่อเช็กว่าเข้าใจถูก"] },
+    { "k": "points", "head": "คำบอกทางที่ต้องรู้",
+      "items": ["go straight / go along", "turn left / turn right **at** the …", "on your left / on your right", "next to, opposite, between A and B", "the second building on your right"],
+      "say": ["คำบอกทางที่ใช้บ่อย go straight turn left at", "on your left on your right", "next to ติดกับ opposite ตรงข้าม between ระหว่าง"] },
+    { "k": "fix", "head": "พลาดบ่อย",
+      "items": [["Where is library?", "Where is **the** library?", "สถานที่เฉพาะใส่ the"], ["Could you tell me where is the library?", "Could you tell me where **the library is**?", "คำถามซ้อน ประธานมาก่อน be"], ["Would you mind to help me?", "Would you mind **helping** me?", "mind + V-ing"]],
+      "say": ["จุดพลาดใหญ่คือคำถามซ้อน หลัง could you tell me ให้เรียงแบบประโยคบอกเล่า where the library is ไม่ใช่ where is the library", "และ would you mind ตามด้วย ing เสมอค่ะ"] },
+    { "k": "tip", "text": "ไม่เข้าใจไม่ต้องอาย ใช้ **Sorry, could you say that again?** หรือ **So I turn left at the cafeteria, right?**",
+      "say": ["ถ้าฟังไม่ทัน ไม่ต้องแกล้งเข้าใจ ขอให้พูดอีกครั้ง หรือทวนสิ่งที่ได้ยินแล้วถามว่า right คนฟังจะช่วยเราเต็มที่ค่ะ"] }
+  ],
+  "quiz": [
+    { "q": "Which request is the most polite?", "o": ["Give me your notes.", "I want your notes.", "Could you lend me your notes?", "Notes, please now."], "a": 2, "why": "Could you … สุภาพกว่าแบบอื่น" },
+    { "q": "Would you mind ___ the door?", "o": ["open", "to open", "opened", "opening"], "a": 3, "why": "mind + V-ing" },
+    { "q": "A: \"Would you mind if I sat here?\" B (ยินดี): \"___\"", "o": ["No, not at all.", "Yes, I mind it.", "Yes, please mind.", "I am mind."], "a": 0, "why": "ยินดีให้ทำ ตอบ No, not at all." },
+    { "q": "Could you tell me where ___?", "o": ["is the station", "the station is", "is station", "station is it"], "a": 1, "why": "คำถามซ้อน: where + S + be" },
+    { "q": "The bank is ___ the library and the gym.", "o": ["between", "next", "opposite of", "on"], "a": 0, "why": "between A and B" },
+    { "q": "Turn right ___ the traffic lights.", "o": ["in", "on", "at", "to"], "a": 2, "why": "turn right at + จุดบนทาง" },
+    { "q": "\"It's the second building ___ your left.\"", "o": ["in", "at", "on", "by"], "a": 2, "why": "on your left / on your right" },
+    { "q": "You didn't hear the directions. The best thing to say is:", "o": ["What?", "Sorry, could you say that again?", "Again.", "I don't hear you, speak again now."], "a": 1, "why": "ขอให้พูดซ้ำแบบสุภาพ" },
+    { "q": "\"___ I borrow your pen for a minute?\"", "o": ["Could", "Would", "Do", "Am"], "a": 0, "why": "ขออนุญาต: Could I / Can I + V1" },
+    { "q": "The café is ___ the bookstore. (อยู่ฝั่งตรงข้าม)", "o": ["next to", "behind", "between", "opposite"], "a": 3, "why": "opposite = ตรงข้าม" }
+  ],
+  "notes": [
+    { "h": "ประโยคช่วยชีวิตในห้องเรียน", "items": ["Could you spell that, please?", "What does ___ mean?", "How do you pronounce this word?", "Could you write it on the board?", "Sorry, I'm not sure I understand."] }
+  ]
+}

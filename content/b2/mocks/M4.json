@@ -1,0 +1,397 @@
+{
+ "id": "M4",
+ "week": 52,
+ "exam": "final",
+ "title_th": "ด่านสุดท้าย: สอบรวม B2 (TOEIC + IELTS)",
+ "minutes": 90,
+ "intro_th": "ข้อสอบรวมทั้งปี: แกรมมาร์ระดับ B1–B2, ฟังบทสนทนางานแบบ TOEIC, ฟังบรรยายแบบ IELTS, อ่านบทความวิชาการ, เรียงความ Task 2 และพูด Part 2 แต่งขึ้นใหม่ทั้งหมดเพื่อฝึก ได้ 75% ขึ้นไปในส่วนปรนัย + งานเขียนผ่านเช็กลิสต์เกือบครบ = พร้อมไปสอบจริง",
+ "sections": [
+  {
+   "title": "ส่วนที่ 1 · แกรมมาร์รวม B1–B2",
+   "how_th": "12 ข้อ ครอบคลุมทั้งปี ข้อไหนผิดให้ดูเลขสัปดาห์ในเฉลยแล้วกลับไปทบทวน",
+   "qs": [
+    {
+     "q": "I ___ here since I graduated.",
+     "o": [
+      "work",
+      "have been working",
+      "worked",
+      "am working"
+     ],
+     "a": 1,
+     "why": "since + ต่อเนื่อง (W30)"
+    },
+    {
+     "q": "By the time we arrived, the concert ___.",
+     "o": [
+      "started",
+      "has started",
+      "had started",
+      "starts"
+     ],
+     "a": 2,
+     "why": "อดีตซ้อนอดีต (W36)"
+    },
+    {
+     "q": "If I ___ more time, I would learn to play the piano.",
+     "o": [
+      "have",
+      "would have",
+      "will have",
+      "had"
+     ],
+     "a": 3,
+     "why": "If ประโยค 2 (W19)"
+    },
+    {
+     "q": "If she had left earlier, she ___ the train.",
+     "o": [
+      "wouldn't have missed",
+      "won't miss",
+      "wouldn't miss",
+      "didn't miss"
+     ],
+     "a": 0,
+     "why": "If ประโยค 3 (W34)"
+    },
+    {
+     "q": "The new library ___ next year.",
+     "o": [
+      "will build",
+      "will be built",
+      "is building",
+      "builds"
+     ],
+     "a": 1,
+     "why": "passive + will (W20)"
+    },
+    {
+     "q": "___ the high price, the tickets sold out in an hour.",
+     "o": [
+      "Although",
+      "Because",
+      "Despite",
+      "Unless"
+     ],
+     "a": 2,
+     "why": "despite + noun (W32)"
+    },
+    {
+     "q": "She told me ___ worry about the exam.",
+     "o": [
+      "don't",
+      "no",
+      "to not to",
+      "not to"
+     ],
+     "a": 3,
+     "why": "reported command (W24)"
+    },
+    {
+     "q": "He can't find his keys. He ___ them at the office.",
+     "o": [
+      "might have left",
+      "must leave",
+      "can't leave",
+      "should leaving"
+     ],
+     "a": 0,
+     "why": "เดาอดีต (W28)"
+    },
+    {
+     "q": "The professor ___ book we used is coming to Thailand.",
+     "o": [
+      "who",
+      "whose",
+      "which",
+      "whom"
+     ],
+     "a": 1,
+     "why": "whose + noun (W22)"
+    },
+    {
+     "q": "Not only ___ the exam, but she also got the highest score.",
+     "o": [
+      "she passed",
+      "she did pass",
+      "did she pass",
+      "passed she"
+     ],
+     "a": 2,
+     "why": "inversion (W43)"
+    },
+    {
+     "q": "I had my phone ___ last week.",
+     "o": [
+      "repair",
+      "to repair",
+      "repairing",
+      "repaired"
+     ],
+     "a": 3,
+     "why": "causative (W38)"
+    },
+    {
+     "q": "There has been a significant ___ in online shopping.",
+     "o": [
+      "growth",
+      "grow",
+      "grown",
+      "growing"
+     ],
+     "a": 0,
+     "why": "nominalisation (W41)"
+    }
+   ]
+  },
+  {
+   "title": "ส่วนที่ 2 · ฟังบทสนทนางาน (TOEIC Part 3)",
+   "how_th": "อ่านคำถาม 3 ข้อก่อน แล้วฟัง หา paraphrase",
+   "audio": [
+    [
+     "george",
+     "Hi Lisa, have you had a chance to look at the proposal from the design agency?"
+    ],
+    [
+     "lily",
+     "I have. Their ideas are great, but the price is about twenty percent higher than our budget."
+    ],
+    [
+     "george",
+     "Hmm. Do you think they'd be willing to negotiate?"
+    ],
+    [
+     "lily",
+     "Possibly. They mentioned they could reduce the cost if we sign a two-year contract instead of one."
+    ],
+    [
+     "george",
+     "That might work. Let's discuss it with the finance team tomorrow morning before we reply."
+    ],
+    [
+     "lily",
+     "Good idea. I'll send them a message to set up the meeting."
+    ]
+   ],
+   "qs": [
+    {
+     "q": "What are the speakers mainly discussing?",
+     "o": [
+      "Hiring a new designer",
+      "A proposal from an agency",
+      "A finance team party",
+      "Moving to a new office"
+     ],
+     "a": 1,
+     "why": "the proposal from the design agency"
+    },
+    {
+     "q": "What problem does the woman mention?",
+     "o": [
+      "The ideas are poor.",
+      "The cost is too high.",
+      "The deadline is too short.",
+      "The agency is closed."
+     ],
+     "a": 1,
+     "why": "price is about 20% higher than our budget"
+    },
+    {
+     "q": "What will the woman probably do next?",
+     "o": [
+      "Sign a contract",
+      "Arrange a meeting",
+      "Call the agency's manager",
+      "Reduce the budget"
+     ],
+     "a": 1,
+     "why": "I'll send them a message to set up the meeting (paraphrase: arrange)"
+    }
+   ]
+  },
+  {
+   "title": "ส่วนที่ 3 · ฟังบรรยาย (IELTS Part 4)",
+   "how_th": "ฟังการบรรยายสั้นเรื่องการนอนของวัยรุ่น แล้วตอบ 4 ข้อ",
+   "audio": [
+    [
+     "lily",
+     "Today I'd like to look at sleep patterns in teenagers. Research suggests that during adolescence, the body clock shifts, so teenagers naturally feel sleepy later in the evening."
+    ],
+    [
+     "lily",
+     "This means that early school start times can cause a significant lack of sleep. Studies in several countries found that when schools started just one hour later, students slept, on average, around forty-five minutes more."
+    ],
+    [
+     "lily",
+     "Interestingly, these students also showed better attendance and slightly higher test scores. However, later start times can create problems for parents' working hours and for school transport."
+    ],
+    [
+     "lily",
+     "So, while the benefits for students appear clear, any change needs careful planning."
+    ]
+   ],
+   "qs": [
+    {
+     "q": "According to the lecture, teenagers feel sleepy later because:",
+     "o": [
+      "they use phones at night",
+      "their body clock shifts",
+      "they drink coffee",
+      "school is too easy"
+     ],
+     "a": 1,
+     "why": "the body clock shifts"
+    },
+    {
+     "q": "When school started one hour later, students slept about ___ more.",
+     "o": [
+      "15 minutes",
+      "45 minutes",
+      "one hour",
+      "two hours"
+     ],
+     "a": 1,
+     "why": "around forty-five minutes more"
+    },
+    {
+     "q": "Which result is mentioned?",
+     "o": [
+      "Better attendance",
+      "More sports activities",
+      "Fewer teachers",
+      "Lower test scores"
+     ],
+     "a": 0,
+     "why": "better attendance and slightly higher test scores"
+    },
+    {
+     "q": "What is one problem of later start times?",
+     "o": [
+      "Students sleep too much",
+      "Problems with parents' work and transport",
+      "Teachers dislike it",
+      "It is illegal"
+     ],
+     "a": 1,
+     "why": "problems for parents' working hours and for school transport"
+    }
+   ]
+  },
+  {
+   "title": "ส่วนที่ 4 · อ่าน (IELTS Academic)",
+   "how_th": "อ่านบทความแล้วตอบ True / False / Not Given และปรนัย (เวลาแนะนำ 15 นาที)",
+   "passage": "**The Return of the Repair Café**\nIn many wealthy countries, broken household items such as toasters, lamps and clothing are often thrown away rather than fixed. Repairing them can cost almost as much as buying something new, and many people simply lack the skills to do it themselves.\nIn response, a movement known as the \"repair café\" has spread across Europe and beyond. These are free community events where volunteers with technical skills help visitors repair their own broken items. The first such café opened in Amsterdam in 2009, and today there are thousands of them worldwide.\nSupporters claim that repair cafés offer more than a way to save money. Because visitors are encouraged to take part in the repair, they learn practical skills and gain confidence. The events also bring together people of different ages, with retired engineers often teaching younger participants.\nThe environmental argument is equally important. Every item that is repaired is one less item sent to landfill, and fewer new products need to be manufactured. Critics, however, point out that repair cafés alone cannot solve the problem of waste. They argue that manufacturers must also design products that are easier to repair, and some governments have begun to introduce laws that require spare parts to be available for several years.\nWhatever their limits, repair cafés appear to reflect a growing desire among consumers to use things for longer.",
+   "qs": [
+    {
+     "q": "Repairing an item can sometimes cost nearly as much as replacing it.",
+     "o": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "a": 0,
+     "why": "can cost almost as much as buying something new"
+    },
+    {
+     "q": "The first repair café opened in Berlin.",
+     "o": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "a": 1,
+     "why": "opened in Amsterdam → ขัดแย้ง"
+    },
+    {
+     "q": "Volunteers at repair cafés are paid by local governments.",
+     "o": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "a": 2,
+     "why": "บอกแค่ volunteers ไม่ได้บอกเรื่องค่าตอบแทน"
+    },
+    {
+     "q": "Visitors are expected to watch but not take part in repairs.",
+     "o": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "a": 1,
+     "why": "visitors are encouraged to take part → ขัดแย้ง"
+    },
+    {
+     "q": "According to critics, what else is needed besides repair cafés?",
+     "o": [
+      "More volunteers",
+      "Products that are easier to repair",
+      "Cheaper new products",
+      "Bigger landfills"
+     ],
+     "a": 1,
+     "why": "manufacturers must also design products that are easier to repair"
+    },
+    {
+     "q": "What do some governments now require?",
+     "o": [
+      "Free repair cafés",
+      "Spare parts to be available for years",
+      "Taxes on toasters",
+      "Recycling of all clothing"
+     ],
+     "a": 1,
+     "why": "laws that require spare parts to be available for several years"
+    },
+    {
+     "q": "The writer's overall view is that repair cafés:",
+     "o": [
+      "are useless",
+      "show consumers want to use things longer",
+      "should replace all shops",
+      "are only for retired engineers"
+     ],
+     "a": 1,
+     "why": "reflect a growing desire among consumers to use things for longer"
+    }
+   ]
+  },
+  {
+   "title": "ส่วนที่ 5 · Writing Task 2",
+   "how_th": "40 นาที อย่างน้อย 250 คำ เขียนก่อน แล้วค่อยเปิดคำตอบตัวอย่าง",
+   "qs": [],
+   "task": {
+    "prompt": "Some people believe that schools should teach practical skills, such as cooking and managing money, rather than focusing only on academic subjects. To what extent do you agree or disagree?",
+    "model": "It is often argued that schools should place more emphasis on practical life skills, such as cooking and personal finance, instead of concentrating solely on academic subjects. I largely agree with this view, although I believe academic study should remain at the core of education.\nOne major reason to teach practical skills is that they prepare young people for independent adult life. Many school leavers move away from home without knowing how to budget or prepare a healthy meal, which can lead to debt or poor health. For instance, a short course in managing a monthly allowance could help university students avoid borrowing money they cannot repay. Such skills are therefore just as valuable as knowledge of history or chemistry.\nOn the other hand, academic subjects develop abilities that practical classes alone cannot provide. Mathematics and science train students to think logically, while literature encourages critical thinking and empathy. These skills are essential for higher education and for many careers. Removing or reducing them would arguably leave students less prepared for a competitive job market.\nIn my view, the most effective approach is to combine the two. Practical skills could be integrated into existing subjects; for example, maths lessons could include budgeting tasks, and science classes could explore nutrition. In this way, schools would not need to sacrifice academic standards.\nIn conclusion, while I agree that practical skills deserve a greater place in the curriculum, they should complement rather than replace academic learning.",
+    "check_th": [
+     "บทนำ paraphrase โจทย์ + บอกจุดยืนชัด (largely agree)",
+     "body 2–3 ย่อหน้า แต่ละย่อหน้ามี 1 ประเด็นหลัก + เหตุผล + ตัวอย่าง (PEEL)",
+     "ใช้ hedging เช่น arguably, could",
+     "คำเชื่อมหลากหลาย: On the other hand, therefore, In this way",
+     "ใช้ passive / relative clause / conditional อย่างน้อยอย่างละครั้ง",
+     "บทสรุปไม่เพิ่มประเด็นใหม่",
+     "ตรวจรายการข้อผิดส่วนตัว (-s, a/the, ประธาน–กริยา)",
+     "อย่างน้อย 250 คำ"
+    ]
+   }
+  },
+  {
+   "title": "ส่วนที่ 6 · Speaking Part 2",
+   "how_th": "เตรียม 1 นาที (จดคำสำคัญ) แล้วพูด 2 นาที อัดเสียงตัวเองไว้ฟังเทียบ",
+   "qs": [],
+   "task": {
+    "prompt": "Describe a skill you learned that you are proud of.\nYou should say:\nwhat the skill is\nhow you learned it\nhow long it took to learn\nand explain why you are proud of it.",
+    "model": "I'd like to talk about learning to speak English confidently, which is something I've been working on for the past year.\nWhen I started university, my English was around A2 level. I could read simple texts, but whenever someone spoke to me, I froze. So I decided to follow a structured course: every week I watched one lesson, did the exercises and, most importantly, practised speaking for ten minutes a day, even when nobody was listening.\nIt took about twelve months to see a real difference. What surprised me most was that the biggest improvement didn't come from grammar, but from not being afraid of making mistakes. Around the middle of the year, I joined the English Conversation Club, and that was when things really changed.\nThe reason I'm proud of it is that nobody forced me to do it. If I hadn't kept practising every day, I would never have reached this level. Now I can chat with exchange students, follow lectures in English and even give presentations. It's given me a lot more confidence, not only in English but in myself.",
+    "check_th": [
+     "ครบทุกหัวข้อย่อยในการ์ด (what, how, how long, why)",
+     "พูดได้ใกล้ 2 นาที ไม่เงียบเกิน 3 วินาที",
+     "ใช้กาลหลากหลาย: present perfect continuous, past, past perfect/3rd conditional",
+     "มี cleft sentence (What surprised me most was…)",
+     "ส่วน why ยาวและมีเหตุผล",
+     "ออกเสียงท้ายคำ -s -ed ชัด"
+    ]
+   }
+  }
+ ]
+}

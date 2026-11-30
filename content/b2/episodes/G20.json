@@ -1,0 +1,278 @@
+{
+ "id": "G20",
+ "week": 34,
+ "level": "B1",
+ "track": "grammar",
+ "title_th": "ถ้าตอนนั้น… และ ความเสียดาย (wish)",
+ "title_en": "Third conditional, wish and if only",
+ "goal_th": "พูดถึงอดีตที่ไม่ได้เกิดขึ้นด้วย If ประโยคที่ 3 และแสดงความเสียดายด้วย wish / if only ได้ทั้งปัจจุบันและอดีต",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "If I had known...",
+   "sub": "ย้อนอดีตที่เปลี่ยนไม่ได้",
+   "say": [
+    "สวัสดีค่ะ จบช่วง B1 ด้วยเรื่องที่ทุกคนเคยรู้สึก คือความเสียดาย ถ้าตอนนั้นรู้ก่อนก็คงดี ภาษาอังกฤษมีโครงสร้างเฉพาะสำหรับเรื่องนี้ค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "If ประโยคที่ 3",
+   "rows": [
+    [
+     "สูตร",
+     "If + had + V3 , would have + V3"
+    ],
+    [
+     "ความหมาย",
+     "อดีตที่ไม่ได้เกิดจริง"
+    ],
+    [
+     "ย่อ",
+     "I would have → I'd have / I would've"
+    ]
+   ],
+   "say": [
+    "If ประโยคที่สามใช้กับอดีตที่ไม่ได้เกิดจริง ฝั่ง if ใช้ had บวกช่องสาม ฝั่งผลใช้ would have บวกช่องสาม",
+    "เวลาพูดเร็วจะย่อเป็น I'd have หรือ would've ออกเสียงว่า วูดเดิฟ ค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ฟังแล้วพูดตาม",
+   "v": "strict",
+   "items": [
+    [
+     "If I **had studied** harder, I **would have passed**.",
+     "ความจริง: ไม่ได้อ่าน เลยไม่ผ่าน"
+    ],
+    [
+     "If we **had left** earlier, we **wouldn't have missed** the train.",
+     "ความจริง: ออกช้า ตกรถไฟ"
+    ],
+    [
+     "She **would have come** if you **had invited** her.",
+     "สลับฝั่งได้"
+    ],
+    [
+     "If I **hadn't taken** that job, I **wouldn't have met** my best friend.",
+     "ด้านบวกของอดีต"
+    ]
+   ],
+   "say": [
+    "ฟังสี่ประโยค สังเกตว่าทุกประโยคพูดถึงสิ่งที่ตรงข้ามกับความจริงในอดีต"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "wish: ปัจจุบัน vs อดีต",
+   "a": {
+    "title": "เสียดายตอนนี้: wish + past",
+    "items": [
+     "I **wish** I **had** more time. (ตอนนี้ไม่มี)",
+     "I **wish** I **were** taller.",
+     "I **wish** I **could** speak French."
+    ]
+   },
+   "b": {
+    "title": "เสียดายอดีต: wish + had + V3",
+    "items": [
+     "I **wish** I **had studied** harder. (ตอนนั้นไม่ได้อ่าน)",
+     "**If only** I **hadn't said** that!",
+     "If only = wish แต่ความรู้สึกแรงกว่า"
+    ]
+   },
+   "say": [
+    "wish ใช้แสดงความเสียดาย ถ้าเสียดายเรื่องตอนนี้ ถอยไปใช้ past เช่น I wish I had more time",
+    "ถ้าเสียดายเรื่องอดีต ถอยไปอีกขั้นเป็น had บวกช่องสาม",
+    "และ if only มีความหมายเดียวกันแต่อารมณ์แรงกว่าค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "สรุป If ทั้ง 4 แบบ",
+   "items": [
+    "**0:** If + present, present → ความจริงทั่วไป",
+    "**1:** If + present, will → เป็นไปได้จริง",
+    "**2:** If + past, would → สมมติตอนนี้/อนาคต",
+    "**3:** If + had V3, would have V3 → อดีตที่ไม่ได้เกิด"
+   ],
+   "say": [
+    "สรุป If ทั้งสี่แบบ แบบศูนย์ความจริง แบบหนึ่งเป็นไปได้ แบบสองสมมติตอนนี้ และแบบสามย้อนอดีต จดไว้ในชีทสรุปได้เลยค่ะ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "พลาดบ่อย",
+   "items": [
+    [
+     "If I would have known, I would have helped.",
+     "If I **had known**, I would have helped.",
+     "ฝั่ง if ไม่ใช้ would"
+    ],
+    [
+     "I wish I have a car.",
+     "I wish I **had** a car.",
+     "wish + past"
+    ],
+    [
+     "If I had went…",
+     "If I had **gone**…",
+     "had + V3"
+    ],
+    [
+     "I wish I studied harder last year.",
+     "I wish I **had studied** harder last year.",
+     "อดีตใช้ had + V3"
+    ]
+   ],
+   "say": [
+    "ข้อผิดอันดับหนึ่ง ใส่ would ในฝั่ง if ซึ่งแม้แต่เจ้าของภาษาบางคนพูด แต่ในข้อสอบผิดเสมอค่ะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "If the team ___ the instructions carefully, they would have avoided the error.",
+   "o": [
+    "read",
+    "had read",
+    "would read",
+    "have read"
+   ],
+   "a": 1,
+   "why": "ผลเป็น would have avoided → ฝั่ง if ใช้ had + V3",
+   "say": [
+    "ข้อนี้ดูฝั่งผลก่อน would have avoided เป็นแบบที่สาม",
+    "ฝั่ง if จึงเป็น had read ค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "IELTS Speaking Part 2–3 ใช้ได้เลย: *If I had known about this earlier, I would have…* แสดงไวยากรณ์ซับซ้อน",
+   "say": [
+    "ใน IELTS Speaking การใช้ประโยค if แบบที่สามหนึ่งครั้งตอนเล่าเรื่อง แสดงให้ผู้สอบเห็นว่าเราใช้โครงสร้างซับซ้อนได้ค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "If I ___ the alarm, I wouldn't have been late.",
+   "o": [
+    "heard",
+    "have heard",
+    "would hear",
+    "had heard"
+   ],
+   "a": 3,
+   "why": "แบบ 3 → had + V3"
+  },
+  {
+   "q": "If she had asked me, I ___ her.",
+   "o": [
+    "would have helped",
+    "will help",
+    "would help",
+    "had helped"
+   ],
+   "a": 0,
+   "why": "แบบ 3 → would have + V3"
+  },
+  {
+   "q": "I wish I ___ a bigger room. Mine is tiny.",
+   "o": [
+    "have",
+    "had",
+    "will have",
+    "had had"
+   ],
+   "a": 1,
+   "why": "เสียดายตอนนี้ → wish + past"
+  },
+  {
+   "q": "I wish I ___ to the party last night. Everyone said it was great.",
+   "o": [
+    "went",
+    "go",
+    "had gone",
+    "would go"
+   ],
+   "a": 2,
+   "why": "เสียดายอดีต → had + V3"
+  },
+  {
+   "q": "If only I ___ that! Now she's upset.",
+   "o": [
+    "didn't say",
+    "won't say",
+    "don't say",
+    "hadn't said"
+   ],
+   "a": 3,
+   "why": "เสียดายอดีต → hadn't said"
+  },
+  {
+   "q": "We would have won if our best player ___ injured.",
+   "o": [
+    "hadn't been",
+    "wasn't",
+    "isn't",
+    "wouldn't be"
+   ],
+   "a": 0,
+   "why": "แบบ 3 → hadn't been"
+  },
+  {
+   "q": "I wish I ___ swim. I'd love to go snorkeling.",
+   "o": [
+    "can",
+    "could",
+    "will",
+    "had"
+   ],
+   "a": 1,
+   "why": "wish + could (ความสามารถตอนนี้)"
+  },
+  {
+   "q": "If you ___ me earlier, I could have helped.",
+   "o": [
+    "told",
+    "have told",
+    "had told",
+    "would tell"
+   ],
+   "a": 2,
+   "why": "แบบ 3 → had told"
+  },
+  {
+   "q": "\"I failed because I didn't study.\" = If I had studied, I ___.",
+   "o": [
+    "would pass",
+    "passed",
+    "will pass",
+    "would have passed"
+   ],
+   "a": 3,
+   "why": "แบบ 3"
+  },
+  {
+   "q": "I wish it ___ raining. I want to go out.",
+   "o": [
+    "would stop",
+    "stops",
+    "stopped had",
+    "has stopped"
+   ],
+   "a": 0,
+   "why": "wish + would = อยากให้สิ่งอื่นเปลี่ยน (รำคาญ)"
+  }
+ ],
+ "notes": [
+  {
+   "h": "Mixed conditional (B2)",
+   "items": [
+    "If I had taken the job (อดีต), I would be rich now (ปัจจุบัน).",
+    "If I were more organised (ปัจจุบัน), I wouldn't have missed the deadline (อดีต)."
+   ]
+  }
+ ]
+}

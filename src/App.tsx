@@ -1,7 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useStore, level } from './store';
 import { Home, DailyPage, PlanPage, CalendarPage, SettingsPage, useTheme } from './pages';
 import { AdvisorPage } from './AdvisorPage';
+// the A2→B2 course (~0.6 MB of lessons) loads only when one of its pages is opened
+const B2Page = lazy(() => import('./B2Page').then((m) => ({ default: m.B2Page })));
+const MockPage = lazy(() => import('./B2Page').then((m) => ({ default: m.MockPage })));
+const EpisodePage = lazy(() => import('./Episode').then((m) => ({ default: m.EpisodePage })));
 import { CoursePage, UnitPlayer } from './Course';
 import { LessonPlayer } from './Lesson';
 import { SpeakHub, Survival, Calm, VoiceProgress } from './Speak';
@@ -55,6 +59,7 @@ function XpChip({ xp }: { xp: number }) {
 
 const TABS: { path: string; label: string; match: string[] }[] = [
   { path: '', label: 'วันนี้', match: ['', 'run', 'daily'] },
+  { path: 'b2', label: 'A2→B2', match: ['b2', 'ep', 'mock'] },
   { path: 'plan', label: 'แผน 4 ปี', match: ['plan', 'course', 'lesson', 'advisor'] },
   { path: 'calendar', label: 'ปฏิทิน', match: ['calendar'] },
   { path: 'speak', label: 'ฝึกพูด', match: ['speak', 'interview', 'builder', 'survival', 'calm', 'voice-progress', 'videos', 'video', 'vocab'] },
@@ -74,6 +79,9 @@ export default function App() {
     case '': page = <Home />; break;
     case 'run': page = <QuickRun />; break;
     case 'daily': page = <DailyPage />; break;
+    case 'b2': page = <B2Page />; break;
+    case 'ep': page = <EpisodePage key={b} id={b} />; break;
+    case 'mock': page = <MockPage key={b} id={b} />; break;
     case 'plan': page = <PlanPage />; break;
     case 'advisor': page = <AdvisorPage />; break;
     case 'course': page = c ? <UnitPlayer key={c} code={b} unitId={c} /> : <CoursePage key={b} code={b} />; break;
@@ -107,7 +115,7 @@ export default function App() {
           <XpChip xp={p.xp} />
         </div>
       </header>
-      <main className="wrap">{page}</main>
+      <main className="wrap"><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></main>
       <footer className="foot">
         <Disclaimer />
         <p>เตรียมตัวจากรายละเอียดหลักสูตร สาขาวิชาภาษาอังกฤษ (V.67.3), Year Plan 2570 และปฏิทินการศึกษา 2570 ที่มหาวิทยาลัยเผยแพร่ เนื้อหาจริงในห้องขึ้นกับอาจารย์ผู้สอน วันที่อาจเปลี่ยนตามประกาศของมหาวิทยาลัย</p>

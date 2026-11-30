@@ -1,0 +1,275 @@
+{
+ "id": "V02",
+ "week": 51,
+ "level": "B2",
+ "track": "vocab",
+ "title_th": "ทักษะ Paraphrase: กุญแจของทั้ง TOEIC และ IELTS",
+ "title_en": "Paraphrasing: synonyms, word forms and structure changes",
+ "goal_th": "พูดและเขียนใหม่ด้วยคำของตัวเองได้ 3 วิธี (คำพ้อง, เปลี่ยนชนิดคำ, เปลี่ยนโครงสร้าง) และจับ paraphrase ในข้อสอบฟังและอ่านได้",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Say it another way",
+   "sub": "ทักษะเดียวที่ใช้ได้ทุกพาร์ต",
+   "say": [
+    "สวัสดีค่ะ สัปดาห์รองสุดท้ายแล้ว ทักษะที่สำคัญที่สุดที่เชื่อมทุกอย่างทั้งปีเข้าด้วยกันคือ paraphrase การพูดสิ่งเดิมด้วยคำใหม่ ใช้ทั้งการฟัง การอ่าน การเขียนบทนำ และตอนนึกคำไม่ออกตอนพูดค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "3 วิธี paraphrase",
+   "rows": [
+    [
+     "1. คำพ้อง",
+     "important → significant, buy → purchase"
+    ],
+    [
+     "2. เปลี่ยนชนิดคำ",
+     "rise (v) → a rise (n), rapid → rapidly"
+    ],
+    [
+     "3. เปลี่ยนโครงสร้าง",
+     "active ↔ passive, clause ↔ noun phrase"
+    ]
+   ],
+   "say": [
+    "paraphrase มีสามวิธี ใช้คำพ้อง เปลี่ยนชนิดคำ และเปลี่ยนโครงสร้างประโยค",
+    "ผลลัพธ์ที่ดีที่สุดมักใช้หลายวิธีรวมกันในประโยคเดียวค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ประโยคเดียว เขียนได้หลายแบบ",
+   "v": "reader",
+   "items": [
+    [
+     "Original: The number of people who cycle to work has increased rapidly.",
+     "ต้นฉบับ"
+    ],
+    [
+     "Synonym: The number of people who commute by bike has grown quickly.",
+     "วิธี 1"
+    ],
+    [
+     "Word form: There has been a rapid increase in the number of cycling commuters.",
+     "วิธี 2"
+    ],
+    [
+     "Structure: Cycling to work has become far more popular.",
+     "วิธี 3"
+    ]
+   ],
+   "say": [
+    "ฟังประโยคต้นฉบับ แล้วฟังการเขียนใหม่ทั้งสามวิธี ประโยคสุดท้ายสั้นที่สุด แต่ความหมายยังครบค่ะ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "ระวัง: คำพ้องไม่ได้แทนกันได้เสมอ",
+   "a": {
+    "title": "แทนได้",
+    "items": [
+     "big problem → **major** problem",
+     "help → **assist**",
+     "show → **indicate** (ในกราฟ)"
+    ]
+   },
+   "b": {
+    "title": "ความหมาย/คู่คำเพี้ยน",
+    "items": [
+     "heavy traffic → ~~weighty~~ traffic",
+     "make a decision → ~~create~~ a decision",
+     "big brother → ~~large~~ brother"
+    ]
+   },
+   "say": [
+    "ระวังนะคะ คำพ้องจากพจนานุกรมไม่ได้แทนกันได้เสมอ heavy traffic เปลี่ยนเป็น weighty traffic ไม่ได้",
+    "ถ้าไม่แน่ใจ ใช้วิธีเปลี่ยนโครงสร้างแทน ปลอดภัยกว่าการเปลี่ยนคำค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "ใช้ในข้อสอบอย่างไร",
+   "items": [
+    "**TOEIC Part 3/4/7:** คำตอบที่ถูกมักเป็น paraphrase ของสิ่งที่ได้ยิน/อ่าน",
+    "**IELTS Reading:** โจทย์ T/F/NG ใช้คำต่างจากบทความเสมอ",
+    "**IELTS Writing:** บทนำต้อง paraphrase โจทย์",
+    "**IELTS Speaking:** นึกคำไม่ออก → อธิบายแทน"
+   ],
+   "say": [
+    "ใน TOEIC คำตอบที่ถูกมักเป็น paraphrase ใน IELTS Reading โจทย์ใช้คำต่างจากบทความ",
+    "ในงานเขียนบทนำต้อง paraphrase โจทย์ และตอนพูดถ้านึกคำไม่ออกก็อธิบายแทนได้ ทักษะเดียวใช้ได้ทั้งหมดค่ะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "Text: \"The museum is closed to visitors on Mondays.\" Which statement has the SAME meaning?",
+   "o": [
+    "Visitors cannot enter the museum on Mondays.",
+    "The museum opens only on Mondays.",
+    "Mondays are the busiest day.",
+    "Visitors close the museum."
+   ],
+   "a": 0,
+   "why": "closed to visitors = visitors cannot enter",
+   "say": [
+    "ข้อนี้หาประโยคที่ความหมายเหมือนกัน closed to visitors on Mondays",
+    "เท่ากับ visitors cannot enter on Mondays ค่ะ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "paraphrase ที่ล้มเหลว",
+   "items": [
+    [
+     "Original: Many people work from home.",
+     "→ ~~Many persons labour from house.~~",
+     "เปลี่ยนทุกคำจนเพี้ยน"
+    ],
+    [
+     "Better:",
+     "→ **Working remotely has become common.**",
+     "เปลี่ยนโครงสร้างแทน"
+    ],
+    [
+     "Original: Prices rose sharply.",
+     "→ **There was a sharp rise in prices.**",
+     "เปลี่ยนชนิดคำอย่างถูกต้อง"
+    ]
+   ],
+   "say": [
+    "อย่าเปลี่ยนทุกคำจนประโยคเพี้ยน เช่น many persons labour from house ฟังแปลกมาก",
+    "เปลี่ยนโครงสร้างอย่าง working remotely has become common ดีกว่ามากค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ฝึกวันละ 3 ประโยค: เอาประโยคจากข่าว เขียนใหม่ด้วย **3 วิธี** แล้วอ่านออกเสียง",
+   "say": [
+    "การบ้านสัปดาห์สุดท้ายก่อนสอบรวม เอาประโยคจากข่าววันละสามประโยค เขียนใหม่ด้วยสามวิธี แล้วอ่านออกเสียง สัปดาห์หน้าเจอข้อสอบรวมกันนะคะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which is a synonym paraphrase of \"buy a ticket\"?",
+   "o": [
+    "print a ticket at the station",
+    "sell a ticket",
+    "lose a ticket",
+    "purchase a ticket"
+   ],
+   "a": 3,
+   "why": "buy = purchase"
+  },
+  {
+   "q": "\"Sales increased dramatically.\" → \"There was a ___ increase in sales.\"",
+   "o": [
+    "dramatic",
+    "dramatically",
+    "drama",
+    "dramatize"
+   ],
+   "a": 0,
+   "why": "adverb → adjective (word form)"
+  },
+  {
+   "q": "\"The company launched a new app.\" → \"A new app ___ by the company.\"",
+   "o": [
+    "launched",
+    "was launched",
+    "has launch",
+    "launching"
+   ],
+   "a": 1,
+   "why": "active → passive"
+  },
+  {
+   "q": "Which is the BEST paraphrase of \"Many people work from home.\"?",
+   "o": [
+    "Many persons are labouring from their house.",
+    "People many home work.",
+    "Working remotely has become common.",
+    "Home works many people."
+   ],
+   "a": 2,
+   "why": "เปลี่ยนโครงสร้าง ความหมายครบ"
+  },
+  {
+   "q": "\"heavy traffic\" can be paraphrased as:",
+   "o": [
+    "weighty traffic",
+    "fat traffic",
+    "large traffic",
+    "congested roads"
+   ],
+   "a": 3,
+   "why": "congested roads = ถนนติดขัด"
+  },
+  {
+   "q": "You hear: \"The printer is out of ink.\" The correct option is likely:",
+   "o": [
+    "A machine needs supplies.",
+    "The printer is out.",
+    "Ink is cheaper than it was last year.",
+    "He printed a lot."
+   ],
+   "a": 0,
+   "why": "paraphrase: machine + supplies"
+  },
+  {
+   "q": "\"The meeting was postponed.\" means the meeting was:",
+   "o": [
+    "cancelled forever and never held again",
+    "moved to a later time",
+    "held early",
+    "very long"
+   ],
+   "a": 1,
+   "why": "postpone = เลื่อนออกไป"
+  },
+  {
+   "q": "\"It is essential to sleep well.\" → \"___ well is essential.\"",
+   "o": [
+    "Sleep",
+    "Slept",
+    "Sleeping",
+    "To sleeping"
+   ],
+   "a": 2,
+   "why": "V-ing เป็นประธาน"
+  },
+  {
+   "q": "In IELTS Writing, the introduction should:",
+   "o": [
+    "copy the question exactly, word for word",
+    "list numbers",
+    "skip the topic",
+    "paraphrase the question"
+   ],
+   "a": 3,
+   "why": "paraphrase โจทย์"
+  },
+  {
+   "q": "\"show\" in a graph description can be replaced by:",
+   "o": [
+    "illustrate",
+    "look at carefully",
+    "look",
+    "see"
+   ],
+   "a": 0,
+   "why": "show → illustrate"
+  }
+ ],
+ "notes": [
+  {
+   "h": "คู่ paraphrase ที่ใช้บ่อย",
+   "items": [
+    "children → young people · old people → the elderly",
+    "rich → wealthy · poor → low-income · job → employment",
+    "use → utilise / make use of · reduce → cut / lower · increase → rise / grow"
+   ]
+  }
+ ]
+}

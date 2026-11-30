@@ -1,0 +1,287 @@
+{
+ "id": "G21",
+ "week": 36,
+ "level": "B2",
+ "track": "grammar",
+ "title_th": "เล่าเรื่องแบบนักเขียน: Past Perfect และกาลเล่าเรื่อง",
+ "title_en": "Past Perfect and narrative tenses",
+ "goal_th": "ใช้ had + V3 บอกเหตุการณ์ที่เกิดก่อนอีกเหตุการณ์ในอดีต และผสม Past Simple, Past Continuous, Past Perfect เล่าเรื่องได้เป็นธรรมชาติ",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "By the time I arrived...",
+   "sub": "อดีตซ้อนอดีต",
+   "say": [
+    "สวัสดีค่ะ ยินดีต้อนรับสู่ช่วง B2 ช่วงสุดท้ายของคอร์ส เริ่มด้วย past perfect หรืออดีตซ้อนอดีต ซึ่งเป็นกาลที่ทำให้การเล่าเรื่องของเราฟังเหมือนนักเขียนจริง ๆ ค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "สูตร",
+   "rows": [
+    [
+     "บอกเล่า",
+     "S + had + V3"
+    ],
+    [
+     "ปฏิเสธ",
+     "S + hadn't + V3"
+    ],
+    [
+     "คำถาม",
+     "Had + S + V3 ?"
+    ]
+   ],
+   "say": [
+    "สูตรง่ายมาก had ตามด้วยกริยาช่องสาม ใช้ had กับทุกประธาน ไม่ต้องผันค่ะ"
+   ]
+  },
+  {
+   "k": "timeline",
+   "head": "สองเหตุการณ์ในอดีต",
+   "marks": [
+    {
+     "label": "หนังเริ่มแล้ว (had started)",
+     "at": 20
+    },
+    {
+     "label": "ฉันมาถึง (arrived)",
+     "at": 40
+    }
+   ],
+   "say": [
+    "ภาพคือมีสองเหตุการณ์ในอดีต เหตุการณ์ที่เกิดก่อนใช้ had บวกช่องสาม",
+    "เช่น when I arrived the movie had started ตอนฉันมาถึง หนังเริ่มไปแล้ว หนังเริ่มก่อน จึงใช้ had started ค่ะ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "ความหมายเปลี่ยน",
+   "a": {
+    "title": "Past Simple",
+    "items": [
+     "When I arrived, the movie **started**.",
+     "= มาถึงปุ๊บ หนังเริ่มปั๊บ (ทันเห็นตอนเริ่ม)"
+    ]
+   },
+   "b": {
+    "title": "Past Perfect",
+    "items": [
+     "When I arrived, the movie **had started**.",
+     "= หนังเริ่มไปก่อนแล้ว (พลาดตอนต้น)"
+    ]
+   },
+   "say": [
+    "สองประโยคนี้ต่างกันแค่ had แต่ความหมายต่างกันมาก",
+    "ซ้ายคือมาทันตอนหนังเริ่ม ขวาคือมาไม่ทัน หนังเริ่มไปแล้วค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "คำที่มากับ Past Perfect",
+   "v": "george",
+   "items": [
+    [
+     "**By the time** we got there, the shop **had closed**.",
+     "by the time = พอถึงตอนที่"
+    ],
+    [
+     "I **had** never **seen** snow **before** I went to Japan.",
+     "ประสบการณ์ก่อนจุดหนึ่งในอดีต"
+    ],
+    [
+     "**After** she **had finished** her essay, she went to bed.",
+     "after"
+    ],
+    [
+     "He was nervous because he **hadn't prepared**.",
+     "สาเหตุที่เกิดก่อน"
+    ]
+   ],
+   "say": [
+    "ฟังคำที่มักมากับ past perfect by the time before after และ because"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "กาลเล่าเรื่อง 3 ตัว",
+   "items": [
+    "**Past Continuous:** ฉากหลัง — It **was raining** and I **was walking** home.",
+    "**Past Simple:** เหตุการณ์หลัก — Suddenly, a man **stopped** me.",
+    "**Past Perfect:** ย้อนเรื่องก่อนหน้า — I realised I **had seen** him before."
+   ],
+   "say": [
+    "นักเขียนใช้สามกาลร่วมกัน past continuous ปูฉากหลัง past simple เดินเรื่อง และ past perfect ย้อนไปเรื่องที่เกิดก่อนหน้า",
+    "ใช้ครบสามกาลใน IELTS Speaking Part 2 คะแนนไวยากรณ์ขึ้นแน่นอนค่ะ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "พลาดบ่อย",
+   "items": [
+    [
+     "I had went to Japan before.",
+     "I **had gone** to Japan before.",
+     "had + V3"
+    ],
+    [
+     "When I arrived, she already left.",
+     "When I arrived, she **had already left**.",
+     "เกิดก่อน → had + V3"
+    ],
+    [
+     "I had eaten breakfast this morning.",
+     "I **ate** breakfast this morning.",
+     "เหตุการณ์เดียว ไม่ต้อง past perfect"
+    ]
+   ],
+   "say": [
+    "อย่าใช้ past perfect พร่ำเพรื่อ ถ้ามีเหตุการณ์เดียวหรือเล่าตามลำดับอยู่แล้ว ใช้ past simple ก็พอค่ะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "By the time the manager arrived, the meeting ___.",
+   "o": [
+    "already ended",
+    "had already ended",
+    "has already ended",
+    "was already end"
+   ],
+   "a": 1,
+   "why": "by the time + อดีต → เหตุการณ์ที่เกิดก่อนใช้ had + V3",
+   "say": [
+    "เห็น by the time กับเหตุการณ์ในอดีต",
+    "การประชุมจบก่อนผู้จัดการมาถึง จึงตอบ had already ended ค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "เล่าเรื่อง 2 นาที (IELTS Part 2) ให้มี **ฉากหลัง + เหตุการณ์ + ย้อนอดีต** อย่างละ 1 ประโยค",
+   "say": [
+    "การบ้าน เล่าเรื่องสองนาทีให้มีฉากหลัง เหตุการณ์หลัก และย้อนอดีตอย่างละหนึ่งประโยค อัดเสียงแล้วฟังทวนค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "When we got to the station, the train ___.",
+   "o": [
+    "left",
+    "leaves",
+    "has left",
+    "had left"
+   ],
+   "a": 3,
+   "why": "รถไฟออกก่อนเรามาถึง → had left"
+  },
+  {
+   "q": "I ___ never ___ sushi before I moved to Tokyo.",
+   "o": [
+    "had / eaten",
+    "have / eaten",
+    "did / eat",
+    "was / eating"
+   ],
+   "a": 0,
+   "why": "ประสบการณ์ก่อนจุดในอดีต → had eaten"
+  },
+  {
+   "q": "She was upset because she ___ her wallet.",
+   "o": [
+    "has lost",
+    "had lost",
+    "loses",
+    "was lose"
+   ],
+   "a": 1,
+   "why": "สาเหตุที่เกิดก่อน → had lost"
+  },
+  {
+   "q": "After he ___ dinner, he watched TV.",
+   "o": [
+    "has had",
+    "has",
+    "had had",
+    "having had to"
+   ],
+   "a": 2,
+   "why": "after + เหตุการณ์ก่อน → had had (had + V3 ของ have)"
+  },
+  {
+   "q": "It ___ heavily when I left the house.",
+   "o": [
+    "had rained",
+    "has rained",
+    "rains",
+    "was raining"
+   ],
+   "a": 3,
+   "why": "ฉากหลังที่กำลังเกิด → was raining"
+  },
+  {
+   "q": "By the time I finished, everyone ___ home.",
+   "o": [
+    "had gone",
+    "went",
+    "goes",
+    "has gone"
+   ],
+   "a": 0,
+   "why": "by the time → had gone"
+  },
+  {
+   "q": "I recognized her because we ___ at a conference.",
+   "o": [
+    "met",
+    "had met",
+    "have met",
+    "meet"
+   ],
+   "a": 1,
+   "why": "เจอกันก่อนจะจำได้ → had met"
+  },
+  {
+   "q": "Which sentence is correct?",
+   "o": [
+    "I had gone to the gym yesterday.",
+    "I had go to the gym yesterday.",
+    "I went to the gym yesterday.",
+    "I have went to the gym."
+   ],
+   "a": 2,
+   "why": "เหตุการณ์เดียว → past simple"
+  },
+  {
+   "q": "The house was quiet. The children ___ to bed.",
+   "o": [
+    "were go",
+    "go",
+    "have gone",
+    "had gone"
+   ],
+   "a": 3,
+   "why": "เด็กเข้านอนก่อนฉากที่บรรยาย → had gone"
+  },
+  {
+   "q": "He ___ the report before the deadline, so the boss was happy.",
+   "o": [
+    "had submitted",
+    "has submitted",
+    "submits",
+    "was submit"
+   ],
+   "a": 0,
+   "why": "ส่งก่อนจุดในอดีต → had submitted"
+  }
+ ],
+ "notes": [
+  {
+   "h": "Past Perfect Continuous (B2+)",
+   "items": [
+    "had been + V-ing = ทำต่อเนื่องมาก่อนจุดหนึ่งในอดีต",
+    "I was tired because I had been working all day."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,299 @@
+{
+ "id": "G19",
+ "week": 32,
+ "level": "B1",
+ "track": "grammar",
+ "title_th": "คำเชื่อม: ขัดแย้ง สาเหตุ ผลลัพธ์",
+ "title_en": "Linking words: although, despite, however, because of, therefore",
+ "goal_th": "ใช้คำเชื่อมแสดงความขัดแย้ง สาเหตุ และผลลัพธ์ได้ถูกโครงสร้าง (ตามด้วยประโยคหรือคำนาม) และใส่เครื่องหมายวรรคตอนถูก",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Although... Despite... However",
+   "sub": "คำเชื่อมที่ทำให้งานเขียนดูระดับ B2",
+   "say": [
+    "สวัสดีค่ะ คำเชื่อมคือสิ่งที่ทำให้งานเขียนอ่านลื่นและดูโตขึ้นทันที และเป็นเกณฑ์คะแนน coherence ใน IELTS Writing ด้วย แต่ต้องรู้ว่าแต่ละคำตามด้วยอะไร เพราะ TOEIC ชอบหลอกมากค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "ขัดแย้ง: ตามด้วยอะไร",
+   "rows": [
+    [
+     "+ ประโยค",
+     "although / even though / though + S + V"
+    ],
+    [
+     "+ คำนาม / V-ing",
+     "despite / in spite of + noun / V-ing"
+    ],
+    [
+     "เชื่อมสองประโยค",
+     "S + V. However, S + V."
+    ],
+    [
+     "กลางประโยค",
+     "S + V, but S + V."
+    ]
+   ],
+   "say": [
+    "กลุ่มขัดแย้ง although และ even though ตามด้วยประโยคที่มีประธานและกริยา",
+    "despite และ in spite of ตามด้วยคำนามหรือกริยาเติม ing",
+    "ส่วน however ใช้ขึ้นประโยคใหม่ ตามด้วยลูกน้ำค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ประโยคเดียว เขียนได้ 4 แบบ",
+   "v": "reader",
+   "items": [
+    [
+     "**Although** it was raining, we went out.",
+     "although + ประโยค"
+    ],
+    [
+     "**Despite** the rain, we went out.",
+     "despite + คำนาม"
+    ],
+    [
+     "**Despite** feeling tired, she kept working.",
+     "despite + V-ing"
+    ],
+    [
+     "It was raining. **However**, we went out.",
+     "However + ลูกน้ำ"
+    ]
+   ],
+   "say": [
+    "ฟังประโยคเดียวกันที่เขียนได้หลายแบบ ใน IELTS การสลับรูปแบบแบบนี้ช่วยเพิ่มคะแนนค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "สาเหตุ และผลลัพธ์",
+   "rows": [
+    [
+     "สาเหตุ + ประโยค",
+     "because / since / as + S + V"
+    ],
+    [
+     "สาเหตุ + คำนาม",
+     "because of / due to + noun"
+    ],
+    [
+     "ผลลัพธ์ (ประโยคใหม่)",
+     "Therefore, / As a result, + S + V"
+    ],
+    [
+     "ผลลัพธ์ (กลางประโยค)",
+     "S + V, so S + V."
+    ]
+   ],
+   "say": [
+    "กลุ่มสาเหตุ because ตามด้วยประโยค because of และ due to ตามด้วยคำนาม",
+    "กลุ่มผลลัพธ์ therefore และ as a result ขึ้นประโยคใหม่ ส่วน so ใช้กลางประโยคหลังลูกน้ำค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ฟังแล้วพูดตาม",
+   "v": "george",
+   "items": [
+    [
+     "The flight was cancelled **because of** the storm.",
+     "because of + noun"
+    ],
+    [
+     "The flight was cancelled **because** the weather was bad.",
+     "because + ประโยค"
+    ],
+    [
+     "Sales fell sharply. **As a result**, the company cut costs.",
+     "ผลลัพธ์"
+    ],
+    [
+     "I missed the bus, **so** I took a taxi.",
+     "so กลางประโยค"
+    ]
+   ],
+   "say": [
+    "ฟังคู่ because กับ because of ให้เห็นความต่าง แล้วพูดตามค่ะ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "พลาดบ่อย",
+   "items": [
+    [
+     "Despite it was late, he called.",
+     "**Although** it was late, he called.",
+     "despite + noun เท่านั้น"
+    ],
+    [
+     "Although it was expensive, but I bought it.",
+     "Although it was expensive, I bought it.",
+     "although กับ but ห้ามใช้คู่กัน"
+    ],
+    [
+     "Because of he was sick, he stayed home.",
+     "**Because** he was sick, … / **Because of** his illness, …",
+     "because of + noun"
+    ],
+    [
+     "I was tired, however I finished.",
+     "I was tired. **However,** I finished.",
+     "however ไม่เชื่อมสองประโยคด้วยลูกน้ำ"
+    ]
+   ],
+   "say": [
+    "ข้อผิดที่คนไทยเจอบ่อยมากคือ although คู่กับ but ในประโยคเดียว เพราะภาษาไทยพูดว่า แม้ว่า แต่ ภาษาอังกฤษใช้แค่อันเดียวค่ะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "___ the heavy traffic, all participants arrived on time.",
+   "o": [
+    "Although",
+    "Despite",
+    "Because",
+    "However"
+   ],
+   "a": 1,
+   "why": "ตามด้วยนามวลี the heavy traffic + ความหมายขัดแย้ง → Despite",
+   "say": [
+    "ข้อนี้หลังช่องว่างเป็นนามวลี the heavy traffic ตัด although กับ because ทิ้ง",
+    "ความหมายขัดแย้ง รถติดแต่มาทัน จึงตอบ despite ค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ดู **สิ่งที่ตามหลัง** ก่อนเสมอ: มีกริยาแท้ → although/because · เป็นคำนาม → despite/because of",
+   "say": [
+    "เคล็ดลับ ดูสิ่งที่ตามหลังช่องว่างก่อน ถ้ามีประธานกริยาเลือกกลุ่ม although because ถ้าเป็นคำนามเลือก despite because of ค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "___ he studied hard, he failed the test.",
+   "o": [
+    "Despite",
+    "However",
+    "Because of",
+    "Although"
+   ],
+   "a": 3,
+   "why": "ตามด้วยประโยค + ขัดแย้ง → Although"
+  },
+  {
+   "q": "The match was postponed ___ the rain.",
+   "o": [
+    "due to",
+    "although",
+    "because",
+    "so"
+   ],
+   "a": 0,
+   "why": "ตามด้วยคำนาม + สาเหตุ → due to"
+  },
+  {
+   "q": "She went to work ___ feeling sick.",
+   "o": [
+    "although",
+    "despite",
+    "because",
+    "so"
+   ],
+   "a": 1,
+   "why": "ตามด้วย V-ing + ขัดแย้ง → despite"
+  },
+  {
+   "q": "The price is high. ___, many people buy it.",
+   "o": [
+    "Because",
+    "Although",
+    "However",
+    "Despite"
+   ],
+   "a": 2,
+   "why": "ขึ้นประโยคใหม่ + ขัดแย้ง → However,"
+  },
+  {
+   "q": "I was hungry, ___ I made a sandwich.",
+   "o": [
+    "despite",
+    "because",
+    "although",
+    "so"
+   ],
+   "a": 3,
+   "why": "ผลลัพธ์กลางประโยค → so"
+  },
+  {
+   "q": "He was late ___ he missed the train.",
+   "o": [
+    "because",
+    "because of",
+    "despite",
+    "however"
+   ],
+   "a": 0,
+   "why": "ตามด้วยประโยค + สาเหตุ → because"
+  },
+  {
+   "q": "Sales increased by 20%. ___, the team received a bonus.",
+   "o": [
+    "Although",
+    "As a result",
+    "Despite",
+    "Because of"
+   ],
+   "a": 1,
+   "why": "ผลลัพธ์ขึ้นประโยคใหม่ → As a result,"
+  },
+  {
+   "q": "Which sentence is correct?",
+   "o": [
+    "Although it was cold, but we swam.",
+    "Despite it was cold, we swam.",
+    "Although it was cold, we swam.",
+    "Despite of the cold, we swam."
+   ],
+   "a": 2,
+   "why": "although ไม่คู่กับ but; despite ไม่มี of"
+  },
+  {
+   "q": "In spite ___ the delay, the project was successful.",
+   "o": [
+    "–",
+    "for",
+    "to",
+    "of"
+   ],
+   "a": 3,
+   "why": "in spite of"
+  },
+  {
+   "q": "___ the bad reviews, the movie was a big hit.",
+   "o": [
+    "Despite",
+    "Although",
+    "Even though",
+    "Because"
+   ],
+   "a": 0,
+   "why": "ตามด้วยนามวลี + ขัดแย้ง → Despite"
+  }
+ ],
+ "notes": [
+  {
+   "h": "คำเชื่อมเพิ่มเติม (IELTS)",
+   "items": [
+    "whereas / while (ในขณะที่ เปรียบเทียบสองฝั่ง)",
+    "nevertheless / nonetheless (ถึงอย่างนั้น)",
+    "consequently / thus (ดังนั้น ทางการ)",
+    "owing to (เนื่องจาก + noun)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,292 @@
+{
+ "id": "G12",
+ "week": 17,
+ "level": "B1",
+ "track": "grammar",
+ "title_th": "กำลังทำอยู่ในอดีต แล้วมีอะไรแทรก",
+ "title_en": "Past Continuous vs Past Simple: when & while",
+ "goal_th": "ใช้ Past Continuous กับเหตุการณ์ที่กำลังดำเนินในอดีต และใช้ when/while เชื่อมกับเหตุการณ์ที่แทรกเข้ามาได้",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "I was walking when...",
+   "sub": "ฉากหลัง กับ เหตุการณ์ที่แทรกเข้ามา",
+   "say": [
+    "สวัสดีค่ะ สัปดาห์นี้เราจะเล่าเรื่องแบบนักเขียนนิยาย คือมีฉากหลังที่กำลังเกิดอยู่ แล้วมีเหตุการณ์แทรกเข้ามา ทำให้เรื่องเล่ามีมิติขึ้นทันทีค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "สูตร Past Continuous",
+   "rows": [
+    [
+     "บอกเล่า",
+     "S + was/were + V-ing"
+    ],
+    [
+     "ปฏิเสธ",
+     "S + wasn't/weren't + V-ing"
+    ],
+    [
+     "คำถาม",
+     "Was/Were + S + V-ing ?"
+    ]
+   ],
+   "say": [
+    "สูตรคือ was หรือ were บวกกริยาเติม ing",
+    "I he she it ใช้ was ส่วน you we they ใช้ were ค่ะ"
+   ]
+  },
+  {
+   "k": "timeline",
+   "head": "ภาพในหัว",
+   "marks": [
+    {
+     "label": "I was cooking (ฉากหลังยาว)",
+     "at": 10,
+     "to": 45
+    },
+    {
+     "label": "the phone rang (แทรก)",
+     "at": 28
+    }
+   ],
+   "say": [
+    "นึกภาพแถบยาวคือ Past Continuous เหตุการณ์ที่กำลังทำอยู่",
+    "แล้วมีจุดสั้น ๆ มาแทรกตรงกลาง คือ Past Simple",
+    "เช่น I was cooking when the phone rang ฉันกำลังทำอาหาร ตอนนั้นโทรศัพท์ก็ดังขึ้น"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "when vs while",
+   "a": {
+    "title": "when + Past Simple",
+    "items": [
+     "I was sleeping **when** the alarm **went off**.",
+     "when ตามด้วยเหตุการณ์สั้นที่แทรก"
+    ]
+   },
+   "b": {
+    "title": "while + Past Continuous",
+    "items": [
+     "**While** I **was studying**, my phone rang.",
+     "while ตามด้วยเหตุการณ์ยาว",
+     "While A was …ing, B was …ing (สองอย่างพร้อมกัน)"
+    ]
+   },
+   "say": [
+    "when มักตามด้วยเหตุการณ์สั้นที่แทรกเข้ามา",
+    "while ตามด้วยเหตุการณ์ยาวที่กำลังดำเนินอยู่",
+    "และถ้าสองอย่างเกิดพร้อมกันยาว ๆ ใช้ continuous ทั้งคู่ได้ค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ฟังแล้วพูดตาม",
+   "v": "george",
+   "items": [
+    [
+     "I **was waiting** for the bus **when** it **started** to rain.",
+     "รอรถ → ฝนตกแทรก"
+    ],
+    [
+     "**While** we **were having** dinner, the lights **went** out.",
+     "กินข้าว → ไฟดับแทรก"
+    ],
+    [
+     "What **were** you **doing** at 8 last night?",
+     "ถามสิ่งที่กำลังทำ ณ เวลาหนึ่ง"
+    ],
+    [
+     "She **was talking** on the phone **while** he **was cooking**.",
+     "สองอย่างพร้อมกัน"
+    ]
+   ],
+   "say": [
+    "ฟังและพูดตาม สังเกตเสียง was กับ were ที่พูดเร็ว จะออกเสียงเบา ๆ เป็น วึส และ เวอะ ค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "ใช้ตั้งฉากเปิดเรื่อง",
+   "items": [
+    "**It was raining** and **people were hurrying** home.",
+    "**I was sitting** in the library. Suddenly, **someone tapped** my shoulder.",
+    "ฉากหลัง = continuous · ตัวเรื่อง = simple"
+   ],
+   "say": [
+    "นักเขียนใช้ past continuous ปูบรรยากาศตอนเปิดเรื่อง แล้วใช้ past simple เดินเรื่อง",
+    "ลองใช้ตอนเล่าเรื่องใน IELTS Speaking Part 2 จะได้คะแนนด้านไวยากรณ์ดีขึ้นค่ะ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "พลาดบ่อย",
+   "items": [
+    [
+     "I was knowing the answer.",
+     "I **knew** the answer.",
+     "know ไม่ใช้ continuous"
+    ],
+    [
+     "When I was arriving, they left.",
+     "When I **arrived**, they **had left** / were leaving.",
+     "การมาถึงเป็นจุด"
+    ],
+    [
+     "While I walked home, I saw an accident.",
+     "While I **was walking** home, I **saw** an accident.",
+     "while + ฉากยาว"
+    ]
+   ],
+   "say": [
+    "กริยาแสดงสภาวะอย่าง know want like ไม่ใช้ continuous ในอดีตเช่นกันค่ะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "Mr. Park ___ a report when the fire alarm sounded.",
+   "o": [
+    "writes",
+    "was writing",
+    "has written",
+    "is writing"
+   ],
+   "a": 1,
+   "why": "เหตุการณ์ที่กำลังทำ + when + เหตุการณ์แทรก → was writing",
+   "say": [
+    "ลองข้อสอบ มี when the fire alarm sounded เป็นเหตุการณ์แทรก",
+    "ช่องว่างจึงเป็นฉากหลังที่กำลังเกิด ตอบ was writing ค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "เล่าเรื่องให้มีมิติ: เปิดด้วย **ฉากหลัง (was/were + -ing)** แล้วใส่ **เหตุการณ์แทรก (V2)**",
+   "say": [
+    "การบ้านสัปดาห์นี้ เล่าเรื่องเมื่อวานโดยมีประโยค was ing when อย่างน้อยหนึ่งประโยคค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "I ___ TV when you called.",
+   "o": [
+    "watched",
+    "watch",
+    "am watching",
+    "was watching"
+   ],
+   "a": 3,
+   "why": "กำลังดูอยู่ + when แทรก → was watching"
+  },
+  {
+   "q": "While she was jogging, she ___ her old friend.",
+   "o": [
+    "was meeting",
+    "meets",
+    "met",
+    "has met"
+   ],
+   "a": 2,
+   "why": "เหตุการณ์สั้นที่แทรก → met"
+  },
+  {
+   "q": "What ___ you doing at 10 p.m. yesterday?",
+   "o": [
+    "was",
+    "were",
+    "did",
+    "are"
+   ],
+   "a": 1,
+   "why": "you → were + V-ing"
+  },
+  {
+   "q": "They ___ dinner when the guests arrived.",
+   "o": [
+    "were having",
+    "had having",
+    "have",
+    "are having"
+   ],
+   "a": 0,
+   "why": "ฉากหลัง → were having"
+  },
+  {
+   "q": "___ I was reading, my brother was playing games.",
+   "o": [
+    "When",
+    "Then",
+    "During",
+    "While"
+   ],
+   "a": 3,
+   "why": "สองอย่างยาวพร้อมกัน → While"
+  },
+  {
+   "q": "The phone rang ___ I was taking a shower.",
+   "o": [
+    "during",
+    "for",
+    "while",
+    "at"
+   ],
+   "a": 2,
+   "why": "while + ประโยค (during + นาม)"
+  },
+  {
+   "q": "It ___ heavily, so we stayed inside.",
+   "o": [
+    "rains",
+    "was raining",
+    "has rained",
+    "is raining"
+   ],
+   "a": 1,
+   "why": "บรรยายฉากอดีต → was raining"
+  },
+  {
+   "q": "I cut my finger while I ___ vegetables.",
+   "o": [
+    "was chopping",
+    "chopped",
+    "chop",
+    "am chopping"
+   ],
+   "a": 0,
+   "why": "while + ฉากยาว → was chopping"
+  },
+  {
+   "q": "I didn't hear you because I ___ to music.",
+   "o": [
+    "listened",
+    "have listened",
+    "listen",
+    "was listening"
+   ],
+   "a": 3,
+   "why": "กำลังฟังอยู่ตอนนั้น"
+  },
+  {
+   "q": "She ___ the answer, but she was too shy to say it.",
+   "o": [
+    "was knowing",
+    "knows",
+    "knew",
+    "was know"
+   ],
+   "a": 2,
+   "why": "know ไม่ใช้ continuous → knew"
+  }
+ ],
+ "notes": [
+  {
+   "h": "during vs while",
+   "items": [
+    "during + นาม: during the meeting, during the holiday",
+    "while + ประโยค: while I was in the meeting"
+   ]
+  }
+ ]
+}

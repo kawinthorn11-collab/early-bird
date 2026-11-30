@@ -1,0 +1,463 @@
+{
+ "id": "M2",
+ "week": 26,
+ "exam": "toeic",
+ "title_th": "ด่านวัดผล 2: TOEIC ฉบับย่อ",
+ "minutes": 35,
+ "intro_th": "ข้อสอบจำลองสไตล์ TOEIC Listening & Reading ฉบับย่อ 33 ข้อ (ของจริง 200 ข้อ) แต่งขึ้นใหม่ทั้งหมดเพื่อฝึก ไม่ใช่ข้อสอบจริงของ ETS ใช้วัดว่าครึ่งปีแรกพร้อมแค่ไหน เป้าหมายคือ 70% ขึ้นไป",
+ "sections": [
+  {
+   "title": "Part 2 · Question–Response",
+   "how_th": "ฟังคำถาม 6 ข้อ แล้วเลือกคำตอบที่เหมาะที่สุด (ข้อสอบจริงไม่พิมพ์ตัวเลือก ที่นี่พิมพ์ไว้ให้ฝึกก่อน)",
+   "audio": [
+    [
+     "will",
+     "Number one. When will the new printer be delivered?"
+    ],
+    [
+     "lily",
+     "Number two. Who's going to present the sales figures?"
+    ],
+    [
+     "charlie",
+     "Number three. Where can I find the spare keys?"
+    ],
+    [
+     "jess",
+     "Number four. Why was the meeting moved to Thursday?"
+    ],
+    [
+     "george",
+     "Number five. Would you like me to book a taxi for you?"
+    ],
+    [
+     "will",
+     "Number six. Haven't you finished the budget report yet?"
+    ]
+   ],
+   "qs": [
+    {
+     "q": "ข้อ 1 (ฟัง): When will the new printer…?",
+     "o": [
+      "At the print shop.",
+      "It prints in color.",
+      "Sometime next week."
+     ],
+     "a": 2,
+     "why": "When → เวลา"
+    },
+    {
+     "q": "ข้อ 2 (ฟัง): Who's going to present…?",
+     "o": [
+      "I think Mr. Davis is.",
+      "The figures look good.",
+      "In the main hall."
+     ],
+     "a": 0,
+     "why": "Who → คน"
+    },
+    {
+     "q": "ข้อ 3 (ฟัง): Where can I find the spare keys?",
+     "o": [
+      "I'll find out later.",
+      "In the top drawer.",
+      "Yes, they're spare."
+     ],
+     "a": 1,
+     "why": "Where → สถานที่ (find ซ้ำเป็นกับดัก)"
+    },
+    {
+     "q": "ข้อ 4 (ฟัง): Why was the meeting moved…?",
+     "o": [
+      "It moved quickly.",
+      "On Thursday at ten.",
+      "Because the manager is traveling."
+     ],
+     "a": 2,
+     "why": "Why → เหตุผล"
+    },
+    {
+     "q": "ข้อ 5 (ฟัง): Would you like me to book a taxi…?",
+     "o": [
+      "Thanks, that would be great.",
+      "It's a good book.",
+      "The taxi was yellow."
+     ],
+     "a": 0,
+     "why": "ข้อเสนอ → ตอบรับ"
+    },
+    {
+     "q": "ข้อ 6 (ฟัง): Haven't you finished the budget report yet?",
+     "o": [
+      "The budget is small.",
+      "I need one more hour.",
+      "I'll report it."
+     ],
+     "a": 1,
+     "why": "ตอบอ้อมแต่ตรงประเด็น (ยังไม่เสร็จ)"
+    }
+   ]
+  },
+  {
+   "title": "Part 3 · Conversation",
+   "how_th": "อ่านคำถาม 3 ข้อก่อน แล้วฟังบทสนทนาในออฟฟิศ",
+   "audio": [
+    [
+     "jess",
+     "Hi, Daniel. Do you have a minute? I'm calling about the training workshop on Friday."
+    ],
+    [
+     "george",
+     "Sure. Is there a problem with the room?"
+    ],
+    [
+     "jess",
+     "Yes. The conference room on the fifth floor is being repainted, so we can't use it."
+    ],
+    [
+     "george",
+     "I see. What about the meeting room next to the cafeteria? It holds about thirty people."
+    ],
+    [
+     "jess",
+     "That should work. We only have twenty-five participants. Could you reserve it for us?"
+    ],
+    [
+     "george",
+     "No problem. I'll book it now and send everyone an email with the new location."
+    ]
+   ],
+   "qs": [
+    {
+     "q": "What is the conversation mainly about?",
+     "o": [
+      "Hiring a trainer",
+      "Changing a workshop location",
+      "Painting an office",
+      "Ordering food"
+     ],
+     "a": 1,
+     "why": "ห้องเดิมใช้ไม่ได้ ต้องหาห้องใหม่"
+    },
+    {
+     "q": "Why can't they use the conference room?",
+     "o": [
+      "It is too small.",
+      "It is already booked.",
+      "It is being repainted.",
+      "It has no projector."
+     ],
+     "a": 2,
+     "why": "is being repainted"
+    },
+    {
+     "q": "What will the man do next?",
+     "o": [
+      "Visit the cafeteria",
+      "Call the painters",
+      "Cancel the workshop",
+      "Reserve a room"
+     ],
+     "a": 3,
+     "why": "I'll book it now"
+    }
+   ]
+  },
+  {
+   "title": "Part 4 · Short Talk",
+   "how_th": "ฟังประกาศ แล้วตอบ 3 ข้อ",
+   "audio": [
+    [
+     "charlie",
+     "Attention, all passengers on flight TG four-one-five to Sydney. Due to a technical check, this flight is now delayed by approximately forty-five minutes. The new departure time is eleven fifteen. Passengers are asked to remain near Gate twelve. Meal vouchers are available at the service desk next to the gate. We apologize for the inconvenience and thank you for your patience."
+    ]
+   ],
+   "qs": [
+    {
+     "q": "Where is this announcement probably being made?",
+     "o": [
+      "At a train station",
+      "On a bus",
+      "In a hotel lobby",
+      "At an airport"
+     ],
+     "a": 3,
+     "why": "flight, gate, passengers"
+    },
+    {
+     "q": "How long is the delay?",
+     "o": [
+      "About 45 minutes",
+      "15 minutes",
+      "Two hours",
+      "11 hours"
+     ],
+     "a": 0,
+     "why": "approximately forty-five minutes"
+    },
+    {
+     "q": "What can passengers get at the service desk?",
+     "o": [
+      "New tickets",
+      "Meal vouchers",
+      "Hotel rooms",
+      "Seat upgrades"
+     ],
+     "a": 1,
+     "why": "Meal vouchers are available at the service desk"
+    }
+   ]
+  },
+  {
+   "title": "Part 5 · Incomplete Sentences",
+   "how_th": "10 ข้อ เป้าหมาย 3 นาที 20 วินาที ดูตัวเลือกก่อนว่าเป็นโจทย์แบบไหน",
+   "qs": [
+    {
+     "q": "All employees must wear their ID badges ___ in the building.",
+     "o": [
+      "visible",
+      "visibly",
+      "visibility",
+      "vision"
+     ],
+     "a": 1,
+     "why": "ขยายกริยา wear → adverb"
+    },
+    {
+     "q": "The new branch will open ___ June 15.",
+     "o": [
+      "in",
+      "at",
+      "on",
+      "by the"
+     ],
+     "a": 2,
+     "why": "วันที่ → on"
+    },
+    {
+     "q": "Mr. Kim ___ in the marketing department since 2021.",
+     "o": [
+      "works",
+      "worked",
+      "is working",
+      "has worked"
+     ],
+     "a": 3,
+     "why": "since → present perfect"
+    },
+    {
+     "q": "___ the high cost, the project was approved.",
+     "o": [
+      "Despite",
+      "Although",
+      "Because",
+      "Even"
+     ],
+     "a": 0,
+     "why": "ตามด้วยนามวลี → Despite"
+    },
+    {
+     "q": "Please contact the front desk if you need ___ assistance.",
+     "o": [
+      "far",
+      "further",
+      "farther",
+      "furthest"
+     ],
+     "a": 1,
+     "why": "further assistance = ความช่วยเหลือเพิ่มเติม"
+    },
+    {
+     "q": "The invoices ___ to the client yesterday.",
+     "o": [
+      "sent",
+      "have sent",
+      "were sent",
+      "are sending"
+     ],
+     "a": 2,
+     "why": "ถูกส่ง + yesterday → were sent"
+    },
+    {
+     "q": "The manager asked us ___ the report by noon.",
+     "o": [
+      "finish",
+      "finishing",
+      "finished",
+      "to finish"
+     ],
+     "a": 3,
+     "why": "ask + คน + to V"
+    },
+    {
+     "q": "The candidate ___ résumé impressed us will be interviewed again.",
+     "o": [
+      "whose",
+      "who",
+      "which",
+      "whom"
+     ],
+     "a": 0,
+     "why": "ตามด้วยคำนามทันที → whose"
+    },
+    {
+     "q": "We look forward to ___ with you on this project.",
+     "o": [
+      "work",
+      "working",
+      "worked",
+      "be working"
+     ],
+     "a": 1,
+     "why": "look forward to + V-ing"
+    },
+    {
+     "q": "If the shipment ___ late, please let us know.",
+     "o": [
+      "arrived",
+      "will arrive",
+      "arrives",
+      "arriving"
+     ],
+     "a": 2,
+     "why": "If + present (แบบ 1)"
+    }
+   ]
+  },
+  {
+   "title": "Part 6 · Text Completion",
+   "how_th": "อ่านอีเมลแล้วเติม 4 ช่อง ข้อสุดท้ายเป็นการเลือกทั้งประโยค",
+   "passage": "To: All Staff\nSubject: Office Closure\nPlease note that the office will be closed on Monday, May 3, ___(1)___ the national holiday. All staff members are ___(2)___ to complete urgent tasks before Friday afternoon.\nIf you need to access your email during the holiday, you can do so ___(3)___ the company's online portal. ___(4)___\nThank you for your cooperation.\nHuman Resources",
+   "qs": [
+    {
+     "q": "(1) the office will be closed ___ the national holiday.",
+     "o": [
+      "due to",
+      "because",
+      "although",
+      "so"
+     ],
+     "a": 0,
+     "why": "ตามด้วยนามวลี → due to"
+    },
+    {
+     "q": "(2) All staff members are ___ to complete urgent tasks.",
+     "o": [
+      "advise",
+      "advised",
+      "advising",
+      "advice"
+     ],
+     "a": 1,
+     "why": "passive: are advised to"
+    },
+    {
+     "q": "(3) you can do so ___ the company's online portal.",
+     "o": [
+      "among",
+      "between",
+      "through",
+      "across from"
+     ],
+     "a": 2,
+     "why": "เข้าผ่านช่องทาง → through"
+    },
+    {
+     "q": "(4) เลือกประโยคที่เหมาะที่สุด",
+     "o": [
+      "The cafeteria menu has changed.",
+      "Our new product was launched last year.",
+      "Please send your résumé to the manager.",
+      "The office will reopen on Tuesday, May 4."
+     ],
+     "a": 3,
+     "why": "ต่อเรื่องปิดออฟฟิศ → บอกวันเปิดอีกครั้ง"
+    }
+   ]
+  },
+  {
+   "title": "Part 7 · Reading (Double Passage)",
+   "how_th": "อ่านโฆษณาและอีเมล แล้วตอบ 7 ข้อ บางข้อต้องใช้ข้อมูลจากทั้งสองข้อความ",
+   "passage": "**Riverside Business Hotel: Meeting Room Rates**\nSmall room (up to 10 people): 2,500 baht per half day\nMedium room (up to 30 people): 4,500 baht per half day\nLarge hall (up to 80 people): 9,000 baht per half day\nAll rooms include free Wi-Fi and a projector. Coffee breaks can be added for 150 baht per person. Bookings made at least 14 days in advance receive a 10% discount.\n\n**Email**\nTo: events@riversidehotel.com\nFrom: Kanya Suwan\nDate: April 2\nSubject: Booking request\nHello,\nI would like to book a room for a sales training session on April 25, from 9 a.m. to 12 p.m. We expect 24 participants. We will also need a coffee break for everyone. Could you confirm the total cost?\nBest regards,\nKanya Suwan, Sales Manager",
+   "qs": [
+    {
+     "q": "What is the purpose of the email?",
+     "o": [
+      "To cancel a booking",
+      "To request a room booking",
+      "To complain about Wi-Fi",
+      "To apply for a job"
+     ],
+     "a": 1,
+     "why": "I would like to book a room"
+    },
+    {
+     "q": "Which room will Ms. Suwan probably book?",
+     "o": [
+      "Small room",
+      "Large hall",
+      "Medium room",
+      "Two small rooms"
+     ],
+     "a": 2,
+     "why": "24 คน → Medium (ไม่เกิน 30)"
+    },
+    {
+     "q": "What is included in all rooms?",
+     "o": [
+      "Lunch",
+      "A microphone",
+      "Parking",
+      "A projector"
+     ],
+     "a": 3,
+     "why": "free Wi-Fi and a projector"
+    },
+    {
+     "q": "How much will the coffee break cost in total?",
+     "o": [
+      "3,600 baht",
+      "2,400 baht",
+      "150 baht",
+      "4,500 baht"
+     ],
+     "a": 0,
+     "why": "24 × 150 = 3,600 บาท"
+    },
+    {
+     "q": "Why will Ms. Suwan get a discount?",
+     "o": [
+      "She is a sales manager.",
+      "She booked at least 14 days ahead.",
+      "She needs a large hall.",
+      "She is a hotel member."
+     ],
+     "a": 1,
+     "why": "อีเมลวันที่ 2 เม.ย. งาน 25 เม.ย. = ล่วงหน้า 23 วัน"
+    },
+    {
+     "q": "What is the event about?",
+     "o": [
+      "A product launch",
+      "A wedding",
+      "Sales training",
+      "A job fair"
+     ],
+     "a": 2,
+     "why": "a sales training session"
+    },
+    {
+     "q": "The word \"confirm\" in the email is closest in meaning to:",
+     "o": [
+      "reduce",
+      "pay",
+      "cancel",
+      "check and tell"
+     ],
+     "a": 3,
+     "why": "confirm = ยืนยัน/แจ้งยืนยัน"
+    }
+   ]
+  }
+ ]
+}

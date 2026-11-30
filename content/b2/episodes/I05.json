@@ -1,0 +1,46 @@
+{
+  "id": "I05", "week": 44, "level": "B2", "track": "ielts",
+  "title_th": "IELTS Writing Task 2: เรียงความ 250 คำใน 40 นาที",
+  "title_en": "IELTS Writing Task 2: essay types and structure",
+  "goal_th": "แยกประเภทโจทย์ Task 2 ได้ (opinion, discussion, problem–solution, two-part) วางโครง 4–5 ย่อหน้า และเขียนย่อหน้าแบบ PEEL ที่มีเหตุผลและตัวอย่าง",
+  "scenes": [
+    { "k": "title", "big": "Writing Task 2", "sub": "ครึ่งหนึ่งของคะแนน Writing อยู่ที่นี่",
+      "say": ["สวัสดีค่ะ Writing Task 2 คือเรียงความอย่างน้อยสองร้อยห้าสิบคำ ใช้เวลาประมาณสี่สิบนาที และมีน้ำหนักมากกว่า Task 1 วันนี้เราจะได้โครงเรียงความที่ใช้ได้กับโจทย์ทุกประเภทค่ะ"] },
+    { "k": "formula", "head": "4 ประเภทโจทย์",
+      "rows": [["Opinion", "To what extent do you agree or disagree?"], ["Discussion", "Discuss both views and give your opinion."], ["Problem–Solution", "What are the causes/problems? What solutions…?"], ["Two-part", "Why is this happening? Is it positive or negative?"]],
+      "say": ["อ่านโจทย์ให้ออกก่อนว่าเป็นประเภทไหน", "opinion ถามว่าเห็นด้วยแค่ไหน discussion ให้พูดทั้งสองฝั่งแล้วบอกความเห็น", "problem solution ถามปัญหาและทางแก้ และ two part มีสองคำถาม ต้องตอบครบทั้งสองข้อ ไม่อย่างนั้นคะแนน task response ถูกจำกัดค่ะ"] },
+    { "k": "formula", "head": "โครงเรียงความ",
+      "rows": [["Introduction (40–50 คำ)", "paraphrase โจทย์ + thesis (คำตอบของเรา)"], ["Body 1 (80–100 คำ)", "เหตุผล/มุมมองที่ 1 + อธิบาย + ตัวอย่าง"], ["Body 2 (80–100 คำ)", "เหตุผล/มุมมองที่ 2 + อธิบาย + ตัวอย่าง"], ["Conclusion (30–40 คำ)", "สรุปคำตอบ ไม่เพิ่มประเด็นใหม่"]],
+      "say": ["โครงสี่ย่อหน้า บทนำเขียนโจทย์ใหม่และบอกคำตอบของเราทันที เรียกว่า thesis", "ย่อหน้า body สองย่อหน้า แต่ละย่อหน้ามีหนึ่งเหตุผลหลัก พร้อมคำอธิบายและตัวอย่าง", "บทสรุปย้ำคำตอบ ห้ามเพิ่มประเด็นใหม่ค่ะ"] },
+    { "k": "formula", "head": "ย่อหน้า PEEL",
+      "rows": [["Point", "ประโยคหัวข้อ: One major advantage is that…"], ["Explain", "อธิบาย: This is because… / As a result…"], ["Example", "ตัวอย่าง: For instance, in Thailand…"], ["Link", "เชื่อมกลับคำถาม: Therefore, …"]],
+      "say": ["ทุกย่อหน้า body ใช้สูตร PEEL ประโยคหัวข้อ อธิบาย ยกตัวอย่าง แล้วเชื่อมกลับไปที่คำถาม", "สูตรนี้คล้าย O R E ที่เราฝึกพูดในสัปดาห์ที่สิบแปด แต่ละเอียดกว่าค่ะ"] },
+    { "k": "examples", "head": "ตัวอย่าง: Opinion essay", "v": "george",
+      "items": [["Some people believe that university education should be free for everyone. To what extent do you agree?", "โจทย์"], ["It is often argued that higher education should be free of charge. I largely agree with this view, as it promotes equal opportunity and benefits society as a whole.", "Intro + thesis"], ["One major advantage of free tuition is that it gives talented students from low-income families the same chances as wealthier students.", "Point"], ["For instance, scholarship programmes in many countries have enabled rural students to become doctors and engineers.", "Example"]],
+      "say": ["ฟังตัวอย่างบทนำและย่อหน้าแรกของ opinion essay สังเกตว่าบทนำบอกคำตอบชัดตั้งแต่ประโยคที่สอง"] },
+    { "k": "fix", "head": "พลาดบ่อยของคนไทย",
+      "items": [["Nowadays, technology is very important in our life.", "**In recent decades**, technology has transformed **almost every aspect of daily life**.", "เปิดกว้างเกินไป ไม่เข้าโจทย์"], ["In my opinion, I think…", "**I firmly believe that** …", "ไม่ซ้ำความหมาย"], ["Firstly… Secondly… Thirdly… Lastly…", "One major reason… **Furthermore**, … **On the other hand**, …", "คำเชื่อมหลากหลาย"], ["(ไม่มี thesis)", "**I largely agree / disagree** because …", "ต้องตอบคำถามในบทนำ"]],
+      "say": ["ข้อผิดที่ผู้สอบเห็นบ่อยมาก เปิดด้วย nowadays technology is very important ซึ่งกว้างเกินไป", "และบทนำที่ไม่บอกคำตอบของเรา ทำให้คะแนน task response ต่ำค่ะ"] },
+    { "k": "points", "head": "แผนเวลา 40 นาที",
+      "items": ["**5 นาที** อ่านโจทย์ ขีดคำสำคัญ วางแผน 2 เหตุผล + ตัวอย่าง", "**30 นาที** เขียน", "**5 นาที** ตรวจ: กริยาตามประธาน, -s, คำนำหน้า, คำเชื่อม", "ทำ **Task 2 ก่อน** Task 1 ก็ได้ (คะแนนมากกว่า)"],
+      "say": ["แผนเวลา ห้านาทีวางแผน สามสิบนาทีเขียน ห้านาทีตรวจ", "และหลายคนเลือกทำ Task 2 ก่อน เพราะคะแนนมากกว่า ทำได้ค่ะ"] },
+    { "k": "tip", "text": "เขียนเรียงความ **สัปดาห์ละ 1 ชิ้น** แล้วตรวจกับเช็กลิสต์ 4 เกณฑ์ เก็บข้อผิดซ้ำ ๆ ไว้เป็นรายการส่วนตัว",
+      "say": ["การบ้านถึงวันสอบ เขียนสัปดาห์ละหนึ่งชิ้น ตรวจกับสี่เกณฑ์ แล้วเก็บข้อผิดที่เจอซ้ำเป็นรายการส่วนตัว ทุกชิ้นถัดไปให้เช็กรายการนี้ก่อนส่งค่ะ"] }
+  ],
+  "quiz": [
+    { "q": "What is the minimum word count for Task 2?", "o": ["150", "200", "250", "300"], "a": 2, "why": "อย่างน้อย 250 คำ" },
+    { "q": "\"Discuss both views and give your own opinion.\" This is a ___ essay.", "o": ["discussion", "process", "letter", "map"], "a": 0, "why": "พูดสองฝั่ง + ความเห็น = discussion" },
+    { "q": "A thesis statement should appear in the:", "o": ["introduction", "conclusion only", "second body paragraph", "title"], "a": 0, "why": "บอกคำตอบตั้งแต่บทนำ" },
+    { "q": "In PEEL, the second E stands for:", "o": ["Ending", "Example", "Essay", "Evaluation"], "a": 1, "why": "Point–Explain–Example–Link" },
+    { "q": "The conclusion should:", "o": ["add a new argument", "summarise your answer", "ask the reader a question", "repeat the introduction word for word"], "a": 1, "why": "สรุปคำตอบ ไม่เพิ่มประเด็นใหม่" },
+    { "q": "Which is the best way to begin a body paragraph?", "o": ["One major advantage is that…", "Nowadays everything is important.", "In my opinion I think…", "Let me tell you a story."], "a": 0, "why": "ประโยคหัวข้อชัดเจน" },
+    { "q": "In a two-part question, you must:", "o": ["answer only the first part", "answer both parts", "choose one part", "write two essays"], "a": 1, "why": "ตอบครบทั้งสองคำถาม" },
+    { "q": "How long should you spend planning Task 2?", "o": ["0 minutes", "About 5 minutes", "20 minutes", "30 minutes"], "a": 1, "why": "~5 นาที" },
+    { "q": "Which linking phrase introduces an opposing view?", "o": ["Furthermore,", "For instance,", "On the other hand,", "As a result,"], "a": 2, "why": "On the other hand = อีกด้านหนึ่ง" },
+    { "q": "\"To what extent do you agree?\" means you should:", "o": ["say how much you agree", "describe a graph", "write a letter", "list only facts"], "a": 0, "why": "บอกระดับความเห็นด้วย" }
+  ],
+  "notes": [
+    { "h": "ประโยคบอกจุดยืน", "items": ["I completely agree that … / I largely disagree with …", "While there are some benefits, I believe the drawbacks are greater.", "This essay will argue that …"] },
+    { "h": "หัวข้อที่ออกบ่อย", "items": ["education, technology, environment, health, work, cities, crime, globalisation, media"] }
+  ]
+}

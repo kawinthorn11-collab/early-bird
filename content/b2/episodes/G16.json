@@ -1,0 +1,318 @@
+{
+ "id": "G16",
+ "week": 24,
+ "level": "B1",
+ "track": "grammar",
+ "title_th": "เล่าว่าคนอื่นพูดอะไร (Reported Speech)",
+ "title_en": "Reported speech: said, told, asked",
+ "goal_th": "เล่าคำพูด คำถาม และคำสั่งของคนอื่นได้ โดยถอยกาล เปลี่ยนสรรพนามและคำบอกเวลา และเลือก say/tell/ask ได้ถูก",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "She said that...",
+   "sub": "เล่าต่อว่าคนอื่นพูดอะไร",
+   "say": [
+    "สวัสดีค่ะ ในชีวิตจริงเราเล่าต่อคำพูดคนอื่นตลอด เช่น อาจารย์บอกว่าพรุ่งนี้มีสอบ วันนี้มาเรียนวิธีเล่าต่อแบบถูกแกรมมาร์ ที่เรียกว่า reported speech ค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "ถอยกาลหนึ่งขั้น",
+   "rows": [
+    [
+     "present simple",
+     "→ past simple"
+    ],
+    [
+     "present continuous",
+     "→ past continuous"
+    ],
+    [
+     "past / present perfect",
+     "→ past perfect (had + V3)"
+    ],
+    [
+     "will / can",
+     "→ would / could"
+    ]
+   ],
+   "say": [
+    "หลักใหญ่คือถอยกาลไปหนึ่งขั้น เพราะตอนที่เราเล่า คำพูดนั้นกลายเป็นอดีตแล้ว",
+    "present กลายเป็น past past กลายเป็น past perfect will เป็น would และ can เป็น could ค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ฟังเทียบ",
+   "v": "kind",
+   "items": [
+    [
+     "\"I'm tired.\" → She said (that) she **was** tired.",
+     "ถอยกาล + เปลี่ยน I → she"
+    ],
+    [
+     "\"I'll call you.\" → He said he **would** call me.",
+     "will → would"
+    ],
+    [
+     "\"We have finished.\" → They said they **had finished**.",
+     "present perfect → past perfect"
+    ],
+    [
+     "\"I saw it yesterday.\" → She said she **had seen** it **the day before**.",
+     "yesterday → the day before"
+    ]
+   ],
+   "say": [
+    "ฟังการเปลี่ยนแต่ละคู่ สังเกตว่านอกจากกาล สรรพนามและคำบอกเวลาก็เปลี่ยนด้วยค่ะ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "say vs tell",
+   "a": {
+    "title": "say (ไม่ต้องมีคนฟัง)",
+    "items": [
+     "She **said** (that) she was busy.",
+     "She **said to me** that… (ต้องมี to)"
+    ]
+   },
+   "b": {
+    "title": "tell + คน",
+    "items": [
+     "She **told me** (that) she was busy.",
+     "~~She told that…~~ ผิด"
+    ]
+   },
+   "say": [
+    "say กับ tell ต่างกันตรงที่ tell ต้องตามด้วยคนเสมอ told me told him",
+    "ส่วน say ไม่ต้องมีคนฟัง ถ้าจะใส่ต้องมี to เช่น said to me ค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "คำถาม และคำสั่ง",
+   "rows": [
+    [
+     "Yes/No",
+     "asked + if/whether + S + V"
+    ],
+    [
+     "Wh-",
+     "asked + wh + S + V (ไม่สลับ)"
+    ],
+    [
+     "คำสั่ง/ขอ",
+     "told/asked + คน + (not) to + V1"
+    ]
+   ],
+   "say": [
+    "ถ้าเล่าคำถาม yes no ใช้ asked if และเรียงประโยคแบบบอกเล่า ไม่สลับกริยาช่วย",
+    "คำถาม wh ก็เช่นกัน เช่น she asked where I lived",
+    "ส่วนคำสั่งหรือคำขอใช้ told หรือ asked แล้วตามด้วยคน และ to หรือ not to ค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ฟังแล้วพูดตาม",
+   "v": "strict",
+   "items": [
+    [
+     "\"Are you ready?\" → He asked **if I was** ready.",
+     "ไม่ใช่ if was I"
+    ],
+    [
+     "\"Where do you live?\" → She asked **where I lived**.",
+     "เรียงแบบบอกเล่า"
+    ],
+    [
+     "\"Close the door.\" → The teacher told us **to close** the door.",
+     "คำสั่ง"
+    ],
+    [
+     "\"Don't be late.\" → She told me **not to be** late.",
+     "คำสั่งปฏิเสธ"
+    ]
+   ],
+   "say": [
+    "ฟังและพูดตามสี่ประโยค ระวังลำดับคำในคำถามที่ถูกเล่าต่อ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "พลาดบ่อย",
+   "items": [
+    [
+     "He told that he was hungry.",
+     "He **said** that he was hungry. / He **told me**…",
+     "tell ต้องมีคน"
+    ],
+    [
+     "She asked me where did I live.",
+     "She asked me where **I lived**.",
+     "ไม่สลับ ไม่มี did"
+    ],
+    [
+     "He told me don't worry.",
+     "He told me **not to worry**.",
+     "คำสั่งปฏิเสธใช้ not to"
+    ]
+   ],
+   "say": [
+    "ข้อผิดอันดับหนึ่งคือ told that ไม่มีคน",
+    "และอันดับสองคือยังเรียงเป็นคำถามอยู่ทั้งที่เป็นการเล่าต่อแล้วค่ะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "The customer asked when ___.",
+   "o": [
+    "will the order arrive",
+    "the order would arrive",
+    "would the order arrive",
+    "does the order arrive"
+   ],
+   "a": 1,
+   "why": "คำถามที่ถูกเล่าต่อ → เรียงแบบบอกเล่า + ถอยกาล",
+   "say": [
+    "ข้อนี้เป็นคำถามที่ถูกเล่าต่อ ต้องเรียงแบบบอกเล่า ประธานก่อนกริยา",
+    "และถอย will เป็น would ตอบ the order would arrive ค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ถ้าสิ่งที่พูด **ยังจริงอยู่** ไม่ถอยกาลก็ได้: He said the library **opens** at 8.",
+   "say": [
+    "หมายเหตุสุดท้าย ถ้าสิ่งที่พูดยังเป็นจริงอยู่ตอนเล่า ไม่ต้องถอยกาลก็ได้ เช่นห้องสมุดเปิดแปดโมงเหมือนเดิมค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "\"I am hungry.\" → He said he ___ hungry.",
+   "o": [
+    "is",
+    "be",
+    "has been",
+    "was"
+   ],
+   "a": 3,
+   "why": "ถอย present → past"
+  },
+  {
+   "q": "She ___ me that the class was cancelled.",
+   "o": [
+    "said",
+    "spoke",
+    "told",
+    "talked"
+   ],
+   "a": 2,
+   "why": "มี me → told"
+  },
+  {
+   "q": "\"I will help you.\" → She said she ___ help me.",
+   "o": [
+    "will",
+    "would",
+    "can",
+    "is"
+   ],
+   "a": 1,
+   "why": "will → would"
+  },
+  {
+   "q": "He asked me ___ I liked spicy food.",
+   "o": [
+    "if",
+    "that",
+    "what",
+    "do"
+   ],
+   "a": 0,
+   "why": "yes/no question → if/whether"
+  },
+  {
+   "q": "\"Where is the station?\" → She asked where the station ___.",
+   "o": [
+    "is was",
+    "be",
+    "did be",
+    "was"
+   ],
+   "a": 3,
+   "why": "เรียงบอกเล่า + ถอยกาล → was"
+  },
+  {
+   "q": "The doctor told me ___ more water.",
+   "o": [
+    "drink",
+    "drinking",
+    "to drink",
+    "drank"
+   ],
+   "a": 2,
+   "why": "told + คน + to V"
+  },
+  {
+   "q": "\"Don't touch it!\" → She told him ___ it.",
+   "o": [
+    "don't touch",
+    "not to touch",
+    "to not touching",
+    "no touch"
+   ],
+   "a": 1,
+   "why": "คำสั่งปฏิเสธ → not to"
+  },
+  {
+   "q": "\"I visited Paris last year.\" → He said he ___ Paris the year before.",
+   "o": [
+    "had visited",
+    "has visited",
+    "visited",
+    "visits"
+   ],
+   "a": 0,
+   "why": "past → past perfect"
+  },
+  {
+   "q": "She said ___ me that she was leaving.",
+   "o": [
+    "with",
+    "for",
+    "at",
+    "to"
+   ],
+   "a": 3,
+   "why": "said to + คน"
+  },
+  {
+   "q": "\"Can you swim?\" → He asked if I ___ swim.",
+   "o": [
+    "can",
+    "may",
+    "could",
+    "will"
+   ],
+   "a": 2,
+   "why": "can → could"
+  }
+ ],
+ "notes": [
+  {
+   "h": "เปลี่ยนคำบอกเวลา/สถานที่",
+   "items": [
+    "now → then, today → that day, tonight → that night",
+    "yesterday → the day before, tomorrow → the next day",
+    "last week → the week before, here → there, this → that"
+   ]
+  },
+  {
+   "h": "กริยาเล่าต่อแทน said (B2)",
+   "items": [
+    "explained, mentioned, admitted, promised, suggested, warned, reminded"
+   ]
+  }
+ ]
+}

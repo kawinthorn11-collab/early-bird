@@ -1,0 +1,281 @@
+{
+ "id": "G15",
+ "week": 22,
+ "level": "B1",
+ "track": "grammar",
+ "title_th": "ประโยคขยายนาม: who, which, that, where, whose",
+ "title_en": "Relative clauses",
+ "goal_th": "เชื่อมสองประโยคด้วย who, which, that, where, whose ได้ และแยกแบบมีลูกน้ำกับไม่มีลูกน้ำได้",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "The person who...",
+   "sub": "รวมสองประโยคให้เป็นประโยคเดียวที่ฉลาดขึ้น",
+   "say": [
+    "สวัสดีค่ะ ถ้าอยากให้ประโยคยาวขึ้นแบบระดับ B1 B2 ต้องใช้ relative clause ได้ คือส่วนที่ขยายคำนาม เหมือนคำว่า ที่ หรือ ซึ่ง ในภาษาไทยค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "เลือกคำเชื่อม",
+   "rows": [
+    [
+     "คน",
+     "who / that"
+    ],
+    [
+     "สิ่งของ สัตว์",
+     "which / that"
+    ],
+    [
+     "สถานที่",
+     "where (= in/at which)"
+    ],
+    [
+     "ของใคร",
+     "whose + noun"
+    ]
+   ],
+   "say": [
+    "ขยายคนใช้ who หรือ that ขยายสิ่งของใช้ which หรือ that",
+    "ขยายสถานที่ใช้ where และบอกความเป็นเจ้าของใช้ whose ตามด้วยคำนามค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "รวมสองประโยค",
+   "v": "lily",
+   "items": [
+    [
+     "I have a friend **who** speaks five languages.",
+     "เพื่อนที่พูดได้ห้าภาษา"
+    ],
+    [
+     "This is the laptop **that** I bought last week.",
+     "โน้ตบุ๊กที่ซื้อเมื่อสัปดาห์ก่อน"
+    ],
+    [
+     "That's the café **where** we first met.",
+     "คาเฟ่ที่เราเจอกันครั้งแรก"
+    ],
+    [
+     "She's the student **whose** essay won the prize.",
+     "นักศึกษาที่เรียงความได้รางวัล"
+    ]
+   ],
+   "say": [
+    "ฟังตัวอย่างการรวมสองประโยคเป็นประโยคเดียว"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "มีลูกน้ำ vs ไม่มีลูกน้ำ",
+   "a": {
+    "title": "ไม่มีลูกน้ำ: ระบุตัว",
+    "items": [
+     "My brother **who lives in Japan** is a chef.",
+     "(มีพี่น้องหลายคน คนที่อยู่ญี่ปุ่น)",
+     "ใช้ that ได้"
+    ]
+   },
+   "b": {
+    "title": "มีลูกน้ำ: ข้อมูลเสริม",
+    "items": [
+     "My father, **who is 55**, still plays football.",
+     "(มีพ่อคนเดียว แค่เพิ่มข้อมูล)",
+     "**ห้ามใช้ that**"
+    ]
+   },
+   "say": [
+    "แบบไม่มีลูกน้ำ ใช้ระบุว่าหมายถึงคนไหน ถ้าตัดออกความหมายเปลี่ยน",
+    "แบบมีลูกน้ำ เป็นแค่ข้อมูลเสริม ตัดออกได้ และห้ามใช้ that ในแบบนี้เด็ดขาด ข้อสอบชอบออกตรงนี้ค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "ละคำเชื่อมได้เมื่อเป็นกรรม",
+   "items": [
+    "The book **(that) I borrowed** is great. → ละได้ (I เป็นประธานของส่วนขยาย)",
+    "The man **who called** you is here. → ละไม่ได้ (who เป็นประธาน)"
+   ],
+   "say": [
+    "เทคนิคพูดให้เป็นธรรมชาติ ถ้าคำเชื่อมเป็นกรรม ตัดทิ้งได้ เช่น the book I borrowed",
+    "แต่ถ้าคำเชื่อมเป็นประธานของกริยาข้างหลัง ตัดไม่ได้ค่ะ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "พลาดบ่อย",
+   "items": [
+    [
+     "The man which helped me…",
+     "The man **who** helped me…",
+     "คนใช้ who"
+    ],
+    [
+     "This is the house where I was born in.",
+     "This is the house where I was born.",
+     "where มีความหมาย in อยู่แล้ว"
+    ],
+    [
+     "Bangkok, that is the capital, is busy.",
+     "Bangkok, **which** is the capital, is busy.",
+     "มีลูกน้ำห้าม that"
+    ],
+    [
+     "The girl who she sits next to me…",
+     "The girl who sits next to me…",
+     "ไม่ใส่ประธานซ้ำ"
+    ]
+   ],
+   "say": [
+    "ข้อสุดท้ายคนไทยพลาดบ่อย เพราะภาษาไทยพูดว่า ผู้หญิงที่เธอนั่ง ภาษาอังกฤษต้องตัด she ออกค่ะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "The employee ___ report was the most detailed received a bonus.",
+   "o": [
+    "who",
+    "whose",
+    "which",
+    "whom"
+   ],
+   "a": 1,
+   "why": "รายงาน 'ของ' พนักงาน → whose + noun",
+   "say": [
+    "ข้อนี้หลังช่องว่างเป็นคำนาม report ทันที",
+    "แปลว่ารายงานของพนักงานคนนั้น จึงตอบ whose ค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "เห็น **คำนามตามหลังช่องว่างทันที** → คิดถึง **whose** ก่อน",
+   "say": [
+    "เคล็ดลับ TOEIC ถ้าหลังช่องว่างเป็นคำนามทันที ให้นึกถึง whose ก่อนเลยค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "The teacher ___ teaches us grammar is from Canada.",
+   "o": [
+    "which",
+    "whose",
+    "where",
+    "who"
+   ],
+   "a": 3,
+   "why": "คน + ประธาน → who"
+  },
+  {
+   "q": "This is the phone ___ I want to buy.",
+   "o": [
+    "who",
+    "where",
+    "that",
+    "whose"
+   ],
+   "a": 2,
+   "why": "สิ่งของ → that/which"
+  },
+  {
+   "q": "The hotel ___ we stayed was near the beach.",
+   "o": [
+    "which",
+    "where",
+    "who",
+    "whose"
+   ],
+   "a": 1,
+   "why": "สถานที่ + ประโยคสมบูรณ์ → where"
+  },
+  {
+   "q": "I met a girl ___ father is a famous singer.",
+   "o": [
+    "whose",
+    "who",
+    "which",
+    "that"
+   ],
+   "a": 0,
+   "why": "พ่อ 'ของ' เธอ → whose"
+  },
+  {
+   "q": "Chiang Mai, ___ is in the north, is very popular.",
+   "o": [
+    "that",
+    "who",
+    "where",
+    "which"
+   ],
+   "a": 3,
+   "why": "มีลูกน้ำ + สิ่ง → which (ห้าม that)"
+  },
+  {
+   "q": "The students ___ passed the test got certificates.",
+   "o": [
+    "which",
+    "whose",
+    "who",
+    "where"
+   ],
+   "a": 2,
+   "why": "คน → who"
+  },
+  {
+   "q": "Which sentence is correct?",
+   "o": [
+    "The bag that I bought it is red.",
+    "The bag I bought is red.",
+    "The bag who I bought is red.",
+    "The bag where I bought is red."
+   ],
+   "a": 1,
+   "why": "ละ that ได้ (เป็นกรรม) และไม่ใส่ it ซ้ำ"
+  },
+  {
+   "q": "Do you know the reason ___ she left?",
+   "o": [
+    "why",
+    "which",
+    "where",
+    "whose"
+   ],
+   "a": 0,
+   "why": "the reason why"
+  },
+  {
+   "q": "My mother, ___ is a nurse, works at night.",
+   "o": [
+    "that",
+    "which",
+    "whom",
+    "who"
+   ],
+   "a": 3,
+   "why": "มีลูกน้ำ + คน → who"
+  },
+  {
+   "q": "The company ___ I work for is expanding.",
+   "o": [
+    "who",
+    "where",
+    "which",
+    "whose"
+   ],
+   "a": 2,
+   "why": "work for (บุพบท for อยู่ท้าย) → which/that"
+  }
+ ],
+ "notes": [
+  {
+   "h": "เพิ่มเติมระดับ B2",
+   "items": [
+    "whom = กรรมที่เป็นคน (ทางการ): the person to whom I spoke",
+    "which อ้างทั้งประโยค: He passed, which surprised everyone.",
+    "ลดรูป: The man standing there = The man who is standing there"
+   ]
+  }
+ ]
+}

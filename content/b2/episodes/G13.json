@@ -1,0 +1,281 @@
+{
+ "id": "G13",
+ "week": 19,
+ "level": "B1",
+ "track": "grammar",
+ "title_th": "ถ้า… แบบเป็นไปได้ กับแบบสมมติ",
+ "title_en": "First and second conditionals",
+ "goal_th": "ใช้ If ประโยคที่ 1 กับเรื่องที่เป็นไปได้จริง และ If ประโยคที่ 2 กับเรื่องสมมติ ใช้ unless และ If I were you ได้",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "If...",
+   "sub": "เป็นไปได้จริง หรือ แค่สมมติ",
+   "say": [
+    "สวัสดีค่ะ ประโยคถ้า หรือ conditional มีหลายแบบ วันนี้เราจะเรียนสองแบบที่ใช้บ่อยที่สุด แบบที่หนึ่งเป็นไปได้จริง แบบที่สองเป็นการสมมติ ใช้กาลต่างกันชัดเจนค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "สูตร",
+   "rows": [
+    [
+     "แบบ 1 (เป็นไปได้)",
+     "If + present , will + V1"
+    ],
+    [
+     "แบบ 2 (สมมติ)",
+     "If + past , would + V1"
+    ],
+    [
+     "be ในแบบ 2",
+     "If I/he/she were …"
+    ]
+   ],
+   "say": [
+    "แบบที่หนึ่ง ถ้าเป็นปัจจุบัน ผลใช้ will",
+    "แบบที่สอง ถ้าใช้อดีต ผลใช้ would ทั้งที่ความหมายเป็นปัจจุบันหรืออนาคต อดีตตรงนี้บอกว่าไม่จริง",
+    "และในแบบที่สอง verb to be ใช้ were กับทุกประธาน เช่น if I were you ค่ะ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "เทียบความหมาย",
+   "a": {
+    "title": "แบบ 1: มีโอกาสจริง",
+    "items": [
+     "If I **get** a scholarship, I **will study** in the UK.",
+     "ยื่นขอแล้ว มีลุ้น"
+    ]
+   },
+   "b": {
+    "title": "แบบ 2: สมมติ/ไม่น่าเกิด",
+    "items": [
+     "If I **won** the lottery, I **would travel** the world.",
+     "ไม่ได้ซื้อหวยด้วยซ้ำ"
+    ]
+   },
+   "say": [
+    "ดูความต่าง ถ้าได้ทุนจะไปเรียนอังกฤษ ใช้แบบหนึ่ง เพราะเรายื่นขอแล้ว มีโอกาสจริง",
+    "ถ้าถูกหวยจะเที่ยวรอบโลก ใช้แบบสอง เพราะเป็นแค่การฝัน ผู้พูดคิดว่าไม่น่าเกิดค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ฟังแล้วพูดตาม",
+   "v": "strict",
+   "items": [
+    [
+     "If you **practise** every day, you**'ll improve** quickly.",
+     "แบบ 1"
+    ],
+    [
+     "**Unless** you **hurry**, you'll miss the bus.",
+     "unless = if … not"
+    ],
+    [
+     "If I **had** more time, I**'d learn** Japanese.",
+     "แบบ 2: ตอนนี้ไม่มีเวลา"
+    ],
+    [
+     "If I **were** you, I**'d talk** to the teacher.",
+     "ให้คำแนะนำ"
+    ],
+    [
+     "What **would** you **do** if you **lost** your phone?",
+     "ถามสมมติ"
+    ]
+   ],
+   "say": [
+    "ฟังห้าประโยค สังเกตเสียงย่อ I'll กับ I'd ที่เจ้าของภาษาพูดเร็วมาก"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Zero conditional: ความจริงทั่วไป",
+   "items": [
+    "If + present, present",
+    "If you **heat** ice, it **melts**.",
+    "If I **drink** coffee at night, I **can't** sleep."
+   ],
+   "say": [
+    "แถมอีกแบบ zero conditional ใช้กับความจริงหรือสิ่งที่เกิดทุกครั้ง ใช้ present ทั้งสองฝั่ง เช่น if you heat ice it melts ค่ะ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "พลาดบ่อย",
+   "items": [
+    [
+     "If it will rain, I'll stay home.",
+     "If it **rains**, I'll stay home.",
+     "ฝั่ง if ไม่ใช้ will"
+    ],
+    [
+     "If I am rich, I would buy a house.",
+     "If I **were** rich, I **would** buy a house.",
+     "สมมติใช้ were"
+    ],
+    [
+     "If I had time, I will go.",
+     "If I had time, I **would** go.",
+     "แบบ 2 คู่กับ would"
+    ],
+    [
+     "Unless you don't study, you'll fail.",
+     "**Unless** you **study**, you'll fail.",
+     "unless มีความหมายปฏิเสธอยู่แล้ว"
+    ]
+   ],
+   "say": [
+    "ข้อแรกเจอบ่อยที่สุด ห้ามใส่ will ในฝั่ง if",
+    "และ unless แปลว่าถ้าไม่ จึงไม่ต้องใส่ don't ซ้ำค่ะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "If the shipment ___ late, we will contact you immediately.",
+   "o": [
+    "will arrive",
+    "arrives",
+    "arrived",
+    "would arrive"
+   ],
+   "a": 1,
+   "why": "แบบ 1 ผลใช้ will → ฝั่ง if ใช้ present: arrives",
+   "say": [
+    "ข้อสอบ TOEIC แบบนี้ ดูอีกฝั่งก่อน we will contact เป็นแบบที่หนึ่ง",
+    "ฝั่ง if จึงต้องเป็น present ตอบ arrives ค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ดูอีกฝั่งก่อน: **will** → ฝั่ง if ใช้ present · **would** → ฝั่ง if ใช้ past",
+   "say": [
+    "เคล็ดลับ เวลาเจอช่องว่างในประโยค if ให้ดูอีกฝั่งก่อนเสมอ will คู่ present would คู่ past ค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "If you ___ hard, you'll pass the exam.",
+   "o": [
+    "will study",
+    "would study",
+    "studied",
+    "study"
+   ],
+   "a": 3,
+   "why": "แบบ 1 → If + present"
+  },
+  {
+   "q": "If I ___ a car, I would drive to work.",
+   "o": [
+    "have",
+    "will have",
+    "had",
+    "has"
+   ],
+   "a": 2,
+   "why": "แบบ 2 → If + past"
+  },
+  {
+   "q": "If I ___ you, I'd accept the offer.",
+   "o": [
+    "am",
+    "were",
+    "was being",
+    "be"
+   ],
+   "a": 1,
+   "why": "If I were you (คำแนะนำ)"
+  },
+  {
+   "q": "She ___ angry if you don't call her.",
+   "o": [
+    "will be",
+    "would be",
+    "is being",
+    "were"
+   ],
+   "a": 0,
+   "why": "แบบ 1 (don't call) → will be"
+  },
+  {
+   "q": "___ you leave now, you'll be late.",
+   "o": [
+    "If",
+    "Because",
+    "When",
+    "Unless"
+   ],
+   "a": 3,
+   "why": "ถ้าไม่ออกตอนนี้จะสาย → Unless"
+  },
+  {
+   "q": "What would you do if you ___ a million baht?",
+   "o": [
+    "find",
+    "will find",
+    "found",
+    "finds"
+   ],
+   "a": 2,
+   "why": "แบบ 2 → past"
+  },
+  {
+   "q": "If you mix red and blue, you ___ purple.",
+   "o": [
+    "would get",
+    "get",
+    "got",
+    "getting"
+   ],
+   "a": 1,
+   "why": "ความจริงทั่วไป → zero conditional"
+  },
+  {
+   "q": "If it ___ tomorrow, the match will be cancelled.",
+   "o": [
+    "rains",
+    "will rain",
+    "rained",
+    "would rain"
+   ],
+   "a": 0,
+   "why": "แบบ 1 → If + present"
+  },
+  {
+   "q": "I ___ more if I didn't have to work.",
+   "o": [
+    "will travel",
+    "travel",
+    "traveled",
+    "would travel"
+   ],
+   "a": 3,
+   "why": "แบบ 2 → would + V1"
+  },
+  {
+   "q": "If he ___ more careful, he wouldn't make so many mistakes.",
+   "o": [
+    "is",
+    "will be",
+    "were",
+    "has been"
+   ],
+   "a": 2,
+   "why": "แบบ 2 → were"
+  }
+ ],
+ "notes": [
+  {
+   "h": "คำที่ใช้แทน if",
+   "items": [
+    "unless = if … not",
+    "as long as / provided that = ตราบใดที่ / ขอเพียง",
+    "in case = เผื่อว่า (I'll take an umbrella in case it rains.)"
+   ]
+  }
+ ]
+}

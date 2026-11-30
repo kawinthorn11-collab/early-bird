@@ -1,0 +1,45 @@
+{
+  "id": "I03", "week": 40, "level": "B2", "track": "ielts",
+  "title_th": "IELTS Reading: True/False/Not Given และ Matching Headings",
+  "title_en": "IELTS Reading: True/False/Not Given and matching headings",
+  "goal_th": "แยก False กับ Not Given ได้อย่างมีหลักการ เลือกหัวข้อย่อหน้าจากใจความหลัก และบริหารเวลา 60 นาทีสำหรับ 3 บทความได้",
+  "scenes": [
+    { "k": "title", "big": "True, False or Not Given?", "sub": "ข้อสอบที่หลอกคนเก่งที่สุด",
+      "say": ["สวัสดีค่ะ True False Not Given คือประเภทคำถามที่คนไทยเสียคะแนนมากที่สุดใน IELTS Reading ไม่ใช่เพราะอ่านไม่ออก แต่เพราะใช้ความรู้ส่วนตัวตอบ วันนี้มาฝึกคิดแบบผู้ออกข้อสอบค่ะ"] },
+    { "k": "formula", "head": "นิยามที่ต้องจำ",
+      "rows": [["TRUE", "ข้อความในบทความ **ตรงกับ** ข้อความโจทย์"], ["FALSE", "บทความ **ขัดแย้ง** กับโจทย์ (บอกตรงข้าม)"], ["NOT GIVEN", "บทความ **ไม่ได้บอก** ข้อมูลนี้เลย"]],
+      "say": ["True คือบทความบอกตรงกับโจทย์", "False คือบทความบอกตรงข้าม ขัดแย้งกับโจทย์ชัดเจน", "Not Given คือบทความไม่ได้พูดถึงข้อมูลนั้นเลย จะจริงในโลกหรือไม่ ไม่เกี่ยว"] },
+    { "k": "compare", "head": "False vs Not Given",
+      "a": { "title": "บทความ: \"The museum opened in 1990.\"", "items": ["โจทย์: The museum opened in 1985. → **FALSE**", "(บทความบอกปีอื่น = ขัดแย้ง)"] },
+      "b": { "title": "บทความเดิม", "items": ["โจทย์: The museum is the largest in Asia. → **NOT GIVEN**", "(บทความไม่พูดถึงขนาดเลย)"] },
+      "say": ["ดูตัวอย่าง บทความบอกพิพิธภัณฑ์เปิดปีหนึ่งเก้าเก้าศูนย์", "ถ้าโจทย์บอกปีหนึ่งเก้าแปดห้า เป็น False เพราะขัดแย้ง", "ถ้าโจทย์บอกว่าใหญ่ที่สุดในเอเชีย เป็น Not Given เพราะบทความไม่พูดเรื่องขนาดเลยค่ะ"] },
+    { "k": "points", "head": "ระวังคำบอกปริมาณ",
+      "items": ["**all / always / never / only** ในโจทย์ = ต้องเช็กให้ตรงเป๊ะ", "บทความ: **some** students… โจทย์: **all** students… → **FALSE**", "บทความ: may / might… โจทย์: will definitely… → **FALSE**", "คำตอบเรียง **ตามลำดับ** ในบทความ"],
+      "say": ["คำเล็ก ๆ อย่าง all always only some may ทำให้คำตอบเปลี่ยน", "บทความบอก some แต่โจทย์บอก all เป็น False", "และข่าวดีคือคำตอบ True False Not Given เรียงตามลำดับในบทความ ช่วยให้หาเจอเร็วขึ้นค่ะ"] },
+    { "k": "points", "head": "Matching Headings",
+      "items": ["อ่าน **ประโยคแรกและสุดท้าย** ของย่อหน้า", "ถามว่า: ย่อหน้านี้ **พูดเรื่องอะไรเป็นหลัก**?", "ระวังหัวข้อที่ตรงกับ **รายละเอียดเล็ก** แต่ไม่ใช่ใจความหลัก", "ทำย่อหน้าที่ง่ายก่อน ตัดตัวเลือกออกไปเรื่อย ๆ"],
+      "say": ["Matching headings คือเลือกหัวข้อให้แต่ละย่อหน้า อ่านประโยคแรกและสุดท้ายก่อน", "ถามตัวเองว่าย่อหน้านี้พูดเรื่องอะไรเป็นหลัก", "กับดักคือหัวข้อที่มีคำตรงกับรายละเอียดเล็ก ๆ ในย่อหน้า แต่ไม่ใช่ใจความหลักค่ะ"] },
+    { "k": "formula", "head": "แผนเวลา 60 นาที",
+      "rows": [["Passage 1", "~17 นาที (ง่ายสุด)"], ["Passage 2", "~20 นาที"], ["Passage 3", "~23 นาที (ยากสุด)"], ["ข้อติดเกิน 2 นาที", "เดา จดไว้ ไปต่อ"]],
+      "say": ["แผนเวลา บทความแรกประมาณสิบเจ็ดนาที บทความสองยี่สิบนาที บทความสามยี่สิบสามนาที เพราะยากที่สุด", "IELTS ไม่หักคะแนนตอบผิด ห้ามเว้นว่างเช่นกันค่ะ"] },
+    { "k": "exam", "q": "Text: \"Some researchers believe that coffee may improve memory.\" Statement: \"Coffee improves memory for all people.\"", "o": ["TRUE", "FALSE", "NOT GIVEN"], "a": 1, "why": "บทความบอกแค่ some researchers + may แต่โจทย์บอก all + improves (แน่นอน) → ขัดแย้ง",
+      "say": ["ลองข้อนี้ บทความบอกว่านักวิจัยบางคนเชื่อว่ากาแฟอาจช่วยความจำ", "โจทย์บอกว่ากาแฟช่วยความจำของทุกคน ซึ่งขัดแย้งกับคำว่า some และ may จึงเป็น False ค่ะ"] },
+    { "k": "tip", "text": "ห้ามใช้ความรู้ส่วนตัว: ตอบจาก **สิ่งที่บทความเขียนเท่านั้น** แม้โจทย์จะจริงในโลกก็ตาม",
+      "say": ["กฎเหล็ก ตอบจากสิ่งที่บทความเขียนเท่านั้น ต่อให้เรารู้ว่าโจทย์จริงในโลก ถ้าบทความไม่บอก ก็คือ Not Given ค่ะ"] }
+  ],
+  "quiz": [
+    { "q": "Text: \"The bridge was completed in 2010.\" Statement: \"The bridge was finished in 2010.\"", "o": ["TRUE", "FALSE", "NOT GIVEN"], "a": 0, "why": "completed = finished → ตรงกัน" },
+    { "q": "Text: \"The bridge was completed in 2010.\" Statement: \"The bridge cost $5 million.\"", "o": ["TRUE", "FALSE", "NOT GIVEN"], "a": 2, "why": "ไม่พูดถึงราคา" },
+    { "q": "Text: \"Only two species of the bird remain.\" Statement: \"Many species of the bird still exist.\"", "o": ["TRUE", "FALSE", "NOT GIVEN"], "a": 1, "why": "only two ≠ many → ขัดแย้ง" },
+    { "q": "Text: \"Most students prefer online classes.\" Statement: \"All students prefer online classes.\"", "o": ["TRUE", "FALSE", "NOT GIVEN"], "a": 1, "why": "most ≠ all" },
+    { "q": "Text: \"The city introduced bike lanes in 2019.\" Statement: \"The bike lanes reduced traffic accidents.\"", "o": ["TRUE", "FALSE", "NOT GIVEN"], "a": 2, "why": "ไม่ได้บอกผลต่ออุบัติเหตุ" },
+    { "q": "Text: \"The festival is held every summer.\" Statement: \"The festival takes place once a year.\"", "o": ["TRUE", "FALSE", "NOT GIVEN"], "a": 0, "why": "every summer = ปีละครั้ง" },
+    { "q": "\"Not Given\" means the information is:", "o": ["the opposite of the text", "not in the text", "partly true", "in the title"], "a": 1, "why": "ไม่มีในบทความ" },
+    { "q": "For matching headings, you should focus on:", "o": ["the main idea of the paragraph", "the longest word", "small numbers", "the first word only"], "a": 0, "why": "ใจความหลักของย่อหน้า" },
+    { "q": "The answers to True/False/Not Given questions usually appear:", "o": ["in random order", "in the same order as the text", "only in the last paragraph", "in the title"], "a": 1, "why": "เรียงตามลำดับบทความ" },
+    { "q": "Which passage in IELTS Academic Reading is usually the hardest?", "o": ["Passage 1", "Passage 2", "Passage 3", "They are all equal"], "a": 2, "why": "Passage 3 ยากสุด" }
+  ],
+  "notes": [
+    { "h": "คำถามประเภทอื่นใน IELTS Reading", "items": ["Multiple choice, Sentence completion, Summary completion", "Matching information (ข้อมูลอยู่ย่อหน้าไหน), Matching features (คน/สิ่งกับข้อความ)", "Yes/No/Not Given = เหมือน T/F/NG แต่ถามความเห็นผู้เขียน"] }
+  ]
+}

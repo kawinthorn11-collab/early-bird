@@ -1,0 +1,276 @@
+{
+ "id": "G10",
+ "week": 15,
+ "level": "B1",
+ "track": "grammar",
+ "title_th": "a, an, the หรือไม่ใส่อะไรเลย",
+ "title_en": "Articles: a, an, the, and no article",
+ "goal_th": "ใส่ a/an เมื่อพูดถึงครั้งแรก ใช้ the เมื่อผู้ฟังรู้ว่าอันไหน และรู้กรณีที่ไม่ต้องใส่คำนำหน้านาม",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "A, An, The",
+   "sub": "คำเล็กที่บอกว่าเราพูดเป็นธรรมชาติแค่ไหน",
+   "say": [
+    "สวัสดีค่ะ ภาษาไทยไม่มีคำนำหน้านาม เราจึงลืมใส่ a กับ the บ่อยมาก วันนี้จะสรุปกฎที่ใช้ได้จริงให้เหลือแค่ไม่กี่ข้อค่ะ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "a vs an: ดูที่เสียง ไม่ใช่ตัวอักษร",
+   "a": {
+    "title": "a + เสียงพยัญชนะ",
+    "items": [
+     "a book, a student",
+     "**a university** (ยู-)",
+     "**a one-way** ticket (วัน-)"
+    ]
+   },
+   "b": {
+    "title": "an + เสียงสระ",
+    "items": [
+     "an apple, an idea",
+     "**an hour** (h ไม่ออกเสียง)",
+     "**an MBA** (เอ็ม-)"
+    ]
+   },
+   "say": [
+    "a กับ an เลือกจากเสียงแรกของคำ ไม่ใช่ตัวอักษร",
+    "university ขึ้นต้นด้วย u แต่ออกเสียงว่า ยู เป็นเสียงพยัญชนะ จึงใช้ a university",
+    "ส่วน hour ไม่ออกเสียง h เริ่มด้วยเสียงสระ จึงใช้ an hour ค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "the ใช้เมื่อ…",
+   "items": [
+    "พูดถึง **ครั้งที่สอง**: I bought a book. **The** book is about AI.",
+    "ผู้ฟัง **รู้ว่าอันไหน**: Can you close **the** door?",
+    "มีอันเดียว: **the** sun, **the** internet, **the** president",
+    "ขั้นสุด/ลำดับ: **the** best, **the** first",
+    "เจาะจงด้วยส่วนขยาย: **the** man **who called you**"
+   ],
+   "say": [
+    "the ใช้เมื่อผู้ฟังรู้ว่าเราพูดถึงอันไหน",
+    "เช่นพูดถึงเป็นครั้งที่สอง หรือมีอยู่อันเดียวในโลก หรือใช้กับขั้นสุดและลำดับที่",
+    "และเมื่อมีส่วนขยายบอกเจาะจง เช่น the man who called you"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "ไม่ใส่อะไรเลย เมื่อ…",
+   "items": [
+    "พูดถึง **ทั่วไป** พหูพจน์/นับไม่ได้: **Students** need sleep. **Money** isn't everything.",
+    "ชื่อคน เมือง ประเทศส่วนใหญ่: Bangkok, Japan (แต่ **the** UK, **the** USA)",
+    "มื้ออาหาร ภาษา วิชา: have lunch, speak English, study history",
+    "go to **school/bed/work/university** (ไปตามหน้าที่)"
+   ],
+   "say": [
+    "ไม่ต้องใส่อะไรเลยเมื่อพูดถึงสิ่งทั่วไปแบบพหูพจน์หรือนับไม่ได้",
+    "ชื่อประเทศส่วนใหญ่ไม่ใส่ ยกเว้นชื่อที่เป็นสหภาพหรือรัฐ อย่าง the UK the USA",
+    "และมื้ออาหาร ภาษา วิชาเรียน ไม่ใส่ค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ฟังแล้วพูดตาม",
+   "v": "reader",
+   "items": [
+    [
+     "I saw **a** dog and **a** cat. **The** dog was chasing **the** cat.",
+     "ครั้งแรก a, ครั้งที่สอง the"
+    ],
+    [
+     "She's **an** English teacher at **a** university.",
+     "an + เสียงสระ, a + ยู"
+    ],
+    [
+     "**The** Thai food at this place is great.",
+     "เจาะจงร้านนี้"
+    ],
+    [
+     "**Thai food** is popular around the world.",
+     "พูดทั่วไป"
+    ]
+   ],
+   "say": [
+    "สังเกตสองประโยคสุดท้าย Thai food เหมือนกัน แต่ประโยคแรกเจาะจงร้านนี้จึงใส่ the ประโยคหลังพูดทั่วไปไม่ใส่ค่ะ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "พลาดบ่อย",
+   "items": [
+    [
+     "I am student.",
+     "I am **a** student.",
+     "อาชีพ/สถานะเอกพจน์ต้องมี a"
+    ],
+    [
+     "The life is hard.",
+     "**Life** is hard.",
+     "พูดทั่วไป ไม่ใส่ the"
+    ],
+    [
+     "He plays the football.",
+     "He plays **football**.",
+     "กีฬาไม่ใส่ the"
+    ],
+    [
+     "I'm going to the bed.",
+     "I'm going to **bed**.",
+     "go to bed = ไปนอน"
+    ]
+   ],
+   "say": [
+    "ข้อผิดอันดับหนึ่งของคนไทยคือ I am student ต้องมี a เสมอ",
+    "และอย่าใส่ the กับสิ่งทั่วไป อย่าง life หรือ love ค่ะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "Ms. Lee is ___ honest manager who always listens to her team.",
+   "o": [
+    "a",
+    "an",
+    "the",
+    "–"
+   ],
+   "a": 1,
+   "why": "honest ออกเสียงขึ้นต้นด้วยสระ (h ไม่ออกเสียง) → an",
+   "say": [
+    "ข้อนี้ honest ขึ้นต้นด้วยตัว h แต่ไม่ออกเสียง",
+    "เสียงแรกเป็นสระ จึงตอบ an ค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ก่อนเขียนคำนามเอกพจน์นับได้ทุกตัว ถามว่า **มี a/an/the/my/this หรือยัง?** ห้ามปล่อยเปลือย",
+   "say": [
+    "เคล็ดลับตอนเขียน คำนามเอกพจน์ที่นับได้ ห้ามอยู่ตัวเปล่า ต้องมี a the my this อย่างใดอย่างหนึ่งเสมอค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "She wants to be ___ engineer.",
+   "o": [
+    "a",
+    "–",
+    "the",
+    "an"
+   ],
+   "a": 3,
+   "why": "engineer เสียงสระ → an"
+  },
+  {
+   "q": "It takes ___ hour to get to the airport.",
+   "o": [
+    "a",
+    "the",
+    "an",
+    "–"
+   ],
+   "a": 2,
+   "why": "hour (h ไม่ออกเสียง) → an"
+  },
+  {
+   "q": "I study at ___ university in Bangkok.",
+   "o": [
+    "an",
+    "a",
+    "the",
+    "–"
+   ],
+   "a": 1,
+   "why": "university ออกเสียง ยู → a"
+  },
+  {
+   "q": "I bought a shirt and a jacket. ___ jacket was on sale.",
+   "o": [
+    "The",
+    "An",
+    "A",
+    "–"
+   ],
+   "a": 0,
+   "why": "พูดถึงครั้งที่สอง → The"
+  },
+  {
+   "q": "___ is the most important thing in my life.",
+   "o": [
+    "The family",
+    "A family",
+    "Families the",
+    "Family"
+   ],
+   "a": 3,
+   "why": "พูดทั่วไป นามธรรม → ไม่ใส่"
+  },
+  {
+   "q": "He is ___ best player on the team.",
+   "o": [
+    "a",
+    "an",
+    "the",
+    "–"
+   ],
+   "a": 2,
+   "why": "ขั้นสุด → the"
+  },
+  {
+   "q": "My sister lives in ___ United Kingdom.",
+   "o": [
+    "a",
+    "the",
+    "an",
+    "–"
+   ],
+   "a": 1,
+   "why": "the United Kingdom / the UK"
+  },
+  {
+   "q": "We usually have ___ dinner at seven.",
+   "o": [
+    "–",
+    "the",
+    "a",
+    "an"
+   ],
+   "a": 0,
+   "why": "มื้ออาหารทั่วไปไม่ใส่"
+  },
+  {
+   "q": "Can you turn off ___ light, please?",
+   "o": [
+    "a",
+    "–",
+    "an",
+    "the"
+   ],
+   "a": 3,
+   "why": "ผู้ฟังรู้ว่าไฟดวงไหน → the"
+  },
+  {
+   "q": "___ students in my class are very friendly.",
+   "o": [
+    "A",
+    "An",
+    "The",
+    "–"
+   ],
+   "a": 2,
+   "why": "เจาะจงด้วย in my class → The"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ชื่อที่ใช้ the",
+   "items": [
+    "the UK, the USA, the Philippines, the Netherlands",
+    "แม่น้ำ/ทะเล/มหาสมุทร: the Chao Phraya, the Pacific",
+    "the + นามสกุลพหูพจน์ = ครอบครัว: the Smiths"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "G02", "week": 2, "level": "A2", "track": "grammar",
+  "title_th": "เล่าเรื่องที่จบไปแล้ว",
+  "title_en": "Past Simple: regular, irregular, did",
+  "goal_th": "เล่าเหตุการณ์ในอดีตด้วย Past Simple ได้ ทั้งประโยคบอกเล่า ปฏิเสธ และคำถาม และจำกริยาอปกติที่ใช้บ่อยได้",
+  "scenes": [
+    { "k": "title", "big": "Past Simple", "sub": "เรื่องที่เกิดขึ้นและจบไปแล้ว",
+      "say": ["สวัสดีค่ะ สัปดาห์ที่สองแล้ว วันนี้เราจะเล่าเรื่องเมื่อวาน เมื่อปีที่แล้ว หรือตอนเด็ก ด้วย Past Simple กันค่ะ ภาษาไทยไม่เปลี่ยนรูปกริยา แต่ภาษาอังกฤษเปลี่ยน ต้องฝึกให้เป็นนิสัยค่ะ"] },
+    { "k": "timeline", "head": "จบแล้ว ไม่เกี่ยวกับตอนนี้",
+      "marks": [{ "label": "yesterday", "at": 40 }, { "label": "last year", "at": 15 }, { "label": "in 2020", "at": 5 }],
+      "say": ["Past Simple คือเหตุการณ์ที่เกิดและจบแล้วในอดีต มักมีเวลาบอกชัด ๆ", "เช่น yesterday last week in 2020 หรือ two days ago"] },
+    { "k": "formula", "head": "สูตร",
+      "rows": [["บอกเล่า", "S + V2"], ["ปฏิเสธ", "S + did + not + V1"], ["คำถาม", "Did + S + V1 ?"], ["be", "was / were"]],
+      "say": ["สูตรบอกเล่าใช้กริยาช่องสองค่ะ", "ปฏิเสธกับคำถามใช้ did แล้วกริยากลับเป็นช่องหนึ่งเสมอ จำไว้ว่า did ใช้ครั้งเดียวพอ", "ส่วน verb to be ใช้ was กับ I he she it และ were กับ you we they"] },
+    { "k": "points", "head": "กริยาปกติ เติม -ed",
+      "items": ["ทั่วไป +ed: **worked**, **played**", "ลงท้าย e +d: **lived**, **liked**", "พยัญชนะ + y → ied: **studied**, **tried**", "สระเสียงสั้น+พยัญชนะ ซ้ำตัวท้าย: **stopped**, **planned**"],
+      "say": ["กริยาปกติเติม ed มีกฎสะกดสี่ข้อ", "ทั่วไปเติม ed ลงท้าย e เติมแค่ d", "พยัญชนะตามด้วย y เปลี่ยนเป็น ied และคำสั้นที่ลงท้ายสระเสียงสั้นกับพยัญชนะ ให้ซ้ำตัวท้ายก่อนค่ะ"] },
+    { "k": "compare", "head": "ออกเสียง -ed สามแบบ",
+      "a": { "title": "/t/ /d/", "items": ["worked /t/", "watched /t/", "played /d/", "cleaned /d/"] },
+      "b": { "title": "/ɪd/", "items": ["wanted", "needed", "visited", "decided"] },
+      "say": ["การออกเสียง ed ก็สำคัญ ส่วนใหญ่ออกเสียงเป็นเสียง ท หรือ ด สั้น ๆ ไม่ต้องเพิ่มพยางค์", "แต่ถ้ากริยาลงท้ายด้วยเสียง t หรือ d เช่น want need ต้องออกเป็น อิด เพิ่มพยางค์ค่ะ"] },
+    { "k": "examples", "head": "กริยาอปกติที่ใช้บ่อย", "v": "strict",
+      "items": [["I **went** to Bangkok last weekend.", "go → went"], ["She **bought** a new laptop.", "buy → bought"], ["We **ate** at a night market.", "eat → ate"], ["They **took** a lot of photos.", "take → took"], ["He **met** his friends at the station.", "meet → met"]],
+      "say": ["กริยาอปกติต้องจำรูปเอง ฟังและพูดตามห้าคำที่ใช้บ่อยที่สุดนะคะ"] },
+    { "k": "examples", "head": "ปฏิเสธและคำถาม", "v": "kind",
+      "items": [["I **didn't go** to class yesterday.", "ไม่ใช่ didn't went"], ["**Did** you **finish** your homework?", "Did แล้ว finish ช่องหนึ่ง"], ["Where **did** you **buy** that bag?", "Wh + did + S + V1"], ["The test **wasn't** difficult.", "be ใช้ was not"]],
+      "say": ["มาดูประโยคปฏิเสธและคำถามกันค่ะ สังเกตกริยาหลัง did ให้ดี"] },
+    { "k": "fix", "head": "จุดพลาดยอดฮิต",
+      "items": [["I didn't went there.", "I **didn't go** there.", "หลัง did ใช้ V1"], ["Did you saw it?", "**Did** you **see** it?", "did บอกอดีตแล้ว กริยาไม่ต้องเปลี่ยน"], ["I go to Phuket last year.", "I **went** to Phuket last year.", "มี last year ต้องใช้ V2"], ["She was go home.", "She **went** home.", "ห้ามเอา was มาวางหน้ากริยาแท้"]],
+      "say": ["จุดพลาดยอดฮิตคือเปลี่ยนรูปกริยาสองครั้ง แบบ didn't went", "อีกข้อคือมีคำบอกอดีตแต่ลืมเปลี่ยนกริยา เพราะติดภาษาไทย", "และอย่าใช้ was หน้ากริยาแท้ เพื่อบอกอดีตนะคะ ใช้ช่องสองไปเลย"] },
+    { "k": "exam", "q": "I ___ my keys this morning, so I was late.", "o": ["lose", "lost", "losed", "did lose"], "a": 1, "why": "this morning ที่ผ่านไปแล้ว → V2 lost (lose เป็นกริยาอปกติ)",
+      "say": ["ข้อสอบลองดูค่ะ this morning และ was late บอกว่าเป็นเรื่องที่จบแล้ว", "lose เป็นกริยาอปกติ ช่องสองคือ lost ค่ะ"] },
+    { "k": "tip", "text": "ฝึกทุกคืน: พูด **3 ประโยค** ว่าวันนี้ทำอะไร เช่น *I woke up at seven. I had rice. I studied English.*",
+      "say": ["การบ้านง่าย ๆ ทุกคืนก่อนนอน พูดสามประโยคว่าวันนี้ทำอะไรด้วย Past Simple ทำทุกวันหนึ่งสัปดาห์ แล้วจะพูดได้เองโดยไม่ต้องคิดค่ะ"] }
+  ],
+  "quiz": [
+    { "q": "We ___ a great movie last night.", "o": ["see", "saw", "seen", "seed"], "a": 1, "why": "last night → V2 ของ see คือ saw" },
+    { "q": "___ you call your mom yesterday?", "o": ["Did", "Do", "Were", "Was"], "a": 0, "why": "คำถามอดีตที่มีกริยาแท้ call → Did" },
+    { "q": "He didn't ___ the email.", "o": ["sent", "sends", "sending", "send"], "a": 3, "why": "หลัง didn't ใช้ V1 → send" },
+    { "q": "The weather ___ terrible on Saturday.", "o": ["were", "is", "was", "be"], "a": 2, "why": "the weather = it, อดีต → was" },
+    { "q": "She ___ English at university.", "o": ["studied", "studyed", "studies", "study"], "a": 0, "why": "พยัญชนะ+y → ied: studied (เล่าอดีต)" },
+    { "q": "They ___ the bus because they woke up late.", "o": ["missed", "miss", "did miss", "missing"], "a": 0, "why": "woke up บอกเป็นเรื่องอดีต → missed" },
+    { "q": "What time ___ the class start?", "o": ["was", "did", "were", "is"], "a": 1, "why": "Wh + did + S + V1 (start เป็นกริยาแท้)" },
+    { "q": "I ___ at home because I was sick.", "o": ["stay", "stays", "stayed", "was stay"], "a": 2, "why": "was sick บอกอดีต → stayed" },
+    { "q": "My parents ___ in Korat ten years ago.", "o": ["live", "lived", "were live", "living"], "a": 1, "why": "ten years ago → lived ไม่ใช้ were หน้ากริยาแท้" },
+    { "q": "___ the exam difficult?", "o": ["Did", "Does", "Were", "Was"], "a": 3, "why": "ไม่มีกริยาแท้ มีแต่ difficult → ใช้ be: Was" }
+  ],
+  "notes": [
+    { "h": "กริยาอปกติ 20 ตัวแรกที่ต้องจำ", "items": ["be-was/were, have-had, do-did, go-went, get-got", "make-made, say-said, see-saw, come-came, take-took", "know-knew, think-thought, give-gave, find-found, tell-told", "buy-bought, eat-ate, meet-met, write-wrote, leave-left"] },
+    { "h": "คำบอกเวลาอดีต", "items": ["yesterday, last night/week/month/year", "two days ago, a long time ago", "in 2020, when I was a child, this morning (ที่ผ่านไปแล้ว)"] }
+  ]
+}

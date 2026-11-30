@@ -1,4 +1,4 @@
-// npm run generate:audio [-- --budget 12000 --dry]
+// npm run generate:audio [-- --budget 12000 --dry --b2]
 // Pre-generates every voice line once (ElevenLabs API, key from .env only) and stores it as public/audio/<hash>.mp3.
 // Files already in manifest.json are never paid for again. Slow versions are made locally with ffmpeg (no credits).
 import { readFile, writeFile, appendFile, access } from 'node:fs/promises';
@@ -12,12 +12,20 @@ const args = process.argv.slice(2);
 const flag = (n, d) => { const i = args.indexOf(`--${n}`); return i < 0 ? d : args[i + 1] ?? true; };
 const DRY = args.includes('--dry');
 const MODEL = 'eleven_v4_turbo'; // 0.5 credit per character (checked via /v1/models on 2026-11-12)
+const MODEL_B2 = 'eleven_v4'; // full v4, 1 credit per character: the Road to B2 narration and listening tests
+const RATE = { eleven_v4: 1, eleven_v4_turbo: 0.5 };
 const VOICES = {
   guide: '7XW5JhaNn90bnFojQ5DA', // Mali – natural & clear Thai (female)
   kind: 'EXAVITQu4vr4xnSDxMaL', // Sarah – American (female)
   strict: 'onwK4e9ZLuTAKqWW03F9', // Daniel – British (male)
   asian: 'bcdIY58WBBzAMmef52NW', // Zie – Thai narrator speaking English (Asian accent)
   reader: 'Xb7hH8MSUJpSbSDYk0k2', // Alice – clear British educator (female)
+  ake: 'JTfQv1rq84UdcXVunY5m', // Ake – Thai (male)
+  will: 'bIHbv24MWmeRgasZH58o', // Will – American (male, young)
+  jess: 'cgSgspJ2msm6clMCkdW9', // Jessica – American (female, young)
+  charlie: 'IKne3meq5aSn9XLyUdCD', // Charlie – Australian (male)
+  lily: 'pFZP5JQG7iQjIQuC4Bku', // Lily – British (female)
+  george: 'JBFqnCBsd6RMkjVDRZzb', // George – British (male)
 };
 const AUDIO = path.join(ROOT, 'public/audio');
 
@@ -30,7 +38,16 @@ export const interviewerFor = (id) => ['kind', 'strict', 'asian'][parseInt(audio
 const c = await loadContent();
 /** [priority, voice, text, slowToo] in the order credits should be spent */
 const jobs = [];
-const add = (prio, voice, text, slow = false) => text && jobs.push({ prio, voice, text: text.trim(), slow });
+const add = (prio, voice, text, slow = false, model = MODEL, order = 0) => text && jobs.push({ prio, voice, text: text.trim(), slow, model, order });
+// 0. Road to B2, week by week (episodes and mock-test listening), so the weeks he reaches first are voiced first
+const b2dir = path.join(ROOT, 'content/b2');
+const readDir = async (d) => Promise.all((await (await import('node:fs/promises')).readdir(path.join(b2dir, d)).catch(() => [])).filter((f) => f.endsWith('.json')).map(async (f) => JSON.parse(await readFile(path.join(b2dir, d, f), 'utf8'))));
+for (const e of await readDir('episodes')) for (const s of e.scenes) {
+  s.say.forEach((x) => add(0, 'guide', x, false, MODEL_B2, e.week));
+  if (s.k === 'examples') s.items.forEach(([en]) => add(0, s.v ?? 'reader', en.replace(/\*\*/g, ''), false, MODEL_B2, e.week));
+  if (s.k === 'dialogue') s.turns.forEach(([who, en]) => add(0, s.cast[who].v, en, false, MODEL_B2, e.week));
+}
+for (const m of await readDir('mocks')) for (const s of m.sections) (s.audio ?? []).forEach(([v, x]) => add(0, v, x, false, MODEL_B2, m.week));
 // 1. interview questions (+ follow-ups) in the interviewer's own voice
 add(1, 'kind', "Good morning. Please have a seat. Let's begin.");
 for (const q of c.interview.questions) { const v = interviewerFor(q.id); add(1, v, q.q); q.follow.forEach((f) => add(1, v, f)); }
@@ -52,7 +69,8 @@ for (const l of c.lessons) l.discover.examples.forEach((e) => add(4, 'reader', e
 const manPath = path.join(AUDIO, 'manifest.json');
 const manifest = JSON.parse(await readFile(manPath, 'utf8').catch(() => '{}'));
 const seen = new Set();
-const todo = jobs.sort((a, b) => a.prio - b.prio).filter((j) => { const k = audioKey(j.voice, j.text); if (seen.has(k) || manifest[k]) return false; seen.add(k); return true; });
+const ONLY_B2 = args.includes('--b2'); // spend credits on Road to B2 lines only
+const todo = jobs.filter((j) => !ONLY_B2 || j.prio === 0).sort((a, b) => a.prio - b.prio || a.order - b.order).filter((j) => { const k = audioKey(j.voice, j.text); if (seen.has(k) || manifest[k]) return false; seen.add(k); return true; });
 const slowTodo = jobs.filter((j) => j.slow && !manifest[audioKey(j.voice, j.text, true)]);
 
 const key = await env();
@@ -62,8 +80,8 @@ if (key) {
   if (sub?.character_limit) creditsLeft = sub.character_limit - sub.character_count;
 }
 const budget = Math.min(Number(flag('budget', Infinity)), creditsLeft - 1500); // keep a reserve for later fixes
-const cost = (t) => Math.ceil(t.length * 0.5);
-console.log(`to generate: ${todo.length} lines, ${todo.reduce((a, j) => a + j.text.length, 0)} chars (~${todo.reduce((a, j) => a + cost(j.text), 0)} credits). Credits left: ${creditsLeft}. Budget: ${budget}`);
+const cost = (j) => Math.ceil(j.text.length * RATE[j.model]);
+console.log(`to generate: ${todo.length} lines, ${todo.reduce((a, j) => a + j.text.length, 0)} chars (~${todo.reduce((a, j) => a + cost(j), 0)} credits). Credits left: ${creditsLeft}. Budget: ${budget}`);
 if (DRY || !key) { if (!key) console.log('No ELEVENLABS_API_KEY in .env — the app will use the browser voice.'); process.exit(0); }
 
 let spent = 0; const byPrio = {}; let made = 0; let failed = 0;
@@ -71,14 +89,14 @@ const queue = [...todo];
 async function worker() {
   while (queue.length) {
     const j = queue.shift();
-    if (spent + cost(j.text) > budget) { continue; }
-    spent += cost(j.text);
+    if (spent + cost(j) > budget) { continue; }
+    spent += cost(j);
     const k = audioKey(j.voice, j.text);
     const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICES[j.voice]}?output_format=mp3_44100_64`, {
       method: 'POST', headers: { 'xi-api-key': key, 'content-type': 'application/json', accept: 'audio/mpeg' },
-      body: JSON.stringify({ text: j.text, model_id: MODEL, voice_settings: { stability: 0.5, similarity_boost: 0.75 } }),
+      body: JSON.stringify({ text: j.text, model_id: j.model, voice_settings: { stability: 0.5, similarity_boost: 0.75 } }),
     }).catch((e) => ({ ok: false, status: e.message }));
-    if (!r.ok) { failed++; spent -= cost(j.text); console.log('✗', r.status, j.voice, j.text.slice(0, 50), r.text ? (await r.text()).slice(0, 160) : ''); if (r.status === 401 || r.status === 402) queue.length = 0; continue; }
+    if (!r.ok) { failed++; spent -= cost(j); console.log('✗', r.status, j.voice, j.text.slice(0, 50), r.text ? (await r.text()).slice(0, 160) : ''); if (r.status === 401 || r.status === 402) queue.length = 0; continue; }
     await writeFile(path.join(AUDIO, `${k}.mp3`), Buffer.from(await r.arrayBuffer()));
     manifest[k] = `${k}.mp3`; made++;
     byPrio[j.prio] = (byPrio[j.prio] ?? 0) + j.text.length;
@@ -96,8 +114,8 @@ for (const j of slowTodo) {
 }
 await writeFile(manPath, JSON.stringify(manifest));
 
-const names = { 1: 'คำถามสัมภาษณ์', 2: 'ประโยค shadowing/พูด', 3: 'เสียงพากย์แอนิเมชัน', 4: 'คำตอบตัวอย่าง/ตัวอย่างประโยค' };
-const line = `\n## รอบ ${new Date().toISOString().slice(0, 16).replace('T', ' ')}\n- โมเดล ${MODEL} (คิด 0.5 เครดิต/ตัวอักษร) · สร้าง ${made} ไฟล์ · ล้มเหลว ${failed} · ทำเสียงช้าด้วย ffmpeg ${slowMade} ไฟล์ (ไม่เสียเครดิต)\n` +
+const names = { 0: 'Road to B2 (eleven_v4)', 1: 'คำถามสัมภาษณ์', 2: 'ประโยค shadowing/พูด', 3: 'เสียงพากย์แอนิเมชัน', 4: 'คำตอบตัวอย่าง/ตัวอย่างประโยค' };
+const line = `\n## รอบ ${new Date().toISOString().slice(0, 16).replace('T', ' ')}\n- โมเดล ${MODEL_B2} (1 เครดิต/ตัวอักษร) สำหรับ A2→B2, ${MODEL} (0.5) สำหรับส่วนเดิม · สร้าง ${made} ไฟล์ · ล้มเหลว ${failed} · ทำเสียงช้าด้วย ffmpeg ${slowMade} ไฟล์ (ไม่เสียเครดิต)\n` +
   Object.entries(byPrio).map(([p, n]) => `- ${names[p]}: ${n} ตัวอักษร`).join('\n') + `\n- ใช้ไปรวม ~${spent} เครดิต · คงเหลือก่อนรอบนี้ ${creditsLeft}\n`;
 await appendFile(path.join(ROOT, 'AUDIO_REPORT.md'), line);
 console.log(line);

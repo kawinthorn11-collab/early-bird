@@ -1,0 +1,332 @@
+{
+ "id": "G04",
+ "week": 5,
+ "level": "A2",
+ "track": "grammar",
+ "title_th": "พูดถึงอนาคต: will, be going to, กำลังจะ",
+ "title_en": "Future forms: will, going to, present continuous",
+ "goal_th": "เลือก will, be going to หรือ present continuous ให้ตรงกับการตัดสินใจทันที แผนที่คิดไว้ หรือนัดที่ตกลงแล้ว",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Talking about the Future",
+   "sub": "will · going to · กำลังจะ",
+   "say": [
+    "สวัสดีค่ะ ภาษาไทยใช้คำว่าจะคำเดียวกับทุกอนาคต แต่ภาษาอังกฤษมีสามแบบหลัก วันนี้จะแยกให้เห็นชัด ๆ ว่าแบบไหนใช้ตอนไหนค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "สามสูตร",
+   "rows": [
+    [
+     "will",
+     "S + will + V1"
+    ],
+    [
+     "going to",
+     "S + am/is/are + going to + V1"
+    ],
+    [
+     "นัดแล้ว",
+     "S + am/is/are + V-ing + เวลา"
+    ]
+   ],
+   "say": [
+    "will ตามด้วยกริยาช่องหนึ่ง",
+    "be going to ต้องมี is am are และตามด้วยกริยาช่องหนึ่ง",
+    "แบบที่สามคือ present continuous ใช้กับนัดหมายที่ตกลงแล้ว มีเวลาชัด"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "will vs going to",
+   "a": {
+    "title": "will",
+    "items": [
+     "ตัดสินใจ **ตอนพูด**: I'll get it!",
+     "สัญญา/เสนอ: I'll help you.",
+     "เดาจากความคิด: I think it will rain."
+    ]
+   },
+   "b": {
+    "title": "going to",
+    "items": [
+     "**แผน** ที่คิดไว้ก่อน: I'm going to study abroad.",
+     "เดาจาก **หลักฐาน**: Look at the clouds. It's going to rain."
+    ]
+   },
+   "say": [
+    "will ใช้ตอนตัดสินใจทันที ตอนพูด หรือสัญญาและเสนอความช่วยเหลือ",
+    "going to ใช้กับแผนที่คิดไว้แล้ว หรือเดาจากสิ่งที่เห็นตรงหน้า เช่นเมฆดำจะฝนตกแน่ ๆ"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "ฟังความต่าง",
+   "cast": [
+    {
+     "name": "Mai",
+     "v": "jess"
+    },
+    {
+     "name": "Tom",
+     "v": "will"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "The printer isn't working again.",
+     "เครื่องพิมพ์เสียอีกแล้ว"
+    ],
+    [
+     1,
+     "Don't worry, I'll fix it.",
+     "ไม่ต้องห่วง เดี๋ยวผมซ่อมให้"
+    ],
+    [
+     0,
+     "Thanks! What are you doing this weekend?",
+     "ขอบคุณ สุดสัปดาห์นี้ทำอะไร"
+    ],
+    [
+     1,
+     "I'm meeting my cousin on Saturday. We're going to visit a museum.",
+     "นัดลูกพี่ลูกน้องวันเสาร์ จะไปพิพิธภัณฑ์กัน"
+    ],
+    [
+     0,
+     "Nice. I think you'll enjoy it.",
+     "ดีจัง คิดว่าคุณต้องชอบ"
+    ]
+   ],
+   "say": [
+    "ฟังบทสนทนาสั้น ๆ แล้วลองเดาว่าแต่ละประโยคเป็นแบบไหน"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "เฉลยบทสนทนา",
+   "items": [
+    "**I'll fix it.** ตัดสินใจทันทีตอนเห็นปัญหา",
+    "**I'm meeting** my cousin. นัดตกลงแล้ว มีวันชัด",
+    "**We're going to visit** แผนที่คิดไว้",
+    "**you'll enjoy it** เดาจากความคิดเห็น"
+   ],
+   "say": [
+    "I'll fix it คือตัดสินใจทันที",
+    "I'm meeting my cousin on Saturday คือนัดที่ตกลงแล้ว",
+    "We're going to visit คือแผน และ you'll enjoy it คือความเห็นเรื่องอนาคตค่ะ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "พลาดบ่อย",
+   "items": [
+    [
+     "I will to go home.",
+     "I **will go** home.",
+     "หลัง will ไม่มี to"
+    ],
+    [
+     "I going to study.",
+     "I**'m going to** study.",
+     "ห้ามลืม am"
+    ],
+    [
+     "Tomorrow I go to the dentist at 3.",
+     "Tomorrow I**'m going** to the dentist at 3.",
+     "นัดแล้วใช้ continuous"
+    ],
+    [
+     "If it will rain, we stay home.",
+     "If it **rains**, we**'ll stay** home.",
+     "หลัง if ไม่ใช้ will"
+    ]
+   ],
+   "say": [
+    "ข้อพลาดที่เจอเยอะคือใส่ to หลัง will หรือลืม am is are หน้า going to",
+    "อีกข้อสำคัญ หลังคำว่า if และ when ที่พูดถึงอนาคต ใช้ present simple ไม่ใช้ will ค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "พูดตาม",
+   "v": "kind",
+   "items": [
+    [
+     "I'm going to take the TOEIC test next year.",
+     "แผนของเรา"
+    ],
+    [
+     "It's late. I'll call you tomorrow.",
+     "ตัดสินใจตอนพูด"
+    ],
+    [
+     "We're having a meeting at ten.",
+     "นัดตกลงแล้ว"
+    ],
+    [
+     "When I finish university, I'll work abroad.",
+     "when + present"
+    ]
+   ],
+   "say": [
+    "ฟังและพูดตามสี่ประโยคนี้ ประโยคแรกเป็นแผนของเราจริง ๆ ด้วยนะคะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "A: \"I don't have a pen.\" B: \"No problem. I ___ you mine.\"",
+   "o": [
+    "am going to lend",
+    "will lend",
+    "lend",
+    "am lending"
+   ],
+   "a": 1,
+   "why": "ตัดสินใจทันทีตอนได้ยินปัญหา → will",
+   "say": [
+    "ลองข้อนี้ เพื่อนบอกว่าไม่มีปากกา เราเสนอให้ยืมตอนนั้นเลย",
+    "จึงเป็นการตัดสินใจทันที ตอบ will lend ค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ถาม 3 ข้อ: **ตัดสินใจตอนนี้?** → will · **คิดไว้แล้ว?** → going to · **นัดแล้วมีเวลา?** → -ing",
+   "say": [
+    "สรุปคำถามสามข้อ ตัดสินใจตอนนี้ใช้ will คิดไว้แล้วใช้ going to นัดแล้วมีเวลาใช้ ing ค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Look at that car! It ___ hit the tree!",
+   "o": [
+    "will",
+    "is going to",
+    "goes to",
+    "is hitting to"
+   ],
+   "a": 1,
+   "why": "เห็นหลักฐานตรงหน้า → going to"
+  },
+  {
+   "q": "A: \"It's cold in here.\" B: \"I ___ close the window.\"",
+   "o": [
+    "'ll",
+    "am going to",
+    "am closing to",
+    "close"
+   ],
+   "a": 0,
+   "why": "ตัดสินใจทันที → I'll"
+  },
+  {
+   "q": "I ___ my dentist at 4 p.m. tomorrow. It's booked.",
+   "o": [
+    "will see",
+    "see",
+    "am seeing",
+    "saw"
+   ],
+   "a": 2,
+   "why": "นัดตกลงแล้วมีเวลา → present continuous"
+  },
+  {
+   "q": "She ___ to study in Japan next year. She's saving money now.",
+   "o": [
+    "will",
+    "goes",
+    "go",
+    "is going"
+   ],
+   "a": 3,
+   "why": "แผนที่คิดไว้แล้ว → is going (to study)"
+  },
+  {
+   "q": "If it ___ tomorrow, the trip will be cancelled.",
+   "o": [
+    "will rain",
+    "rains",
+    "is going to rain",
+    "rained"
+   ],
+   "a": 1,
+   "why": "หลัง if (อนาคต) ใช้ present simple"
+  },
+  {
+   "q": "I think the test ___ easy.",
+   "o": [
+    "is being",
+    "be",
+    "is going",
+    "will be"
+   ],
+   "a": 3,
+   "why": "I think + ความเห็นเรื่องอนาคต → will be"
+  },
+  {
+   "q": "\"We ___ going to buy a new car.\"",
+   "o": [
+    "is",
+    "will",
+    "are",
+    "be"
+   ],
+   "a": 2,
+   "why": "we + are going to"
+  },
+  {
+   "q": "I promise I ___ tell anyone.",
+   "o": [
+    "won't",
+    "am not going",
+    "don't",
+    "not will"
+   ],
+   "a": 0,
+   "why": "สัญญา → will not = won't"
+  },
+  {
+   "q": "When I ___ home, I'll text you.",
+   "o": [
+    "will get",
+    "get",
+    "am going to get",
+    "got"
+   ],
+   "a": 1,
+   "why": "หลัง when (อนาคต) ใช้ present simple"
+  },
+  {
+   "q": "What ___ you doing this evening?",
+   "o": [
+    "will",
+    "do",
+    "are",
+    "is"
+   ],
+   "a": 2,
+   "why": "ถามแผน/นัด: What are you doing this evening?"
+  }
+ ],
+ "notes": [
+  {
+   "h": "คำบอกเวลาอนาคต",
+   "items": [
+    "tomorrow, tonight, next week/month/year",
+    "in two days, in 2028, soon, later",
+    "this weekend, on Friday, at 6 p.m."
+   ]
+  },
+  {
+   "h": "รูปย่อ",
+   "items": [
+    "I will → I'll, will not → won't",
+    "I am going to → I'm going to (พูดเร็ว: I'm gonna)"
+   ]
+  }
+ ]
+}

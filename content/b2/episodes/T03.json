@@ -1,0 +1,47 @@
+{
+  "id": "T03", "week": 9, "level": "A2", "track": "talk",
+  "title_th": "สั่งอาหาร และขอแก้ปัญหาอย่างสุภาพ",
+  "title_en": "Ordering and complaining politely",
+  "goal_th": "สั่งอาหารและเครื่องดื่มได้ ถามรายละเอียด และแจ้งปัญหาอย่างสุภาพแต่ชัดเจน",
+  "scenes": [
+    { "k": "title", "big": "I'd like...", "sub": "สั่งอาหาร และแจ้งปัญหาแบบไม่เสียมารยาท",
+      "say": ["สวัสดีค่ะ วันนี้เราจะไปคาเฟ่และร้านอาหารกัน ฝึกสั่ง ถามรายละเอียด และแจ้งปัญหาเวลาอาหารผิด แบบสุภาพแต่ได้ผลค่ะ"] },
+    { "k": "formula", "head": "สั่งแบบสุภาพ",
+      "rows": [["อยากได้", "I'd like + noun / to + V1"], ["ขอ", "Can I have / Could I get + noun ?"], ["เลือก", "I'll have + noun"]],
+      "say": ["I'd like ย่อมาจาก I would like สุภาพกว่า I want มาก", "can I have หรือ could I get ก็ใช้ได้ และเวลาตัดสินใจเลือกเมนูนิยมพูดว่า I'll have"] },
+    { "k": "dialogue", "head": "ที่คาเฟ่",
+      "cast": [{ "name": "Barista", "v": "charlie" }, { "name": "Pete", "v": "will" }],
+      "turns": [[0, "Hi there! What can I get for you?", "รับอะไรดีครับ"], [1, "Hi. Could I get an iced latte, please?", "ขอลาเต้เย็นครับ"], [0, "Sure. What size would you like?", "ขนาดไหนครับ"], [1, "Medium, please. And could you make it less sweet?", "กลางครับ หวานน้อยได้ไหม"], [0, "No problem. For here or to go?", "ทานที่นี่หรือกลับบ้าน"], [1, "To go, please. Can I pay by card?", "กลับบ้านครับ จ่ายบัตรได้ไหม"], [0, "Of course. That's ninety-five baht.", "ได้ครับ เก้าสิบห้าบาท"]],
+      "say": ["ฟังพีทสั่งกาแฟกับบาริสต้าที่มีสำเนียงออสเตรเลีย"] },
+    { "k": "examples", "head": "ถามรายละเอียด", "v": "lily",
+      "items": [["What do you recommend?", "แนะนำอะไรดี"], ["Is this dish spicy?", "เผ็ดไหม"], ["Does it have any nuts in it?", "มีถั่วไหม"], ["Could we have the bill, please?", "เช็กบิลด้วย"]],
+      "say": ["ประโยคที่ใช้ถามรายละเอียดในร้านอาหาร ฟังแล้วพูดตามค่ะ"] },
+    { "k": "points", "head": "แจ้งปัญหา 3 ขั้น",
+      "items": ["**เปิดนุ่ม:** Excuse me, sorry to bother you, but…", "**บอกปัญหาชัด:** I think there's a mistake. I ordered the chicken, not the pork.", "**ขอทางแก้:** Could you change it, please?"],
+      "say": ["การแจ้งปัญหาแบบสุภาพมีสามขั้น", "เปิดนุ่ม ๆ ด้วย excuse me sorry to bother you", "บอกปัญหาให้ชัด แล้วขอทางแก้ด้วย could you ค่ะ"] },
+    { "k": "dialogue", "head": "อาหารผิดจาน",
+      "cast": [{ "name": "Pete", "v": "will" }, { "name": "Server", "v": "jess" }],
+      "turns": [[0, "Excuse me, sorry to bother you, but I think there's a mistake.", "ขอโทษนะครับ คิดว่าน่าจะผิดจาน"], [1, "Oh, I'm sorry. What's the problem?", "ขอโทษค่ะ มีปัญหาอะไรคะ"], [0, "I ordered the green curry, but this is red curry.", "สั่งแกงเขียวหวาน แต่นี่แกงแดง"], [1, "I'm so sorry about that. I'll change it right away.", "ขอโทษจริง ๆ เดี๋ยวเปลี่ยนให้ทันที"], [0, "Thank you. No worries.", "ขอบคุณครับ ไม่เป็นไร"]],
+      "say": ["ฟังการแจ้งปัญหาจริง สังเกตว่าพีทไม่ได้โกรธ แต่พูดชัด"] },
+    { "k": "fix", "head": "ฟังแล้วห้วนโดยไม่ตั้งใจ",
+      "items": [["I want water.", "**Could I have** some water, please?", "I want ฟังเหมือนสั่ง"], ["Check bill.", "**Could we have the bill**, please?", "check bill เป็นภาษาไทยปน"], ["This food is wrong!", "**I think there's a mistake** with my order.", "พูดถึงปัญหา ไม่ตำหนิคน"]],
+      "say": ["ประโยคซ้ายไม่ผิดแกรมมาร์มาก แต่ฟังห้วน", "สังเกตคำว่า please และ I think ช่วยให้ทุกอย่างนุ่มขึ้นทันทีค่ะ"] },
+    { "k": "tip", "text": "คำวิเศษ 3 คำ: **please · I think · Could you** ใส่เมื่อไหร่ฟังสุภาพขึ้นทันที",
+      "say": ["จำคำวิเศษสามคำ please I think และ could you ใส่ลงไปเมื่อไหร่ ภาษาอังกฤษของเราจะฟังสุภาพขึ้นทันทีค่ะ"] }
+  ],
+  "quiz": [
+    { "q": "The most polite way to order is:", "o": ["I want a latte.", "Give me latte.", "Latte now.", "I'd like a latte, please."], "a": 3, "why": "I'd like … please สุภาพที่สุด" },
+    { "q": "Server: \"For here or to go?\" You (กลับบ้าน): \"___\"", "o": ["To go, please.", "Go home.", "For go.", "Here to go."], "a": 0, "why": "to go = ซื้อกลับ" },
+    { "q": "\"Could we have the ___, please?\" (เช็กบิล)", "o": ["check bill", "money", "bill", "pay"], "a": 2, "why": "the bill (UK) / the check (US)" },
+    { "q": "\"Does it have ___ nuts in it?\"", "o": ["some", "any", "many of", "much"], "a": 1, "why": "คำถาม → any" },
+    { "q": "Which is the best way to start a complaint?", "o": ["Hey! This is wrong!", "Excuse me, sorry to bother you, but…", "You made a mistake!", "Why is it bad?"], "a": 1, "why": "เปิดนุ่ม ๆ ก่อนบอกปัญหา" },
+    { "q": "\"I ordered the chicken, ___ this is pork.\"", "o": ["so", "and", "because", "but"], "a": 3, "why": "ขัดแย้ง → but" },
+    { "q": "Server: \"What would you like?\" You: \"I'll ___ the pad thai.\"", "o": ["have", "had", "having", "to have"], "a": 0, "why": "I'll have … = ขอสั่ง …" },
+    { "q": "\"Could you make it ___ sweet?\" (หวานน้อย)", "o": ["few", "little", "less", "fewer"], "a": 2, "why": "less + adj = น้อยลง" },
+    { "q": "Server: \"I'm so sorry about that.\" You: \"___\"", "o": ["Yes, you are.", "No worries.", "Sorry too.", "It is your fault."], "a": 1, "why": "No worries. = ไม่เป็นไร" },
+    { "q": "\"What do you ___?\" (ขอคำแนะนำเมนู)", "o": ["suggest me", "recommend", "advice", "recommend me to"], "a": 1, "why": "What do you recommend? เป็นวลีมาตรฐาน" }
+  ],
+  "notes": [
+    { "h": "คำที่ใช้บ่อยในร้าน", "items": ["less sweet / no ice / extra shot / oat milk", "for here (dine in) / to go (take away)", "split the bill = หารบิล, keep the change = ไม่ต้องทอน", "allergic to … = แพ้ …"] }
+  ]
+}

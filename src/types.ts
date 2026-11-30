@@ -72,6 +72,8 @@ export type Progress = {
   speak: { sessions: number[]; interviews: number };
   myAnswers: Record<string, { th: string; en: string }>;
   runs?: { t: number; xp: number; best: number; ok: number; n: number }[];
+  /** Road to B2: the day the 52-week course started, and finished episodes / mock tests with their best score (%). */
+  b2?: { start: ISODate; eps: Record<string, { done: ISODate; best: number }> };
 };
 
 export type RecordingMeta = {

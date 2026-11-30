@@ -1,0 +1,293 @@
+{
+ "id": "G18",
+ "week": 30,
+ "level": "B1",
+ "track": "grammar",
+ "title_th": "ทำมาตลอดจนถึงตอนนี้ (Present Perfect Continuous)",
+ "title_en": "Present Perfect Continuous: I've been waiting for…",
+ "goal_th": "ใช้ have/has been + V-ing เน้นระยะเวลาของการกระทำที่ยังต่อเนื่อง และแยกจาก Present Perfect ที่เน้นผลลัพธ์ได้",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "I've been waiting!",
+   "sub": "เน้นว่าทำมานานแค่ไหน",
+   "say": [
+    "สวัสดีค่ะ เวลาเพื่อนมาสายแล้วเราอยากบอกว่า รอมาครึ่งชั่วโมงแล้วนะ ภาษาอังกฤษใช้ I've been waiting for half an hour วันนี้มาเรียนกาลที่เน้นระยะเวลานี้กันค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "สูตร",
+   "rows": [
+    [
+     "บอกเล่า",
+     "S + have/has + been + V-ing"
+    ],
+    [
+     "ปฏิเสธ",
+     "S + haven't/hasn't + been + V-ing"
+    ],
+    [
+     "คำถาม",
+     "Have/Has + S + been + V-ing ?"
+    ],
+    [
+     "ถามระยะเวลา",
+     "How long have you been + V-ing ?"
+    ]
+   ],
+   "say": [
+    "สูตรยาวหน่อย have หรือ has ตามด้วย been แล้วกริยาเติม ing",
+    "คำถามที่ใช้บ่อยที่สุดคือ how long have you been ทำอะไรมานานแค่ไหนแล้วค่ะ"
+   ]
+  },
+  {
+   "k": "timeline",
+   "head": "เริ่มในอดีต ยังทำอยู่",
+   "marks": [
+    {
+     "label": "เริ่มรอ 6:00",
+     "at": 30
+    },
+    {
+     "label": "been waiting",
+     "at": 30,
+     "to": 60
+    },
+    {
+     "label": "อาจรอต่อ",
+     "at": 72
+    }
+   ],
+   "say": [
+    "ภาพคือการกระทำที่เริ่มในอดีต ทำต่อเนื่องมาถึงตอนนี้ และอาจทำต่อไปอีก",
+    "จุดเน้นคือความต่อเนื่องและระยะเวลา ว่าทำมานานแค่ไหนค่ะ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "เน้นระยะเวลา vs เน้นผล",
+   "a": {
+    "title": "Perfect Continuous: กิจกรรม/ระยะเวลา",
+    "items": [
+     "I**'ve been writing** my essay all morning.",
+     "(ยังไม่เสร็จ เหนื่อยแล้ว)",
+     "How long…?"
+    ]
+   },
+   "b": {
+    "title": "Present Perfect: ผล/จำนวน",
+    "items": [
+     "I**'ve written** three pages.",
+     "(ได้ผลงานสามหน้า)",
+     "How many / How much…?"
+    ]
+   },
+   "say": [
+    "เทียบให้ชัด I've been writing all morning เน้นว่าเขียนมาตลอดทั้งเช้า อาจยังไม่เสร็จ",
+    "I've written three pages เน้นผลลัพธ์ว่าได้กี่หน้า",
+    "ถ้ามีตัวเลขจำนวนชิ้น ใช้ present perfect ธรรมดาค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ฟังแล้วพูดตาม",
+   "v": "jess",
+   "items": [
+    [
+     "I**'ve been learning** English **for** ten years.",
+     "ยังเรียนอยู่"
+    ],
+    [
+     "She**'s been working** here **since** January.",
+     "ทำงานตั้งแต่มกราคม"
+    ],
+    [
+     "You look tired. **Have** you **been studying**?",
+     "หลักฐานที่เห็นตอนนี้"
+    ],
+    [
+     "It**'s been raining** all day.",
+     "ตกทั้งวัน"
+    ],
+    [
+     "How long **have** you **been waiting**?",
+     "รอนานแค่ไหน"
+    ]
+   ],
+   "say": [
+    "ประโยคที่สาม you look tired have you been studying ใช้เมื่อเห็นผลข้างเคียงของการกระทำที่เพิ่งทำต่อเนื่องมา ฟังแล้วพูดตามค่ะ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "พลาดบ่อย",
+   "items": [
+    [
+     "I am waiting for one hour.",
+     "I**'ve been waiting** for an hour.",
+     "ระยะเวลาถึงตอนนี้"
+    ],
+    [
+     "I've been knowing her for years.",
+     "I**'ve known** her for years.",
+     "know ไม่ใช้ -ing"
+    ],
+    [
+     "She has been read five books.",
+     "She **has read** five books.",
+     "จำนวน → perfect ธรรมดา"
+    ]
+   ],
+   "say": [
+    "ข้อแรกเป็นข้อผิดที่คนไทยพูดบ่อยที่สุด I am waiting for one hour ต้องเป็น I've been waiting for an hour",
+    "และกริยาแสดงสภาวะอย่าง know ใช้ present perfect ธรรมดาเหมือนเดิมค่ะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "The company ___ for a new marketing director since last spring.",
+   "o": [
+    "looks",
+    "has been looking",
+    "is looking",
+    "looked"
+   ],
+   "a": 1,
+   "why": "since + ยังดำเนินอยู่ → has been looking",
+   "say": [
+    "ข้อนี้มี since last spring และยังหาอยู่",
+    "จึงตอบ has been looking ค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "IELTS Speaking: **I've been + V-ing + for/since** ใช้ตอบคำถามแนะนำตัว เช่น *I've been studying English at BU since June.*",
+   "say": [
+    "ใน IELTS Speaking Part 1 เวลาถูกถามเรื่องงานหรือการเรียน ลองใช้ I've been studying English since June จะแสดงความหลากหลายของกาลได้ทันทีค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "I ___ for the bus for 30 minutes.",
+   "o": [
+    "am waiting",
+    "waited since",
+    "wait",
+    "have been waiting"
+   ],
+   "a": 3,
+   "why": "ระยะเวลาถึงตอนนี้ → have been waiting"
+  },
+  {
+   "q": "How long ___ you been living in Bangkok?",
+   "o": [
+    "have",
+    "are",
+    "did",
+    "do"
+   ],
+   "a": 0,
+   "why": "How long have you been + V-ing"
+  },
+  {
+   "q": "She's tired because she ___ all day.",
+   "o": [
+    "cleans",
+    "has been cleaning",
+    "is clean",
+    "cleaned since"
+   ],
+   "a": 1,
+   "why": "ผลข้างเคียงที่เห็นตอนนี้ → has been cleaning"
+  },
+  {
+   "q": "I've ___ three emails this morning.",
+   "o": [
+    "been writing",
+    "write",
+    "written",
+    "been write"
+   ],
+   "a": 2,
+   "why": "บอกจำนวน → present perfect"
+  },
+  {
+   "q": "They have been playing football ___ two hours.",
+   "o": [
+    "since",
+    "ago",
+    "during",
+    "for"
+   ],
+   "a": 3,
+   "why": "ระยะเวลา → for"
+  },
+  {
+   "q": "He ___ her since high school.",
+   "o": [
+    "has known",
+    "has been knowing",
+    "knows",
+    "is knowing"
+   ],
+   "a": 0,
+   "why": "know ไม่ใช้ continuous"
+  },
+  {
+   "q": "It ___ since this morning. The streets are flooded.",
+   "o": [
+    "rains",
+    "has been raining",
+    "is raining since",
+    "rained"
+   ],
+   "a": 1,
+   "why": "since + ต่อเนื่อง → has been raining"
+  },
+  {
+   "q": "\"Why are your hands dirty?\" \"I ___ in the garden.\"",
+   "o": [
+    "will work",
+    "work",
+    "have been working",
+    "am work"
+   ],
+   "a": 2,
+   "why": "อธิบายผลที่เห็น → have been working"
+  },
+  {
+   "q": "We ___ this project for six months, and it's almost finished.",
+   "o": [
+    "are doing",
+    "do",
+    "did",
+    "have been doing"
+   ],
+   "a": 3,
+   "why": "ระยะเวลาถึงตอนนี้"
+  },
+  {
+   "q": "How many cups of coffee ___ today?",
+   "o": [
+    "have you drunk",
+    "have you been drinking",
+    "are you drinking",
+    "you have drunk"
+   ],
+   "a": 0,
+   "why": "How many → present perfect"
+  }
+ ],
+ "notes": [
+  {
+   "h": "สรุป 3 กาลกลุ่ม perfect",
+   "items": [
+    "Present Perfect: ผล/ประสบการณ์ (I've finished.)",
+    "Present Perfect Continuous: ระยะเวลาต่อเนื่อง (I've been working.)",
+    "Past Perfect: ก่อนอีกเหตุการณ์ในอดีต (ดูตอน G21)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,329 @@
+{
+ "id": "T01",
+ "week": 3,
+ "level": "A2",
+ "track": "talk",
+ "title_th": "คุยเล่นกับเพื่อนใหม่ให้ไม่เงียบ",
+ "title_en": "Small talk: meeting new people",
+ "goal_th": "แนะนำตัวได้เป็นธรรมชาติ ถามต่อได้ และใช้คำตอบสั้นที่ทำให้บทสนทนาไหลต่อ",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Small Talk",
+   "sub": "เจอเพื่อนใหม่วันเปิดเทอม พูดอะไรดี",
+   "say": [
+    "สวัสดีค่ะ วันเปิดเทอมเราจะได้เจอเพื่อนใหม่ อาจารย์ และนักศึกษาต่างชาติเยอะมาก ตอนนี้เราจะฝึก small talk หรือการคุยเล่น ให้คุยได้ยาวกว่าสองประโยคค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "สูตรคุยไม่เงียบ",
+   "items": [
+    "**ตอบ** สั้น ๆ ก่อน",
+    "**เพิ่ม** ข้อมูลอีก 1 อย่าง",
+    "**ถามกลับ** ด้วย And you? หรือคำถามใหม่"
+   ],
+   "say": [
+    "สูตรง่าย ๆ มีสามขั้น ตอบ เพิ่ม และถามกลับ",
+    "คนไทยมักตอบแค่ yes หรือ no แล้วเงียบ ทำให้อีกฝ่ายต้องหาเรื่องคุยเอง",
+    "ถ้าเพิ่มข้อมูลอีกนิดแล้วถามกลับ บทสนทนาจะไหลต่อเองค่ะ"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "เจอกันหน้าห้องเรียน",
+   "cast": [
+    {
+     "name": "Pete",
+     "v": "will"
+    },
+    {
+     "name": "Emma",
+     "v": "jess"
+    }
+   ],
+   "turns": [
+    [
+     1,
+     "Hi! Is this the room for English Structure?",
+     "ห้องนี้ใช่วิชา English Structure ไหม"
+    ],
+    [
+     0,
+     "Yes, I think so. I'm Pete, by the way.",
+     "ใช่ครับ ผมพีทนะ"
+    ],
+    [
+     1,
+     "Nice to meet you, Pete. I'm Emma. Are you a first-year too?",
+     "ยินดีที่รู้จัก ฉันเอ็มม่า ปีหนึ่งเหมือนกันไหม"
+    ],
+    [
+     0,
+     "Yeah, I just started. I'm in the English program. How about you?",
+     "ใช่ เพิ่งเริ่มเรียน อยู่เอกอังกฤษ แล้วคุณล่ะ"
+    ],
+    [
+     1,
+     "I'm an exchange student from Australia. I'm here for one semester.",
+     "เป็นนักศึกษาแลกเปลี่ยนจากออสเตรเลีย มาหนึ่งเทอม"
+    ],
+    [
+     0,
+     "Oh, cool! How do you like Bangkok so far?",
+     "เจ๋งเลย ชอบกรุงเทพฯ ไหม"
+    ],
+    [
+     1,
+     "I love the food, but the traffic is crazy!",
+     "ชอบอาหาร แต่รถติดมาก"
+    ],
+    [
+     0,
+     "Ha, I know what you mean. You should try the BTS.",
+     "เข้าใจเลย ลองนั่ง BTS สิ"
+    ]
+   ],
+   "say": [
+    "ฟังบทสนทนานี้ แล้วสังเกตว่าพีทใช้สูตรตอบ เพิ่ม ถามกลับยังไง"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ประโยคเปิดบทสนทนา",
+   "v": "will",
+   "items": [
+    [
+     "Hi, is this seat taken?",
+     "ที่นั่งนี้มีคนนั่งไหม"
+    ],
+    [
+     "Are you in this class too?",
+     "เรียนวิชานี้ด้วยเหรอ"
+    ],
+    [
+     "Where are you from?",
+     "มาจากไหน"
+    ],
+    [
+     "What made you choose this program?",
+     "ทำไมเลือกเรียนสาขานี้"
+    ]
+   ],
+   "say": [
+    "นี่คือประโยคเปิดที่ใช้ได้ทุกที่ ฟังแล้วพูดตามค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "คำตอบสั้นที่ฟังเป็นธรรมชาติ",
+   "v": "jess",
+   "items": [
+    [
+     "Oh, really? That's interesting.",
+     "จริงเหรอ น่าสนใจนะ"
+    ],
+    [
+     "Same here!",
+     "เหมือนกันเลย"
+    ],
+    [
+     "I know what you mean.",
+     "เข้าใจเลย"
+    ],
+    [
+     "No way! Me too.",
+     "ไม่จริงน่า ฉันด้วย"
+    ],
+    [
+     "That sounds fun.",
+     "ฟังดูสนุก"
+    ]
+   ],
+   "say": [
+    "คำตอบสั้น ๆ แบบนี้แสดงว่าเราฟังอยู่ เจ้าของภาษาใช้บ่อยมาก"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "เลี่ยง vs ใช้แทน",
+   "a": {
+    "title": "ฟังแข็ง",
+    "items": [
+     "What is your name?",
+     "I am fine. Thank you. And you?",
+     "Yes.",
+     "Where do you live? (ถามคนเพิ่งเจอ)"
+    ]
+   },
+   "b": {
+    "title": "ฟังเป็นธรรมชาติ",
+    "items": [
+     "Sorry, I didn't catch your name.",
+     "Pretty good, thanks. You?",
+     "Yeah, I just started.",
+     "Which area are you staying in?"
+    ]
+   },
+   "say": [
+    "ประโยคในตำราบางประโยคถูกแต่ฟังแข็ง เช่น I am fine thank you and you",
+    "ลองใช้ประโยคทางขวาแทน จะฟังเป็นกันเองขึ้นเยอะค่ะ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "คนไทยพลาดบ่อย",
+   "items": [
+    [
+     "I'm Pete. I'm study English.",
+     "I'm Pete. I **study** English.",
+     "ไม่ต้องมี I'm หน้ากริยา"
+    ],
+    [
+     "Nice to meet you too. (พูดก่อน)",
+     "**Nice to meet you.** → **You too.**",
+     "too ใช้ตอนตอบกลับ"
+    ],
+    [
+     "How old are you?",
+     "**What year are you in?**",
+     "ไม่ถามอายุคนเพิ่งเจอ"
+    ]
+   ],
+   "say": [
+    "จุดพลาดคือใส่ I'm หน้ากริยา เพราะแปลตรงจากคำว่า ฉันเรียน",
+    "และคำถามส่วนตัวอย่างอายุ คนต่างชาติไม่ค่อยถามตอนเพิ่งเจอ ถามว่าเรียนปีไหนแทนดีกว่า"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "จำชื่อให้ได้: พูดชื่อเขาซ้ำทันที **Nice to meet you, Emma.** แล้วใช้ชื่ออีกครั้งตอนลา **See you later, Emma!**",
+   "say": [
+    "เคล็ดลับสุดท้าย พูดชื่ออีกฝ่ายซ้ำทันทีที่ได้ยิน แล้วใช้อีกครั้งตอนลา ช่วยให้จำชื่อได้ และอีกฝ่ายรู้สึกดีมากค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "A: \"I'm from Chiang Mai.\" B: \"___\"",
+   "o": [
+    "Oh, nice! I've never been there.",
+    "Yes, I am agree with Chiang Mai very much.",
+    "Chiang Mai is from me.",
+    "I am fine, thank you, and you?"
+   ],
+   "a": 0,
+   "why": "ตอบรับแล้วเพิ่มข้อมูล ทำให้คุยต่อได้"
+  },
+  {
+   "q": "Which is the most natural way to ask someone's name again?",
+   "o": [
+    "What is your name again you?",
+    "Sorry, I didn't catch your name.",
+    "Please you say your name one more time again.",
+    "Your name is what?"
+   ],
+   "a": 1,
+   "why": "Sorry, I didn't catch your name. สุภาพและเป็นธรรมชาติ"
+  },
+  {
+   "q": "A: \"Nice to meet you.\" B: \"___\"",
+   "o": [
+    "Thank you.",
+    "Me too meet.",
+    "You too.",
+    "Same you."
+   ],
+   "a": 2,
+   "why": "ตอบ Nice to meet you ด้วย You too. หรือ Nice to meet you too."
+  },
+  {
+   "q": "\"I ___ English at BU.\"",
+   "o": [
+    "am study",
+    "study",
+    "studying",
+    "studies"
+   ],
+   "a": 1,
+   "why": "I + V1 ไม่ต้องมี am"
+  },
+  {
+   "q": "A: \"I love K-pop.\" B: \"___ I listen to it every day.\"",
+   "o": [
+    "No way! Me too.",
+    "Yes, I am listening K-pop every day also.",
+    "So do.",
+    "I too."
+   ],
+   "a": 0,
+   "why": "No way! Me too. = ไม่จริงน่า ฉันด้วย"
+  },
+  {
+   "q": "Which question is best for someone you just met?",
+   "o": [
+    "How much money do you make every month?",
+    "Are you married?",
+    "How old are you?",
+    "What made you choose this program?"
+   ],
+   "a": 3,
+   "why": "ถามเรื่องการเรียน ไม่ถามเรื่องส่วนตัวเกินไป"
+  },
+  {
+   "q": "A: \"How's it going?\" B: \"___\"",
+   "o": [
+    "It's going.",
+    "Pretty good, thanks. You?",
+    "I am going fine, thank you very much.",
+    "Yes, going."
+   ],
+   "a": 1,
+   "why": "Pretty good, thanks. You? ตอบแล้วถามกลับ"
+  },
+  {
+   "q": "\"Is this seat ___?\" (ถามว่ามีคนนั่งไหม)",
+   "o": [
+    "taken",
+    "take",
+    "took",
+    "taking"
+   ],
+   "a": 0,
+   "why": "Is this seat taken? เป็นวลีตายตัว"
+  },
+  {
+   "q": "A: \"The traffic here is crazy!\" B: \"___\"",
+   "o": [
+    "I know what you mean.",
+    "Yes, it is crazy is.",
+    "I am know about the traffic is crazy.",
+    "Crazy."
+   ],
+   "a": 0,
+   "why": "I know what you mean. = เข้าใจเลย"
+  },
+  {
+   "q": "A: \"See you in class, Emma!\" B: \"___\"",
+   "o": [
+    "Yes, I will see you in the class at later time.",
+    "See you!",
+    "Later see.",
+    "Me see too."
+   ],
+   "a": 1,
+   "why": "ตอบลาสั้น ๆ See you! หรือ See you later!"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ปิดบทสนทนาอย่างสุภาพ",
+   "items": [
+    "Well, I should get going. See you in class!",
+    "It was nice talking to you.",
+    "Let's grab lunch sometime.",
+    "Can I add you on Instagram/LINE?"
+   ]
+  }
+ ]
+}

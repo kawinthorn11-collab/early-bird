@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
-    "validate": "node scripts/validate.mjs && node scripts/check-courses.mjs",
+    "validate": "node scripts/validate.mjs && node scripts/check-courses.mjs && node scripts/check-b2.mjs",
     "generate:audio": "node scripts/generate-audio.mjs",
     "add:questions": "node scripts/add-questions.mjs",
     "check:answers": "node scripts/check-answers.mjs",

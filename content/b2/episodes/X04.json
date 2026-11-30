@@ -1,0 +1,279 @@
+{
+ "id": "X04",
+ "week": 29,
+ "level": "B1",
+ "track": "toeic",
+ "title_th": "TOEIC Part 3–4: ฟังบทสนทนาและประกาศ",
+ "title_en": "TOEIC Part 3 Conversations & Part 4 Talks",
+ "goal_th": "อ่านคำถามล่วงหน้า จับคำสำคัญ รู้ว่าคำตอบมักถูก paraphrase และรับมือคำถามแบบกราฟิกและแบบเจตนาผู้พูดได้",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Part 3 & Part 4",
+   "sub": "69 ข้อ หัวใจของคะแนนฟัง",
+   "say": [
+    "สวัสดีค่ะ พาร์ตสามกับสี่รวมกันหกสิบเก้าข้อ เกินครึ่งของคะแนนฟัง เคล็ดลับไม่ใช่ฟังให้ออกทุกคำ แต่คือรู้ล่วงหน้าว่าต้องฟังหาอะไรค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "จังหวะทอง: อ่านล่วงหน้า",
+   "items": [
+    "ระหว่างเสียงอ่านคำสั่ง → **อ่านคำถาม 3 ข้อของชุดแรก**",
+    "ขีดเส้นใต้ **คำสำคัญ**: who, where, why, what will … do next",
+    "ฟังไปตอบไป **ห้ามรอจนจบ**",
+    "ตอบเสร็จ → **อ่านคำถามชุดถัดไปทันที**"
+   ],
+   "say": [
+    "จังหวะทองคือช่วงที่เสียงอ่านคำสั่ง ให้รีบอ่านคำถามสามข้อของชุดแรกเลย",
+    "ขีดเส้นใต้คำสำคัญ แล้วฟังไปตอบไป ไม่ต้องรอให้บทสนทนาจบ",
+    "พอตอบครบ ให้อ่านคำถามชุดต่อไปทันที ใช้เวลาที่เสียงอ่านคำถามทำแบบนี้ไปตลอดค่ะ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "ลำดับคำถามตามเนื้อเรื่อง",
+   "a": {
+    "title": "คำถามทั่วไป",
+    "items": [
+     "What is the conversation mainly about?",
+     "Where do the speakers probably work?",
+     "→ ฟังจาก **ช่วงต้น**"
+    ]
+   },
+   "b": {
+    "title": "คำถามเจาะจง/ต่อไป",
+    "items": [
+     "What does the woman ask for?",
+     "What will the man probably do next?",
+     "→ **กลาง** และ **ท้าย**"
+    ]
+   },
+   "say": [
+    "คำถามสามข้อมักเรียงตามเนื้อเรื่อง ข้อแรกมักถามเรื่องหลักหรือสถานที่ คำตอบอยู่ช่วงต้น",
+    "ข้อสุดท้ายมักถามว่าจะทำอะไรต่อ คำตอบอยู่ประโยคท้าย ๆ ค่ะ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "กับดัก: คำเดียวกัน vs paraphrase",
+   "say": [
+    "กับดักใหญ่ที่สุด ตัวเลือกที่ถูกมักไม่ใช้คำเดิม แต่พูดใหม่ด้วยคำอื่น เรียกว่า paraphrase",
+    "เช่นได้ยิน printer is jammed ตัวเลือกที่ถูกเขียนว่า some equipment is broken",
+    "ส่วนตัวเลือกที่มีคำเดียวกับที่ได้ยินเป๊ะ ๆ มักเป็นกับดัก ต้องเช็กว่าตอบคำถามนั้นจริงไหมค่ะ"
+   ],
+   "a": {
+    "title": "ถูก = พูดใหม่ด้วยคำอื่น",
+    "items": [
+     "ได้ยิน: the **printer** is jammed",
+     "ตัวเลือกถูก: **Some equipment** is broken.",
+     "ได้ยิน: I'll **email** the schedule → **Send** some information"
+    ]
+   },
+   "b": {
+    "title": "กับดัก = คำซ้ำเป๊ะ",
+    "items": [
+     "ตัวเลือกที่มีคำตรงกับที่ได้ยินเป๊ะ มักผิด",
+     "ได้ยิน *Thursday* แต่ถามเรื่องอื่น อย่าเลือกเพราะคุ้นหู",
+     "เช็กว่าตอบ **คำถามนี้** จริงไหม"
+    ]
+   }
+  },
+  {
+   "k": "dialogue",
+   "head": "ลองฟังชุดหนึ่ง",
+   "cast": [
+    {
+     "name": "Woman",
+     "v": "jess"
+    },
+    {
+     "name": "Man",
+     "v": "charlie"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Hi, I ordered a desk from your website last week, but it arrived with a broken leg.",
+     "สั่งโต๊ะทางเว็บ แต่ขาหักมา"
+    ],
+    [
+     1,
+     "I'm very sorry about that. Could you give me your order number?",
+     "ขอโทษมากครับ ขอเลขคำสั่งซื้อ"
+    ],
+    [
+     0,
+     "It's A-four-seven-two. I'd prefer a replacement rather than a refund.",
+     "A472 อยากได้ของใหม่มากกว่าคืนเงิน"
+    ],
+    [
+     1,
+     "No problem. I'll arrange for a new one to be delivered on Thursday, and our driver will pick up the damaged one.",
+     "ได้ครับ จะส่งตัวใหม่วันพฤหัส และรับตัวเสียกลับ"
+    ]
+   ],
+   "say": [
+    "ลองฟังชุดนี้ แล้วคิดในใจว่าปัญหาคืออะไร ผู้หญิงต้องการอะไร และผู้ชายจะทำอะไรต่อ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "เฉลยและการ paraphrase",
+   "items": [
+    "ปัญหา: a broken leg → **A product was damaged.**",
+    "ผู้หญิงต้องการ: a replacement → **A new item.**",
+    "ผู้ชายจะทำ: arrange a delivery → **Send another desk.**"
+   ],
+   "say": [
+    "เฉลย ปัญหาคือขาโต๊ะหัก ตัวเลือกที่ถูกเขียนว่า a product was damaged",
+    "ผู้หญิงต้องการ replacement คือของชิ้นใหม่ และผู้ชายจะจัดส่งโต๊ะตัวใหม่ เห็นไหมคะว่าไม่มีตัวเลือกไหนใช้คำเดิมเลย"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "คำถามพิเศษ",
+   "items": [
+    "**Graphic question:** ดูตาราง/แผนที่ แล้วฟังข้อมูลที่ **ไม่อยู่** ในรูป",
+    "**Intention question:** Why does the man say, \"That's a surprise\"? → ดู **ประโยคก่อนหน้า**",
+    "**Part 4:** ประโยคแรกบอก **ประเภท** (announcement, voicemail, tour, ad)"
+   ],
+   "say": [
+    "มีคำถามพิเศษสองแบบ แบบกราฟิกให้ดูตารางหรือแผนที่ คำตอบได้จากการเชื่อมข้อมูลในรูปกับที่ได้ยิน",
+    "แบบถามเจตนา ทำไมผู้พูดพูดประโยคนี้ ให้ฟังบริบทประโยคก่อนหน้า",
+    "และพาร์ตสี่ ประโยคแรกจะบอกว่าเป็นประกาศ ข้อความเสียง หรือโฆษณา ซึ่งช่วยตอบคำถามแรกได้ทันทีค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ฝึก **ฟังแล้วพูดคำตอบด้วยคำของตัวเอง** (paraphrase) วันละ 1 ชุด จะเห็นคำตอบที่ถูกเร็วขึ้นมาก",
+   "say": [
+    "การฝึกประจำวัน ฟังหนึ่งชุด แล้วลองเล่าคำตอบด้วยคำของตัวเอง เป็นการฝึก paraphrase ทักษะเดียวกับที่ข้อสอบวัด และใช้ได้กับ IELTS ด้วยค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "When is the best time to read the questions in Part 3?",
+   "o": [
+    "After the conversation ends",
+    "Only at the very end of the whole listening test",
+    "Never; just listen",
+    "While the directions are being read"
+   ],
+   "a": 3,
+   "why": "อ่านคำถามระหว่างฟังคำสั่ง"
+  },
+  {
+   "q": "You hear \"The copier is out of paper.\" Which option is a paraphrase?",
+   "o": [
+    "A machine needs supplies.",
+    "The copier is out.",
+    "Paper is much too expensive to buy these days.",
+    "He is copying papers."
+   ],
+   "a": 0,
+   "why": "copier → machine, paper → supplies"
+  },
+  {
+   "q": "\"What will the man probably do next?\" The answer is usually near the:",
+   "o": [
+    "beginning",
+    "end",
+    "middle",
+    "title"
+   ],
+   "a": 1,
+   "why": "สิ่งที่จะทำต่อ → ท้ายบทสนทนา"
+  },
+  {
+   "q": "In Part 4, the first sentence usually tells you:",
+   "o": [
+    "the speaker's age",
+    "the answer to question 3",
+    "the type of talk",
+    "nothing useful"
+   ],
+   "a": 2,
+   "why": "บอกประเภท เช่น announcement / voicemail"
+  },
+  {
+   "q": "An option that repeats exactly the words you heard is often:",
+   "o": [
+    "always correct",
+    "the main idea",
+    "a graphic question",
+    "a trap"
+   ],
+   "a": 3,
+   "why": "คำซ้ำเป๊ะมักเป็นกับดัก"
+  },
+  {
+   "q": "\"I'd prefer a replacement rather than a refund.\" The woman wants:",
+   "o": [
+    "a new item",
+    "her money back",
+    "a discount",
+    "to cancel the order"
+   ],
+   "a": 0,
+   "why": "replacement = ของชิ้นใหม่"
+  },
+  {
+   "q": "A \"voicemail\" is:",
+   "o": [
+    "an email message with pictures attached",
+    "a recorded phone message",
+    "a radio advertisement",
+    "a meeting agenda"
+   ],
+   "a": 1,
+   "why": "ข้อความเสียงทางโทรศัพท์"
+  },
+  {
+   "q": "For an intention question (\"Why does the speaker say…?\"), you should focus on:",
+   "o": [
+    "the speaker's accent",
+    "only the exact words inside the quotation marks",
+    "the context before the quote",
+    "the last question"
+   ],
+   "a": 2,
+   "why": "ดูบริบทก่อนหน้าประโยคนั้น"
+  },
+  {
+   "q": "\"We're running low on brochures.\" means:",
+   "o": [
+    "They printed too many.",
+    "They are running fast.",
+    "The brochures are printed in very low quality.",
+    "There are not many brochures left."
+   ],
+   "a": 3,
+   "why": "running low on = ใกล้หมด"
+  },
+  {
+   "q": "How many questions follow each conversation in Part 3?",
+   "o": [
+    "Three",
+    "Two",
+    "One",
+    "Five"
+   ],
+   "a": 0,
+   "why": "3 คำถามต่อชุด"
+  }
+ ],
+ "notes": [
+  {
+   "h": "คู่ paraphrase ที่เจอบ่อย",
+   "items": [
+    "boss → supervisor / manager",
+    "buy → purchase, fix → repair, cheaper → less expensive",
+    "send → forward / mail, meeting → appointment / gathering",
+    "move the meeting → reschedule, late → behind schedule"
+   ]
+  }
+ ]
+}

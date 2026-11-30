@@ -1,0 +1,288 @@
+{
+ "id": "I01",
+ "week": 35,
+ "level": "B1",
+ "track": "ielts",
+ "title_th": "รู้จัก IELTS: 4 ทักษะ และคะแนน Band",
+ "title_en": "IELTS overview: four skills and band scores",
+ "goal_th": "อธิบายโครงสร้าง IELTS ทั้ง 4 ทักษะ รู้ความต่างของ Academic กับ General Training เข้าใจการคิด band และตั้งเป้าคะแนนให้สอดคล้องกับระดับ B2",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "IELTS",
+   "sub": "ข้อสอบเรียนต่อและย้ายประเทศ",
+   "say": [
+    "สวัสดีค่ะ เข้าสู่สาย IELTS แล้ว ถ้าอยากเรียนต่อต่างประเทศ ทำงานต่างประเทศ หรือแลกเปลี่ยน IELTS คือข้อสอบที่ต้องใช้ วันนี้เราจะดูภาพรวมทั้งหมดก่อนลงลึกทีละทักษะค่ะ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "สองแบบ",
+   "a": {
+    "title": "Academic",
+    "items": [
+     "เรียนต่อมหาวิทยาลัย",
+     "Reading: บทความวิชาการ",
+     "Writing Task 1: กราฟ/แผนภาพ"
+    ]
+   },
+   "b": {
+    "title": "General Training",
+    "items": [
+     "ทำงาน/ย้ายถิ่นฐาน",
+     "Reading: ข้อความชีวิตประจำวันและงาน",
+     "Writing Task 1: เขียนจดหมาย"
+    ]
+   },
+   "say": [
+    "IELTS มีสองแบบ Academic สำหรับเรียนต่อ และ General Training สำหรับทำงานหรือย้ายถิ่นฐาน",
+    "Listening กับ Speaking เหมือนกันทั้งสองแบบ ต่างกันที่ Reading และ Writing",
+    "คอร์สนี้จะเน้น Academic เพราะเหมาะกับนักศึกษาที่สุดค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "4 ทักษะ",
+   "rows": [
+    [
+     "Listening",
+     "4 parts · 40 ข้อ · ~30 นาที"
+    ],
+    [
+     "Reading",
+     "3 passages · 40 ข้อ · 60 นาที"
+    ],
+    [
+     "Writing",
+     "2 tasks · 60 นาที (T1 150+ คำ, T2 250+ คำ)"
+    ],
+    [
+     "Speaking",
+     "3 parts · 11–14 นาที · ตัวต่อตัวกับผู้สอบ"
+    ]
+   ],
+   "say": [
+    "Listening สี่พาร์ต สี่สิบข้อ ประมาณสามสิบนาที",
+    "Reading สามบทความ สี่สิบข้อ หกสิบนาที",
+    "Writing สองงาน หกสิบนาที งานแรกอย่างน้อยหนึ่งร้อยห้าสิบคำ งานที่สองอย่างน้อยสองร้อยห้าสิบคำ",
+    "และ Speaking สามพาร์ต สิบเอ็ดถึงสิบสี่นาที คุยตัวต่อตัวกับผู้สอบค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "การคิดคะแนน",
+   "items": [
+    "แต่ละทักษะได้ **band 0–9** (มีครึ่ง เช่น 6.5)",
+    "Overall = **ค่าเฉลี่ย 4 ทักษะ** ปัดเป็น .0 หรือ .5 ที่ใกล้ที่สุด",
+    "Writing Task 2 มีน้ำหนัก **มากกว่า** Task 1",
+    "Writing/Speaking ให้คะแนนตาม **4 เกณฑ์**"
+   ],
+   "say": [
+    "แต่ละทักษะได้คะแนน band ศูนย์ถึงเก้า มีครึ่งคะแนน เช่น หกจุดห้า",
+    "คะแนนรวมคือค่าเฉลี่ยสี่ทักษะ ปัดเป็นจุดศูนย์หรือจุดห้าที่ใกล้ที่สุด",
+    "Writing งานที่สองมีน้ำหนักมากกว่างานแรก และ Writing กับ Speaking ให้คะแนนตามสี่เกณฑ์ค่ะ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "4 เกณฑ์ Writing / Speaking",
+   "a": {
+    "title": "Writing",
+    "items": [
+     "Task Achievement / Response",
+     "Coherence & Cohesion",
+     "Lexical Resource",
+     "Grammatical Range & Accuracy"
+    ]
+   },
+   "b": {
+    "title": "Speaking",
+    "items": [
+     "Fluency & Coherence",
+     "Lexical Resource",
+     "Grammatical Range & Accuracy",
+     "Pronunciation"
+    ]
+   },
+   "say": [
+    "เกณฑ์ Writing คือ ตอบโจทย์ครบไหม การเชื่อมโยง คำศัพท์ และไวยากรณ์",
+    "เกณฑ์ Speaking คือ ความคล่องและการเชื่อมโยง คำศัพท์ ไวยากรณ์ และการออกเสียง",
+    "ทุกอย่างที่เราเรียนมาสามสิบสี่สัปดาห์ ตรงกับเกณฑ์เหล่านี้ทั้งหมดค่ะ"
+   ]
+  },
+  {
+   "k": "chart",
+   "head": "เทียบ band กับ CEFR (โดยประมาณ)",
+   "kind": "bar",
+   "labels": [
+    "B1",
+    "B2",
+    "C1"
+   ],
+   "series": [
+    {
+     "name": "band ต่ำสุดโดยประมาณ",
+     "data": [
+      4,
+      5.5,
+      7
+     ]
+    }
+   ],
+   "say": [
+    "เทียบคร่าว ๆ ระดับ B1 อยู่ราวสี่ถึงห้า B2 ราวห้าจุดห้าถึงหกจุดห้า และ C1 เริ่มที่เจ็ด",
+    "เป้าหมายปลายปีของเราคือ B2 หรือ band หกขึ้นไป ซึ่งมหาวิทยาลัยต่างประเทศหลายแห่งรับเข้าเรียนปริญญาตรีค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "ข่าวล่าสุด (ตรวจ พ.ย. 2569)",
+   "items": [
+    "หลายประเทศเลิกสอบแบบ **กระดาษ** ตั้งแต่กลางปี 2026 เหลือแบบ **คอมพิวเตอร์**",
+    "Speaking ยังเป็น **ตัวต่อตัวกับผู้สอบ**",
+    "รูปแบบข้อสอบ ประเภทคำถาม และการให้คะแนน **ไม่เปลี่ยน**",
+    "เช็กรอบสอบและราคาที่ **ศูนย์สอบทางการในไทย** ก่อนสมัคร"
+   ],
+   "say": [
+    "ข่าวล่าสุด ผู้จัดสอบประกาศว่าหลายประเทศเลิกสอบแบบกระดาษตั้งแต่กลางปีสองพันยี่สิบหก เหลือแบบคอมพิวเตอร์ แต่ Speaking ยังคุยกับคนจริง",
+    "รูปแบบข้อสอบและการให้คะแนนไม่เปลี่ยน แต่ให้เช็กรอบสอบที่ศูนย์ในไทยก่อนสมัครทุกครั้งค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ฝึกพิมพ์ภาษาอังกฤษให้คล่อง เพราะสอบแบบคอมพิวเตอร์ต้อง **พิมพ์ Writing** เป้าหมาย 30 คำต่อนาที",
+   "say": [
+    "เตรียมตัวสำหรับสอบแบบคอมพิวเตอร์ ฝึกพิมพ์ภาษาอังกฤษให้ได้อย่างน้อยสามสิบคำต่อนาที เพราะ Writing ต้องพิมพ์ทั้งหมดค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which IELTS test is for university study?",
+   "o": [
+    "General Training",
+    "TOEIC",
+    "Life Skills",
+    "Academic"
+   ],
+   "a": 3,
+   "why": "เรียนต่อ → Academic"
+  },
+  {
+   "q": "How many questions are in IELTS Listening?",
+   "o": [
+    "40",
+    "30",
+    "50",
+    "100"
+   ],
+   "a": 0,
+   "why": "40 ข้อ"
+  },
+  {
+   "q": "How long is the Academic Reading test?",
+   "o": [
+    "30 minutes",
+    "60 minutes",
+    "45 minutes",
+    "75 minutes"
+   ],
+   "a": 1,
+   "why": "60 นาที"
+  },
+  {
+   "q": "What is the minimum length for Writing Task 2?",
+   "o": [
+    "150 words",
+    "200 words",
+    "250 words",
+    "300 words"
+   ],
+   "a": 2,
+   "why": "อย่างน้อย 250 คำ"
+  },
+  {
+   "q": "IELTS band scores go from:",
+   "o": [
+    "10 to 990",
+    "0 to 10",
+    "1 to 100",
+    "0 to 9"
+   ],
+   "a": 3,
+   "why": "band 0–9"
+  },
+  {
+   "q": "How is the overall band calculated?",
+   "o": [
+    "The average of four skills, rounded",
+    "The highest skill score",
+    "Writing score only",
+    "Listening + Reading only"
+   ],
+   "a": 0,
+   "why": "เฉลี่ย 4 ทักษะ ปัดเป็น .0/.5"
+  },
+  {
+   "q": "Which is NOT a Speaking criterion?",
+   "o": [
+    "Pronunciation",
+    "Task Achievement",
+    "Fluency and Coherence",
+    "Lexical Resource"
+   ],
+   "a": 1,
+   "why": "Task Achievement เป็นเกณฑ์ Writing"
+  },
+  {
+   "q": "B2 level is roughly IELTS band:",
+   "o": [
+    "3.0–4.0",
+    "7.5–8.5",
+    "5.5–6.5",
+    "9.0"
+   ],
+   "a": 2,
+   "why": "B2 ≈ 5.5–6.5 (โดยประมาณ)"
+  },
+  {
+   "q": "How is the Speaking test done?",
+   "o": [
+    "Recorded by a computer only",
+    "In a group of four",
+    "Written on paper",
+    "Face to face with an examiner"
+   ],
+   "a": 3,
+   "why": "คุยตัวต่อตัวกับผู้สอบ"
+  },
+  {
+   "q": "In Academic Writing Task 1, you usually describe:",
+   "o": [
+    "a graph, chart or diagram",
+    "a letter to a friend",
+    "your opinion on a topic",
+    "a story"
+   ],
+   "a": 0,
+   "why": "Academic Task 1 = ข้อมูลภาพ"
+  }
+ ],
+ "notes": [
+  {
+   "h": "แผน IELTS ในคอร์สนี้",
+   "items": [
+    "W35 ภาพรวม · W37 Listening · W39 ข้อสอบจำลอง · W40 Reading",
+    "W42 Writing Task 1 · W44 Writing Task 2 · W46 Speaking 1–2",
+    "W48 Speaking 3 · W50 Writing: ข้อผิดพลาดของคนไทย · W52 ข้อสอบรวม"
+   ]
+  },
+  {
+   "h": "หมายเหตุ",
+   "items": [
+    "ตาราง band–CEFR เป็นค่าประมาณเพื่อตั้งเป้า",
+    "ข้อมูลการเปลี่ยนแปลงปี 2026 มาจากประกาศของผู้จัดสอบ (British Council / IDP) ที่ตรวจเมื่อ พ.ย. 2569"
+   ]
+  }
+ ]
+}

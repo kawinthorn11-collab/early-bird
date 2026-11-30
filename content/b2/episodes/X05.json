@@ -1,0 +1,260 @@
+{
+ "id": "X05",
+ "week": 31,
+ "level": "B1",
+ "track": "toeic",
+ "title_th": "TOEIC Part 6–7: อ่านเร็ว หาคำตอบไว",
+ "title_en": "TOEIC Part 6 Text Completion & Part 7 Reading",
+ "goal_th": "ใช้ skimming และ scanning หาคำตอบใน Part 7 ได้ ทำข้อเติมประโยคใน Part 6 ด้วยการดูบริบทก่อนหลัง และโยงข้อมูลข้ามหลายข้อความได้",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Read Smart, Not Slow",
+   "sub": "Part 6 + Part 7 = 70 ข้อ ใน 63 นาที",
+   "say": [
+    "สวัสดีค่ะ พาร์ตหกและเจ็ดมีเจ็ดสิบข้อ คนส่วนใหญ่ทำไม่ทันเพราะอ่านทุกคำ วันนี้เราจะฝึกอ่านแบบนักล่าคำตอบ ไม่ใช่อ่านแบบอ่านนิยายค่ะ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "สองทักษะหลัก",
+   "a": {
+    "title": "Skimming (กวาดตา)",
+    "items": [
+     "อ่านหัวเรื่อง ประโยคแรกของแต่ละย่อหน้า",
+     "รู้ว่าเป็นอะไร: email? notice? ad?",
+     "ตอบคำถาม **main idea / purpose**"
+    ]
+   },
+   "b": {
+    "title": "Scanning (สแกนหา)",
+    "items": [
+     "มองหา **ตัวเลข วันที่ ชื่อ**",
+     "ใช้คำสำคัญจากคำถาม",
+     "ตอบคำถาม **รายละเอียด**"
+    ]
+   },
+   "say": [
+    "skimming คือกวาดตาอ่านเร็ว ๆ ดูหัวเรื่องและประโยคแรกของย่อหน้า เพื่อรู้ว่าเป็นข้อความประเภทไหนและเรื่องหลักคืออะไร",
+    "scanning คือมองหาข้อมูลเจาะจง อย่างตัวเลข วันที่ ชื่อคน โดยใช้คำสำคัญจากคำถามค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "ขั้นตอน Part 7",
+   "items": [
+    "1) ดู **ประเภทข้อความ** และหัวเรื่อง (5 วินาที)",
+    "2) อ่าน **คำถาม** ก่อน ขีดคำสำคัญ",
+    "3) **Scan** หาคำสำคัญหรือคำที่ความหมายเหมือน",
+    "4) อ่านละเอียดเฉพาะ **ประโยครอบ ๆ** แล้วตอบ"
+   ],
+   "say": [
+    "ขั้นตอนพาร์ตเจ็ด ดูประเภทข้อความห้าวินาที อ่านคำถามก่อน",
+    "แล้วสแกนหาคำสำคัญหรือคำที่มีความหมายเหมือน อ่านละเอียดเฉพาะประโยครอบ ๆ แล้วตอบทันที ไม่ต้องอ่านทั้งข้อความค่ะ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "คำถามที่ต้องระวัง",
+   "a": {
+    "title": "NOT question",
+    "items": [
+     "What is **NOT** mentioned…?",
+     "หาคำตอบให้ครบ 3 ข้อที่ **มี**",
+     "ข้อที่เหลือคือคำตอบ"
+    ]
+   },
+   "b": {
+    "title": "Inference",
+    "items": [
+     "What is **suggested / implied**…?",
+     "คำตอบไม่เขียนตรง ๆ",
+     "ต้องมี **หลักฐาน** ในข้อความรองรับ"
+    ]
+   },
+   "say": [
+    "คำถามแบบ not ใช้เวลานาน ต้องหาสามตัวเลือกที่มีอยู่จริง ตัวที่เหลือคือคำตอบ ถ้ารีบให้เก็บไว้ทำทีหลัง",
+    "คำถามแบบ inference ถามสิ่งที่บอกเป็นนัย ต้องมีหลักฐานในข้อความ อย่าใช้ความรู้ส่วนตัวตอบค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Part 6: ข้อเติมทั้งประโยค",
+   "items": [
+    "อ่าน **ประโยคก่อนและหลัง** ช่องว่าง",
+    "ดูคำเชื่อม: **However, In addition, Therefore**",
+    "ดูคำชี้: **this, these, it, they** หมายถึงอะไร",
+    "ตัดตัวเลือกที่ **เปลี่ยนเรื่อง**"
+   ],
+   "say": [
+    "พาร์ตหกมีข้อเติมทั้งประโยค อ่านประโยคก่อนและหลังช่องว่างเสมอ",
+    "ดูคำเชื่อมและคำชี้อย่าง this these it ว่าหมายถึงอะไร",
+    "และตัดตัวเลือกที่เปลี่ยนเรื่องหรือพูดถึงสิ่งที่ไม่เคยกล่าวถึงค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "ข้อความคู่และสามชิ้น",
+   "items": [
+    "มัก **1–2 ข้อ** ต้องใช้ข้อมูลจาก **2 ข้อความ**",
+    "สังเกต: ตาราง **ราคา/วันที่** + อีเมลที่ **ขอ/สั่ง**",
+    "คำนวณง่าย ๆ: จำนวน × ราคา, ส่วนลด, วันที่"
+   ],
+   "say": [
+    "ข้อความคู่หรือสามชิ้น มักมีหนึ่งถึงสองข้อที่ต้องเอาข้อมูลจากสองข้อความมาต่อกัน",
+    "แบบที่เจอบ่อยคือตารางราคากับอีเมลสั่งของ แล้วถามราคารวมหรือส่วนลด เหมือนที่เราเจอในข้อสอบจำลองชุดที่สองค่ะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "Notice: \"The cafeteria will be closed from Monday to Wednesday for renovation. Staff may use the coffee corner on the 2nd floor.\" Why will the cafeteria close?",
+   "o": [
+    "Because of a holiday",
+    "For improvement work",
+    "Because of low sales",
+    "For a staff party"
+   ],
+   "a": 1,
+   "why": "renovation = ปรับปรุง → improvement work (paraphrase)",
+   "say": [
+    "ลองข้อนี้ ประกาศบอกว่าปิดเพื่อ renovation ตัวเลือกไม่มีคำนี้เลย",
+    "คำตอบคือ for improvement work ซึ่งเป็นการพูดใหม่ของ renovation ค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "อ่านภาษาอังกฤษจริงทุกวัน 15 นาที: **อีเมลข่าวสาร ประกาศ โฆษณา** ฝึก skim แล้วสรุปให้ได้ใน 1 ประโยค",
+   "say": [
+    "การฝึกที่ดีที่สุดคืออ่านของจริงทุกวัน ทั้งประกาศ อีเมลข่าวสาร และโฆษณาภาษาอังกฤษ แล้วสรุปให้ได้ในหนึ่งประโยคค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Skimming is best for questions about:",
+   "o": [
+    "a price",
+    "a specific date in the second paragraph",
+    "a phone number",
+    "the main purpose"
+   ],
+   "a": 3,
+   "why": "skim → ใจความหลัก/จุดประสงค์"
+  },
+  {
+   "q": "Scanning is best for finding:",
+   "o": [
+    "specific details like dates",
+    "the writer's personal feelings and opinions",
+    "the main idea",
+    "the title only"
+   ],
+   "a": 0,
+   "why": "scan → รายละเอียดเฉพาะ"
+  },
+  {
+   "q": "What should you do FIRST in Part 7?",
+   "o": [
+    "Read every word carefully",
+    "Check the text type and read the questions",
+    "Answer randomly",
+    "Translate the whole text into Thai word by word"
+   ],
+   "a": 1,
+   "why": "ดูประเภทข้อความ + อ่านคำถามก่อน"
+  },
+  {
+   "q": "\"What is NOT mentioned?\" questions should be done:",
+   "o": [
+    "first, always, before any other question",
+    "never",
+    "carefully, or later if time is short",
+    "without reading"
+   ],
+   "a": 2,
+   "why": "ใช้เวลานาน ทำทีหลังถ้ารีบ"
+  },
+  {
+   "q": "An inference question asks about information that is:",
+   "o": [
+    "written word for word in the first paragraph",
+    "always a number",
+    "in the title",
+    "suggested but not stated directly"
+   ],
+   "a": 3,
+   "why": "inference = นัย/ไม่ได้เขียนตรง ๆ"
+  },
+  {
+   "q": "In Part 6 sentence questions, you must read:",
+   "o": [
+    "the sentences before and after",
+    "only the blank",
+    "only the title",
+    "only the last paragraph and the signature"
+   ],
+   "a": 0,
+   "why": "ดูบริบทก่อน-หลัง"
+  },
+  {
+   "q": "\"The shipment was delayed.\" Which is a paraphrase?",
+   "o": [
+    "The ship that carried it was very big.",
+    "The delivery arrived late.",
+    "The order was cancelled.",
+    "The price went up."
+   ],
+   "a": 1,
+   "why": "delayed → arrived late"
+  },
+  {
+   "q": "In double passages, some questions need:",
+   "o": [
+    "outside knowledge about the company's history",
+    "only the first text",
+    "information from both texts",
+    "no reading"
+   ],
+   "a": 2,
+   "why": "โยงข้อมูลสองข้อความ"
+  },
+  {
+   "q": "\"In addition\" signals:",
+   "o": [
+    "a contrast between two different ideas",
+    "an example",
+    "a result",
+    "an extra point"
+   ],
+   "a": 3,
+   "why": "In addition = นอกจากนี้"
+  },
+  {
+   "q": "If a question takes more than about 1 minute, you should:",
+   "o": [
+    "guess, mark it, and move on",
+    "keep working until you're sure",
+    "leave it blank forever",
+    "start the section again"
+   ],
+   "a": 0,
+   "why": "เดา ทำเครื่องหมาย แล้วไปต่อ"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ประเภทข้อความ Part 7",
+   "items": [
+    "email, letter, memo, notice, advertisement, article",
+    "text-message chain, online chat, form, invoice, schedule, review"
+   ]
+  },
+  {
+   "h": "คำเชื่อมที่เจอใน Part 6",
+   "items": [
+    "However, Nevertheless (แต่) · Therefore, As a result (ดังนั้น)",
+    "In addition, Moreover (นอกจากนี้) · For instance (ตัวอย่าง) · Meanwhile (ในขณะเดียวกัน)"
+   ]
+  }
+ ]
+}

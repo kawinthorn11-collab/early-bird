@@ -1,0 +1,288 @@
+{
+ "id": "X03",
+ "week": 25,
+ "level": "B1",
+ "track": "toeic",
+ "title_th": "TOEIC Part 5: ทำข้อละ 20 วินาที",
+ "title_en": "TOEIC Part 5: word forms, grammar and vocabulary traps",
+ "goal_th": "แยกโจทย์ Part 5 เป็นแบบชนิดคำ แบบแกรมมาร์ และแบบศัพท์ได้ และทำข้อชนิดคำได้ภายใน 10 วินาทีโดยดูตำแหน่งในประโยค",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Part 5 Speed Run",
+   "sub": "30 ข้อ ใน 10 นาที",
+   "say": [
+    "สวัสดีค่ะ พาร์ตห้ามีสามสิบข้อ และเราต้องทำให้เสร็จในสิบนาที เพื่อเหลือเวลาให้พาร์ตเจ็ด วันนี้เราจะฝึกดูโจทย์แล้วรู้ทันทีว่าเป็นโจทย์แบบไหน และตอบได้โดยไม่ต้องแปลทั้งประโยคค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "ดูตัวเลือกก่อน: 3 แบบ",
+   "items": [
+    "**ชนิดคำ:** success / successful / successfully / succeed → ดูตำแหน่ง",
+    "**แกรมมาร์:** has sent / sent / is sending → ดูเวลาและประธาน",
+    "**ศัพท์:** reduce / remove / reply / reserve → ต้องแปล"
+   ],
+   "say": [
+    "ก่อนอ่านโจทย์ ให้ดูตัวเลือกก่อน ถ้าเป็นคำเดียวกันคนละชนิด เป็นโจทย์ชนิดคำ ดูแค่ตำแหน่งก็ตอบได้",
+    "ถ้าเป็นกริยาคนละกาล เป็นโจทย์แกรมมาร์",
+    "ถ้าเป็นคำต่างกันหมด เป็นโจทย์ศัพท์ ต้องแปลความหมายค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "ตำแหน่ง → ชนิดคำ",
+   "rows": [
+    [
+     "หน้าคำนาม",
+     "adjective: a **successful** launch"
+    ],
+    [
+     "หลัง a/the/คุณศัพท์",
+     "noun: the **success** of"
+    ],
+    [
+     "ขยายกริยา/คุณศัพท์",
+     "adverb: **successfully** completed"
+    ],
+    [
+     "หลังประธาน (ไม่มีกริยา)",
+     "verb: The team **succeeded**"
+    ]
+   ],
+   "say": [
+    "จำตำแหน่งสี่แบบนี้ หน้าคำนามต้องเป็นคุณศัพท์",
+    "หลัง a the หรือหลังคุณศัพท์ต้องเป็นคำนาม",
+    "ถ้าขยายกริยาหรือคุณศัพท์ต้องเป็น adverb ซึ่งมักลงท้ายด้วย ly",
+    "และถ้าประโยคยังไม่มีกริยาแท้ ช่องว่างต้องเป็นกริยาค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "หางคำบอกชนิดคำ",
+   "v": "reader",
+   "items": [
+    [
+     "development, payment, decision, ability",
+     "-ment, -tion, -ity → noun"
+    ],
+    [
+     "careful, expensive, reliable, financial",
+     "-ful, -ive, -able, -al → adjective"
+    ],
+    [
+     "carefully, quickly, extremely",
+     "-ly → adverb"
+    ],
+    [
+     "finalize, simplify, strengthen",
+     "-ize, -ify, -en → verb"
+    ]
+   ],
+   "say": [
+    "หางของคำช่วยบอกชนิดคำได้ทันที ฟังและจำกลุ่มหางคำเหล่านี้"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "Ms. Ito completed the project ___ despite the tight deadline.",
+   "o": [
+    "success",
+    "successful",
+    "successfully",
+    "succeed"
+   ],
+   "a": 2,
+   "why": "ขยายกริยา completed → adverb successfully",
+   "say": [
+    "ลองทำแบบจับเวลา ตัวเลือกเป็นคำเดียวกันคนละชนิด เป็นโจทย์ชนิดคำ",
+    "ช่องว่างอยู่หลังกริยา completed the project ทำหน้าที่ขยายกริยา จึงตอบ successfully ไม่ต้องแปลเลยค่ะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "The new software will ___ the time needed to process orders.",
+   "o": [
+    "reduce",
+    "remove",
+    "refuse",
+    "reply"
+   ],
+   "a": 0,
+   "why": "ลดเวลา → reduce the time",
+   "say": [
+    "ข้อนี้ตัวเลือกต่างกันหมด เป็นโจทย์ศัพท์ ต้องแปล",
+    "ซอฟต์แวร์จะลดเวลาที่ใช้ดำเนินการคำสั่งซื้อ ตอบ reduce ค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "แกรมมาร์ที่ออกบ่อย",
+   "items": [
+    "คำเชื่อม: **although** + ประโยค / **despite** + นาม",
+    "สรรพนาม: **their / them / themselves**",
+    "บุพบท: **by** Friday, **until** 5, **within** 3 days",
+    "กาล + passive: **has been approved**",
+    "คู่คำ: **either…or**, **neither…nor**, **both…and**"
+   ],
+   "say": [
+    "หัวข้อแกรมมาร์ที่ออกบ่อย คำเชื่อม although กับ despite สรรพนาม บุพบทเวลา กาลกับ passive และคู่คำอย่าง either or",
+    "ทั้งหมดนี้เราเรียนมาแล้วในตอนก่อน ๆ และจะลงลึกเรื่องคำเชื่อมในสัปดาห์ที่สามสิบสองค่ะ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "กับดักที่เจอบ่อย",
+   "items": [
+    [
+     "despite the rain was heavy",
+     "**although** the rain was heavy / **despite** the heavy rain",
+     "despite + นาม"
+    ],
+    [
+     "a very success event",
+     "a very **successful** event",
+     "หน้าคำนามใช้ adjective"
+    ],
+    [
+     "The manager approved it himself.",
+     "ใช้ได้ → himself เน้นว่าทำเอง",
+     "reflexive"
+    ]
+   ],
+   "say": [
+    "despite ตามด้วยคำนามเท่านั้น ถ้าเป็นประโยคต้องใช้ although ข้อนี้ออกแทบทุกชุดค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ทำ Part 5 วันละ **10 ข้อ จับเวลา 3 นาที 20 วินาที** ข้อไหนผิดจดลงสมุดกับดัก",
+   "say": [
+    "การฝึกที่ได้ผลที่สุด ทำพาร์ตห้าวันละสิบข้อ จับเวลาสามนาทียี่สิบวินาที ข้อไหนผิดให้จดลงสมุดกับดักของตัวเอง แล้วอ่านทวนทุกสัปดาห์ค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "The company's ___ to hire more staff was announced yesterday.",
+   "o": [
+    "decide",
+    "decisive",
+    "decidedly",
+    "decision"
+   ],
+   "a": 3,
+   "why": "หลัง The company's (คำแสดงเจ้าของ) → noun decision"
+  },
+  {
+   "q": "Please read the instructions ___ before you begin.",
+   "o": [
+    "careful",
+    "care",
+    "carefully",
+    "carefulness"
+   ],
+   "a": 2,
+   "why": "ขยายกริยา read → adverb"
+  },
+  {
+   "q": "She gave a very ___ presentation.",
+   "o": [
+    "impress",
+    "impressive",
+    "impression",
+    "impressively"
+   ],
+   "a": 1,
+   "why": "หน้าคำนาม presentation → adjective"
+  },
+  {
+   "q": "___ the bad weather, the flight left on time.",
+   "o": [
+    "Despite",
+    "Although",
+    "Because",
+    "However"
+   ],
+   "a": 0,
+   "why": "ตามด้วยนามวลี → Despite"
+  },
+  {
+   "q": "The report must be submitted ___ Friday at 5 p.m.",
+   "o": [
+    "until",
+    "during",
+    "since",
+    "by"
+   ],
+   "a": 3,
+   "why": "ภายใน/ไม่เกินกำหนด → by"
+  },
+  {
+   "q": "The staff completed the survey ___.",
+   "o": [
+    "them",
+    "their",
+    "themselves",
+    "they"
+   ],
+   "a": 2,
+   "why": "ทำเอง → themselves"
+  },
+  {
+   "q": "The budget ___ by the board last week.",
+   "o": [
+    "approved",
+    "was approved",
+    "has approving",
+    "approves"
+   ],
+   "a": 1,
+   "why": "งบถูกอนุมัติ + last week → was approved"
+  },
+  {
+   "q": "Customers can pay ___ by credit card or in cash.",
+   "o": [
+    "either",
+    "neither",
+    "both",
+    "whether"
+   ],
+   "a": 0,
+   "why": "either … or"
+  },
+  {
+   "q": "We need to ___ the contract before signing it.",
+   "o": [
+    "retire",
+    "reply",
+    "remind",
+    "review"
+   ],
+   "a": 3,
+   "why": "ตรวจทานสัญญา → review"
+  },
+  {
+   "q": "The new policy will take effect ___ next month.",
+   "o": [
+    "start",
+    "started",
+    "starting",
+    "starts"
+   ],
+   "a": 2,
+   "why": "starting next month = เริ่มตั้งแต่เดือนหน้า"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ศัพท์ TOEIC ที่ต้องรู้ (ชุด 1)",
+   "items": [
+    "invoice, receipt, refund, discount, estimate",
+    "deadline, schedule, postpone, cancel, confirm",
+    "applicant, candidate, interview, hire, promote",
+    "shipment, deliver, warehouse, inventory, supplier"
+   ]
+  }
+ ]
+}

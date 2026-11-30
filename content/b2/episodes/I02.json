@@ -1,0 +1,290 @@
+{
+ "id": "I02",
+ "week": 37,
+ "level": "B2",
+ "track": "ielts",
+ "title_th": "IELTS Listening: เติมฟอร์ม แผนที่ และกับดักการสะกด",
+ "title_en": "IELTS Listening: form completion, maps and spelling",
+ "goal_th": "รู้ลักษณะ 4 พาร์ตของ IELTS Listening ทำข้อเติมคำตามจำนวนคำที่กำหนด สะกดและเขียนตัวเลขถูก และจับคำตอบที่ถูกแก้ระหว่างพูดได้",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "IELTS Listening",
+   "sub": "40 ข้อ 4 พาร์ต และกับดักที่ซ่อนอยู่",
+   "say": [
+    "สวัสดีค่ะ IELTS Listening ต่างจาก TOEIC ตรงที่ต้องเขียนคำตอบเอง สะกดผิดคือผิดทั้งข้อ วันนี้เราจะรู้จักสี่พาร์ต และกับดักที่ผู้สอบใช้บ่อยที่สุดค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "4 พาร์ต: ง่าย → ยาก",
+   "rows": [
+    [
+     "Part 1",
+     "บทสนทนา 2 คน เรื่องชีวิตประจำวัน (จองห้อง สมัครคอร์ส)"
+    ],
+    [
+     "Part 2",
+     "คนพูดคนเดียว เรื่องทั่วไป (ทัวร์ ประกาศ แผนที่)"
+    ],
+    [
+     "Part 3",
+     "บทสนทนา 2–4 คน เรื่องการเรียน (นักศึกษากับอาจารย์)"
+    ],
+    [
+     "Part 4",
+     "บรรยายวิชาการ 1 คน (ยากที่สุด)"
+    ]
+   ],
+   "say": [
+    "พาร์ตหนึ่งเป็นบทสนทนาสองคนเรื่องชีวิตประจำวัน เช่น จองห้องหรือสมัครคอร์ส",
+    "พาร์ตสองคนพูดคนเดียวเรื่องทั่วไป มักมีแผนที่",
+    "พาร์ตสามเป็นการคุยเรื่องการเรียน และพาร์ตสี่เป็นการบรรยายวิชาการ ยากที่สุดค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "อ่านคำสั่งจำนวนคำให้ดี",
+   "items": [
+    "**ONE WORD ONLY** → 1 คำเท่านั้น",
+    "**NO MORE THAN TWO WORDS AND/OR A NUMBER** → ไม่เกิน 2 คำ และ/หรือ ตัวเลข",
+    "เกินจำนวนคำ = **ผิดทั้งข้อ** แม้ความหมายถูก",
+    "a / the นับเป็นคำ ถ้าไม่จำเป็นอย่าใส่"
+   ],
+   "say": [
+    "คำสั่งเรื่องจำนวนคำสำคัญมาก ถ้าโจทย์บอก one word only แต่เราเขียนสองคำ ผิดทั้งข้อทันที",
+    "และคำอย่าง a กับ the ก็นับเป็นคำ ถ้าไม่จำเป็นอย่าใส่ค่ะ"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "Part 1: จองห้องพัก",
+   "cast": [
+    {
+     "name": "Receptionist",
+     "v": "lily"
+    },
+    {
+     "name": "Caller",
+     "v": "will"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Could I have your surname, please?",
+     "ขอนามสกุลด้วยค่ะ"
+    ],
+    [
+     1,
+     "Yes, it's Thompson. T-H-O-M-P-S-O-N.",
+     "ทอมป์สัน T-H-O-M-P-S-O-N"
+    ],
+    [
+     0,
+     "And how many nights would you like to stay?",
+     "จะพักกี่คืน"
+    ],
+    [
+     1,
+     "Three nights. Actually, sorry, make that four. We're leaving on Sunday.",
+     "สามคืน เดี๋ยวนะ ขอเป็นสี่คืน ออกวันอาทิตย์"
+    ],
+    [
+     0,
+     "Four nights. And your phone number?",
+     "สี่คืน เบอร์โทรล่ะคะ"
+    ],
+    [
+     1,
+     "It's oh-seven-eight, double-five, nine-two-one.",
+     "078 55 921"
+    ]
+   ],
+   "say": [
+    "ฟังบทสนทนาพาร์ตหนึ่ง สังเกตกับดักสองจุด คือการสะกดชื่อ และการเปลี่ยนคำตอบกลางประโยค"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "กับดักที่เพิ่งได้ยิน",
+   "items": [
+    "**เปลี่ยนใจ:** three… **actually, make that four** → คำตอบคือ **4**",
+    "**double-five** = 55, **oh** = 0",
+    "ฟังคำสัญญาณ: actually, sorry, no wait, I mean",
+    "สะกดชื่อ: ระวัง **G/J, A/E/I, B/V, M/N**"
+   ],
+   "say": [
+    "กับดักแรกคือการเปลี่ยนใจ ผู้พูดบอกสามคืน แล้วแก้เป็นสี่ ฟังคำสัญญาณอย่าง actually sorry no wait",
+    "ตัวเลข double five คือห้าห้า และ oh คือศูนย์",
+    "และตอนสะกด ระวังตัวที่คนไทยสับสน เช่น G กับ J และ A E I ค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Part 2: แผนที่",
+   "items": [
+    "ดูแผนที่ก่อน หา **จุดเริ่มต้น** (You are here / entrance)",
+    "ฟังคำทิศ: **opposite, next to, at the end of, on the corner**",
+    "ติดตามด้วยปลายปากกาตามที่ผู้พูดพาเดิน",
+    "ทิศ: north / south / east / west of"
+   ],
+   "say": [
+    "พาร์ตสองมักมีแผนที่ ดูแผนที่ก่อนเสียงเริ่ม หาจุดเริ่มต้นให้เจอ",
+    "แล้วใช้ปลายปากกาเดินตามผู้พูด ฟังคำบอกตำแหน่งอย่าง opposite next to และ at the end of ที่เราเรียนตั้งแต่สัปดาห์ที่หกค่ะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "Complete the form. NO MORE THAN TWO WORDS AND/OR A NUMBER. Length of stay: ___ nights",
+   "o": [
+    "three",
+    "4",
+    "three or four",
+    "Sunday"
+   ],
+   "a": 1,
+   "why": "ผู้พูดแก้จาก three เป็น four (make that four)",
+   "say": [
+    "จากบทสนทนาเมื่อกี้ จำนวนคืนคือเท่าไหร่คะ",
+    "คำตอบคือสี่ เพราะผู้พูดแก้จากสามเป็นสี่ ใครตอบสามโดนกับดักค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ฝึกเขียน **ตัวสะกดและตัวเลขตามเสียง** วันละ 5 นาที: ชื่อคน ถนน เบอร์โทร วันที่ ราคา",
+   "say": [
+    "ฝึกทุกวันห้านาที ฟังการสะกดชื่อ ถนน เบอร์โทร วันที่ และราคา แล้วเขียนตาม คะแนนพาร์ตหนึ่งจะเกือบเต็มค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "How many parts are in IELTS Listening?",
+   "o": [
+    "Three",
+    "Seven",
+    "Five",
+    "Four"
+   ],
+   "a": 3,
+   "why": "4 พาร์ต"
+  },
+  {
+   "q": "Which part is usually an academic lecture?",
+   "o": [
+    "Part 4",
+    "Part 2",
+    "Part 3",
+    "Part 1"
+   ],
+   "a": 0,
+   "why": "Part 4 = บรรยายวิชาการ"
+  },
+  {
+   "q": "Instruction: ONE WORD ONLY. The answer is \"library\". You write \"the library\". Your answer is:",
+   "o": [
+    "correct",
+    "wrong",
+    "half correct",
+    "correct if spelled well"
+   ],
+   "a": 1,
+   "why": "เกินจำนวนคำ → ผิด"
+  },
+  {
+   "q": "\"double-three\" means:",
+   "o": [
+    "6",
+    "333",
+    "33",
+    "3.3"
+   ],
+   "a": 2,
+   "why": "double three = 33"
+  },
+  {
+   "q": "A speaker says: \"Tuesday — no, sorry, Wednesday.\" The answer is:",
+   "o": [
+    "Tuesday",
+    "neither",
+    "both",
+    "Wednesday"
+   ],
+   "a": 3,
+   "why": "คำตอบสุดท้ายหลังการแก้"
+  },
+  {
+   "q": "\"Oh\" in a phone number means:",
+   "o": [
+    "0",
+    "O the letter",
+    "a surprise",
+    "10"
+   ],
+   "a": 0,
+   "why": "oh = ศูนย์"
+  },
+  {
+   "q": "Which part is usually a conversation about university study?",
+   "o": [
+    "Part 1",
+    "Part 3",
+    "Part 2",
+    "Part 4"
+   ],
+   "a": 1,
+   "why": "Part 3 = การเรียน"
+  },
+  {
+   "q": "\"The café is ___ the library.\" (อยู่ฝั่งตรงข้าม)",
+   "o": [
+    "next",
+    "between",
+    "opposite",
+    "in"
+   ],
+   "a": 2,
+   "why": "opposite = ตรงข้าม"
+  },
+  {
+   "q": "Before the map recording starts, you should first find:",
+   "o": [
+    "the title only",
+    "the last question",
+    "the answer sheet",
+    "the starting point"
+   ],
+   "a": 3,
+   "why": "หาจุดเริ่มต้นก่อน"
+  },
+  {
+   "q": "Which word often signals that a speaker is correcting an answer?",
+   "o": [
+    "actually",
+    "also",
+    "because",
+    "finally"
+   ],
+   "a": 0,
+   "why": "actually = จริง ๆ แล้ว (มักแก้คำตอบ)"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ตัวอักษรที่สับสนเวลาสะกด",
+   "items": [
+    "A (เอ) / E (อี) / I (ไอ)",
+    "G (จี) / J (เจ), B / V, M / N, P / B",
+    "W = double-u, Y = why, H = เอช (บางคนออกเฮช)"
+   ]
+  },
+  {
+   "h": "รูปแบบตัวเลขและวันที่",
+   "items": [
+    "15 vs 50: fifTEEN (เน้นท้าย) vs FIFty (เน้นหน้า)",
+    "วันที่: 3rd March / March 3rd (เขียนแบบไหนก็ได้ ถ้าสะกดถูก)"
+   ]
+  }
+ ]
+}

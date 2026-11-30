@@ -1,0 +1,348 @@
+{
+ "id": "T06",
+ "week": 27,
+ "level": "B1",
+ "track": "talk",
+ "title_th": "โทรศัพท์ และอีเมลในที่ทำงาน",
+ "title_en": "Phone calls and emails at work",
+ "goal_th": "รับและโทรศัพท์งานได้ ฝากข้อความ ขอให้สะกด และเขียนอีเมลสั้นที่สุภาพตามรูปแบบมาตรฐาน",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Hello, this is...",
+   "sub": "โทรศัพท์และอีเมลแบบมืออาชีพ",
+   "say": [
+    "สวัสดีค่ะ ช่วงสามของคอร์สเราจะใช้ภาษาอังกฤษในงานจริง เริ่มจากโทรศัพท์และอีเมล ซึ่งใช้ตอนฝึกงานสหกิจ และออกในข้อสอบ TOEIC พาร์ตสาม สี่ และเจ็ดด้วยค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "โครงการโทรศัพท์",
+   "rows": [
+    [
+     "แนะนำตัว",
+     "Hello, this is + ชื่อ + from + บริษัท"
+    ],
+    [
+     "ขอสาย",
+     "Could I speak to + ชื่อ, please?"
+    ],
+    [
+     "บอกธุระ",
+     "I'm calling about + เรื่อง"
+    ],
+    [
+     "ฝากข้อความ",
+     "Could you ask him/her to call me back?"
+    ]
+   ],
+   "say": [
+    "โทรศัพท์งานมีโครงชัดเจน แนะนำตัวด้วย this is ไม่ใช่ I am",
+    "ขอสายด้วย could I speak to บอกธุระด้วย I'm calling about",
+    "และถ้าคนที่ต้องการไม่อยู่ ขอให้โทรกลับด้วย could you ask him to call me back ค่ะ"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "โทรหาบริษัท",
+   "cast": [
+    {
+     "name": "Receptionist",
+     "v": "lily"
+    },
+    {
+     "name": "Pete",
+     "v": "will"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Good morning, Green Leaf Travel. How can I help you?",
+     "สวัสดีค่ะ กรีนลีฟทราเวล มีอะไรให้ช่วยคะ"
+    ],
+    [
+     1,
+     "Hello, this is Pete Wongsa from Bangkok University. Could I speak to Ms. Harris, please?",
+     "สวัสดีครับ พีท วงศา จากมหาวิทยาลัยกรุงเทพ ขอสายคุณแฮร์ริสครับ"
+    ],
+    [
+     0,
+     "I'm afraid she's in a meeting right now. Can I take a message?",
+     "ขอโทษค่ะ ติดประชุมอยู่ จะฝากข้อความไหมคะ"
+    ],
+    [
+     1,
+     "Yes, please. I'm calling about the internship interview on Friday.",
+     "ครับ โทรเรื่องสัมภาษณ์ฝึกงานวันศุกร์"
+    ],
+    [
+     0,
+     "Sure. Could you spell your last name, please?",
+     "สะกดนามสกุลได้ไหมคะ"
+    ],
+    [
+     1,
+     "Of course. It's W-O-N-G-S-A.",
+     "ได้ครับ W-O-N-G-S-A"
+    ],
+    [
+     0,
+     "Thank you. I'll ask her to call you back this afternoon.",
+     "ขอบคุณค่ะ จะให้เธอโทรกลับบ่ายนี้"
+    ]
+   ],
+   "say": [
+    "ฟังพีทโทรหาบริษัทเรื่องสัมภาษณ์ฝึกงาน สังเกตประโยคมาตรฐานทุกประโยค"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ประโยคช่วยชีวิตทางโทรศัพท์",
+   "v": "kind",
+   "items": [
+    [
+     "Sorry, the line is bad. Could you repeat that?",
+     "สัญญาณไม่ดี"
+    ],
+    [
+     "Could you speak a little more slowly, please?",
+     "ขอให้พูดช้าลง"
+    ],
+    [
+     "Let me read that back to you.",
+     "ขอทวนนะคะ"
+    ],
+    [
+     "Is this a good time to talk?",
+     "สะดวกคุยไหม"
+    ]
+   ],
+   "say": [
+    "ประโยคเหล่านี้ช่วยเราได้มากตอนฟังไม่ทัน อย่าอายที่จะใช้ค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "โครงอีเมลงาน",
+   "rows": [
+    [
+     "ขึ้นต้น",
+     "Dear Ms. Harris, / Hi Anna,"
+    ],
+    [
+     "เปิด",
+     "I'm writing to + V1 …"
+    ],
+    [
+     "เนื้อหา",
+     "1–2 ย่อหน้า สั้น ชัด"
+    ],
+    [
+     "ขอให้ทำ",
+     "Could you please …? / I would appreciate it if …"
+    ],
+    [
+     "ปิด",
+     "I look forward to hearing from you. Best regards,"
+    ]
+   ],
+   "say": [
+    "อีเมลงานก็มีโครงมาตรฐาน ขึ้นต้นด้วย dear ตามด้วยคำนำหน้าและนามสกุล",
+    "เปิดด้วย I'm writing to บอกจุดประสงค์ทันที เนื้อหาสั้นและชัด",
+    "ขอให้ทำอะไรด้วย could you please และปิดด้วย I look forward to hearing from you ค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ตัวอย่างอีเมล",
+   "v": "reader",
+   "items": [
+    [
+     "Dear Ms. Harris,",
+     "ขึ้นต้น"
+    ],
+    [
+     "I'm writing to confirm my interview on Friday, June 18, at 10 a.m.",
+     "จุดประสงค์"
+    ],
+    [
+     "Could you please let me know if I need to bring any documents?",
+     "ขอข้อมูล"
+    ],
+    [
+     "I look forward to meeting you. Best regards, Pete Wongsa",
+     "ปิดท้าย"
+    ]
+   ],
+   "say": [
+    "ฟังอีเมลยืนยันนัดสัมภาษณ์สั้น ๆ ที่ครบทุกส่วน"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "พลาดบ่อย",
+   "items": [
+    [
+     "Hello, I am Pete. (โทรศัพท์)",
+     "Hello, **this is** Pete.",
+     "ทางโทรศัพท์ใช้ this is"
+    ],
+    [
+     "Dear Mrs. Anna,",
+     "**Dear Ms. Harris,** / **Hi Anna,**",
+     "Ms./Mr. + นามสกุล"
+    ],
+    [
+     "Please reply me.",
+     "Please **reply to** me. / Please **let me know**.",
+     "reply to"
+    ],
+    [
+     "I want to know the price.",
+     "**Could you let me know** the price?",
+     "สุภาพกว่า"
+    ]
+   ],
+   "say": [
+    "ระวังการใช้คำนำหน้า Ms หรือ Mr ต้องตามด้วยนามสกุล ไม่ใช่ชื่อต้น",
+    "และ reply ต้องมี to เสมอค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "เขียนอีเมลให้ **อ่านจบใน 30 วินาที**: จุดประสงค์ในประโยคแรก ขอให้ทำอะไรให้ชัด",
+   "say": [
+    "เคล็ดลับอีเมลงาน ต้องอ่านจบได้ในสามสิบวินาที บอกจุดประสงค์ในประโยคแรก และบอกให้ชัดว่าอยากให้ผู้รับทำอะไรค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "On the phone, you say: \"Hello, ___ Pete from BU.\"",
+   "o": [
+    "I am",
+    "my name",
+    "here is",
+    "this is"
+   ],
+   "a": 3,
+   "why": "ทางโทรศัพท์ใช้ this is"
+  },
+  {
+   "q": "\"I'm afraid she's not available. Can I take a ___?\"",
+   "o": [
+    "message",
+    "messenger",
+    "massage",
+    "note it"
+   ],
+   "a": 0,
+   "why": "take a message = รับฝากข้อความ"
+  },
+  {
+   "q": "\"I'm calling ___ the job advertisement.\"",
+   "o": [
+    "for about",
+    "about",
+    "to",
+    "of"
+   ],
+   "a": 1,
+   "why": "I'm calling about …"
+  },
+  {
+   "q": "\"Could you ask him to call me ___?\"",
+   "o": [
+    "again back",
+    "return",
+    "back",
+    "after"
+   ],
+   "a": 2,
+   "why": "call back = โทรกลับ"
+  },
+  {
+   "q": "The best first line of a work email is:",
+   "o": [
+    "I want something.",
+    "Hello how are you I hope fine.",
+    "Long time no see!",
+    "I'm writing to ask about the internship."
+   ],
+   "a": 3,
+   "why": "บอกจุดประสงค์ทันที"
+  },
+  {
+   "q": "\"Dear ___,\" (ผู้รับชื่อ Sarah Lee)",
+   "o": [
+    "Ms. Lee",
+    "Mrs. Sarah",
+    "Miss Sarah Lee Madam",
+    "Sir Lee"
+   ],
+   "a": 0,
+   "why": "Ms. + นามสกุล"
+  },
+  {
+   "q": "\"I would appreciate it if you ___ send me the form.\"",
+   "o": [
+    "can",
+    "could",
+    "will",
+    "are"
+   ],
+   "a": 1,
+   "why": "I would appreciate it if you could …"
+  },
+  {
+   "q": "Which closing is most suitable for a formal email?",
+   "o": [
+    "Bye bye!",
+    "See ya",
+    "Best regards,",
+    "Love,"
+   ],
+   "a": 2,
+   "why": "ทางการ → Best regards / Kind regards"
+  },
+  {
+   "q": "\"Please reply ___ this email by Friday.\"",
+   "o": [
+    "–",
+    "at",
+    "for",
+    "to"
+   ],
+   "a": 3,
+   "why": "reply to"
+  },
+  {
+   "q": "You didn't hear clearly. You say:",
+   "o": [
+    "Sorry, could you repeat that?",
+    "What? Again!",
+    "I don't hear.",
+    "Speak loud."
+   ],
+   "a": 0,
+   "why": "ขอให้พูดซ้ำแบบสุภาพ"
+  }
+ ],
+ "notes": [
+  {
+   "h": "สะกดชื่อทางโทรศัพท์",
+   "items": [
+    "B as in Bravo, D as in Delta, M as in Mike, N as in November",
+    "Is that P for Papa? / Double O = OO"
+   ]
+  },
+  {
+   "h": "ปิดอีเมลแบบต่าง ๆ",
+   "items": [
+    "ทางการ: Kind regards, / Best regards, / Sincerely,",
+    "กึ่งทางการ: Best, / Thanks,"
+   ]
+  }
+ ]
+}

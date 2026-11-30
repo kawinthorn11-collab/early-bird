@@ -1,0 +1,338 @@
+{
+ "id": "M1",
+ "week": 13,
+ "exam": "checkpoint",
+ "title_th": "ด่านวัดผล 1: จบช่วง A2",
+ "minutes": 35,
+ "intro_th": "รวมทุกเรื่องจากสัปดาห์ 1–12 มี 3 ส่วน: แกรมมาร์ ฟัง และอ่าน ทำได้ 80% ขึ้นไปถือว่าพร้อมไปช่วง B1 ถ้าต่ำกว่านั้น ดูว่าผิดเรื่องไหนแล้วกลับไปดูตอนนั้นซ้ำ",
+ "sections": [
+  {
+   "title": "ส่วนที่ 1 · แกรมมาร์",
+   "how_th": "เลือกคำตอบที่ถูกที่สุด 15 ข้อ (ประมาณ 10 นาที)",
+   "qs": [
+    {
+     "q": "My roommate usually ___ up at six.",
+     "o": [
+      "gets",
+      "get",
+      "is getting",
+      "getting"
+     ],
+     "a": 0,
+     "why": "usually + he/she → gets (G01)"
+    },
+    {
+     "q": "Shh! The teacher ___ the instructions.",
+     "o": [
+      "explains",
+      "explain",
+      "explained",
+      "is explaining"
+     ],
+     "a": 3,
+     "why": "Shh! = กำลังเกิด (G01)"
+    },
+    {
+     "q": "I ___ my wallet at home yesterday.",
+     "o": [
+      "leave",
+      "have left",
+      "left",
+      "leaved"
+     ],
+     "a": 2,
+     "why": "yesterday → V2 left (G02)"
+    },
+    {
+     "q": "Did she ___ the email?",
+     "o": [
+      "sent",
+      "send",
+      "sends",
+      "sending"
+     ],
+     "a": 1,
+     "why": "Did + V1 (G02)"
+    },
+    {
+     "q": "We need some ___ about the course.",
+     "o": [
+      "information",
+      "informations",
+      "an information",
+      "informationes"
+     ],
+     "a": 0,
+     "why": "information นับไม่ได้ (G03)"
+    },
+    {
+     "q": "How ___ time do we have?",
+     "o": [
+      "many",
+      "a few",
+      "few",
+      "much"
+     ],
+     "a": 3,
+     "why": "time นับไม่ได้ → much (G03)"
+    },
+    {
+     "q": "A: \"The phone is ringing.\" B: \"I ___ answer it.\"",
+     "o": [
+      "answer",
+      "am going to",
+      "'ll",
+      "am answering"
+     ],
+     "a": 2,
+     "why": "ตัดสินใจทันที → will (G04)"
+    },
+    {
+     "q": "If it ___ tomorrow, we'll stay home.",
+     "o": [
+      "will rain",
+      "rains",
+      "rained",
+      "raining"
+     ],
+     "a": 1,
+     "why": "หลัง if (อนาคต) ใช้ present (G04)"
+    },
+    {
+     "q": "This phone is ___ than my old one.",
+     "o": [
+      "cheaper",
+      "more cheap",
+      "cheapest",
+      "the cheaper"
+     ],
+     "a": 0,
+     "why": "than → cheaper (G05)"
+    },
+    {
+     "q": "It's the ___ movie I have ever seen.",
+     "o": [
+      "worse",
+      "baddest",
+      "most bad",
+      "worst"
+     ],
+     "a": 3,
+     "why": "ขั้นสุดของ bad → the worst (G05)"
+    },
+    {
+     "q": "Have you ever ___ sushi?",
+     "o": [
+      "ate",
+      "eat",
+      "eaten",
+      "eating"
+     ],
+     "a": 2,
+     "why": "have + V3 (G06)"
+    },
+    {
+     "q": "I haven't decided ___.",
+     "o": [
+      "already",
+      "yet",
+      "ever",
+      "just"
+     ],
+     "a": 1,
+     "why": "ปฏิเสธ + yet (G06)"
+    },
+    {
+     "q": "She has studied French ___ 2022.",
+     "o": [
+      "since",
+      "for",
+      "ago",
+      "from"
+     ],
+     "a": 0,
+     "why": "จุดเริ่ม → since (G07)"
+    },
+    {
+     "q": "You ___ wear a suit. Jeans are fine.",
+     "o": [
+      "mustn't",
+      "can't",
+      "shouldn't to",
+      "don't have to"
+     ],
+     "a": 3,
+     "why": "ไม่จำเป็นต้อง → don't have to (G08)"
+    },
+    {
+     "q": "___, we got lost. But in the end, we found the hotel.",
+     "o": [
+      "In the end",
+      "Finally",
+      "At first",
+      "After all"
+     ],
+     "a": 2,
+     "why": "ตอนแรก… แต่สุดท้าย → At first (T04)"
+    }
+   ]
+  },
+  {
+   "title": "ส่วนที่ 2 · ฟัง: วางแผนสุดสัปดาห์",
+   "how_th": "อ่านคำถาม 5 ข้อก่อน แล้วกดฟังบทสนทนา (สอบจริงฟังได้รอบเดียว)",
+   "audio": [
+    [
+     "jess",
+     "Hey Pete, are you free this Saturday?"
+    ],
+    [
+     "will",
+     "In the morning, no. I'm working at the bookstore until twelve. Why?"
+    ],
+    [
+     "jess",
+     "Some friends and I are going to the art festival at Lumpini Park. Do you want to come?"
+    ],
+    [
+     "will",
+     "Sounds fun! What time are you meeting?"
+    ],
+    [
+     "jess",
+     "At two o'clock, at the main gate. We're going to take the MRT there."
+    ],
+    [
+     "will",
+     "Great. Should I bring anything?"
+    ],
+    [
+     "jess",
+     "Just bring some water. It's going to be really hot. Oh, and the festival is free, so you don't have to buy a ticket."
+    ],
+    [
+     "will",
+     "Perfect. I'll see you at two, then."
+    ]
+   ],
+   "qs": [
+    {
+     "q": "What is Pete doing on Saturday morning?",
+     "o": [
+      "Studying at the library",
+      "Working at a bookstore",
+      "Going to a festival",
+      "Taking the MRT"
+     ],
+     "a": 1,
+     "why": "I'm working at the bookstore until twelve."
+    },
+    {
+     "q": "Where are the friends meeting?",
+     "o": [
+      "At the main gate",
+      "At the bookstore",
+      "At the MRT station",
+      "At a café"
+     ],
+     "a": 0,
+     "why": "At two o'clock, at the main gate."
+    },
+    {
+     "q": "How are they getting there?",
+     "o": [
+      "On foot",
+      "By bus",
+      "By taxi",
+      "By MRT"
+     ],
+     "a": 3,
+     "why": "We're going to take the MRT there."
+    },
+    {
+     "q": "What should Pete bring?",
+     "o": [
+      "A ticket",
+      "Some food",
+      "Some water",
+      "An umbrella"
+     ],
+     "a": 2,
+     "why": "Just bring some water."
+    },
+    {
+     "q": "Why doesn't Pete need a ticket?",
+     "o": [
+      "Emma bought one for him.",
+      "The festival is free.",
+      "He is a student.",
+      "He has a pass already."
+     ],
+     "a": 1,
+     "why": "The festival is free, so you don't have to buy a ticket."
+    }
+   ]
+  },
+  {
+   "title": "ส่วนที่ 3 · อ่าน: ประกาศชมรม",
+   "how_th": "อ่านประกาศแล้วตอบ 5 ข้อ ฝึกหาคำตอบจากคำสำคัญในข้อความ",
+   "passage": "**English Conversation Club: New Members Welcome!**\nAre you a first-year student who wants to speak English with more confidence? Our club meets every Wednesday from 4:30 to 6:00 p.m. in Room A3-201.\nEach week, we choose a different topic, such as travel, food or movies. Members talk in small groups, and an exchange student helps each group. You don't have to be good at English. The only rule is that everyone must try to speak English during the meeting.\nMembership is free, but you have to sign up online before 15 June. Last year, more than 60 students joined, and many of them said their speaking improved a lot.\nFor more information, send a message to our club page.",
+   "qs": [
+    {
+     "q": "How often does the club meet?",
+     "o": [
+      "Once a week",
+      "Twice a week",
+      "Every day",
+      "Once a month"
+     ],
+     "a": 0,
+     "why": "every Wednesday = สัปดาห์ละครั้ง"
+    },
+    {
+     "q": "Who helps each group?",
+     "o": [
+      "A teacher",
+      "A first-year student",
+      "A club president",
+      "An exchange student"
+     ],
+     "a": 3,
+     "why": "an exchange student helps each group"
+    },
+    {
+     "q": "What is the only rule?",
+     "o": [
+      "Members must pay a fee.",
+      "Members must be good at English.",
+      "Members must try to speak English.",
+      "Members must bring a friend."
+     ],
+     "a": 2,
+     "why": "everyone must try to speak English"
+    },
+    {
+     "q": "What must students do before 15 June?",
+     "o": [
+      "Pay for membership",
+      "Sign up online",
+      "Visit Room A3-201",
+      "Choose a topic"
+     ],
+     "a": 1,
+     "why": "you have to sign up online before 15 June"
+    },
+    {
+     "q": "The word \"improved\" is closest in meaning to:",
+     "o": [
+      "got better",
+      "stayed the same",
+      "got worse",
+      "stopped"
+     ],
+     "a": 0,
+     "why": "improve = ดีขึ้น"
+    }
+   ]
+  }
+ ]
+}

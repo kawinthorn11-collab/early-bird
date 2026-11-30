@@ -1,0 +1,284 @@
+{
+ "id": "G17",
+ "week": 28,
+ "level": "B1",
+ "track": "grammar",
+ "title_th": "เดาจากหลักฐาน: must, might, can't",
+ "title_en": "Modals of deduction: must, might, can't (+ have V3)",
+ "goal_th": "คาดเดาสิ่งที่เป็นอยู่ด้วย must/might/can't + V1 และคาดเดาเรื่องในอดีตด้วย must/might/can't + have + V3",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "It must be...",
+   "sub": "นักสืบภาษาอังกฤษ: เดาจากหลักฐาน",
+   "say": [
+    "สวัสดีค่ะ วันนี้เราจะเป็นนักสืบกัน เวลาเห็นหลักฐานแล้วเดาว่าน่าจะเป็นอะไร ภาษาอังกฤษใช้ must might และ can't โดยแต่ละตัวบอกระดับความมั่นใจต่างกันค่ะ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "มาตรวัดความมั่นใจ",
+   "rows": [
+    [
+     "มั่นใจ 90% ว่าใช่",
+     "must + V1"
+    ],
+    [
+     "อาจจะ 50%",
+     "might / may / could + V1"
+    ],
+    [
+     "มั่นใจ 90% ว่าไม่ใช่",
+     "can't + V1"
+    ]
+   ],
+   "say": [
+    "ลองนึกถึงมาตรวัด must คือเกือบแน่ใจว่าใช่",
+    "might may could คืออาจจะ ประมาณห้าสิบห้าสิบ",
+    "can't คือเกือบแน่ใจว่าไม่ใช่ ระวังนะคะ ตรงข้ามของ must ในความหมายนี้คือ can't ไม่ใช่ mustn't"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ตอนนี้",
+   "v": "george",
+   "items": [
+    [
+     "She's been studying all night. She **must be** tired.",
+     "มั่นใจว่าเหนื่อย"
+    ],
+    [
+     "He isn't answering. He **might be** in class.",
+     "อาจอยู่ในห้องเรียน"
+    ],
+    [
+     "That **can't be** Tom. He's in Japan this week.",
+     "เป็นไปไม่ได้"
+    ],
+    [
+     "The lights are on. Someone **must be** home.",
+     "หลักฐาน: ไฟเปิด"
+    ]
+   ],
+   "say": [
+    "ฟังการเดาเรื่องตอนนี้จากหลักฐานรอบตัว"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "เดาเรื่องอดีต",
+   "rows": [
+    [
+     "อดีต ใช่แน่",
+     "must + have + V3"
+    ],
+    [
+     "อดีต อาจจะ",
+     "might/may/could + have + V3"
+    ],
+    [
+     "อดีต ไม่ใช่แน่",
+     "can't/couldn't + have + V3"
+    ]
+   ],
+   "say": [
+    "ถ้าเดาเรื่องที่เกิดไปแล้ว เพิ่ม have บวกกริยาช่องสาม",
+    "เช่น the ground is wet it must have rained พื้นเปียก ฝนต้องตกแน่ ๆ ค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "อดีต",
+   "v": "lily",
+   "items": [
+    [
+     "The ground is wet. It **must have rained**.",
+     "ฝนต้องตกแน่"
+    ],
+    [
+     "I can't find my keys. I **might have left** them at work.",
+     "อาจลืมไว้ที่ทำงาน"
+    ],
+    [
+     "She **can't have seen** the email. She was on a plane.",
+     "เป็นไปไม่ได้ที่จะเห็น"
+    ],
+    [
+     "You **could have told** me!",
+     "บอกได้นี่นา (ติเบา ๆ)"
+    ]
+   ],
+   "say": [
+    "ฟังการเดาเรื่องอดีต สังเกตว่าเจ้าของภาษาพูด must have เร็วเป็น มัสทัฟ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "พลาดบ่อย",
+   "items": [
+    [
+     "He mustn't be at home. (เดา)",
+     "He **can't be** at home.",
+     "เดาว่าไม่ใช่ใช้ can't"
+    ],
+    [
+     "She must went home.",
+     "She **must have gone** home.",
+     "อดีตใช้ have + V3"
+    ],
+    [
+     "It might rained last night.",
+     "It **might have rained** last night.",
+     "might + have + V3"
+    ]
+   ],
+   "say": [
+    "mustn't แปลว่าห้าม ใช้เดาไม่ได้ ถ้าเดาว่าไม่ใช่ต้องใช้ can't ค่ะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "Mr. Lee isn't at his desk. He ___ to lunch already.",
+   "o": [
+    "must go",
+    "must have gone",
+    "can't go",
+    "mustn't have gone"
+   ],
+   "a": 1,
+   "why": "เดาเรื่องที่เกิดแล้ว (already) อย่างมั่นใจ → must have gone",
+   "say": [
+    "ข้อนี้ไม่อยู่ที่โต๊ะ และมีคำว่า already แปลว่าเกิดไปแล้ว",
+    "เดาแบบมั่นใจในอดีต จึงตอบ must have gone ค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ใช้ใน IELTS Speaking เวลาไม่แน่ใจ: **It might be…** / **It could have been…** ฟังเป็นธรรมชาติกว่า *I don't know*",
+   "say": [
+    "เทคนิค IELTS เวลาไม่แน่ใจ อย่าตอบแค่ I don't know ให้ใช้ it might be หรือ it could have been แล้วเดาต่อ จะได้คะแนนไวยากรณ์ด้วยค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "You've worked 12 hours. You ___ be exhausted.",
+   "o": [
+    "can't",
+    "shouldn't",
+    "mustn't",
+    "must"
+   ],
+   "a": 3,
+   "why": "มั่นใจว่าใช่ → must"
+  },
+  {
+   "q": "That ___ be Anna's bag. Hers is blue, and this one is red.",
+   "o": [
+    "can't",
+    "might",
+    "must",
+    "should"
+   ],
+   "a": 0,
+   "why": "มั่นใจว่าไม่ใช่ → can't"
+  },
+  {
+   "q": "I'm not sure where Ben is. He ___ be at the gym.",
+   "o": [
+    "must",
+    "might",
+    "can't",
+    "has"
+   ],
+   "a": 1,
+   "why": "ไม่แน่ใจ → might"
+  },
+  {
+   "q": "The window is broken. Someone ___ it.",
+   "o": [
+    "must break",
+    "can't broken",
+    "must have broken",
+    "might breaks"
+   ],
+   "a": 2,
+   "why": "อดีต + มั่นใจ → must have broken"
+  },
+  {
+   "q": "She ___ have heard the news. She would have called me.",
+   "o": [
+    "must",
+    "will",
+    "should",
+    "can't"
+   ],
+   "a": 3,
+   "why": "เป็นไปไม่ได้ในอดีต → can't have heard"
+  },
+  {
+   "q": "I ___ have left my phone in the taxi, but I'm not sure.",
+   "o": [
+    "might",
+    "can't",
+    "must",
+    "mustn't"
+   ],
+   "a": 0,
+   "why": "ไม่แน่ใจ → might have"
+  },
+  {
+   "q": "\"Why is he so happy?\" \"He ___ have passed the exam.\"",
+   "o": [
+    "can't",
+    "must",
+    "mustn't",
+    "shouldn't"
+   ],
+   "a": 1,
+   "why": "หลักฐาน (ดีใจ) → must have passed"
+  },
+  {
+   "q": "It might ___ last night. The streets are a bit wet.",
+   "o": [
+    "rain",
+    "rained",
+    "have rained",
+    "raining"
+   ],
+   "a": 2,
+   "why": "might + have + V3"
+  },
+  {
+   "q": "You ___ have told me about the party! I would have come.",
+   "o": [
+    "won't",
+    "can't",
+    "mustn't",
+    "could"
+   ],
+   "a": 3,
+   "why": "could have + V3 = น่าจะ (ติเบา ๆ)"
+  },
+  {
+   "q": "They live next to the airport. It ___ be very noisy.",
+   "o": [
+    "must",
+    "mustn't",
+    "can't",
+    "couldn't"
+   ],
+   "a": 0,
+   "why": "มั่นใจจากหลักฐาน → must"
+  }
+ ],
+ "notes": [
+  {
+   "h": "should have + V3 (ควรจะ… แต่ไม่ได้ทำ)",
+   "items": [
+    "I should have studied harder. = น่าจะอ่านหนังสือมากกว่านี้",
+    "You shouldn't have said that. = ไม่น่าพูดแบบนั้นเลย"
+   ]
+  }
+ ]
+}

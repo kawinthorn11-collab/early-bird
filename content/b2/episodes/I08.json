@@ -1,0 +1,283 @@
+{
+ "id": "I08",
+ "week": 50,
+ "level": "B2",
+ "track": "ielts",
+ "title_th": "IELTS Writing: ข้อผิดพลาดของคนไทย และการตรวจงานตัวเอง",
+ "title_en": "IELTS Writing: common Thai-learner errors and self-editing",
+ "goal_th": "รู้ข้อผิดพลาด 8 แบบที่คนไทยทำบ่อยในงานเขียน ตรวจงานตัวเองเป็นระบบใน 5 นาที และเพิ่มความหลากหลายของคำศัพท์และโครงสร้าง",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Edit Like an Examiner",
+   "sub": "ข้อผิดที่ทำให้คะแนนติดอยู่ที่ 5.5",
+   "say": [
+    "สวัสดีค่ะ ผู้เรียนไทยจำนวนมากติดอยู่ที่ band ห้าจุดห้าใน Writing ไม่ใช่เพราะความคิดไม่ดี แต่เพราะข้อผิดเล็ก ๆ ซ้ำ ๆ วันนี้เราจะเรียนแปดข้อผิดที่พบบ่อย และวิธีตรวจงานแบบผู้สอบค่ะ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "ข้อผิดกลุ่มคำนาม",
+   "items": [
+    [
+     "Many student think…",
+     "Many **students** think…",
+     "many + พหูพจน์"
+    ],
+    [
+     "Technology make our life easier.",
+     "Technology **makes** our **lives** easier.",
+     "ประธานเอกพจน์ + s"
+    ],
+    [
+     "The information are useful.",
+     "The information **is** useful.",
+     "นามนับไม่ได้ = เอกพจน์"
+    ],
+    [
+     "Government should help.",
+     "**The government** should help.",
+     "ต้องมี the"
+    ]
+   ],
+   "say": [
+    "กลุ่มแรกคือคำนาม ลืม s พหูพจน์ ลืม s ที่กริยา ใช้ are กับนามนับไม่ได้ และลืม the",
+    "ภาษาไทยไม่มีสิ่งเหล่านี้ เราจึงต้องตรวจเป็นพิเศษค่ะ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "ข้อผิดกลุ่มประโยค",
+   "items": [
+    [
+     "Because prices are high. People buy less.",
+     "**Because prices are high, people** buy less.",
+     "ประโยคย่อยลอย ๆ ไม่ได้"
+    ],
+    [
+     "The prices are high, people buy less.",
+     "Prices are high, **so** people buy less.",
+     "comma splice: ต้องมีคำเชื่อม"
+    ],
+    [
+     "Although it is cheap but…",
+     "Although it is cheap, …",
+     "although ไม่คู่ but"
+    ],
+    [
+     "It has many people in Bangkok.",
+     "**There are** many people in Bangkok.",
+     "แปลตรงจาก มี"
+    ]
+   ],
+   "say": [
+    "กลุ่มที่สองคือโครงประโยค เริ่มประโยคด้วย because แล้วจบลอย ๆ เชื่อมสองประโยคด้วยลูกน้ำเฉย ๆ",
+    "ใช้ although คู่ but และใช้ it has แทน there are ซึ่งแปลตรงมาจากคำว่า มี ค่ะ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "เพิ่มระดับคำศัพท์",
+   "a": {
+    "title": "ซ้ำ / พื้นฐาน",
+    "items": [
+     "good · bad · big",
+     "very important",
+     "a lot of problems",
+     "think"
+    ]
+   },
+   "b": {
+    "title": "แม่นขึ้น (B2+)",
+    "items": [
+     "beneficial · harmful · substantial",
+     "crucial / essential",
+     "numerous / a range of challenges",
+     "argue / maintain / believe"
+    ]
+   },
+   "say": [
+    "เกณฑ์ lexical resource ต้องการคำที่แม่นขึ้น ไม่ใช่คำยาก",
+    "เปลี่ยน good เป็น beneficial very important เป็น crucial และ a lot of problems เป็น numerous challenges จะช่วยดันคะแนนขึ้นค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "ตรวจ 5 นาทีแบบผู้สอบ",
+   "items": [
+    "**รอบ 1 (1 นาที):** ตอบโจทย์ครบทุกส่วนไหม มี thesis/overview ไหม",
+    "**รอบ 2 (2 นาที):** กริยา–ประธาน, -s, a/the, กาล",
+    "**รอบ 3 (1 นาที):** คำซ้ำ → เปลี่ยนคำ",
+    "**รอบ 4 (1 นาที):** นับคำโดยประมาณ (บรรทัด × คำต่อบรรทัด)"
+   ],
+   "say": [
+    "ตรวจงานห้านาทีแบ่งสี่รอบ รอบแรกดูว่าตอบโจทย์ครบไหม",
+    "รอบสองดูแกรมมาร์พื้นฐาน ประธานกริยา s a the และกาล",
+    "รอบสามหาคำที่ซ้ำแล้วเปลี่ยน และรอบสุดท้ายนับคำให้ครบตามเกณฑ์ค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ก่อน → หลังแก้",
+   "v": "lily",
+   "items": [
+    [
+     "Before: Nowadays, many student use social media very much and it have many bad effect.",
+     "ประโยคเดิม: ผิด 4 จุด"
+    ],
+    [
+     "After: In recent years, many students have come to rely heavily on social media, which can have several harmful effects.",
+     "แก้แล้ว: แม่นและเป็นวิชาการ"
+    ]
+   ],
+   "say": [
+    "ฟังประโยคก่อนและหลังแก้ ประโยคแรกผิดสี่จุด ประโยคที่สองถูกต้องและใช้คำที่แม่นยำขึ้นมากค่ะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "q": "Choose the correct sentence.",
+   "o": [
+    "The number of tourists have increased.",
+    "The number of tourists has increased.",
+    "The numbers of tourist has increased.",
+    "Number of tourists are increased."
+   ],
+   "a": 1,
+   "why": "The number of … = เอกพจน์ → has increased (ไม่ใช่ passive)",
+   "say": [
+    "ข้อนี้ the number of tourists ประธานหลักคือ the number เป็นเอกพจน์",
+    "จึงใช้ has increased ข้อนี้คนไทยผิดเยอะมากใน Task 1 ค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ทำ **รายการข้อผิดส่วนตัว** (5–10 ข้อ) จากงานเขียนที่ผ่านมา แล้วตรวจรายการนี้ทุกครั้งก่อนส่ง",
+   "say": [
+    "สุดท้าย ทำรายการข้อผิดส่วนตัวห้าถึงสิบข้อจากงานเขียนที่ผ่านมา แล้วตรวจรายการนี้ทุกครั้งก่อนส่ง เป็นวิธีที่เร็วที่สุดในการขยับ band ค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Many ___ prefer to study online.",
+   "o": [
+    "student",
+    "studentes",
+    "a student",
+    "students"
+   ],
+   "a": 3,
+   "why": "many + พหูพจน์"
+  },
+  {
+   "q": "Technology ___ communication faster.",
+   "o": [
+    "makes",
+    "make",
+    "making",
+    "are making"
+   ],
+   "a": 0,
+   "why": "Technology เอกพจน์ → makes"
+  },
+  {
+   "q": "The advice from teachers ___ very helpful.",
+   "o": [
+    "are",
+    "is",
+    "were",
+    "have been"
+   ],
+   "a": 1,
+   "why": "advice นับไม่ได้ → is"
+  },
+  {
+   "q": "___ many cars in Bangkok.",
+   "o": [
+    "It has",
+    "It have",
+    "There are",
+    "There is"
+   ],
+   "a": 2,
+   "why": "There are + พหูพจน์"
+  },
+  {
+   "q": "Which sentence is correct?",
+   "o": [
+    "Prices are rising, people are worried.",
+    "Because prices rising. People worried.",
+    "Prices are rising. So that people worried.",
+    "Prices are rising, so people are worried."
+   ],
+   "a": 3,
+   "why": "เชื่อมด้วย so ไม่ใช้ลูกน้ำเฉย ๆ"
+  },
+  {
+   "q": "A more precise word for \"very important\" is:",
+   "o": [
+    "crucial",
+    "very good",
+    "big",
+    "nice"
+   ],
+   "a": 0,
+   "why": "crucial = สำคัญมาก"
+  },
+  {
+   "q": "A more academic word for \"bad\" (effects) is:",
+   "o": [
+    "badly",
+    "harmful",
+    "not good",
+    "terrible bad"
+   ],
+   "a": 1,
+   "why": "harmful effects"
+  },
+  {
+   "q": "The number of cars ___ doubled since 2010.",
+   "o": [
+    "have",
+    "are",
+    "has",
+    "were"
+   ],
+   "a": 2,
+   "why": "The number of … → has"
+  },
+  {
+   "q": "In the first round of self-editing, you should check:",
+   "o": [
+    "the number of commas",
+    "only spelling",
+    "your handwriting",
+    "whether you answered every part of the task"
+   ],
+   "a": 3,
+   "why": "รอบแรก: ตอบโจทย์ครบไหม"
+  },
+  {
+   "q": "___ government should invest more in public transport.",
+   "o": [
+    "The",
+    "–",
+    "A",
+    "An"
+   ],
+   "a": 0,
+   "why": "the government"
+  }
+ ],
+ "notes": [
+  {
+   "h": "คำทดแทนที่ใช้บ่อย",
+   "items": [
+    "show → illustrate / demonstrate · think → argue / maintain",
+    "get → obtain / acquire · help → assist / support",
+    "problem → issue / challenge · important → significant / essential"
+   ]
+  }
+ ]
+}
