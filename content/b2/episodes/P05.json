@@ -1,0 +1,236 @@
+{
+ "id": "P05",
+ "week": 10,
+ "level": "A2",
+ "track": "sound",
+ "title_th": "เสียง T แบบอเมริกัน: water เป็น wadder",
+ "title_en": "The American flap T and stop T",
+ "goal_th": "ออกเสียง T ระหว่างสระเป็นเสียง D เบา ๆ (flap T) และหยุดเสียง T ท้ายคำหรือหน้า n ได้แบบอเมริกัน",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Wadder, Bedder, Ged it",
+   "sub": "เสียงที่ทำให้ฟังออกทันทีว่าเป็นอเมริกัน",
+   "say": [
+    "สวัสดีครับ วันนี้เป็นเสียงที่ทำให้สำเนียงอเมริกันต่างจากอังกฤษชัดที่สุด คือเสียง T คนอเมริกันแทบไม่ออกเสียง T เต็ม ๆ เวลาอยู่ระหว่างสระ แต่เปลี่ยนเป็นเสียงเหมือน D เบา ๆ ครับ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Flap T: T ระหว่างสระ → d เบา",
+   "rows": [
+    [
+     "water",
+     "→ WAH-der"
+    ],
+    [
+     "better",
+     "→ BED-er"
+    ],
+    [
+     "city",
+     "→ CI-dy"
+    ],
+    [
+     "get it",
+     "→ GE-dit"
+    ],
+    [
+     "a lot of",
+     "→ a LAH-da"
+    ]
+   ],
+   "say": [
+    "เมื่อ T อยู่ระหว่างสระ และพยางค์ข้างหลังไม่ได้เน้น T จะกลายเป็นเสียงคล้าย ด เบามาก ลิ้นแตะเหงือกแว้บเดียว",
+    "water จึงเป็น wadder better เป็น bedder และข้ามคำก็เป็น เช่น get it เป็น gedit ครับ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ฟังแล้วพูดตาม",
+   "v": "liam",
+   "items": [
+    [
+     "Can I get a bottle of water?",
+     "bottle, water"
+    ],
+    [
+     "It's getting better and better.",
+     "getting, better"
+    ],
+    [
+     "I've got a lot of homework.",
+     "got a lot of"
+    ],
+    [
+     "What are you doing later?",
+     "what are, later"
+    ],
+    [
+     "Put it on the table.",
+     "put it"
+    ]
+   ],
+   "say": [
+    "ฟังและพูดตาม ห้ามออกเสียง T แข็ง ๆ แบบ ท ทหาร ให้ลิ้นแตะเบา ๆ แล้วผ่านไปเลยครับ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Stop T: หยุดลมแทนการออกเสียง",
+   "rows": [
+    [
+     "ท้ายคำ",
+     "wha(t), ge(t), ho(t), ri(ght)"
+    ],
+    [
+     "หน้า n",
+     "button → buh-n, mountain → moun-n"
+    ],
+    [
+     "หน้าพยัญชนะ",
+     "that guy → tha(t) guy"
+    ]
+   ],
+   "say": [
+    "อีกแบบคือ stop T หรือการหยุดลม เมื่อ T อยู่ท้ายคำหรืออยู่หน้าเสียง n คนอเมริกันจะกั้นลมไว้ในคอ ไม่ปล่อยเสียง T ออกมา",
+    "button จึงฟังเหมือน บัท อึน ครับ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ฟัง stop T",
+   "v": "liam",
+   "items": [
+    [
+     "Wait a minute, that's not right.",
+     "wait, that's, not, right"
+    ],
+    [
+     "Press the button.",
+     "button"
+    ],
+    [
+     "I can't get it.",
+     "can't, get"
+    ],
+    [
+     "We climbed a mountain.",
+     "mountain"
+    ]
+   ],
+   "say": [
+    "ฟังเสียง T ที่ถูกหยุดไว้ สังเกตว่าแทบไม่ได้ยินเสียง T เลยครับ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "เมื่อไรออกเสียง T เต็ม",
+   "items": [
+    "**ต้นคำ:** **t**ime, **t**able, **t**oday",
+    "**ต้นพยางค์ที่เน้น:** a**TT**ack, ho**T**EL, I**T**ALian",
+    "**หลัง s:** s**t**op, s**t**udent"
+   ],
+   "say": [
+    "แต่ถ้า T อยู่ต้นคำ หรือต้นพยางค์ที่เน้น หรือหลัง s ต้องออกเสียง T เต็ม ๆ เช่น time hotel student ครับ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ฝึกประโยคนี้วันละ 5 รอบ: **\"I bought a lot of better water at a little city.\"**",
+   "say": [
+    "ประโยคฝึกลิ้นวันละห้ารอบ I bought a lot of better water at a little city มี flap T เกือบทุกคำ ถ้าพูดลื่นเมื่อไร สำเนียงจะเปลี่ยนชัดเจนครับ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "In American English, \"water\" usually sounds like:",
+   "o": [
+    "wa-TER with a hard t",
+    "wo-tah",
+    "wa-ter-r",
+    "WAH-der"
+   ],
+   "a": 3,
+   "why": "flap T ระหว่างสระ"
+  },
+  {
+   "q": "Which word has a flap T?",
+   "o": [
+    "city",
+    "student",
+    "time",
+    "stop"
+   ],
+   "a": 0,
+   "why": "t ระหว่างสระในพยางค์ไม่เน้น"
+  },
+  {
+   "q": "In \"button\", the T is usually:",
+   "o": [
+    "a full t",
+    "a stop t (held in the throat)",
+    "a d sound",
+    "a th sound"
+   ],
+   "a": 1,
+   "why": "หน้า n → stop T"
+  },
+  {
+   "q": "Which word keeps a full T sound?",
+   "o": [
+    "better",
+    "later",
+    "hotel",
+    "get it"
+   ],
+   "a": 2,
+   "why": "ต้นพยางค์ที่เน้น ho-TEL"
+  },
+  {
+   "q": "\"Get it\" in fast American speech sounds like:",
+   "o": [
+    "ge-tit",
+    "get-tee",
+    "gat-it",
+    "GE-dit"
+   ],
+   "a": 3,
+   "why": "flap T ข้ามคำ"
+  },
+  {
+   "q": "After the letter s (stop, student), T is:",
+   "o": [
+    "full t",
+    "a flap",
+    "silent",
+    "d"
+   ],
+   "a": 0,
+   "why": "หลัง s ออกเสียงเต็ม"
+  },
+  {
+   "q": "The flap T is made by:",
+   "o": [
+    "blowing air hard",
+    "a quick light tongue tap",
+    "closing the lips",
+    "a long hiss"
+   ],
+   "a": 1,
+   "why": "ลิ้นแตะเหงือกแว้บเดียว"
+  },
+  {
+   "q": "\"A lot of\" in casual American speech sounds like:",
+   "o": [
+    "a-lot-off",
+    "a-lo-tof",
+    "a-LAH-da",
+    "a-lott"
+   ],
+   "a": 2,
+   "why": "flap + reduced of"
+  }
+ ]
+}

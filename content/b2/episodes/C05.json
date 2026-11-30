@@ -1,0 +1,279 @@
+{
+ "id": "C05",
+ "week": 11,
+ "level": "A2",
+ "track": "slang",
+ "title_th": "ภาษาแชต: lol, idk, tbh, ngl, omw",
+ "title_en": "Texting and DMs: abbreviations young Americans use",
+ "goal_th": "อ่านและใช้คำย่อในแชตที่วัยรุ่นอเมริกันใช้บ่อย และรู้ว่าแชตไหนไม่ควรใช้",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "lol idk tbh",
+   "sub": "อ่านแชตเพื่อนต่างชาติให้ออก",
+   "say": [
+    "สวัสดีครับ ถ้ามีเพื่อนต่างชาติ หรือเล่นโซเชียล จะเจอคำย่อเต็มไปหมด วันนี้เรามาถอดรหัสภาษาแชตแบบวัยรุ่นอเมริกันกันครับ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "ชุดที่ใช้บ่อยที่สุด",
+   "rows": [
+    [
+     "lol",
+     "laughing out loud (ฮา / ขำ ๆ)"
+    ],
+    [
+     "idk",
+     "I don't know"
+    ],
+    [
+     "tbh",
+     "to be honest"
+    ],
+    [
+     "ngl",
+     "not gonna lie (บอกตรง ๆ)"
+    ],
+    [
+     "omw",
+     "on my way (กำลังไป)"
+    ],
+    [
+     "brb",
+     "be right back"
+    ],
+    [
+     "lmk",
+     "let me know (บอกด้วยนะ)"
+    ],
+    [
+     "fr",
+     "for real (จริง ๆ)"
+    ]
+   ],
+   "say": [
+    "lol ขำ idk ไม่รู้ tbh พูดตรง ๆ ngl ไม่โกหกนะ",
+    "omw กำลังไป brb เดี๋ยวมา lmk บอกด้วยนะ และ fr แปลว่าจริง ๆ ครับ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "อ่านออกเสียงแบบเต็ม",
+   "v": "liam",
+   "items": [
+    [
+     "I don't know, to be honest.",
+     "idk tbh"
+    ],
+    [
+     "Not gonna lie, that was amazing.",
+     "ngl"
+    ],
+    [
+     "I'm on my way, be there in five.",
+     "omw"
+    ],
+    [
+     "Let me know if you need anything.",
+     "lmk"
+    ],
+    [
+     "That's so funny, for real.",
+     "fr"
+    ]
+   ],
+   "say": [
+    "คำย่อเหล่านี้เวลาพูดออกเสียงจริง ส่วนใหญ่จะพูดเป็นคำเต็ม ฟังและพูดตามครับ"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "แชตกลุ่ม (อ่านเป็นเสียง)",
+   "cast": [
+    {
+     "name": "Mia",
+     "v": "jess"
+    },
+    {
+     "name": "Jake",
+     "v": "liam"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Where are you? The movie starts in ten minutes!",
+     "อยู่ไหน หนังเริ่มอีกสิบนาที"
+    ],
+    [
+     1,
+     "On my way! Traffic is crazy, not gonna lie.",
+     "กำลังไป รถติดบ้ามาก ไม่โกหก"
+    ],
+    [
+     0,
+     "Laughing out loud, typical. Want me to buy your ticket?",
+     "ฮา ตามเคย ซื้อตั๋วให้ไหม"
+    ],
+    [
+     1,
+     "Yes please, I'll pay you back. Let me know how much.",
+     "ได้เลย เดี๋ยวคืนเงิน บอกด้วยว่าเท่าไร"
+    ],
+    [
+     0,
+     "Two hundred. Hurry up, for real.",
+     "สองร้อย รีบมาเลยนะ จริง ๆ"
+    ]
+   ],
+   "say": [
+    "ฟังแชตกลุ่มที่อ่านออกเป็นเสียง แล้วลองนึกว่าในแชตจริงเขาย่อคำไหนบ้าง"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "ใช้ที่ไหนได้",
+   "a": {
+    "title": "ใช้ได้",
+    "items": [
+     "แชตกับเพื่อน",
+     "คอมเมนต์ในโซเชียล",
+     "กลุ่มเพื่อนในชั้นเรียน"
+    ]
+   },
+   "b": {
+    "title": "ห้ามใช้",
+    "items": [
+     "อีเมลถึงอาจารย์",
+     "สมัครงาน/ฝึกงาน",
+     "ข้อความถึงลูกค้าหรือหัวหน้า"
+    ]
+   },
+   "say": [
+    "คำย่อใช้กับเพื่อนเท่านั้น ห้ามใช้ในอีเมลถึงอาจารย์ หรือข้อความถึงที่ทำงานเด็ดขาด จะดูไม่เป็นมืออาชีพทันทีครับ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "ระวังความหมาย",
+   "items": [
+    [
+     "lol (คิดว่าแปลว่า lots of love)",
+     "**lol** = ขำ ไม่ใช่ lots of love",
+     "ส่งในข่าวร้ายจะดูแย่มาก"
+    ],
+    [
+     "Email: idk when I can submit.",
+     "Email: **I'm not sure when I can submit.**",
+     "อีเมลทางการ"
+    ],
+    [
+     "k (ตอบสั้นแค่ k)",
+     "**okay!** / **sounds good!**",
+     "k คำเดียวอาจฟังเหมือนไม่พอใจ"
+    ]
+   ],
+   "say": [
+    "ระวัง ตอบแค่ตัว k ตัวเดียว เพื่อนอเมริกันอาจรู้สึกว่าเราไม่พอใจ ใช้ okay หรือ sounds good ดีกว่าครับ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "สแลงในแชต **เปลี่ยนเร็วมาก** เห็นคำใหม่ให้ค้นในพจนานุกรมสแลงออนไลน์ แต่อย่าเพิ่งใช้จนเห็นเพื่อนใช้จริง",
+   "say": [
+    "ข้อควรรู้ สแลงในแชตเปลี่ยนเร็วมาก ถ้าเห็นคำใหม่ ค้นความหมายได้ แต่รอให้เห็นเพื่อนเนทีฟใช้จริงก่อนค่อยใช้ตาม จะได้ไม่ใช้ผิดบริบทครับ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "\"idk\" means:",
+   "o": [
+    "it doesn't count",
+    "I did know",
+    "I'd keep",
+    "I don't know"
+   ],
+   "a": 3,
+   "why": "idk = I don't know"
+  },
+  {
+   "q": "\"omw\" means:",
+   "o": [
+    "on my way",
+    "oh my word",
+    "one more week",
+    "only my wallet"
+   ],
+   "a": 0,
+   "why": "on my way"
+  },
+  {
+   "q": "\"lmk\" means:",
+   "o": [
+    "look my kid",
+    "let me know",
+    "lots more kids",
+    "leave me, kid"
+   ],
+   "a": 1,
+   "why": "let me know"
+  },
+  {
+   "q": "\"tbh\" means:",
+   "o": [
+    "to be happy",
+    "take both hands",
+    "to be honest",
+    "the big house"
+   ],
+   "a": 2,
+   "why": "to be honest"
+  },
+  {
+   "q": "Where should you NOT use \"lol\" and \"idk\"?",
+   "o": [
+    "chatting with close friends",
+    "commenting on a friend's post",
+    "a group chat for a party",
+    "an email to your professor"
+   ],
+   "a": 3,
+   "why": "อีเมลทางการ"
+  },
+  {
+   "q": "\"ngl\" means:",
+   "o": [
+    "not gonna lie",
+    "never get lost",
+    "nice game, loser",
+    "no good luck"
+   ],
+   "a": 0,
+   "why": "not gonna lie"
+  },
+  {
+   "q": "Replying with only \"k\" can sound:",
+   "o": [
+    "very excited",
+    "a bit cold or annoyed",
+    "very polite",
+    "formal"
+   ],
+   "a": 1,
+   "why": "อาจฟังไม่พอใจ"
+  },
+  {
+   "q": "\"brb\" means:",
+   "o": [
+    "bring rice, bro",
+    "big red bus",
+    "be right back",
+    "but really bad"
+   ],
+   "a": 2,
+   "why": "be right back"
+  }
+ ]
+}

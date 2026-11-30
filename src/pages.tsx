@@ -465,6 +465,13 @@ export function SettingsPage() {
           <label className="field">ความดัง <input type="range" min="0.05" max="1" step="0.05" value={s.musicVol} onChange={(e) => setSettings({ musicVol: Number(e.target.value) })} /></label>
           <p className="small muted">ทุกแนวไม่มีเนื้อร้อง เพราะเนื้อร้องรบกวนการอ่าน เสียงจะเงียบเองตอนอัดเสียงพูด อ่านเพิ่มที่ <a href="#/learn">วิธีเรียนให้จำ</a></p>
         </Card>
+        <Card>
+          <h3>เสียงพากย์คลิปสอน A2→B2</h3>
+          <div className="row" role="group" aria-label="เสียงพากย์">
+            {(['male', 'female'] as const).map((g) => <button key={g} className={s.voice === g ? 'primary' : ''} aria-pressed={s.voice === g} onClick={() => setSettings({ voice: g })}>{g === 'male' ? 'ชาย (ไทย: Ake · อังกฤษ: Liam อเมริกันวัยรุ่น)' : 'หญิง (ไทย: Mali · อังกฤษ: หลายสำเนียง)'}</button>)}
+          </div>
+          <p className="small muted">คลิปที่ยังไม่มีเสียงแบบที่เลือก จะใช้เสียงอีกแบบแทน</p>
+        </Card>
         {HAS_SERVER && (
           <Card>
             <h3>เสียงและ AI (เฉพาะตอนรันในเครื่อง)</h3>

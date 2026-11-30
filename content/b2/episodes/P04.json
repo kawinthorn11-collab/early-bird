@@ -1,0 +1,269 @@
+{
+ "id": "P04",
+ "week": 8,
+ "level": "A2",
+ "track": "sound",
+ "title_th": "gonna, wanna, gotta: เสียงย่อที่วัยรุ่นพูดจริง",
+ "title_en": "Reductions: gonna, wanna, gotta, kinda, lemme",
+ "goal_th": "ฟังและพูดรูปย่อแบบอเมริกันได้ และรู้ว่าใช้ในภาษาพูดเท่านั้น ไม่ใช้ในงานเขียน",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Gonna, Wanna, Gotta",
+   "sub": "สิ่งที่หนังสือเรียนไม่สอน แต่เนทีฟพูดทุกประโยค",
+   "say": [
+    "สวัสดีครับ ถ้าเคยดูซีรีส์อเมริกันแล้วงงว่าทำไมเขาพูดไม่เหมือนในหนังสือ คำตอบคือเสียงย่อ หรือ reductions วันนี้เราจะฟังออก และพูดได้แบบวัยรุ่นอเมริกันครับ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "คู่ที่ต้องรู้",
+   "rows": [
+    [
+     "going to",
+     "→ gonna"
+    ],
+    [
+     "want to",
+     "→ wanna"
+    ],
+    [
+     "got to / have got to",
+     "→ gotta"
+    ],
+    [
+     "kind of / sort of",
+     "→ kinda / sorta"
+    ],
+    [
+     "let me / give me",
+     "→ lemme / gimme"
+    ],
+    [
+     "don't know",
+     "→ dunno"
+    ]
+   ],
+   "say": [
+    "นี่คือคู่ที่ใช้บ่อยที่สุด going to เป็น gonna want to เป็น wanna got to เป็น gotta",
+    "kind of เป็น kinda let me เป็น lemme give me เป็น gimme และ don't know เป็น dunno ครับ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ฟังแล้วพูดตาม",
+   "v": "liam",
+   "items": [
+    [
+     "I'm gonna grab some coffee.",
+     "going to"
+    ],
+    [
+     "Do you wanna hang out later?",
+     "want to"
+    ],
+    [
+     "I gotta go, my mom's calling.",
+     "have got to"
+    ],
+    [
+     "It's kinda cold in here.",
+     "kind of"
+    ],
+    [
+     "Lemme see that.",
+     "let me"
+    ],
+    [
+     "Gimme a sec.",
+     "give me a second"
+    ],
+    [
+     "I dunno, man.",
+     "don't know"
+    ]
+   ],
+   "say": [
+    "ฟังเจ็ดประโยค แล้วพูดตามให้ลื่นเป็นคำเดียว อย่าแยกคำครับ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "ระวัง: gonna ใช้กับอนาคตเท่านั้น",
+   "items": [
+    "✓ I'm **gonna** study. (= going to + กริยา)",
+    "✗ I'm **gonna** the mall. → I'm **going to** the mall. (ไปสถานที่)",
+    "**wanna** ใช้แทน want to ได้ แต่ ~~He wanna~~ → He **wants to**"
+   ],
+   "say": [
+    "ข้อระวังสำคัญ gonna ใช้ได้เฉพาะตอนพูดถึงอนาคตที่ตามด้วยกริยา ถ้าไปสถานที่ ต้องพูดเต็มว่า going to the mall",
+    "และ wanna ใช้กับ he she it ไม่ได้ ต้องพูดว่า he wants to ครับ"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "คุยแบบวัยรุ่น",
+   "cast": [
+    {
+     "name": "Jake",
+     "v": "liam"
+    },
+    {
+     "name": "Mia",
+     "v": "jess"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Hey, you wanna grab dinner after class?",
+     "หลังเลิกเรียนไปกินข้าวกันไหม"
+    ],
+    [
+     1,
+     "I kinda wanna, but I gotta finish this essay.",
+     "ก็อยากนะ แต่ต้องทำเรียงความให้เสร็จ"
+    ],
+    [
+     0,
+     "When's it due?",
+     "ส่งเมื่อไร"
+    ],
+    [
+     1,
+     "Tomorrow. I dunno how I'm gonna finish it.",
+     "พรุ่งนี้ ไม่รู้จะเสร็จยังไง"
+    ],
+    [
+     0,
+     "Lemme help you. Gimme ten minutes.",
+     "เดี๋ยวช่วย ขอสิบนาที"
+    ]
+   ],
+   "say": [
+    "ฟังบทสนทนาของเพื่อนสองคน นับดูว่าได้ยินเสียงย่อกี่คำ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "อย่าเอาไปใช้ผิดที่",
+   "items": [
+    [
+     "Email: I'm gonna send the report.",
+     "Email: I**'m going to** send the report.",
+     "งานเขียน/ทางการใช้รูปเต็ม"
+    ],
+    [
+     "Essay: Students wanna learn.",
+     "Essay: Students **want to** learn.",
+     "IELTS Writing ห้ามใช้"
+    ],
+    [
+     "Interview: I gotta improve.",
+     "Interview: I **need to** improve.",
+     "สัมภาษณ์งานใช้รูปสุภาพ"
+    ]
+   ],
+   "say": [
+    "สำคัญมาก รูปย่อเหล่านี้ใช้พูดกับเพื่อนเท่านั้น ห้ามเขียนในอีเมล เรียงความ หรือพูดตอนสัมภาษณ์งาน ใน IELTS Speaking ใช้ได้นิดหน่อย แต่ Writing ห้ามเด็ดขาดครับ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ดูซีรีส์อเมริกัน **เปิดซับอังกฤษ** แล้วจับตาว่าซับเขียน *going to* แต่หูได้ยิน *gonna* ตรงไหน",
+   "say": [
+    "การบ้าน ดูซีรีส์อเมริกันแบบเปิดซับภาษาอังกฤษ ซับมักเขียนรูปเต็ม แต่หูจะได้ยินรูปย่อ ลองจับให้ได้สิบที่ต่อตอนครับ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "\"I'm gonna call you\" = I'm ___ call you.",
+   "o": [
+    "going",
+    "want to",
+    "got to",
+    "going to"
+   ],
+   "a": 3,
+   "why": "gonna = going to"
+  },
+  {
+   "q": "\"Do you wanna come?\" = Do you ___ come?",
+   "o": [
+    "want to",
+    "going to",
+    "have to",
+    "got to"
+   ],
+   "a": 0,
+   "why": "wanna = want to"
+  },
+  {
+   "q": "\"I gotta leave.\" means:",
+   "o": [
+    "I want to leave.",
+    "I have to leave.",
+    "I'm leaving now.",
+    "I left."
+   ],
+   "a": 1,
+   "why": "gotta = have got to = ต้อง"
+  },
+  {
+   "q": "Which is correct?",
+   "o": [
+    "I'm gonna the gym.",
+    "I'm wanna the gym.",
+    "I'm going to the gym.",
+    "I gotta the gym."
+   ],
+   "a": 2,
+   "why": "ไปสถานที่ใช้รูปเต็ม"
+  },
+  {
+   "q": "Which is correct?",
+   "o": [
+    "She wanna go.",
+    "She wannas go.",
+    "She gonna wants to go.",
+    "She wants to go."
+   ],
+   "a": 3,
+   "why": "he/she ใช้ wants to"
+  },
+  {
+   "q": "\"Lemme\" means:",
+   "o": [
+    "let me",
+    "leave me",
+    "lend me",
+    "love me"
+   ],
+   "a": 0,
+   "why": "lemme = let me"
+  },
+  {
+   "q": "Where should you NOT use \"gonna\"?",
+   "o": [
+    "chatting with friends",
+    "an IELTS essay",
+    "a voice message to your brother",
+    "a casual video"
+   ],
+   "a": 1,
+   "why": "งานเขียนทางการ"
+  },
+  {
+   "q": "\"It's kinda expensive.\" means it's ___ expensive.",
+   "o": [
+    "very",
+    "not",
+    "a bit",
+    "too"
+   ],
+   "a": 2,
+   "why": "kinda = ค่อนข้าง/นิดหน่อย"
+  }
+ ]
+}

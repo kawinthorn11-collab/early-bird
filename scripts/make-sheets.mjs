@@ -17,10 +17,10 @@ const load = async (d) => {
   const dir = path.join(ROOT, 'content/b2', d);
   return Promise.all((await readdir(dir)).filter((f) => f.endsWith('.json')).sort().map(async (f) => JSON.parse(await readFile(path.join(dir, f), 'utf8'))));
 };
-const eps = (await load('episodes')).sort((a, b) => a.week - b.week);
+const eps = (await load('episodes')).sort((a, b) => a.week - b.week || a.id.localeCompare(b.id));
 const mocks = await load('mocks');
 
-const TRACK = { grammar: ['แกรมมาร์', '#2747d6'], talk: ['พูดคุย', '#e0337f'], toeic: ['TOEIC', '#d07c00'], ielts: ['IELTS', '#d8372b'], vocab: ['คำศัพท์', '#00915a'] };
+const TRACK = { sound: ['ออกเสียงแบบอเมริกัน', '#7a3fd0'], slang: ['ภาษาวัยรุ่นอเมริกัน', '#e0337f'], grammar: ['แกรมมาร์', '#2747d6'], talk: ['พูดคุย', '#e0337f'], toeic: ['TOEIC', '#d07c00'], ielts: ['IELTS', '#d8372b'], vocab: ['คำศัพท์', '#00915a'] };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const rich = (s) => esc(s).replace(/\*\*([^*]+)\*\*/g, '<b class="hl">$1</b>');
 const font = (fam, file, w) => `@font-face{font-family:${fam};font-weight:${w};src:url("file://${ROOT}/node_modules/@fontsource/${fam.toLowerCase()}/files/${file}") format("woff2");}`;
@@ -97,7 +97,7 @@ function episodePage(e) {
 ${quizHtml(e.quiz)}
 <div class="write"><h2>เขียนประโยคของฉันเอง 3 ประโยค</h2><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
 ${keyHtml(e.quiz)}
-<footer>Early Bird · ชีทสรุปสัปดาห์ที่ ${e.week} · ไม่ใช่เอกสารทางการของมหาวิทยาลัยหรือผู้จัดสอบ</footer></div>`;
+<footer>Early Bird · ชีทสรุปสัปดาห์ที่ ${e.week} (${esc(e.id)}) · ไม่ใช่เอกสารทางการของมหาวิทยาลัยหรือผู้จัดสอบ</footer></div>`;
 }
 
 /** Prompt lines: "|" rows become a table, the rest paragraphs. */

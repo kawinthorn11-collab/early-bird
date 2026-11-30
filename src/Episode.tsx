@@ -1,11 +1,18 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { episodeById, stepsOf, asMCQ, TRACKS, type Episode, type Scene, type Step } from './b2';
-import { speak, stopAll, sfx, asset } from './audio';
+import { episodeById, stepsOf, exampleVoice, asMCQ, TRACKS, type Episode, type Scene, type Step } from './b2';
+import { speak, stopAll, sfx, asset, type Voice } from './audio';
 import { Pip } from './characters';
 import { Quiz } from './Quiz';
-import { useStore, addXp, markDone } from './store';
+import { useStore, addXp, markDone, DAY } from './store';
 import { Back, Card, celebrate, go, rich } from './ui';
 import { reducedMotion } from './motion';
+import picsJson from '../content/b2/pics.json';
+
+type Pic = { file: string; title: string; creator: string; license: string; page: string };
+const PICS = picsJson as unknown as Record<string, (Pic | null)[]>;
+/** Photos for an episode, in scene order (scene n shows photo n mod count). */
+const picsOf = (id: string) => (PICS[id] ?? []).filter((x): x is Pic => !!x);
+const TILT = [-4, 3, -2.5, 5, -3.5, 2];
 import { todayISO } from './dates';
 
 const words = new Intl.Segmenter('th', { granularity: 'word' });
@@ -33,7 +40,7 @@ function SceneView({ s, reveal, step }: { s: Scene; reveal: number; step?: Step 
   switch (s.k) {
     case 'title':
       body = <div className="sv-title">
-        <h2>{s.big.split(' ').map((w, i) => <span key={i} style={st(i)}>{w}&nbsp;</span>)}</h2>
+        <h2>{s.big.split(' ').map((w, i) => <span key={i} className={`cut c${i % 4}`} style={st(i)}>{w}</span>)}</h2>
         {s.sub && <p>{s.sub}</p>}
       </div>; break;
     case 'points':
@@ -98,12 +105,18 @@ function SceneView({ s, reveal, step }: { s: Scene; reveal: number; step?: Step 
 
 /** The YouTube-style player: one stage, scenes in order, a voice line per step, chapters, speed and captions. */
 export function EpisodePlayer({ ep, onEnd }: { ep: Episode; onEnd?: () => void }) {
-  const steps = useMemo(() => stepsOf(ep), [ep]);
+  const { s: settings, setSettings } = useStore();
+  const gender = settings.voice ?? 'male';
+  const steps = useMemo(() => stepsOf(ep, gender), [ep, gender]);
+  // playFrom runs across renders, so it reads the latest steps and speed from refs
+  const live = useRef({ steps, rate: 1 });
+  live.current.steps = steps;
   const [k, setK] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
   const [rate, setRate] = useState(1);
   const [cc, setCc] = useState(true);
+  const [focus, setFocus] = useState(false);
   const [dur, setDur] = useState(4);
   const run = useRef(0);
   const stage = useRef<HTMLDivElement>(null);
@@ -112,13 +125,14 @@ export function EpisodePlayer({ ep, onEnd }: { ep: Episode; onEnd?: () => void }
   async function playFrom(from: number) {
     const id = ++run.current;
     setPlaying(true); setStarted(true);
-    for (let i = from; i < steps.length; i++) {
+    for (let i = from; i < live.current.steps.length; i++) {
       if (run.current !== id) return;
-      const s = steps[i];
-      setK(i); setDur(Math.max(1.5, s.t.length / (s.lang === 'th' ? 13 : 14) / rate));
-      await speak(s.t, s.v, { lang: s.lang, rate, onStart: (d) => run.current === id && isFinite(d) && setDur(d) });
+      const { steps: st, rate: r } = live.current;
+      const s = st[i];
+      setK(i); setDur(Math.max(1.5, s.t.length / (s.lang === 'th' ? 13 : 14) / r));
+      await speak(s.t, s.v, { lang: s.lang, rate: r, alt: s.alt, onStart: (d) => run.current === id && isFinite(d) && setDur(d) });
       if (run.current !== id) return;
-      await wait(steps[i + 1]?.scene !== s.scene ? 700 : 260);
+      await wait(st[i + 1]?.scene !== s.scene ? 700 : 260);
     }
     if (run.current !== id) return;
     setPlaying(false); setK(steps.length - 1); sfx('win'); onEnd?.();
@@ -127,6 +141,8 @@ export function EpisodePlayer({ ep, onEnd }: { ep: Episode; onEnd?: () => void }
   const jumpScene = (scene: number) => { const i = steps.findIndex((s) => s.scene === scene); if (i >= 0) { pause(); setK(i); setStarted(true); playFrom(i); } };
   const step = steps[k];
   const scene = ep.scenes[step.scene];
+  const pics = useMemo(() => picsOf(ep.id), [ep.id]);
+  const pic = pics.length ? pics[step.scene % pics.length] : undefined;
   const chapters = ep.scenes.map((s, i) => ({ i, name: s.head ?? (s.k === 'title' ? 'เริ่ม' : `ฉาก ${i + 1}`), at: steps.findIndex((x) => x.scene === i) / steps.length }));
 
   useEffect(() => {
@@ -142,14 +158,18 @@ export function EpisodePlayer({ ep, onEnd }: { ep: Episode; onEnd?: () => void }
   return (
     <div className={`ep-player t-${ep.track} ${reducedMotion() ? 'still' : ''}`}>
       <div className="ep-stage" ref={stage}>
-        <div className="ep-bg" aria-hidden="true"><i /><i /><i /><b /><b /></div>
+        <div className="ep-bg" aria-hidden="true"><i /><i /><i /><b /><b /><b /></div>
         <div className="ep-badge">{TRACKS[ep.track].en} · {ep.level} · Week {ep.week}</div>
-        <div className="ep-scene" key={`s${step.scene}`}><SceneView s={scene} reveal={started ? step.reveal : 0} step={step} /></div>
+        <div className={`ep-scene ${pic ? 'has-pic' : ''} ${scene.k === 'title' ? 'is-title' : ''}`} key={`s${step.scene}`} style={{ '--tilt': `${TILT[step.scene % TILT.length]}deg` } as CSSProperties}>
+          {pic && <figure className="ep-photo"><span className="tape t1" /><span className="tape t2" /><img src={asset(`pics/${pic.file}`)} alt="" loading="lazy" /></figure>}
+          <SceneView s={scene} reveal={started ? step.reveal : 0} step={step} /></div>
         <div className={`ep-host ${playing && step.v === 'guide' ? 'talk' : ''}`} key={`h${k}`}><Pip size={64} mood={scene.k === 'tip' || scene.k === 'fix' ? 'wow' : scene.k === 'exam' ? 'think' : 'happy'} /></div>
         {cc && started && <Caption key={`c${k}`} step={step} dur={dur} paused={!playing} />}
         {!playing && <button className="ep-big" onClick={() => playFrom(started && k < steps.length - 1 ? k : 0)} aria-label={started ? 'เล่นต่อ' : 'เล่น'}>
           <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor" /></svg>
           <span>{!started ? 'เล่นตอนนี้' : k >= steps.length - 1 ? 'ดูอีกรอบ' : 'เล่นต่อ'}</span></button>}
+        {!playing && !started && !focus && <button className="ep-focus-btn" onClick={() => setFocus(true)}>🧘 โฟกัส 60 วินาทีก่อนเริ่ม</button>}
+        {focus && <FocusIntro ep={ep} onDone={() => { setFocus(false); playFrom(0); }} />}
       </div>
       <div className="ep-bar" role="slider" aria-label="ตำแหน่งในตอน" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={k + 1}>
         <div className="ep-fill" style={{ transform: `scaleX(${(k + (playing ? 1 : 0)) / steps.length})` }} />
@@ -161,7 +181,10 @@ export function EpisodePlayer({ ep, onEnd }: { ep: Episode; onEnd?: () => void }
         <button onClick={() => jumpScene(Math.min(ep.scenes.length - 1, step.scene + 1))} aria-label="ฉากถัดไป">⏭</button>
         <span className="ep-pos">{step.scene + 1}/{ep.scenes.length}</span>
         <span className="sp" />
-        <button className="ghost" onClick={() => { const r = RATES[(RATES.indexOf(rate) + 1) % RATES.length]; setRate(r); if (playing) { pause(); setTimeout(() => playFrom(k)); } }} aria-label="ความเร็ว">{rate}×</button>
+        <button className="ghost voice-pick" aria-label="เลือกเสียงพากย์" title="เสียงพากย์: ชายหรือหญิง"
+          onClick={() => { const was = playing; pause(); setSettings({ voice: gender === 'male' ? 'female' : 'male' }); if (was) setTimeout(() => playFrom(k), 60); }}>
+          เสียง: <b>{gender === 'male' ? 'ชาย' : 'หญิง'}</b></button>
+        <button className="ghost" onClick={() => { const r = RATES[(RATES.indexOf(rate) + 1) % RATES.length]; setRate(r); live.current.rate = r; if (playing) { pause(); setTimeout(() => playFrom(k)); } }} aria-label="ความเร็ว">{rate}×</button>
         <button className={`ghost ${cc ? 'on' : ''}`} aria-pressed={cc} onClick={() => setCc(!cc)}>CC</button>
         <button className="ghost" aria-label="เต็มจอ" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : stage.current?.requestFullscreen?.())}>⛶</button>
       </div>
@@ -169,6 +192,104 @@ export function EpisodePlayer({ ep, onEnd }: { ep: Episode; onEnd?: () => void }
         <summary>บทในตอนนี้ ({ep.scenes.length})</summary>
         <ol>{chapters.map((c) => <li key={c.i}><button className={`link ${c.i === step.scene ? 'now' : ''}`} onClick={() => jumpScene(c.i)}>{c.name}</button></li>)}</ol>
       </details>
+    </div>
+  );
+}
+
+/** Every English line of the episode with normal and slow playback, for shadowing (listen, then say it the same way). */
+function ShadowList({ ep }: { ep: Episode }) {
+  const { s } = useStore();
+  const g = s.voice ?? 'male';
+  const [now, setNow] = useState<string | null>(null);
+  const lines: { en: string; th: string; v: Voice; alt?: Voice }[] = ep.scenes.flatMap((sc) =>
+    sc.k === 'examples' ? sc.items.map(([en, th]) => ({ en: en.replace(/\*\*/g, ''), th, v: exampleVoice(sc, g)[0], alt: exampleVoice(sc, g)[1] }))
+      : sc.k === 'dialogue' ? sc.turns.map(([who, en, th]) => ({ en, th, v: sc.cast[who].v })) : []);
+  if (!lines.length) return null;
+  const play = async (l: (typeof lines)[number], slow: boolean) => {
+    setNow(l.en + slow); await speak(l.en, l.v, { lang: 'en', slow, alt: l.alt }); setNow(null);
+  };
+  return (
+    <details className="card shadow-list">
+      <summary><b>ฝึกพูดตาม ({lines.length} ประโยค)</b> <span className="muted small">ฟัง → หยุด → พูดตามให้ทำนองเสียงเหมือนกัน</span></summary>
+      <ol>{lines.map((l, i) => (
+        <li key={i} className={now?.startsWith(l.en) ? 'now' : ''}>
+          <span><span lang="en">{l.en}</span><small className="muted">{l.th}</small></span>
+          <span className="sl-btns"><button className="ghost" aria-label="ฟัง" onClick={() => play(l, false)}>▶</button><button className="ghost" aria-label="ฟังช้า" onClick={() => play(l, true)}>🐢</button></span>
+        </li>))}</ol>
+    </details>
+  );
+}
+
+/** Creative Commons requires naming each photo's author and license. */
+function PicCredits({ id }: { id: string }) {
+  const list = picsOf(id);
+  if (!list.length) return null;
+  return (
+    <details className="pic-credits small muted">
+      <summary>เครดิตภาพประกอบ ({list.length})</summary>
+      <ul>{list.map((p) => <li key={p.file}><a href={p.page} target="_blank" rel="noopener noreferrer">{p.title}</a> โดย {p.creator} · {p.license}</li>)}</ul>
+    </details>
+  );
+}
+
+/** 60-second settle-in: slow breathing, an intention, and a preview of the chapters, then the clip starts. */
+function FocusIntro({ ep, onDone }: { ep: Episode; onDone: () => void }) {
+  const BREATHS = 4, IN = 4, OUT = 6;
+  const total = BREATHS * (IN + OUT) + 12;
+  const [t, setT] = useState(0);
+  useEffect(() => { const id = setInterval(() => setT((x) => x + 1), 1000); return () => clearInterval(id); }, []);
+  useEffect(() => { if (t >= total) onDone(); }, [t]);
+  const breathing = t < BREATHS * (IN + OUT);
+  const inCycle = t % (IN + OUT);
+  const inhale = inCycle < IN;
+  return (
+    <div className="ep-focus" role="dialog" aria-label="โฟกัสก่อนเริ่ม">
+      {breathing ? <>
+        <div className={`fbreath ${inhale ? 'in' : 'out'}`} style={{ '--d': `${inhale ? IN : OUT}s` } as CSSProperties} key={Math.floor(t / (IN + OUT)) * 2 + (inhale ? 0 : 1)} />
+        <p className="focus-say">{inhale ? 'หายใจเข้า… ช้า ๆ' : 'หายใจออก… ปล่อยเรื่องอื่นไว้ก่อน'}</p>
+        <small>รอบที่ {Math.min(BREATHS, Math.floor(t / (IN + OUT)) + 1)}/{BREATHS} · วางมือถือให้นิ่ง ปิดแจ้งเตือน</small>
+      </> : <div className="focus-preview">
+        <p className="focus-say">อีก {total - t} วินาทีเริ่ม · ตั้งใจไว้ว่า:</p>
+        <p className="focus-goal">“{ep.goal_th}”</p>
+        <ol>{ep.scenes.filter((s) => s.head).slice(0, 6).map((s, i) => <li key={i}>{s.head}</li>)}</ol>
+      </div>}
+      <button className="ghost" onClick={onDone}>ข้าม →</button>
+    </div>
+  );
+}
+
+/** Guess before watching: a wrong guess still makes the answer stick better when the clip reveals it. */
+function PreQuestion({ ep, reveal }: { ep: Episode; reveal: boolean }) {
+  const ex = ep.scenes.find((s): s is Extract<Scene, { k: 'exam' }> => s.k === 'exam');
+  const q = ex ? { q: ex.q, o: ex.o, a: ex.a, why: ex.why } : ep.quiz[0];
+  const [pick, setPick] = useState<number | null>(null);
+  if (!q) return null;
+  return (
+    <Card className="pre-q">
+      <p className="eyebrow">เดาก่อนดู · ผิดได้ ไม่เสียคะแนน</p>
+      <p lang="en" className="pre-q-stem">{rich(q.q.replace(/___/g, '_____'))}</p>
+      <div className="pre-q-opts">{q.o.map((o, i) => (
+        <button key={i} lang="en" className={pick === i ? 'picked' : ''} aria-pressed={pick === i} onClick={() => setPick(i)}
+          data-state={reveal && pick !== null ? (i === q.a ? 'right' : i === pick ? 'wrong' : '') : ''}>{o}</button>))}</div>
+      <p className="small muted">{pick === null ? 'เลือกคำตอบที่คิดว่าใช่ แล้วดูคลิปเพื่อหาคำตอบ' : reveal ? `${pick === q.a ? 'เดาถูก!' : 'คำตอบคือ ' + q.o[q.a]} · ${q.why}` : 'จำคำตอบนี้ไว้ แล้วดูว่าคลิปเฉลยตรงไหน'}</p>
+    </Card>
+  );
+}
+
+/** Explain the rule in your own words: putting it into words is one of the strongest ways to remember it. */
+function TeachBack({ ep }: { ep: Episode }) {
+  const { p, update } = useStore();
+  const k = `b2-teach-${ep.id}`;
+  const [text, setText] = useState(p.myAnswers[k]?.th ?? '');
+  const [saved, setSaved] = useState(!!p.myAnswers[k]);
+  const tip = ep.scenes.find((s): s is Extract<Scene, { k: 'tip' }> => s.k === 'tip');
+  return (
+    <div className="teach-back">
+      <h3>สอนกลับ 1 ประโยค</h3>
+      <p className="small muted">ถ้าต้องอธิบายตอนนี้ให้เพื่อนฟัง จะพูดว่าอะไร (ไทยหรืออังกฤษก็ได้)</p>
+      <textarea rows={3} value={text} onChange={(e) => { setText(e.target.value); setSaved(false); }} aria-label="อธิบายด้วยคำของฉัน" />
+      <button disabled={!text.trim() || saved} onClick={() => { update((pp) => { pp.myAnswers[k] = { th: text.trim(), en: '' }; }); setSaved(true); }}>{saved ? 'บันทึกแล้ว' : 'บันทึก'}</button>
+      {saved && tip && <p className="small">เทียบกับสรุปของครู: {rich(tip.text)}</p>}
     </div>
   );
 }
@@ -195,6 +316,9 @@ export function EpisodePage({ id }: { id: string }) {
       if (!b.eps[ep.id]) addXp(pp, 60 + ok * 5);
       b.eps[ep.id] = { done: todayISO(), best: Math.max(best, b.eps[ep.id]?.best ?? 0) };
       markDone(pp, `b2-${ep.id}`);
+      // spaced retrieval: two questions from this clip come back tomorrow, then 3, 7 and 16 days later (wrong ones are already scheduled)
+      const now = Date.now();
+      items.filter((q) => !pp.srs[q.id]).slice(0, 2).forEach((q) => { pp.srs[q.id] = { skill: q.skill, qid: q.id, stage: 0, due: now + DAY }; });
     });
   };
   return (
@@ -203,8 +327,11 @@ export function EpisodePage({ id }: { id: string }) {
       <p className="eyebrow">สัปดาห์ที่ {ep.week} · {TRACKS[ep.track].th} · ระดับ {ep.level}{prev && <span className="done-tag">ผ่านแล้ว {prev.best}%</span>}</p>
       <h1 className="ep-h1">{ep.title_th}</h1>
       <p className="muted" lang="en">{ep.title_en}</p>
+      <PreQuestion ep={ep} reveal={phase !== 'watch'} />
       <EpisodePlayer ep={ep} onEnd={() => setPhase((x) => (x === 'watch' ? 'quiz' : x))} />
       <Card className="ep-goal"><b>ดูจบแล้วต้องทำได้:</b> {ep.goal_th}</Card>
+      <ShadowList ep={ep} />
+      <PicCredits id={ep.id} />
       <div className="row"><SheetLink id={ep.id} />
         {phase === 'watch' && <button onClick={() => setPhase('quiz')}>ข้ามไปทำแบบฝึก →</button>}
         <button className="ghost" onClick={() => setKey(!key)}>{key ? 'ซ่อนเฉลย' : 'ดูคีย์เฉลยทั้งหมด'}</button></div>
@@ -214,6 +341,7 @@ export function EpisodePage({ id }: { id: string }) {
         <Pip size={84} mood="wow" />
         <h2>ได้ {score[0]}/{score[1]}</h2>
         <p>{score[0] / Math.max(1, score[1]) >= 0.8 ? 'แน่นมาก ไปตอนถัดไปได้เลย' : 'ดูวิดีโอซ้ำอีกรอบตรงบทที่พลาด แล้วลองทำใหม่ จะจำได้ดีกว่าเดิม'}</p>
+        <TeachBack ep={ep} />
         <div className="row center"><SheetLink id={ep.id} label="เก็บชีทสรุป A4" /><button onClick={() => { setPhase('quiz'); }}>ทำอีกรอบ</button><button className="primary" onClick={() => go('/b2')}>กลับแผนที่ →</button></div>
       </Card>}
     </div>

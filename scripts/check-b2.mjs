@@ -3,9 +3,9 @@ import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { ROOT } from './lib.mjs';
 
-const VOICES = ['guide', 'ake', 'kind', 'strict', 'asian', 'reader', 'will', 'jess', 'charlie', 'lily', 'george'];
+const VOICES = ['guide', 'ake', 'kind', 'strict', 'asian', 'reader', 'will', 'jess', 'charlie', 'lily', 'george', 'liam'];
 const KINDS = ['title', 'points', 'formula', 'examples', 'timeline', 'compare', 'fix', 'dialogue', 'chart', 'exam', 'tip'];
-const TRACKS = ['grammar', 'talk', 'toeic', 'ielts', 'vocab'];
+const TRACKS = ['grammar', 'talk', 'toeic', 'ielts', 'vocab', 'sound', 'slang'];
 const errors = [];
 const err = (f, m) => errors.push(`${f}: ${m}`);
 const load = async (d) => {
@@ -42,7 +42,7 @@ for (const { f, j } of eps) {
   if (!TRACKS.includes(j.track)) err(f, `unknown track ${j.track}`);
   if (!['A2', 'B1', 'B2'].includes(j.level)) err(f, `unknown level ${j.level}`);
   for (const k of ['title_th', 'title_en', 'goal_th']) if (!j[k]) err(f, `missing ${k}`);
-  if (weeks.has(j.week)) err(f, `week ${j.week} already used by ${weeks.get(j.week)}`); weeks.set(j.week, j.id);
+  if (!(j.week >= 1 && j.week <= 52)) err(f, `week ${j.week} out of 1-52`); weeks.set(j.week, j.id);
   j.scenes.forEach((s, i) => {
     const at = `scene ${i + 1}`;
     if (!KINDS.includes(s.k)) err(f, `${at} unknown kind ${s.k}`);
@@ -62,7 +62,7 @@ for (const { f, j } of eps) {
 }
 for (const { f, j } of mocks) {
   if (`${j.id}.json` !== f) err(f, 'id must match the file name');
-  if (weeks.has(j.week)) err(f, `week ${j.week} already used by ${weeks.get(j.week)}`); weeks.set(j.week, j.id);
+  weeks.set(j.week, j.id);
   j.sections.forEach((s, i) => {
     (s.audio ?? []).forEach(([v]) => VOICES.includes(v) || err(f, `section ${i + 1} unknown voice ${v}`));
     add(j.week, (s.audio ?? []).map((l) => l[1]).join('').length);
@@ -70,6 +70,7 @@ for (const { f, j } of mocks) {
     checkQs(f, s.qs, `section ${i + 1}`);
   });
 }
+for (let w = 1; w <= 52; w++) if (!weeks.has(w)) err('plan', `week ${w} has nothing`);
 const total = Object.values(chars).reduce((a, b) => a + b, 0);
 console.log(`${eps.length} episodes, ${mocks.length} mocks, weeks used ${weeks.size}/52. Voice characters: ${total} (avg ${Math.round(total / Math.max(1, weeks.size))}/week)`);
 if (process.argv.includes('--weeks')) console.log(Object.entries(chars).map(([w, n]) => `W${w}:${n}`).join(' '));

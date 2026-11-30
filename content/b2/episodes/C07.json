@@ -1,0 +1,243 @@
+{
+ "id": "C07",
+ "week": 15,
+ "level": "B1",
+ "track": "slang",
+ "title_th": "บ่นกับเพื่อนแบบเนทีฟ: I'm so done, that's annoying",
+ "title_en": "Complaining and venting casually",
+ "goal_th": "บ่น ระบาย และปลอบเพื่อนแบบวัยรุ่นอเมริกันได้ และรู้ว่าคำไหนแรงเกินไป",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Ugh, I'm so done.",
+   "sub": "ระบายกับเพื่อน และปลอบเพื่อน",
+   "say": [
+    "สวัสดีครับ ชีวิตนักศึกษามีเรื่องให้บ่นเยอะ วันนี้เรามาเรียนวิธีระบายกับเพื่อนแบบวัยรุ่นอเมริกัน และวิธีปลอบเพื่อนตอนเขาเครียดครับ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ระบาย",
+   "v": "liam",
+   "items": [
+    [
+     "Ugh, I'm so done with this assignment.",
+     "เบื่อสุด ๆ อยากให้จบ"
+    ],
+    [
+     "This is so annoying.",
+     "น่ารำคาญมาก"
+    ],
+    [
+     "I can't even right now.",
+     "ไม่ไหวแล้ว (หมดแรงจะพูด)"
+    ],
+    [
+     "I'm literally dead tired.",
+     "เหนื่อยจะตาย"
+    ],
+    [
+     "It's driving me crazy.",
+     "จะบ้าตาย"
+    ]
+   ],
+   "say": [
+    "ฟังการระบาย I can't even เป็นประโยคไม่จบที่วัยรุ่นใช้จริง แปลว่าไม่ไหวแล้วครับ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ปลอบเพื่อน",
+   "v": "jess",
+   "items": [
+    [
+     "That sucks. I'm sorry.",
+     "แย่จัง เสียใจด้วย"
+    ],
+    [
+     "Hang in there!",
+     "สู้ ๆ อดทนไว้"
+    ],
+    [
+     "You got this.",
+     "เธอทำได้"
+    ],
+    [
+     "Want to talk about it?",
+     "อยากเล่าไหม"
+    ],
+    [
+     "It's gonna be okay.",
+     "เดี๋ยวก็ดีขึ้น"
+    ]
+   ],
+   "say": [
+    "คำปลอบที่ใช้บ่อย you got this แปลว่าเธอทำได้ และ hang in there แปลว่าอดทนไว้ ใช้แทนคำว่า สู้ ๆ ได้เลยครับ"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "เพื่อนเครียดเรื่องงาน",
+   "cast": [
+    {
+     "name": "Jake",
+     "v": "liam"
+    },
+    {
+     "name": "Mia",
+     "v": "jess"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Ugh, my group isn't doing anything. I'm so done.",
+     "กลุ่มไม่ทำอะไรเลย เบื่อมาก"
+    ],
+    [
+     1,
+     "That sucks. Did you talk to them?",
+     "แย่จัง คุยกับพวกเขาหรือยัง"
+    ],
+    [
+     0,
+     "Yeah, and they're like, \"We'll do it later.\" It's driving me crazy.",
+     "คุยแล้ว เขาแบบ เดี๋ยวทำ จะบ้าตาย"
+    ],
+    [
+     1,
+     "Maybe tell the professor? Seriously, you got this.",
+     "บอกอาจารย์ไหม เธอทำได้แน่"
+    ],
+    [
+     0,
+     "Thanks. I needed that.",
+     "ขอบใจ ต้องการคำนี้พอดี"
+    ]
+   ],
+   "say": [
+    "ฟังเพื่อนระบายเรื่องงานกลุ่ม สังเกตว่ามีอาปลอบและเสนอทางออกด้วยครับ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "แรงแค่ไหน",
+   "a": {
+    "title": "ใช้ได้ทั่วไป",
+    "items": [
+     "That sucks.",
+     "So annoying.",
+     "I'm so done."
+    ]
+   },
+   "b": {
+    "title": "แรง ระวังใช้",
+    "items": [
+     "คำหยาบ (f-word) → ไม่ใช้กับคนไม่สนิท",
+     "I hate you. → แม้พูดเล่นก็ระวัง",
+     "Shut up. → ต้องดูน้ำเสียงมาก"
+    ]
+   },
+   "say": [
+    "that sucks และ so annoying ใช้ได้ทั่วไปกับเพื่อน แต่คำหยาบที่ได้ยินในหนัง ไม่ควรใช้จนกว่าจะเข้าใจบริบทจริง ๆ ครับ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ระบาย 1 ประโยค แล้ว **ขอบคุณ** ที่เพื่อนฟัง: *Thanks for listening, I needed that.*",
+   "say": [
+    "มารยาทเล็ก ๆ หลังระบายเสร็จ ขอบคุณเพื่อนที่ฟังเสมอ thanks for listening I needed that ครับ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "\"I'm so done with this\" means:",
+   "o": [
+    "I've finished it perfectly.",
+    "I did it yesterday.",
+    "I'm ready to start it again from the beginning.",
+    "I'm tired of it and want it to end."
+   ],
+   "a": 3,
+   "why": "เบื่อจนอยากให้จบ"
+  },
+  {
+   "q": "\"Hang in there!\" means:",
+   "o": [
+    "Keep going, don't give up.",
+    "Hang your clothes.",
+    "Wait outside the room until I call you.",
+    "Climb up."
+   ],
+   "a": 0,
+   "why": "อดทนไว้"
+  },
+  {
+   "q": "\"You got this\" is used to:",
+   "o": [
+    "give someone a gift",
+    "encourage someone",
+    "say goodbye to someone at the airport",
+    "complain"
+   ],
+   "a": 1,
+   "why": "ให้กำลังใจ"
+  },
+  {
+   "q": "\"It's driving me crazy\" means it's:",
+   "o": [
+    "making me drive",
+    "a fun car ride",
+    "very annoying",
+    "easy"
+   ],
+   "a": 2,
+   "why": "น่ารำคาญมาก"
+  },
+  {
+   "q": "A friend says \"I failed my test.\" A kind reply is:",
+   "o": [
+    "Let's go!",
+    "Lol.",
+    "Good for you!",
+    "That sucks. Want to talk about it?"
+   ],
+   "a": 3,
+   "why": "เห็นใจ + ชวนคุย"
+  },
+  {
+   "q": "\"I can't even\" means:",
+   "o": [
+    "I'm too overwhelmed to react",
+    "I can't count the numbers in my head",
+    "I'm not even",
+    "I can do it"
+   ],
+   "a": 0,
+   "why": "ไม่ไหวแล้ว"
+  },
+  {
+   "q": "Which is safe to use with most friends?",
+   "o": [
+    "strong swear words",
+    "That sucks.",
+    "I hate you.",
+    "Shut up (angrily)."
+   ],
+   "a": 1,
+   "why": "ไม่หยาบ"
+  },
+  {
+   "q": "After venting, it's polite to say:",
+   "o": [
+    "Whatever.",
+    "Your turn, quickly.",
+    "Thanks for listening.",
+    "Bye, I have to go now, talk later."
+   ],
+   "a": 2,
+   "why": "ขอบคุณที่ฟัง"
+  }
+ ]
+}

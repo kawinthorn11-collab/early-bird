@@ -26,6 +26,7 @@ const VOICES = {
   charlie: 'IKne3meq5aSn9XLyUdCD', // Charlie – Australian (male)
   lily: 'pFZP5JQG7iQjIQuC4Bku', // Lily – British (female)
   george: 'JBFqnCBsd6RMkjVDRZzb', // George – British (male)
+  liam: 'TX3LPaxmHKxFdv7VOQHJ', // Liam – young American (male), casual
 };
 const AUDIO = path.join(ROOT, 'public/audio');
 
@@ -42,10 +43,22 @@ const add = (prio, voice, text, slow = false, model = MODEL, order = 0) => text 
 // 0. Road to B2, week by week (episodes and mock-test listening), so the weeks he reaches first are voiced first
 const b2dir = path.join(ROOT, 'content/b2');
 const readDir = async (d) => Promise.all((await (await import('node:fs/promises')).readdir(path.join(b2dir, d)).catch(() => [])).filter((f) => f.endsWith('.json')).map(async (f) => JSON.parse(await readFile(path.join(b2dir, d, f), 'utf8'))));
-for (const e of await readDir('episodes')) for (const s of e.scenes) {
-  s.say.forEach((x) => add(0, 'guide', x, false, MODEL_B2, e.week));
-  if (s.k === 'examples') s.items.forEach(([en]) => add(0, s.v ?? 'reader', en.replace(/\*\*/g, ''), false, MODEL_B2, e.week));
-  if (s.k === 'dialogue') s.turns.forEach(([who, en]) => add(0, s.cast[who].v, en, false, MODEL_B2, e.week));
+// Male pack (Thai narrator Ake + young American Liam) is the default voice. Episodes with no voice at all go first, week by week,
+// then male versions of episodes that already have the female pack. The female pack is only kept up for episodes that have it.
+const manifestNow = JSON.parse(await readFile(path.join(ROOT, 'public/audio/manifest.json'), 'utf8').catch(() => '{}'));
+for (const e of await readDir('episodes')) {
+  const female = !!manifestNow[audioKey('guide', e.scenes[0].say[0].trim())];
+  const order = female ? 1000 + e.week : e.week;
+  for (const s of e.scenes) {
+    if (female) s.say.forEach((x) => add(0, 'guide', x, false, MODEL_B2, e.week));
+    s.say.forEach((x) => add(0, 'ake', x, false, MODEL_B2, order));
+    if (s.k === 'examples') s.items.forEach(([en]) => {
+      const text = en.replace(/\*\*/g, '');
+      if (female) add(0, s.v ?? 'reader', text, false, MODEL_B2, e.week);
+      add(0, 'liam', text, true, MODEL_B2, order);
+    });
+    if (s.k === 'dialogue') s.turns.forEach(([who, en]) => add(0, s.cast[who].v, en, true, MODEL_B2, female ? e.week : order));
+  }
 }
 for (const m of await readDir('mocks')) for (const s of m.sections) (s.audio ?? []).forEach(([v, x]) => add(0, v, x, false, MODEL_B2, m.week));
 // 1. interview questions (+ follow-ups) in the interviewer's own voice
@@ -79,7 +92,8 @@ if (key) {
   const sub = await fetch('https://api.elevenlabs.io/v1/user/subscription', { headers: { 'xi-api-key': key } }).then((r) => r.json()).catch(() => null);
   if (sub?.character_limit) creditsLeft = sub.character_limit - sub.character_count;
 }
-const budget = Math.min(Number(flag('budget', Infinity)), creditsLeft - 1500); // keep a reserve for later fixes
+// Thai text costs far less than one credit per character in practice, so without --budget it runs until ElevenLabs reports the quota is used up
+const budget = Number(flag('budget', Infinity));
 const cost = (j) => Math.ceil(j.text.length * RATE[j.model]);
 console.log(`to generate: ${todo.length} lines, ${todo.reduce((a, j) => a + j.text.length, 0)} chars (~${todo.reduce((a, j) => a + cost(j), 0)} credits). Credits left: ${creditsLeft}. Budget: ${budget}`);
 if (DRY || !key) { if (!key) console.log('No ELEVENLABS_API_KEY in .env — the app will use the browser voice.'); process.exit(0); }

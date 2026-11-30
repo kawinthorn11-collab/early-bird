@@ -1,0 +1,250 @@
+{
+ "id": "P01",
+ "week": 2,
+ "level": "A2",
+ "track": "sound",
+ "title_th": "ทำนองเสียงแบบอเมริกัน: ขึ้นหรือลงท้ายประโยค",
+ "title_en": "American intonation: rising and falling",
+ "goal_th": "พูดประโยคบอกเล่าและคำถาม Wh- ด้วยเสียงลงท้าย และคำถาม Yes/No ด้วยเสียงขึ้นท้าย ให้ฟังเป็นธรรมชาติแบบอเมริกัน",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Up or Down?",
+   "sub": "ทำนองเสียงคือครึ่งหนึ่งของความเป็นเนทีฟ",
+   "say": [
+    "สวัสดีครับ คลิปเสริมชุดนี้เราจะฝึกพูดให้ฟังเหมือนวัยรุ่นอเมริกัน เริ่มจากสิ่งที่สำคัญที่สุด คือทำนองเสียง ภาษาไทยใช้วรรณยุกต์ในคำ แต่ภาษาอังกฤษใช้ทำนองทั้งประโยคครับ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "กฎ 3 ข้อ",
+   "rows": [
+    [
+     "บอกเล่า",
+     "เสียงลงท้าย ↘ I'm from Bangkok."
+    ],
+    [
+     "Wh- question",
+     "เสียงลงท้าย ↘ Where are you from?"
+    ],
+    [
+     "Yes/No question",
+     "เสียงขึ้นท้าย ↗ Are you from Bangkok?"
+    ]
+   ],
+   "say": [
+    "กฎง่าย ๆ ประโยคบอกเล่าเสียงลงท้าย",
+    "คำถามที่ขึ้นต้นด้วย what where why เสียงก็ลงท้ายเหมือนกัน คนไทยมักพูดขึ้นท้ายซึ่งฟังแปลก",
+    "ส่วนคำถาม yes no เสียงขึ้นท้ายครับ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ฟังเสียงลงท้าย ↘",
+   "v": "jess",
+   "items": [
+    [
+     "I'm a student.",
+     "↘ บอกเล่า"
+    ],
+    [
+     "What's your name?",
+     "↘ Wh-"
+    ],
+    [
+     "Where do you live?",
+     "↘ Wh-"
+    ],
+    [
+     "I really like this song.",
+     "↘ บอกเล่า"
+    ]
+   ],
+   "say": [
+    "ฟังเสียงลงท้าย แล้วพูดตามให้เสียงตกลงตรงคำสุดท้ายครับ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ฟังเสียงขึ้นท้าย ↗",
+   "v": "jess",
+   "items": [
+    [
+     "Are you hungry?",
+     "↗ Yes/No"
+    ],
+    [
+     "Do you wanna come?",
+     "↗ Yes/No"
+    ],
+    [
+     "Is this your phone?",
+     "↗ Yes/No"
+    ],
+    [
+     "Have you seen it?",
+     "↗ Yes/No"
+    ]
+   ],
+   "say": [
+    "ทีนี้ฟังเสียงขึ้นท้าย สังเกตว่าเสียงไต่ขึ้นที่คำสุดท้าย เหมือนถามจริง ๆ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "ลูกเล่นของวัยรุ่น",
+   "items": [
+    "**ประโยคบอกเล่า + เสียงขึ้น** = ถามแบบแปลกใจ: You're leaving? ↗",
+    "**รายการ:** ขึ้น ขึ้น ลง → pizza ↗, burgers ↗, and fries ↘",
+    "**ทวนเพื่อเช็ก:** Tomorrow? ↗"
+   ],
+   "say": [
+    "ลูกเล่นที่วัยรุ่นใช้บ่อย คือพูดประโยคบอกเล่าแต่เสียงขึ้นท้าย กลายเป็นถามแบบแปลกใจ เช่น you're leaving",
+    "และเวลาไล่รายการ เสียงขึ้นทุกตัวยกเว้นตัวสุดท้ายที่ลงครับ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ลองพูดตาม",
+   "v": "jess",
+   "items": [
+    [
+     "Wait, you're leaving already?",
+     "↗ แปลกใจ"
+    ],
+    [
+     "We got pizza, burgers, and fries.",
+     "↗ ↗ ↘ รายการ"
+    ],
+    [
+     "Tomorrow? Okay, cool.",
+     "↗ ทวน แล้ว ↘"
+    ]
+   ],
+   "say": [
+    "พูดตามสามประโยค ให้เล่นเสียงขึ้นลงเกินจริงไปเลยก่อน เพราะคนไทยมักพูดเสียงแบนเกินไปครับ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "ที่คนไทยมักพูด",
+   "items": [
+    [
+     "Where are you from? ↗",
+     "Where are you **from**? ↘",
+     "Wh- ต้องลง"
+    ],
+    [
+     "I'm fine ↗ (ขึ้นทุกประโยค)",
+     "I'm **fine**. ↘",
+     "ขึ้นท้ายตลอดฟังไม่มั่นใจ"
+    ],
+    [
+     "Are you ready → (แบน)",
+     "Are you **ready**? ↗",
+     "Yes/No ต้องขึ้น"
+    ]
+   ],
+   "say": [
+    "สามข้อนี้ทำให้ฟังเป็นต่างชาติทันที โดยเฉพาะการขึ้นท้ายทุกประโยค ฟังเหมือนไม่มั่นใจครับ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ฝึกแบบ **ฮัมทำนอง**: ฮัม *mm-mm-MM-mm ↘* ตามประโยคก่อน แล้วค่อยใส่คำจริง",
+   "say": [
+    "เทคนิคเนทีฟ ลองฮัมทำนองของประโยคโดยไม่ใส่คำก่อน แล้วค่อยใส่คำจริงลงไป ทำนองจะติดหูเร็วมากครับ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "\"Where do you live?\" usually ends with a ___ tone.",
+   "o": [
+    "rising",
+    "whispered",
+    "flat",
+    "falling"
+   ],
+   "a": 3,
+   "why": "Wh- question → เสียงลง"
+  },
+  {
+   "q": "\"Are you coming?\" usually ends with a ___ tone.",
+   "o": [
+    "rising",
+    "falling",
+    "flat",
+    "shouted"
+   ],
+   "a": 0,
+   "why": "Yes/No question → เสียงขึ้น"
+  },
+  {
+   "q": "\"You're leaving?\" with a rising tone means:",
+   "o": [
+    "an order",
+    "a surprised question",
+    "a statement of fact",
+    "a greeting"
+   ],
+   "a": 1,
+   "why": "บอกเล่า + เสียงขึ้น = ถามแบบแปลกใจ"
+  },
+  {
+   "q": "In a list \"pizza, burgers, and fries\", which word falls?",
+   "o": [
+    "pizza",
+    "burgers",
+    "fries",
+    "and"
+   ],
+   "a": 2,
+   "why": "ตัวสุดท้ายในรายการ → ลง"
+  },
+  {
+   "q": "A normal statement like \"I'm a student.\" usually:",
+   "o": [
+    "rises",
+    "rises twice",
+    "stays flat",
+    "falls"
+   ],
+   "a": 3,
+   "why": "บอกเล่า → ลง"
+  },
+  {
+   "q": "Ending every sentence with a rising tone can sound:",
+   "o": [
+    "unsure",
+    "confident",
+    "angry",
+    "formal"
+   ],
+   "a": 0,
+   "why": "ขึ้นท้ายตลอดฟังไม่มั่นใจ"
+  },
+  {
+   "q": "\"What's your name?\" ends:",
+   "o": [
+    "rising ↗",
+    "falling ↘",
+    "flat →",
+    "rising twice"
+   ],
+   "a": 1,
+   "why": "Wh- → ลง"
+  },
+  {
+   "q": "A good way to learn intonation first is to:",
+   "o": [
+    "speak faster",
+    "read silently",
+    "hum the melody",
+    "use a flat voice"
+   ],
+   "a": 2,
+   "why": "ฮัมทำนองก่อนใส่คำ"
+  }
+ ]
+}

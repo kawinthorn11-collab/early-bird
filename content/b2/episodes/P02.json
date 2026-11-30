@@ -1,0 +1,224 @@
+{
+ "id": "P02",
+ "week": 4,
+ "level": "A2",
+ "track": "sound",
+ "title_th": "เน้นพยางค์ให้ถูก แล้วคนจะเข้าใจทันที",
+ "title_en": "Word stress: PREsent or preSENT?",
+ "goal_th": "เน้นพยางค์ของคำที่ใช้บ่อยได้ถูก รู้หลักคำนามสองพยางค์ กริยาสองพยางค์ และคำนามผสม",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Word Stress",
+   "sub": "พยางค์ไหนดัง ยาว และสูงกว่า",
+   "say": [
+    "สวัสดีครับ ถ้าเน้นพยางค์ผิด เนทีฟจะฟังไม่ออกเลย ถึงจะออกเสียงทุกตัวถูกก็ตาม พยางค์ที่เน้นจะดังกว่า ยาวกว่า และเสียงสูงกว่าพยางค์อื่นครับ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "คำเดียว ความหมายเปลี่ยนตามการเน้น",
+   "a": {
+    "title": "นาม: เน้นหน้า",
+    "items": [
+     "**PRE**sent (ของขวัญ)",
+     "**RE**cord (บันทึก)",
+     "**OB**ject (วัตถุ)",
+     "**CON**tract (สัญญา)"
+    ]
+   },
+   "b": {
+    "title": "กริยา: เน้นหลัง",
+    "items": [
+     "pre**SENT** (นำเสนอ)",
+     "re**CORD** (อัด)",
+     "ob**JECT** (คัดค้าน)",
+     "con**TRACT** (หดตัว)"
+    ]
+   },
+   "say": [
+    "หลักใหญ่ คำสองพยางค์ที่เป็นคำนาม มักเน้นพยางค์หน้า ส่วนกริยามักเน้นพยางค์หลัง",
+    "เช่น present ถ้าเป็นของขวัญเน้นหน้า ถ้าเป็นการนำเสนอเน้นหลังครับ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ฟังความต่าง",
+   "v": "jess",
+   "items": [
+    [
+     "I got you a PRESent.",
+     "นาม: เน้นหน้า"
+    ],
+    [
+     "I'm going to preSENT my project.",
+     "กริยา: เน้นหลัง"
+    ],
+    [
+     "She broke the world REcord!",
+     "นาม (สถิติ): เน้นหน้า"
+    ],
+    [
+     "Can you reCORD this for me?",
+     "กริยา: เน้นหลัง"
+    ]
+   ],
+   "say": [
+    "ฟังและพูดตาม ให้พยางค์ที่เน้นดังและยาวกว่าชัด ๆ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "หางคำบอกการเน้น",
+   "items": [
+    "**-tion / -sion:** เน้นก่อนหาง → infor**MA**tion, de**CI**sion",
+    "**-ic:** เน้นก่อนหาง → ter**RIF**ic, eco**NOM**ic",
+    "**-ity:** เน้นก่อนหาง → uni**VER**sity, a**BIL**ity",
+    "**-graphy / -ology:** pho**TOG**raphy, bi**OL**ogy"
+   ],
+   "say": [
+    "หางคำช่วยเดาการเน้นได้ คำที่ลงท้ายด้วย tion ic และ ity เน้นพยางค์ก่อนหางเสมอ",
+    "เช่น information เน้น MA และ university เน้น VER ครับ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "คำที่คนไทยเน้นผิดบ่อย",
+   "v": "liam",
+   "items": [
+    [
+     "PHOtograph, phoTOGraphy, photoGRAPHic",
+     "ตำแหน่งย้ายตามหาง"
+    ],
+    [
+     "comFORTable? No — COMfortable.",
+     "เน้นหน้า"
+    ],
+    [
+     "deVELop, deVELopment",
+     "เน้นพยางค์ที่ 2"
+    ],
+    [
+     "HOtel? No — hoTEL.",
+     "เน้นหลัง"
+    ],
+    [
+     "veGEtable? No — VEGetable.",
+     "เน้นหน้า"
+    ]
+   ],
+   "say": [
+    "ฟังคำที่คนไทยมักเน้นผิด แล้วพูดตามช้า ๆ สองรอบครับ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "คำนามผสม: เน้นคำแรก",
+   "items": [
+    "**GREEN**house (เรือนกระจก) vs green **HOUSE** (บ้านสีเขียว)",
+    "**PHONE** number, **BUS** stop, **ICE** cream",
+    "**HOME**work, **BIRTH**day, **FOOT**ball"
+   ],
+   "say": [
+    "คำนามที่เกิดจากสองคำรวมกัน เน้นคำแรก เช่น phone number bus stop homework ครับ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "เปิดพจนานุกรมออนไลน์ เครื่องหมาย **ˈ** อยู่หน้าพยางค์ที่เน้น เช่น /ˈvedʒ.tə.bəl/",
+   "say": [
+    "เวลาเจอคำใหม่ ดูเครื่องหมายขีดเล็ก ๆ ด้านบนในพจนานุกรม มันอยู่หน้าพยางค์ที่ต้องเน้น แล้วกดฟังเสียงอเมริกันทุกครั้งครับ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "\"I'll preSENT the slides.\" Here present is a:",
+   "o": [
+    "noun",
+    "adverb",
+    "adjective",
+    "verb"
+   ],
+   "a": 3,
+   "why": "เน้นหลัง = กริยา"
+  },
+  {
+   "q": "Which stress is correct for \"vegetable\"?",
+   "o": [
+    "VEG-e-ta-ble",
+    "ve-GE-ta-ble",
+    "ve-ge-TA-ble",
+    "ve-ge-ta-BLE"
+   ],
+   "a": 0,
+   "why": "VEG-tuh-bul"
+  },
+  {
+   "q": "Where is the stress in \"information\"?",
+   "o": [
+    "IN",
+    "MA",
+    "for",
+    "tion"
+   ],
+   "a": 1,
+   "why": "-tion → เน้นพยางค์ก่อนหาง"
+  },
+  {
+   "q": "\"Hotel\" is stressed on:",
+   "o": [
+    "the first syllable",
+    "both equally",
+    "the second syllable",
+    "no syllable"
+   ],
+   "a": 2,
+   "why": "ho-TEL"
+  },
+  {
+   "q": "Compound nouns like \"bus stop\" are usually stressed on:",
+   "o": [
+    "neither word",
+    "the second word",
+    "both words",
+    "the first word"
+   ],
+   "a": 3,
+   "why": "BUS stop"
+  },
+  {
+   "q": "Which word is stressed on the second syllable?",
+   "o": [
+    "photography",
+    "photograph",
+    "comfortable",
+    "football"
+   ],
+   "a": 0,
+   "why": "pho-TOG-ra-phy"
+  },
+  {
+   "q": "A stressed syllable is usually:",
+   "o": [
+    "quieter and shorter",
+    "louder, longer and higher",
+    "always the last one",
+    "silent"
+   ],
+   "a": 1,
+   "why": "ดัง ยาว สูงกว่า"
+  },
+  {
+   "q": "\"Can you reCORD this?\" — record is a:",
+   "o": [
+    "noun",
+    "preposition",
+    "verb",
+    "number"
+   ],
+   "a": 2,
+   "why": "เน้นหลัง = กริยา"
+  }
+ ]
+}

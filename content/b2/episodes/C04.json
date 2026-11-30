@@ -1,0 +1,267 @@
+{
+ "id": "C04",
+ "week": 9,
+ "level": "A2",
+ "track": "slang",
+ "title_th": "ชวนเพื่อนเที่ยว: I'm down, rain check",
+ "title_en": "Making plans: wanna hang out? I'm down!",
+ "goal_th": "ชวน ตอบรับ ปฏิเสธ และเลื่อนนัดกับเพื่อนแบบเป็นกันเอง โดยไม่ฟังห้วนหรือเสียมารยาท",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Wanna hang out?",
+   "sub": "ชวน รับ ปฏิเสธ เลื่อน",
+   "say": [
+    "สวัสดีครับ วันนี้เรามาฝึกชวนเพื่อนไปเที่ยวแบบวัยรุ่นอเมริกัน และที่สำคัญคือปฏิเสธยังไงไม่ให้เพื่อนเสียใจครับ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ชวน",
+   "v": "liam",
+   "items": [
+    [
+     "Wanna hang out this weekend?",
+     "อยากไปเที่ยวด้วยกันไหม"
+    ],
+    [
+     "Wanna grab some food?",
+     "ไปหาอะไรกินกันไหม"
+    ],
+    [
+     "Are you free Friday night?",
+     "ศุกร์คืนว่างไหม"
+    ],
+    [
+     "We're going to the beach. You in?",
+     "ไปทะเลกัน ไปด้วยไหม"
+    ]
+   ],
+   "say": [
+    "ประโยคชวน grab food แปลว่าไปหาอะไรกินแบบเร็ว ๆ และ you in ย่อมาจาก are you in ถามว่าไปด้วยไหมครับ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "ตอบรับ vs ปฏิเสธนุ่ม ๆ",
+   "a": {
+    "title": "ไป!",
+    "items": [
+     "I'm down!",
+     "I'm in!",
+     "Sounds good!",
+     "Count me in."
+    ]
+   },
+   "b": {
+    "title": "ไม่ไป (สุภาพ)",
+    "items": [
+     "I wish I could, but…",
+     "Can I take a rain check?",
+     "Maybe next time!",
+     "I'll pass this time, but thanks!"
+    ]
+   },
+   "say": [
+    "ตอบรับแบบวัยรุ่นพูดว่า I'm down หรือ I'm in",
+    "ถ้าไม่ไป อย่าพูดแค่ no ให้ใช้ I wish I could but หรือ can I take a rain check ซึ่งแปลว่าขอเลื่อนไปก่อนครับ"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "นัดดูหนัง",
+   "cast": [
+    {
+     "name": "Mia",
+     "v": "jess"
+    },
+    {
+     "name": "Jake",
+     "v": "liam"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Hey, wanna see a movie tonight?",
+     "คืนนี้ไปดูหนังกันไหม"
+    ],
+    [
+     1,
+     "I wish I could, but I have a group meeting. Can I take a rain check?",
+     "อยากไปนะ แต่มีประชุมกลุ่ม ขอเลื่อนได้ไหม"
+    ],
+    [
+     0,
+     "Sure, no worries. What about Saturday?",
+     "ได้ ไม่เป็นไร วันเสาร์ล่ะ"
+    ],
+    [
+     1,
+     "Saturday works. I'm down!",
+     "เสาร์ได้ ไปเลย"
+    ],
+    [
+     0,
+     "Cool. Let's meet at the mall around seven.",
+     "โอเค เจอกันที่ห้างประมาณทุ่มนึง"
+    ],
+    [
+     1,
+     "Sounds good. Text me when you get there.",
+     "ได้เลย ถึงแล้วทักมานะ"
+    ]
+   ],
+   "say": [
+    "ฟังการชวน ปฏิเสธ แล้วนัดใหม่แบบเป็นธรรมชาติ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ยืนยัน/เปลี่ยนแผน",
+   "v": "liam",
+   "items": [
+    [
+     "Are we still on for tonight?",
+     "คืนนี้ยังนัดเหมือนเดิมไหม"
+    ],
+    [
+     "Something came up. Can we do Sunday instead?",
+     "มีธุระด่วน เป็นวันอาทิตย์แทนได้ไหม"
+    ],
+    [
+     "I'm running late. Be there in ten.",
+     "จะสายนิดนึง อีกสิบนาทีถึง"
+    ],
+    [
+     "I'm here! Where are you?",
+     "ถึงแล้ว อยู่ไหน"
+    ]
+   ],
+   "say": [
+    "ประโยคเหล่านี้ใช้ตอนยืนยันหรือเปลี่ยนแผน ใช้ทางข้อความหรือโทรก็ได้ครับ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "ฟังห้วนโดยไม่ตั้งใจ",
+   "items": [
+    [
+     "No. I'm busy.",
+     "**I wish I could, but** I'm busy. Maybe next time?",
+     "ปฏิเสธนุ่มกว่า"
+    ],
+    [
+     "I cannot go.",
+     "**I can't make it.**",
+     "ภาษาพูดใช้ can't make it"
+    ],
+    [
+     "You come or not?",
+     "**You in?** / **Are you coming?**",
+     "ถามแบบเป็นมิตร"
+    ]
+   ],
+   "say": [
+    "no I'm busy ฟังเหมือนไม่อยากเป็นเพื่อนด้วย ให้ใช้ I wish I could และเสนอวันใหม่เสมอ เพื่อนจะไม่รู้สึกไม่ดีครับ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ปฏิเสธทุกครั้งให้มี **3 ส่วน**: อยากไป (I wish I could) + เหตุผลสั้น ๆ + เสนอใหม่ (Maybe Saturday?)",
+   "say": [
+    "สูตรปฏิเสธแบบไม่เสียเพื่อน บอกว่าอยากไป ให้เหตุผลสั้น ๆ แล้วเสนอวันใหม่ ครบสามส่วนนี้ ใครก็ไม่โกรธครับ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "\"I'm down\" means:",
+   "o": [
+    "I'm feeling sad and a bit tired today.",
+    "I'm downstairs.",
+    "I fell down.",
+    "I'm in / I want to join."
+   ],
+   "a": 3,
+   "why": "I'm down = เอาด้วย"
+  },
+  {
+   "q": "\"Can I take a rain check?\" means:",
+   "o": [
+    "Can we do it another time?",
+    "Is it going to rain later this evening?",
+    "Can I check the weather?",
+    "Can I pay by check?"
+   ],
+   "a": 0,
+   "why": "ขอเลื่อนไปก่อน"
+  },
+  {
+   "q": "\"Wanna grab some food?\" means:",
+   "o": [
+    "Do you want to steal food?",
+    "Do you want to get something to eat?",
+    "Can you hold my food for me while I go?",
+    "Are you hungry for a fight?"
+   ],
+   "a": 1,
+   "why": "grab food = ไปหาอะไรกิน"
+  },
+  {
+   "q": "The friendliest way to say no is:",
+   "o": [
+    "No, thanks. I really don't want to go.",
+    "I don't want.",
+    "I wish I could, but I have work. Maybe Sunday?",
+    "Not interested."
+   ],
+   "a": 2,
+   "why": "อยากไป + เหตุผล + เสนอใหม่"
+  },
+  {
+   "q": "\"Are we still on for tonight?\" asks:",
+   "o": [
+    "Are you still awake?",
+    "Is the light in the room still switched on?",
+    "Are we online?",
+    "Is our plan still happening?"
+   ],
+   "a": 3,
+   "why": "ยืนยันนัด"
+  },
+  {
+   "q": "\"Something came up\" means:",
+   "o": [
+    "Something unexpected happened.",
+    "Something is upstairs.",
+    "The sun came up early this morning.",
+    "I found something."
+   ],
+   "a": 0,
+   "why": "มีธุระด่วน"
+  },
+  {
+   "q": "\"I can't make it\" means:",
+   "o": [
+    "I can't build it with my own hands.",
+    "I can't come.",
+    "I can't cook.",
+    "I made a mistake."
+   ],
+   "a": 1,
+   "why": "ไปไม่ได้"
+  },
+  {
+   "q": "\"You in?\" is short for:",
+   "o": [
+    "Are you inside the building right now?",
+    "You're in trouble.",
+    "Are you in (joining us)?",
+    "Are you Indian?"
+   ],
+   "a": 2,
+   "why": "ไปด้วยไหม"
+  }
+ ]
+}

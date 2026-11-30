@@ -34,7 +34,7 @@ export function B2Page() {
         <div className="b2-hero-txt">
           <p className="eyebrow">หลักสูตรเข้มข้น 52 สัปดาห์</p>
           <h1 className="riso" data-text={'A2 → B2\nใน 1 ปี'}><span>A2 → B2</span><span>ใน 1 ปี</span></h1>
-          <p>สัปดาห์ละ 1 ตอนแบบวิดีโอแอนิเมชันพร้อมเสียงพากย์ แกรมมาร์ การพูดคุย TOEIC และ IELTS ทุกตอนมีแบบฝึกพร้อมเฉลย และชีทสรุป A4 ให้ดาวน์โหลด</p>
+          <p>สัปดาห์ละ 1–2 คลิปแอนิเมชัน มีภาพประกอบทุกฉาก และเสียงพากย์ผู้ชาย (เลือกเสียงผู้หญิงได้) เนื้อหาครบทั้งแกรมมาร์ ออกเสียงแบบอเมริกัน ภาษาวัยรุ่น TOEIC และ IELTS ทุกคลิปมีแบบฝึกพร้อมเฉลย และชีทสรุป A4 ให้ดาวน์โหลด</p>
         </div>
         <div className="b2-meter" style={{ '--p': pct } as CSSProperties}>
           <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" /><circle className="fill" cx="60" cy="60" r="50" pathLength={100} /></svg>
@@ -60,10 +60,12 @@ export function B2Page() {
         </div>
       </Card>
 
+      <ReviewCard />
+
       <Card className="b2-routine">
         <h3>สูตร 1 สัปดาห์ (วันละ 30–40 นาที)</h3>
         <ol>
-          <li><b>จันทร์:</b> ดูวิดีโอตอนของสัปดาห์ 1 รอบเต็ม เปิดซับ</li>
+          <li><b>จันทร์:</b> ดูคลิปของสัปดาห์ 1 รอบเต็ม เปิดซับ (สัปดาห์ที่มี 2 คลิป ดูคลิปที่สองวันพุธ)</li>
           <li><b>อังคาร:</b> ดูซ้ำแบบ 0.85× พูดตามประโยคตัวอย่างทุกประโยค</li>
           <li><b>พุธ:</b> ทำแบบฝึก ดูเฉลยทุกข้อที่ผิด</li>
           <li><b>พฤหัส:</b> พิมพ์ชีท A4 เขียนประโยคของตัวเอง 5 ประโยคด้วยกฎของตอนนี้</li>
@@ -96,6 +98,27 @@ export function B2Page() {
         <p className="small muted">เริ่มคอร์สเมื่อ {thaiDate(start)} <button className="link" onClick={() => { if (confirm('เริ่มนับสัปดาห์ใหม่ตั้งแต่วันนี้? (ผลที่ทำไว้ยังอยู่)')) update((pp) => { pp.b2 = { start: todayISO(), eps: pp.b2?.eps ?? {} }; }); }}>เริ่มนับใหม่จากวันนี้</button></p>
       </Card>
     </div>
+  );
+}
+
+const allB2 = new Map(episodes.flatMap((e) => e.quiz.map((q, i) => { const m = asMCQ(q, `${e.id}-${i}`, e.title_en); return [m.id, m] as const; })));
+
+/** Spaced retrieval: questions from finished clips come back 1, 3, 7 and 16 days later. */
+function ReviewCard() {
+  const { p } = useStore();
+  const [open, setOpen] = useState(false);
+  const [done, setDone] = useState<[number, number] | null>(null);
+  const due = useMemo(() => Object.entries(p.srs).filter(([, v]) => v.due <= Date.now() && allB2.has(v.qid)).slice(0, 12), [open]);
+  if (!due.length && !done) return null;
+  if (done) return <Card className="review-card"><h3>ทวนเสร็จแล้ว {done[0]}/{done[1]}</h3><p className="muted small">ข้อที่ตอบถูกจะเว้นระยะยาวขึ้น ข้อที่ผิดจะกลับมาพรุ่งนี้</p></Card>;
+  return (
+    <Card className="review-card">
+      <p className="eyebrow">ทวนความจำวันนี้</p>
+      <h3>มี {due.length} ข้อจากคลิปที่ดูไปแล้ว</h3>
+      <p className="muted small">การดึงความจำออกมาตอนใกล้ลืม ทำให้จำได้นานกว่าการดูซ้ำ ใช้เวลาราว {Math.ceil(due.length / 3)} นาที</p>
+      {open ? <Quiz items={due.map(([, v]) => allB2.get(v.qid)!)} srsKeys={due.map(([k]) => k)} title="ทวนความจำ" onDone={(ok, n) => setDone([ok, n])} />
+        : <button className="primary" onClick={() => setOpen(true)}>เริ่มทวน →</button>}
+    </Card>
   );
 }
 

@@ -1,0 +1,218 @@
+{
+ "id": "P03",
+ "week": 6,
+ "level": "A2",
+ "track": "sound",
+ "title_th": "จังหวะประโยค: คำสำคัญดัง คำเล็กเบา",
+ "title_en": "Sentence stress and rhythm",
+ "goal_th": "เน้นคำเนื้อหา (นาม กริยา คุณศัพท์) และพูดคำเล็กให้เบาและเร็ว เพื่อให้ได้จังหวะแบบอเมริกัน",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "da-DUM da-DUM",
+   "sub": "ภาษาอังกฤษมีจังหวะเหมือนเพลง",
+   "say": [
+    "สวัสดีครับ คนไทยพูดภาษาอังกฤษทุกคำดังเท่ากัน เพราะภาษาไทยเป็นแบบนั้น แต่ภาษาอังกฤษมีจังหวะ คำสำคัญดังและชัด คำเล็ก ๆ เบาและเร็ว เหมือนจังหวะเพลงครับ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "คำไหนดัง คำไหนเบา",
+   "a": {
+    "title": "เน้น (content words)",
+    "items": [
+     "นาม: **store, friend**",
+     "กริยาหลัก: **go, eat**",
+     "คุณศัพท์: **big, cool**",
+     "คำปฏิเสธ: **can't, don't**",
+     "คำถาม: **where, why**"
+    ]
+   },
+   "b": {
+    "title": "เบา (function words)",
+    "items": [
+     "a, an, the",
+     "to, for, at, of",
+     "and, but, or",
+     "is, are, was, can",
+     "I, you, he, it"
+    ]
+   },
+   "say": [
+    "คำที่ต้องเน้นคือคำที่มีความหมาย นาม กริยาหลัก คุณศัพท์ คำปฏิเสธ และคำถาม",
+    "คำที่เบาคือคำเล็ก ๆ อย่าง a the to and is ซึ่งเนทีฟพูดเร็วจนแทบไม่ได้ยินครับ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ฟังจังหวะ",
+   "v": "jess",
+   "items": [
+    [
+     "I WANT to GO to the STORE.",
+     "เน้น 3 คำ"
+    ],
+    [
+     "She's GOT a BIG DOG.",
+     "เน้นนาม คุณศัพท์"
+    ],
+    [
+     "WHERE did you PUT my PHONE?",
+     "เน้นคำถาม กริยา นาม"
+    ],
+    [
+     "I CAN'T BELIEVE it!",
+     "can't ต้องเน้น"
+    ]
+   ],
+   "say": [
+    "ฟังและพูดตาม เคาะโต๊ะตรงคำที่ตัวใหญ่ไปพร้อมกันด้วยครับ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "เคล็ดลับ: เวลาระหว่างคำเน้นเท่ากัน",
+   "items": [
+    "**CATS** CHASE MICE.",
+    "The **CATS** will CHASE the MICE.",
+    "The **CATS** have been CHASING the MICE.",
+    "ทั้งสามประโยคใช้เวลาเกือบเท่ากัน! คำเล็กถูกบีบให้เร็ว"
+   ],
+   "say": [
+    "มีความลับอยู่ข้อหนึ่ง ภาษาอังกฤษพยายามให้ระยะห่างระหว่างคำที่เน้นเท่ากัน",
+    "ประโยคที่มีคำเล็กเพิ่มเข้ามา จึงพูดคำเล็กเร็วขึ้น ไม่ใช่ช้าลงครับ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ฟังสามประโยคเทียบกัน",
+   "v": "liam",
+   "items": [
+    [
+     "Cats chase mice.",
+     "3 จังหวะ"
+    ],
+    [
+     "The cats will chase the mice.",
+     "ยังคง 3 จังหวะ"
+    ],
+    [
+     "The cats have been chasing the mice.",
+     "ยังคง 3 จังหวะ"
+    ]
+   ],
+   "say": [
+    "ฟังสามประโยคนี้ แล้วพยายามพูดให้ใช้เวลาใกล้เคียงกันครับ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "เน้นเพื่อความหมายพิเศษ",
+   "items": [
+    "**I** didn't take your pen. (คนอื่นเอาไป)",
+    "I didn't take **YOUR** pen. (เอาของคนอื่น)",
+    "I didn't take your **PEN**. (เอาอย่างอื่น)"
+   ],
+   "say": [
+    "นอกจากนี้ ย้ายจุดเน้นเพื่อเปลี่ยนความหมายได้ ประโยคเดียวกันเน้นคนละคำ ความหมายต่างกันเลยครับ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ฝึกกับเพลงหรือแร็ปง่าย ๆ ที่ชอบ: **เคาะตามจังหวะ** แล้วสังเกตว่าคำเล็กเร็วแค่ไหน",
+   "say": [
+    "เทคนิคฝึก ร้องตามเพลงภาษาอังกฤษที่ชอบ เคาะโต๊ะตามจังหวะ จะรู้เลยว่าคำเล็ก ๆ ถูกพูดเร็วแค่ไหน และเป็นวิธีที่สนุกที่สุดด้วยครับ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which words are usually stressed?",
+   "o": [
+    "a, the, to",
+    "is, are, was",
+    "and, but, or",
+    "nouns, main verbs, adjectives"
+   ],
+   "a": 3,
+   "why": "content words ต้องเน้น"
+  },
+  {
+   "q": "In \"I want to go to the store\", which word is NOT stressed?",
+   "o": [
+    "the",
+    "go",
+    "store",
+    "want"
+   ],
+   "a": 0,
+   "why": "the เป็นคำเล็ก"
+  },
+  {
+   "q": "Negative words like \"can't\" are usually:",
+   "o": [
+    "silent",
+    "stressed",
+    "whispered",
+    "skipped"
+   ],
+   "a": 1,
+   "why": "คำปฏิเสธต้องเน้น"
+  },
+  {
+   "q": "When a sentence has more small words between stresses, the small words are said:",
+   "o": [
+    "slower",
+    "louder",
+    "faster",
+    "twice"
+   ],
+   "a": 2,
+   "why": "คำเล็กถูกบีบให้เร็ว"
+  },
+  {
+   "q": "\"I didn't take YOUR pen\" means:",
+   "o": [
+    "Someone else took it.",
+    "I gave you a pen.",
+    "I took your pencil.",
+    "I took someone else's pen."
+   ],
+   "a": 3,
+   "why": "เน้น your = เอาของคนอื่น"
+  },
+  {
+   "q": "Which is a function word?",
+   "o": [
+    "of",
+    "beautiful",
+    "phone",
+    "run"
+   ],
+   "a": 0,
+   "why": "of เป็นบุพบท (คำเบา)"
+  },
+  {
+   "q": "\"Where did you put my phone?\" The stressed words are:",
+   "o": [
+    "did, you, my",
+    "where, put, phone",
+    "you, my",
+    "did, my"
+   ],
+   "a": 1,
+   "why": "คำถาม + กริยา + นาม"
+  },
+  {
+   "q": "English rhythm is often compared to:",
+   "o": [
+    "random noise",
+    "a flat line",
+    "a song beat",
+    "a whisper"
+   ],
+   "a": 2,
+   "why": "มีจังหวะเหมือนเพลง"
+  }
+ ]
+}

@@ -53,6 +53,8 @@ export type Settings = {
   profile: Profile; name: string;
   theme: 'auto' | 'light' | 'dark'; music: boolean; musicTrack: TrackId; musicVol: number; sfx: boolean;
   stt: 'auto' | 'local' | 'eleven' | 'webspeech'; aiModel: string;
+  /** Narrator voice for the A2→B2 clips. */
+  voice: 'male' | 'female';
 };
 
 export type Attempt = { q: string; s: string; ok: boolean; t: number };

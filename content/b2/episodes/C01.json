@@ -1,0 +1,237 @@
+{
+ "id": "C01",
+ "week": 3,
+ "level": "A2",
+ "track": "slang",
+ "title_th": "ทักทายแบบวัยรุ่นอเมริกัน",
+ "title_en": "Hey, what's up? Casual greetings",
+ "goal_th": "ทักทายและตอบคำทักทายแบบเป็นกันเองที่วัยรุ่นอเมริกันใช้จริง และรู้ว่าคำไหนใช้กับใครได้",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Hey, what's up?",
+   "sub": "ไม่มีใครพูด How do you do? แล้ว",
+   "say": [
+    "สวัสดีครับ ชุดนี้เราจะพูดแบบวัยรุ่นอเมริกันกัน เริ่มจากการทักทาย ซึ่งต่างจากในหนังสือเรียนมาก เนทีฟรุ่นใหม่แทบไม่พูด how do you do หรือ I'm fine thank you and you เลยครับ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "ทัก vs ตอบ",
+   "a": {
+    "title": "คำทัก",
+    "items": [
+     "Hey! / Hi!",
+     "What's up? (wassup)",
+     "How's it going?",
+     "How are you doing?",
+     "Long time no see!"
+    ]
+   },
+   "b": {
+    "title": "คำตอบ",
+    "items": [
+     "Not much, you?",
+     "Pretty good, you?",
+     "Good, how about you?",
+     "Doing great!",
+     "I know, right? It's been ages!"
+    ]
+   },
+   "say": [
+    "คำทักที่ใช้บ่อยที่สุดคือ hey what's up และ how's it going",
+    "ระวังนะครับ what's up ไม่ได้ถามว่าเกิดอะไรขึ้น ตอบแค่ not much you ก็พอ",
+    "และ how's it going ตอบว่า pretty good you ครับ"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "เจอเพื่อนหน้าตึก",
+   "cast": [
+    {
+     "name": "Jake",
+     "v": "liam"
+    },
+    {
+     "name": "Mia",
+     "v": "jess"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Yo, Mia! What's up?",
+     "เฮ้ มีอา ว่าไง"
+    ],
+    [
+     1,
+     "Hey! Not much. Just heading to class. You?",
+     "ไม่มีอะไร กำลังไปเรียน แล้วนาย"
+    ],
+    [
+     0,
+     "Same. How's your week going?",
+     "เหมือนกัน สัปดาห์นี้เป็นไงบ้าง"
+    ],
+    [
+     1,
+     "Pretty good, honestly. Kinda busy, though.",
+     "ก็ดีนะ ยุ่งนิดหน่อย"
+    ],
+    [
+     0,
+     "Nice. Catch you later!",
+     "โอเค ไว้เจอกัน"
+    ],
+    [
+     1,
+     "See ya!",
+     "บาย"
+    ]
+   ],
+   "say": [
+    "ฟังเพื่อนสองคนทักกันหน้าตึก สังเกตว่าสั้นและเร็วมาก"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "บอกลาแบบวัยรุ่น",
+   "v": "liam",
+   "items": [
+    [
+     "See ya!",
+     "บาย"
+    ],
+    [
+     "Catch you later!",
+     "ไว้เจอกัน"
+    ],
+    [
+     "Take it easy.",
+     "ดูแลตัวเองนะ ชิล ๆ"
+    ],
+    [
+     "I'm out. Peace!",
+     "ไปละ (กับเพื่อนสนิท)"
+    ],
+    [
+     "Talk to you soon.",
+     "ไว้คุยกันนะ"
+    ]
+   ],
+   "say": [
+    "คำบอกลาที่ใช้บ่อย ฟังแล้วพูดตามด้วยน้ำเสียงสบาย ๆ ครับ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "ใช้กับใครได้",
+   "items": [
+    "**Yo / Sup / I'm out. Peace!** → เพื่อนสนิทเท่านั้น",
+    "**Hey / What's up / How's it going** → เพื่อน เพื่อนร่วมชั้น คนวัยเดียวกัน",
+    "**Hi / How are you? / Nice to meet you** → อาจารย์ คนที่เพิ่งเจอ ที่ทำงาน"
+   ],
+   "say": [
+    "สำคัญคือต้องรู้ว่าใช้กับใคร yo และ sup ใช้กับเพื่อนสนิทเท่านั้น",
+    "กับอาจารย์หรือคนที่เพิ่งเจอ ใช้ hi how are you ปลอดภัยที่สุดครับ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ตอบ **What's up?** ด้วย **Not much, you?** เสมอ ห้ามเล่ายาว เพราะมันแค่คำทักทาย",
+   "say": [
+    "จำไว้ข้อเดียว what's up เป็นแค่คำทักทาย ตอบ not much you แล้วค่อยคุยต่อ ไม่ต้องเล่าชีวิตทั้งวันครับ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "A friend says \"What's up?\" The most natural reply is:",
+   "o": [
+    "The sky.",
+    "Up is up.",
+    "I am fine, thank you, and you?",
+    "Not much, you?"
+   ],
+   "a": 3,
+   "why": "What's up? → Not much, you?"
+  },
+  {
+   "q": "\"How's it going?\" means:",
+   "o": [
+    "How are you?",
+    "Where are you going?",
+    "How do you go there?",
+    "Is it moving?"
+   ],
+   "a": 0,
+   "why": "= How are you?"
+  },
+  {
+   "q": "Which greeting is best for a professor you just met?",
+   "o": [
+    "Yo!",
+    "Hi, nice to meet you.",
+    "Sup?",
+    "Wassup, dude?"
+   ],
+   "a": 1,
+   "why": "ทางการพอดี"
+  },
+  {
+   "q": "\"Catch you later!\" means:",
+   "o": [
+    "I'll chase you.",
+    "Catch this!",
+    "See you later.",
+    "You're late."
+   ],
+   "a": 2,
+   "why": "= See you later"
+  },
+  {
+   "q": "\"Long time no see!\" is used when:",
+   "o": [
+    "you see someone every day",
+    "it's dark",
+    "you can't see well",
+    "you haven't seen someone for a while"
+   ],
+   "a": 3,
+   "why": "ไม่ได้เจอนาน"
+  },
+  {
+   "q": "\"Take it easy\" when leaving means:",
+   "o": [
+    "Relax / take care.",
+    "Take this.",
+    "It's easy.",
+    "Hurry up."
+   ],
+   "a": 0,
+   "why": "ดูแลตัวเอง/ชิล ๆ"
+  },
+  {
+   "q": "\"Yo\" and \"Sup\" are best used with:",
+   "o": [
+    "job interviewers",
+    "close friends",
+    "your boss",
+    "a professor"
+   ],
+   "a": 1,
+   "why": "เพื่อนสนิทเท่านั้น"
+  },
+  {
+   "q": "\"See ya!\" means:",
+   "o": [
+    "Look at me!",
+    "I see you there.",
+    "Goodbye!",
+    "Yes."
+   ],
+   "a": 2,
+   "why": "= See you"
+  }
+ ]
+}

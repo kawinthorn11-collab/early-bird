@@ -1,0 +1,275 @@
+{
+ "id": "C02",
+ "week": 5,
+ "level": "A2",
+ "track": "slang",
+ "title_th": "รีแอคแบบวัยรุ่น: No way! For real?",
+ "title_en": "Reactions: no way, for real, that's wild, my bad",
+ "goal_th": "ตอบสนองระหว่างฟังเพื่อนเล่าเรื่องด้วยคำรีแอคแบบอเมริกัน ทั้งตกใจ ดีใจ เห็นใจ และขอโทษแบบเป็นกันเอง",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "No Way!",
+   "sub": "ฟังแล้วต้องรีแอค",
+   "say": [
+    "สวัสดีครับ เวลาเพื่อนเล่าเรื่อง ถ้าเราเงียบ เพื่อนจะคิดว่าเราไม่สนใจ วัยรุ่นอเมริกันรีแอคตลอดเวลา วันนี้เรามีคำรีแอคพร้อมน้ำเสียงให้ฝึกครับ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ตกใจ / ไม่อยากเชื่อ",
+   "v": "liam",
+   "items": [
+    [
+     "No way!",
+     "ไม่จริงน่า"
+    ],
+    [
+     "For real?",
+     "จริงดิ"
+    ],
+    [
+     "Are you serious?",
+     "เอาจริงเหรอ"
+    ],
+    [
+     "That's wild!",
+     "บ้าไปแล้ว (ว้าว)"
+    ],
+    [
+     "Shut up! Really?",
+     "ไม่จริงอ่ะ (ไม่ได้ไล่ให้หุบปาก)"
+    ]
+   ],
+   "say": [
+    "คำแสดงความตกใจ ฟังน้ำเสียงให้ดี เพราะครึ่งหนึ่งของความหมายอยู่ที่น้ำเสียงครับ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "ดีใจ / ชม",
+   "v": "jess",
+   "items": [
+    [
+     "That's awesome!",
+     "เจ๋งมาก"
+    ],
+    [
+     "Let's go!",
+     "เย้ (ดีใจ เชียร์)"
+    ],
+    [
+     "Good for you!",
+     "ดีใจด้วยนะ"
+    ],
+    [
+     "Nice!",
+     "ดีเลย"
+    ]
+   ],
+   "say": [
+    "คำดีใจและชม let's go ไม่ได้แปลว่าไปกันเถอะเสมอ แต่ใช้ตะโกนเชียร์ตอนดีใจได้ครับ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "เห็นใจ / ขอโทษแบบเพื่อน",
+   "v": "liam",
+   "items": [
+    [
+     "Oh no, that sucks.",
+     "แย่จัง"
+    ],
+    [
+     "Ugh, I'm sorry.",
+     "เสียใจด้วยนะ"
+    ],
+    [
+     "My bad!",
+     "โทษที (ความผิดฉันเอง)"
+    ],
+    [
+     "No worries.",
+     "ไม่เป็นไร"
+    ],
+    [
+     "It's all good.",
+     "ไม่เป็นไรเลย"
+    ]
+   ],
+   "say": [
+    "คำเห็นใจและขอโทษแบบสบาย ๆ my bad ใช้ตอนทำผิดเล็กน้อย เช่น ชนไหล่เพื่อน ไม่ใช้กับเรื่องร้ายแรงนะครับ"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "เพื่อนเล่าข่าว",
+   "cast": [
+    {
+     "name": "Mia",
+     "v": "jess"
+    },
+    {
+     "name": "Jake",
+     "v": "liam"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Guess what? I got the internship!",
+     "ทายซิ ได้ฝึกงานแล้ว"
+    ],
+    [
+     1,
+     "No way! That's awesome!",
+     "ไม่จริงอ่ะ เจ๋งมาก"
+    ],
+    [
+     0,
+     "I know, right? But it starts on Monday.",
+     "ใช่ไหมล่ะ แต่เริ่มวันจันทร์นี้"
+    ],
+    [
+     1,
+     "Wait, this Monday? For real?",
+     "จันทร์นี้เลยเหรอ จริงดิ"
+    ],
+    [
+     0,
+     "Yep. And I forgot to buy a laptop.",
+     "ใช่ แล้วลืมซื้อโน้ตบุ๊ก"
+    ],
+    [
+     1,
+     "Oh no. Okay, let's go shopping tomorrow.",
+     "แย่ละ พรุ่งนี้ไปซื้อกัน"
+    ]
+   ],
+   "say": [
+    "ฟังจังหวะรีแอคของเจค เขาตอบทุกประโยค ทำให้บทสนทนามีชีวิตครับ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "อย่าแปลตรงตัว",
+   "items": [
+    [
+     "Shut up! (ตั้งใจไล่)",
+     "**Shut up!** ด้วยน้ำเสียงตื่นเต้น = ไม่จริงอ่ะ",
+     "ระวังน้ำเสียง ใช้กับเพื่อนสนิทเท่านั้น"
+    ],
+    [
+     "My bad. (ทำงานพังทั้งโปรเจกต์)",
+     "**I'm really sorry. I messed up.**",
+     "เรื่องใหญ่ต้องขอโทษจริงจัง"
+    ],
+    [
+     "That's sick. (คิดว่าแปลว่าป่วย)",
+     "**That's sick!** = เจ๋งมาก (สแลง)",
+     "ความหมายขึ้นกับบริบท"
+    ]
+   ],
+   "say": [
+    "คำสแลงบางคำความหมายตรงข้ามกับตามตัว เช่น that's sick แปลว่าเจ๋งมาก และ shut up ด้วยเสียงตื่นเต้นแปลว่าไม่จริงอ่ะ ต้องดูบริบทและน้ำเสียงครับ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ดูคลิปคุยกันของ YouTuber อเมริกัน แล้วนับว่าเขา **รีแอค** กี่ครั้งใน 1 นาที แล้วลองรีแอคตามเสียงเขา",
+   "say": [
+    "การบ้าน ดูคลิปคุยกันของ YouTuber อเมริกันสักหนึ่งนาที นับว่าเขารีแอคกี่ครั้ง แล้วลองรีแอคตามด้วยน้ำเสียงเดียวกันครับ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Your friend says \"I won the lottery!\" You say:",
+   "o": [
+    "That sucks.",
+    "My bad.",
+    "No worries.",
+    "No way!"
+   ],
+   "a": 3,
+   "why": "ตกใจ/ไม่อยากเชื่อ"
+  },
+  {
+   "q": "You bump into your friend by accident. You say:",
+   "o": [
+    "My bad!",
+    "Let's go!",
+    "That's wild!",
+    "For real?"
+   ],
+   "a": 0,
+   "why": "ขอโทษเรื่องเล็ก"
+  },
+  {
+   "q": "\"That sucks\" means:",
+   "o": [
+    "That's great.",
+    "That's bad.",
+    "That's delicious.",
+    "That's funny."
+   ],
+   "a": 1,
+   "why": "= แย่จัง"
+  },
+  {
+   "q": "Someone says \"Sorry I'm late.\" A friendly reply is:",
+   "o": [
+    "Let's go!",
+    "That's sick!",
+    "No worries.",
+    "No way!"
+   ],
+   "a": 2,
+   "why": "ไม่เป็นไร"
+  },
+  {
+   "q": "\"For real?\" means:",
+   "o": [
+    "Very real money.",
+    "It's fake.",
+    "Let's eat.",
+    "Is that true?"
+   ],
+   "a": 3,
+   "why": "จริงดิ"
+  },
+  {
+   "q": "In slang, \"That's sick!\" usually means:",
+   "o": [
+    "That's really cool.",
+    "That's disgusting.",
+    "You look ill.",
+    "Call a doctor."
+   ],
+   "a": 0,
+   "why": "sick = เจ๋ง (บริบทสแลง)"
+  },
+  {
+   "q": "\"My bad\" is NOT suitable when:",
+   "o": [
+    "you spill a little water",
+    "you ruin a big project at work",
+    "you call a friend by the wrong name",
+    "you're one minute late"
+   ],
+   "a": 1,
+   "why": "เรื่องใหญ่ต้องขอโทษจริงจัง"
+  },
+  {
+   "q": "\"I know, right?\" means:",
+   "o": [
+    "I don't know.",
+    "Turn right.",
+    "I agree completely.",
+    "Are you sure?"
+   ],
+   "a": 2,
+   "why": "ใช่ไหมล่ะ เห็นด้วยสุด ๆ"
+  }
+ ]
+}

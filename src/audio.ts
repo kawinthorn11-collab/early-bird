@@ -4,7 +4,7 @@ export const HAS_SERVER = import.meta.env.DEV;
 export const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
 
 /** guide/ake speak Thai; the rest are English voices (see VOICES in scripts/generate-audio.mjs). */
-export type Voice = 'guide' | 'ake' | 'kind' | 'strict' | 'asian' | 'reader' | 'will' | 'jess' | 'charlie' | 'lily' | 'george';
+export type Voice = 'guide' | 'ake' | 'kind' | 'strict' | 'asian' | 'reader' | 'will' | 'jess' | 'charlie' | 'lily' | 'george' | 'liam';
 
 /** djb2 hash — must match scripts/lib.mjs so the generator and the app agree on file names. */
 export function audioKey(voice: string, text: string, slow = false) {
@@ -42,11 +42,14 @@ export async function hasFile(voice: Voice, text: string, slow = false) {
 }
 
 /** Speak text. Resolves when playback ends. */
-type SpeakOpts = { slow?: boolean; lang?: 'en' | 'th'; rate?: number; onStart?: (seconds: number) => void };
+/** `alt`: another voice whose recorded file may be used when `voice` has none (before falling back to the browser voice). */
+type SpeakOpts = { slow?: boolean; lang?: 'en' | 'th'; rate?: number; onStart?: (seconds: number) => void; alt?: Voice };
 export async function speak(text: string, voice: Voice = 'reader', opts: SpeakOpts = {}): Promise<void> {
   stopAll();
   const m = await loadManifest();
-  const file = m[audioKey(voice, text, opts.slow)] ?? (opts.slow ? m[audioKey(voice, text)] : undefined);
+  const has = (v: Voice) => m[audioKey(v, text, opts.slow)] ?? (opts.slow ? m[audioKey(v, text)] : undefined);
+  if (!has(voice) && opts.alt && has(opts.alt)) voice = opts.alt;
+  const file = has(voice);
   if (file && player) {
     const a = player;
     const rate = (opts.slow && !m[audioKey(voice, text, true)] ? 0.75 : 1) * (opts.rate ?? 1);

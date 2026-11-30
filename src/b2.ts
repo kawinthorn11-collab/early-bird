@@ -4,13 +4,15 @@ import type { Voice } from './audio';
 import type { MCQ } from './types';
 import { addDays, daysBetween, todayISO, type ISODate } from './dates';
 
-export type Track = 'grammar' | 'talk' | 'toeic' | 'ielts' | 'vocab';
+export type Track = 'grammar' | 'talk' | 'toeic' | 'ielts' | 'vocab' | 'sound' | 'slang';
 export const TRACKS: Record<Track, { th: string; en: string }> = {
   grammar: { th: 'แกรมมาร์', en: 'Grammar' },
   talk: { th: 'พูดคุย', en: 'Conversation' },
   toeic: { th: 'TOEIC', en: 'TOEIC' },
   ielts: { th: 'IELTS', en: 'IELTS' },
   vocab: { th: 'คำศัพท์', en: 'Vocabulary' },
+  sound: { th: 'ออกเสียงแบบอเมริกัน', en: 'American Pronunciation' },
+  slang: { th: 'ภาษาวัยรุ่นอเมริกัน', en: 'Casual American English' },
 };
 export type Level = 'A2' | 'B1' | 'B2';
 
@@ -56,7 +58,8 @@ export type Mock = { id: string; week: number; exam: 'checkpoint' | 'toeic' | 'i
 
 const pick = <T,>(mods: Record<string, unknown>) => Object.keys(mods).sort().map((k) => (mods[k] as { default: T }).default);
 // shortcut: every episode is bundled eagerly (~0.4 MB raw, ~0.1 MB gzip); split per route if the course grows much past 52 weeks
-export const episodes: Episode[] = pick<Episode>(import.meta.glob('../content/b2/episodes/*.json', { eager: true })).sort((a, b) => a.week - b.week);
+// some weeks hold two episodes (a main lesson plus a pronunciation or casual-English one)
+export const episodes: Episode[] = pick<Episode>(import.meta.glob('../content/b2/episodes/*.json', { eager: true })).sort((a, b) => a.week - b.week || a.id.localeCompare(b.id));
 export const mocks: Mock[] = pick<Mock>(import.meta.glob('../content/b2/mocks/*.json', { eager: true })).sort((a, b) => a.week - b.week);
 export const episodeById = (id: string) => episodes.find((e) => e.id === id);
 export const mockById = (id: string) => mocks.find((m) => m.id === id);
@@ -77,26 +80,31 @@ export const asMCQ = (q: Q, id: string, skill: string): MCQ => ({
 });
 
 /* ---------- playback: an episode is a flat list of voice lines ---------- */
-export type Step = { scene: number; v: Voice; t: string; lang: 'th' | 'en'; sub?: string; who?: number; reveal: number };
+export type Step = { scene: number; v: Voice; alt?: Voice; t: string; lang: 'th' | 'en'; sub?: string; who?: number; reveal: number };
+export type Gender = 'male' | 'female';
+/** Male pack: Thai narrator Ake + young American Liam. Female pack: Thai narrator Mali + the voice each scene was written for. */
+const narrator = (g: Gender): [Voice, Voice] => (g === 'male' ? ['ake', 'guide'] : ['guide', 'ake']);
+export const exampleVoice = (s: { v?: Voice }, g: Gender): [Voice, Voice] => (g === 'male' ? ['liam', s.v ?? 'reader'] : [s.v ?? 'reader', 'liam']);
 
 const itemCount = (s: Scene) =>
   s.k === 'points' ? s.items.length : s.k === 'formula' ? s.rows.length : s.k === 'timeline' ? s.marks.length
     : s.k === 'fix' ? s.items.length : s.k === 'compare' ? 2 : 1;
 
-export function stepsOf(ep: Pick<Episode, 'scenes'>): Step[] {
-  return ep.scenes.flatMap((s, scene) => {
+export function stepsOf(ep: Pick<Episode, 'scenes'>, g: Gender = 'male'): Step[] {
+  const [nv, nalt] = narrator(g);
+  return ep.scenes.flatMap((s, scene): Step[] => {
     const n = s.say.length;
     if (s.k === 'examples') return [
-      ...s.say.map((t) => ({ scene, v: 'guide' as Voice, t, lang: 'th' as const, reveal: 0 })),
-      ...s.items.map(([en, th], i) => ({ scene, v: s.v ?? ('reader' as Voice), t: en.replace(/\*\*/g, ''), lang: 'en' as const, sub: th, reveal: i + 1 })),
+      ...s.say.map((t) => ({ scene, v: nv, alt: nalt, t, lang: 'th' as const, reveal: 0 })),
+      ...s.items.map(([en, th], i) => ({ scene, v: exampleVoice(s, g)[0], alt: exampleVoice(s, g)[1], t: en.replace(/\*\*/g, ''), lang: 'en' as const, sub: th, reveal: i + 1 })),
     ];
     if (s.k === 'dialogue') return [
-      ...s.say.map((t) => ({ scene, v: 'guide' as Voice, t, lang: 'th' as const, reveal: 0 })),
+      ...s.say.map((t) => ({ scene, v: nv, alt: nalt, t, lang: 'th' as const, reveal: 0 })),
       ...s.turns.map(([who, en, th], i) => ({ scene, v: s.cast[who].v, t: en, lang: 'en' as const, sub: th, who, reveal: i + 1 })),
     ];
     const items = itemCount(s);
     return s.say.map((t, i) => ({
-      scene, v: 'guide' as Voice, t, lang: 'th' as const,
+      scene, v: nv, alt: nalt, t, lang: 'th' as const,
       reveal: s.k === 'exam' ? (i === n - 1 ? 1 : 0) : Math.ceil(((i + 1) / n) * items),
     }));
   });
