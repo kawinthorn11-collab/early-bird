@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Pip, Villain } from './characters';
+import { Icon } from './ui';
 import { speak, stopAll, audioKey, asset } from './audio';
 import { useTypewriter } from './motion';
 import { LAND_THEME, type Land } from './theme';
@@ -41,7 +42,7 @@ export function HookScene({ beats, villain, onDone, title, land }: { beats: Beat
       {title && <div className="scene-title">{title}</div>}
       <div className="stage" style={{ '--beat': Math.max(0, i), '--scene': scene.accent } as CSSProperties}>
         <Backdrop land={LAND_THEME[n] ? n : 1} />
-        <div className="board" key={i >= 0 ? board ?? '' : 'idle'}>{i >= 0 && board ? board : '▶'}</div>
+        <div className="board" key={i >= 0 ? board ?? '' : 'idle'}>{i >= 0 && board ? board : <Icon name="play" size={22} />}</div>
         <div className={`actor guide ${guideAnim ? `a-${guideAnim}` : ''}`} key={`g${i}`}>
           <Effect anim={guideAnim} />
           <Pip mood={b?.anim === 'think' ? 'think' : b?.anim === 'zap' ? 'wow' : 'happy'} />
@@ -53,7 +54,7 @@ export function HookScene({ beats, villain, onDone, title, land }: { beats: Beat
         {i >= 0 && <Bubble key={`b${i}`} side={b.actor === 'villain' ? 'right' : 'left'} text={b.say} />}
       </div>
       <div className="row">
-        <button onClick={play} disabled={playing}>{i < 0 ? '▶ เล่นการ์ตูน' : playing ? 'กำลังเล่น…' : '↻ ดูอีกรอบ'}</button>
+        <button onClick={play} disabled={playing}>{i < 0 ? <><Icon name="play" />เล่นการ์ตูน</> : playing ? 'กำลังเล่น…' : <><Icon name="replay" />ดูอีกรอบ</>}</button>
         {onDone && <button className={i >= 0 && !playing ? 'primary' : 'ghost'} onClick={() => { clear(); stopAll(); onDone(); }}>{i >= 0 && !playing ? 'ไปต่อ →' : 'ข้าม'}</button>}
       </div>
     </div>
