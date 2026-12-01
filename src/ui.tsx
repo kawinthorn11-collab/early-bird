@@ -98,8 +98,23 @@ export function Disclaimer() {
   return <p className="disclaimer">ไม่ใช่เว็บไซต์ทางการของมหาวิทยาลัยกรุงเทพ</p>;
 }
 
-export function celebrate() {
+export function celebrate(big = false) {
   confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 }, disableForReducedMotion: true });
+  if (!big) return;
+  [250, 600].forEach((ms) => setTimeout(() => {
+    confetti({ particleCount: 70, angle: 60, spread: 60, origin: { x: 0, y: 0.75 }, disableForReducedMotion: true });
+    confetti({ particleCount: 70, angle: 120, spread: 60, origin: { x: 1, y: 0.75 }, disableForReducedMotion: true });
+  }, ms));
+}
+
+/** A coloured glow around the screen edge for an answer; a short buzz on wrong where the phone supports it. */
+export function flash(ok: boolean) {
+  if (!ok) navigator.vibrate?.(40);
+  if (reducedMotion()) return;
+  const el = document.createElement('div');
+  el.className = `fx-flash ${ok ? 'ok' : 'no'}`;
+  document.body.append(el);
+  setTimeout(() => el.remove(), 650);
 }
 
 const cheers = ['เก่งมาก', 'แบบนี้แหละ', 'ถูกเผง', 'สบายมาก', 'โอ้โห ไวด้วย', 'ใช่เลย'];

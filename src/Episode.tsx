@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { episodeById, stepsOf, exampleVoice, asMCQ, TRACKS, type Episode, type Scene, type Step } from './b2';
 import { speak, stopAll, sfx, asset, type Voice } from './audio';
-import { Pip } from './characters';
 import { Quiz } from './Quiz';
 import { useStore, addXp, markDone, DAY } from './store';
 import { Back, Card, celebrate, go, rich } from './ui';
-import { reducedMotion } from './motion';
+import { CountUp, reducedMotion } from './motion';
 import picsJson from '../content/b2/pics.json';
 
 type Pic = { file: string; title: string; creator: string; license: string; page: string };
@@ -312,7 +311,7 @@ export function EpisodePage({ id }: { id: string }) {
   if (!ep) return <div className="card">ไม่พบตอนนี้ <Back to="/b2" /></div>;
   const prev = p.b2?.eps[ep.id];
   const finish = (ok: number, n: number) => {
-    setScore([ok, n]); setPhase('done'); celebrate();
+    setScore([ok, n]); setPhase('done'); celebrate(ok / Math.max(1, n) >= 0.8);
     update((pp) => {
       const b = (pp.b2 ??= { start: todayISO(), eps: {} });
       const best = Math.round((100 * ok) / Math.max(1, n));
@@ -341,12 +340,26 @@ export function EpisodePage({ id }: { id: string }) {
       {key && <Card className="answer-key"><h3>คีย์เฉลย</h3><ol>{ep.quiz.map((q, i) => <li key={i}><span lang="en">{rich(q.q)}</span> → <b lang="en">{q.o[q.a]}</b><br /><small className="muted">{q.why}</small></li>)}</ol></Card>}
       {phase === 'quiz' && <Card><Quiz items={items} title={`แบบฝึก ${ep.quiz.length} ข้อ`} onDone={finish} /></Card>}
       {phase === 'done' && <Card className="center finish">
-        <Pip size={84} mood="wow" />
-        <h2>ได้ {score[0]}/{score[1]}</h2>
+        <ScoreReveal ok={score[0]} n={score[1]} />
         <p>{score[0] / Math.max(1, score[1]) >= 0.8 ? 'แน่นมาก ไปตอนถัดไปได้เลย' : 'ดูวิดีโอซ้ำอีกรอบตรงบทที่พลาด แล้วลองทำใหม่ จะจำได้ดีกว่าเดิม'}</p>
         <TeachBack ep={ep} />
         <div className="row center"><SheetLink id={ep.id} label="เก็บชีทสรุป A4" /><button onClick={() => { setPhase('quiz'); }}>ทำอีกรอบ</button><button className="primary" onClick={() => go('/b2')}>กลับแผนที่ →</button></div>
       </Card>}
+    </div>
+  );
+}
+
+/** Lesson result: a ring fills while the score counts up, then a grade stamp lands. */
+function ScoreReveal({ ok, n }: { ok: number; n: number }) {
+  const pct = Math.round((100 * ok) / Math.max(1, n));
+  const [id] = useState(() => `score-${Math.random()}`);
+  const grade = pct === 100 ? 'PERFECT' : pct >= 80 ? 'A' : pct >= 60 ? 'B' : 'C';
+  return (
+    <div className={`score-reveal g-${grade}`} style={{ '--p': pct } as CSSProperties}>
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" /><circle className="fill" cx="60" cy="60" r="50" pathLength={100} /></svg>
+      <div className="score-num"><b><CountUp to={ok} id={id} ms={900} /></b><small>/ {n}</small></div>
+      <span className="grade-stamp" aria-label={`เกรด ${grade}`}>{grade}</span>
+      <img className="score-marco" src={asset(`art/marco-${pct >= 80 ? 'wow' : 'think'}.png`)} alt="" width={84} />
     </div>
   );
 }

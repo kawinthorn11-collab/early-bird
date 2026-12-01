@@ -1295,3 +1295,37 @@ a.button { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   .page-in, .node, .node button, .node.now button, .node button::after, .node.done button::before, .b2-now::after, .b2-now .button.primary, .b2-filter .chip.on { animation: none !important; transition: none !important; }
 }
+
+/* answers: edge glow, +1, combo, progress dots, shake, next question deals in */
+.fx-flash { position: fixed; inset: 0; z-index: 75; pointer-events: none; animation: fx-flash .6s var(--ease) forwards; }
+.fx-flash.ok { box-shadow: inset 0 0 0 6px var(--green), inset 0 0 60px color-mix(in srgb, var(--green) 45%, transparent); }
+.fx-flash.no { box-shadow: inset 0 0 0 6px var(--red), inset 0 0 60px color-mix(in srgb, var(--red) 40%, transparent); }
+@keyframes fx-flash { from { opacity: 1; } to { opacity: 0; } }
+.opt { position: relative; }
+.plus-one { position: absolute; right: 14px; top: 50%; font: 400 26px var(--font-display); color: var(--green); -webkit-text-stroke: 1px var(--ink); pointer-events: none; animation: plus-up .9s var(--ease) forwards; }
+@keyframes plus-up { 0% { opacity: 0; transform: translateY(-50%) scale(.4); } 25% { opacity: 1; transform: translateY(-90%) scale(1.25) rotate(-8deg); } 100% { opacity: 0; transform: translateY(-260%) scale(1) rotate(4deg); } }
+.qcard.missed { animation: shake .5s var(--ease-io); }
+.qcard { animation: deal .45s var(--ease-back) both; }
+.qdots { display: flex; gap: 4px; list-style: none; margin: 8px 0 4px; padding: 0; }
+.qdots li { flex: 1; height: 8px; border: 1.5px solid var(--ink); border-radius: 99px; background: var(--surface); transition: background .3s var(--ease); }
+.qdots li.ok { background: var(--green); animation: pop .35s var(--ease-back); }
+.qdots li.no { background: var(--red); animation: pop .35s var(--ease-back); }
+.qdots li.now { background: var(--yellow); animation: pulse-dot 1.2s var(--ease-io) infinite; }
+.combo { width: fit-content; margin: 8px auto 0; padding: 4px 16px; border: 2.5px solid var(--ink); border-radius: 99px; background: var(--yellow); box-shadow: 3px 3px 0 var(--ink); font: 700 17px var(--font-head); animation: combo-pop .5s var(--ease-back) both, bob 1.2s .5s var(--ease-io) infinite; }
+
+/* lesson result: ring fills, score counts, grade stamp lands */
+.score-reveal { position: relative; width: 170px; height: 170px; margin: 0 auto 8px; }
+.score-reveal svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.score-reveal circle { fill: none; stroke: var(--sunk); stroke-width: 12; }
+.score-reveal .fill { stroke: var(--green); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p)); animation: ring-in 1.2s var(--ease) both; }
+.score-reveal.g-B .fill { stroke: var(--yellow); } .score-reveal.g-C .fill { stroke: var(--pink); }
+.score-num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1; }
+.score-num b { font: 400 54px var(--font-display); } .score-num small { font: 600 16px var(--font-head); color: var(--muted); }
+.grade-stamp { position: absolute; right: -34px; top: -6px; padding: 2px 12px; border: 4px solid var(--red); border-radius: 8px; background: color-mix(in srgb, var(--surface) 85%, transparent); color: var(--red); font: 400 30px/1.1 var(--font-display); rotate: 12deg; animation: stamp-in .55s 1.1s var(--ease-back) both; }
+.g-PERFECT .grade-stamp { right: -60px; border-color: var(--green); color: var(--green); font-size: 24px; }
+.score-marco { position: absolute; left: -64px; bottom: -6px; animation: hop-in .6s 1.3s var(--ease-back) both, hop 2.4s 2s var(--ease-io) infinite; }
+@media (max-width: 420px) { .score-marco { left: -40px; width: 64px; } .grade-stamp { right: -18px; } .g-PERFECT .grade-stamp { right: -30px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .qcard, .qcard.missed, .plus-one, .qdots li, .combo, .score-reveal .fill, .grade-stamp, .score-marco { animation: none !important; }
+}

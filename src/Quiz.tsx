@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { shuffled } from './practice';
 import { sfx } from './audio';
-import { Check, cheer, comfort, rich, LETTERS } from './ui';
+import { Check, burst, cheer, comfort, flash, rich, LETTERS } from './ui';
 import { announceAnswer } from './motion';
 import { useStore, recordAnswer } from './store';
 import { skillName } from './content';
@@ -30,23 +30,26 @@ export function Explain({ q, picked }: { q: MCQ; picked: number }) {
 
 export function QuestionCard({ q, onAnswered, context }: { q: MCQ; onAnswered: (ok: boolean, picked: number) => void; context?: ReactNode }) {
   const [picked, setPicked] = useState<number | null>(null);
-  const choose = (i: number) => {
+  const choose = (i: number, e: MouseEvent<HTMLElement>) => {
     if (picked !== null) return;
     setPicked(i);
     sfx(i === q.answer ? 'ok' : 'no');
+    if (i === q.answer) burst(e, 'var(--green)');
+    flash(i === q.answer);
     announceAnswer(i === q.answer);
     onAnswered(i === q.answer, i);
   };
   return (
-    <div className="qcard">
+    <div className={`qcard ${picked !== null && picked !== q.answer ? 'missed' : ''}`}>
       {context}
       <div className="stem">{rich(q.stem.replace(/___/g, '_____'))}</div>
       <div className="opts">
         {q.options.map((o, i) => {
           const state = picked === null ? '' : i === q.answer ? 'right' : i === picked ? 'wrong' : 'dim';
           return (
-            <button key={i} onClick={() => choose(i)} className={`opt ${state} ${picked === i ? 'picked' : ''}`}>
+            <button key={i} onClick={(e) => choose(i, e)} className={`opt ${state} ${picked === i ? 'picked' : ''}`}>
               <span className="optn">{state === 'right' ? <Check size={16} /> : state === 'wrong' ? <Check size={16} cross /> : LETTERS[i]}</span>{o}
+              {state === 'right' && picked === i && <span className="plus-one" aria-hidden="true">+1</span>}
             </button>
           );
         })}
@@ -66,14 +69,19 @@ export function Quiz({ items, onDone, title, srsKeys, context, onIndex }: {
   const [i, setI] = useState(0);
   const [score, setScore] = useState(0);
   const [answered, setAnswered] = useState(false);
+  const [marks, setMarks] = useState<boolean[]>([]);
+  const combo = marks.length - 1 - marks.lastIndexOf(false);
   useEffect(() => { onIndex?.(i); }, [i]);
   if (!qs.length) return <div className="card">ยังไม่มีข้อในหมวดนี้ <button onClick={() => onDone(0, 0)}>ไปต่อ</button></div>;
   const q = qs[i];
   return (
     <div>
       <div className="quiz-top"><span>{title}</span><span>ข้อ {i + 1}/{qs.length} · ถูก <span className="bump" key={score}>{score}</span></span></div>
+      <ol className="qdots" aria-hidden="true">{qs.map((_, k) => <li key={k} className={k < marks.length ? (marks[k] ? 'ok' : 'no') : k === i ? 'now' : ''} style={{ '--k': k } as CSSProperties} />)}</ol>
+      {answered && combo >= 3 && <div className="combo" key={i} role="status">🔥 {combo} ติด!</div>}
       <QuestionCard key={`${q.id}-${i}`} q={q} context={context?.(q)} onAnswered={(ok) => {
         setAnswered(true);
+        setMarks((m) => [...m, ok]);
         if (ok) setScore((s) => s + 1);
         update((p) => recordAnswer(p, items[i], ok, srsKeys?.[i]));
       }} />
