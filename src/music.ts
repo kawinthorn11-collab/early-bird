@@ -5,11 +5,12 @@ export type TrackId = 'xmas' | 'calm' | 'piano' | 'rain' | 'pink' | 'brown' | 'a
 type Stop = () => void;
 type Track = { name_th: string; note_th: string; start: (c: AudioContext, out: AudioNode) => Stop };
 
-function note(c: AudioContext, out: AudioNode, freq: number, at: number, dur: number, type: OscillatorType, gain: number, attack = 0.02) {
+function note(c: AudioContext, out: AudioNode, freq: number, at: number, dur: number, type: OscillatorType, gain: number, attack = 0.02, hold = 0) {
   const o = c.createOscillator(); const g = c.createGain();
   o.type = type; o.frequency.value = freq;
   g.gain.setValueAtTime(0.0001, at);
   g.gain.linearRampToValueAtTime(gain, at + attack);
+  if (hold) g.gain.setValueAtTime(gain, at + hold);
   g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
   o.connect(g).connect(out); o.start(at); o.stop(at + dur + 0.05);
 }
@@ -48,15 +49,88 @@ function noiseTrack(color: 'pink' | 'brown', gain: number, shape?: (c: AudioCont
   };
 }
 
+const hz = (name: string) => {
+  const [, letter, acc, octave] = /^([A-G])(#|b)?(\d)$/.exec(name)!;
+  return 440 * 2 ** ((12 * +octave + [9, 11, 0, 2, 4, 5, 7]['ABCDEFG'.indexOf(letter)] + (acc === '#' ? 1 : acc ? -1 : 0) - 57) / 12);
+};
+
+// Original waltz, D major 3/4, AABA. Each voicing is the bass note, then the pad.
+const VOICING: Record<string, string> = {
+  D: 'D2 A3 D4 F#4', Bm: 'B2 B3 D4 F#4', Em7: 'E2 B3 D4 G4', A7: 'A2 C#4 E4 G4', 'F#m': 'F#2 A3 C#4 F#4',
+  'F#7': 'F#2 A#3 C#4 E4', B7: 'B2 A3 D#4 F#4', E7: 'E2 B3 D4 G#4', G: 'G2 B3 D4 G4', Gm: 'G2 Bb3 D4 G4',
+};
+// Each bar: chord, or two chords where the second takes over on beat 3; melody as pitch:eighths, '-' for a rest.
+const HEAD = [['D', 'F#5:1 E5:1 D5:1 B5:3'], ['Bm', 'A5:3 F#5:1 D5:2'], ['Em7', 'G5:1 F#5:1 E5:1 B5:3'], ['A7', 'A5:3 G5:1 E5:2']];
+const WALTZ = [
+  ...HEAD, ['D', 'A5:1 B5:1 C#6:1 D6:3'], ['B7', 'A5:3 F#5:1 D#5:2'], ['Em7', 'E5:1 F#5:1 G5:1 B5:3'], ['A7', 'A5:4 -:2'],
+  ...HEAD, ['F#7', 'C#6:3 B5:1 A#5:2'], ['B7', 'A5:3 F#5:1 D#5:2'], ['Em7 A7', 'E5:2 B5:2 A5:1 G5:1'], ['D', 'F#5:6'],
+  ['G', 'D6:3 C#6:1 B5:2'], ['A7', 'C#6:3 B5:1 A5:2'], ['F#m', 'A5:3 G#5:1 F#5:2'], ['Bm', 'F#5:2 B5:2 D6:2'],
+  ['Em7', 'B5:3 G5:1 E5:2'], ['F#7', 'F#5:2 A#5:2 C#6:2'], ['Bm E7', 'D6:3 C#6:1 B5:1 G#5:1'], ['A7', 'A5:3 G5:1 F#5:1 E5:1'],
+  ...HEAD.slice(0, 3), ['A7', 'A5:3 B5:1 C#6:2'], ['G', 'D6:2 B5:4'], ['Gm', 'D6:2 Bb5:4'], ['D', 'A5:4 F#5:2'], ['D A7', 'D5:4 -:2'],
+].map(([chords, tune]) => {
+  let pos = 0;
+  const melody = tune.split(' ').map((t) => { const [p, n] = t.split(':'); pos += +n; return { at: pos - +n, f: p === '-' ? 0 : hz(p) }; });
+  if (pos !== 6) throw new Error(`waltz bar "${tune}" lasts ${pos} eighths, not 6`);
+  return { chords: chords.split(' ').map((s) => VOICING[s].split(' ').map(hz)), melody: melody.filter((m) => m.f) };
+});
+const EIGHTH = 60 / 84 / 2;
+
+function roomTail(c: AudioContext) {
+  const len = Math.round(c.sampleRate * 2.4), buf = c.createBuffer(2, len, c.sampleRate);
+  for (let ch = 0; ch < 2; ch++) {
+    const d = buf.getChannelData(ch); let lp = 0;
+    for (let i = 0; i < len; i++) { lp += 0.3 * (Math.random() * 2 - 1 - lp); d[i] = lp * Math.exp(-i / (0.45 * c.sampleRate)); }
+  }
+  return buf;
+}
+
+function waltz(c: AudioContext, out: AudioNode): Stop {
+  const fade = c.createGain(); fade.connect(out);
+  const mix = c.createGain(); mix.connect(fade);
+  const room = c.createConvolver(); room.buffer = roomTail(c);
+  const wet = c.createGain(); wet.gain.value = 0.3;
+  mix.connect(room).connect(wet).connect(fade);
+  const warm = c.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 1100; warm.connect(mix);
+  const air = c.createBiquadFilter(); air.type = 'highpass'; air.frequency.value = 6500; air.connect(mix);
+  const hiss = c.createBuffer(1, Math.round(c.sampleRate / 4), c.sampleRate);
+  const h = hiss.getChannelData(0); for (let i = 0; i < h.length; i++) h[i] = Math.random() * 2 - 1;
+
+  const musicBox = (f: number, at: number, g: number) => { note(c, mix, f, at, 2.6, 'sine', g, 0.004); note(c, mix, f * 2.76, at, 0.4, 'sine', g * 0.2, 0.002); };
+  const sleighBell = (at: number, g: number) => {
+    const s = c.createBufferSource(); const e = c.createGain(); s.buffer = hiss;
+    // gain defaults to 1, and noise that starts a frame before the envelope's first event would click
+    e.gain.value = 0;
+    e.gain.setValueAtTime(0.0001, at); e.gain.linearRampToValueAtTime(g, at + 0.003); e.gain.exponentialRampToValueAtTime(0.0001, at + 0.12);
+    s.connect(e).connect(air); s.start(at, Math.random() * 0.08); s.stop(at + 0.15);
+  };
+
+  let n = 0;
+  const stopLoop = loop(c, (at) => {
+    const bar = n % WALTZ.length, again = Math.floor(n / WALTZ.length) % 2 === 1; n++;
+    const { chords, melody } = WALTZ[bar];
+    chords.forEach(([bass, ...pad], k) => {
+      const from = 4 * k, to = k + 1 < chords.length ? 4 : 6, t = at + from * EIGHTH, len = (to - from) * EIGHTH;
+      note(c, warm, bass, t, len + 0.6, 'triangle', 0.16);
+      pad.forEach((f) => note(c, warm, f, t, len + 0.9, 'triangle', 0.045, 0.25, len));
+      // second time round the music box adds the waltz "pah-pah" on beats 2 and 3
+      if (again) [2, 4].filter((e) => e >= from && e < to).forEach((e) => pad.forEach((f) => musicBox(f, at + e * EIGHTH, 0.03)));
+    });
+    melody.forEach((m) => musicBox(m.f, at + m.at * EIGHTH, 0.11));
+    if (again || bar >= 16) [2, 4].forEach((e) => sleighBell(at + e * EIGHTH, 0.02));
+    if (bar % 8 === 7) [0, 1, 2, 3].forEach((k) => sleighBell(at + 4 * EIGHTH + k * 0.07, 0.03 - k * 0.006));
+    return 6 * EIGHTH;
+  });
+  return () => { stopLoop(); fade.gain.setTargetAtTime(0, c.currentTime, 0.08); setTimeout(() => fade.disconnect(), 1000); };
+}
+
 const CHORDS = [[130.8, 164.8, 196], [110, 130.8, 164.8], [87.3, 110, 130.8], [98, 123.5, 146.8]];
 const PENTA = [261.6, 293.7, 329.6, 392, 440, 523.3, 587.3, 659.3];
 
 export const TRACKS: Record<TrackId, Track> = {
-  // placeholder until the Christmas piece is composed
   xmas: {
     name_th: 'เพลงคริสต์มาส',
-    note_th: 'ทำนองแต่งขึ้นใหม่สำหรับแอปนี้ เบา ๆ ไม่มีเนื้อร้อง',
-    start: (c, out) => { let i = 0; return loop(c, (at) => { CHORDS[i++ % CHORDS.length].forEach((f, k) => note(c, out, f, at + k * 0.03, 4.4, 'sine', 0.16, 0.9)); return 4; }); },
+    note_th: 'วอลซ์กล่องดนตรีจังหวะช้า มีเสียงกระดิ่งเบา ๆ ทำนองแต่งใหม่สำหรับแอปนี้ ไม่มีเนื้อร้อง',
+    start: waltz,
   },
   calm: {
     name_th: 'คอร์ดช้า ผ่อนคลาย',
