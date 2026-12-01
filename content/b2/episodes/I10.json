@@ -1,0 +1,388 @@
+{
+ "id": "I10",
+ "week": 17,
+ "level": "B2",
+ "track": "ielts",
+ "title_th": "IELTS Listening Part 3–4: คำบอกทาง กับดักเปลี่ยนใจ และจำนวนคำ",
+ "title_en": "IELTS Listening Sections 3–4: signposts, distractors and word limits",
+ "goal_th": "ตามบทสนทนาวิชาการ (Part/Section 3) และการบรรยาย (Part/Section 4) ด้วยคำบอกทาง จับกับดักที่ผู้พูดเปลี่ยนใจหรือปฏิเสธไอเดีย และเขียนคำตอบให้ตรงจำนวนคำและสะกดถูก",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Follow the Signposts",
+   "sub": "Sections 3–4: discussions and lectures",
+   "say": [
+    "Parts three and four are the hardest in IELTS listening. Part three: students and a tutor discuss a project. Part four: one lecturer, no break.",
+    "Three weapons today: signposts, distractor alarms, and word limits."
+   ],
+   "th": [
+    "Part 3 และ 4 ยากที่สุดใน IELTS Listening Part 3 นักศึกษากับอาจารย์คุยเรื่องโปรเจกต์ Part 4 ผู้บรรยายคนเดียว ไม่มีพัก",
+    "วันนี้มีอาวุธสามอย่าง คำบอกทาง สัญญาณเตือนตัวหลอก และจำนวนคำ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Signposts: where the talk is going",
+   "rows": [
+    [
+     "start",
+     "To begin with, … / First of all, …"
+    ],
+    [
+     "next point",
+     "Moving on to … / Turning now to …"
+    ],
+    [
+     "example",
+     "To illustrate this, … / A case in point is …"
+    ],
+    [
+     "contrast",
+     "However, … / In fact, …"
+    ],
+    [
+     "summary",
+     "To sum up, … / So the key point is …"
+    ]
+   ],
+   "say": [
+    "Signposts tell you where the talk is going. Moving on to. Turning now to. To sum up.",
+    "When you hear one, move to the next heading in the notes. Missed a gap? Let it go and catch up."
+   ],
+   "th": [
+    "คำบอกทางบอกว่าการพูดกำลังไปทางไหน moving on to, turning now to, to sum up",
+    "พอได้ยิน ให้เลื่อนไปหัวข้อถัดไปในโน้ต พลาดช่องไหนไป ปล่อยแล้วตามให้ทัน"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Distractor alarms",
+   "items": [
+    "**Change of mind:** I thought… **actually**…",
+    "**Rejected idea:** We could… **no**, that's too slow.",
+    "**Correction:** It was the twelfth, but it's **been moved** to…",
+    "**Then vs now:** It **used to**… **now** it…",
+    "**Myth vs fact:** It's **often assumed**… **in fact**…"
+   ],
+   "say": [
+    "Distractors are wrong answers the speakers really say. Five alarms warn you.",
+    "A change of mind. A rejected idea. A correction. Used to versus now. And it's often assumed, then in fact. The answer comes after the alarm."
+   ],
+   "th": [
+    "ตัวหลอกคือคำตอบผิดที่ผู้พูดพูดออกมาจริง ๆ มีห้าสัญญาณเตือน",
+    "เปลี่ยนใจ ปฏิเสธไอเดีย แก้ข้อมูล used to กับ now และ it's often assumed แล้วตามด้วย in fact คำตอบมาหลังสัญญาณเสมอ"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "Part 3: planning a project",
+   "cast": [
+    {
+     "name": "Tom",
+     "v": "chris"
+    },
+    {
+     "name": "Raj",
+     "v": "eric"
+    },
+    {
+     "name": "Tutor",
+     "v": "brian"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "For our project, I was thinking we could send a survey to first-year students.",
+     "โปรเจกต์ของเรา ผมคิดว่าจะส่งแบบสำรวจให้นักศึกษาปีหนึ่ง"
+    ],
+    [
+     1,
+     "We tried that last term, and hardly anyone replied. What about interviews instead?",
+     "เทอมที่แล้วลองแล้ว แทบไม่มีใครตอบ สัมภาษณ์แทนดีไหม"
+    ],
+    [
+     0,
+     "Interviews take ages, though. Okay, fine. Interviews, but only ten people.",
+     "แต่สัมภาษณ์ใช้เวลานานนะ โอเค สัมภาษณ์ก็ได้ แต่แค่สิบคน"
+    ],
+    [
+     2,
+     "That sounds manageable. And your deadline is the twelfth, isn't it?",
+     "ฟังดูทำได้ แล้วกำหนดส่งคือวันที่สิบสองใช่ไหม"
+    ],
+    [
+     1,
+     "It was, but it's been moved to the nineteenth.",
+     "เคยใช่ครับ แต่เลื่อนไปเป็นวันที่สิบเก้าแล้ว"
+    ]
+   ],
+   "say": [
+    "Two students and a tutor. Which method do they choose, and when is the deadline?"
+   ],
+   "th": [
+    "นักศึกษาสองคนกับอาจารย์ เขาเลือกวิธีไหน และกำหนดส่งวันไหน"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "IELTS Part 3",
+   "q": "Complete the notes. ONE WORD ONLY. Research method: ___",
+   "o": [
+    "survey",
+    "interviews",
+    "questionnaire",
+    "observation"
+   ],
+   "a": 1,
+   "why": "survey ถูกปฏิเสธ (hardly anyone replied) → ตกลงใช้ interviews",
+   "say": [
+    "First idea: a survey. But Raj rejected it, because hardly anyone replied last time.",
+    "They chose interviews. Survey was the distractor, and it came first."
+   ],
+   "th": [
+    "ไอเดียแรกคือแบบสำรวจ แต่ราชปฏิเสธ เพราะครั้งก่อนแทบไม่มีใครตอบ",
+    "เขาเลือกการสัมภาษณ์ survey คือตัวหลอก และมันมาก่อน"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Word limits and spelling",
+   "items": [
+    "**NO MORE THAN TWO WORDS:** short interviews ✓ · some short interviews ✗",
+    "Hyphenated words count as **one**: first-year",
+    "Plural **-s** matters: interview ≠ interviews",
+    "UK or US spelling are both OK, but it must be **correct**"
+   ],
+   "say": [
+    "No more than two words means three words is wrong, even if the meaning is perfect.",
+    "First-year counts as one word. A missing plural s can cost the mark. British or American spelling is fine, if it's correct."
+   ],
+   "th": [
+    "ไม่เกินสองคำ แปลว่าเขียนสามคำคือผิด ถึงความหมายจะถูกเป๊ะ",
+    "first-year นับเป็นหนึ่งคำ ลืม s พหูพจน์อาจเสียคะแนน สะกดแบบอังกฤษหรืออเมริกันก็ได้ ขอให้ถูก"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Part 4: a mini lecture",
+   "v": "george",
+   "items": [
+    [
+     "**To begin with**, let's look at how students usually revise.",
+     "เริ่มหัวข้อแรก"
+    ],
+    [
+     "It's **often assumed** that rereading notes works best. **In fact**, testing yourself works better.",
+     "กับดัก: often assumed… in fact"
+    ],
+    [
+     "**Moving on to** timing, short sessions over several days beat one long night.",
+     "หัวข้อถัดไป: เวลา"
+    ],
+    [
+     "**To sum up**, test yourself, and space it out.",
+     "สรุป"
+    ]
+   ],
+   "say": [
+    "A short lecture. After each signpost, predict what comes next."
+   ],
+   "th": [
+    "การบรรยายสั้น ๆ หลังคำบอกทางแต่ละคำ ทายก่อนว่าจะพูดอะไรต่อ"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "IELTS Part 4",
+   "q": "Complete the notes. NO MORE THAN TWO WORDS. Best revision method: ___",
+   "o": [
+    "rereading notes",
+    "testing yourself",
+    "testing yourself often",
+    "one long night"
+   ],
+   "a": 1,
+   "why": "rereading notes ตามหลัง often assumed = ตัวหลอก · testing yourself often เกินสองคำ และผู้พูดไม่ได้พูด often",
+   "say": [
+    "Rereading notes came right after it's often assumed. That's the alarm.",
+    "In fact, testing yourself works better. Two words, inside the limit: testing yourself."
+   ],
+   "th": [
+    "rereading notes มาหลัง it's often assumed ทันที นั่นคือสัญญาณเตือน",
+    "in fact การทดสอบตัวเองได้ผลกว่า สองคำ อยู่ในขีดจำกัด testing yourself"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Use the reading time: next to each gap, predict the answer type, **N** (noun), **#** (number), **s** (plural?). Your ears then hunt for one thing, and distractors stand out.",
+   "say": [
+    "Before the audio starts, predict each gap. A noun, a number, a plural? Write a tiny mark.",
+    "Then your ears hunt for one thing, and distractors stand out."
+   ],
+   "th": [
+    "ก่อนเสียงเริ่ม ทายแต่ละช่องว่าง คำนาม ตัวเลข หรือพหูพจน์ แล้วเขียนเครื่องหมายเล็ก ๆ",
+    "แล้วหูจะล่าหาสิ่งเดียว และตัวหลอกจะโผล่ให้เห็นชัด"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "In Part 3, the speakers are usually:",
+   "o": [
+    "students and a tutor",
+    "a tour guide and tourists",
+    "a customer and a receptionist",
+    "one lecturer"
+   ],
+   "a": 0,
+   "why": "Part 3 = บทสนทนาเรื่องการเรียน"
+  },
+  {
+   "q": "Which part has one speaker and no break in the middle?",
+   "o": [
+    "Part 1",
+    "Part 2",
+    "Part 3",
+    "Part 4"
+   ],
+   "a": 3,
+   "why": "Part 4 = บรรยายต่อเนื่องคนเดียว"
+  },
+  {
+   "q": "\"Moving on to…\" tells you:",
+   "o": [
+    "the talk is ending",
+    "a new point is starting",
+    "an example is coming",
+    "the speaker made a mistake"
+   ],
+   "a": 1,
+   "why": "ไปหัวข้อถัดไป"
+  },
+  {
+   "q": "\"A case in point is…\" introduces:",
+   "o": [
+    "a conclusion",
+    "a contrast",
+    "an example",
+    "a question"
+   ],
+   "a": 2,
+   "why": "ยกตัวอย่าง"
+  },
+  {
+   "q": "\"We could meet on Monday… no, Monday's no good. Let's say Thursday.\" Meeting day:",
+   "o": [
+    "Monday",
+    "Thursday",
+    "Monday or Thursday",
+    "Tuesday"
+   ],
+   "a": 1,
+   "why": "Monday ถูกปฏิเสธ → Thursday"
+  },
+  {
+   "q": "NO MORE THAN TWO WORDS. Which answer breaks the rule?",
+   "o": [
+    "city centre",
+    "first-year students",
+    "the main library",
+    "bus station"
+   ],
+   "a": 2,
+   "why": "the main library = 3 คำ · first-year นับเป็น 1 คำ"
+  },
+  {
+   "q": "\"It was the twelfth, but it's been moved to the nineteenth.\" Deadline:",
+   "o": [
+    "12th",
+    "9th",
+    "20th",
+    "19th"
+   ],
+   "a": 3,
+   "why": "been moved to = ถูกเลื่อนไป → 19th"
+  },
+  {
+   "q": "\"It used to be held in the main hall, but now it's in the gym.\" Where is it now?",
+   "o": [
+    "the gym",
+    "the main hall",
+    "both places",
+    "online"
+   ],
+   "a": 0,
+   "why": "used to = เมื่อก่อน · now = ปัจจุบัน"
+  },
+  {
+   "q": "Which spelling is correct?",
+   "o": [
+    "enviroment",
+    "accomodation",
+    "goverment",
+    "neighbour"
+   ],
+   "a": 3,
+   "why": "neighbour (UK) / neighbor (US) ถูกทั้งคู่ อีกสามคำสะกดผิด"
+  },
+  {
+   "q": "The answer you hear is \"interviews\". You write \"interview\". This is usually:",
+   "o": [
+    "correct",
+    "wrong",
+    "half a mark",
+    "correct if neat"
+   ],
+   "a": 1,
+   "why": "ขาด s = ไม่ตรงกับที่ได้ยิน และไม่มีครึ่งคะแนน"
+  },
+  {
+   "q": "\"It's often assumed that… In fact, …\" The answer usually comes after:",
+   "o": [
+    "It's often assumed",
+    "the first word",
+    "In fact",
+    "the pause"
+   ],
+   "a": 2,
+   "why": "in fact ตามด้วยข้อเท็จจริง ซึ่งมักเป็นคำตอบ"
+  },
+  {
+   "q": "Best use of the reading time before each part:",
+   "o": [
+    "Predict the answer type for each gap",
+    "Close your eyes and relax completely",
+    "Read the next part's questions",
+    "Write down random guesses"
+   ],
+   "a": 0,
+   "why": "ทายชนิดคำตอบ (คำนาม ตัวเลข พหูพจน์)"
+  }
+ ],
+ "notes": [
+  {
+   "h": "Signposts เพิ่มเติม",
+   "items": [
+    "Let's now turn to… · Another factor is… · As a result, …",
+    "In contrast, … · Despite this, … · Finally, … / In conclusion, …"
+   ]
+  },
+  {
+   "h": "สัญญาณว่าคำตอบอาจเปลี่ยน",
+   "items": [
+    "actually, on second thoughts, I mean, sorry, no wait",
+    "That's too expensive / too slow / not practical (ปฏิเสธไอเดีย)",
+    "used to… now… · It's often assumed… in fact…"
+   ]
+  },
+  {
+   "h": "กฎการเขียนคำตอบ",
+   "items": [
+    "คำมีขีด (first-year) = 1 คำ",
+    "สะกดแบบ UK หรือ US ได้ทั้งคู่ แต่ต้องถูก",
+    "ตัวพิมพ์ใหญ่หรือเล็กก็ได้ ไม่มีผลต่อคะแนน"
+   ]
+  }
+ ]
+}

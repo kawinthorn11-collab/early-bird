@@ -1,0 +1,418 @@
+{
+ "id": "C11",
+ "week": 17,
+ "level": "B2",
+ "track": "slang",
+ "title_th": "Phrasal verbs ที่เนทีฟพูดทุกวัน: figure out, come up with, put off, run into, bring up, end up",
+ "title_en": "Everyday phrasal verbs: figure out, come up with, put off, run into, bring up, end up",
+ "goal_th": "ใช้ phrasal verbs 6 ตัวที่ได้ยินทุกวันได้ถูกความหมายและถูกตำแหน่งกรรม (figure it out, put it off) รู้ความหมายที่สองของ run into และ bring up ใช้ end up + V-ing และรู้คำทางการที่ใช้แทนในเรียงความ",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Figure it out",
+   "sub": "Six phrasal verbs you'll hear every day",
+   "say": [
+    "Listen to almost any casual American conversation, and you'll hear these six: figure out, come up with, put off, run into, bring up, and end up.",
+    "Today: meaning, word order, and real use."
+   ],
+   "th": [
+    "ฟังบทสนทนาสบาย ๆ ของคนอเมริกันแทบทุกบท จะได้ยินหกตัวนี้ figure out, come up with, put off, run into, bring up และ end up",
+    "วันนี้เรียนความหมาย ลำดับคำ และการใช้จริง"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "The six",
+   "rows": [
+    [
+     "figure out",
+     "understand / solve (after thinking)"
+    ],
+    [
+     "come up with",
+     "think of (an idea, a plan, an excuse)"
+    ],
+    [
+     "put off",
+     "delay / postpone"
+    ],
+    [
+     "run into",
+     "meet by chance · face (a problem)"
+    ],
+    [
+     "bring up",
+     "mention (a topic) · raise (a child)"
+    ],
+    [
+     "end up",
+     "finally be / do (not planned)"
+    ]
+   ],
+   "say": [
+    "Figure out means solve. Come up with means think of an idea. Put off means delay.",
+    "Run into means meet by chance. Bring up means mention. End up means where you finally land, without a plan."
+   ],
+   "th": [
+    "figure out คือคิดออก come up with คือคิดไอเดียขึ้นมา put off คือเลื่อนออกไป",
+    "run into คือเจอโดยบังเอิญ bring up คือยกเรื่องขึ้นมาพูด end up คือลงเอยแบบไม่ได้วางแผน"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Where does the object go?",
+   "a": {
+    "title": "Can split",
+    "items": [
+     "figure **it** out ✓ · figure out it ✗",
+     "put **it** off ✓ · put off it ✗",
+     "bring **it** up ✓ · bring up it ✗"
+    ]
+   },
+   "b": {
+    "title": "Never split",
+    "items": [
+     "run into **him** ✓ · run him into ✗",
+     "come up with **it** ✓",
+     "end up **staying** · end up **in Phuket**"
+    ]
+   },
+   "say": [
+    "Here's what trips everyone up. With figure out, put off and bring up, a pronoun goes in the middle. Figure it out. Never figure out it.",
+    "Run into, come up with and end up never split. I ran into him."
+   ],
+   "th": [
+    "นี่คือจุดที่ทุกคนพลาด figure out, put off, bring up ถ้ากรรมเป็นสรรพนาม ต้องอยู่ตรงกลาง figure it out ห้ามพูด figure out it",
+    "run into, come up with, end up แยกไม่ได้เลย I ran into him"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "Group project panic",
+   "cast": [
+    {
+     "name": "Jake",
+     "v": "liam"
+    },
+    {
+     "name": "Ryan",
+     "v": "chris"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Hey, did you figure out a topic for our presentation yet?",
+     "เฮ้ เลือกหัวข้อพรีเซนต์ได้ยัง"
+    ],
+    [
+     1,
+     "Not yet. I keep putting it off. I just can't come up with anything good.",
+     "ยังเลย ผัดไปเรื่อย ๆ คิดอะไรดี ๆ ไม่ออกเลย"
+    ],
+    [
+     0,
+     "Okay, so I ran into Professor Lee this morning, and he brought up food waste.",
+     "เมื่อเช้าเจออาจารย์ลีโดยบังเอิญ เขาพูดถึงเรื่องขยะอาหาร"
+    ],
+    [
+     1,
+     "Food waste? Huh. That's actually perfect. Let's go with that.",
+     "ขยะอาหารเหรอ เออ เข้าท่ามาก เอาอันนี้แหละ"
+    ],
+    [
+     0,
+     "Cool. Watch, we'll end up loving this topic.",
+     "โอเค คอยดูนะ สุดท้ายเราจะชอบหัวข้อนี้เอง"
+    ]
+   ],
+   "say": [
+    "Two classmates, one group project. You'll hear all six."
+   ],
+   "th": [
+    "เพื่อนร่วมชั้นสองคน งานกลุ่มหนึ่งชิ้น จะได้ยินครบทั้งหกตัว"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Second meanings",
+   "v": "brian",
+   "items": [
+    [
+     "We **ran into** a problem with the Wi-Fi.",
+     "run into = เจอปัญหา"
+    ],
+    [
+     "She was **brought up** by her grandparents.",
+     "bring up = เลี้ยงดู"
+    ],
+    [
+     "Don't **bring up** money on a first date.",
+     "bring up = ยกเรื่องขึ้นมาพูด"
+    ],
+    [
+     "I can't **figure** him **out**. Is he angry or just tired?",
+     "figure someone out = เข้าใจนิสัยคนนั้น"
+    ]
+   ],
+   "say": [
+    "Some have a second meaning. Let the context decide."
+   ],
+   "th": [
+    "บางตัวมีความหมายที่สอง ให้บริบทเป็นตัวตัดสิน"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "end up + …",
+   "rows": [
+    [
+     "+ V-ing",
+     "We ended up staying home."
+    ],
+    [
+     "+ place",
+     "I ended up in the wrong building."
+    ],
+    [
+     "+ adjective",
+     "He ended up exhausted."
+    ],
+    [
+     "never + to V",
+     "We ended up to stay ✗"
+    ]
+   ],
+   "say": [
+    "After end up, use an i-n-g verb, a place, or an adjective. Never to plus a verb.",
+    "We ended up staying home. Not, we ended up to stay."
+   ],
+   "th": [
+    "หลัง end up ใช้กริยาเติม ing สถานที่ หรือคำคุณศัพท์ ห้ามใช้ to + กริยา",
+    "we ended up staying home ไม่ใช่ we ended up to stay"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Traps",
+   "items": [
+    [
+     "I need to figure out it.",
+     "I need to **figure it out**.",
+     "สรรพนามอยู่ตรงกลาง"
+    ],
+    [
+     "We ended up to order pizza.",
+     "We **ended up ordering** pizza.",
+     "end up + V-ing"
+    ],
+    [
+     "I ran him into at the mall.",
+     "I **ran into him** at the mall.",
+     "run into แยกไม่ได้"
+    ],
+    [
+     "Stop putting off to study.",
+     "Stop **putting off studying**.",
+     "put off + V-ing"
+    ]
+   ],
+   "say": [
+    "Four traps. Figure out it. Ended up to order. Ran him into. Putting off to study.",
+    "Say each correct version twice, until the wrong one sounds strange."
+   ],
+   "th": [
+    "สี่กับดัก figure out it, ended up to order, ran him into, putting off to study",
+    "พูดประโยคที่ถูกข้อละสองรอบ จนประโยคผิดฟังแปลกหู"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Natural reply?",
+   "q": "Friend: \"Did you finish your essay?\" Which reply is correct?",
+   "o": [
+    "Nah, I put off it again.",
+    "Nah, I off put it again.",
+    "Nah, I put it off again.",
+    "Nah, I put again it off."
+   ],
+   "a": 2,
+   "why": "put off แยกได้ และถ้ากรรมเป็น it ต้องอยู่ตรงกลาง → put it off",
+   "say": [
+    "Put off can split, and when the object is it, it must split.",
+    "Nah, I put it off again. Bad habit, perfect English."
+   ],
+   "th": [
+    "put off แยกได้ และถ้ากรรมเป็น it ต้องแยกเสมอ",
+    "Nah, I put it off again นิสัยไม่ดี แต่ภาษาอังกฤษเป๊ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Formal twins for IELTS writing: put off → **postpone** · come up with → **propose** · run into problems → **encounter** problems · bring up → **raise** · figure out → **determine**. Speak with phrasal verbs, write with the twin.",
+   "say": [
+    "Phrasal verbs sound natural in speaking. In an essay, use a formal twin.",
+    "Put off becomes postpone. Come up with becomes propose. Run into problems becomes encounter problems."
+   ],
+   "th": [
+    "phrasal verbs ฟังเป็นธรรมชาติเวลาพูด แต่ในเรียงความ ให้ใช้คำทางการแทน",
+    "put off เป็น postpone, come up with เป็น propose, run into problems เป็น encounter problems"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "\"I can't figure out this math problem.\" figure out =",
+   "o": [
+    "solve",
+    "write down",
+    "forget",
+    "check again"
+   ],
+   "a": 0,
+   "why": "figure out = คิดออก แก้ได้"
+  },
+  {
+   "q": "Choose the correct sentence.",
+   "o": [
+    "Let me figure out it.",
+    "Let me figure it out.",
+    "Let me out figure it.",
+    "Let me figure it up."
+   ],
+   "a": 1,
+   "why": "สรรพนามอยู่ตรงกลาง"
+  },
+  {
+   "q": "\"Who came up with this idea?\" means:",
+   "o": [
+    "Who rejected this idea?",
+    "Who paid for this idea?",
+    "Who thought of this idea?",
+    "Who wrote this idea down?"
+   ],
+   "a": 2,
+   "why": "come up with = คิดขึ้นมา"
+  },
+  {
+   "q": "We had to ___ the meeting until Friday because the boss was sick.",
+   "o": [
+    "bring up",
+    "run into",
+    "end up",
+    "put off"
+   ],
+   "a": 3,
+   "why": "put off = เลื่อนออกไป"
+  },
+  {
+   "q": "I ___ my old teacher at the supermarket yesterday.",
+   "o": [
+    "brought up",
+    "came up with",
+    "ran into",
+    "figured out"
+   ],
+   "a": 2,
+   "why": "run into = เจอโดยบังเอิญ (อดีต ran into)"
+  },
+  {
+   "q": "\"Please don't bring up the exam at dinner.\" bring up =",
+   "o": [
+    "mention",
+    "cancel",
+    "raise a child",
+    "carry upstairs"
+   ],
+   "a": 0,
+   "why": "bring up + เรื่อง = ยกขึ้นมาพูด"
+  },
+  {
+   "q": "We missed the last bus and ended up ___ a taxi.",
+   "o": [
+    "take",
+    "to take",
+    "took",
+    "taking"
+   ],
+   "a": 3,
+   "why": "end up + V-ing (ลงเอยด้วยการ…)"
+  },
+  {
+   "q": "She was ___ by her aunt in Chiang Rai.",
+   "o": [
+    "ran into",
+    "brought up",
+    "came up with",
+    "ended up"
+   ],
+   "a": 1,
+   "why": "be brought up = ถูกเลี้ยงดู"
+  },
+  {
+   "q": "The project ___ a few problems, but we fixed them.",
+   "o": [
+    "ran into",
+    "figured out",
+    "put off",
+    "ended up"
+   ],
+   "a": 0,
+   "why": "run into problems = เจอปัญหา"
+  },
+  {
+   "q": "In an IELTS essay, a formal word for \"put off\" is:",
+   "o": [
+    "mention",
+    "encounter",
+    "postpone",
+    "propose"
+   ],
+   "a": 2,
+   "why": "put off (เลื่อน) → postpone"
+  },
+  {
+   "q": "Formal word for \"come up with (a solution)\":",
+   "o": [
+    "delay",
+    "propose",
+    "raise",
+    "meet"
+   ],
+   "a": 1,
+   "why": "come up with (คิดขึ้นมา/เสนอ) → propose"
+  },
+  {
+   "q": "Which one can NOT be split by a pronoun?",
+   "o": [
+    "figure out",
+    "put off",
+    "bring up",
+    "run into"
+   ],
+   "a": 3,
+   "why": "run into him (ห้าม run him into)"
+  }
+ ],
+ "notes": [
+  {
+   "h": "แยกได้ (สรรพนามต้องอยู่ตรงกลาง)",
+   "items": [
+    "figure out, put off, bring up, turn down, pick up, call off"
+   ]
+  },
+  {
+   "h": "แยกไม่ได้",
+   "items": [
+    "run into, come up with, end up, look after, get over"
+   ]
+  },
+  {
+   "h": "คำทางการสำหรับงานเขียน",
+   "items": [
+    "put off → postpone · come up with → propose / devise",
+    "run into → encounter · bring up → raise · figure out → determine"
+   ]
+  }
+ ]
+}

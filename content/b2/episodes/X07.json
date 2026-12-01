@@ -1,0 +1,371 @@
+{
+ "id": "X07",
+ "week": 16,
+ "level": "B2",
+ "track": "toeic",
+ "title_th": "TOEIC Part 5 สปีดดริล: ชนิดคำ ข้อละ 20 วินาที",
+ "title_en": "TOEIC Part 5 speed drill: word forms and the 20-second rule",
+ "goal_th": "ตอบข้อ word form ได้ภายใน 20 วินาทีโดยไม่ต้องแปลทั้งประโยค ดูตำแหน่งช่องว่างบอกชนิดคำ อ่านตัวลงท้าย -tion / -ment / -ive / -ly / -ize ได้ทันที และรู้กับดักคำนามซ้อนกับคำ -ly ที่เป็น adjective",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "20 seconds. Go.",
+   "sub": "Word-form questions without translating",
+   "say": [
+    "Part five: thirty questions. Ten minutes means about twenty seconds each. That's the twenty-second rule.",
+    "Word-form questions are fast points. Today we drill them until they're automatic."
+   ],
+   "th": [
+    "พาร์ตห้า สามสิบข้อ สิบนาทีคือข้อละประมาณยี่สิบวินาที นี่คือกฎยี่สิบวินาที",
+    "ข้อ word form คือคะแนนที่เก็บได้เร็ว วันนี้ดริลจนทำได้อัตโนมัติ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "The 20-second routine",
+   "rows": [
+    [
+     "0–3 s",
+     "scan the options: same root? → word form"
+    ],
+    [
+     "3–10 s",
+     "read only the words next to the blank"
+    ],
+    [
+     "10–15 s",
+     "name the part of speech → pick the ending"
+    ],
+    [
+     "20 s",
+     "still stuck? best guess, mark it, move on"
+    ]
+   ],
+   "say": [
+    "First three seconds: scan the options. Same root with different endings? It's word form.",
+    "Next, read only the words around the blank. Name the part of speech, and pick the matching ending.",
+    "Twenty seconds and still unsure? Best guess, mark it, move on. Never let one question steal time from part seven."
+   ],
+   "th": [
+    "สามวินาทีแรก กวาดตาดูตัวเลือก รากเดียวกันแต่ลงท้ายต่างกัน คือข้อ word form",
+    "ต่อมา อ่านแค่คำรอบช่องว่าง บอกให้ได้ว่าเป็นคำชนิดไหน แล้วเลือกตัวที่ลงท้ายตรงกัน",
+    "ครบยี่สิบวินาทีแล้วยังไม่แน่ใจ เดาตัวที่ดีที่สุด ทำเครื่องหมาย แล้วไปต่อ อย่าให้ข้อเดียวขโมยเวลาของพาร์ตเจ็ด"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Position tells the part of speech",
+   "rows": [
+    [
+     "the / a / his / adjective + ___",
+     "noun: the **approval** of the plan"
+    ],
+    [
+     "___ + noun",
+     "adjective: an **effective** strategy"
+    ],
+    [
+     "has ___ V3 · ___ + adjective",
+     "adverb: has **greatly** improved"
+    ],
+    [
+     "to / will / can + ___",
+     "verb: to **finalize** the deal"
+    ]
+   ],
+   "say": [
+    "After the, a, his, or an adjective: a noun. Before a noun: an adjective.",
+    "Between has and a verb three, or before an adjective: an adverb. After to, will or can: the base verb."
+   ],
+   "th": [
+    "หลัง the, a, his หรือ adjective ต้องใช้คำนาม หน้าคำนามใช้ adjective",
+    "ระหว่าง has กับกริยาช่องสาม หรือหน้า adjective ใช้ adverb หลัง to, will, can ใช้กริยาช่องหนึ่ง"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "One root, four jobs",
+   "v": "eric",
+   "items": [
+    [
+     "The **competition** for the contract was intense.",
+     "-tion → noun (หลัง the)"
+    ],
+    [
+     "Three firms will **compete** for the contract.",
+     "verb (หลัง will)"
+    ],
+    [
+     "We offer highly **competitive** prices.",
+     "-ive → adjective (หน้าคำนาม)"
+    ],
+    [
+     "Our products are **competitively** priced.",
+     "-ly → adverb (หน้า V3)"
+    ]
+   ],
+   "say": [
+    "One root, four forms. Notice the ending, and the word right before it."
+   ],
+   "th": [
+    "รากเดียว สี่รูปแบบ สังเกตตัวลงท้าย และคำที่อยู่ข้างหน้า"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Drill 1 · 20 seconds",
+   "q": "The new booking system has ___ reduced waiting times at the front desk.",
+   "o": [
+    "considerable",
+    "considerably",
+    "consideration",
+    "considerate"
+   ],
+   "a": 1,
+   "why": "has ___ reduced → ช่องระหว่าง has กับ V3 ต้องเป็น adverb (-ly)",
+   "say": [
+    "Same root, four endings. Look left and right: has, blank, reduced.",
+    "Between has and a verb three: an adverb. Considerably. Under ten seconds."
+   ],
+   "th": [
+    "รากเดียว สี่ตัวลงท้าย ดูซ้ายขวา has ช่องว่าง reduced",
+    "ระหว่าง has กับกริยาช่องสามต้องเป็น adverb ตอบ considerably ไม่ถึงสิบวินาที"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Drill 2 · 20 seconds",
+   "q": "Employees must obtain written ___ from a manager before working from home.",
+   "o": [
+    "authorize",
+    "authorization",
+    "authorized",
+    "authoritatively"
+   ],
+   "a": 1,
+   "why": "หลัง adjective (written) ต้องเป็นคำนาม → authorize (V) เติม -ation = authorization (N)",
+   "say": [
+    "Written, blank, from. Written is an adjective, so the blank needs a noun.",
+    "Authorize is the verb. The noun ends in t-i-o-n: authorization."
+   ],
+   "th": [
+    "written ช่องว่าง from คำว่า written เป็น adjective ช่องว่างจึงต้องเป็นคำนาม",
+    "authorize เป็นกริยา คำนามลงท้าย tion ตอบ authorization"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Drill 3 · 20 seconds",
+   "q": "Ms. Tanaka asked the team to ___ the most urgent customer requests.",
+   "o": [
+    "priority",
+    "prioritize",
+    "prioritized",
+    "prioritizing"
+   ],
+   "a": 1,
+   "why": "to + V1 → prioritize (-ize = กริยา)",
+   "say": [
+    "To, blank. After to, we need the base verb.",
+    "The ending i-z-e makes a verb. Prioritize."
+   ],
+   "th": [
+    "to ช่องว่าง หลัง to ต้องใช้กริยาช่องหนึ่ง",
+    "ตัวลงท้าย ize ทำให้เป็นกริยา ตอบ prioritize"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Traps that cost points",
+   "items": [
+    [
+     "Please complete the register form.",
+     "Please complete the **registration** form.",
+     "noun + noun: registration form, safety rules"
+    ],
+    [
+     "The parts were delivered timely.",
+     "The parts were delivered **on time**.",
+     "timely = adjective (เหมือน costly, friendly)"
+    ],
+    [
+     "a careful planned event",
+     "a **carefully** planned event",
+     "adverb ขยาย V3 / adjective"
+    ]
+   ],
+   "say": [
+    "Trap one: some nouns work like adjectives. Registration form. Safety rules.",
+    "Trap two: timely, costly and friendly end in l-y, but they're adjectives. And before a verb three, the adverb: carefully planned."
+   ],
+   "th": [
+    "กับดักแรก คำนามบางคำทำหน้าที่เหมือน adjective เช่น registration form, safety rules",
+    "กับดักสอง timely, costly, friendly ลงท้าย ly แต่เป็น adjective และหน้ากริยาช่องสามใช้ adverb เช่น carefully planned"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Word-family drill: **5 roots a day**, each in 4 forms (noun · verb · adjective · adverb). Then 10 Part 5 questions with a **20-second timer** each.",
+   "say": [
+    "Daily drill. Five roots a day, each in four forms: noun, verb, adjective, adverb.",
+    "Then ten part five questions, twenty seconds each. Speed comes from repetition, not from reading faster."
+   ],
+   "th": [
+    "ดริลประจำวัน วันละห้าราก แต่ละรากเขียนสี่รูป คำนาม กริยา adjective และ adverb",
+    "แล้วทำพาร์ตห้าสิบข้อ จับเวลาข้อละยี่สิบวินาที ความเร็วมาจากการทำซ้ำ ไม่ใช่การอ่านให้เร็วขึ้น"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "The museum's ___ of ancient coins attracts thousands of visitors.",
+   "o": [
+    "collect",
+    "collection",
+    "collective",
+    "collectively"
+   ],
+   "a": 1,
+   "why": "the museum's ___ of → ต้องเป็นคำนาม collection (-tion)"
+  },
+  {
+   "q": "Our technicians responded ___ to the customer's complaint.",
+   "o": [
+    "prompt",
+    "promptness",
+    "promptly",
+    "prompted"
+   ],
+   "a": 2,
+   "why": "ขยายกริยา responded → adverb promptly"
+  },
+  {
+   "q": "The marketing team designed an ___ campaign for the new drink.",
+   "o": [
+    "impressive",
+    "impress",
+    "impression",
+    "impressively"
+   ],
+   "a": 0,
+   "why": "an ___ campaign → หน้าคำนามใช้ adjective (-ive)"
+  },
+  {
+   "q": "The board will ___ the budget at Friday's meeting.",
+   "o": [
+    "final",
+    "finally",
+    "finality",
+    "finalize"
+   ],
+   "a": 3,
+   "why": "will + V1 → finalize (-ize = กริยา)"
+  },
+  {
+   "q": "Sales have increased ___ since the website was redesigned.",
+   "o": [
+    "significant",
+    "significantly",
+    "significance",
+    "signify"
+   ],
+   "a": 1,
+   "why": "ขยายกริยา increased → adverb (-ly)"
+  },
+  {
+   "q": "We need your ___ before we can start the renovation.",
+   "o": [
+    "agree",
+    "agreeable",
+    "agreement",
+    "agreeably"
+   ],
+   "a": 2,
+   "why": "หลัง your (possessive) ต้องเป็นคำนาม → agreement (-ment)"
+  },
+  {
+   "q": "The instructions were written ___, so nobody was confused.",
+   "o": [
+    "clear",
+    "clarity",
+    "clarify",
+    "clearly"
+   ],
+   "a": 3,
+   "why": "ขยาย V3 written → adverb clearly"
+  },
+  {
+   "q": "Please ___ the meaning of this clause before we sign.",
+   "o": [
+    "clarify",
+    "clarification",
+    "clearly",
+    "clarity"
+   ],
+   "a": 0,
+   "why": "Please + V1 → clarify (-ify = กริยา)"
+  },
+  {
+   "q": "Which word is an ADJECTIVE even though it ends in -ly?",
+   "o": [
+    "quickly",
+    "costly",
+    "rapidly",
+    "recently"
+   ],
+   "a": 1,
+   "why": "costly = แพง เป็น adjective เหมือน timely, friendly, likely"
+  },
+  {
+   "q": "Please fill in the ___ form and return it to reception.",
+   "o": [
+    "register",
+    "registered",
+    "registration",
+    "registers"
+   ],
+   "a": 2,
+   "why": "registration form = คำนามขยายคำนาม (noun + noun)"
+  },
+  {
+   "q": "The hotel is ___ located near the central station.",
+   "o": [
+    "conveniently",
+    "convenient",
+    "convenience",
+    "convene"
+   ],
+   "a": 0,
+   "why": "ขยาย V3 located → adverb conveniently"
+  },
+  {
+   "q": "Under the 20-second rule, if you are still unsure after 20 seconds, you should:",
+   "o": [
+    "re-read the whole sentence slowly",
+    "skip Part 5 and start Part 7",
+    "leave the answer blank",
+    "guess, mark it and move on"
+   ],
+   "a": 3,
+   "why": "เดาตัวที่ดีที่สุด ทำเครื่องหมาย แล้วไปต่อ TOEIC ไม่หักคะแนนเมื่อตอบผิด"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ตัวลงท้ายบอกชนิดคำ",
+   "items": [
+    "คำนาม: -tion, -sion, -ment, -ance / -ence, -ity, -ness, -er / -or (คน)",
+    "adjective: -ive, -ous, -ful, -able / -ible, -al, -ic",
+    "adverb: -ly (ยกเว้น timely, costly, friendly, likely ซึ่งเป็น adjective)",
+    "กริยา: -ize, -ify, -en, -ate"
+   ]
+  },
+  {
+   "h": "คำนามซ้อนคำนามที่ออกบ่อย",
+   "items": [
+    "registration form · safety regulations · application deadline",
+    "customer satisfaction · sales figures · maintenance work"
+   ]
+  }
+ ]
+}

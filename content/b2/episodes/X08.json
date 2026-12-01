@@ -1,0 +1,343 @@
+{
+ "id": "X08",
+ "week": 17,
+ "level": "B2",
+ "track": "toeic",
+ "title_th": "TOEIC Part 7 หลายข้อความ: อีเมล + ตาราง โยงข้อมูลให้ไว",
+ "title_en": "TOEIC Part 7 multiple passages: email + schedule",
+ "goal_th": "อ่านคำถามก่อนแล้ว scan หาคำสำคัญ แยกว่าข้อไหนต้องใช้สองข้อความ ถือเบาะแสจากอีเมลไปหาคำตอบในตาราง และทำข้อ inference กับข้อ NOT true ได้แม่นขึ้น",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Two Texts, One Answer",
+   "sub": "Part 7 multiple passages: carry the clue",
+   "say": [
+    "In part seven, five sets have two or three texts, with five questions each.",
+    "Each set usually has one or two questions that need both texts. Let's find them fast."
+   ],
+   "th": [
+    "ใน Part 7 มีห้าชุดที่มีสองหรือสามข้อความ ชุดละห้าข้อ",
+    "แต่ละชุดมักมีหนึ่งหรือสองข้อที่ต้องใช้ทั้งสองข้อความ มาฝึกหาให้เร็ว"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Four steps",
+   "items": [
+    "**Questions first:** underline names, dates, numbers",
+    "**Label each one:** one text, or **both**?",
+    "**Find the clue** in one text, **carry it** to the other",
+    "**NOT** and **inference** questions last"
+   ],
+   "say": [
+    "Step one: read the questions first. Underline names, dates and numbers.",
+    "Step two: label each one. One text, or both?",
+    "Step three: find a clue in one text and carry it to the other. Do NOT and inference questions last."
+   ],
+   "th": [
+    "ขั้นที่หนึ่ง อ่านคำถามก่อน ขีดเส้นใต้ชื่อ วันที่ และตัวเลข",
+    "ขั้นที่สอง ติดป้ายแต่ละข้อ ข้อความเดียว หรือต้องใช้ทั้งสอง",
+    "ขั้นที่สาม หาเบาะแสในข้อความหนึ่ง แล้วถือไปหาในอีกข้อความ ข้อ NOT และ inference ทำท้ายสุด"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Text 1: email",
+   "items": [
+    "**From:** Dan Morales, Training Coordinator · **To:** New sales staff",
+    "Welcome to Orchid Lane Foods! Orientation runs **Monday to Thursday** next week.",
+    "Please bring your **signed contract** to the **first session**.",
+    "Staff at the **Chiang Mai branch** may skip the **company history** session. It will be covered at your branch.",
+    "Lunch is provided every day **except** the day of the **product tasting**."
+   ],
+   "say": [
+    "Text one, an email. Notice what points elsewhere: the first session, the history session, the product tasting.",
+    "The email never says when they happen. Carry those clues to text two."
+   ],
+   "th": [
+    "ข้อความที่หนึ่ง อีเมล สังเกตสิ่งที่ชี้ไปที่อื่น session แรก session ประวัติบริษัท และการชิมสินค้า",
+    "อีเมลไม่บอกเลยว่าจัดเมื่อไร ถือเบาะแสเหล่านี้ไปที่ข้อความที่สอง"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Text 2: schedule",
+   "rows": [
+    [
+     "Mon 14 June",
+     "9:00 · Welcome + contracts · Room 204"
+    ],
+    [
+     "Tue 15 June",
+     "9:00 · Company history · Room 204"
+    ],
+    [
+     "Wed 16 June",
+     "13:00 · Product tasting · Kitchen Lab"
+    ],
+    [
+     "Thu 17 June",
+     "9:00 · Sales software · Room 310"
+    ]
+   ],
+   "say": [
+    "Text two, the schedule. Company history is Tuesday. The tasting is Wednesday afternoon.",
+    "So which day has no lunch? Wednesday. Neither text says that alone."
+   ],
+   "th": [
+    "ข้อความที่สอง ตารางเวลา ประวัติบริษัทคือวันอังคาร การชิมสินค้าคือบ่ายวันพุธ",
+    "แล้ววันไหนไม่มีอาหารกลางวัน วันพุธ ไม่มีข้อความไหนบอกได้ด้วยตัวเอง"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Double passage",
+   "q": "Staff at the Chiang Mai branch do not need to attend on which day?",
+   "o": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday"
+   ],
+   "a": 1,
+   "why": "อีเมล: เชียงใหม่ข้าม company history ได้ → ตาราง: company history = วันอังคาร",
+   "say": [
+    "Chiang Mai staff may skip the history session. Which day is that? The email doesn't say.",
+    "The schedule does: Tuesday. Two texts, one answer."
+   ],
+   "th": [
+    "พนักงานเชียงใหม่ข้าม session ประวัติบริษัทได้ แต่วันไหน อีเมลไม่บอก",
+    "ตารางบอก วันอังคาร สองข้อความ หนึ่งคำตอบ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "NOT true vs inference",
+   "a": {
+    "title": "NOT true / NOT mentioned",
+    "items": [
+     "Check **each option** against the texts",
+     "Tick the three you can **find**",
+     "The one left, or the one that **contradicts**, is the answer"
+    ]
+   },
+   "b": {
+    "title": "Inference: suggested / most likely",
+    "items": [
+     "Not written directly, but **supported**",
+     "Choose the **small, safe** step from the text",
+     "Watch out for **all, always, never, only**"
+    ]
+   },
+   "say": [
+    "NOT questions are slow, so do them last. Tick the three options you can find. The one left is the answer.",
+    "Inference questions: pick the small, safe step from the text. All, always and never are usually traps."
+   ],
+   "th": [
+    "ข้อ NOT ใช้เวลานาน ทำท้ายสุด ติ๊กสามตัวเลือกที่หาเจอ ข้อที่เหลือคือคำตอบ",
+    "ข้อ inference เลือกข้อที่ก้าวจากข้อความแค่ก้าวเล็กและปลอดภัย all, always, never มักเป็นกับดัก"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "NOT true",
+   "q": "What is NOT true about the orientation?",
+   "o": [
+    "It lasts four days.",
+    "It uses more than one room.",
+    "Every session starts in the morning.",
+    "It includes a product tasting."
+   ],
+   "a": 2,
+   "why": "การชิมสินค้าเริ่ม 13:00 (บ่าย) → ไม่จริง ส่วนอีกสามข้อหาเจอในอีเมลและตาราง",
+   "say": [
+    "Four days: tick. More than one room: tick. A tasting: tick.",
+    "But the tasting starts at one p.m. So, every session starts in the morning is NOT true."
+   ],
+   "th": [
+    "สี่วัน ติ๊ก มากกว่าหนึ่งห้อง ติ๊ก มีการชิมสินค้า ติ๊ก",
+    "แต่การชิมสินค้าเริ่มบ่ายโมง ดังนั้น every session starts in the morning ไม่จริง"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Traps in double passages",
+   "items": [
+    "**except / unless / may skip** flip the meaning: circle them",
+    "Right day, **wrong room or time**: check every detail",
+    "The right option is usually a **paraphrase**: skip → **not attend**, provided → **included**"
+   ],
+   "say": [
+    "Circle words that flip the meaning: except, unless, may skip.",
+    "Check every detail: the right day can come with the wrong room. And expect paraphrase. Skip becomes not attend."
+   ],
+   "th": [
+    "วงคำที่พลิกความหมาย except, unless, may skip",
+    "เช็กทุกรายละเอียด เพราะวันถูกอาจมากับห้องผิด และคาดไว้เลยว่าคำตอบจะพูดใหม่ skip กลายเป็น not attend"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Clue-carry drill: next to every two-text question, write the clue path, like **Chiang Mai → history → Tue**. When you get one wrong, check which step broke.",
+   "say": [
+    "Drill. Next to each two-text question, write the clue path. Chiang Mai, history, Tuesday.",
+    "Got one wrong? Did you miss the clue, or forget to carry it?"
+   ],
+   "th": [
+    "แบบฝึก ข้างข้อที่ต้องใช้สองข้อความ เขียนเส้นทางเบาะแส เชียงใหม่ history วันอังคาร",
+    "ตอบผิดเหรอ หาเบาะแสไม่เจอ หรือเจอแล้วลืมถือไปอีกข้อความ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "In a multiple-passage set, what should you read FIRST?",
+   "o": [
+    "The questions",
+    "Every word of text 1",
+    "The last text",
+    "Only the title of text 2"
+   ],
+   "a": 0,
+   "why": "อ่านคำถามก่อน จะรู้ว่าต้อง scan หาอะไร"
+  },
+  {
+   "q": "How many questions come with each double or triple passage set?",
+   "o": [
+    "Two",
+    "Three",
+    "Five",
+    "Seven"
+   ],
+   "a": 2,
+   "why": "ชุดละ 5 ข้อ"
+  },
+  {
+   "q": "Email: \"Please use the larger room.\" Schedule: Room A (20 seats), Room B (45 seats). Which room?",
+   "o": [
+    "Room A",
+    "Room B",
+    "Either room",
+    "It is not stated"
+   ],
+   "a": 1,
+   "why": "อีเมลบอก larger → ตาราง: Room B ใหญ่กว่า"
+  },
+  {
+   "q": "Ad: \"Members get 10% off.\" Receipt: $50 before discount, member: YES. The customer paid:",
+   "o": [
+    "$40",
+    "$50",
+    "$55",
+    "$45"
+   ],
+   "a": 3,
+   "why": "50 − 10% = 45 (โยงโฆษณากับใบเสร็จ)"
+  },
+  {
+   "q": "Memo: \"The workshop moves to the day after the original date.\" Schedule: original date = Thursday. New day?",
+   "o": [
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+   ],
+   "a": 2,
+   "why": "the day after = วันถัดไป → วันศุกร์"
+  },
+  {
+   "q": "\"What is suggested about Ms. Park?\" is a(n):",
+   "o": [
+    "inference question",
+    "NOT question",
+    "vocabulary question",
+    "main-idea question"
+   ],
+   "a": 0,
+   "why": "suggested / implied / most likely = ข้ออนุมาน (inference)"
+  },
+  {
+   "q": "Best way to answer a NOT true question:",
+   "o": [
+    "Choose the option you remember",
+    "Tick the 3 options you can find",
+    "Pick the longest option",
+    "Read only the first text again, slowly"
+   ],
+   "a": 1,
+   "why": "หา 3 ข้อที่มีในข้อความ ข้อที่เหลือคือคำตอบ"
+  },
+  {
+   "q": "In inference questions, options with \"always\" or \"all\" are usually:",
+   "o": [
+    "correct",
+    "traps",
+    "about dates",
+    "the main idea"
+   ],
+   "a": 1,
+   "why": "คำเด็ดขาดเกินไป มักผิด"
+  },
+  {
+   "q": "\"Lunch is provided every day except Friday.\" Which is true?",
+   "o": [
+    "There is no lunch on Friday.",
+    "Lunch is only on Friday.",
+    "Lunch costs extra on Friday.",
+    "There is no lunch all week."
+   ],
+   "a": 0,
+   "why": "except Friday = ยกเว้นวันศุกร์ → ศุกร์ไม่มีอาหารกลางวัน"
+  },
+  {
+   "q": "\"Staff may skip the history session.\" \"skip\" means:",
+   "o": [
+    "lead",
+    "record",
+    "repeat",
+    "not attend"
+   ],
+   "a": 3,
+   "why": "skip = ไม่เข้าร่วม"
+  },
+  {
+   "q": "Text 1: \"Orders of 3 boxes or more ship free.\" Text 2: order form = 2 boxes. What is true?",
+   "o": [
+    "Shipping is free.",
+    "Three boxes were ordered.",
+    "The customer pays for shipping.",
+    "The order was cancelled."
+   ],
+   "a": 2,
+   "why": "สั่ง 2 กล่อง ไม่ถึง 3 → ไม่ได้ส่งฟรี"
+  },
+  {
+   "q": "\"The event has been postponed.\" means:",
+   "o": [
+    "It was cancelled.",
+    "It was a success.",
+    "It moved to a bigger room.",
+    "It will happen later."
+   ],
+   "a": 3,
+   "why": "postponed = เลื่อนออกไป (ยังจัดอยู่)"
+  }
+ ],
+ "notes": [
+  {
+   "h": "คำที่พลิกความหมาย วงไว้ทุกครั้ง",
+   "items": [
+    "except, unless, only if, apart from, instead of",
+    "may skip / do not need to (ไม่ต้องเข้า) · postponed (เลื่อนออกไป) · rescheduled (เปลี่ยนเวลา)"
+   ]
+  },
+  {
+   "h": "คู่ข้อความที่เจอบ่อย",
+   "items": [
+    "email + schedule → วัน เวลา ห้อง",
+    "ad + receipt / order form → ราคา ส่วนลด ค่าส่ง",
+    "notice + email reply → ใครทำอะไร เมื่อไร"
+   ]
+  }
+ ]
+}
