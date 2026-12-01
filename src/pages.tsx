@@ -175,7 +175,7 @@ export function Ready({ r }: { r: number | null }) {
 }
 
 export function DailyPage() {
-  return <div className="daily-page"><Back /><DailyQuestion /></div>;
+  return <div className="daily-page"><Back /><h1 className="sr">คำถามประจำวัน</h1><DailyQuestion /></div>;
 }
 
 /* ---------------- แผน 4 ปี ---------------- */
@@ -501,7 +501,8 @@ export function useTheme() {
     if (xmas) document.documentElement.dataset.season = 'christmas'; else delete document.documentElement.dataset.season;
     // only after saved settings load, or this write would replace them with defaults
     if (ready && xmas && s.xmasYear !== seasonYear()) setSettings({ musicTrack: 'xmas', xmasYear: seasonYear() });
-  }, [ready, xmas, s.xmasYear]);
+    if (ready && !xmas && s.musicTrack === 'xmas') setSettings({ musicTrack: 'calm' });
+  }, [ready, xmas, s.xmasYear, s.musicTrack]);
   useEffect(() => { playMusic(s.music ? s.musicTrack : null, s.musicVol); }, [s.music, s.musicTrack]);
   // a volume change alone must not restart the piece from bar 1
   useEffect(() => { setMusicVolume(s.musicVol); }, [s.musicVol]);

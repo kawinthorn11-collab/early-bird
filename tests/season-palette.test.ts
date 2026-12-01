@@ -8,7 +8,8 @@ const xmasDarkMedia = block(/:root\[data-season="christmas"\]:not\(\[data-theme=
 const xmasDark = block(/:root\[data-season="christmas"\]\[data-theme="dark"\] \{([^}]*)\}/);
 assert.deepEqual(xmasDarkMedia, xmasDark, 'both dark Christmas blocks carry the same tokens');
 const light = { ...baseLight, ...block(/:root\[data-season="christmas"\] \{([^}]*)\}/) };
-const dark = { ...baseLight, ...baseDark, ...xmasDark };
+const xmasLight = block(/:root\[data-season="christmas"\] \{([^}]*)\}/);
+const dark = { ...baseLight, ...baseDark, ...xmasLight, ...xmasDark };
 
 const lin = (c: number) => (c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 const rgb = (h: string) => [1, 3, 5].map((i) => lin(parseInt(h.slice(i, i + 2), 16)));
@@ -23,6 +24,9 @@ for (const [mode, t] of [['light', light], ['dark', dark]] as const) {
   for (const bg of ['paper', 'surface', 'sunk', 'snow']) for (const fg of ['ink', 'muted', 'blue', 'pink-ink', 'night']) need(fg, bg, 4.5);
   for (const bg of ['paper', 'surface']) need('pink', bg, 3);
   need('on-accent', 'blue', 4.5);
+  // talk/slang fill is cranberry in season, and its text colour is --on-accent
+  need('on-accent', 'pink-ink', 4.5);
+  for (const bg of ['paper', 'surface']) for (const fg of ['ok', 'no']) need(fg, bg, 4.5);
   for (const bg of ['pink', 'yellow']) need('#1c1a20', bg, 4.5);
   if (mode === 'light') for (const tk of ['night', 'pink-ink']) need('#ffffff', tk, 4.5);
   assert.ok(distance(t['pink-ink'], t.red) >= 14, `${mode}: talk and IELTS track colours stay apart`);

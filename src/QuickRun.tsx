@@ -103,6 +103,7 @@ export function QuickRun() {
   const seconds = ROUND_SECONDS[round.kind];
   return (
     <div className={`run ${out ? (out.ok ? 'is-right' : 'is-wrong') : ''}`}>
+      <h1 className="sr">ทำโจทย์ 2 นาที</h1>
       <div className="run-top">
         <button className="run-exit" onClick={() => go('/')} aria-label="ออกไปหน้าแรก">✕</button>
         <ol className="run-dots" aria-label={`ข้อ ${i + 1} จาก ${rounds.length}`}>

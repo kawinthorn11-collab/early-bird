@@ -1174,7 +1174,7 @@ a.button { text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) { .ep-photo, .ep-photo img, .ep-photo .tape { animation: none !important; } }
 /* learning-science helpers */
-.ep-focus-btn { position: absolute; left: 50%; top: calc(46% + 70px); transform: translateX(-50%); z-index: 3; min-height: 36px; padding: 4px 14px; border-color: #3a2d1c; background: var(--card, #fffdf6); font-size: 14px; }
+.ep-focus-btn { position: absolute; left: 50%; top: calc(46% + 70px); transform: translateX(-50%); z-index: 3; min-height: 36px; padding: 4px 14px; border-color: #3a2d1c; background: var(--surface); font-size: 14px; }
 .ep-focus { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 20px; text-align: center; background: rgb(233 220 192 / .96); color: #1c1a20; }
 .ep-focus .ghost { position: absolute; right: 12px; bottom: 10px; }
 .fbreath { width: min(26cqi, 200px); height: min(26cqi, 200px); border: 3px solid #1c1a20; border-radius: 50%; background: var(--tk); }
@@ -1313,21 +1313,22 @@ a.button { text-decoration: none; }
   --paper: #f6f2e9; --surface: #fdfbf6; --sunk: #ebe5d8;
   --blue: #13694a; --pink: #f04a5e; --pink-ink: #a8156e; --yellow: #f1b83f;
   --night: #2747d6; --snow: #d3dcd5;
+  --ok: #08743f; --no: #b8281e;
 }
 @media (prefers-color-scheme: dark) {
   :root[data-season="christmas"]:not([data-theme="light"]) {
     --paper: #121614; --surface: #1a1f1c; --sunk: #242a26; --line: #333a35; --line-strong: #58625b; --muted: #a9b1aa;
     --blue: #9cd8c4; --pink: #ff6b78; --pink-ink: #f5a0dc; --yellow: #f2bd45;
-    --night: #8d9dff; --snow: #363c38;
+    --night: #8d9dff; --snow: #363c38; --ok: #4bd69a; --no: #ff8a7d;
   }
 }
 :root[data-season="christmas"][data-theme="dark"] {
   --paper: #121614; --surface: #1a1f1c; --sunk: #242a26; --line: #333a35; --line-strong: #58625b; --muted: #a9b1aa;
   --blue: #9cd8c4; --pink: #ff6b78; --pink-ink: #f5a0dc; --yellow: #f2bd45;
-  --night: #8d9dff; --snow: #363c38;
+  --night: #8d9dff; --snow: #363c38; --ok: #4bd69a; --no: #ff8a7d;
 }
 :root[data-season="christmas"] .t-grammar { --tk: var(--night); }
-:root[data-season="christmas"] :is(.t-talk, .t-slang) { --tk: var(--pink-ink); }
+:root[data-season="christmas"] :is(.t-talk, .t-slang) { --tk: var(--pink-ink); --tk-on: var(--on-accent); }
 /* holly red is a large-type ink; small words that used it switch to cranberry to stay readable */
 :root[data-season="christmas"] .wk-mid em { color: var(--pink-ink); }
 
@@ -1362,5 +1363,7 @@ a.button { text-decoration: none; }
 /* notch centred under the 29px-wide toggle: 6px overhang + 14.5px half toggle - 2px border - 5px half notch */
 .xmas-hint::before { content: ""; position: absolute; top: -7px; right: 13.5px; width: 10px; height: 10px; border: solid var(--ink); border-width: 2px 0 0 2px; background: var(--surface); rotate: 45deg; }
 .xmas-hint button { min-height: 40px; padding: 4px 8px; border: 0; background: none; box-shadow: none; font-size: 15px; line-height: 1.3; text-align: left; }
-.xmas-hint-x { min-width: 40px; justify-content: center; color: var(--muted); font-size: 20px; }
+.xmas-hint .xmas-hint-x { min-width: 40px; justify-content: center; color: var(--muted); font-size: 22px; }
+/* the bulbs hang about 17px and Thai upper marks reach above the line, so phones need more room under the header */
+@media (max-width: 480px) { :root[data-season="christmas"] main.wrap { padding-top: 28px; } }
 @media (prefers-reduced-motion: reduce) { .snow { display: none; } .xmas-hint { animation: none; } }

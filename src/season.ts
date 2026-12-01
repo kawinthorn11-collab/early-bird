@@ -2,8 +2,8 @@ export type SeasonPref = 'auto' | 'on' | 'off';
 
 /** Bangkok calendar date as month (1-12) and day, so the season flips at local midnight. */
 function bkk(d: Date) {
-  const [m, day] = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Bangkok', month: 'numeric', day: 'numeric' }).format(d).split('/').map(Number);
-  return { m, day };
+  const [m, day, y] = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Bangkok', year: 'numeric', month: 'numeric', day: 'numeric' }).format(d).split('/').map(Number);
+  return { m, day, y };
 }
 
 /** Christmas look and music: on automatically from 1 December to 6 January. */
@@ -14,4 +14,4 @@ export function christmasOn(pref: SeasonPref, d = new Date()) {
 }
 
 /** The season's year, so the Christmas track is switched on once per season, not every visit. */
-export const seasonYear = (d = new Date()) => { const { m } = bkk(d); return d.getFullYear() - (m === 1 ? 1 : 0); };
+export const seasonYear = (d = new Date()) => { const { m, y } = bkk(d); return y - (m === 1 ? 1 : 0); };

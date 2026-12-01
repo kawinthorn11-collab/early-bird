@@ -9,4 +9,5 @@ assert.equal(christmasOn('off', new Date('2026-12-25T05:00:00Z')), false);
 assert.equal(christmasOn('on', new Date('2026-07-01T05:00:00Z')), true);
 assert.equal(seasonYear(new Date('2026-12-10T05:00:00Z')), 2026);
 assert.equal(seasonYear(new Date('2027-01-03T05:00:00Z')), 2026, 'early January belongs to the season that began in December');
+assert.equal(seasonYear(new Date('2026-12-31T20:00:00Z')), 2026, '1 Jan 03:00 Bangkok is still the 2026 season even on a device west of Bangkok');
 console.log('season tests passed');
