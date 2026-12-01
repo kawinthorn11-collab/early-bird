@@ -1,0 +1,364 @@
+{
+ "id": "I11",
+ "week": 18,
+ "level": "B2",
+ "track": "ielts",
+ "title_th": "IELTS Reading เชิงลึก: Matching Headings และ Sentence/Summary Completion",
+ "title_en": "IELTS Reading: matching headings and sentence/summary completion",
+ "goal_th": "skim หาใจความหลักของย่อหน้าได้แม้ไม่อยู่ประโยคแรก ไม่หลงหัวข้อที่หยิบคำรายละเอียดมาล่อ และทำข้อเติมประโยค/สรุปความโดยหาคำพ้องในคำถาม คัดลอกคำจากบทความแบบไม่เปลี่ยนรูป และตรงตามจำนวนคำ",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Main idea, not detail",
+   "sub": "Headings, sentence and summary completion",
+   "say": [
+    "Week eighteen. Matching headings again, now on an exam-style paragraph.",
+    "Then sentence and summary completion, where synonyms and word limits decide the score."
+   ],
+   "th": [
+    "สัปดาห์ที่สิบแปด matching headings อีกครั้ง คราวนี้กับย่อหน้าแบบข้อสอบ",
+    "แล้วต่อด้วยข้อเติมประโยคและสรุปความ ที่คำพ้องความหมายและจำนวนคำเป็นตัวตัดสินคะแนน"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Skim for the main idea",
+   "items": [
+    "Write a **3-word gist** next to each paragraph **before** you read the headings",
+    "Turn words (**however, yet, but recently**) often move the main idea to the **middle**",
+    "Numbers, names and examples **support** the idea. They are rarely the heading",
+    "A heading that **repeats a word** from the paragraph is often a trap"
+   ],
+   "say": [
+    "Write a three-word gist for each paragraph before you read the headings.",
+    "The main idea often comes after however. And a heading that repeats a paragraph word is usually bait."
+   ],
+   "th": [
+    "เขียนใจความสามคำของแต่ละย่อหน้า ก่อนอ่านรายการหัวข้อ",
+    "ใจความหลักมักมาหลัง however และหัวข้อที่ใช้คำซ้ำกับในย่อหน้า มักเป็นเหยื่อล่อ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Paragraph C",
+   "items": [
+    "For decades, city planners measured success by how quickly cars could move through the centre.",
+    "Wide roads and large car parks were seen as signs of a modern city.",
+    "Recently, **however**, several cities have begun to judge streets by a different standard: how many people choose to stay in them.",
+    "Benches, trees and wider pavements are now treated as investments rather than decoration."
+   ],
+   "say": [
+    "Paragraph C. Sentences one and two give the old view. Sentence three turns with however.",
+    "Gist: new street standard."
+   ],
+   "th": [
+    "ย่อหน้า C ประโยคหนึ่งและสองเล่ามุมมองเดิม ประโยคที่สามหักมุมด้วย however",
+    "ใจความ: new street standard"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Matching headings",
+   "q": "Choose the best heading for Paragraph C.",
+   "o": [
+    "The high cost of building car parks",
+    "A new way to judge a successful street",
+    "Why drivers prefer wide roads",
+    "Planting more trees in city centres"
+   ],
+   "a": 1,
+   "why": "car parks, wide roads, trees เป็นแค่รายละเอียดที่ยกคำมาจากย่อหน้า · ใจความหลักอยู่หลัง however: เมืองเปลี่ยนเกณฑ์วัดว่าถนนที่ดีคืออะไร",
+   "say": [
+    "Car parks, wide roads, trees: three headings grab one detail word each. That's the trap.",
+    "After however, streets are judged differently. Answer: a new way to judge a successful street."
+   ],
+   "th": [
+    "car parks, wide roads, trees สามหัวข้อต่างหยิบคำรายละเอียดมาคนละคำ นั่นคือกับดัก",
+    "หลัง however ถนนถูกวัดด้วยเกณฑ์ใหม่ คำตอบคือ a new way to judge a successful street"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Sentence vs summary completion",
+   "a": {
+    "title": "Sentence completion",
+    "items": [
+     "Words come **from the passage**",
+     "Answers follow **text order**",
+     "The finished sentence must be **grammatical**"
+    ]
+   },
+   "b": {
+    "title": "Summary completion",
+    "items": [
+     "**With a word box:** options are often **synonyms**, not text words",
+     "**Without a box:** copy words from the passage",
+     "The summary may cover **one section** only: find it first"
+    ]
+   },
+   "say": [
+    "Sentence completion: words from the passage, in text order, and the sentence must stay grammatical.",
+    "Summary completion with a word box often uses synonyms. Without a box, copy from the passage."
+   ],
+   "th": [
+    "เติมประโยค คำมาจากบทความ เรียงตามลำดับ และประโยคต้องถูกไวยากรณ์",
+    "สรุปความแบบมีกล่องคำมักใช้คำพ้อง ถ้าไม่มีกล่อง ให้คัดลอกจากบทความ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Synonyms in the question",
+   "a": {
+    "title": "Question says",
+    "items": [
+     "in the past",
+     "considered proof of progress",
+     "remain in a place",
+     "money well spent"
+    ]
+   },
+   "b": {
+    "title": "Passage says",
+    "items": [
+     "for decades",
+     "seen as signs of a modern city",
+     "choose to stay",
+     "investments"
+    ]
+   },
+   "say": [
+    "Questions rarely use passage words. In the past means for decades. Remain means choose to stay.",
+    "So scan for meaning, not for the same word."
+   ],
+   "th": [
+    "คำถามแทบไม่ใช้คำเดียวกับบทความ in the past คือ for decades และ remain คือ choose to stay",
+    "จึงต้อง scan หาความหมาย ไม่ใช่หาคำเดิม"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Word limits: reading rules",
+   "rows": [
+    [
+     "ONE WORD ONLY",
+     "investments ✓ · the investments ✗"
+    ],
+    [
+     "NO MORE THAN TWO WORDS",
+     "wider pavements ✓ · much wider pavements ✗"
+    ],
+    [
+     "AND/OR A NUMBER",
+     "a number can be added: 30 minutes ✓"
+    ],
+    [
+     "word form",
+     "copy it exactly: investments ✓ · invest ✗"
+    ]
+   ],
+   "say": [
+    "Reading adds one rule: copy the word from the passage, and don't change its form.",
+    "If the text says investments, invest is wrong. Articles count, so the investments is two words."
+   ],
+   "th": [
+    "ข้อสอบอ่านมีกฎเพิ่มหนึ่งข้อ คัดลอกคำจากบทความ และห้ามเปลี่ยนรูปคำ",
+    "ถ้าบทความเขียน investments การเขียน invest ถือว่าผิด คำนำหน้านามก็นับ the investments จึงเป็นสองคำ"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Summary completion",
+   "q": "Complete the summary with ONE WORD ONLY from Paragraph C. \"Today, some cities regard seating and greenery as ___, not simply as ornaments.\"",
+   "o": [
+    "decoration",
+    "investments",
+    "an investment",
+    "pavements"
+   ],
+   "a": 1,
+   "why": "seating and greenery = benches, trees · not simply as ornaments = rather than decoration → investments · decoration คือคำที่ถูกปฏิเสธ · an investment เกินหนึ่งคำและเปลี่ยนรูป",
+   "say": [
+    "Seating and greenery are benches and trees. Not ornaments means not decoration, so decoration is the trap.",
+    "One word, copied exactly: investments. An investment is two words."
+   ],
+   "th": [
+    "seating and greenery คือ benches and trees และ not ornaments คือ not decoration ดังนั้น decoration คือกับดัก",
+    "หนึ่งคำ คัดลอกตรงตามบทความ investments ส่วน an investment เป็นสองคำ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Completion routine: find the **synonym** in the question → scan for its **partner** in the text → **copy** the word exactly → read the full sentence back: grammar and word limit both OK? Headings: write your **3-word gist** first.",
+   "say": [
+    "Routine: find the synonym in the question, scan for its partner, and copy the word exactly.",
+    "Then read the sentence back. Broken grammar or too many words means it's wrong."
+   ],
+   "th": [
+    "ขั้นตอน หาคำพ้องในคำถาม scan หาคู่ของมัน แล้วคัดลอกคำให้ตรงเป๊ะ",
+    "แล้วอ่านประโยคอีกรอบ ไวยากรณ์พังหรือคำเกิน แปลว่าผิด"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Before reading the list of headings, you should:",
+   "o": [
+    "write a short gist for each paragraph",
+    "read every heading twice",
+    "count the paragraphs",
+    "underline every number"
+   ],
+   "a": 0,
+   "why": "เขียนใจความสั้น ๆ ของแต่ละย่อหน้าก่อน หัวข้อจะได้ไม่ชักจูงเรา"
+  },
+  {
+   "q": "In a paragraph, the main idea often comes right after:",
+   "o": [
+    "a date or a number",
+    "a word like however",
+    "a person's full name",
+    "the very first comma"
+   ],
+   "a": 1,
+   "why": "คำหักมุม (however, yet) มักพาใจความหลักตามมา"
+  },
+  {
+   "q": "A heading repeats the words \"car parks\" from a paragraph about changing city priorities. It is probably:",
+   "o": [
+    "the correct heading",
+    "the main idea",
+    "a summary of the text",
+    "a detail trap"
+   ],
+   "a": 3,
+   "why": "หัวข้อที่หยิบคำรายละเอียดมาซ้ำ มักเป็นตัวหลอก"
+  },
+  {
+   "q": "Sentence completion answers usually appear:",
+   "o": [
+    "in random order",
+    "only in the last paragraph",
+    "in the same order as the text",
+    "in the title"
+   ],
+   "a": 2,
+   "why": "ข้อเติมประโยคเรียงตามลำดับในบทความ"
+  },
+  {
+   "q": "Text: \"The museum attracted visitors from overseas.\" Complete with ONE WORD from the text: \"The museum drew ___ tourists.\"",
+   "o": [
+    "foreign",
+    "international",
+    "many",
+    "overseas"
+   ],
+   "a": 3,
+   "why": "ต้องใช้คำจากบทความ → overseas (foreign / international เป็นคำพ้องที่ไม่มีในบทความ)"
+  },
+  {
+   "q": "ONE WORD AND/OR A NUMBER. Which answer follows the rule?",
+   "o": [
+    "about 30 minutes",
+    "30 minutes",
+    "thirty long minutes",
+    "half an hour"
+   ],
+   "a": 1,
+   "why": "หนึ่งคำ + ตัวเลข = 30 minutes · ข้ออื่นมีคำเกิน"
+  },
+  {
+   "q": "In summary completion WITH a word box, the options are often:",
+   "o": [
+    "copied word for word from the text",
+    "all numbers",
+    "synonyms of words in the text",
+    "in alphabetical order"
+   ],
+   "a": 2,
+   "why": "กล่องคำมักใช้คำพ้องของคำในบทความ ไม่ใช่คำเดิม"
+  },
+  {
+   "q": "\"For decades\" in a text could match which phrase in a question?",
+   "o": [
+    "for a short time",
+    "recently",
+    "in the future",
+    "for many years"
+   ],
+   "a": 3,
+   "why": "for decades = หลายสิบปี = for many years"
+  },
+  {
+   "q": "Text: \"Recently, however, several cities have begun to…\" This sentence most likely:",
+   "o": [
+    "introduces the main idea",
+    "gives an example",
+    "repeats the first sentence",
+    "lists numbers"
+   ],
+   "a": 0,
+   "why": "however + ประโยคใหม่ = จุดหักมุม มักเป็นใจความหลัก"
+  },
+  {
+   "q": "Your answer makes the sentence ungrammatical. What should you do?",
+   "o": [
+    "leave it, meaning matters more",
+    "check the word form and the gap again",
+    "add an extra word to fix it",
+    "write two possible answers"
+   ],
+   "a": 1,
+   "why": "ประโยคที่เติมต้องถูกไวยากรณ์ → กลับไปเช็กรูปคำและช่องว่าง"
+  },
+  {
+   "q": "In matching headings, the list usually has:",
+   "o": [
+    "fewer headings than paragraphs",
+    "exactly one heading per paragraph",
+    "more headings than paragraphs",
+    "no extra headings at all"
+   ],
+   "a": 2,
+   "why": "หัวข้อมักมีมากกว่าย่อหน้า มีตัวเกินไว้หลอก"
+  },
+  {
+   "q": "The summary covers only Paragraph C. Where should you look for the answers?",
+   "o": [
+    "Paragraph C",
+    "the whole passage",
+    "the title",
+    "the last paragraph"
+   ],
+   "a": 0,
+   "why": "หาส่วนที่สรุปพูดถึงก่อน แล้วหาคำตอบในส่วนนั้น"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ขั้นตอน Matching Headings",
+   "items": [
+    "skim → เขียนใจความ 3 คำ → ค่อยอ่านรายการหัวข้อ",
+    "ระวังคำหักมุม however / yet / but recently ใจความหลักมักตามมา",
+    "หัวข้อที่ใช้คำซ้ำกับรายละเอียดในย่อหน้า มักเป็นตัวหลอก",
+    "หัวข้อมักมีมากกว่าย่อหน้า ใช้แล้วขีดฆ่าทิ้ง"
+   ]
+  },
+  {
+   "h": "กฎข้อเติมคำ (Reading)",
+   "items": [
+    "คำต้องมาจากบทความ และห้ามเปลี่ยนรูป",
+    "a / an / the นับเป็นคำ",
+    "AND/OR A NUMBER = เพิ่มตัวเลขได้",
+    "อ่านประโยคที่เติมแล้วทั้งประโยค ต้องถูกไวยากรณ์"
+   ]
+  },
+  {
+   "h": "คำพ้องที่เจอบ่อย",
+   "items": [
+    "for decades ↔ for many years · recently ↔ in recent years",
+    "begin ↔ start · remain ↔ stay · regard as ↔ see as / treat as",
+    "cost ↔ expense · benefit ↔ advantage"
+   ]
+  }
+ ]
+}

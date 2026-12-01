@@ -1,0 +1,427 @@
+{
+ "id": "T10",
+ "week": 18,
+ "level": "B2",
+ "track": "talk",
+ "title_th": "พรีเซนต์งานวิชาการสั้น ๆ และรับมือช่วงถาม-ตอบ",
+ "title_en": "Short academic presentations and handling Q&A",
+ "goal_th": "เปิดการนำเสนอแบบวิชาการ (hook, จุดประสงค์, โครงเรื่อง) ใช้คำบอกทางระหว่างพูด ซื้อเวลาและทวนคำถามอย่างมืออาชีพ และตอบคำถามที่ไม่รู้คำตอบอย่างสุภาพโดยไม่เดาตัวเลข",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Any questions?",
+   "sub": "Present, signpost and survive the Q&A",
+   "say": [
+    "Week eighteen. Week eleven gave you a simple presentation frame. University seminars expect more.",
+    "Today: an academic opening, signposts, and the scary part, questions you can't answer."
+   ],
+   "th": [
+    "สัปดาห์ที่สิบแปด สัปดาห์ที่สิบเอ็ดเราได้โครงพรีเซนต์แบบง่ายไปแล้ว แต่สัมมนาในมหาวิทยาลัยคาดหวังมากกว่านั้น",
+    "วันนี้ การเปิดแบบวิชาการ คำบอกทาง และส่วนที่น่ากลัว คำถามที่เราตอบไม่ได้"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "An academic opening",
+   "rows": [
+    [
+     "hook",
+     "How many times did you check your phone in the last lecture?"
+    ],
+    [
+     "purpose",
+     "The aim of this talk is to … · In this talk, I'll argue that …"
+    ],
+    [
+     "roadmap",
+     "I've divided my talk into three parts."
+    ],
+    [
+     "questions",
+     "I'll be happy to take questions at the end."
+    ]
+   ],
+   "say": [
+    "Open with a hook, a question that makes people think. Then the purpose: the aim of this talk is to.",
+    "Then a roadmap: I've divided my talk into three parts. And say you'll take questions at the end."
+   ],
+   "th": [
+    "เปิดด้วย hook คำถามที่ทำให้คนคิด แล้วบอกจุดประสงค์ the aim of this talk is to",
+    "แล้วให้แผนที่ I've divided my talk into three parts และบอกว่าจะรับคำถามตอนท้าย"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Signposts in the middle",
+   "rows": [
+    [
+     "next part",
+     "Moving on to … · This brings me to my second point."
+    ],
+    [
+     "look back",
+     "As I mentioned earlier, …"
+    ],
+    [
+     "later",
+     "I'll come back to that in a moment."
+    ],
+    [
+     "the slide",
+     "What's interesting here is …"
+    ],
+    [
+     "end",
+     "To sum up, … · So, the key message is …"
+    ]
+   ],
+   "say": [
+    "Beyond moving on to, try this brings me to my second point, and as I mentioned earlier.",
+    "Interrupted? I'll come back to that in a moment. End with to sum up and one key message."
+   ],
+   "th": [
+    "นอกจาก moving on to ลองใช้ this brings me to my second point และ as I mentioned earlier",
+    "โดนถามแทรกเหรอ I'll come back to that in a moment แล้วปิดด้วย to sum up กับข้อความสำคัญข้อเดียว"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "Q&A after a class project",
+   "cast": [
+    {
+     "name": "Ben",
+     "v": "will"
+    },
+    {
+     "name": "Dr. Hall",
+     "v": "brian"
+    },
+    {
+     "name": "Max",
+     "v": "chris"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "To sum up, short breaks every twenty-five minutes seemed to help our group stay focused. Thank you. I'm happy to take any questions.",
+     "สรุปคือ การพักสั้น ๆ ทุกยี่สิบห้านาทีดูเหมือนจะช่วยให้กลุ่มเรามีสมาธิ ขอบคุณครับ ยินดีรับคำถามครับ"
+    ],
+    [
+     2,
+     "Thanks, Ben. Did you find any difference between morning and evening study?",
+     "ขอบคุณครับเบน เจอความแตกต่างระหว่างอ่านหนังสือตอนเช้ากับตอนเย็นไหม"
+    ],
+    [
+     0,
+     "That's a really interesting question. We didn't compare times of day, so I'm afraid I can't say. It would make a great follow-up study, though.",
+     "คำถามน่าสนใจมากครับ เราไม่ได้เทียบช่วงเวลา เลยตอบไม่ได้ครับ แต่น่าจะเป็นงานศึกษาต่อยอดที่ดีมาก"
+    ],
+    [
+     1,
+     "How many students took part, and how did you measure focus?",
+     "มีนักศึกษาเข้าร่วมกี่คน และวัดสมาธิอย่างไร"
+    ],
+    [
+     0,
+     "Let me take those one at a time. Twelve students took part. As for focus, we used a short memory quiz after each session.",
+     "ขอตอบทีละข้อครับ มีนักศึกษาสิบสองคน ส่วนสมาธิ เราใช้แบบทดสอบความจำสั้น ๆ หลังแต่ละรอบ"
+    ],
+    [
+     1,
+     "Twelve is quite a small sample, isn't it?",
+     "สิบสองคนถือว่ากลุ่มตัวอย่างเล็กไปหน่อยไหม"
+    ],
+    [
+     0,
+     "That's a fair point. With only twelve people, the results aren't conclusive. A larger study would be the next step.",
+     "ประเด็นดีครับ แค่สิบสองคน ผลยังสรุปไม่ได้ ขั้นต่อไปคือการศึกษาที่ใหญ่ขึ้น"
+    ]
+   ],
+   "say": [
+    "Ben ends a talk on study breaks. Listen to how he handles three tricky questions."
+   ],
+   "th": [
+    "เบนจบการนำเสนอเรื่องการพักระหว่างอ่านหนังสือ ฟังว่าเขารับมือคำถามยากสามข้ออย่างไร"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Buying time and clarifying",
+   "rows": [
+    [
+     "thank",
+     "Thanks for asking. · That's a really interesting question."
+    ],
+    [
+     "check",
+     "Just to make sure I understand, are you asking whether …?"
+    ],
+    [
+     "split",
+     "Let me take those one at a time."
+    ],
+    [
+     "pause",
+     "Let me think about that for a second."
+    ]
+   ],
+   "say": [
+    "Buying time is fine if it sounds planned. Thank them, then check: just to make sure I understand, are you asking about cost?",
+    "Two questions at once? Let me take those one at a time."
+   ],
+   "th": [
+    "ซื้อเวลาได้ถ้าฟังดูมีแผน ขอบคุณผู้ถาม แล้วเช็ก just to make sure I understand, are you asking about cost?",
+    "ถามมาสองข้อพร้อมกันเหรอ let me take those one at a time"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "When you don't know",
+   "a": {
+    "title": "Avoid",
+    "items": [
+     "I don't know. (then silence)",
+     "Guessing a number",
+     "That's not important."
+    ]
+   },
+   "b": {
+    "title": "Say",
+    "items": [
+     "I'm afraid I don't have that figure **to hand**.",
+     "That's **beyond the scope** of this study, but…",
+     "I'd be happy to **look into it** and get back to you."
+    ]
+   },
+   "say": [
+    "Never guess a number. One wrong figure, and people doubt your whole talk.",
+    "Say: I'm afraid I don't have that figure to hand. Then offer to look into it and get back to them."
+   ],
+   "th": [
+    "ห้ามเดาตัวเลข ตัวเลขผิดตัวเดียว คนจะสงสัยการนำเสนอทั้งหมด",
+    "ให้พูดว่า I'm afraid I don't have that figure to hand แล้วเสนอว่าจะไปหาข้อมูลและติดต่อกลับ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Answers that keep you calm",
+   "v": "george",
+   "items": [
+    [
+     "**Just to make sure I understand**, are you asking about the cost or the time?",
+     "ทวนคำถามให้ชัด"
+    ],
+    [
+     "**I'm afraid I don't have** the exact figure **to hand**, but I can email it to you later.",
+     "ไม่รู้ตัวเลข + เสนอทางต่อ"
+    ],
+    [
+     "That's slightly **beyond the scope** of this talk, but it's a great question for future research.",
+     "นอกขอบเขต แต่ยังสุภาพ"
+    ],
+    [
+     "**That's a fair point.** Our sample was small, so the results aren't conclusive.",
+     "ยอมรับข้อจำกัดของงาน"
+    ],
+    [
+     "**Does that answer your question?**",
+     "เช็กว่าผู้ถามได้คำตอบที่ต้องการ"
+    ]
+   ],
+   "say": [
+    "Five lines for question time. Repeat them until they're automatic, even when you're nervous."
+   ],
+   "th": [
+    "ห้าประโยคสำหรับช่วงถาม-ตอบ พูดตามจนพูดได้อัตโนมัติ แม้ตอนตื่นเต้น"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Best reply",
+   "q": "A lecturer asks, \"What percentage of first-year students skip breakfast?\" You don't know. Best reply?",
+   "o": [
+    "I don't know. Next question, please.",
+    "I'm afraid I don't have that figure to hand, but I can find out.",
+    "Probably about sixty percent, I think.",
+    "Why does that matter for my topic?"
+   ],
+   "a": 1,
+   "why": "ยอมรับอย่างสุภาพ + เสนอขั้นต่อไป · ข้อ 1 ตัดบท · ข้อ 3 เดาตัวเลข · ข้อ 4 ฟังดูตั้งแง่",
+   "say": [
+    "Option one shuts the conversation down. Option three invents a number. Option four sounds defensive.",
+    "The best reply admits it politely and offers a next step."
+   ],
+   "th": [
+    "ตัวเลือกแรกตัดบทสนทนา ตัวเลือกที่สามแต่งตัวเลขขึ้นมา ตัวเลือกที่สี่ฟังดูตั้งแง่",
+    "คำตอบที่ดีที่สุดยอมรับอย่างสุภาพ แล้วเสนอขั้นต่อไป"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Q&A routine: **thank** → **check** the question if unclear → **answer** in 2–3 sentences → **close**: Does that answer your question? Don't know? **Admit it + offer a next step**, never a guess.",
+   "say": [
+    "Your routine: thank, check if unclear, answer in two or three sentences, then ask: does that answer your question?",
+    "Don't know? Admit it, and offer a next step. A calm I'm not sure beats a wild guess."
+   ],
+   "th": [
+    "ขั้นตอน ขอบคุณ ถ้าไม่ชัดให้เช็กคำถาม ตอบสองถึงสามประโยค แล้วถามว่า does that answer your question?",
+    "ไม่รู้เหรอ ยอมรับ แล้วเสนอขั้นต่อไป การบอกว่าไม่แน่ใจอย่างใจเย็น ดีกว่าการเดามั่ว ๆ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which line states the purpose of a talk?",
+   "o": [
+    "Does that answer your question?",
+    "The aim of this talk is to…",
+    "Thank you all for listening.",
+    "Let me take those one at a time."
+   ],
+   "a": 1,
+   "why": "The aim of this talk is to… = บอกจุดประสงค์"
+  },
+  {
+   "q": "\"I've ___ my talk into three parts.\"",
+   "o": [
+    "made",
+    "shared",
+    "divided",
+    "spent"
+   ],
+   "a": 2,
+   "why": "divide something into parts = แบ่งเป็นส่วน"
+  },
+  {
+   "q": "\"This ___ me to my second point.\"",
+   "o": [
+    "puts",
+    "makes",
+    "explains",
+    "brings"
+   ],
+   "a": 3,
+   "why": "This brings me to… = มาถึงประเด็นถัดไป"
+  },
+  {
+   "q": "Someone asks two questions at once. Best start:",
+   "o": [
+    "Let me take those one at a time.",
+    "Sorry, I can only answer one of them.",
+    "I'll answer the easy one.",
+    "Two questions? No."
+   ],
+   "a": 0,
+   "why": "ตอบทีละข้อ ได้ทั้งโครงสร้างและเวลาคิด"
+  },
+  {
+   "q": "\"I'm afraid I don't have that figure to ___.\"",
+   "o": [
+    "hand",
+    "head",
+    "remember",
+    "mind"
+   ],
+   "a": 0,
+   "why": "to hand = มีอยู่ตรงนี้ หยิบได้ทันที"
+  },
+  {
+   "q": "\"That's beyond the ___ of this study.\"",
+   "o": [
+    "distance",
+    "range",
+    "limit",
+    "scope"
+   ],
+   "a": 3,
+   "why": "beyond the scope of = อยู่นอกขอบเขตของ"
+  },
+  {
+   "q": "You don't understand a question. Best response:",
+   "o": [
+    "Sorry, what? Say it again, louder.",
+    "Just to make sure I understand, are you asking about cost?",
+    "I don't think that's related to my topic.",
+    "Can we move on to the next question?"
+   ],
+   "a": 1,
+   "why": "ทวนคำถามอย่างสุภาพเพื่อเช็กความเข้าใจ"
+  },
+  {
+   "q": "Which reply is WORST when you don't know the answer?",
+   "o": [
+    "I'd be happy to look into it.",
+    "I'm not sure, but I can check.",
+    "It's about seventy percent, I guess.",
+    "That's beyond the scope of this talk."
+   ],
+   "a": 2,
+   "why": "เดาตัวเลขในงานวิชาการทำให้คนเลิกเชื่อถือ"
+  },
+  {
+   "q": "\"I'll come back to that in a moment\" is useful when:",
+   "o": [
+    "you want to finish your talk early",
+    "a question is about a later point",
+    "you have forgotten your notes",
+    "your slides will not open"
+   ],
+   "a": 1,
+   "why": "มีคนถามเรื่องที่เราจะพูดถึงทีหลังอยู่แล้ว"
+  },
+  {
+   "q": "\"With only twelve people, the results aren't ___.\"",
+   "o": [
+    "concluded",
+    "conclude",
+    "conclusive",
+    "conclusively"
+   ],
+   "a": 2,
+   "why": "aren't + adjective → conclusive (สรุปได้แน่ชัด)"
+  },
+  {
+   "q": "Best way to close your answer:",
+   "o": [
+    "So yeah. That's it.",
+    "Any more questions or not?",
+    "Is it clear for you?",
+    "Does that answer your question?"
+   ],
+   "a": 3,
+   "why": "Does that answer your question? = เช็กอย่างสุภาพว่าผู้ถามได้คำตอบ"
+  },
+  {
+   "q": "A good hook at the start of a talk is:",
+   "o": [
+    "a question that makes people think",
+    "a long list of every source you used",
+    "an apology for being so nervous",
+    "reading the title slide aloud"
+   ],
+   "a": 0,
+   "why": "hook = สิ่งที่ดึงความสนใจ เช่น คำถามชวนคิด"
+  }
+ ],
+ "notes": [
+  {
+   "h": "เปิดการนำเสนอแบบวิชาการ",
+   "items": [
+    "Hook: คำถามชวนคิด / ข้อเท็จจริงที่น่าสนใจ / เรื่องสั้น ๆ",
+    "The aim of this talk is to… · In this talk, I'll argue that…",
+    "I've divided my talk into three parts. · I'll take questions at the end."
+   ]
+  },
+  {
+   "h": "ช่วงถาม-ตอบ",
+   "items": [
+    "ขอบคุณ: Thanks for asking. · That's a really interesting question.",
+    "ทวน: Just to make sure I understand, are you asking…?",
+    "ไม่รู้: I'm afraid I don't have that figure to hand. · That's beyond the scope of this study.",
+    "เสนอทางต่อ: I'd be happy to look into it and get back to you.",
+    "ปิด: Does that answer your question?"
+   ]
+  }
+ ]
+}

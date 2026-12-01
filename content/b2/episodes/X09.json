@@ -1,0 +1,393 @@
+{
+ "id": "X09",
+ "week": 18,
+ "level": "B2",
+ "track": "toeic",
+ "title_th": "TOEIC Part 3–4 เชิงลึก: ข้อกราฟิก และข้อถามเจตนาผู้พูด",
+ "title_en": "TOEIC Parts 3–4: graphic and speaker-intention questions",
+ "goal_th": "อ่านคำถามล่วงหน้าแบบรู้ว่าต้องตามเสียงใครและฟังอะไร ทำข้อกราฟิกโดยฟังข้อมูลจากคอลัมน์ที่ไม่อยู่ในตัวเลือก และตอบข้อ What does the man mean when he says… จากประโยคก่อนหน้าและปฏิกิริยาหลังจากนั้น ไม่แปลตามตัวอักษร",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Look at the graphic",
+   "sub": "The two question types that steal points",
+   "say": [
+    "Week eighteen. Parts three and four again, but deeper: the two question types that feel hardest.",
+    "Graphic questions, and intention questions, where the words don't mean what they say."
+   ],
+   "th": [
+    "สัปดาห์ที่สิบแปด Part 3 และ 4 อีกครั้ง แต่ลึกขึ้น กับคำถามสองแบบที่หลายคนรู้สึกว่ายากที่สุด",
+    "ข้อกราฟิก และข้อถามเจตนา ที่คำพูดไม่ได้หมายความตามตัวอักษร"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Preview: what to mark",
+   "items": [
+    "**Who?** the man, the woman, or a job (the clerk, the manager)",
+    "**Short options** (times, prices): read them · **long options:** read only the question",
+    "**Look at the graphic** = a graphic question: check the columns",
+    "**A quoted line** = an intention question: say it in your head"
+   ],
+   "say": [
+    "Preview with a purpose. Who is the question about? The man, the woman, or a job like the clerk? Follow that voice.",
+    "Short options, read them. Long ones, read only the question. Look at the graphic, or a quoted line, tells you the type."
+   ],
+   "th": [
+    "อ่านล่วงหน้าแบบมีเป้าหมาย คำถามถามถึงใคร ผู้ชาย ผู้หญิง หรืออาชีพอย่าง the clerk แล้วตามเสียงนั้น",
+    "ตัวเลือกสั้น อ่านเลย ตัวเลือกยาว อ่านแค่คำถาม คำว่า look at the graphic หรือประโยคในเครื่องหมายคำพูด บอกชนิดคำถาม"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "How to answer them",
+   "a": {
+    "title": "Graphic question",
+    "items": [
+     "The options show **one column** (fees)",
+     "The audio says the **other column** (a day, a size, a name)",
+     "Find that row, **slide across** → answer"
+    ]
+   },
+   "b": {
+    "title": "Intention question",
+    "items": [
+     "Find the **quoted line** before the audio",
+     "Listen to the line **before** it and the **reaction** after it",
+     "Options that take the words **literally** are traps"
+    ]
+   },
+   "say": [
+    "Graphic rule: if the options are fees, nobody says a fee. They say the other column. Find that row, then slide across.",
+    "Intention rule: don't translate word by word. Use the line before and the reaction after."
+   ],
+   "th": [
+    "กฎข้อกราฟิก ถ้าตัวเลือกเป็นค่าบริการ จะไม่มีใครพูดค่าบริการ เขาพูดอีกคอลัมน์ หาแถวนั้นแล้วเลื่อนข้ามไป",
+    "กฎข้อเจตนา อย่าแปลทีละคำ ใช้ประโยคก่อนหน้าและปฏิกิริยาหลังจากนั้น"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Graphic: Brightline Print rush options",
+   "rows": [
+    [
+     "Standard",
+     "ready in 5 days · no extra fee"
+    ],
+    [
+     "Fast",
+     "ready in 3 days · $10 extra"
+    ],
+    [
+     "Express",
+     "ready next day · $25 extra"
+    ],
+    [
+     "Same day",
+     "ready by 6 p.m. · $40 extra"
+    ]
+   ],
+   "say": [
+    "The graphic: rush printing options. Speed in one column, the extra fee in the other.",
+    "The question asks about the fee, so put your finger on the speed column."
+   ],
+   "th": [
+    "กราฟิก: ตัวเลือกพิมพ์ด่วน ความเร็วอยู่คอลัมน์หนึ่ง ค่าบริการเพิ่มอยู่อีกคอลัมน์",
+    "คำถามถามค่าบริการ จึงเอานิ้วไว้ที่คอลัมน์ความเร็ว"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "Part 3: at a print shop",
+   "cast": [
+    {
+     "name": "Customer",
+     "v": "chris"
+    },
+    {
+     "name": "Clerk",
+     "v": "eric"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Hi, I need two hundred brochures for a trade fair. How quickly can you print them?",
+     "สวัสดีครับ ผมต้องการโบรชัวร์สองร้อยแผ่นสำหรับงานแสดงสินค้า พิมพ์ได้เร็วแค่ไหน"
+    ],
+    [
+     1,
+     "Our standard service takes five days. When's the fair?",
+     "บริการปกติใช้ห้าวันครับ งานวันไหนครับ"
+    ],
+    [
+     0,
+     "It opens on Friday, and today's Monday. I was hoping three days would do.",
+     "เปิดวันศุกร์ วันนี้วันจันทร์ ผมกะว่าสามวันน่าจะทัน"
+    ],
+    [
+     1,
+     "Three days would be Thursday afternoon. That's cutting it close.",
+     "สามวันคือบ่ายวันพฤหัส แบบนั้นเฉียดฉิวนะครับ"
+    ],
+    [
+     0,
+     "Good point. I'd rather have them tomorrow, then. Is that possible?",
+     "จริงด้วย งั้นขอเป็นพรุ่งนี้ดีกว่า ได้ไหมครับ"
+    ],
+    [
+     1,
+     "Sure. I'll just need your final file before five o'clock today.",
+     "ได้ครับ แค่ขอไฟล์ฉบับสุดท้ายก่อนห้าโมงเย็นวันนี้"
+    ]
+   ],
+   "say": [
+    "Two men, so follow the jobs: the customer and the clerk."
+   ],
+   "th": [
+    "ผู้ชายสองคน จึงตามจากบทบาท ลูกค้ากับพนักงาน"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Graphic question",
+   "q": "Look at the graphic. How much extra will the customer pay?",
+   "o": [
+    "No extra fee",
+    "$10",
+    "$25",
+    "$40"
+   ],
+   "a": 2,
+   "why": "ตัวเลือกเป็นค่าบริการ → ฟังคอลัมน์เวลา: ตอนแรกคิดสามวัน ($10 = ตัวหลอก) แล้วเปลี่ยนเป็น tomorrow = next day → $25",
+   "say": [
+    "Nobody said a price. Three days, ten dollars, was the first idea, and the trap. He changed his mind.",
+    "Tomorrow means next day, the express row. Slide across: twenty-five dollars."
+   ],
+   "th": [
+    "ไม่มีใครพูดราคาเลย สามวัน สิบดอลลาร์ คือไอเดียแรกและเป็นตัวหลอก เพราะเขาเปลี่ยนใจ",
+    "tomorrow คือ next day แถว Express เลื่อนข้ามไป ยี่สิบห้าดอลลาร์"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Intention question",
+   "q": "What does the clerk mean when he says, \"That's cutting it close\"?",
+   "o": [
+    "The shop closes early on Thursdays.",
+    "Three days may not leave enough time.",
+    "The brochures should be cut smaller.",
+    "The standard service is cheaper."
+   ],
+   "a": 1,
+   "why": "ประโยคก่อนหน้า: สามวัน = บ่ายวันพฤหัส ส่วนงานเปิดวันศุกร์ · ปฏิกิริยาหลัง: ลูกค้าเปลี่ยนเป็นพรุ่งนี้ → เวลาเหลือน้อยเกินไป ส่วน closes / cut คือกับดักแปลตามตัวอักษร",
+   "say": [
+    "Closes and cut play with the literal words. The line before says Thursday afternoon, with the fair on Friday.",
+    "The reaction after: I'd rather have them tomorrow. So three days may not leave enough time."
+   ],
+   "th": [
+    "closes กับ cut เล่นกับคำตามตัวอักษร ประโยคก่อนหน้าบอกบ่ายวันพฤหัส ทั้งที่งานเปิดวันศุกร์",
+    "ปฏิกิริยาหลังจากนั้น I'd rather have them tomorrow แปลว่าสามวันอาจไม่พอ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Lines with a hidden meaning",
+   "v": "george",
+   "items": [
+    [
+     "I wouldn't count on it.",
+     "คงไม่เกิดขึ้นหรอก อย่าหวังมาก"
+    ],
+    [
+     "It's not my call.",
+     "ฉันไม่ใช่คนตัดสินใจเรื่องนี้"
+    ],
+    [
+     "I've got my hands full right now.",
+     "ตอนนี้ยุ่งมาก ช่วยไม่ไหว"
+    ],
+    [
+     "That's a first.",
+     "ไม่เคยเกิดขึ้นมาก่อนเลย"
+    ],
+    [
+     "Tell me about it.",
+     "ใช่เลย ฉันก็เจอแบบนั้น (เห็นด้วยเต็มที่)"
+    ]
+   ],
+   "say": [
+    "Five lines that often hide an intention. Learn the real meaning, not the words."
+   ],
+   "th": [
+    "ห้าประโยคที่มักซ่อนเจตนา จำความหมายจริง ไม่ใช่ความหมายตามคำ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Graphic drill: cover the options column, listen for the **other column**, and slide across the row in under 2 seconds. Intention drill: keep a list of lines (cutting it close, not my call) with the **real meaning** and a line that could come **before** it.",
+   "say": [
+    "Graphic drill: cover the options, hear the other column, and slide across in two seconds.",
+    "Intention drill: list lines like cutting it close, with their real meaning."
+   ],
+   "th": [
+    "แบบฝึกกราฟิก ปิดตัวเลือก ฟังอีกคอลัมน์ แล้วเลื่อนข้ามแถวภายในสองวินาที",
+    "แบบฝึกเจตนา จดประโยคอย่าง cutting it close พร้อมความหมายจริง"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Graphic: Room A – 9:00 · Room B – 11:00 · Room C – 2:00. The options are room letters. You should listen for:",
+   "o": [
+    "a time",
+    "a room letter",
+    "a price",
+    "a speaker's name"
+   ],
+   "a": 0,
+   "why": "ตัวเลือกเป็นชื่อห้อง → เสียงจะพูดคอลัมน์อื่น คือเวลา"
+  },
+  {
+   "q": "Price list: Small $5 · Medium $7 · Large $9. You hear: \"I'll take the biggest one.\" The price is:",
+   "o": [
+    "$5",
+    "$7",
+    "$9",
+    "It isn't stated"
+   ],
+   "a": 2,
+   "why": "the biggest one = Large → เลื่อนข้ามแถวไปที่ $9"
+  },
+  {
+   "q": "\"Will the new printer arrive by Monday?\" \"I wouldn't count on it.\" The speaker means:",
+   "o": [
+    "It probably won't come by then.",
+    "He hasn't counted the boxes yet.",
+    "The printer is too expensive.",
+    "He will check the numbers."
+   ],
+   "a": 0,
+   "why": "I wouldn't count on it = ไม่น่าจะเป็นไปได้"
+  },
+  {
+   "q": "Woman: \"Could you check this report today?\" Man: \"I've got my hands full.\" The man means:",
+   "o": [
+    "He is carrying heavy boxes.",
+    "He is too busy to help.",
+    "He wants to shake hands.",
+    "He has finished his work."
+   ],
+   "a": 1,
+   "why": "มีคนขอให้ช่วย → hands full = ยุ่งมาก ช่วยไม่ไหว (carrying boxes คือกับดักแปลตามตัวอักษร)"
+  },
+  {
+   "q": "\"Should we close the store early on Friday?\" \"It's not my call.\" The second speaker means:",
+   "o": [
+    "He will phone later.",
+    "He disagrees strongly.",
+    "Someone else decides.",
+    "He forgot to call."
+   ],
+   "a": 2,
+   "why": "It's not my call = ฉันไม่ใช่คนตัดสินใจ"
+  },
+  {
+   "q": "In \"What will the clerk probably do next?\", which words matter most?",
+   "o": [
+    "what, will",
+    "clerk, next",
+    "probably, do",
+    "the, next"
+   ],
+   "a": 1,
+   "why": "clerk = ตามเสียงใคร · next = คำตอบมักอยู่ช่วงท้าย"
+  },
+  {
+   "q": "Map: Gate 1 north · Gate 2 east · Gate 3 south · Gate 4 west. You hear: \"Meet me at the gate on the south side.\" Options are gate numbers. Answer:",
+   "o": [
+    "Gate 1",
+    "Gate 2",
+    "Gate 4",
+    "Gate 3"
+   ],
+   "a": 3,
+   "why": "ได้ยินทิศ (south) → เลื่อนข้ามไปหาหมายเลขประตู = Gate 3"
+  },
+  {
+   "q": "In a graphic question, the options show prices. The audio will most likely mention:",
+   "o": [
+    "the exact prices",
+    "information from another column",
+    "the title of the table",
+    "nothing useful at all"
+   ],
+   "a": 1,
+   "why": "กฎคอลัมน์อื่น: ตัวเลือกเป็นราคา เสียงจะพูดข้อมูลอีกคอลัมน์"
+  },
+  {
+   "q": "\"That's cutting it close\" is usually about:",
+   "o": [
+    "distance",
+    "price",
+    "size",
+    "time"
+   ],
+   "a": 3,
+   "why": "cutting it close = เวลาเฉียดฉิว เหลือเวลาน้อย"
+  },
+  {
+   "q": "For an intention question, the most useful clues are:",
+   "o": [
+    "the line before and the reaction after",
+    "the first few words of the whole conversation",
+    "the longest option",
+    "the speaker's accent"
+   ],
+   "a": 0,
+   "why": "ความหมายจริงดูจากบริบท: ประโยคก่อนหน้า + ปฏิกิริยาหลังจากนั้น"
+  },
+  {
+   "q": "Schedule: Mon – Ms. Lee · Tue – Mr. Diaz · Wed – Ms. Grant. You hear: \"Mr. Diaz is sick, so his session moves to the next day.\" Options are days. Mr. Diaz's new day:",
+   "o": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday"
+   ],
+   "a": 2,
+   "why": "Mr. Diaz = วันอังคาร → the next day = วันพุธ"
+  },
+  {
+   "q": "\"This printer is so slow!\" \"Tell me about it.\" The second speaker:",
+   "o": [
+    "wants more details",
+    "is asking a question",
+    "will fix the printer",
+    "strongly agrees"
+   ],
+   "a": 3,
+   "why": "Tell me about it = ใช่เลย ฉันก็เจอ (ไม่ได้อยากฟังรายละเอียด)"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ประโยคเจตนาที่เจอบ่อย",
+   "items": [
+    "That's cutting it close. (เวลาเฉียดฉิว)",
+    "I wouldn't count on it. (ไม่น่าเกิดขึ้น)",
+    "It's not my call. (ไม่ใช่คนตัดสินใจ)",
+    "I've got my hands full. (ยุ่งมาก)",
+    "That's a first. (ไม่เคยเกิดมาก่อน) · Tell me about it. (เห็นด้วยเต็มที่)"
+   ]
+  },
+  {
+   "h": "กราฟิกที่เจอบ่อย",
+   "items": [
+    "ตารางราคา / ตารางเวลา → ฟังชื่อสินค้าหรือวัน แล้วเลื่อนข้ามไปหาราคาหรือเวลา",
+    "แผนผังชั้น / แผนที่ → ฟังตำแหน่ง (next to, opposite, across from, on the south side)",
+    "กราฟแท่ง → ฟังคำอย่าง the highest, the lowest, the second most"
+   ]
+  }
+ ]
+}
