@@ -10,16 +10,21 @@
   {
    "k": "title",
    "big": "Words that go together",
-   "sub": "คำคู่ที่ทำให้พูดเหมือนเจ้าของภาษา",
+   "sub": "Word partners that make you sound native",
    "say": [
-    "สวัสดีค่ะ ประโยคที่ถูกแกรมมาร์แต่ฟังแปลก ส่วนใหญ่เกิดจากการเลือกคำคู่ผิด เช่น do a decision แทนที่จะเป็น make a decision วันนี้มาเรียน collocation และ phrasal verb ที่ใช้บ่อยที่สุดค่ะ"
+    "A sentence can be perfect grammar and still sound strange. Usually it's the wrong word partner. Do a decision, instead of make a decision.",
+    "Today: the most useful collocations and phrasal verbs."
+   ],
+   "th": [
+    "ประโยคแกรมมาร์ถูกแต่ฟังแปลก ส่วนใหญ่เกิดจากเลือกคำคู่ผิด do a decision แทน make a decision",
+    "วันนี้ collocation และ phrasal verb ที่ใช้บ่อยที่สุด"
    ]
   },
   {
    "k": "compare",
    "head": "make vs do",
    "a": {
-    "title": "make (สร้าง/ผลลัพธ์)",
+    "title": "make (create / a result)",
     "items": [
      "make **a decision**",
      "make **a mistake**",
@@ -29,7 +34,7 @@
     ]
    },
    "b": {
-    "title": "do (กิจกรรม/งาน)",
+    "title": "do (an activity / a task)",
     "items": [
      "do **homework**",
      "do **research**",
@@ -39,41 +44,47 @@
     ]
    },
    "say": [
-    "make กับ do หลอกคนไทยมาก เพราะแปลว่าทำเหมือนกัน",
-    "make มักใช้กับการสร้างผลลัพธ์ เช่น make a decision make progress",
-    "do ใช้กับกิจกรรมหรืองาน เช่น do homework do research ค่ะ"
+    "Make and do both mean tham in Thai, so they trick us.",
+    "Make is usually about creating a result. Make a decision. Make progress. Do is about activities and tasks. Do homework. Do research."
+   ],
+   "th": [
+    "make กับ do แปลว่าทำเหมือนกัน จึงหลอกคนไทย",
+    "make มักเกี่ยวกับการสร้างผลลัพธ์ make a decision, make progress ส่วน do ใช้กับกิจกรรมและงาน do homework, do research"
    ]
   },
   {
    "k": "formula",
-   "head": "Adjective + noun ที่มาคู่กัน",
+   "head": "Adjective + noun partners",
    "rows": [
     [
-     "ฝน/รถติด",
+     "rain / traffic",
      "heavy rain · heavy traffic"
     ],
     [
-     "ความเสี่ยง",
+     "risk",
      "high risk · a strong possibility"
     ],
     [
-     "ข้อผิดพลาด",
+     "mistakes",
      "a serious mistake · a common error"
     ],
     [
-     "โอกาส",
+     "chances",
      "a golden opportunity · equal opportunities"
     ]
    ],
    "say": [
-    "คำคุณศัพท์บางตัวมาคู่กับคำนามเฉพาะ ฝนตกหนักใช้ heavy rain ไม่ใช่ strong rain",
-    "รถติดใช้ heavy traffic ไม่ใช่ many traffic",
-    "และความผิดพลาดร้ายแรงใช้ a serious mistake ค่ะ"
+    "Some adjectives belong with certain nouns. Heavy rain, not strong rain. Heavy traffic, not many traffic.",
+    "A serious mistake. A golden opportunity. Learn them as pairs."
+   ],
+   "th": [
+    "คุณศัพท์บางตัวคู่กับคำนามเฉพาะ heavy rain ไม่ใช่ strong rain และ heavy traffic ไม่ใช่ many traffic",
+    "a serious mistake, a golden opportunity จำเป็นคู่"
    ]
   },
   {
    "k": "examples",
-   "head": "Phrasal verbs ในการเรียน",
+   "head": "Phrasal verbs for study",
    "v": "chris",
    "items": [
     [
@@ -98,12 +109,15 @@
     ]
    ],
    "say": [
-    "phrasal verb คือกริยาที่มีบุพบทหรือคำวิเศษณ์ตามมาแล้วความหมายเปลี่ยน ฟังห้าตัวที่ใช้ในชีวิตนักศึกษา"
+    "A phrasal verb is a verb plus a small word, and the meaning changes. Here are five for student life."
+   ],
+   "th": [
+    "phrasal verb คือกริยาบวกคำเล็ก ๆ แล้วความหมายเปลี่ยน นี่คือห้าตัวสำหรับชีวิตนักศึกษา"
    ]
   },
   {
    "k": "examples",
-   "head": "Phrasal verbs ในที่ทำงาน (TOEIC)",
+   "head": "Phrasal verbs at work (TOEIC)",
    "v": "george",
    "items": [
     [
@@ -128,12 +142,15 @@
     ]
    ],
    "say": [
-    "phrasal verb ในที่ทำงาน เจอบ่อยมากใน TOEIC พาร์ตสามถึงเจ็ด ฟังแล้วพูดตามค่ะ"
+    "Workplace phrasal verbs. They show up all the time in TOEIC parts three to seven. Listen and repeat."
+   ],
+   "th": [
+    "phrasal verb ในที่ทำงาน เจอบ่อยมากใน TOEIC พาร์ตสามถึงเจ็ด ฟังแล้วพูดตาม"
    ]
   },
   {
    "k": "fix",
-   "head": "พลาดบ่อย",
+   "head": "Traps",
    "items": [
     [
      "I did a mistake.",
@@ -153,11 +170,16 @@
     [
      "Please fill this form.",
      "Please **fill out / fill in** this form.",
-     "ต้องมี out/in"
+     "needs out / in"
     ]
    ],
    "say": [
-    "สี่ข้อนี้เจอในงานเขียนนักศึกษาไทยบ่อยที่สุด ฝึกอ่านข้อที่ถูกออกเสียงจนติดปากค่ะ"
+    "These four appear in Thai students' writing more than any others.",
+    "Read the correct versions out loud until they feel automatic."
+   ],
+   "th": [
+    "สี่ข้อนี้เจอในงานเขียนนักศึกษาไทยบ่อยที่สุด",
+    "อ่านข้อที่ถูกออกเสียงจนติดปาก"
    ]
   },
   {
@@ -172,15 +194,25 @@
    "a": 0,
    "why": "call off = ยกเลิก",
    "say": [
-    "ข้อนี้คอนเสิร์ตกลางแจ้งเจอพายุ",
-    "ถูกยกเลิก ใช้ called off ค่ะ"
-   ]
+    "An outdoor concert, and a storm. It didn't happen.",
+    "It was cancelled. Called off."
+   ],
+   "th": [
+    "คอนเสิร์ตกลางแจ้งเจอพายุ ไม่ได้จัด",
+    "ถูกยกเลิก ตอบ called off"
+   ],
+   "head": "TOEIC Part 5"
   },
   {
    "k": "tip",
-   "text": "จดศัพท์เป็น **ประโยคเต็ม** ไม่ใช่คำเดี่ยว: ~~decision = การตัดสินใจ~~ → **make a difficult decision**",
+   "text": "Record words as **full phrases**, not single words: ~~decision = การตัดสินใจ~~ → **make a difficult decision**",
    "say": [
-    "เปลี่ยนวิธีจดศัพท์ อย่าจดคำเดี่ยว ให้จดเป็นวลีหรือประโยคเต็ม เช่น make a difficult decision แล้วเราจะไม่ใช้คำคู่ผิดอีกค่ะ"
+    "Change how you write vocabulary down. Never a single word. Always a phrase.",
+    "Make a difficult decision. Do that, and you'll stop choosing the wrong partner."
+   ],
+   "th": [
+    "เปลี่ยนวิธีจดศัพท์ ห้ามจดคำเดี่ยว จดเป็นวลีเสมอ",
+    "make a difficult decision ทำแบบนี้ แล้วจะเลิกเลือกคำคู่ผิด"
    ]
   }
  ],
@@ -294,6 +326,28 @@
    ],
    "a": 0,
    "why": "cut down on = ลด"
+  },
+  {
+   "q": "Let's ___ the meeting until next week.",
+   "o": [
+    "put on",
+    "put off",
+    "put up",
+    "put in"
+   ],
+   "a": 1,
+   "why": "put off = เลื่อน"
+  },
+  {
+   "q": "She ___ a great effort to improve her English.",
+   "o": [
+    "did",
+    "took",
+    "made",
+    "had"
+   ],
+   "a": 2,
+   "why": "make an effort"
   }
  ],
  "notes": [

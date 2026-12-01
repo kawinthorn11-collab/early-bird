@@ -10,36 +10,45 @@
   {
    "k": "title",
    "big": "Say it another way",
-   "sub": "ทักษะเดียวที่ใช้ได้ทุกพาร์ต",
+   "sub": "One skill that works in every part",
    "say": [
-    "สวัสดีค่ะ สัปดาห์รองสุดท้ายแล้ว ทักษะที่สำคัญที่สุดที่เชื่อมทุกอย่างทั้งปีเข้าด้วยกันคือ paraphrase การพูดสิ่งเดิมด้วยคำใหม่ ใช้ทั้งการฟัง การอ่าน การเขียนบทนำ และตอนนึกคำไม่ออกตอนพูดค่ะ"
+    "This is the skill that ties the whole foundation together. Paraphrasing. Saying the same thing in new words.",
+    "You use it in listening, in reading, in every writing introduction, and when you forget a word while speaking."
+   ],
+   "th": [
+    "นี่คือทักษะที่เชื่อมพื้นฐานทั้งหมดเข้าด้วยกัน paraphrase การพูดสิ่งเดิมด้วยคำใหม่",
+    "ใช้ทั้งการฟัง การอ่าน บทนำงานเขียนทุกชิ้น และตอนนึกคำไม่ออกขณะพูด"
    ]
   },
   {
    "k": "formula",
-   "head": "3 วิธี paraphrase",
+   "head": "3 ways to paraphrase",
    "rows": [
     [
-     "1. คำพ้อง",
+     "1. synonyms",
      "important → significant, buy → purchase"
     ],
     [
-     "2. เปลี่ยนชนิดคำ",
+     "2. word form",
      "rise (v) → a rise (n), rapid → rapidly"
     ],
     [
-     "3. เปลี่ยนโครงสร้าง",
+     "3. structure",
      "active ↔ passive, clause ↔ noun phrase"
     ]
    ],
    "say": [
-    "paraphrase มีสามวิธี ใช้คำพ้อง เปลี่ยนชนิดคำ และเปลี่ยนโครงสร้างประโยค",
-    "ผลลัพธ์ที่ดีที่สุดมักใช้หลายวิธีรวมกันในประโยคเดียวค่ะ"
+    "Three ways. Use synonyms. Change the word form. Change the sentence structure.",
+    "The best paraphrases usually mix two or three of them in one sentence."
+   ],
+   "th": [
+    "สามวิธี ใช้คำพ้อง เปลี่ยนชนิดคำ เปลี่ยนโครงสร้างประโยค",
+    "paraphrase ที่ดีที่สุดมักผสมสองสามวิธีในประโยคเดียว"
    ]
   },
   {
    "k": "examples",
-   "head": "ประโยคเดียว เขียนได้หลายแบบ",
+   "head": "One sentence, many versions",
    "v": "will",
    "items": [
     [
@@ -60,22 +69,25 @@
     ]
    ],
    "say": [
-    "ฟังประโยคต้นฉบับ แล้วฟังการเขียนใหม่ทั้งสามวิธี ประโยคสุดท้ายสั้นที่สุด แต่ความหมายยังครบค่ะ"
+    "Listen to the original, then each rewrite. The last one is the shortest, but the meaning is all there."
+   ],
+   "th": [
+    "ฟังประโยคต้นฉบับ แล้วฟังแต่ละแบบที่เขียนใหม่ แบบสุดท้ายสั้นที่สุด แต่ความหมายครบ"
    ]
   },
   {
    "k": "compare",
-   "head": "ระวัง: คำพ้องไม่ได้แทนกันได้เสมอ",
+   "head": "Careful: synonyms don't always swap",
    "a": {
-    "title": "แทนได้",
+    "title": "Works",
     "items": [
      "big problem → **major** problem",
      "help → **assist**",
-     "show → **indicate** (ในกราฟ)"
+     "show → **indicate** (graphs)"
     ]
    },
    "b": {
-    "title": "ความหมาย/คู่คำเพี้ยน",
+    "title": "Breaks the meaning or pairing",
     "items": [
      "heavy traffic → ~~weighty~~ traffic",
      "make a decision → ~~create~~ a decision",
@@ -83,22 +95,30 @@
     ]
    },
    "say": [
-    "ระวังนะคะ คำพ้องจากพจนานุกรมไม่ได้แทนกันได้เสมอ heavy traffic เปลี่ยนเป็น weighty traffic ไม่ได้",
-    "ถ้าไม่แน่ใจ ใช้วิธีเปลี่ยนโครงสร้างแทน ปลอดภัยกว่าการเปลี่ยนคำค่ะ"
+    "Careful. Dictionary synonyms don't always swap. Heavy traffic can't become weighty traffic.",
+    "Not sure? Change the structure instead. It's safer than changing words."
+   ],
+   "th": [
+    "ระวัง คำพ้องจากพจนานุกรมไม่ได้แทนกันได้เสมอ heavy traffic เปลี่ยนเป็น weighty traffic ไม่ได้",
+    "ไม่แน่ใจ ให้เปลี่ยนโครงสร้างแทน ปลอดภัยกว่าการเปลี่ยนคำ"
    ]
   },
   {
    "k": "points",
-   "head": "ใช้ในข้อสอบอย่างไร",
+   "head": "Where it shows up in tests",
    "items": [
-    "**TOEIC Part 3/4/7:** คำตอบที่ถูกมักเป็น paraphrase ของสิ่งที่ได้ยิน/อ่าน",
-    "**IELTS Reading:** โจทย์ T/F/NG ใช้คำต่างจากบทความเสมอ",
-    "**IELTS Writing:** บทนำต้อง paraphrase โจทย์",
-    "**IELTS Speaking:** นึกคำไม่ออก → อธิบายแทน"
+    "**TOEIC Parts 3/4/7:** the right answer is usually a paraphrase of what you heard or read",
+    "**IELTS Reading:** T/F/NG statements always use different words from the text",
+    "**IELTS Writing:** your introduction must paraphrase the task",
+    "**IELTS Speaking:** forgot a word → describe it"
    ],
    "say": [
+    "In TOEIC, the right answer is usually a paraphrase. In IELTS reading, the statements use different words from the text.",
+    "In writing, your introduction paraphrases the task. And in speaking, you describe what you can't name. One skill, everywhere."
+   ],
+   "th": [
     "ใน TOEIC คำตอบที่ถูกมักเป็น paraphrase ใน IELTS Reading โจทย์ใช้คำต่างจากบทความ",
-    "ในงานเขียนบทนำต้อง paraphrase โจทย์ และตอนพูดถ้านึกคำไม่ออกก็อธิบายแทนได้ ทักษะเดียวใช้ได้ทั้งหมดค่ะ"
+    "ในงานเขียน บทนำต้อง paraphrase โจทย์ และตอนพูด นึกคำไม่ออกก็อธิบายแทน ทักษะเดียว ใช้ได้ทุกที่"
    ]
   },
   {
@@ -113,40 +133,54 @@
    "a": 0,
    "why": "closed to visitors = visitors cannot enter",
    "say": [
-    "ข้อนี้หาประโยคที่ความหมายเหมือนกัน closed to visitors on Mondays",
-    "เท่ากับ visitors cannot enter on Mondays ค่ะ"
-   ]
+    "Find the sentence with the same meaning. Closed to visitors on Mondays.",
+    "That equals: visitors cannot enter the museum on Mondays."
+   ],
+   "th": [
+    "หาประโยคที่ความหมายเหมือนกัน closed to visitors on Mondays",
+    "เท่ากับ visitors cannot enter the museum on Mondays"
+   ],
+   "head": "Same meaning?"
   },
   {
    "k": "fix",
-   "head": "paraphrase ที่ล้มเหลว",
+   "head": "Paraphrases that fail",
    "items": [
     [
      "Original: Many people work from home.",
      "→ ~~Many persons labour from house.~~",
-     "เปลี่ยนทุกคำจนเพี้ยน"
+     "every word changed, meaning broken"
     ],
     [
      "Better:",
      "→ **Working remotely has become common.**",
-     "เปลี่ยนโครงสร้างแทน"
+     "change the structure"
     ],
     [
      "Original: Prices rose sharply.",
      "→ **There was a sharp rise in prices.**",
-     "เปลี่ยนชนิดคำอย่างถูกต้อง"
+     "correct word-form change"
     ]
    ],
    "say": [
-    "อย่าเปลี่ยนทุกคำจนประโยคเพี้ยน เช่น many persons labour from house ฟังแปลกมาก",
-    "เปลี่ยนโครงสร้างอย่าง working remotely has become common ดีกว่ามากค่ะ"
+    "Don't swap every word until the sentence breaks. Many persons labour from house sounds very strange.",
+    "Change the structure instead. Working remotely has become common. Much better."
+   ],
+   "th": [
+    "อย่าเปลี่ยนทุกคำจนประโยคพัง many persons labour from house ฟังแปลกมาก",
+    "เปลี่ยนโครงสร้างแทน working remotely has become common ดีกว่ามาก"
    ]
   },
   {
    "k": "tip",
-   "text": "ฝึกวันละ 3 ประโยค: เอาประโยคจากข่าว เขียนใหม่ด้วย **3 วิธี** แล้วอ่านออกเสียง",
+   "text": "Daily: take 3 sentences from the news, rewrite each in **3 ways**, and read them aloud.",
    "say": [
-    "การบ้านสัปดาห์สุดท้ายก่อนสอบรวม เอาประโยคจากข่าววันละสามประโยค เขียนใหม่ด้วยสามวิธี แล้วอ่านออกเสียง สัปดาห์หน้าเจอข้อสอบรวมกันนะคะ"
+    "Your daily drill. Three sentences from the news. Rewrite each one three ways, and read them out loud.",
+    "This completes the A2 to B2 foundation. Next comes the B2 bootcamp, with full mock tests."
+   ],
+   "th": [
+    "การฝึกประจำวัน เอาประโยคจากข่าวสามประโยค เขียนใหม่แต่ละประโยคสามแบบ แล้วอ่านออกเสียง",
+    "นี่คือการจบพื้นฐาน A2 ถึง B2 ต่อไปคือ B2 bootcamp พร้อมข้อสอบจำลองเต็มชุด"
    ]
   }
  ],
@@ -260,6 +294,28 @@
    ],
    "a": 0,
    "why": "show → illustrate"
+  },
+  {
+   "q": "Paraphrase: \"The city built a new park.\"",
+   "o": [
+    "The city is a new park.",
+    "A new park was built by the city.",
+    "A park built new the city.",
+    "The new city parked."
+   ],
+   "a": 1,
+   "why": "active → passive"
+  },
+  {
+   "q": "Which is the safest paraphrase strategy when you're unsure of a synonym?",
+   "o": [
+    "Change every word",
+    "Use a dictionary word you've never seen",
+    "Change the sentence structure",
+    "Copy the original"
+   ],
+   "a": 2,
+   "why": "เปลี่ยนโครงสร้างปลอดภัยกว่า"
   }
  ],
  "notes": [

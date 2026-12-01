@@ -10,59 +10,73 @@
   {
    "k": "title",
    "big": "Speaking Part 1 & 2",
-   "sub": "คุยเรื่องตัวเอง และพูดยาวคนเดียว",
+   "sub": "Talking about yourself, then talking alone",
    "say": [
-    "สวัสดีค่ะ Speaking คือทักษะที่คนไทยกังวลที่สุด แต่ถ้ารู้โครง จะไม่ต้องกลัวเงียบเลย วันนี้เราจะฝึก Part 1 ที่คุยเรื่องตัวเอง และ Part 2 ที่ต้องพูดยาวสองนาทีค่ะ"
+    "Speaking is the skill Thai test takers worry about most. But once you know the frame, you'll never freeze.",
+    "Today: part one, short answers about yourself, and part two, the two-minute talk."
+   ],
+   "th": [
+    "Speaking คือทักษะที่คนไทยกังวลที่สุด แต่ถ้ารู้โครง จะไม่มีวันเงียบ",
+    "วันนี้ พาร์ตหนึ่ง ตอบสั้นเรื่องตัวเอง และพาร์ตสอง พูดยาวสองนาที"
    ]
   },
   {
    "k": "formula",
-   "head": "รูปแบบ",
+   "head": "The format",
    "rows": [
     [
-     "Part 1 (4–5 นาที)",
-     "คำถามสั้นเรื่องตัวเอง งาน เรียน งานอดิเรก"
+     "Part 1 (4–5 min)",
+     "short questions: you, work, study, hobbies"
     ],
     [
-     "Part 2 (3–4 นาที)",
-     "cue card: เตรียม 1 นาที → พูด 1–2 นาที"
+     "Part 2 (3–4 min)",
+     "cue card: 1 min to prepare → speak 1–2 min"
     ],
     [
-     "Part 3 (4–5 นาที)",
-     "ถกประเด็นที่ลึกขึ้น (ตอนหน้า)"
+     "Part 3 (4–5 min)",
+     "deeper discussion (next clip)"
     ]
    ],
    "say": [
-    "Part 1 สี่ถึงห้านาที คำถามสั้นเรื่องตัวเอง",
-    "Part 2 ได้การ์ดหัวข้อ เตรียมหนึ่งนาที แล้วพูดได้ถึงสองนาที",
-    "Part 3 เป็นการถกที่ลึกขึ้น ซึ่งจะเรียนตอนหน้าค่ะ"
+    "Part one, four to five minutes of short questions about you.",
+    "Part two, you get a topic card, one minute to prepare, then up to two minutes of talking.",
+    "Part three is a deeper discussion. That's the next clip."
+   ],
+   "th": [
+    "พาร์ตหนึ่ง สี่ถึงห้านาที คำถามสั้นเรื่องตัวเอง",
+    "พาร์ตสอง ได้การ์ดหัวข้อ เตรียมหนึ่งนาที แล้วพูดได้ถึงสองนาที",
+    "พาร์ตสามเป็นการถกที่ลึกขึ้น อยู่ในคลิปหน้า"
    ]
   },
   {
    "k": "formula",
-   "head": "Part 1: สูตร A + R + E",
+   "head": "Part 1: A + R + E",
    "rows": [
     [
      "Answer",
-     "ตอบตรง: Yes, I do. / Not really."
+     "direct: Yes, I do. / Not really."
     ],
     [
      "Reason",
-     "เหตุผล: because … / mainly since …"
+     "because … / mainly since …"
     ],
     [
      "Extra",
-     "เพิ่ม: ตัวอย่าง ความถี่ หรือเทียบอดีต"
+     "an example, how often, or then vs now"
     ]
    ],
    "say": [
-    "Part 1 ใช้สูตร ตอบ เหตุผล และเพิ่มเติม รวมสองถึงสามประโยค",
-    "ไม่ต้องยาวเกินไป เพราะผู้สอบมีคำถามหลายข้อต้องถามให้ทันเวลาค่ะ"
+    "Part one formula. Answer, reason, extra. Two or three sentences in total.",
+    "Don't go too long. The examiner has many questions to get through."
+   ],
+   "th": [
+    "สูตรพาร์ตหนึ่ง ตอบ เหตุผล เพิ่มเติม รวมสองถึงสามประโยค",
+    "ไม่ต้องยาวเกิน ผู้สอบมีคำถามอีกหลายข้อต้องถามให้ทัน"
    ]
   },
   {
    "k": "examples",
-   "head": "ตัวอย่าง Part 1",
+   "head": "A Part 1 answer",
    "v": "will",
    "items": [
     [
@@ -79,52 +93,64 @@
     ]
    ],
    "say": [
-    "ฟังคำตอบ Part 1 ที่ครบสูตร สังเกตว่าเป็นธรรมชาติ ไม่ได้ท่องจำ"
+    "Listen to a complete part one answer. It sounds natural, not memorised."
+   ],
+   "th": [
+    "ฟังคำตอบพาร์ตหนึ่งที่ครบสูตร ฟังเป็นธรรมชาติ ไม่ได้ท่องมา"
    ]
   },
   {
    "k": "points",
-   "head": "Part 2: cue card ตัวอย่าง",
+   "head": "Part 2: a sample cue card",
    "items": [
     "**Describe a place you visited that you really enjoyed.**",
     "You should say: **where** it was · **when** you went · **what** you did there",
     "and explain **why** you enjoyed it"
    ],
    "say": [
-    "ตัวอย่างการ์ด Part 2 ให้พูดถึงสถานที่ที่ไปแล้วชอบมาก",
-    "มีหัวข้อย่อยสามข้อ ที่ไหน เมื่อไหร่ ทำอะไร และข้อสุดท้ายอธิบายว่าทำไมถึงชอบ ซึ่งเป็นส่วนที่ควรพูดยาวที่สุดค่ะ"
+    "A sample card. Describe a place you visited and really enjoyed.",
+    "Three prompts: where, when, what you did. And the last one, why you enjoyed it. That's where you should talk the longest."
+   ],
+   "th": [
+    "การ์ดตัวอย่าง พูดถึงสถานที่ที่ไปแล้วชอบมาก",
+    "สามหัวข้อย่อย ที่ไหน เมื่อไหร่ ทำอะไร และข้อสุดท้าย ทำไมถึงชอบ ซึ่งควรพูดยาวที่สุด"
    ]
   },
   {
    "k": "formula",
-   "head": "เตรียม 1 นาทีแบบนี้",
+   "head": "Use your 1 minute like this",
    "rows": [
     [
-     "จดคำสำคัญ",
-     "ไม่เขียนประโยคเต็ม จดแค่ 5–8 คำ"
+     "key words",
+     "no full sentences, just 5–8 words"
     ],
     [
-     "ตามหัวข้อย่อย",
+     "follow the prompts",
      "where → when → what → why"
     ],
     [
-     "ใส่เรื่องเล่า",
-     "ฉากหลัง + เหตุการณ์ + ความรู้สึก"
+     "add a story",
+     "background + event + feeling"
     ],
     [
-     "เตรียมประโยคปิด",
+     "prepare your last line",
      "That's why it's still one of my best memories."
     ]
    ],
    "say": [
+    "In your one minute, write only five to eight key words, in the order of the prompts.",
+    "Add a mini story with a background, an event and a feeling. Use your story tenses.",
+    "And prepare your closing line in advance. You'll finish with confidence."
+   ],
+   "th": [
     "หนึ่งนาทีเตรียม จดแค่คำสำคัญห้าถึงแปดคำ ตามลำดับหัวข้อย่อย",
-    "ใส่เรื่องเล่าสั้น ๆ ที่มีฉากหลัง เหตุการณ์ และความรู้สึก ใช้กาลเล่าเรื่องจากสัปดาห์ที่สามสิบหก",
-    "และเตรียมประโยคปิดไว้ก่อน ช่วยให้จบอย่างมั่นใจค่ะ"
+    "ใส่เรื่องเล่าสั้น ๆ มีฉากหลัง เหตุการณ์ และความรู้สึก ใช้กาลเล่าเรื่อง",
+    "และเตรียมประโยคปิดไว้ก่อน จะจบอย่างมั่นใจ"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟังช่วงเปิด Part 2",
+   "head": "A Part 2 opening",
    "v": "will",
    "items": [
     [
@@ -145,14 +171,22 @@
     ]
    ],
    "say": [
-    "ฟังตัวอย่างช่วงเปิด สังเกตโครงสร้างที่เราเรียนมาทั้งปี relative clause cleft sentence และ third conditional ทั้งหมดอยู่ในคำตอบเดียว"
+    "Listen to this opening. Relative clause. Cleft sentence. Third conditional. Everything you've learned, in one answer."
+   ],
+   "th": [
+    "ฟังช่วงเปิดนี้ relative clause, cleft sentence, third conditional ทุกอย่างที่เรียนมา อยู่ในคำตอบเดียว"
    ]
   },
   {
    "k": "tip",
-   "text": "ติดคำศัพท์? อย่าเงียบ ใช้ **paraphrase**: *It's a kind of… / It's the thing you use to…* และ **filler**: *Let me think… / That's an interesting question.*",
+   "text": "Forgot a word? Don't go silent. **Paraphrase**: *It's a kind of… / It's the thing you use to…* and use a **filler**: *Let me think…*",
    "say": [
-    "ถ้านึกคำไม่ออก อย่าเงียบ ให้อธิบายแทน เช่น it's a kind of หรือ it's the thing you use to และใช้คำถ่วงเวลาอย่าง let me think ได้ ผู้สอบให้คะแนนความคล่องมากกว่าความสมบูรณ์แบบค่ะ"
+    "Forgot a word? Don't go silent. Describe it. It's a kind of. It's the thing you use to.",
+    "And fillers like let me think are fine. Examiners reward fluency more than perfection."
+   ],
+   "th": [
+    "นึกคำไม่ออก อย่าเงียบ อธิบายแทน it's a kind of, it's the thing you use to",
+    "และคำถ่วงเวลาอย่าง let me think ใช้ได้ ผู้สอบให้คะแนนความคล่องมากกว่าความสมบูรณ์แบบ"
    ]
   }
  ],
@@ -266,6 +300,28 @@
    ],
    "a": 0,
    "why": "cleft + relative + past perfect"
+  },
+  {
+   "q": "Part 1: \"Do you work or study?\" Which answer is best?",
+   "o": [
+    "Study.",
+    "I'm a first-year English student at Bangkok University, and I really enjoy it.",
+    "I study. I study. I study English.",
+    "I don't want to say."
+   ],
+   "a": 1,
+   "why": "ตอบ + รายละเอียดสั้น"
+  },
+  {
+   "q": "In Part 2, the examiner may stop you after:",
+   "o": [
+    "30 seconds",
+    "5 minutes",
+    "2 minutes",
+    "10 minutes"
+   ],
+   "a": 2,
+   "why": "พูดได้สูงสุด 2 นาที"
   }
  ],
  "notes": [

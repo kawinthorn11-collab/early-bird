@@ -10,76 +10,89 @@
   {
    "k": "title",
    "big": "Edit Like an Examiner",
-   "sub": "ข้อผิดที่ทำให้คะแนนติดอยู่ที่ 5.5",
+   "sub": "The small errors that keep scores at 5.5",
    "say": [
-    "สวัสดีค่ะ ผู้เรียนไทยจำนวนมากติดอยู่ที่ band ห้าจุดห้าใน Writing ไม่ใช่เพราะความคิดไม่ดี แต่เพราะข้อผิดเล็ก ๆ ซ้ำ ๆ วันนี้เราจะเรียนแปดข้อผิดที่พบบ่อย และวิธีตรวจงานแบบผู้สอบค่ะ"
+    "Many Thai learners get stuck at band five point five in writing. Not because their ideas are weak, but because of small errors, repeated again and again.",
+    "Today: the eight most common errors, and how to edit like an examiner."
+   ],
+   "th": [
+    "ผู้เรียนไทยจำนวนมากติดอยู่ที่ band ห้าจุดห้าใน Writing ไม่ใช่เพราะความคิดไม่ดี แต่เพราะข้อผิดเล็ก ๆ ซ้ำแล้วซ้ำอีก",
+    "วันนี้ แปดข้อผิดที่พบบ่อยที่สุด และวิธีตรวจงานแบบผู้สอบ"
    ]
   },
   {
    "k": "fix",
-   "head": "ข้อผิดกลุ่มคำนาม",
+   "head": "Noun errors",
    "items": [
     [
      "Many student think…",
      "Many **students** think…",
-     "many + พหูพจน์"
+     "many + plural"
     ],
     [
      "Technology make our life easier.",
      "Technology **makes** our **lives** easier.",
-     "ประธานเอกพจน์ + s"
+     "singular subject + s"
     ],
     [
      "The information are useful.",
      "The information **is** useful.",
-     "นามนับไม่ได้ = เอกพจน์"
+     "uncountable = singular"
     ],
     [
      "Government should help.",
      "**The government** should help.",
-     "ต้องมี the"
+     "needs the"
     ]
    ],
    "say": [
-    "กลุ่มแรกคือคำนาม ลืม s พหูพจน์ ลืม s ที่กริยา ใช้ are กับนามนับไม่ได้ และลืม the",
-    "ภาษาไทยไม่มีสิ่งเหล่านี้ เราจึงต้องตรวจเป็นพิเศษค่ะ"
+    "Group one, nouns. A missing plural s. A missing s on the verb. Are with uncountable nouns. A missing the.",
+    "Thai doesn't have any of these, so you have to check them on purpose."
+   ],
+   "th": [
+    "กลุ่มแรก คำนาม ลืม s พหูพจน์ ลืม s ที่กริยา ใช้ are กับนามนับไม่ได้ และลืม the",
+    "ภาษาไทยไม่มีสิ่งเหล่านี้ เราจึงต้องตั้งใจตรวจเป็นพิเศษ"
    ]
   },
   {
    "k": "fix",
-   "head": "ข้อผิดกลุ่มประโยค",
+   "head": "Sentence errors",
    "items": [
     [
      "Because prices are high. People buy less.",
      "**Because prices are high, people** buy less.",
-     "ประโยคย่อยลอย ๆ ไม่ได้"
+     "no stand-alone because-clause"
     ],
     [
      "The prices are high, people buy less.",
      "Prices are high, **so** people buy less.",
-     "comma splice: ต้องมีคำเชื่อม"
+     "comma splice: add a linker"
     ],
     [
      "Although it is cheap but…",
      "Although it is cheap, …",
-     "although ไม่คู่ but"
+     "no although + but"
     ],
     [
      "It has many people in Bangkok.",
      "**There are** many people in Bangkok.",
-     "แปลตรงจาก มี"
+     "direct translation of มี"
     ]
    ],
    "say": [
-    "กลุ่มที่สองคือโครงประโยค เริ่มประโยคด้วย because แล้วจบลอย ๆ เชื่อมสองประโยคด้วยลูกน้ำเฉย ๆ",
-    "ใช้ although คู่ but และใช้ it has แทน there are ซึ่งแปลตรงมาจากคำว่า มี ค่ะ"
+    "Group two, sentence structure. A because clause standing alone. Two sentences joined with only a comma.",
+    "Although with but. And it has instead of there are, translated straight from the Thai word mee."
+   ],
+   "th": [
+    "กลุ่มสอง โครงประโยค ประโยค because ลอย ๆ และเชื่อมสองประโยคด้วยลูกน้ำเฉย ๆ",
+    "although คู่ but และใช้ it has แทน there are ซึ่งแปลตรงจากคำว่า มี"
    ]
   },
   {
    "k": "compare",
-   "head": "เพิ่มระดับคำศัพท์",
+   "head": "Upgrade your vocabulary",
    "a": {
-    "title": "ซ้ำ / พื้นฐาน",
+    "title": "Repeated / basic",
     "items": [
      "good · bad · big",
      "very important",
@@ -88,7 +101,7 @@
     ]
    },
    "b": {
-    "title": "แม่นขึ้น (B2+)",
+    "title": "More precise (B2+)",
     "items": [
      "beneficial · harmful · substantial",
      "crucial / essential",
@@ -97,28 +110,37 @@
     ]
    },
    "say": [
-    "เกณฑ์ lexical resource ต้องการคำที่แม่นขึ้น ไม่ใช่คำยาก",
-    "เปลี่ยน good เป็น beneficial very important เป็น crucial และ a lot of problems เป็น numerous challenges จะช่วยดันคะแนนขึ้นค่ะ"
+    "The vocabulary criterion wants precise words, not difficult words.",
+    "Good becomes beneficial. Very important becomes crucial. A lot of problems becomes numerous challenges."
+   ],
+   "th": [
+    "เกณฑ์คำศัพท์ต้องการคำที่แม่นยำ ไม่ใช่คำยาก",
+    "good เป็น beneficial, very important เป็น crucial, a lot of problems เป็น numerous challenges"
    ]
   },
   {
    "k": "points",
-   "head": "ตรวจ 5 นาทีแบบผู้สอบ",
+   "head": "5-minute examiner check",
    "items": [
-    "**รอบ 1 (1 นาที):** ตอบโจทย์ครบทุกส่วนไหม มี thesis/overview ไหม",
-    "**รอบ 2 (2 นาที):** กริยา–ประธาน, -s, a/the, กาล",
-    "**รอบ 3 (1 นาที):** คำซ้ำ → เปลี่ยนคำ",
-    "**รอบ 4 (1 นาที):** นับคำโดยประมาณ (บรรทัด × คำต่อบรรทัด)"
+    "**Round 1 (1 min):** all parts answered? thesis / overview there?",
+    "**Round 2 (2 min):** subject–verb, -s, a/the, tenses",
+    "**Round 3 (1 min):** repeated words → swap them",
+    "**Round 4 (1 min):** rough word count (lines × words per line)"
    ],
    "say": [
-    "ตรวจงานห้านาทีแบ่งสี่รอบ รอบแรกดูว่าตอบโจทย์ครบไหม",
-    "รอบสองดูแกรมมาร์พื้นฐาน ประธานกริยา s a the และกาล",
-    "รอบสามหาคำที่ซ้ำแล้วเปลี่ยน และรอบสุดท้ายนับคำให้ครบตามเกณฑ์ค่ะ"
+    "Five minutes, four rounds. Round one: did you answer every part?",
+    "Round two: basic grammar. Subject and verb, s, a and the, tenses.",
+    "Round three: replace repeated words. Round four: check your word count."
+   ],
+   "th": [
+    "ห้านาที สี่รอบ รอบแรก ตอบโจทย์ครบทุกส่วนไหม",
+    "รอบสอง แกรมมาร์พื้นฐาน ประธานกริยา s, a, the และกาล",
+    "รอบสาม เปลี่ยนคำที่ซ้ำ รอบสี่ นับคำให้ครบ"
    ]
   },
   {
    "k": "examples",
-   "head": "ก่อน → หลังแก้",
+   "head": "Before → after",
    "v": "eric",
    "items": [
     [
@@ -131,7 +153,10 @@
     ]
    ],
    "say": [
-    "ฟังประโยคก่อนและหลังแก้ ประโยคแรกผิดสี่จุด ประโยคที่สองถูกต้องและใช้คำที่แม่นยำขึ้นมากค่ะ"
+    "Listen to the before and after. The first sentence has four errors. The second is correct, and much more precise."
+   ],
+   "th": [
+    "ฟังก่อนและหลังแก้ ประโยคแรกผิดสี่จุด ประโยคที่สองถูกต้อง และแม่นยำขึ้นมาก"
    ]
   },
   {
@@ -146,15 +171,25 @@
    "a": 1,
    "why": "The number of … = เอกพจน์ → has increased (ไม่ใช่ passive)",
    "say": [
-    "ข้อนี้ the number of tourists ประธานหลักคือ the number เป็นเอกพจน์",
-    "จึงใช้ has increased ข้อนี้คนไทยผิดเยอะมากใน Task 1 ค่ะ"
-   ]
+    "The number of tourists. The main subject is the number, which is singular.",
+    "So: has increased. Thai learners get this wrong a lot in task one."
+   ],
+   "th": [
+    "the number of tourists ประธานหลักคือ the number เป็นเอกพจน์",
+    "จึงใช้ has increased คนไทยผิดข้อนี้บ่อยมากใน Task 1"
+   ],
+   "head": "IELTS Writing check"
   },
   {
    "k": "tip",
-   "text": "ทำ **รายการข้อผิดส่วนตัว** (5–10 ข้อ) จากงานเขียนที่ผ่านมา แล้วตรวจรายการนี้ทุกครั้งก่อนส่ง",
+   "text": "Make a **personal error list** (5–10 items) from your past writing, and check it every time before you submit.",
    "say": [
-    "สุดท้าย ทำรายการข้อผิดส่วนตัวห้าถึงสิบข้อจากงานเขียนที่ผ่านมา แล้วตรวจรายการนี้ทุกครั้งก่อนส่ง เป็นวิธีที่เร็วที่สุดในการขยับ band ค่ะ"
+    "Last step. Make a personal list of five to ten errors from your past writing.",
+    "Check that list before you submit anything. It's the fastest way to move up a band."
+   ],
+   "th": [
+    "ขั้นสุดท้าย ทำรายการข้อผิดส่วนตัวห้าถึงสิบข้อจากงานเขียนที่ผ่านมา",
+    "ตรวจรายการนี้ก่อนส่งทุกครั้ง เป็นวิธีที่เร็วที่สุดในการขยับ band"
    ]
   }
  ],
@@ -268,6 +303,28 @@
    ],
    "a": 0,
    "why": "the government"
+  },
+  {
+   "q": "Which sentence is correct?",
+   "o": [
+    "It has many temples in Ayutthaya.",
+    "There are many temples in Ayutthaya.",
+    "There have many temples in Ayutthaya.",
+    "It is many temples in Ayutthaya."
+   ],
+   "a": 1,
+   "why": "มี (existence) → There are"
+  },
+  {
+   "q": "\"Pollution is a ___ problem in big cities.\" (more precise than 'big')",
+   "o": [
+    "very",
+    "much",
+    "major",
+    "lot"
+   ],
+   "a": 2,
+   "why": "major problem"
   }
  ],
  "notes": [

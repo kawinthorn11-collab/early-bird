@@ -17,15 +17,16 @@ const page = task.page(PAGE);
 const srcs = () => page.evaluate(() => [...document.querySelectorAll('img')].filter((i) => i.naturalWidth > 300 && i.src.includes('/asb/')).map((i) => i.src));
 for (const [key, prompt] of todo) {
   const before = new Set(await srcs());
-  await page.click("loc=role:textbox[name='คุณต้องการสร้างอะไร']", { label: "Focus the prompt box" });
+  await page.click("loc=css:[aria-label='คุณต้องการสร้างอะไร'], [aria-label='What do you want to create?']", { label: "Focus the prompt box" });
   await page.keyboard.press("Meta+A"); await page.keyboard.press("Backspace");
   await page.keyboard.insertText(prompt);
-  await page.click("loc=css:button[aria-label='เริ่มสร้าง']", { label: "Generate image" });
+  await page.click("loc=css:button[aria-label='เริ่มสร้าง'], button[aria-label='Start generation']", { label: "Generate image" });
   let fresh = null;
   for (let t = 0; t < 45 && !fresh; t++) { await page.waitForTimeout(3000); fresh = (await srcs()).find((s) => !before.has(s)); }
   if (!fresh) { console.log("TIMEOUT", key); continue; }
   await page.waitForTimeout(1500);
-  const b64 = await page.evaluate(async (u) => { const r = await fetch(u.replace(/=[^/]*$/, '') + '=w2048'); const buf = new Uint8Array(await r.arrayBuffer()); let s = ''; for (let i = 0; i < buf.length; i += 8192) s += String.fromCharCode(...buf.subarray(i, i + 8192)); return btoa(s); }, fresh);
+  const b64 = await page.evaluate(async (u) => { let r = await fetch(u.replace(/=[^/]*$/, '') + '=w2048'); if (!r.ok || !(r.headers.get('content-type') || '').startsWith('image/')) r = await fetch(u); if (!(r.headers.get('content-type') || '').startsWith('image/')) return null; const buf = new Uint8Array(await r.arrayBuffer()); let s = ''; for (let i = 0; i < buf.length; i += 8192) s += String.fromCharCode(...buf.subarray(i, i + 8192)); return btoa(s); }, fresh);
+  if (!b64) { console.log("BADIMG", key); continue; }
   await fs.writeFile(`${ROOT}/scripts/flow/art-raw/${key}.jpg`, Buffer.from(b64, "base64"));
   mine[key] = true;
   await fs.writeFile(`${ROOT}/scripts/flow/art-done-${WORKER}.json`, JSON.stringify(mine));

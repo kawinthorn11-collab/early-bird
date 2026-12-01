@@ -10,82 +10,100 @@
   {
    "k": "title",
    "big": "TOEIC Game Plan",
-   "sub": "รวมทุกกลยุทธ์ไว้ในตอนเดียว",
+   "sub": "Every strategy in one clip",
    "say": [
-    "สวัสดีค่ะ ใกล้จบคอร์สแล้ว ตอนนี้คือการรวบกลยุทธ์ TOEIC ทั้งหมดเป็นแผนวันสอบหนึ่งหน้า พิมพ์ชีทของตอนนี้ไปอ่านก่อนเข้าห้องสอบได้เลยค่ะ"
+    "Time to pack every TOEIC strategy into a one-page test-day plan.",
+    "Print this clip's sheet and read it right before you walk into the exam room."
+   ],
+   "th": [
+    "ได้เวลารวบทุกกลยุทธ์ TOEIC เป็นแผนวันสอบหนึ่งหน้า",
+    "พิมพ์ชีทของคลิปนี้ แล้วอ่านก่อนเดินเข้าห้องสอบ"
    ]
   },
   {
    "k": "formula",
-   "head": "Listening: กฎ 4 พาร์ต",
+   "head": "Listening: rules for 4 parts",
    "rows": [
     [
      "Part 1",
-     "มีคน → ฟัง -ing · ไม่มีคน → passive · ตัดของที่ไม่มีในรูป"
+     "people → -ing · no people → passive · cross out what isn't there"
     ],
     [
      "Part 2",
-     "ฟังคำแรก (Wh-) · ตัดเสียงซ้ำ · คำตอบอ้อมมักถูก"
+     "catch the first word · cross out sound-alikes · indirect answers often right"
     ],
     [
      "Part 3–4",
-     "อ่านคำถามล่วงหน้า · ฟังไปตอบไป · หา paraphrase"
+     "preview questions · answer while listening · find the paraphrase"
     ],
     [
-     "ทุกพาร์ต",
-     "พลาดข้อไหน ปล่อย แล้วตั้งสมาธิข้อต่อไปทันที"
+     "every part",
+     "missed one? let it go, focus on the next one now"
     ]
    ],
    "say": [
-    "ทบทวนการฟัง พาร์ตหนึ่งดูว่ามีคนหรือไม่ พาร์ตสองฟังคำแรกและตัดเสียงซ้ำ",
-    "พาร์ตสามสี่อ่านคำถามล่วงหน้าและมองหา paraphrase",
-    "และกฎทองทุกพาร์ต พลาดข้อไหนให้ปล่อยทันที อย่าคิดค้างจนพลาดข้อถัดไปค่ะ"
+    "Listening review. Part one, people or no people. Part two, the first word, and cross out sound-alikes.",
+    "Parts three and four, preview the questions and look for paraphrases.",
+    "And the golden rule. Missed one? Let it go immediately. Don't lose the next question too."
+   ],
+   "th": [
+    "ทบทวนการฟัง พาร์ตหนึ่ง มีคนหรือไม่มี พาร์ตสอง คำแรก และตัดเสียงซ้ำ",
+    "พาร์ตสามสี่ อ่านคำถามล่วงหน้า หา paraphrase",
+    "กฎทอง พลาดข้อไหน ปล่อยทันที อย่าเสียข้อถัดไปด้วย"
    ]
   },
   {
    "k": "formula",
-   "head": "Reading: แผนเวลา",
+   "head": "Reading: time plan",
    "rows": [
     [
      "Part 5 (30)",
-     "10 นาที · ดูตัวเลือกก่อน: ชนิดคำ / แกรมมาร์ / ศัพท์"
+     "10 min · options first: word form / grammar / vocabulary"
     ],
     [
      "Part 6 (16)",
-     "8 นาที · ข้อประโยคดูบริบทก่อน-หลัง"
+     "8 min · sentence gaps: read before and after"
     ],
     [
      "Part 7 (54)",
-     "55 นาที · อ่านคำถามก่อน · scan · ข้อคู่ข้ามข้อความ"
+     "55 min · questions first · scan · link double texts"
     ],
     [
-     "2 นาทีสุดท้าย",
-     "ระบายทุกข้อที่ว่าง (ไม่หักคะแนน)"
+     "last 2 minutes",
+     "fill in every blank (no penalty)"
     ]
    ],
    "say": [
+    "Reading review. Ten minutes for part five, eight for part six, fifty-five for part seven.",
+    "In the last two minutes, fill in every blank. There's no penalty."
+   ],
+   "th": [
     "ทบทวนการอ่าน พาร์ตห้าสิบนาที พาร์ตหกแปดนาที พาร์ตเจ็ดห้าสิบห้านาที",
-    "และสองนาทีสุดท้ายต้องระบายทุกข้อที่ยังว่าง เพราะไม่หักคะแนนค่ะ"
+    "สองนาทีสุดท้าย ระบายทุกข้อที่ว่าง ไม่หักคะแนน"
    ]
   },
   {
    "k": "points",
-   "head": "กับดักที่เรียนมาทั้งปี",
+   "head": "The traps you've learned",
    "items": [
-    "**since/for** → present perfect (W10)",
-    "**despite + noun / although + clause** (W32)",
-    "**look forward to + V-ing**, suggest + V-ing (W16)",
-    "**whose + noun** (W22) · **If + present, will** (W19)",
-    "**by** = ภายใน · **until** = จนถึง (W14)"
+    "**since / for** → present perfect",
+    "**despite + noun / although + clause**",
+    "**look forward to + V-ing**, suggest + V-ing",
+    "**whose + noun** · **If + present, will**",
+    "**by** = no later than · **until** = up to that time"
    ],
    "say": [
-    "ทบทวนกับดักแกรมมาร์ที่ออกบ่อยที่สุด since for despite although look forward to whose และ if",
-    "ทั้งหมดนี้เราเรียนมาแล้วทั้งปี ถ้าข้อไหนลืม กลับไปดูตอนตามเลขสัปดาห์ในวงเล็บได้เลยค่ะ"
+    "The grammar traps that appear most. Since and for. Despite and although. Look forward to plus i-n-g. Whose. And if.",
+    "You've studied every one of these. Forgot one? Search the lesson list and watch that clip again."
+   ],
+   "th": [
+    "กับดักแกรมมาร์ที่ออกบ่อยที่สุด since กับ for, despite กับ although, look forward to บวก ing, whose และ if",
+    "เราเรียนมาครบทุกข้อแล้ว ลืมข้อไหน หาในรายการบทเรียน แล้วดูคลิปนั้นซ้ำ"
    ]
   },
   {
    "k": "examples",
-   "head": "ศัพท์ธุรกิจหมวดที่ออกบ่อย",
+   "head": "Business vocabulary that shows up a lot",
    "v": "george",
    "items": [
     [
@@ -110,28 +128,40 @@
     ]
    ],
    "say": [
-    "ฟังศัพท์ธุรกิจห้าหมวดที่ออกบ่อย การขนส่ง การเงิน บุคคล การเดินทาง และยอดขาย"
+    "Five business areas that show up again and again. Logistics, finance, HR, travel and sales."
+   ],
+   "th": [
+    "ศัพท์ธุรกิจห้าหมวดที่ออกซ้ำ ๆ การขนส่ง การเงิน บุคคล การเดินทาง และยอดขาย"
    ]
   },
   {
    "k": "points",
-   "head": "คืนก่อนสอบ และเช้าวันสอบ",
+   "head": "The night before, and test morning",
    "items": [
-    "เตรียม **บัตรประจำตัวตามที่ผู้จัดสอบกำหนด** ดินสอ ยางลบ (เช็กประกาศจริง)",
-    "นอนให้พอ ไม่อ่านหนังสือหนักคืนก่อนสอบ",
-    "เช้าวันสอบ ฟังภาษาอังกฤษ 15 นาทีให้หูตื่น",
-    "ไปถึงก่อนเวลาอย่างน้อย 30 นาที"
+    "Prepare **the ID the organiser requires**, pencils, eraser (check the real notice)",
+    "Sleep well. No heavy studying the night before.",
+    "Test morning: 15 minutes of English to wake up your ears",
+    "Arrive at least 30 minutes early"
    ],
    "say": [
-    "คืนก่อนสอบ เตรียมเอกสารตามที่ผู้จัดสอบกำหนด ตรวจจากประกาศจริงเสมอ และนอนให้พอ",
-    "เช้าวันสอบฟังภาษาอังกฤษสิบห้านาทีให้หูตื่น และไปถึงก่อนเวลาอย่างน้อยสามสิบนาทีค่ะ"
+    "The night before, prepare the documents the organiser requires. Always check the real notice. And sleep.",
+    "On test morning, listen to English for fifteen minutes to wake up your ears. Arrive at least thirty minutes early."
+   ],
+   "th": [
+    "คืนก่อนสอบ เตรียมเอกสารตามที่ผู้จัดสอบกำหนด เช็กจากประกาศจริงเสมอ และนอนให้พอ",
+    "เช้าวันสอบ ฟังภาษาอังกฤษสิบห้านาทีให้หูตื่น ไปถึงก่อนเวลาอย่างน้อยสามสิบนาที"
    ]
   },
   {
    "k": "tip",
-   "text": "ก่อนสอบจริง ทำ **ข้อสอบเต็ม 200 ข้อ จับเวลา 2 ชั่วโมง** อย่างน้อย 2 ชุดจากหนังสือหรือแหล่งทางการ",
+   "text": "Before the real test, do **at least 2 full 200-question tests, timed at 2 hours**, from official or published practice books.",
    "say": [
-    "สุดท้าย ก่อนสอบจริงต้องทำข้อสอบเต็มสองร้อยข้อ จับเวลาสองชั่วโมง อย่างน้อยสองชุด จากหนังสือข้อสอบหรือแหล่งของผู้จัดสอบ เพื่อฝึกความอึดและการคุมเวลาค่ะ"
+    "Before the real test, do at least two full practice tests. Two hundred questions, two hours, timed.",
+    "Use official or published practice books. You're training stamina and timing, not just English."
+   ],
+   "th": [
+    "ก่อนสอบจริง ทำข้อสอบเต็มอย่างน้อยสองชุด สองร้อยข้อ จับเวลาสองชั่วโมง",
+    "ใช้หนังสือข้อสอบทางการหรือที่ตีพิมพ์ เรากำลังฝึกความอึดและการคุมเวลา ไม่ใช่แค่ภาษาอังกฤษ"
    ]
   }
  ],
@@ -244,6 +274,27 @@
    ],
    "a": 0,
    "why": "ปล่อยแล้วไปข้อต่อไป"
+  },
+  {
+   "q": "Q: \"Who's going to lead the training?\"",
+   "o": [
+    "In the main hall.",
+    "Ms. Patel will.",
+    "Yes, it's training."
+   ],
+   "a": 1,
+   "why": "who → คน"
+  },
+  {
+   "q": "Our quarterly ___ exceeded the forecast by 10%.",
+   "o": [
+    "itinerary",
+    "receipt",
+    "revenue",
+    "applicant"
+   ],
+   "a": 2,
+   "why": "revenue = รายได้"
   }
  ],
  "notes": [
