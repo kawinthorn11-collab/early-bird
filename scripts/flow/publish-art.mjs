@@ -10,7 +10,8 @@ const RAW = path.join(ROOT, 'scripts/flow/art-raw'), OUT = path.join(ROOT, 'publ
 const art = {};
 for (const f of (await readdir(RAW)).filter((x) => /^[A-Z]\d\d-\d+\.jpg$/.test(x)).sort()) {
   const dest = path.join(OUT, f);
-  try { await access(dest); } catch { await run('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '70', '-Z', '1000', path.join(RAW, f), '--out', dest]); }
+  const ok = await access(dest).then(() => true, () => run('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '70', '-Z', '1000', path.join(RAW, f), '--out', dest]).then(() => true, () => false));
+  if (!ok) { console.log('skip (not an image)', f); continue; }
   const id = f.slice(0, 3);
   (art[id] ??= []).push(`art/${f}`);
 }

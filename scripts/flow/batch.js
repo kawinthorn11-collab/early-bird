@@ -26,8 +26,9 @@ for (const [key, prompt] of todo) {
   if (!fresh) { console.log("TIMEOUT", key); continue; }
   await page.waitForTimeout(1500);
   const b64 = await page.evaluate(async (u) => { let r = await fetch(u.replace(/=[^/]*$/, '') + '=w2048'); if (!r.ok || !(r.headers.get('content-type') || '').startsWith('image/')) r = await fetch(u); if (!(r.headers.get('content-type') || '').startsWith('image/')) return null; const buf = new Uint8Array(await r.arrayBuffer()); let s = ''; for (let i = 0; i < buf.length; i += 8192) s += String.fromCharCode(...buf.subarray(i, i + 8192)); return btoa(s); }, fresh);
-  if (!b64) { console.log("BADIMG", key); continue; }
-  await fs.writeFile(`${ROOT}/scripts/flow/art-raw/${key}.jpg`, Buffer.from(b64, "base64"));
+  const img = b64 && Buffer.from(b64, "base64");
+  if (!img || !/^(\xff\xd8|\x89PNG|RIFF)/.test(img.subarray(0, 4).toString("latin1"))) { console.log("BADIMG", key); continue; }
+  await fs.writeFile(`${ROOT}/scripts/flow/art-raw/${key}.jpg`, img);
   mine[key] = true;
   await fs.writeFile(`${ROOT}/scripts/flow/art-done-${WORKER}.json`, JSON.stringify(mine));
   console.log("OK", key);
