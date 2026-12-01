@@ -14,7 +14,7 @@ import { DailyQuestion } from './Speak';
 import { exportAll, importAll, idbSet } from './db';
 import { Back, Card, Check, go } from './ui';
 import { setSfx, sfx, HAS_SERVER } from './audio';
-import { TRACKS as SOUNDS, playMusic, type TrackId } from './music';
+import { TRACKS as SOUNDS, playMusic, setMusicVolume, type TrackId } from './music';
 import { reducedMotion } from './motion';
 
 const PIP_LINES = ['แค่ 2 นาที เดี๋ยวก็จบ', 'วันนี้ไม่ต้องเก่ง แค่เริ่ม', 'เตรียมโจทย์ไว้ 6 ข้อแล้ว', 'มีข้อพูดด้วย 1 ประโยค', 'แตะปุ่มเหลืองเลย'];
@@ -502,6 +502,8 @@ export function useTheme() {
     // only after saved settings load, or this write would replace them with defaults
     if (ready && xmas && s.xmasYear !== seasonYear()) setSettings({ musicTrack: 'xmas', xmasYear: seasonYear() });
   }, [ready, xmas, s.xmasYear]);
-  useEffect(() => { playMusic(s.music ? s.musicTrack : null, s.musicVol); }, [s.music, s.musicTrack, s.musicVol]);
+  useEffect(() => { playMusic(s.music ? s.musicTrack : null, s.musicVol); }, [s.music, s.musicTrack]);
+  // a volume change alone must not restart the piece from bar 1
+  useEffect(() => { setMusicVolume(s.musicVol); }, [s.musicVol]);
 }
 
