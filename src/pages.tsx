@@ -453,6 +453,7 @@ export function SettingsPage() {
         <Card>
           <h3>หน้าตาและเสียง</h3>
           <label className="field">ธีม <select value={s.theme} onChange={(e) => setSettings({ theme: e.target.value as never })}><option value="auto">ตามเครื่อง</option><option value="light">สว่าง</option><option value="dark">มืด</option></select></label>
+          <label className="field">ธีมคริสต์มาส <select value={s.season} onChange={(e) => setSettings({ season: e.target.value as never })}><option value="auto">อัตโนมัติ (1 ธ.ค.–6 ม.ค.)</option><option value="on">เปิด</option><option value="off">ปิด</option></select></label>
           <label className="check"><input type="checkbox" checked={s.sfx} onChange={(e) => { setSettings({ sfx: e.target.checked }); setSfx(e.target.checked); }} /> เสียงเอฟเฟกต์</label>
           <label className="check"><input type="checkbox" checked={s.music} onChange={(e) => setSettings({ music: e.target.checked })} /> เสียงประกอบตอนเรียน</label>
           <div className="sound-list" role="radiogroup" aria-label="แนวเสียง">
@@ -505,5 +506,6 @@ export function useTheme() {
   useEffect(() => { playMusic(s.music ? s.musicTrack : null, s.musicVol); }, [s.music, s.musicTrack]);
   // a volume change alone must not restart the piece from bar 1
   useEffect(() => { setMusicVolume(s.musicVol); }, [s.musicVol]);
+  return xmas;
 }
 

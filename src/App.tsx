@@ -18,6 +18,7 @@ import { QuickRun } from './QuickRun';
 import { Disclaimer, celebrate, go } from './ui';
 import { reducedMotion } from './motion';
 import { useStudyTimer } from './studyTimer';
+import { Season, SoundHint } from './SeasonDecor';
 
 export const APP_NAME = 'Early Bird';
 
@@ -71,7 +72,7 @@ const TABS: { path: string; label: string; match: string[] }[] = [
 export default function App() {
   const { ready, p, s, setSettings } = useStore();
   const h = useHash();
-  useTheme();
+  const xmas = useTheme();
   useStudyTimer();
   const [, a = '', b, c] = h.split('/');
   const route = a.replace(/[^a-z-]/g, '') || 'home';
@@ -113,11 +114,15 @@ export default function App() {
           {TABS.map((t) => <button key={t.path} className={tab === t ? 'on' : ''} aria-current={tab === t ? 'page' : undefined} onClick={() => go(`/${t.path}`)}>{t.label}</button>)}
         </nav>
         <div className="top-tools">
-          <button className={`sound-toggle ${s.music ? 'on' : ''}`} aria-pressed={s.music} title={s.music ? 'ปิดเสียงประกอบ' : 'เปิดเสียงประกอบ'} onClick={() => setSettings({ music: !s.music })}>
-            <span className="eq" aria-hidden="true"><i /><i /><i /></span><span className="sr">เสียงประกอบ</span>
-          </button>
+          <span className="sound-spot">
+            <button className={`sound-toggle ${s.music ? 'on' : ''}`} aria-pressed={s.music} title={s.music ? 'ปิดเสียงประกอบ' : 'เปิดเสียงประกอบ'} onClick={() => setSettings({ music: !s.music })}>
+              <span className="eq" aria-hidden="true"><i /><i /><i /></span><span className="sr">เสียงประกอบ</span>
+            </button>
+            {xmas && route === 'home' && <SoundHint />}
+          </span>
           <XpChip xp={p.xp} />
         </div>
+        {xmas && <Season />}
       </header>
       <main className="wrap"><div className="page-in" key={h}><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></div></main>
       <footer className="foot">
