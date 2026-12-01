@@ -5,21 +5,26 @@
  "track": "slang",
  "title_th": "สลับโหมด: ภาษาเพื่อน vs ภาษาทางการ",
  "title_en": "Switching registers: casual vs formal",
- "goal_th": "เปลี่ยนประโยคภาษาวัยรุ่นเป็นภาษาสุภาพหรือทางการได้ และเลือกระดับภาษาให้เหมาะกับคนฟัง (เพื่อน อาจารย์ สัมภาษณ์งาน)",
+ "goal_th": "เปลี่ยนประโยคภาษาวัยรุ่นเป็นภาษาสุภาพ/ทางการได้ด้วยสูตร 4 ข้อ และเลือกระดับภาษาให้เหมาะกับเพื่อน อาจารย์ ผู้สอบ และการสัมภาษณ์ทุน",
  "scenes": [
   {
    "k": "title",
    "big": "Casual ↔ Formal",
-   "sub": "เนทีฟเก่งเพราะรู้ว่าตอนไหนพูดแบบไหน",
+   "sub": "Switching registers: casual vs formal",
    "say": [
-    "สวัสดีครับ คลิปสุดท้ายของชุดภาษาวัยรุ่น สิ่งที่ทำให้คนดูเก่งภาษาจริง ๆ ไม่ใช่รู้สแลงเยอะ แต่คือรู้ว่าตอนไหนควรพูดแบบเพื่อน ตอนไหนควรพูดแบบทางการครับ"
+    "What makes someone truly good at a language isn't knowing slang. It's knowing when not to use it.",
+    "Today you learn to switch modes, from friends to professors, examiners, and scholarship interviews."
+   ],
+   "th": [
+    "สิ่งที่ทำให้คนเก่งภาษาจริง ๆ ไม่ใช่การรู้สแลง แต่คือรู้ว่าเมื่อไรไม่ควรใช้",
+    "วันนี้เรียนการสลับโหมด จากเพื่อน ไปเป็นอาจารย์ ผู้สอบ และการสัมภาษณ์ทุน"
    ]
   },
   {
    "k": "compare",
-   "head": "ประโยคเดียว สองโหมด",
+   "head": "Same meaning, two modes",
    "a": {
-    "title": "กับเพื่อน",
+    "title": "With friends",
     "items": [
      "Wanna grab lunch?",
      "I dunno.",
@@ -29,91 +34,81 @@
     ]
    },
    "b": {
-    "title": "กับอาจารย์ / ที่ทำงาน",
+    "title": "Professor / work / interview",
     "items": [
      "Would you like to have lunch?",
      "I'm not sure.",
-     "I apologize for the mistake.",
+     "I apologise for the mistake.",
      "Could you give me a moment?",
      "That's excellent work."
     ]
    },
    "say": [
-    "ดูสองฝั่ง ความหมายเดียวกัน แต่ระดับภาษาต่างกัน ฝั่งซ้ายใช้กับเพื่อน ฝั่งขวาใช้กับอาจารย์ ลูกค้า หรือตอนสัมภาษณ์งานครับ"
-   ]
-  },
-  {
-   "k": "examples",
-   "head": "ฟังโหมดเพื่อน",
-   "v": "liam",
-   "items": [
-    [
-     "Hey, you wanna hang out later?",
-     "ชวนเพื่อน"
-    ],
-    [
-     "Sorry, I gotta bail. Something came up.",
-     "เลื่อนนัดกับเพื่อน"
-    ],
-    [
-     "Dude, that presentation was fire.",
-     "ชมเพื่อน"
-    ]
+    "Left: friends. Right: professors, clients, and scholarship committees. Same meaning, different level."
    ],
-   "say": [
-    "ฟังโหมดเพื่อนก่อน แล้วคลิปต่อไปจะเป็นประโยคเดียวกันในโหมดทางการครับ"
+   "th": [
+    "ซ้ายคือกับเพื่อน ขวาคือกับอาจารย์ ลูกค้า และกรรมการทุน ความหมายเดียวกัน ระดับต่างกัน"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟังโหมดทางการ",
-   "v": "liam",
+   "head": "Formal mode",
    "items": [
     [
      "Would you be available to meet later today?",
      "ชวนแบบทางการ"
     ],
     [
-     "I'm sorry, but I won't be able to attend. Something urgent came up.",
+     "I'm sorry, but I won't be able to attend. Something urgent has come up.",
      "ขอยกเลิกแบบทางการ"
     ],
     [
      "Your presentation was excellent. The examples were very clear.",
      "ชมแบบทางการ"
+    ],
+    [
+     "I'm applying for this scholarship because I want to study in an English-speaking environment.",
+     "สัมภาษณ์ทุน"
     ]
    ],
    "say": [
-    "ประโยคเดียวกันในโหมดทางการ ยาวกว่า ใช้คำเต็ม และสุภาพกว่าครับ"
+    "Formal English is longer, uses full forms, and sounds calm. Repeat each line slowly and clearly."
+   ],
+   "th": [
+    "ภาษาทางการยาวกว่า ใช้รูปเต็ม และฟังสุขุม พูดตามช้า ๆ ชัด ๆ"
    ]
   },
   {
    "k": "formula",
-   "head": "สูตรเปลี่ยนเป็นทางการ",
+   "head": "4-step formal switch",
    "rows": [
     [
-     "รูปย่อ → รูปเต็ม",
-     "gonna → going to, wanna → would like to"
+     "contractions → full",
+     "gonna → going to · wanna → would like to"
     ],
     [
-     "สแลง → คำมาตรฐาน",
-     "fire → excellent, bail → cancel"
+     "slang → standard",
+     "fire → excellent · bail → cancel"
     ],
     [
-     "คำสั่ง → คำขอ",
+     "orders → requests",
      "Gimme… → Could you please…"
     ],
     [
-     "ตัดคำเติม",
-     "like, kinda, you know → ตัดออก"
+     "cut fillers",
+     "like, kinda, you know → remove"
     ]
    ],
    "say": [
-    "สูตรเปลี่ยนเป็นทางการมีสี่ข้อ ใช้รูปเต็ม เปลี่ยนสแลงเป็นคำมาตรฐาน เปลี่ยนคำสั่งเป็นคำขอ และตัดคำเติมอย่าง like ออกครับ"
+    "Four steps. Full forms. Standard words instead of slang. Requests instead of orders. And cut the fillers."
+   ],
+   "th": [
+    "สี่ขั้น ใช้รูปเต็ม ใช้คำมาตรฐานแทนสแลง ใช้คำขอแทนคำสั่ง และตัดคำเติมออก"
    ]
   },
   {
    "k": "fix",
-   "head": "ใช้ผิดโหมด",
+   "head": "Wrong mode",
    "items": [
     [
      "To professor: Yo, wassup?",
@@ -123,23 +118,29 @@
     [
      "Interview: I'm kinda good at English, lol.",
      "**I have a good command of English.**",
-     "สัมภาษณ์งาน"
+     "สัมภาษณ์"
     ],
     [
-     "To friend: I would like to inquire whether you are available.",
+     "To a friend: I would like to inquire whether you are available.",
      "**You free later?**",
-     "กับเพื่อนทางการเกินไปก็แปลก"
+     "ทางการเกินไปก็แปลก"
     ]
    ],
    "say": [
-    "ข้อสุดท้ายสำคัญ ทางการเกินไปกับเพื่อนก็ฟังแปลกเหมือนกัน เนทีฟจะหัวเราะว่าพูดเหมือนหุ่นยนต์ครับ"
+    "And the opposite mistake: too formal with a friend sounds robotic. Native speakers will laugh."
+   ],
+   "th": [
+    "และผิดอีกด้าน ทางการเกินไปกับเพื่อนฟังเหมือนหุ่นยนต์ เนทีฟจะหัวเราะ"
    ]
   },
   {
    "k": "tip",
-   "text": "ก่อนพูดถามตัวเอง: **คนฟังเป็นใคร?** เพื่อน → casual · อาจารย์/ลูกค้า/สัมภาษณ์ → formal",
+   "text": "Audience check: ก่อนพูดหรือเขียนถาม **คนฟังเป็นใคร?** เพื่อน → casual · อาจารย์/ลูกค้า/กรรมการทุน/ผู้สอบ IELTS → formal",
    "say": [
-    "สรุป ก่อนพูดถามตัวเองว่าคนฟังเป็นใคร ถ้าเป็นเพื่อนใช้ภาษาที่เรียนในชุดนี้ได้เต็มที่ ถ้าเป็นอาจารย์หรือที่ทำงานใช้ภาษาจากบทเรียนหลักครับ"
+    "Before you speak or write, ask one question. Who is my audience? Friends: casual. Professors, clients, scholarship panels, examiners: formal."
+   ],
+   "th": [
+    "ก่อนพูดหรือเขียน ถามคำถามเดียว คนฟังเป็นใคร เพื่อนใช้ casual อาจารย์ ลูกค้า กรรมการทุน ผู้สอบ ใช้ formal"
    ]
   }
  ],
@@ -158,7 +159,7 @@
   {
    "q": "Formal version of \"My bad!\"",
    "o": [
-    "I apologize for the mistake.",
+    "I apologise for the mistake.",
     "Oops lol, my bad, whatever, it happens.",
     "Whatever.",
     "Bet."
@@ -167,7 +168,7 @@
    "why": "ขอโทษทางการ"
   },
   {
-   "q": "Which greeting fits an email to a professor?",
+   "q": "Greeting for an email to a professor:",
    "o": [
     "Yo prof,",
     "Dear Professor Smith,",
@@ -175,18 +176,18 @@
     "Hey dude,"
    ],
    "a": 1,
-   "why": "ทางการ"
+   "why": "Dear …"
   },
   {
-   "q": "In a job interview, which is best?",
+   "q": "Best in a scholarship interview:",
    "o": [
     "I'm kinda good at stuff, like, honestly.",
     "I'm lowkey the best.",
     "I have strong communication skills.",
-    "No cap, hire me."
+    "No cap, pick me."
    ],
    "a": 2,
-   "why": "ภาษามืออาชีพ"
+   "why": "มืออาชีพ"
   },
   {
    "q": "Formal version of \"Gimme a sec.\"",
@@ -200,7 +201,7 @@
    "why": "คำขอสุภาพ"
   },
   {
-   "q": "Being too formal with close friends can sound:",
+   "q": "Too formal with close friends sounds:",
    "o": [
     "strange or robotic",
     "perfect and very natural every time",
@@ -208,10 +209,10 @@
     "rude"
    ],
    "a": 0,
-   "why": "แปลก/เหมือนหุ่นยนต์"
+   "why": "แปลก"
   },
   {
-   "q": "To make speech formal, you should remove:",
+   "q": "To make speech formal, remove:",
    "o": [
     "all the verbs in every sentence",
     "fillers like 'like' and 'you know'",
@@ -222,7 +223,7 @@
    "why": "ตัดคำเติม"
   },
   {
-   "q": "\"That's fire\" in formal English is closer to:",
+   "q": "\"That's fire\" in formal English:",
    "o": [
     "That's burning.",
     "That's hot and spicy like real fire.",
@@ -230,7 +231,7 @@
     "That's dangerous."
    ],
    "a": 2,
-   "why": "fire = excellent"
+   "why": "excellent"
   }
  ]
 }

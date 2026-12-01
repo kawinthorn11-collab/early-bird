@@ -5,61 +5,63 @@
  "track": "slang",
  "title_th": "สำนวนวัยรุ่น: no cap, spill the tea, it's not that deep",
  "title_en": "Gen Z expressions: no cap, spill the tea, hit me up",
- "goal_th": "เข้าใจสำนวนวัยรุ่นอเมริกันที่เจอในโซเชียลและซีรีส์ และใช้บางคำกับเพื่อนได้อย่างเหมาะสม",
+ "goal_th": "ฟังสำนวนวัยรุ่นอเมริกันในโซเชียลและซีรีส์ออก ใช้บางคำกับเพื่อนอย่างเหมาะสม และรู้ข้อควรระวังเรื่องที่มาและความเหมาะสม",
  "scenes": [
   {
    "k": "title",
    "big": "No Cap!",
-   "sub": "สำนวนที่เห็นในคอมเมนต์ทุกวัน",
+   "sub": "Gen Z expressions: no cap, spill the tea, hit me up",
    "say": [
-    "สวัสดีครับ ตอนนี้เรามาดูสำนวนวัยรุ่นยุคใหม่ ที่เห็นในคอมเมนต์ คลิปสั้น และซีรีส์ ถึงไม่ต้องใช้ทุกคำ แต่ต้องฟังออกครับ"
+    "Scroll any comment section and you'll see these: no cap, spill the tea, bet. You don't need to use them all, but you need to understand them.",
+    "Let's decode the most common ones."
+   ],
+   "th": [
+    "เลื่อนดูคอมเมนต์ที่ไหนก็จะเห็น no cap, spill the tea, bet ไม่ต้องใช้ทุกคำ แต่ต้องเข้าใจ",
+    "มาถอดรหัสคำที่เจอบ่อยที่สุด"
    ]
   },
   {
    "k": "formula",
-   "head": "สำนวนยอดฮิต",
+   "head": "Most common",
    "rows": [
     [
      "no cap",
-     "ไม่โม้ จริง ๆ นะ"
+     "no lie / for real"
     ],
     [
      "spill the tea",
-     "เล่าเรื่องซุบซิบมาเลย"
+     "tell me the gossip"
     ],
     [
      "hit me up",
-     "ทักมาได้เลย"
+     "contact me"
     ],
     [
      "it's not that deep",
-     "ไม่ได้ซีเรียสขนาดนั้น"
+     "it's not that serious"
     ],
     [
      "bet",
-     "โอเค ได้เลย"
+     "okay, sure"
     ],
     [
      "sus",
-     "น่าสงสัย ดูแปลก ๆ"
-    ],
-    [
-     "lowkey/highkey",
-     "แอบ ๆ / ชัด ๆ (ตอน C06)"
+     "suspicious"
     ]
    ],
    "say": [
-    "no cap แปลว่าไม่โม้ spill the tea แปลว่าเล่าเรื่องซุบซิบมา",
-    "hit me up ทักมาได้ it's not that deep ไม่ได้ซีเรียสขนาดนั้น bet แปลว่าโอเค และ sus แปลว่าน่าสงสัยครับ"
+    "No cap means no lie. Spill the tea means tell me the gossip. Hit me up means contact me. It's not that deep means relax, it's not serious. Bet means okay. Sus means suspicious."
+   ],
+   "th": [
+    "no cap ไม่โม้ spill the tea เล่าเรื่องซุบซิบมา hit me up ทักมา it's not that deep ไม่ซีเรียสขนาดนั้น bet โอเค sus น่าสงสัย"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟังแล้วพูดตาม",
-   "v": "liam",
+   "head": "Shadow",
    "items": [
     [
-     "This pizza is the best in town, no cap.",
+     "This is the best pizza in town, no cap.",
      "ไม่โม้"
     ],
     [
@@ -76,7 +78,7 @@
     ],
     [
      "Meet at six? Bet.",
-     "หกโมง? ได้เลย"
+     "หกโมงนะ ได้เลย"
     ],
     [
      "That link looks kinda sus.",
@@ -84,15 +86,18 @@
     ]
    ],
    "say": [
-    "ฟังและพูดตามด้วยน้ำเสียงสบาย ๆ สำนวนพวกนี้ต้องพูดชิล ๆ ถึงจะเป็นธรรมชาติครับ"
+    "Keep the tone relaxed. Slang said stiffly sounds strange."
+   ],
+   "th": [
+    "พูดน้ำเสียงสบาย ๆ สแลงที่พูดแข็ง ๆ ฟังแปลก"
    ]
   },
   {
    "k": "dialogue",
-   "head": "ซุบซิบหลังเลิกเรียน",
+   "head": "After class",
    "cast": [
     {
-     "name": "Mia",
+     "name": "Ryan",
      "v": "chris"
     },
     {
@@ -109,7 +114,7 @@
     [
      1,
      "Honestly, it's not that deep. He just got a part-time job.",
-     "จริง ๆ ไม่ได้ซีเรียส เขาได้งานพาร์ตไทม์"
+     "ไม่ได้ซีเรียส เขาได้งานพาร์ตไทม์"
     ],
     [
      0,
@@ -124,7 +129,7 @@
     [
      0,
      "Good for him. Tell him to hit me up sometime.",
-     "ดีใจด้วย บอกเขาให้ทักมาบ้างนะ"
+     "ดีใจด้วย บอกเขาให้ทักมาบ้าง"
     ],
     [
      1,
@@ -133,26 +138,35 @@
     ]
    ],
    "say": [
-    "ฟังบทสนทนาที่มีสำนวนวัยรุ่นหลายคำ"
+    "Six expressions in one short chat."
+   ],
+   "th": [
+    "หกสำนวนในบทสนทนาสั้น ๆ"
    ]
   },
   {
    "k": "points",
-   "head": "ข้อควรระวัง",
+   "head": "Use with care",
    "items": [
-    "สแลงเหล่านี้ **เปลี่ยนเร็ว** บางคำอาจดูเชยในอีกปีสองปี",
-    "บางคำมาจาก **AAVE** (ภาษาอังกฤษของชุมชนคนผิวดำในอเมริกา) ใช้อย่างให้เกียรติ ไม่ล้อเลียน",
-    "ใช้กับ **เพื่อนวัยเดียวกัน** เท่านั้น ห้ามใช้ในการสอบหรือที่ทำงาน"
+    "Slang **changes fast**; some words sound old in a year or two",
+    "Several come from **AAVE** (African American English): use respectfully, never to mock",
+    "Friends your age only. **Never** in exams, emails, or interviews"
    ],
    "say": [
-    "ข้อควรระวัง สแลงเปลี่ยนเร็วมาก และหลายคำมาจากภาษาของชุมชนคนผิวดำในอเมริกา ใช้อย่างให้เกียรติ ไม่ล้อเลียน และใช้กับเพื่อนเท่านั้นครับ"
+    "Use with care. Slang ages quickly. Several of these come from African American English, so use them respectfully. And never in exams or at work."
+   ],
+   "th": [
+    "ใช้อย่างระวัง สแลงเก่าเร็ว หลายคำมาจากภาษาของชุมชนคนผิวดำในอเมริกา ใช้อย่างให้เกียรติ และห้ามใช้ในข้อสอบหรือที่ทำงาน"
    ]
   },
   {
    "k": "tip",
-   "text": "เน้น **ฟังออก** มากกว่า **ใช้เยอะ** คนต่างชาติใช้สแลงมากเกินไปจะดูพยายามเกินไป (trying too hard)",
+   "text": "Understand > use: เน้น **ฟังออก** มากกว่า **ใช้เยอะ** ถ้าใช้สแลงทุกประโยค เนทีฟจะรู้สึกว่าพยายามเกินไป (trying too hard)",
    "say": [
-    "เคล็ดลับ ให้เน้นฟังออกมากกว่าใช้เยอะ ถ้าใช้สแลงทุกประโยค เนทีฟจะรู้สึกว่าเราพยายามเกินไป ใช้แค่บางคำให้เป็นธรรมชาติก็พอครับ"
+    "Understanding matters more than using. Slang in every sentence makes you sound like you're trying too hard. A little goes a long way."
+   ],
+   "th": [
+    "การเข้าใจสำคัญกว่าการใช้ สแลงทุกประโยคทำให้ฟังเหมือนพยายามเกินไป ใช้นิดเดียวก็พอ"
    ]
   }
  ],
@@ -166,7 +180,7 @@
     "I'm not lying / for real"
    ],
    "a": 3,
-   "why": "no cap = ไม่โม้"
+   "why": "ไม่โม้"
   },
   {
    "q": "\"Spill the tea\" means:",
@@ -177,7 +191,7 @@
     "be careful"
    ],
    "a": 0,
-   "why": "เล่าเรื่องซุบซิบ"
+   "why": "เล่าซุบซิบ"
   },
   {
    "q": "\"Hit me up\" means:",
@@ -199,10 +213,10 @@
     "It's very complicated."
    ],
    "a": 2,
-   "why": "ไม่ซีเรียสขนาดนั้น"
+   "why": "ไม่ซีเรียส"
   },
   {
-   "q": "A friend says \"Meet at 7?\" You reply \"Bet.\" This means:",
+   "q": "\"Meet at 7?\" \"Bet.\" means:",
    "o": [
     "I'm late.",
     "Let's gamble.",
@@ -213,7 +227,7 @@
    "why": "bet = ได้เลย"
   },
   {
-   "q": "\"That's sus\" means it's:",
+   "q": "\"That's sus\" means:",
    "o": [
     "suspicious",
     "super",
@@ -221,10 +235,10 @@
     "sweet"
    ],
    "a": 0,
-   "why": "sus = น่าสงสัย"
+   "why": "น่าสงสัย"
   },
   {
-   "q": "Where should you NOT use Gen Z slang?",
+   "q": "Where NOT to use Gen Z slang:",
    "o": [
     "chatting with classmates",
     "an IELTS essay",
@@ -235,7 +249,7 @@
    "why": "งานทางการ"
   },
   {
-   "q": "Using slang in every sentence can make you seem:",
+   "q": "Using slang in every sentence can seem:",
    "o": [
     "older",
     "very formal",

@@ -5,43 +5,50 @@
  "track": "sound",
  "title_th": "TH, V/W, L/R: เสียงที่คนไทยต้องฝึกพิเศษ",
  "title_en": "TH, V vs W, L vs R for Thai speakers",
- "goal_th": "ออกเสียง th สองแบบ (think / this), แยก v กับ w และ l กับ r ได้ชัดด้วยตำแหน่งลิ้นและริมฝีปากที่ถูกต้อง",
+ "goal_th": "ออกเสียง th สองแบบ แยก v/w และ l/r ด้วยตำแหน่งลิ้นและปากที่ถูก และใช้กระจกฝึกด้วยตัวเอง",
  "scenes": [
   {
    "k": "title",
    "big": "Think, This, Very, Right",
-   "sub": "สี่เสียงที่บอกว่าเราฝึกมาจริง",
+   "sub": "TH, V vs W, L vs R for Thai speakers",
    "say": [
-    "สวัสดีครับ มีสี่คู่เสียงที่คนไทยพลาดบ่อยที่สุด เพราะไม่มีในภาษาไทย คือ th v w และ l r วันนี้เราจะใช้ตำแหน่งลิ้นและปากฝึกทีละเสียงครับ"
+    "Four sound pairs reveal a Thai accent immediately: th, v and w, and l and r.",
+    "The good news: they're physical. Put your tongue and lips in the right place, and the sound appears."
+   ],
+   "th": [
+    "สี่คู่เสียงที่เผยสำเนียงไทยทันที th, v กับ w, และ l กับ r",
+    "ข่าวดีคือเป็นเรื่องทางกายภาพ วางลิ้นและริมฝีปากให้ถูก เสียงจะออกมาเอง"
    ]
   },
   {
    "k": "formula",
-   "head": "TH สองแบบ",
+   "head": "Two kinds of TH",
    "rows": [
     [
-     "/θ/ ไม่ก้อง",
-     "ลิ้นแตะใต้ฟันบน เป่าลม: think, three, birthday"
+     "/θ/ voiceless",
+     "tongue under top teeth + air: think, three, birthday"
     ],
     [
-     "/ð/ ก้อง",
-     "ลิ้นแตะฟัน + เสียงสั่น: this, that, mother"
+     "/ð/ voiced",
+     "same position + vibration: this, that, mother"
     ],
     [
-     "คนไทยมักพูด",
-     "think → ทิงค์, this → ดิส (ผิด)"
+     "Thai habit",
+     "think → ทิงค์, this → ดิส"
     ]
    ],
    "say": [
-    "th มีสองแบบ แบบไม่ก้อง เอาปลายลิ้นแตะใต้ฟันบนแล้วเป่าลมออก เช่น think three",
-    "แบบก้อง ทำท่าเดียวกันแต่ให้คอสั่น เช่น this that",
-    "คนไทยมักพูดว่า ทิงค์ หรือ ดิส ซึ่งเนทีฟฟังออก แต่รู้ทันทีว่ายังไม่ได้ฝึกครับ"
+    "For voiceless th, put your tongue tip just under your top teeth and blow air. Think. Three.",
+    "For voiced th, same position, but make your throat vibrate. This. That. Mother."
+   ],
+   "th": [
+    "th ไม่ก้อง วางปลายลิ้นใต้ฟันบนแล้วเป่าลม think, three",
+    "th ก้อง ท่าเดียวกันแต่ให้คอสั่น this, that, mother"
    ]
   },
   {
    "k": "examples",
-   "head": "ฝึก TH",
-   "v": "liam",
+   "head": "TH practice",
    "items": [
     [
      "I think so.",
@@ -53,7 +60,7 @@
     ],
     [
      "This is my brother.",
-     "/ð/ /ð/"
+     "/ð/"
     ],
     [
      "Three thousand things.",
@@ -61,40 +68,43 @@
     ],
     [
      "Is that the one?",
-     "/ð/ ×2"
+     "/ð/"
     ]
    ],
    "say": [
-    "ฟังและพูดตาม ใช้กระจกดูว่าปลายลิ้นโผล่ออกมานิดหนึ่งไหมครับ"
+    "Use a mirror. You should see the tip of your tongue for a moment."
+   ],
+   "th": [
+    "ใช้กระจก ควรเห็นปลายลิ้นแว้บหนึ่ง"
    ]
   },
   {
    "k": "compare",
    "head": "V vs W",
    "a": {
-    "title": "V: ฟันบนแตะปากล่าง สั่น",
+    "title": "V: top teeth on bottom lip, buzz",
     "items": [
      "**v**ery, **v**ideo, lo**v**e",
      "**v**est, **v**ine"
     ]
    },
    "b": {
-    "title": "W: ห่อปากกลม ไม่แตะฟัน",
+    "title": "W: round lips, no teeth",
     "items": [
      "**w**ell, **w**ide, **w**e",
      "**w**est, **w**ine"
     ]
    },
    "say": [
-    "v ต้องให้ฟันบนแตะริมฝีปากล่างแล้วสั่น",
-    "w ห่อปากกลมเหมือนจะพูดว่า อู ไม่แตะฟันเลย",
-    "คนไทยมักใช้ ว ทั้งสองตัว ทำให้ vest กับ west ฟังเหมือนกันครับ"
+    "V: top teeth touch your bottom lip, and buzz. W: round your lips like you're saying oo. No teeth at all."
+   ],
+   "th": [
+    "v ฟันบนแตะริมฝีปากล่างแล้วสั่น w ห่อปากกลมเหมือนพูด อู ไม่แตะฟันเลย"
    ]
   },
   {
    "k": "examples",
-   "head": "ฝึกคู่ V/W",
-   "v": "liam",
+   "head": "V/W pairs",
    "items": [
     [
      "vest — west",
@@ -114,35 +124,39 @@
     ]
    ],
    "say": [
-    "ฟังคู่คำแล้วพูดตาม สลับ v กับ w ให้ชัดครับ"
+    "Switch between v and w clearly."
+   ],
+   "th": [
+    "สลับ v กับ w ให้ชัด"
    ]
   },
   {
    "k": "compare",
-   "head": "L vs R",
+   "head": "L vs American R",
    "a": {
-    "title": "L: ปลายลิ้นแตะเหงือกบน",
+    "title": "L: tongue touches the gum",
     "items": [
      "**l**ight, **l**ong, fee**l**",
      "**l**ead, p**l**ay"
     ]
    },
    "b": {
-    "title": "R อเมริกัน: ลิ้นงอ ไม่แตะอะไร",
+    "title": "R: tongue curls, touches nothing",
     "items": [
      "**r**ight, **r**ong, ca**r**",
      "**r**ead, p**r**ay"
     ]
    },
    "say": [
-    "l ปลายลิ้นแตะเหงือกด้านบน",
-    "r แบบอเมริกันลิ้นงอเข้าด้านใน ไม่แตะอะไรเลย และปากห่อเล็กน้อย ไม่ใช่ ร รัวแบบไทยครับ"
+    "L: the tongue tip touches the gum behind your top teeth. American R: the tongue curls back and touches nothing. Not a Thai rolled r."
+   ],
+   "th": [
+    "l ปลายลิ้นแตะเหงือกหลังฟันบน r อเมริกัน ลิ้นงอเข้าไม่แตะอะไรเลย ไม่ใช่ ร รัวแบบไทย"
    ]
   },
   {
    "k": "examples",
-   "head": "ฝึกคู่ L/R",
-   "v": "liam",
+   "head": "L/R pairs",
    "items": [
     [
      "light — right",
@@ -158,18 +172,24 @@
     ],
     [
      "The car is parked over there.",
-     "r อเมริกันท้ายคำ"
+     "American final r"
     ]
    ],
    "say": [
-    "ฟังเสียง r อเมริกันท้ายคำอย่าง car และ there ซึ่งออกเสียงชัด ต่างจากสำเนียงอังกฤษครับ"
+    "Listen to the American r at the end of car and there. It's clearly pronounced."
+   ],
+   "th": [
+    "ฟังเสียง r อเมริกันท้าย car และ there ออกเสียงชัด"
    ]
   },
   {
    "k": "tip",
-   "text": "ใช้ **กระจก** ทุกครั้งที่ฝึก: ดูลิ้น (th) ฟันกับปาก (v) และปากห่อ (w, r)",
+   "text": "Mirror practice: เสียงพวกนี้ฝึกด้วยตาได้ ใช้กล้องหน้ามือถือดูลิ้น (th) ฟันกับปาก (v) และปากห่อ (w, r) วันละ 2 นาที",
    "say": [
-    "เสียงพวกนี้ฝึกด้วยตาได้ ใช้กระจกหรือกล้องหน้ามือถือดูตำแหน่งลิ้นและปากทุกครั้ง แล้วจะแก้ได้เร็วกว่าฟังอย่างเดียวมากครับ"
+    "These sounds can be trained with your eyes. Two minutes a day with your phone's front camera. Watch your tongue, teeth, and lips."
+   ],
+   "th": [
+    "เสียงเหล่านี้ฝึกด้วยตาได้ วันละสองนาทีกับกล้องหน้ามือถือ ดูลิ้น ฟัน และริมฝีปาก"
    ]
   }
  ],
@@ -178,15 +198,15 @@
    "q": "To say \"think\", your tongue should:",
    "o": [
     "touch the lips",
-    "stay flat at the bottom of your mouth the whole time",
+    "stay flat at the bottom of your mouth",
     "curl back",
-    "touch the back of the top teeth, with air"
+    "touch under the top teeth, with air"
    ],
    "a": 3,
-   "why": "/θ/ ปลายลิ้นแตะฟัน เป่าลม"
+   "why": "/θ/"
   },
   {
-   "q": "Which word has the voiced /ð/ sound?",
+   "q": "Which word has voiced /ð/?",
    "o": [
     "this",
     "think",
@@ -194,10 +214,10 @@
     "birthday"
    ],
    "a": 0,
-   "why": "this = ก้อง"
+   "why": "this"
   },
   {
-   "q": "For \"v\", you should:",
+   "q": "For \"v\" you should:",
    "o": [
     "round your lips as if you are going to whistle",
     "touch top teeth to the bottom lip",
@@ -205,7 +225,7 @@
     "touch the tongue to the roof"
    ],
    "a": 1,
-   "why": "v = ฟันแตะปากล่าง"
+   "why": "ฟันแตะปาก"
   },
   {
    "q": "\"vest\" and \"west\" sound the same if you:",
@@ -216,7 +236,7 @@
     "speak slowly"
    ],
    "a": 2,
-   "why": "คนไทยใช้ ว ทั้งคู่"
+   "why": "ใช้ ว ทั้งคู่"
   },
   {
    "q": "The American R is made with the tongue:",
@@ -227,7 +247,7 @@
     "curled back, touching nothing"
    ],
    "a": 3,
-   "why": "ลิ้นงอ ไม่แตะ"
+   "why": "ลิ้นงอ"
   },
   {
    "q": "For L, the tongue tip:",
@@ -238,7 +258,7 @@
     "touches the lips"
    ],
    "a": 0,
-   "why": "ปลายลิ้นแตะเหงือกบน"
+   "why": "แตะเหงือก"
   },
   {
    "q": "Which pair differs only in L/R?",
@@ -252,7 +272,7 @@
    "why": "l / r"
   },
   {
-   "q": "A useful tool for practising these sounds is:",
+   "q": "A useful tool for these sounds:",
    "o": [
     "a dictionary only",
     "a calculator and a timer for each sound",

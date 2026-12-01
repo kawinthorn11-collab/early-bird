@@ -5,54 +5,58 @@
  "track": "sound",
  "title_th": "สระคู่ที่ฟังคล้าย: ship/sheep, full/fool, bad/bed",
  "title_en": "Vowel pairs: ship/sheep, full/fool, bad/bed",
- "goal_th": "แยกสระสั้นกับสระยาว และสระแอ/เอ ในคำที่ใช้บ่อย เพื่อไม่ให้ความหมายเปลี่ยน",
+ "goal_th": "แยกสระสั้น-ยาวและแอ/เอในคำที่ใช้บ่อย เพื่อไม่ให้ความหมายเปลี่ยน และฟังคำคู่ในข้อสอบออก",
  "scenes": [
   {
    "k": "title",
    "big": "Ship or Sheep?",
-   "sub": "สระเปลี่ยน ความหมายเปลี่ยน",
+   "sub": "Vowel pairs: ship/sheep, full/fool, bad/bed",
    "say": [
-    "สวัสดีครับ สระภาษาอังกฤษมีมากกว่าตัวอักษรสระมาก และบางคู่ต่างกันนิดเดียวแต่ความหมายคนละเรื่อง วันนี้เราจะฝึกสามคู่ที่ใช้บ่อยที่สุดครับ"
+    "English has far more vowel sounds than vowel letters. Some pairs differ by a tiny amount, but the meaning changes completely.",
+    "Ship or sheep? Full or fool? Bad or bed? Let's train your ear."
+   ],
+   "th": [
+    "ภาษาอังกฤษมีเสียงสระมากกว่าตัวอักษรสระมาก บางคู่ต่างกันนิดเดียวแต่ความหมายเปลี่ยนสิ้นเชิง",
+    "ship หรือ sheep, full หรือ fool, bad หรือ bed มาฝึกหูกัน"
    ]
   },
   {
    "k": "compare",
-   "head": "อิ สั้น vs อี ยาว",
+   "head": "Short i vs long ee",
    "a": {
-    "title": "/ɪ/ สั้น ผ่อนคลาย",
+    "title": "/ɪ/ short, relaxed",
     "items": [
-     "sh**i**p, l**i**ve, f**i**t, s**i**t",
-     "ปากไม่ยิ้ม เสียงสั้น"
+     "sh**i**p, l**i**ve, f**i**t, s**i**t"
     ]
    },
    "b": {
-    "title": "/iː/ ยาว ยิ้มกว้าง",
+    "title": "/iː/ long, smile",
     "items": [
-     "sh**ee**p, l**ea**ve, f**ee**t, s**ea**t",
-     "ยิ้ม ลากยาว"
+     "sh**ee**p, l**ea**ve, f**ee**t, s**ea**t"
     ]
    },
    "say": [
-    "คู่แรก อิ สั้นกับ อี ยาว เสียงสั้นปากผ่อนคลาย ไม่ยิ้ม",
-    "เสียงยาวยิ้มกว้างแล้วลากเสียง เช่น ship กับ sheep live กับ leave ครับ"
+    "Short i is relaxed and quick. Long ee is a big smile, and you hold it. Ship. Sheep."
+   ],
+   "th": [
+    "อิ สั้นผ่อนคลายและเร็ว อี ยาวยิ้มกว้างแล้วลากเสียง ship, sheep"
    ]
   },
   {
    "k": "examples",
-   "head": "ฝึกคู่ I",
-   "v": "liam",
+   "head": "i pairs",
    "items": [
     [
      "ship — sheep",
-     "สั้น / ยาว"
+     "short / long"
     ],
     [
      "live — leave",
-     "สั้น / ยาว"
+     "short / long"
     ],
     [
      "Please sit in this seat.",
-     "sit สั้น, seat ยาว"
+     "sit / seat"
     ],
     [
      "I live here, but I'll leave soon.",
@@ -60,106 +64,112 @@
     ]
    ],
    "say": [
-    "ฟังและพูดตาม เน้นความยาวต่างกันชัด ๆ ครับ"
+    "Make the length difference obvious."
+   ],
+   "th": [
+    "ทำให้ความยาวต่างกันชัด ๆ"
    ]
   },
   {
    "k": "compare",
-   "head": "อุ สั้น vs อู ยาว",
+   "head": "Short u vs long oo",
    "a": {
-    "title": "/ʊ/ สั้น",
+    "title": "/ʊ/ short",
     "items": [
-     "f**u**ll, p**u**ll, l**oo**k, g**oo**d",
-     "ปากห่อนิดเดียว"
+     "f**u**ll, p**u**ll, l**oo**k, g**oo**d"
     ]
    },
    "b": {
-    "title": "/uː/ ยาว",
+    "title": "/uː/ long",
     "items": [
-     "f**oo**l, p**oo**l, L**u**ke, f**oo**d",
-     "ห่อปากกลม ลากยาว"
+     "f**oo**l, p**oo**l, L**u**ke, f**oo**d"
     ]
    },
    "say": [
-    "คู่ที่สอง อุ สั้นกับ อู ยาว full กับ fool และ pull กับ pool",
-    "ระวัง good และ look เป็นเสียงสั้น ส่วน food เป็นเสียงยาว แม้สะกดด้วย oo เหมือนกันครับ"
+    "Full versus fool. Pull versus pool. Careful: good and look are short, but food is long, even with the same spelling."
+   ],
+   "th": [
+    "full กับ fool, pull กับ pool ระวัง good กับ look เป็นเสียงสั้น แต่ food เป็นเสียงยาว แม้สะกดเหมือนกัน"
    ]
   },
   {
    "k": "examples",
-   "head": "ฝึกคู่ U",
-   "v": "liam",
+   "head": "u pairs",
    "items": [
     [
      "full — fool",
-     "สั้น / ยาว"
+     "short / long"
     ],
     [
      "pull — pool",
-     "สั้น / ยาว"
+     "short / long"
     ],
     [
      "The food looks good.",
-     "food ยาว, looks good สั้น"
+     "food long · looks good short"
     ]
    ],
    "say": [
-    "ฟังและพูดตาม ประโยคสุดท้ายมีทั้งสองเสียงในประโยคเดียวครับ"
+    "The last sentence has both sounds."
+   ],
+   "th": [
+    "ประโยคสุดท้ายมีทั้งสองเสียง"
    ]
   },
   {
    "k": "compare",
-   "head": "แอ vs เอ",
+   "head": "a (cat) vs e (bed)",
    "a": {
-    "title": "/æ/ แอ อ้าปากกว้าง",
+    "title": "/æ/ open jaw",
     "items": [
-     "b**a**d, m**a**n, s**a**d, p**a**n",
-     "อ้ากรามลง"
+     "b**a**d, m**a**n, s**a**d, p**a**n"
     ]
    },
    "b": {
-    "title": "/e/ เอ",
+    "title": "/e/ less open",
     "items": [
-     "b**e**d, m**e**n, s**ai**d, p**e**n",
-     "ปากเปิดน้อยกว่า"
+     "b**e**d, m**e**n, s**ai**d, p**e**n"
     ]
    },
    "say": [
-    "คู่ที่สาม แอ กับ เอ bad กับ bed man กับ men",
-    "เสียง แอ ต้องอ้ากรามลงกว้าง ซึ่งเป็นเสียงที่สำเนียงอเมริกันใช้เยอะมาก เช่น can't ในสำเนียงอเมริกันเป็นเสียง แอ ครับ"
+    "Bad versus bed. For bad, drop your jaw wide. This sound is very American. Even can't uses it."
+   ],
+   "th": [
+    "bad กับ bed สำหรับ bad อ้ากรามกว้าง เสียงนี้อเมริกันมาก แม้แต่ can't ก็ใช้"
    ]
   },
   {
    "k": "examples",
-   "head": "ฝึกคู่ A/E",
-   "v": "liam",
+   "head": "a/e pairs",
    "items": [
     [
      "bad — bed",
-     "แอ / เอ"
+     "æ / e"
     ],
     [
      "man — men",
-     "แอ / เอ"
+     "æ / e"
     ],
     [
      "That man has a black cat.",
-     "แอ ทุกคำ"
-    ],
-    [
-     "I can't — I can",
-     "อเมริกัน: แอ ทั้งคู่ เน้นต่างกัน"
+     "æ ×4"
     ]
    ],
    "say": [
-    "ฟังเสียง แอ แบบอเมริกันชัด ๆ แล้วพูดตามให้อ้าปากกว้างครับ"
+    "Open wide for every a in the last sentence."
+   ],
+   "th": [
+    "อ้าปากกว้างทุกตัว a ในประโยคสุดท้าย"
    ]
   },
   {
    "k": "tip",
-   "text": "หา **minimal pairs** (คู่คำต่างกันเสียงเดียว) แล้วให้เพื่อนทาย: พูดคำหนึ่ง เพื่อนต้องบอกว่าเป็นคำไหน",
+   "text": "Minimal-pair game: ให้เพื่อนพูดคำหนึ่งจากคู่ (ship/sheep) แล้วคุณทาย สลับกัน ถ้าเพื่อนทายเสียงคุณถูกทุกครั้ง แปลว่าชัดแล้ว",
    "say": [
-    "เกมฝึกกับเพื่อน พูดคำหนึ่งจากคู่ แล้วให้เพื่อนทายว่าเป็นคำไหน ถ้าเพื่อนทายถูกทุกครั้ง แปลว่าเราออกเสียงชัดแล้วครับ"
+    "Play the minimal-pair game with a friend. One says a word from a pair, the other guesses which. If your friend always guesses yours right, you're clear."
+   ],
+   "th": [
+    "เล่นเกมคู่คำกับเพื่อน คนหนึ่งพูดคำจากคู่ อีกคนทายว่าเป็นคำไหน ถ้าเพื่อนทายเสียงคุณถูกตลอด แปลว่าคุณชัดแล้ว"
    ]
   }
  ],
@@ -173,7 +183,7 @@
     "seat"
    ],
    "a": 3,
-   "why": "seat = /iː/"
+   "why": "seat"
   },
   {
    "q": "\"I want to leave\" means:",
@@ -184,10 +194,10 @@
     "I want a leaf."
    ],
    "a": 0,
-   "why": "leave = ออกไป (สระยาว)"
+   "why": "leave"
   },
   {
-   "q": "Which word has a SHORT /ʊ/ sound?",
+   "q": "Which has a SHORT /ʊ/?",
    "o": [
     "food",
     "good",
@@ -195,10 +205,10 @@
     "fool"
    ],
    "a": 1,
-   "why": "good = สั้น"
+   "why": "good"
   },
   {
-   "q": "For /æ/ in \"bad\", you should:",
+   "q": "For /æ/ in \"bad\":",
    "o": [
     "smile and stretch",
     "close your lips",
@@ -206,10 +216,10 @@
     "round your lips"
    ],
    "a": 2,
-   "why": "อ้ากรามกว้าง"
+   "why": "อ้ากราม"
   },
   {
-   "q": "Which pair differs in the vowel /æ/ vs /e/?",
+   "q": "Which pair is /æ/ vs /e/?",
    "o": [
     "ship — sheep",
     "light — right",
@@ -217,7 +227,7 @@
     "bad — bed"
    ],
    "a": 3,
-   "why": "แอ / เอ"
+   "why": "bad/bed"
   },
   {
    "q": "\"Full\" and \"fool\" differ in:",
@@ -228,10 +238,10 @@
     "stress"
    ],
    "a": 0,
-   "why": "อุ สั้น / อู ยาว"
+   "why": "ความยาว"
   },
   {
-   "q": "Pairs of words that differ by one sound are called:",
+   "q": "Words that differ by one sound are:",
    "o": [
     "phrasal verbs",
     "minimal pairs",
@@ -242,7 +252,7 @@
    "why": "minimal pairs"
   },
   {
-   "q": "The long /iː/ sound is made with:",
+   "q": "The long /iː/ is made with:",
    "o": [
     "an open jaw",
     "round lips",
@@ -250,7 +260,7 @@
     "the tongue between teeth"
    ],
    "a": 2,
-   "why": "ยิ้มกว้าง ลากยาว"
+   "why": "ยิ้ม"
   }
  ]
 }

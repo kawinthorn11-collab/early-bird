@@ -3,21 +3,26 @@
  "week": 8,
  "level": "B1",
  "track": "sound",
- "title_th": "รูปย่อและเสียงเบา: can/can't, to → ทึ, and → n",
+ "title_th": "รูปย่อและเสียงเบา: can/can't, to → tuh, and → n",
  "title_en": "Contractions and weak forms",
- "goal_th": "ใช้รูปย่อ (I'm, you're, I'd) และเสียงเบาของคำเล็ก (to, for, and, can) ได้ และแยก can กับ can't แบบอเมริกันได้",
+ "goal_th": "ใช้รูปย่อตอนพูด ใช้เสียงเบาของคำเล็ก (to, for, and, of) และแยก can/can't แบบอเมริกันจากการเน้น ซึ่งออกในข้อสอบฟังบ่อยมาก",
  "scenes": [
   {
    "k": "title",
    "big": "I'm, I'd, n, tuh",
-   "sub": "คำเล็กพูดเบา ทำให้ฟังเป็นธรรมชาติ",
+   "sub": "Contractions and weak forms",
    "say": [
-    "สวัสดีครับ คลิปสุดท้ายของชุดออกเสียง เราจะรวมทุกอย่างเข้าด้วยกัน คือรูปย่อและเสียงเบาของคำเล็ก ซึ่งเป็นเหตุผลว่าทำไมเนทีฟพูดเร็ว แต่ใช้แรงน้อยครับ"
+    "Why do native speakers sound fast but relaxed? Contractions and weak forms. They save energy on small words.",
+    "And one of the hardest listening traps lives here: can versus can't."
+   ],
+   "th": [
+    "ทำไมเนทีฟพูดเร็วแต่ดูสบาย ๆ เพราะรูปย่อและเสียงเบา ประหยัดแรงกับคำเล็ก ๆ",
+    "และกับดักการฟังที่ยากที่สุดอันหนึ่งอยู่ที่นี่ can กับ can't"
    ]
   },
   {
    "k": "formula",
-   "head": "รูปย่อที่ต้องใช้ตอนพูด",
+   "head": "Contractions when speaking",
    "rows": [
     [
      "I am / you are",
@@ -37,48 +42,51 @@
     ],
     [
      "should have",
-     "→ should've (ชุดเดฟ)"
+     "→ should've (never 'should of')"
     ]
    ],
    "say": [
-    "ตอนพูด ใช้รูปย่อเสมอ I'm you're I'd I'll",
-    "ถ้าพูดเต็มทุกคำ I am going to จะฟังแข็งเหมือนหุ่นยนต์ ยกเว้นตอนต้องการเน้นจริง ๆ ครับ"
+    "In speech, contract. I'm, you're, I'd, I'll. Full forms everywhere sound robotic, unless you're emphasising."
+   ],
+   "th": [
+    "ตอนพูดให้ใช้รูปย่อ I'm, you're, I'd, I'll ถ้าพูดเต็มทุกคำฟังเหมือนหุ่นยนต์ ยกเว้นตอนต้องการเน้น"
    ]
   },
   {
    "k": "formula",
-   "head": "เสียงเบาของคำเล็ก",
+   "head": "Weak forms",
    "rows": [
     [
      "to",
-     "→ tuh (ทึ)"
+     "→ tuh"
     ],
     [
      "for",
-     "→ fer (เฟอร์)"
+     "→ fer"
     ],
     [
      "and",
-     "→ n (อึน)"
+     "→ n"
     ],
     [
      "of",
-     "→ uh (เออะ)"
+     "→ uh"
     ],
     [
      "you",
-     "→ ya (ยะ)"
+     "→ ya"
     ]
    ],
    "say": [
-    "คำเล็กมีรูปเสียงเบา to เป็น ทึ for เป็น เฟอร์ and เป็น อึน of เป็น เออะ",
-    "เช่น rock and roll พูดว่า ร็อกเกินโรล ครับ"
+    "Small words shrink. To becomes tuh. For, fer. And, n. Of, uh. Rock and roll. A cup of coffee."
+   ],
+   "th": [
+    "คำเล็กหดลง to เป็น tuh, for เป็น fer, and เป็น n, of เป็น uh เช่น rock and roll, a cup of coffee"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟังแล้วพูดตาม",
-   "v": "liam",
+   "head": "Shadow",
    "items": [
     [
      "I'm going to the store.",
@@ -102,62 +110,74 @@
     ]
    ],
    "say": [
-    "ฟังเสียงเบาของคำเล็ก แล้วพูดตามให้คำเล็กเร็วและเบาครับ"
+    "Make the small words quick and soft."
+   ],
+   "th": [
+    "ทำคำเล็กให้เร็วและเบา"
    ]
   },
   {
    "k": "compare",
-   "head": "can vs can't แบบอเมริกัน",
+   "head": "can vs can't (American)",
    "a": {
-    "title": "can (บอกเล่า)",
+    "title": "can (positive)",
     "items": [
-     "เบา สั้น: I **cn** swim.",
-     "เน้นที่กริยา: I cn **SWIM**."
+     "weak and short: I **cn** swim",
+     "stress goes on the verb: I cn **SWIM**"
     ]
    },
    "b": {
-    "title": "can't (ปฏิเสธ)",
+    "title": "can't (negative)",
     "items": [
-     "เสียงแอเต็ม: I **CAN'T** swim.",
-     "t อาจหยุดลม แต่ can't ถูกเน้น"
+     "full vowel, stressed: I **CAN'T** swim",
+     "the t may be silent, but the stress stays"
     ]
    },
    "say": [
-    "can กับ can't ฟังยากมากในสำเนียงอเมริกัน เพราะ t ท้าย can't มักถูกหยุดลม",
-    "เคล็ดลับคือ can ในประโยคบอกเล่าจะเบามาก เป็นเสียง เคิน ส่วน can't จะถูกเน้นและเป็นเสียง แอ เต็ม ๆ ครับ"
+    "In American English, the t in can't is often silent. So how do you hear the difference? Stress.",
+    "Can is weak: I cn swim. Can't is stressed with a full vowel: I CAN'T swim."
+   ],
+   "th": [
+    "ในสำเนียงอเมริกัน t ใน can't มักไม่ออกเสียง แล้วจะแยกยังไง ดูที่การเน้น",
+    "can เบา I cn swim ส่วน can't เน้นและสระเต็ม I CAN'T swim"
    ]
   },
   {
    "k": "examples",
-   "head": "ฝึกแยก can / can't",
-   "v": "liam",
+   "head": "can / can't",
    "items": [
     [
      "I can drive.",
-     "เบา: cn"
+     "weak: cn"
     ],
     [
      "I can't drive.",
-     "เน้น: CAN'T"
+     "stressed: CAN'T"
     ],
     [
      "She can speak three languages.",
-     "can เบา"
+     "can weak"
     ],
     [
      "We can't make it tonight.",
-     "can't เน้น"
+     "can't stressed"
     ]
    ],
    "say": [
-    "ฟังสองคู่นี้ สังเกตว่าเราแยกจากการเน้น ไม่ใช่จากเสียง t ครับ"
+    "Listen for stress, not the t."
+   ],
+   "th": [
+    "ฟังที่การเน้น ไม่ใช่เสียง t"
    ]
   },
   {
    "k": "tip",
-   "text": "ทบทวนชุดออกเสียงทั้ง 10 คลิป: ใช้ **ฝึกพูดตาม** ใต้คลิป วันละ 1 คลิป ครบ 10 วันแล้วอัดเสียงเทียบกับวันแรก",
+   "text": "Ear training: ในข้อสอบฟัง ถ้าได้ยินคำว่า can **เบาและเร็ว** = can · ถ้า **ดังและยาว** = can't จดลงข้อสอบทันทีด้วยเครื่องหมาย ✓ / ✗",
    "say": [
-    "จบชุดออกเสียงแล้ว ลองทบทวนวันละหนึ่งคลิปด้วยรายการฝึกพูดตาม ครบสิบวันอัดเสียงเทียบกับวันแรก จะได้ยินความต่างชัดเจนครับ แล้วไปต่อกับชุดภาษาวัยรุ่นอเมริกันได้เลย"
+    "Exam tip. In listening tests, if can sounds light and quick, it's can. If it's loud and long, it's can't. Mark a tick or a cross immediately."
+   ],
+   "th": [
+    "เคล็ดข้อสอบ ในการฟัง ถ้า can เบาและเร็วคือ can ถ้าดังและยาวคือ can't จดเครื่องหมายถูกหรือผิดทันที"
    ]
   }
  ],
@@ -171,10 +191,10 @@
     "tuh"
    ],
    "a": 3,
-   "why": "weak form = tuh"
+   "why": "tuh"
   },
   {
-   "q": "\"Rock and roll\" usually sounds like:",
+   "q": "\"Rock and roll\" sounds like:",
    "o": [
     "rock-n-roll",
     "rock-AND-roll",
@@ -185,7 +205,7 @@
    "why": "and → n"
   },
   {
-   "q": "In American English, how can you hear \"can't\" vs \"can\"?",
+   "q": "How do you hear \"can't\" vs \"can\" in American English?",
    "o": [
     "can is always louder",
     "can't is stressed; can is weak",
@@ -193,7 +213,7 @@
     "can't has no vowel"
    ],
    "a": 1,
-   "why": "can't ถูกเน้น can เบา"
+   "why": "การเน้น"
   },
   {
    "q": "\"I would\" is usually said as:",
@@ -204,21 +224,21 @@
     "I've"
    ],
    "a": 2,
-   "why": "I would → I'd"
+   "why": "I'd"
   },
   {
-   "q": "\"Should have\" in speech sounds like:",
+   "q": "\"Should have\" is written:",
    "o": [
-    "should-of",
-    "sha",
-    "shoulda-have",
+    "should of",
+    "shud",
+    "shoulda have",
     "should've"
    ],
    "a": 3,
-   "why": "should've (เขียน should've ไม่ใช่ should of)"
+   "why": "should've"
   },
   {
-   "q": "Saying every word in full (\"I am going to…\") all the time sounds:",
+   "q": "Full forms everywhere sound:",
    "o": [
     "robotic",
     "natural",
@@ -226,10 +246,10 @@
     "faster"
    ],
    "a": 0,
-   "why": "ไม่ใช้รูปย่อฟังแข็ง"
+   "why": "แข็ง"
   },
   {
-   "q": "\"A cup of coffee\" — \"of\" sounds like:",
+   "q": "\"A cup of coffee\": \"of\" sounds like:",
    "o": [
     "off",
     "uh",
@@ -237,10 +257,10 @@
     "oof"
    ],
    "a": 1,
-   "why": "of → uh"
+   "why": "uh"
   },
   {
-   "q": "\"This is for you.\" — \"for\" sounds like:",
+   "q": "\"This is for you\": \"for\" sounds like:",
    "o": [
     "four",
     "far",
@@ -248,7 +268,7 @@
     "foe"
    ],
    "a": 2,
-   "why": "for → fer"
+   "why": "fer"
   }
  ]
 }

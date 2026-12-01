@@ -5,106 +5,116 @@
  "track": "grammar",
  "title_th": "ถ้า… แบบเป็นไปได้ กับแบบสมมติ",
  "title_en": "First and second conditionals",
- "goal_th": "ใช้ If ประโยคที่ 1 กับเรื่องที่เป็นไปได้จริง และ If ประโยคที่ 2 กับเรื่องสมมติ ใช้ unless และ If I were you ได้",
+ "goal_th": "ใช้ If ประโยค 0, 1, 2 ถูก รู้ unless / as long as / in case ใช้ If I were you ให้คำแนะนำ และทำข้อ TOEIC แบบ 'ดูอีกฝั่งก่อน' ได้",
  "scenes": [
   {
    "k": "title",
    "big": "If...",
-   "sub": "เป็นไปได้จริง หรือ แค่สมมติ",
+   "sub": "First and second conditionals",
    "say": [
-    "สวัสดีค่ะ ประโยคถ้า หรือ conditional มีหลายแบบ วันนี้เราจะเรียนสองแบบที่ใช้บ่อยที่สุด แบบที่หนึ่งเป็นไปได้จริง แบบที่สองเป็นการสมมติ ใช้กาลต่างกันชัดเจนค่ะ"
+    "If you get this right, your English instantly sounds more advanced. Conditionals.",
+    "Today: real possibilities versus imaginary situations, and the exam trick that solves them in two seconds."
+   ],
+   "th": [
+    "ถ้าทำเรื่องนี้ได้ถูก ภาษาอังกฤษของคุณจะฟังเก่งขึ้นทันที คือประโยคเงื่อนไข",
+    "วันนี้ เรื่องที่เป็นไปได้จริง กับเรื่องสมมติ และเทคนิคข้อสอบที่แก้ได้ในสองวินาที"
    ]
   },
   {
    "k": "formula",
-   "head": "สูตร",
+   "head": "Three types",
    "rows": [
     [
-     "แบบ 1 (เป็นไปได้)",
+     "zero (always true)",
+     "If + present , present"
+    ],
+    [
+     "first (real chance)",
      "If + present , will + V1"
     ],
     [
-     "แบบ 2 (สมมติ)",
+     "second (imaginary)",
      "If + past , would + V1"
     ],
     [
-     "be ในแบบ 2",
+     "be in second",
      "If I/he/she were …"
     ]
    ],
    "say": [
-    "แบบที่หนึ่ง ถ้าเป็นปัจจุบัน ผลใช้ will",
-    "แบบที่สอง ถ้าใช้อดีต ผลใช้ would ทั้งที่ความหมายเป็นปัจจุบันหรืออนาคต อดีตตรงนี้บอกว่าไม่จริง",
-    "และในแบบที่สอง verb to be ใช้ were กับทุกประธาน เช่น if I were you ค่ะ"
+    "Zero conditional is for facts. If you heat ice, it melts.",
+    "First conditional is a real chance. If I get the scholarship, I will study in the US.",
+    "Second conditional is imaginary. If I won the lottery, I would travel the world. The past tense here signals: not real."
+   ],
+   "th": [
+    "แบบศูนย์ใช้กับความจริง If you heat ice, it melts",
+    "แบบหนึ่งคือมีโอกาสจริง If I get the scholarship, I will study in the US",
+    "แบบสองคือสมมติ If I won the lottery, I would travel the world กาลอดีตตรงนี้บอกว่าไม่จริง"
    ]
   },
   {
    "k": "compare",
-   "head": "เทียบความหมาย",
+   "head": "Real vs imaginary",
    "a": {
-    "title": "แบบ 1: มีโอกาสจริง",
+    "title": "First: possible",
     "items": [
-     "If I **get** a scholarship, I **will study** in the UK.",
-     "ยื่นขอแล้ว มีลุ้น"
+     "If I **get** the scholarship, I **will study** abroad.",
+     "(you applied)"
     ]
    },
    "b": {
-    "title": "แบบ 2: สมมติ/ไม่น่าเกิด",
+    "title": "Second: unlikely / unreal",
     "items": [
-     "If I **won** the lottery, I **would travel** the world.",
-     "ไม่ได้ซื้อหวยด้วยซ้ำ"
+     "If I **were** a billionaire, I **would buy** an island.",
+     "(just a dream)"
     ]
    },
    "say": [
-    "ดูความต่าง ถ้าได้ทุนจะไปเรียนอังกฤษ ใช้แบบหนึ่ง เพราะเรายื่นขอแล้ว มีโอกาสจริง",
-    "ถ้าถูกหวยจะเที่ยวรอบโลก ใช้แบบสอง เพราะเป็นแค่การฝัน ผู้พูดคิดว่าไม่น่าเกิดค่ะ"
+    "Same structure idea, different reality. You applied for the scholarship, so first conditional. A billionaire? Just a dream. Second."
+   ],
+   "th": [
+    "แนวคิดโครงสร้างเดียวกัน ความจริงต่างกัน คุณสมัครทุนแล้วจึงใช้แบบหนึ่ง เป็นมหาเศรษฐี แค่ฝัน ใช้แบบสอง"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟังแล้วพูดตาม",
-   "v": "strict",
+   "head": "Shadow",
    "items": [
     [
      "If you **practise** every day, you**'ll improve** quickly.",
-     "แบบ 1"
+     "first"
     ],
     [
      "**Unless** you **hurry**, you'll miss the bus.",
-     "unless = if … not"
+     "unless = if not"
     ],
     [
      "If I **had** more time, I**'d learn** Japanese.",
-     "แบบ 2: ตอนนี้ไม่มีเวลา"
+     "second"
     ],
     [
-     "If I **were** you, I**'d talk** to the teacher.",
-     "ให้คำแนะนำ"
+     "If I **were** you, I**'d talk** to the professor.",
+     "advice"
     ],
     [
-     "What **would** you **do** if you **lost** your phone?",
-     "ถามสมมติ"
+     "You can borrow my notes **as long as** you return them.",
+     "as long as = on condition"
+    ],
+    [
+     "Take an umbrella **in case** it rains.",
+     "in case = just in case"
     ]
    ],
    "say": [
-    "ฟังห้าประโยค สังเกตเสียงย่อ I'll กับ I'd ที่เจ้าของภาษาพูดเร็วมาก"
-   ]
-  },
-  {
-   "k": "points",
-   "head": "Zero conditional: ความจริงทั่วไป",
-   "items": [
-    "If + present, present",
-    "If you **heat** ice, it **melts**.",
-    "If I **drink** coffee at night, I **can't** sleep."
+    "Notice I'll and I'd. Native speakers say them fast and light."
    ],
-   "say": [
-    "แถมอีกแบบ zero conditional ใช้กับความจริงหรือสิ่งที่เกิดทุกครั้ง ใช้ present ทั้งสองฝั่ง เช่น if you heat ice it melts ค่ะ"
+   "th": [
+    "สังเกต I'll กับ I'd เนทีฟพูดเร็วและเบา"
    ]
   },
   {
    "k": "fix",
-   "head": "พลาดบ่อย",
+   "head": "Traps",
    "items": [
     [
      "If it will rain, I'll stay home.",
@@ -119,22 +129,25 @@
     [
      "If I had time, I will go.",
      "If I had time, I **would** go.",
-     "แบบ 2 คู่กับ would"
+     "past คู่ would"
     ],
     [
      "Unless you don't study, you'll fail.",
      "**Unless** you **study**, you'll fail.",
-     "unless มีความหมายปฏิเสธอยู่แล้ว"
+     "unless มีความหมายปฏิเสธแล้ว"
     ]
    ],
    "say": [
-    "ข้อแรกเจอบ่อยที่สุด ห้ามใส่ will ในฝั่ง if",
-    "และ unless แปลว่าถ้าไม่ จึงไม่ต้องใส่ don't ซ้ำค่ะ"
+    "Unless already means if not. So unless you don't study is a double negative. Unless you study."
+   ],
+   "th": [
+    "unless แปลว่าถ้าไม่ อยู่แล้ว unless you don't study จึงเป็นปฏิเสธซ้อน ต้องเป็น unless you study"
    ]
   },
   {
    "k": "exam",
-   "q": "If the shipment ___ late, we will contact you immediately.",
+   "head": "TOEIC Part 5",
+   "q": "If the shipment ___ late, we will notify you immediately.",
    "o": [
     "will arrive",
     "arrives",
@@ -142,23 +155,30 @@
     "would arrive"
    ],
    "a": 1,
-   "why": "แบบ 1 ผลใช้ will → ฝั่ง if ใช้ present: arrives",
+   "why": "อีกฝั่ง will → If + present",
    "say": [
-    "ข้อสอบ TOEIC แบบนี้ ดูอีกฝั่งก่อน we will contact เป็นแบบที่หนึ่ง",
-    "ฝั่ง if จึงต้องเป็น present ตอบ arrives ค่ะ"
+    "Trick: look at the other half first. We will notify. That's will, so first conditional.",
+    "The if part takes present: arrives."
+   ],
+   "th": [
+    "เทคนิค ดูอีกครึ่งก่อน we will notify เป็น will จึงเป็นแบบหนึ่ง",
+    "ฝั่ง if ใช้ present ตอบ arrives"
    ]
   },
   {
    "k": "tip",
-   "text": "ดูอีกฝั่งก่อน: **will** → ฝั่ง if ใช้ present · **would** → ฝั่ง if ใช้ past",
+   "text": "Two-second trick: เจอช่องว่างในประโยค If → **ดูอีกฝั่งก่อน** · will ↔ present · would ↔ past · would have ↔ had + V3 (ตอนหน้า)",
    "say": [
-    "เคล็ดลับ เวลาเจอช่องว่างในประโยค if ให้ดูอีกฝั่งก่อนเสมอ will คู่ present would คู่ past ค่ะ"
+    "Two-second rule. See a gap in an if sentence? Check the other half. Will pairs with present. Would pairs with past."
+   ],
+   "th": [
+    "กฎสองวินาที เห็นช่องว่างในประโยค if ดูอีกครึ่งก่อน will คู่ present, would คู่ past"
    ]
   }
  ],
  "quiz": [
   {
-   "q": "If you ___ hard, you'll pass the exam.",
+   "q": "If you ___ hard, you'll pass.",
    "o": [
     "will study",
     "would study",
@@ -166,18 +186,18 @@
     "study"
    ],
    "a": 3,
-   "why": "แบบ 1 → If + present"
+   "why": "first"
   },
   {
    "q": "If I ___ a car, I would drive to work.",
    "o": [
+    "had",
     "have",
     "will have",
-    "had",
     "has"
    ],
-   "a": 2,
-   "why": "แบบ 2 → If + past"
+   "a": 0,
+   "why": "second"
   },
   {
    "q": "If I ___ you, I'd accept the offer.",
@@ -188,18 +208,18 @@
     "be"
    ],
    "a": 1,
-   "why": "If I were you (คำแนะนำ)"
+   "why": "If I were you"
   },
   {
    "q": "She ___ angry if you don't call her.",
    "o": [
-    "will be",
     "would be",
     "is being",
+    "will be",
     "were"
    ],
-   "a": 0,
-   "why": "แบบ 1 (don't call) → will be"
+   "a": 2,
+   "why": "first"
   },
   {
    "q": "___ you leave now, you'll be late.",
@@ -210,18 +230,18 @@
     "Unless"
    ],
    "a": 3,
-   "why": "ถ้าไม่ออกตอนนี้จะสาย → Unless"
+   "why": "unless"
   },
   {
    "q": "What would you do if you ___ a million baht?",
    "o": [
-    "find",
-    "will find",
     "found",
+    "will find",
+    "find",
     "finds"
    ],
-   "a": 2,
-   "why": "แบบ 2 → past"
+   "a": 0,
+   "why": "second"
   },
   {
    "q": "If you mix red and blue, you ___ purple.",
@@ -232,29 +252,51 @@
     "getting"
    ],
    "a": 1,
-   "why": "ความจริงทั่วไป → zero conditional"
+   "why": "zero"
   },
   {
-   "q": "If it ___ tomorrow, the match will be cancelled.",
+   "q": "You can use my laptop ___ you're careful with it.",
    "o": [
-    "rains",
-    "will rain",
-    "rained",
-    "would rain"
+    "unless",
+    "in case",
+    "as long as",
+    "although"
+   ],
+   "a": 2,
+   "why": "as long as"
+  },
+  {
+   "q": "Bring a jacket ___ it gets cold.",
+   "o": [
+    "so that not",
+    "unless",
+    "if not",
+    "in case"
+   ],
+   "a": 3,
+   "why": "in case"
+  },
+  {
+   "q": "If the client ___ the proposal, we will start next week.",
+   "o": [
+    "approves",
+    "will approve",
+    "approved",
+    "would approve"
    ],
    "a": 0,
-   "why": "แบบ 1 → If + present"
+   "why": "first (TOEIC)"
   },
   {
    "q": "I ___ more if I didn't have to work.",
    "o": [
     "will travel",
+    "would travel",
     "travel",
-    "traveled",
-    "would travel"
+    "traveled"
    ],
-   "a": 3,
-   "why": "แบบ 2 → would + V1"
+   "a": 1,
+   "why": "second"
   },
   {
    "q": "If he ___ more careful, he wouldn't make so many mistakes.",
@@ -265,17 +307,7 @@
     "has been"
    ],
    "a": 2,
-   "why": "แบบ 2 → were"
-  }
- ],
- "notes": [
-  {
-   "h": "คำที่ใช้แทน if",
-   "items": [
-    "unless = if … not",
-    "as long as / provided that = ตราบใดที่ / ขอเพียง",
-    "in case = เผื่อว่า (I'll take an umbrella in case it rains.)"
-   ]
+   "why": "second"
   }
  ]
 }
