@@ -119,7 +119,7 @@ export default function App() {
           <XpChip xp={p.xp} />
         </div>
       </header>
-      <main className="wrap"><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></main>
+      <main className="wrap"><div className="page-in" key={h}><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></div></main>
       <footer className="foot">
         <Disclaimer />
         <p>เตรียมตัวจากรายละเอียดหลักสูตร สาขาวิชาภาษาอังกฤษ (V.67.3), Year Plan 2570 และปฏิทินการศึกษา 2570 ที่มหาวิทยาลัยเผยแพร่ เนื้อหาจริงในห้องขึ้นกับอาจารย์ผู้สอน วันที่อาจเปลี่ยนตามประกาศของมหาวิทยาลัย</p>

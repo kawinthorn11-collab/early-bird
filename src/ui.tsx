@@ -1,7 +1,47 @@
-import { Fragment, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { Fragment, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import confetti from 'canvas-confetti';
+import { reducedMotion } from './motion';
+import { sfx } from './audio';
 
 export const go = (path: string) => { location.hash = path; };
+
+type Tap = MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement>;
+const PAPER = ['var(--pink)', 'var(--blue)', 'var(--yellow)', 'var(--green)'];
+
+/** Where the tap landed; keyboard activation has no pointer, so use the element's centre. */
+function pointOf(e: Tap) {
+  if ('clientX' in e && (e.clientX || e.clientY)) return { x: e.clientX, y: e.clientY };
+  const r = e.currentTarget.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+}
+
+/** Paper scraps and a ring fly out from the tap point. Lives on <body>, so it survives a page change. */
+export function burst(e: Tap, color?: string) {
+  sfx('tap');
+  if (reducedMotion()) return;
+  const { x, y } = pointOf(e);
+  const el = document.createElement('div');
+  el.className = 'fx-burst';
+  el.style.cssText = `left:${x}px;top:${y}px`;
+  el.innerHTML = '<b></b>' + Array.from({ length: 12 }, (_, i) =>
+    `<i style="--a:${i * 30 + Math.random() * 20}deg;--d:${50 + Math.random() * 50}px;--c:${i % 3 === 0 && color ? color : PAPER[i % 4]}"></i>`).join('');
+  document.body.append(el);
+  setTimeout(() => el.remove(), 800);
+}
+
+/** Opening a lesson: burst, a colour wipe grows from the finger with the week stamped on it, then the route changes underneath. */
+export function launch(to: string, e: Tap, { color = 'var(--pink)', label = '', withBurst = true }: { color?: string; label?: string; withBurst?: boolean } = {}) {
+  if (withBurst) burst(e, color); else sfx('tap');
+  if (reducedMotion()) { go(to); return; }
+  const { x, y } = pointOf(e);
+  const el = document.createElement('div');
+  el.className = 'fx-wipe';
+  el.style.cssText = `--x:${x}px;--y:${y}px;--c:${color}`;
+  el.innerHTML = label ? `<span>${label.replace(/[<&]/g, '')}</span>` : '';
+  document.body.append(el);
+  setTimeout(() => { go(to); scrollTo(0, 0); el.classList.add('out'); }, 420);
+  setTimeout(() => el.remove(), 1000);
+}
 
 /** Render **bold** and __blank__ markers in content strings. */
 export function rich(text: string): ReactNode {
@@ -9,9 +49,11 @@ export function rich(text: string): ReactNode {
     part.startsWith('**') ? <b key={i} className="hl">{part.slice(2, -2)}</b> : <Fragment key={i}>{part}</Fragment>);
 }
 
-export function Card({ children, className = '', onClick, style }: { children: ReactNode; className?: string; onClick?: () => void; style?: CSSProperties }) {
-  return <div className={`card ${className} ${onClick ? 'clickable' : ''}`} style={style} onClick={onClick}
-    {...(onClick && { role: 'button', tabIndex: 0, onKeyDown: (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } } })}>{children}</div>;
+/** A clickable card bursts paper on tap unless `onClick` takes over the effect itself (it receives the event). */
+export function Card({ children, className = '', onClick, style }: { children: ReactNode; className?: string; onClick?: (e: Tap) => void; style?: CSSProperties }) {
+  const fire = (e: Tap) => { if (onClick!.length === 0) burst(e); onClick!(e); };
+  return <div className={`card ${className} ${onClick ? 'clickable' : ''}`} style={style} onClick={onClick && fire}
+    {...(onClick && { role: 'button', tabIndex: 0, onKeyDown: (e: KeyboardEvent<HTMLElement>) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fire(e); } } })}>{children}</div>;
 }
 
 export function Steps({ labels, at }: { labels: string[]; at: number }) {

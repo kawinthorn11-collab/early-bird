@@ -1248,3 +1248,50 @@ a.button { text-decoration: none; }
 @keyframes marco-talk { from { transform: rotate(-2deg) translateY(0); } to { transform: rotate(2deg) translateY(-4px) scale(1.02); } }
 @media (prefers-reduced-motion: reduce) { .ep-host.talk img { animation: none; } }
 .focus-marco { width: 92px; height: auto; margin-bottom: -6px; }
+
+/* tap effects: paper burst, lesson launch wipe, page enter */
+.fx-burst { position: fixed; z-index: 80; width: 0; height: 0; pointer-events: none; }
+.fx-burst b { position: absolute; left: -28px; top: -28px; width: 56px; height: 56px; border: 3px solid var(--ink); border-radius: 50%; animation: fx-ring .5s var(--ease) forwards; }
+.fx-burst i { position: absolute; left: -5px; top: -7px; width: 10px; height: 14px; border: 2px solid var(--ink); border-radius: 2px; background: var(--c); animation: fx-fly .7s var(--ease) forwards; }
+@keyframes fx-ring { from { transform: scale(.2); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
+@keyframes fx-fly { from { transform: rotate(var(--a)) translateY(0) scale(.4); } 70% { opacity: 1; } to { transform: rotate(var(--a)) translateY(calc(-1 * var(--d))) rotate(240deg) scale(1); opacity: 0; } }
+
+.fx-wipe { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; pointer-events: none; background: var(--c); clip-path: circle(0 at var(--x) var(--y)); animation: fx-wipe-in .42s var(--ease-io) forwards; }
+.fx-wipe::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent 0 18px, rgb(255 255 255 / .12) 18px 36px); }
+.fx-wipe span { position: relative; padding: 4px 22px; border: 4px solid var(--ink); background: var(--paper, #fff); color: var(--ink); font: 400 clamp(56px, 16vw, 120px)/1.1 var(--font-display); box-shadow: 8px 8px 0 var(--ink); animation: stamp-in .45s .1s var(--ease-back) both; }
+.fx-wipe.out { animation: fx-wipe-out .55s var(--ease) forwards; }
+@keyframes fx-wipe-in { to { clip-path: circle(150% at var(--x) var(--y)); } }
+@keyframes fx-wipe-out { from { clip-path: circle(150% at 50% 50%); opacity: 1; } to { clip-path: circle(0 at 50% 0); opacity: .6; } }
+
+.page-in { animation: page-in .45s var(--ease) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(16px) scale(.985); } }
+
+/* lesson roadmap: press, shine, stamps, scroll reveal */
+.node button { position: relative; overflow: hidden; transition: transform .2s var(--ease-back), box-shadow .2s var(--ease); box-shadow: 3px 3px 0 color-mix(in srgb, var(--tk) 60%, transparent); }
+.node button::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .65) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
+@media (hover: hover) {
+  .node button:hover { transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 6px 6px 0 var(--tk); }
+  .node button:hover::after { transition: transform .6s var(--ease); transform: translateX(120%); }
+}
+.node button:active { transform: translate(2px, 2px) scale(.97); box-shadow: 0 0 0 var(--tk); transition-duration: .08s; }
+.node.now button { animation: now-breathe 2.6s var(--ease-io) infinite; }
+.node.now button::after { animation: shine 3.2s var(--ease) infinite 1s; }
+.node.now .tg::before { content: "▶ ถึงคิวแล้ว · "; color: var(--pink); font-weight: 700; }
+@keyframes now-breathe { 50% { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); } }
+@keyframes shine { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.node.done button::before { content: "✓"; position: absolute; right: 12px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 30px; height: 30px; border: 2.5px solid var(--tk); border-radius: 50%; color: var(--tk); font: 700 17px var(--font-head); rotate: -12deg; animation: stamp-in .5s var(--ease-back) both; animation-delay: calc(min(var(--i), 20) * 35ms + .3s); }
+.node.done .nm { padding-right: 40px; }
+.node:nth-child(even) { --dir: 1; }
+@supports (animation-timeline: view()) {
+  .node { animation: node-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; animation-delay: 0s; }
+  @keyframes node-reveal { from { opacity: 0; transform: translateX(calc(var(--dir, -1) * 44px)) rotate(calc(var(--dir, -1) * 2.5deg)) scale(.94); } }
+}
+.b2-filter .chip.on { animation: pop .35s var(--ease-back); }
+.b2-now { overflow: hidden; }
+.b2-now::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .5) 50%, transparent 65%); transform: translateX(-120%); animation: shine 4s var(--ease) infinite 1.5s; pointer-events: none; }
+.b2-now .button.primary { animation: go-pulse 2.4s var(--ease-io) infinite; }
+@keyframes go-pulse { 0%, 70%, 100% { transform: none; } 80% { transform: scale(1.07) rotate(-1.5deg); } 90% { transform: scale(.98) rotate(1deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-in, .node, .node button, .node.now button, .node button::after, .node.done button::before, .b2-now::after, .b2-now .button.primary, .b2-filter .chip.on { animation: none !important; transition: none !important; }
+}

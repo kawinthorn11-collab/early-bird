@@ -6,7 +6,7 @@ import { Pip } from './characters';
 import { studyDays, streaks } from './Portfolio';
 import { Quiz } from './Quiz';
 import { SheetLink } from './Episode';
-import { Back, Card, celebrate, go, rich } from './ui';
+import { Back, Card, celebrate, go, launch, rich } from './ui';
 import { CountUp } from './motion';
 import { thaiDate, todayISO } from './dates';
 
@@ -50,7 +50,7 @@ export function B2Page() {
           </div>))}
       </div>
 
-      <Card className="b2-now" onClick={() => go((firstOpen && firstOpen.week < now ? firstOpen : thisWeek).to)}>
+      <Card className="b2-now" onClick={(e) => { const n = firstOpen && firstOpen.week < now ? firstOpen : thisWeek; launch(n.to, e, { label: `W${n.week}` }); }}>
         <div className="b2-now-pip"><img src={asset('art/marco-wow.png')} alt="Marco" width={96} /></div>
         <div>
           <p className="eyebrow">สัปดาห์ที่ {now} · เริ่ม {thaiDate(weekStart(start, now))}</p>
@@ -82,10 +82,10 @@ export function B2Page() {
           <button key={t} className={`chip t-${t} ${filter === t ? 'on' : ''}`} aria-pressed={filter === t} onClick={() => setFilter(t)}>{t === 'all' ? 'ทั้งหมด' : TRACKS[t].th}</button>))}
       </div>
 
-      <ol className="b2-road">
+      <ol className="b2-road" key={filter}>
         {shown.map((n, i) => (
           <li key={n.id} className={`node t-${n.track} ${done[n.id] ? 'done' : ''} ${n.week === now ? 'now' : ''}`} style={{ '--i': i } as CSSProperties}>
-            <button onClick={() => go(n.to)}>
+            <button onClick={(e) => launch(n.to, e, { color: getComputedStyle(e.currentTarget).getPropertyValue('--tk').trim() || undefined, label: `W${n.week}` })}>
               <span className="wk">W{n.week}</span>
               <span className="nm">{n.title}</span>
               <span className="tg">{n.track === 'mock' ? 'ข้อสอบจำลอง' : `${TRACKS[n.track].th} · ${n.level}`}{done[n.id] && ` · ${done[n.id].best}%`}</span>
