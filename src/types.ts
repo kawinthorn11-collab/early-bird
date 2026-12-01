@@ -1,4 +1,5 @@
 import type { TrackId } from './music';
+import type { SeasonPref } from './season';
 import type { Profile } from './curriculum';
 import type { ISODate } from './dates';
 
@@ -52,6 +53,7 @@ export type VideoFile = { topics: { id: string; name_th: string }[]; videos: Vid
 export type Settings = {
   profile: Profile; name: string;
   theme: 'auto' | 'light' | 'dark'; music: boolean; musicTrack: TrackId; musicVol: number; sfx: boolean;
+  season: SeasonPref; xmasYear?: number;
   stt: 'auto' | 'local' | 'eleven' | 'webspeech'; aiModel: string;
 };
 

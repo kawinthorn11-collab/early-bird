@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
 // Home teaser for the A2→B2 course, kept out of the first download
 const B2Teaser = lazy(() => import('./B2Page').then((m) => ({ default: m.B2Teaser })));
 import { useStore, dateKey, defaultSettings } from './store';
+import { christmasOn, seasonYear } from './season';
 import { usePlan, readiness } from './usePlan';
 import { COHORTS, TRACKS, ESTIMATE_NOTE, SLOTS, SLOT_RULE_TH, calendar, courseByCode, defaultTermDates, itemCode, slotOptions, termOfCourse, totalCredits, type Cohort, type PlanItem, type Term, type Track } from './curriculum';
 import { unitById } from './courses';
@@ -493,7 +494,14 @@ export function SettingsPage() {
 
 export function useTheme() {
   const { s } = useStore();
+  const { setSettings, ready } = useStore();
+  const xmas = christmasOn(s.season);
   useEffect(() => { document.documentElement.dataset.theme = s.theme; setSfx(s.sfx); }, [s.theme, s.sfx]);
+  useEffect(() => {
+    if (xmas) document.documentElement.dataset.season = 'christmas'; else delete document.documentElement.dataset.season;
+    // only after saved settings load, or this write would replace them with defaults
+    if (ready && xmas && s.xmasYear !== seasonYear()) setSettings({ musicTrack: 'xmas', xmasYear: seasonYear() });
+  }, [ready, xmas, s.xmasYear]);
   useEffect(() => { playMusic(s.music ? s.musicTrack : null, s.musicVol); }, [s.music, s.musicTrack, s.musicVol]);
 }
 

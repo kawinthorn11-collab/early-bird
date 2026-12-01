@@ -1,7 +1,7 @@
 // Focus sound, synthesized in the browser so it works offline and costs nothing.
 // Every track is wordless on purpose: lyrics are what interferes with reading (Vasilev et al. 2018 meta-regression).
 
-export type TrackId = 'calm' | 'piano' | 'rain' | 'pink' | 'brown' | 'alpha';
+export type TrackId = 'xmas' | 'calm' | 'piano' | 'rain' | 'pink' | 'brown' | 'alpha';
 type Stop = () => void;
 type Track = { name_th: string; note_th: string; start: (c: AudioContext, out: AudioNode) => Stop };
 
@@ -52,6 +52,12 @@ const CHORDS = [[130.8, 164.8, 196], [110, 130.8, 164.8], [87.3, 110, 130.8], [9
 const PENTA = [261.6, 293.7, 329.6, 392, 440, 523.3, 587.3, 659.3];
 
 export const TRACKS: Record<TrackId, Track> = {
+  // placeholder until the Christmas piece is composed
+  xmas: {
+    name_th: 'เพลงคริสต์มาส',
+    note_th: 'ทำนองแต่งขึ้นใหม่สำหรับแอปนี้ เบา ๆ ไม่มีเนื้อร้อง',
+    start: (c, out) => { let i = 0; return loop(c, (at) => { CHORDS[i++ % CHORDS.length].forEach((f, k) => note(c, out, f, at + k * 0.03, 4.4, 'sine', 0.16, 0.9)); return 4; }); },
+  },
   calm: {
     name_th: 'คอร์ดช้า ผ่อนคลาย',
     note_th: 'คอร์ดยาว ๆ จังหวะช้า ไม่มีเนื้อร้อง เหมาะกับการอ่านและทำโจทย์',
