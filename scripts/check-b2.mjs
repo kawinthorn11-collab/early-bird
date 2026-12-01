@@ -3,7 +3,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { ROOT } from './lib.mjs';
 
-const VOICES = ['guide', 'ake', 'kind', 'strict', 'asian', 'reader', 'will', 'jess', 'charlie', 'lily', 'george', 'liam'];
+const VOICES = ['guide', 'ake', 'kind', 'strict', 'asian', 'reader', 'will', 'jess', 'charlie', 'lily', 'george', 'liam', 'chris', 'eric', 'brian'];
 const KINDS = ['title', 'points', 'formula', 'examples', 'timeline', 'compare', 'fix', 'dialogue', 'chart', 'exam', 'tip'];
 const TRACKS = ['grammar', 'talk', 'toeic', 'ielts', 'vocab', 'sound', 'slang'];
 const errors = [];
@@ -70,7 +70,8 @@ for (const { f, j } of mocks) {
     checkQs(f, s.qs, `section ${i + 1}`);
   });
 }
-for (let w = 1; w <= 52; w++) if (!weeks.has(w)) err('plan', `week ${w} has nothing`);
+const last = Math.max(...weeks.keys());
+for (let w = 1; w <= last; w++) if (!weeks.has(w)) err('plan', `week ${w} has nothing (weeks must run 1-${last} without gaps)`);
 const total = Object.values(chars).reduce((a, b) => a + b, 0);
 console.log(`${eps.length} episodes, ${mocks.length} mocks, weeks used ${weeks.size}/52. Voice characters: ${total} (avg ${Math.round(total / Math.max(1, weeks.size))}/week)`);
 if (process.argv.includes('--weeks')) console.log(Object.entries(chars).map(([w, n]) => `W${w}:${n}`).join(' '));

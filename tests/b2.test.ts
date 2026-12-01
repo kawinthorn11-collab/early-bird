@@ -1,23 +1,27 @@
 import assert from 'node:assert/strict';
 import { episodes, mocks, stepsOf, weekOf, asMCQ } from '../src/b2';
 
-// 52 weeks, each with at least one episode or mock
-const weeks = new Set([...episodes.map((e) => e.week), ...mocks.map((m) => m.week)]);
-assert.deepEqual([...weeks].sort((a, b) => a - b), Array.from({ length: 52 }, (_, i) => i + 1), 'every week 1-52 has something');
+// weeks run from 1 without gaps (the intensive plan packs about five items a week)
+const weeks = [...new Set([...episodes.map((e) => e.week), ...mocks.map((m) => m.week)])].sort((a, b) => a - b);
+assert.deepEqual(weeks, Array.from({ length: weeks.length }, (_, i) => i + 1), 'no empty week');
 
 // playback steps: narration reveals nothing on example/dialogue scenes; each English read reveals one more item
 const ep = episodes.find((e) => e.id === 'G01')!;
 const steps = stepsOf(ep);
 const ex = ep.scenes.findIndex((s) => s.k === 'examples');
 const exSteps = steps.filter((s) => s.scene === ex);
-assert.equal(exSteps[0].lang, 'th');
+assert.equal(exSteps[0].lang, 'en');
 assert.equal(exSteps[0].reveal, 0, 'narration before examples shows none yet');
-assert.deepEqual(exSteps.filter((s) => s.lang === 'en').map((s) => s.reveal), [1, 2, 3, 4]);
-// voice packs: male by default (Ake + Liam), female falls back to male files and the other way round
-assert.equal(exSteps[0].v, 'ake'); assert.equal(exSteps[0].alt, 'guide');
-assert.equal(exSteps.find((s) => s.lang === 'en')!.v, 'liam');
-const fem = stepsOf(ep, 'female').filter((s) => s.scene === ex);
-assert.equal(fem[0].v, 'guide'); assert.equal(fem.find((s) => s.lang === 'en')!.alt, 'liam');
+const reads = exSteps.filter((s) => s.reveal > 0);
+assert.deepEqual(reads.map((s) => s.reveal), reads.map((_, i) => i + 1), 'each English read reveals one more example');
+// male voices only: Thai narration (lessons not yet rewritten) by Ake, English narration by Liam with its Thai subtitle, examples by Will
+assert.equal(exSteps[0].v, 'liam');
+assert.ok(exSteps[0].sub, 'English narration has a Thai subtitle');
+assert.equal(reads[0].v, 'will');
+const thai = stepsOf({ scenes: [{ k: 'tip', text: 'x', say: ['ภาษาไทยล้วน'] }] });
+assert.deepEqual([thai[0].v, thai[0].lang], ['ake', 'th']);
+const en = stepsOf({ scenes: [{ k: 'tip', text: 'x', say: ['Stop guessing. Look at the time words.'], th: ['เลิกเดา ดูคำบอกเวลา'] }] });
+assert.deepEqual([en[0].v, en[0].lang, en[0].sub], ['liam', 'en', 'เลิกเดา ดูคำบอกเวลา']);
 assert.ok(!exSteps.some((s) => s.t.includes('**')), 'markdown is stripped before speaking');
 // exam scenes reveal the answer only on the last narration line
 for (const e of episodes) e.scenes.forEach((s, i) => {

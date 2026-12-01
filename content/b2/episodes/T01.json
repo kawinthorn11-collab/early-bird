@@ -1,45 +1,53 @@
 {
  "id": "T01",
- "week": 3,
+ "week": 1,
  "level": "A2",
  "track": "talk",
  "title_th": "คุยเล่นกับเพื่อนใหม่ให้ไม่เงียบ",
  "title_en": "Small talk: meeting new people",
- "goal_th": "แนะนำตัวได้เป็นธรรมชาติ ถามต่อได้ และใช้คำตอบสั้นที่ทำให้บทสนทนาไหลต่อ",
+ "goal_th": "ใช้สูตร ตอบ-เพิ่ม-ถามกลับ คุยกับคนเพิ่งรู้จักได้ 2 นาทีโดยไม่เงียบ ใช้ประโยคเปิดและปิดบทสนทนา และใช้สูตรเดียวกันใน IELTS Part 1",
  "scenes": [
   {
    "k": "title",
-   "big": "Small Talk",
-   "sub": "เจอเพื่อนใหม่วันเปิดเทอม พูดอะไรดี",
+   "big": "Don't Let It Die",
    "say": [
-    "สวัสดีค่ะ วันเปิดเทอมเราจะได้เจอเพื่อนใหม่ อาจารย์ และนักศึกษาต่างชาติเยอะมาก ตอนนี้เราจะฝึก small talk หรือการคุยเล่น ให้คุยได้ยาวกว่าสองประโยคค่ะ"
-   ]
+    "First day at university. Someone sits next to you and says hi. Then silence. Awkward, right?",
+    "Today you get a three-step formula that keeps any conversation alive."
+   ],
+   "th": [
+    "วันแรกที่มหาลัย มีคนมานั่งข้าง ๆ แล้วทักทาย จากนั้นก็เงียบ อึดอัดใช่ไหม",
+    "วันนี้คุณจะได้สูตรสามขั้นที่ทำให้บทสนทนาไหลต่อได้เสมอ"
+   ],
+   "sub": "Small talk: meeting new people"
   },
   {
    "k": "points",
-   "head": "สูตรคุยไม่เงียบ",
+   "head": "Answer → Add → Ask",
    "items": [
-    "**ตอบ** สั้น ๆ ก่อน",
-    "**เพิ่ม** ข้อมูลอีก 1 อย่าง",
-    "**ถามกลับ** ด้วย And you? หรือคำถามใหม่"
+    "**Answer** briefly",
+    "**Add** one detail",
+    "**Ask** back: You? / How about you?"
    ],
    "say": [
-    "สูตรง่าย ๆ มีสามขั้น ตอบ เพิ่ม และถามกลับ",
-    "คนไทยมักตอบแค่ yes หรือ no แล้วเงียบ ทำให้อีกฝ่ายต้องหาเรื่องคุยเอง",
-    "ถ้าเพิ่มข้อมูลอีกนิดแล้วถามกลับ บทสนทนาจะไหลต่อเองค่ะ"
+    "Step one, answer. Step two, add one detail. Step three, ask back.",
+    "Thai learners usually stop after step one. Yes. No. Then silence. The add and ask steps are where the magic happens."
+   ],
+   "th": [
+    "ขั้นแรกตอบ ขั้นสองเพิ่มรายละเอียดหนึ่งอย่าง ขั้นสามถามกลับ",
+    "คนไทยมักหยุดแค่ขั้นแรก yes, no แล้วเงียบ ขั้นเพิ่มและถามกลับคือหัวใจ"
    ]
   },
   {
    "k": "dialogue",
-   "head": "เจอกันหน้าห้องเรียน",
+   "head": "Day one",
    "cast": [
     {
      "name": "Pete",
      "v": "will"
     },
     {
-     "name": "Emma",
-     "v": "jess"
+     "name": "Ethan",
+     "v": "chris"
     }
    ],
    "turns": [
@@ -50,51 +58,43 @@
     ],
     [
      0,
-     "Yes, I think so. I'm Pete, by the way.",
+     "Yeah, I think so. I'm Pete, by the way.",
      "ใช่ครับ ผมพีทนะ"
     ],
     [
      1,
-     "Nice to meet you, Pete. I'm Emma. Are you a first-year too?",
-     "ยินดีที่รู้จัก ฉันเอ็มม่า ปีหนึ่งเหมือนกันไหม"
+     "Nice to meet you, Pete. I'm Ethan. Are you a first-year too?",
+     "ยินดีที่รู้จัก ผมอีธาน ปีหนึ่งเหมือนกันไหม"
     ],
     [
      0,
      "Yeah, I just started. I'm in the English program. How about you?",
-     "ใช่ เพิ่งเริ่มเรียน อยู่เอกอังกฤษ แล้วคุณล่ะ"
+     "ใช่ เพิ่งเริ่ม อยู่เอกอังกฤษ แล้วคุณล่ะ"
     ],
     [
      1,
-     "I'm an exchange student from Australia. I'm here for one semester.",
-     "เป็นนักศึกษาแลกเปลี่ยนจากออสเตรเลีย มาหนึ่งเทอม"
+     "I'm an exchange student from Ohio. I'm here for one semester.",
+     "เป็นนักศึกษาแลกเปลี่ยนจากโอไฮโอ มาหนึ่งเทอม"
     ],
     [
      0,
      "Oh, cool! How do you like Bangkok so far?",
-     "เจ๋งเลย ชอบกรุงเทพฯ ไหม"
-    ],
-    [
-     1,
-     "I love the food, but the traffic is crazy!",
-     "ชอบอาหาร แต่รถติดมาก"
-    ],
-    [
-     0,
-     "Ha, I know what you mean. You should try the BTS.",
-     "เข้าใจเลย ลองนั่ง BTS สิ"
+     "เจ๋ง ชอบกรุงเทพฯ ไหม"
     ]
    ],
    "say": [
-    "ฟังบทสนทนานี้ แล้วสังเกตว่าพีทใช้สูตรตอบ เพิ่ม ถามกลับยังไง"
+    "Listen to Pete. Every answer has an answer, a detail, and a question back."
+   ],
+   "th": [
+    "ฟังพีท ทุกคำตอบมีทั้งตอบ เพิ่มรายละเอียด และถามกลับ"
    ]
   },
   {
    "k": "examples",
-   "head": "ประโยคเปิดบทสนทนา",
-   "v": "will",
+   "head": "Openers that always work",
    "items": [
     [
-     "Hi, is this seat taken?",
+     "Is this seat taken?",
      "ที่นั่งนี้มีคนนั่งไหม"
     ],
     [
@@ -102,104 +102,83 @@
      "เรียนวิชานี้ด้วยเหรอ"
     ],
     [
-     "Where are you from?",
-     "มาจากไหน"
-    ],
-    [
      "What made you choose this program?",
      "ทำไมเลือกเรียนสาขานี้"
-    ]
-   ],
-   "say": [
-    "นี่คือประโยคเปิดที่ใช้ได้ทุกที่ ฟังแล้วพูดตามค่ะ"
-   ]
-  },
-  {
-   "k": "examples",
-   "head": "คำตอบสั้นที่ฟังเป็นธรรมชาติ",
-   "v": "jess",
-   "items": [
-    [
-     "Oh, really? That's interesting.",
-     "จริงเหรอ น่าสนใจนะ"
     ],
     [
-     "Same here!",
-     "เหมือนกันเลย"
-    ],
-    [
-     "I know what you mean.",
-     "เข้าใจเลย"
-    ],
-    [
-     "No way! Me too.",
-     "ไม่จริงน่า ฉันด้วย"
-    ],
-    [
-     "That sounds fun.",
-     "ฟังดูสนุก"
-    ]
-   ],
-   "say": [
-    "คำตอบสั้น ๆ แบบนี้แสดงว่าเราฟังอยู่ เจ้าของภาษาใช้บ่อยมาก"
-   ]
-  },
-  {
-   "k": "compare",
-   "head": "เลี่ยง vs ใช้แทน",
-   "a": {
-    "title": "ฟังแข็ง",
-    "items": [
-     "What is your name?",
-     "I am fine. Thank you. And you?",
-     "Yes.",
-     "Where do you live? (ถามคนเพิ่งเจอ)"
-    ]
-   },
-   "b": {
-    "title": "ฟังเป็นธรรมชาติ",
-    "items": [
      "Sorry, I didn't catch your name.",
-     "Pretty good, thanks. You?",
-     "Yeah, I just started.",
-     "Which area are you staying in?"
+     "ขอโทษ ไม่ทันได้ยินชื่อ"
+    ],
+    [
+     "How long have you been in Thailand?",
+     "อยู่ไทยมานานแค่ไหนแล้ว"
     ]
-   },
+   ],
    "say": [
-    "ประโยคในตำราบางประโยคถูกแต่ฟังแข็ง เช่น I am fine thank you and you",
-    "ลองใช้ประโยคทางขวาแทน จะฟังเป็นกันเองขึ้นเยอะค่ะ"
+    "Five openers. Save them in your head. Use one tomorrow."
+   ],
+   "th": [
+    "ประโยคเปิดห้าประโยค เก็บไว้ในหัว พรุ่งนี้ใช้สักประโยค"
    ]
   },
   {
    "k": "fix",
-   "head": "คนไทยพลาดบ่อย",
+   "head": "Sounds stiff → sounds natural",
    "items": [
+    [
+     "I am fine. Thank you. And you?",
+     "**Pretty good, thanks. You?**",
+     "ประโยคตำราฟังแข็ง"
+    ],
     [
      "I'm Pete. I'm study English.",
      "I'm Pete. I **study** English.",
-     "ไม่ต้องมี I'm หน้ากริยา"
+     "ไม่มี I'm หน้ากริยา"
     ],
     [
-     "Nice to meet you too. (พูดก่อน)",
-     "**Nice to meet you.** → **You too.**",
-     "too ใช้ตอนตอบกลับ"
-    ],
-    [
-     "How old are you?",
+     "How old are you? (คนเพิ่งเจอ)",
      "**What year are you in?**",
      "ไม่ถามอายุคนเพิ่งเจอ"
     ]
    ],
    "say": [
-    "จุดพลาดคือใส่ I'm หน้ากริยา เพราะแปลตรงจากคำว่า ฉันเรียน",
-    "และคำถามส่วนตัวอย่างอายุ คนต่างชาติไม่ค่อยถามตอนเพิ่งเจอ ถามว่าเรียนปีไหนแทนดีกว่า"
+    "I am fine, thank you, and you, is correct, but it sounds like a robot. Pretty good, thanks, you, sounds human."
+   ],
+   "th": [
+    "I am fine thank you and you ถูก แต่ฟังเหมือนหุ่นยนต์ Pretty good, thanks, you? ฟังเป็นคน"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "IELTS Part 1 uses the same formula",
+   "q": "Examiner: \"Do you like your hometown?\"",
+   "o": [
+    "Yes.",
+    "Yes, I do, mainly because the food is amazing. Have you ever been to Isan?",
+    "Yes, I do. It's quiet and the food is amazing, especially the som tam at night markets.",
+    "My hometown."
+   ],
+   "a": 2,
+   "why": "Answer + Add detail (ไม่ถามผู้สอบกลับในการสอบ)",
+   "say": [
+    "In IELTS, use answer and add, but don't ask the examiner back. They ask, you extend.",
+    "The best answer gives a reason and a vivid detail."
+   ],
+   "th": [
+    "ใน IELTS ใช้แค่ตอบกับเพิ่ม ไม่ต้องถามผู้สอบกลับ เขาถาม คุณขยาย",
+    "คำตอบที่ดีที่สุดให้เหตุผลและรายละเอียดที่เห็นภาพ"
    ]
   },
   {
    "k": "tip",
-   "text": "จำชื่อให้ได้: พูดชื่อเขาซ้ำทันที **Nice to meet you, Emma.** แล้วใช้ชื่ออีกครั้งตอนลา **See you later, Emma!**",
+   "text": "Name hook: repeat their name right away, **Nice to meet you, Ethan.** and again when you leave, **See you, Ethan!** การพูดชื่อซ้ำ 2 ครั้งทำให้จำชื่อได้แม่นขึ้นมาก",
    "say": [
-    "เคล็ดลับสุดท้าย พูดชื่ออีกฝ่ายซ้ำทันทีที่ได้ยิน แล้วใช้อีกครั้งตอนลา ช่วยให้จำชื่อได้ และอีกฝ่ายรู้สึกดีมากค่ะ"
+    "Memory hook. Say their name right away, and again when you leave.",
+    "Saying a name twice locks it into memory, and people love hearing their own name."
+   ],
+   "th": [
+    "ภาพจำ พูดชื่อเขาทันที และพูดอีกครั้งตอนลา",
+    "การพูดชื่อสองครั้งล็อกไว้ในความจำ และทุกคนชอบได้ยินชื่อตัวเอง"
    ]
   }
  ],
@@ -207,68 +186,68 @@
   {
    "q": "A: \"I'm from Chiang Mai.\" B: \"___\"",
    "o": [
-    "Oh, nice! I've never been there.",
+    "I am fine, thank you, and you?",
     "Yes, I am agree with Chiang Mai very much.",
     "Chiang Mai is from me.",
-    "I am fine, thank you, and you?"
+    "Oh, nice! I've never been there."
    ],
-   "a": 0,
-   "why": "ตอบรับแล้วเพิ่มข้อมูล ทำให้คุยต่อได้"
+   "a": 3,
+   "why": "ตอบ + เพิ่ม"
   },
   {
-   "q": "Which is the most natural way to ask someone's name again?",
+   "q": "Most natural way to ask a name again:",
    "o": [
-    "What is your name again you?",
     "Sorry, I didn't catch your name.",
+    "What is your name again you?",
     "Please you say your name one more time again.",
     "Your name is what?"
    ],
-   "a": 1,
-   "why": "Sorry, I didn't catch your name. สุภาพและเป็นธรรมชาติ"
+   "a": 0,
+   "why": "สุภาพ เป็นธรรมชาติ"
   },
   {
    "q": "A: \"Nice to meet you.\" B: \"___\"",
    "o": [
     "Thank you.",
-    "Me too meet.",
     "You too.",
+    "Me too meet.",
     "Same you."
    ],
-   "a": 2,
-   "why": "ตอบ Nice to meet you ด้วย You too. หรือ Nice to meet you too."
+   "a": 1,
+   "why": "You too."
   },
   {
    "q": "\"I ___ English at BU.\"",
    "o": [
     "am study",
-    "study",
     "studying",
+    "study",
     "studies"
    ],
-   "a": 1,
-   "why": "I + V1 ไม่ต้องมี am"
+   "a": 2,
+   "why": "I + V1"
   },
   {
-   "q": "A: \"I love K-pop.\" B: \"___ I listen to it every day.\"",
+   "q": "The 3-step formula is:",
    "o": [
-    "No way! Me too.",
-    "Yes, I am listening K-pop every day also.",
-    "So do.",
-    "I too."
-   ],
-   "a": 0,
-   "why": "No way! Me too. = ไม่จริงน่า ฉันด้วย"
-  },
-  {
-   "q": "Which question is best for someone you just met?",
-   "o": [
-    "How much money do you make every month?",
-    "Are you married?",
-    "How old are you?",
-    "What made you choose this program?"
+    "Add, Ask, Answer",
+    "Ask, Ask, Ask",
+    "Answer, Stop, Leave",
+    "Answer, Add, Ask"
    ],
    "a": 3,
-   "why": "ถามเรื่องการเรียน ไม่ถามเรื่องส่วนตัวเกินไป"
+   "why": "Answer → Add → Ask"
+  },
+  {
+   "q": "Best question for someone you just met:",
+   "o": [
+    "What made you choose this program?",
+    "Are you married?",
+    "How old are you?",
+    "How much money do you make every month?"
+   ],
+   "a": 0,
+   "why": "เรื่องการเรียน ไม่ส่วนตัวเกิน"
   },
   {
    "q": "A: \"How's it going?\" B: \"___\"",
@@ -279,51 +258,40 @@
     "Yes, going."
    ],
    "a": 1,
-   "why": "Pretty good, thanks. You? ตอบแล้วถามกลับ"
+   "why": "ตอบ + ถามกลับ"
   },
   {
-   "q": "\"Is this seat ___?\" (ถามว่ามีคนนั่งไหม)",
+   "q": "\"Is this seat ___?\"",
    "o": [
-    "taken",
-    "take",
     "took",
+    "take",
+    "taken",
     "taking"
    ],
-   "a": 0,
-   "why": "Is this seat taken? เป็นวลีตายตัว"
+   "a": 2,
+   "why": "วลีตายตัว"
   },
   {
-   "q": "A: \"The traffic here is crazy!\" B: \"___\"",
+   "q": "In IELTS Part 1, you should:",
    "o": [
-    "I know what you mean.",
-    "Yes, it is crazy is.",
-    "I am know about the traffic is crazy.",
-    "Crazy."
+    "give a memorised speech",
+    "ask the examiner many questions",
+    "answer yes or no only",
+    "answer and extend with a reason or detail"
    ],
-   "a": 0,
-   "why": "I know what you mean. = เข้าใจเลย"
+   "a": 3,
+   "why": "ตอบแล้วขยาย"
   },
   {
-   "q": "A: \"See you in class, Emma!\" B: \"___\"",
+   "q": "A: \"See you in class, Ethan!\" B: \"___\"",
    "o": [
-    "Yes, I will see you in the class at later time.",
     "See you!",
+    "Yes, I will see you in the class at later time.",
     "Later see.",
     "Me see too."
    ],
-   "a": 1,
-   "why": "ตอบลาสั้น ๆ See you! หรือ See you later!"
-  }
- ],
- "notes": [
-  {
-   "h": "ปิดบทสนทนาอย่างสุภาพ",
-   "items": [
-    "Well, I should get going. See you in class!",
-    "It was nice talking to you.",
-    "Let's grab lunch sometime.",
-    "Can I add you on Instagram/LINE?"
-   ]
+   "a": 0,
+   "why": "See you!"
   }
  ]
 }

@@ -1,32 +1,36 @@
 {
  "id": "C04",
- "week": 9,
+ "week": 4,
  "level": "A2",
  "track": "slang",
  "title_th": "ชวนเพื่อนเที่ยว: I'm down, rain check",
  "title_en": "Making plans: wanna hang out? I'm down!",
- "goal_th": "ชวน ตอบรับ ปฏิเสธ และเลื่อนนัดกับเพื่อนแบบเป็นกันเอง โดยไม่ฟังห้วนหรือเสียมารยาท",
+ "goal_th": "ชวน ตอบรับ ปฏิเสธ เลื่อนนัด และยืนยันนัดแบบเป็นกันเองโดยไม่เสียมารยาท ใช้สูตรปฏิเสธ 3 ส่วนที่ใช้ได้ทั้งกับเพื่อนและที่ทำงาน",
  "scenes": [
   {
    "k": "title",
    "big": "Wanna hang out?",
-   "sub": "ชวน รับ ปฏิเสธ เลื่อน",
+   "sub": "Making plans: wanna hang out? I'm down!",
    "say": [
-    "สวัสดีครับ วันนี้เรามาฝึกชวนเพื่อนไปเที่ยวแบบวัยรุ่นอเมริกัน และที่สำคัญคือปฏิเสธยังไงไม่ให้เพื่อนเสียใจครับ"
+    "Inviting people is easy. Saying no without hurting anyone is the real skill.",
+    "Today: invite, accept, decline, and reschedule like an American college student."
+   ],
+   "th": [
+    "การชวนนั้นง่าย การปฏิเสธโดยไม่ทำให้ใครเสียใจคือทักษะจริง",
+    "วันนี้ ชวน ตอบรับ ปฏิเสธ และเลื่อนนัด แบบนักศึกษาอเมริกัน"
    ]
   },
   {
    "k": "examples",
-   "head": "ชวน",
-   "v": "liam",
+   "head": "Inviting",
    "items": [
     [
      "Wanna hang out this weekend?",
-     "อยากไปเที่ยวด้วยกันไหม"
+     "ไปเที่ยวด้วยกันไหม"
     ],
     [
      "Wanna grab some food?",
-     "ไปหาอะไรกินกันไหม"
+     "ไปหาอะไรกินไหม"
     ],
     [
      "Are you free Friday night?",
@@ -38,14 +42,17 @@
     ]
    ],
    "say": [
-    "ประโยคชวน grab food แปลว่าไปหาอะไรกินแบบเร็ว ๆ และ you in ย่อมาจาก are you in ถามว่าไปด้วยไหมครับ"
+    "Grab food means get something to eat quickly. You in, means are you joining us?"
+   ],
+   "th": [
+    "grab food แปลว่าไปหาอะไรกินแบบเร็ว ๆ ส่วน you in แปลว่าไปด้วยไหม"
    ]
   },
   {
    "k": "compare",
-   "head": "ตอบรับ vs ปฏิเสธนุ่ม ๆ",
+   "head": "Yes vs a kind no",
    "a": {
-    "title": "ไป!",
+    "title": "Yes!",
     "items": [
      "I'm down!",
      "I'm in!",
@@ -54,7 +61,7 @@
     ]
    },
    "b": {
-    "title": "ไม่ไป (สุภาพ)",
+    "title": "No (kindly)",
     "items": [
      "I wish I could, but…",
      "Can I take a rain check?",
@@ -63,17 +70,21 @@
     ]
    },
    "say": [
-    "ตอบรับแบบวัยรุ่นพูดว่า I'm down หรือ I'm in",
-    "ถ้าไม่ไป อย่าพูดแค่ no ให้ใช้ I wish I could but หรือ can I take a rain check ซึ่งแปลว่าขอเลื่อนไปก่อนครับ"
+    "To say yes like a local: I'm down, or I'm in.",
+    "To say no kindly, never just say no. Try, I wish I could, but. Or, can I take a rain check, which means can we do it another time?"
+   ],
+   "th": [
+    "ตอบรับแบบคนท้องถิ่น I'm down หรือ I'm in",
+    "ปฏิเสธแบบใจดี อย่าพูดแค่ no ลอง I wish I could, but หรือ can I take a rain check แปลว่าขอเลื่อนไปก่อน"
    ]
   },
   {
    "k": "dialogue",
-   "head": "นัดดูหนัง",
+   "head": "Movie night",
    "cast": [
     {
-     "name": "Mia",
-     "v": "jess"
+     "name": "Ryan",
+     "v": "chris"
     },
     {
      "name": "Jake",
@@ -94,7 +105,7 @@
     [
      0,
      "Sure, no worries. What about Saturday?",
-     "ได้ ไม่เป็นไร วันเสาร์ล่ะ"
+     "ได้ ไม่เป็นไร เสาร์ล่ะ"
     ],
     [
      1,
@@ -104,7 +115,7 @@
     [
      0,
      "Cool. Let's meet at the mall around seven.",
-     "โอเค เจอกันที่ห้างประมาณทุ่มนึง"
+     "โอเค เจอกันที่ห้างทุ่มนึง"
     ],
     [
      1,
@@ -113,13 +124,15 @@
     ]
    ],
    "say": [
-    "ฟังการชวน ปฏิเสธ แล้วนัดใหม่แบบเป็นธรรมชาติ"
+    "A perfect decline. Jake says no, gives a reason, and offers a new day."
+   ],
+   "th": [
+    "การปฏิเสธที่สมบูรณ์ เจคปฏิเสธ ให้เหตุผล และเสนอวันใหม่"
    ]
   },
   {
    "k": "examples",
-   "head": "ยืนยัน/เปลี่ยนแผน",
-   "v": "liam",
+   "head": "Confirm or change plans",
    "items": [
     [
      "Are we still on for tonight?",
@@ -131,7 +144,7 @@
     ],
     [
      "I'm running late. Be there in ten.",
-     "จะสายนิดนึง อีกสิบนาทีถึง"
+     "จะสายนิดนึง อีกสิบนาที"
     ],
     [
      "I'm here! Where are you?",
@@ -139,22 +152,25 @@
     ]
    ],
    "say": [
-    "ประโยคเหล่านี้ใช้ตอนยืนยันหรือเปลี่ยนแผน ใช้ทางข้อความหรือโทรก็ได้ครับ"
+    "Use these by text or on the phone."
+   ],
+   "th": [
+    "ใช้ได้ทั้งทางข้อความและโทรศัพท์"
    ]
   },
   {
    "k": "fix",
-   "head": "ฟังห้วนโดยไม่ตั้งใจ",
+   "head": "Accidentally rude",
    "items": [
     [
      "No. I'm busy.",
      "**I wish I could, but** I'm busy. Maybe next time?",
-     "ปฏิเสธนุ่มกว่า"
+     "นุ่มขึ้น"
     ],
     [
      "I cannot go.",
      "**I can't make it.**",
-     "ภาษาพูดใช้ can't make it"
+     "ภาษาพูด"
     ],
     [
      "You come or not?",
@@ -163,14 +179,22 @@
     ]
    ],
    "say": [
-    "no I'm busy ฟังเหมือนไม่อยากเป็นเพื่อนด้วย ให้ใช้ I wish I could และเสนอวันใหม่เสมอ เพื่อนจะไม่รู้สึกไม่ดีครับ"
+    "No, I'm busy, sounds like you don't want to be friends. Always soften and offer another day."
+   ],
+   "th": [
+    "No I'm busy ฟังเหมือนไม่อยากเป็นเพื่อนด้วย ให้พูดนุ่ม ๆ และเสนอวันอื่นเสมอ"
    ]
   },
   {
    "k": "tip",
-   "text": "ปฏิเสธทุกครั้งให้มี **3 ส่วน**: อยากไป (I wish I could) + เหตุผลสั้น ๆ + เสนอใหม่ (Maybe Saturday?)",
+   "text": "3-part no (ใช้ได้ทั้งเพื่อนและที่ทำงาน): **want** (I wish I could) + **reason** (I have a deadline) + **offer** (How about Friday?)",
    "say": [
-    "สูตรปฏิเสธแบบไม่เสียเพื่อน บอกว่าอยากไป ให้เหตุผลสั้น ๆ แล้วเสนอวันใหม่ ครบสามส่วนนี้ ใครก็ไม่โกรธครับ"
+    "Your three-part no. Want, reason, offer. I wish I could, I have a deadline, how about Friday?",
+    "It works with friends, and it works with your boss."
+   ],
+   "th": [
+    "สูตรปฏิเสธสามส่วน อยาก เหตุผล เสนอ I wish I could, I have a deadline, how about Friday?",
+    "ใช้ได้ทั้งกับเพื่อนและกับเจ้านาย"
    ]
   }
  ],
@@ -184,7 +208,7 @@
     "I'm in / I want to join."
    ],
    "a": 3,
-   "why": "I'm down = เอาด้วย"
+   "why": "เอาด้วย"
   },
   {
    "q": "\"Can I take a rain check?\" means:",
@@ -195,7 +219,7 @@
     "Can I pay by check?"
    ],
    "a": 0,
-   "why": "ขอเลื่อนไปก่อน"
+   "why": "ขอเลื่อน"
   },
   {
    "q": "\"Wanna grab some food?\" means:",
@@ -206,10 +230,10 @@
     "Are you hungry for a fight?"
    ],
    "a": 1,
-   "why": "grab food = ไปหาอะไรกิน"
+   "why": "ไปหาอะไรกิน"
   },
   {
-   "q": "The friendliest way to say no is:",
+   "q": "The friendliest no:",
    "o": [
     "No, thanks. I really don't want to go.",
     "I don't want.",
@@ -217,7 +241,7 @@
     "Not interested."
    ],
    "a": 2,
-   "why": "อยากไป + เหตุผล + เสนอใหม่"
+   "why": "3-part no"
   },
   {
    "q": "\"Are we still on for tonight?\" asks:",
@@ -262,6 +286,28 @@
    ],
    "a": 2,
    "why": "ไปด้วยไหม"
+  },
+  {
+   "q": "\"I'm running late. Be there in ten\" means:",
+   "o": [
+    "I'm ten minutes early.",
+    "I'm running ten kilometres.",
+    "I'll be there at 10 o'clock.",
+    "I'll arrive in about ten minutes."
+   ],
+   "a": 3,
+   "why": "อีกสิบนาที"
+  },
+  {
+   "q": "At work, the 3-part no is:",
+   "o": [
+    "want + reason + offer",
+    "no + no + no",
+    "reason only",
+    "silence"
+   ],
+   "a": 0,
+   "why": "want, reason, offer"
   }
  ]
 }

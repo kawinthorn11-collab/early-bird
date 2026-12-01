@@ -1,45 +1,304 @@
 {
-  "id": "T04", "week": 12, "level": "A2", "track": "talk",
-  "title_th": "เล่าเรื่องให้สนุก: ก่อน หลัง สุดท้าย",
-  "title_en": "Telling a story: sequencing and reactions",
-  "goal_th": "เล่าเรื่องที่เกิดขึ้นเป็นลำดับด้วยคำเชื่อมเวลา ใช้ Past Simple ได้ลื่น และตอบสนองตอนฟังเรื่องของคนอื่นได้",
-  "scenes": [
-    { "k": "title", "big": "So, guess what happened...", "sub": "เล่าเรื่องเป็นลำดับ และตอบสนองเวลาฟัง",
-      "say": ["สวัสดีค่ะ การเล่าเรื่องเป็นทักษะที่ใช้ทั้งในชีวิตจริงและในข้อสอบพูด IELTS Part 2 วันนี้เราจะฝึกเล่าเรื่องสั้น ๆ ให้มีลำดับ มีอารมณ์ และฟังสนุกค่ะ"] },
-    { "k": "points", "head": "โครงเรื่อง 4 ช่วง",
-      "items": ["**ปูเรื่อง:** เมื่อไหร่ ที่ไหน กับใคร", "**เหตุการณ์:** First, … Then, … After that, …", "**จุดพีค:** Suddenly, … / All of a sudden, …", "**ตอนจบ + ความรู้สึก:** In the end, … I felt …"],
-      "say": ["โครงเรื่องง่าย ๆ มีสี่ช่วง ปูเรื่องบอกเวลา สถานที่ และคนที่อยู่ด้วย", "เล่าเหตุการณ์เป็นลำดับ ใส่จุดพีคด้วย suddenly", "แล้วจบด้วยผลลัพธ์และความรู้สึกค่ะ"] },
-    { "k": "examples", "head": "คำเชื่อมลำดับเวลา", "v": "reader",
-      "items": [["**First**, we took a taxi to the airport.", "อย่างแรก"], ["**Then** we realised we forgot the passports.", "จากนั้น"], ["**After that**, my dad drove back home.", "หลังจากนั้น"], ["**Luckily**, we arrived just in time.", "โชคดีที่"], ["**In the end**, we caught the flight.", "สุดท้าย"]],
-      "say": ["ฟังคำเชื่อมลำดับเวลาที่ใช้บ่อยที่สุด"] },
-    { "k": "dialogue", "head": "เล่าเรื่องให้เพื่อนฟัง",
-      "cast": [{ "name": "Pete", "v": "will" }, { "name": "Emma", "v": "jess" }],
-      "turns": [[0, "You won't believe what happened to me on Friday.", "ไม่เชื่อแน่ว่าวันศุกร์เกิดอะไรขึ้น"], [1, "What happened?", "เกิดอะไรขึ้น"], [0, "I was late for my presentation, so I ran to the building. Then I realised I was in the wrong building!", "ไปพรีเซนต์สาย เลยวิ่งไปที่ตึก แล้วเพิ่งรู้ว่ามาผิดตึก"], [1, "Oh no! What did you do?", "แย่แล้ว แล้วทำยังไง"], [0, "I called my friend and she told the teacher. Luckily, the teacher let me present last.", "โทรหาเพื่อน เพื่อนบอกอาจารย์ โชคดีที่อาจารย์ให้พรีเซนต์คนสุดท้าย"], [1, "Phew! That was lucky.", "เฮ้อ โชคดีไป"], [0, "Yeah, in the end, I got a B plus.", "สุดท้ายได้ B+"]],
-      "say": ["ฟังพีทเล่าเรื่องวุ่น ๆ ให้เอ็มม่าฟัง สังเกตคำเชื่อมและการตอบสนองของเอ็มม่า"] },
-    { "k": "compare", "head": "ตอบสนองตอนฟัง",
-      "a": { "title": "เรื่องดี", "items": ["That's amazing!", "Lucky you!", "Good for you!"] },
-      "b": { "title": "เรื่องร้าย", "items": ["Oh no!", "That's terrible.", "I'm sorry to hear that."] },
-      "say": ["ตอนเป็นผู้ฟังก็สำคัญ ถ้าเป็นเรื่องดีพูดว่า that's amazing หรือ lucky you", "ถ้าเป็นเรื่องร้ายพูดว่า oh no หรือ I'm sorry to hear that แล้วถามต่อว่า what did you do"] },
-    { "k": "fix", "head": "พลาดบ่อยตอนเล่าเรื่อง",
-      "items": [["Yesterday I go to the mall and I see my teacher.", "Yesterday I **went** to the mall and I **saw** my teacher.", "เล่าอดีตต้องใช้ V2 ทั้งเรื่อง"], ["I feel very exciting.", "I **felt** very **excited**.", "คนรู้สึก -ed, สิ่งที่ทำให้รู้สึก -ing"], ["And… and… and then… and…", "**First**, … **Then**, … **After that**, …", "สลับคำเชื่อม ไม่ใช้ and ซ้ำ"]],
-      "say": ["ข้อแรก เล่าไปเล่ามาเผลอกลับไปใช้ present ต้องคุมให้เป็นอดีตทั้งเรื่อง", "ข้อสอง excited กับ exciting คนรู้สึกตื่นเต้นใช้ ed สิ่งที่น่าตื่นเต้นใช้ ing ค่ะ"] },
-    { "k": "tip", "text": "ฝึก **เรื่อง 1 นาที** ทุกวัน: เมื่อวานเกิดอะไร ใช้ First / Then / Suddenly / In the end",
-      "say": ["การบ้านสัปดาห์นี้ จับเวลาหนึ่งนาที เล่าเรื่องเมื่อวานด้วยคำเชื่อมสี่คำ อัดเสียงตัวเองไว้ด้วย อีกเดือนลองฟังเทียบ จะเห็นพัฒนาการชัดมากค่ะ"] }
-  ],
-  "quiz": [
-    { "q": "___, we bought the tickets. Then we went inside.", "o": ["In the end", "First", "Suddenly", "Finally"], "a": 1, "why": "เริ่มลำดับ → First" },
-    { "q": "We were walking home when, ___, it started to rain.", "o": ["first", "in the end", "suddenly", "after that"], "a": 2, "why": "เกิดขึ้นไม่คาดคิด → suddenly" },
-    { "q": "The movie was really ___.", "o": ["exciting", "excited", "excite", "excitement"], "a": 0, "why": "สิ่งที่ทำให้ตื่นเต้น → -ing" },
-    { "q": "I was ___ when I heard the news.", "o": ["surprising", "surprise", "surprisingly", "surprised"], "a": 3, "why": "คนรู้สึก → -ed" },
-    { "q": "Friend: \"I failed my driving test.\" You: \"___\"", "o": ["Lucky you!", "Good for you!", "Oh no, I'm sorry to hear that.", "That's amazing!"], "a": 2, "why": "เรื่องร้าย → I'm sorry to hear that." },
-    { "q": "Yesterday I ___ my old teacher at the station.", "o": ["see", "saw", "seen", "am seeing"], "a": 1, "why": "เล่าอดีต → saw" },
-    { "q": "We missed the bus. ___, a friend gave us a ride.", "o": ["Luckily", "Unluckily", "Suddenly", "First"], "a": 0, "why": "เรื่องดีที่เกิดหลังปัญหา → Luckily" },
-    { "q": "\"You won't ___ what happened!\"", "o": ["believing", "believed", "to believe", "believe"], "a": 3, "why": "won't + V1" },
-    { "q": "Friend: \"I got the scholarship!\" You: \"___\"", "o": ["That's terrible.", "Oh no!", "That's amazing! Congratulations!", "I'm sorry."], "a": 2, "why": "เรื่องดี → That's amazing!" },
-    { "q": "___, after three hours, we finally reached the top.", "o": ["In the end", "First", "Then first", "At first"], "a": 0, "why": "ตอนจบ → In the end" }
-  ],
-  "notes": [
-    { "h": "คำเชื่อมเพิ่มเติม (B1)", "items": ["At first, … = ตอนแรก (แต่ต่อมาเปลี่ยน)", "Meanwhile, … = ในขณะเดียวกัน", "As soon as …, … = ทันทีที่", "Eventually, … = ในที่สุด (หลังใช้เวลานาน)"] },
-    { "h": "-ed / -ing ที่ใช้บ่อย", "items": ["bored/boring, tired/tiring, interested/interesting", "confused/confusing, embarrassed/embarrassing, worried/worrying"] }
-  ]
+ "id": "T04",
+ "week": 5,
+ "level": "A2",
+ "track": "talk",
+ "title_th": "เล่าเรื่องให้สนุก: ก่อน หลัง สุดท้าย",
+ "title_en": "Telling a story: sequencing and reactions",
+ "goal_th": "เล่าเรื่องที่เกิดขึ้นเป็นลำดับด้วยคำเชื่อมเวลา ใช้ Past Simple ได้ลื่น และตอบสนองตอนฟังเรื่องของคนอื่นได้",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "So, guess what happened...",
+   "sub": "เล่าเรื่องเป็นลำดับ และตอบสนองเวลาฟัง",
+   "say": [
+    "สวัสดีค่ะ การเล่าเรื่องเป็นทักษะที่ใช้ทั้งในชีวิตจริงและในข้อสอบพูด IELTS Part 2 วันนี้เราจะฝึกเล่าเรื่องสั้น ๆ ให้มีลำดับ มีอารมณ์ และฟังสนุกค่ะ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "โครงเรื่อง 4 ช่วง",
+   "items": [
+    "**ปูเรื่อง:** เมื่อไหร่ ที่ไหน กับใคร",
+    "**เหตุการณ์:** First, … Then, … After that, …",
+    "**จุดพีค:** Suddenly, … / All of a sudden, …",
+    "**ตอนจบ + ความรู้สึก:** In the end, … I felt …"
+   ],
+   "say": [
+    "โครงเรื่องง่าย ๆ มีสี่ช่วง ปูเรื่องบอกเวลา สถานที่ และคนที่อยู่ด้วย",
+    "เล่าเหตุการณ์เป็นลำดับ ใส่จุดพีคด้วย suddenly",
+    "แล้วจบด้วยผลลัพธ์และความรู้สึกค่ะ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "คำเชื่อมลำดับเวลา",
+   "v": "will",
+   "items": [
+    [
+     "**First**, we took a taxi to the airport.",
+     "อย่างแรก"
+    ],
+    [
+     "**Then** we realised we forgot the passports.",
+     "จากนั้น"
+    ],
+    [
+     "**After that**, my dad drove back home.",
+     "หลังจากนั้น"
+    ],
+    [
+     "**Luckily**, we arrived just in time.",
+     "โชคดีที่"
+    ],
+    [
+     "**In the end**, we caught the flight.",
+     "สุดท้าย"
+    ]
+   ],
+   "say": [
+    "ฟังคำเชื่อมลำดับเวลาที่ใช้บ่อยที่สุด"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "เล่าเรื่องให้เพื่อนฟัง",
+   "cast": [
+    {
+     "name": "Pete",
+     "v": "will"
+    },
+    {
+     "name": "Emma",
+     "v": "chris"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "You won't believe what happened to me on Friday.",
+     "ไม่เชื่อแน่ว่าวันศุกร์เกิดอะไรขึ้น"
+    ],
+    [
+     1,
+     "What happened?",
+     "เกิดอะไรขึ้น"
+    ],
+    [
+     0,
+     "I was late for my presentation, so I ran to the building. Then I realised I was in the wrong building!",
+     "ไปพรีเซนต์สาย เลยวิ่งไปที่ตึก แล้วเพิ่งรู้ว่ามาผิดตึก"
+    ],
+    [
+     1,
+     "Oh no! What did you do?",
+     "แย่แล้ว แล้วทำยังไง"
+    ],
+    [
+     0,
+     "I called my friend and she told the teacher. Luckily, the teacher let me present last.",
+     "โทรหาเพื่อน เพื่อนบอกอาจารย์ โชคดีที่อาจารย์ให้พรีเซนต์คนสุดท้าย"
+    ],
+    [
+     1,
+     "Phew! That was lucky.",
+     "เฮ้อ โชคดีไป"
+    ],
+    [
+     0,
+     "Yeah, in the end, I got a B plus.",
+     "สุดท้ายได้ B+"
+    ]
+   ],
+   "say": [
+    "ฟังพีทเล่าเรื่องวุ่น ๆ ให้เอ็มม่าฟัง สังเกตคำเชื่อมและการตอบสนองของเอ็มม่า"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "ตอบสนองตอนฟัง",
+   "a": {
+    "title": "เรื่องดี",
+    "items": [
+     "That's amazing!",
+     "Lucky you!",
+     "Good for you!"
+    ]
+   },
+   "b": {
+    "title": "เรื่องร้าย",
+    "items": [
+     "Oh no!",
+     "That's terrible.",
+     "I'm sorry to hear that."
+    ]
+   },
+   "say": [
+    "ตอนเป็นผู้ฟังก็สำคัญ ถ้าเป็นเรื่องดีพูดว่า that's amazing หรือ lucky you",
+    "ถ้าเป็นเรื่องร้ายพูดว่า oh no หรือ I'm sorry to hear that แล้วถามต่อว่า what did you do"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "พลาดบ่อยตอนเล่าเรื่อง",
+   "items": [
+    [
+     "Yesterday I go to the mall and I see my teacher.",
+     "Yesterday I **went** to the mall and I **saw** my teacher.",
+     "เล่าอดีตต้องใช้ V2 ทั้งเรื่อง"
+    ],
+    [
+     "I feel very exciting.",
+     "I **felt** very **excited**.",
+     "คนรู้สึก -ed, สิ่งที่ทำให้รู้สึก -ing"
+    ],
+    [
+     "And… and… and then… and…",
+     "**First**, … **Then**, … **After that**, …",
+     "สลับคำเชื่อม ไม่ใช้ and ซ้ำ"
+    ]
+   ],
+   "say": [
+    "ข้อแรก เล่าไปเล่ามาเผลอกลับไปใช้ present ต้องคุมให้เป็นอดีตทั้งเรื่อง",
+    "ข้อสอง excited กับ exciting คนรู้สึกตื่นเต้นใช้ ed สิ่งที่น่าตื่นเต้นใช้ ing ค่ะ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "ฝึก **เรื่อง 1 นาที** ทุกวัน: เมื่อวานเกิดอะไร ใช้ First / Then / Suddenly / In the end",
+   "say": [
+    "การบ้านสัปดาห์นี้ จับเวลาหนึ่งนาที เล่าเรื่องเมื่อวานด้วยคำเชื่อมสี่คำ อัดเสียงตัวเองไว้ด้วย อีกเดือนลองฟังเทียบ จะเห็นพัฒนาการชัดมากค่ะ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "___, we bought the tickets. Then we went inside.",
+   "o": [
+    "In the end",
+    "First",
+    "Suddenly",
+    "Finally"
+   ],
+   "a": 1,
+   "why": "เริ่มลำดับ → First"
+  },
+  {
+   "q": "We were walking home when, ___, it started to rain.",
+   "o": [
+    "first",
+    "in the end",
+    "suddenly",
+    "after that"
+   ],
+   "a": 2,
+   "why": "เกิดขึ้นไม่คาดคิด → suddenly"
+  },
+  {
+   "q": "The movie was really ___.",
+   "o": [
+    "exciting",
+    "excited",
+    "excite",
+    "excitement"
+   ],
+   "a": 0,
+   "why": "สิ่งที่ทำให้ตื่นเต้น → -ing"
+  },
+  {
+   "q": "I was ___ when I heard the news.",
+   "o": [
+    "surprising",
+    "surprise",
+    "surprisingly",
+    "surprised"
+   ],
+   "a": 3,
+   "why": "คนรู้สึก → -ed"
+  },
+  {
+   "q": "Friend: \"I failed my driving test.\" You: \"___\"",
+   "o": [
+    "Lucky you!",
+    "Good for you!",
+    "Oh no, I'm sorry to hear that.",
+    "That's amazing!"
+   ],
+   "a": 2,
+   "why": "เรื่องร้าย → I'm sorry to hear that."
+  },
+  {
+   "q": "Yesterday I ___ my old teacher at the station.",
+   "o": [
+    "see",
+    "saw",
+    "seen",
+    "am seeing"
+   ],
+   "a": 1,
+   "why": "เล่าอดีต → saw"
+  },
+  {
+   "q": "We missed the bus. ___, a friend gave us a ride.",
+   "o": [
+    "Luckily",
+    "Unluckily",
+    "Suddenly",
+    "First"
+   ],
+   "a": 0,
+   "why": "เรื่องดีที่เกิดหลังปัญหา → Luckily"
+  },
+  {
+   "q": "\"You won't ___ what happened!\"",
+   "o": [
+    "believing",
+    "believed",
+    "to believe",
+    "believe"
+   ],
+   "a": 3,
+   "why": "won't + V1"
+  },
+  {
+   "q": "Friend: \"I got the scholarship!\" You: \"___\"",
+   "o": [
+    "That's terrible.",
+    "Oh no!",
+    "That's amazing! Congratulations!",
+    "I'm sorry."
+   ],
+   "a": 2,
+   "why": "เรื่องดี → That's amazing!"
+  },
+  {
+   "q": "___, after three hours, we finally reached the top.",
+   "o": [
+    "In the end",
+    "First",
+    "Then first",
+    "At first"
+   ],
+   "a": 0,
+   "why": "ตอนจบ → In the end"
+  }
+ ],
+ "notes": [
+  {
+   "h": "คำเชื่อมเพิ่มเติม (B1)",
+   "items": [
+    "At first, … = ตอนแรก (แต่ต่อมาเปลี่ยน)",
+    "Meanwhile, … = ในขณะเดียวกัน",
+    "As soon as …, … = ทันทีที่",
+    "Eventually, … = ในที่สุด (หลังใช้เวลานาน)"
+   ]
+  },
+  {
+   "h": "-ed / -ing ที่ใช้บ่อย",
+   "items": [
+    "bored/boring, tired/tiring, interested/interesting",
+    "confused/confusing, embarrassed/embarrassing, worried/worrying"
+   ]
+  }
+ ]
 }

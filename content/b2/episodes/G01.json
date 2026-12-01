@@ -1,52 +1,444 @@
 {
-  "id": "G01", "week": 1, "level": "A2", "track": "grammar",
-  "title_th": "ทำเป็นประจำ หรือ กำลังทำอยู่ตอนนี้",
-  "title_en": "Present Simple vs Present Continuous",
-  "goal_th": "เลือก Present Simple กับ Present Continuous ได้ถูก และใช้คำบอกเวลาที่ไปด้วยกันได้",
-  "scenes": [
-    { "k": "title", "big": "Present Simple vs Continuous", "sub": "ทำเป็นประจำ หรือ กำลังทำอยู่ตอนนี้",
-      "say": ["สวัสดีค่ะ ยินดีต้อนรับสู่สัปดาห์แรกของเส้นทาง A2 ไป B2 นะคะ วันนี้เราจะแยกสองเรื่องที่คนไทยสับสนบ่อยที่สุด คือสิ่งที่ทำเป็นประจำ กับสิ่งที่กำลังทำอยู่ตอนนี้"] },
-    { "k": "formula", "head": "สูตร Present Simple",
-      "rows": [["บอกเล่า", "I/You/We/They + V1"], ["He/She/It", "He/She/It + V1 + s/es"], ["ปฏิเสธ", "do/does + not + V1"], ["คำถาม", "Do/Does + S + V1 ?"]],
-      "say": ["Present Simple ใช้กับนิสัย กิจวัตร และความจริงทั่วไปค่ะ", "จุดที่ต้องระวังคือประธานเอกพจน์บุรุษที่สาม he she it ต้องเติม s หรือ es ที่กริยา", "แต่ถ้ามี does อยู่แล้ว กริยาตัวหลังกลับไปเป็นรูปธรรมดา ไม่เติม s ซ้ำนะคะ"] },
-    { "k": "examples", "head": "ตัวอย่างกิจวัตร",
-      "items": [["She **works** at a bank.", "เธอทำงานที่ธนาคาร (งานประจำ)"], ["I **don't drink** coffee at night.", "ฉันไม่ดื่มกาแฟตอนกลางคืน"], ["**Does** he **live** near the campus?", "เขาอยู่ใกล้มหาลัยไหม"], ["Water **boils** at 100 degrees.", "น้ำเดือดที่ 100 องศา (ความจริง)"]],
-      "say": ["ฟังตัวอย่างแล้วพูดตามทีละประโยคนะคะ"] },
-    { "k": "formula", "head": "สูตร Present Continuous",
-      "rows": [["บอกเล่า", "S + am/is/are + V-ing"], ["ปฏิเสธ", "S + am/is/are + not + V-ing"], ["คำถาม", "Am/Is/Are + S + V-ing ?"]],
-      "say": ["ส่วน Present Continuous ใช้กับสิ่งที่กำลังเกิดตอนพูด หรือช่วงนี้ชั่วคราว", "สูตรคือ verb to be บวกกริยาเติม ing ห้ามลืม is am are เด็ดขาด"] },
-    { "k": "timeline", "head": "ภาพในหัว",
-      "marks": [{ "label": "ทุกวัน", "at": 15 }, { "label": "ทุกวัน", "at": 35 }, { "label": "ทุกวัน", "at": 85 }, { "label": "กำลังทำอยู่", "at": 54, "to": 68 }],
-      "say": ["ลองนึกภาพเส้นเวลา จุดที่ซ้ำ ๆ ทั้งอดีตและอนาคตคือ Present Simple", "ส่วนแถบสั้น ๆ ที่คร่อมคำว่า now อยู่คือ Present Continuous ค่ะ"] },
-    { "k": "compare", "head": "คำบอกเวลาคู่หู",
-      "a": { "title": "Simple", "items": ["always, usually, often", "sometimes, never", "every day, on Mondays"] },
-      "b": { "title": "Continuous", "items": ["now, right now", "at the moment", "these days, this week"] },
-      "say": ["คำบอกเวลาช่วยเดาได้เร็วมาก always usually every day ไปกับ Simple", "ส่วน now at the moment this week ไปกับ Continuous"] },
-    { "k": "fix", "head": "จุดที่คนไทยพลาดบ่อย",
-      "items": [["She work at a bank.", "She **works** at a bank.", "he/she/it ต้องเติม s"], ["I am agree with you.", "I **agree** with you.", "agree เป็นกริยาแท้ ไม่ต้องมี am"], ["I am knowing the answer.", "I **know** the answer.", "know like want เป็นกริยาแสดงสภาวะ ไม่ใช้ ing"]],
-      "say": ["มาดูที่พลาดกันบ่อย ข้อแรกลืมเติม s", "ข้อสอง ใส่ am หน้ากริยาแท้ แบบแปลตรงจากภาษาไทย", "ข้อสาม กริยาบอกความรู้สึกหรือความคิด เช่น know like want need ปกติไม่ใช้รูป ing ค่ะ"] },
-    { "k": "examples", "head": "เทียบกันชัด ๆ", "v": "kind",
-      "items": [["I **usually take** the bus, but today I**'m walking**.", "ปกติฉันนั่งรถเมล์ แต่วันนี้เดิน"], ["He **teaches** English. This term he**'s teaching** grammar.", "เขาสอนอังกฤษ เทอมนี้สอนแกรมมาร์"]],
-      "say": ["ประโยคเดียวกันใช้ได้ทั้งสองแบบ ถ้าความหมายต่างกัน ฟังนะคะ"] },
-    { "k": "exam", "q": "Please be quiet. The baby ___ right now.", "o": ["sleeps", "is sleeping", "sleep", "slept"], "a": 1, "why": "right now บอกว่ากำลังเกิดตอนนี้ → is sleeping",
-      "say": ["ลองข้อสอบสั้น ๆ กันค่ะ เห็นคำว่า right now ไหม", "คำตอบคือ is sleeping เพราะกำลังเกิดตอนพูดค่ะ"] },
-    { "k": "tip", "text": "ถามตัวเองก่อนเลือก: **ทำเป็นประจำ** หรือ **กำลังทำแค่ตอนนี้** แล้วค่อยดูคำบอกเวลา",
-      "say": ["สรุปเคล็ดลับ ก่อนเลือกให้ถามตัวเองว่าเป็นนิสัยหรือแค่ตอนนี้ แล้วทำแบบฝึกต่อได้เลย สัปดาห์หน้าเจอกันกับ Past Simple นะคะ"] }
-  ],
-  "quiz": [
-    { "q": "My brother ___ in Chiang Mai.", "o": ["live", "lives", "living", "is live"], "a": 1, "why": "my brother = he → เติม s เป็น lives (อยู่ประจำ)" },
-    { "q": "Look! It ___ outside.", "o": ["is raining", "rains", "rain", "raining"], "a": 0, "why": "Look! บอกว่าเกิดตอนนี้ → is raining" },
-    { "q": "___ you usually eat breakfast?", "o": ["Are", "Is", "Do", "Does"], "a": 2, "why": "usually = นิสัย, ประธาน you → Do" },
-    { "q": "She doesn't ___ meat.", "o": ["eats", "eating", "is eating", "eat"], "a": 3, "why": "หลัง doesn't กริยากลับเป็นรูปธรรมดา eat" },
-    { "q": "I ___ what you mean.", "o": ["understand", "am understanding", "understanding", "understands"], "a": 0, "why": "understand เป็นกริยาแสดงความคิด ไม่ใช้ ing, ประธาน I ไม่เติม s" },
-    { "q": "We ___ for the exam this week.", "o": ["study", "studies", "are studying", "is studying"], "a": 2, "why": "this week = ช่วงนี้ชั่วคราว, ประธาน we → are studying" },
-    { "q": "The shop ___ at 9 a.m. every day.", "o": ["opening", "opens", "is opening", "open"], "a": 1, "why": "every day = เป็นประจำ, the shop = it → opens" },
-    { "q": "Why ___ you laughing?", "o": ["do", "does", "is", "are"], "a": 3, "why": "laughing (V-ing) ต้องใช้ be, ประธาน you → are" },
-    { "q": "He ___ coffee. He prefers tea.", "o": ["likes not", "isn't liking", "doesn't like", "don't like"], "a": 2, "why": "like ไม่ใช้ ing, he → doesn't like" },
-    { "q": "Listen, someone ___ at the door.", "o": ["knocks", "knock", "is knocking", "are knocking"], "a": 2, "why": "Listen = กำลังเกิด, someone ใช้กับ is → is knocking" }
-  ],
-  "notes": [
-    { "h": "เติม s/es อย่างไร", "items": ["ทั่วไป +s: works, plays", "ลงท้าย s, sh, ch, x, o +es: watches, goes, fixes", "พยัญชนะ+y → ies: study → studies", "have → has"] },
-    { "h": "กริยาที่มักไม่ใช้ -ing", "items": ["ความคิด: know, understand, believe, mean", "ความรู้สึก: like, love, hate, want, need, prefer", "ครอบครอง: have (= มี), own, belong"] }
-  ]
+ "id": "G01",
+ "week": 1,
+ "level": "A2",
+ "track": "grammar",
+ "title_th": "ทำเป็นประจำ หรือ กำลังทำอยู่ตอนนี้",
+ "title_en": "Present Simple vs Present Continuous",
+ "goal_th": "เลือก Present Simple / Continuous ได้ภายใน 3 วินาที รู้กริยาที่ไม่ใช้ -ing และใช้ทั้งสองแบบใน TOEIC Part 5 และ IELTS Speaking Part 1",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Habit or Right Now?",
+   "say": [
+    "Hey, I'm Liam. Today we fix the number one tense mistake Thai learners make.",
+    "By the end of this clip, you'll choose the right tense in three seconds. Let's go."
+   ],
+   "th": [
+    "สวัสดีครับ ผมเลียม วันนี้เราจะแก้ข้อผิดเรื่องกาลอันดับหนึ่งของคนไทย",
+    "จบคลิปนี้ คุณจะเลือกกาลถูกภายในสามวินาที ไปกันเลย"
+   ],
+   "sub": "Present Simple vs Present Continuous"
+  },
+  {
+   "k": "points",
+   "head": "Your mission today",
+   "items": [
+    "Habits & facts → **Present Simple**",
+    "Happening now / temporary → **Present Continuous**",
+    "Verbs like **know, want, need** → no -ing",
+    "Use both in IELTS Speaking Part 1"
+   ],
+   "say": [
+    "Take one slow breath. Picture yourself in the exam room, calm and sharp.",
+    "Here are your four goals. Read them once, and keep them in your head."
+   ],
+   "th": [
+    "หายใจช้า ๆ หนึ่งครั้ง นึกภาพตัวเองในห้องสอบ ใจเย็นและเฉียบคม",
+    "นี่คือเป้าหมายสี่ข้อ อ่านหนึ่งรอบแล้วจำไว้ในหัว"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Present Simple = habits, facts, schedules",
+   "rows": [
+    [
+     "I / you / we / they",
+     "I/You/We/They + V1"
+    ],
+    [
+     "he / she / it",
+     "He/She/It + V1 + s/es"
+    ],
+    [
+     "negative",
+     "do/does + not + V1"
+    ],
+    [
+     "question",
+     "Do/Does + S + V1 ?"
+    ]
+   ],
+   "say": [
+    "Present Simple is for things that are always true, or that happen again and again.",
+    "With he, she, and it, add s. She works. He watches. It goes.",
+    "Careful. When you use does, the verb goes back to its base form. Does she work? Not, does she works."
+   ],
+   "th": [
+    "Present Simple ใช้กับสิ่งที่จริงเสมอ หรือเกิดซ้ำ ๆ",
+    "กับ he she it ต้องเติม s เช่น She works, He watches, It goes",
+    "ระวัง เมื่อใช้ does กริยากลับเป็นรูปปกติ Does she work? ไม่ใช่ does she works"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Present Continuous = now, these days",
+   "rows": [
+    [
+     "positive",
+     "S + am/is/are + V-ing"
+    ],
+    [
+     "negative",
+     "S + am/is/are + not + V-ing"
+    ],
+    [
+     "question",
+     "Am/Is/Are + S + V-ing ?"
+    ]
+   ],
+   "say": [
+    "Present Continuous is for actions in progress, right now, or around now.",
+    "You always need am, is, or are. I'm studying. She's working from home this week."
+   ],
+   "th": [
+    "Present Continuous ใช้กับสิ่งที่กำลังเกิด ตอนนี้หรือช่วงนี้",
+    "ต้องมี am is are เสมอ I'm studying, She's working from home this week"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Hear the difference",
+   "items": [
+    [
+     "She **works** at a bank, but this month she**'s working** in Chiang Mai.",
+     "ทำงานธนาคารประจำ แต่เดือนนี้ไปทำที่เชียงใหม่ (ชั่วคราว)"
+    ],
+    [
+     "I usually **take** the BTS, but today I**'m walking**.",
+     "ปกตินั่ง BTS แต่วันนี้เดิน"
+    ],
+    [
+     "The train **leaves** at 6:15 every morning.",
+     "ตารางเวลาเป็นประจำ"
+    ],
+    [
+     "Shh! The professor **is explaining** the assignment.",
+     "กำลังอธิบายตอนนี้"
+    ],
+    [
+     "Water **boils** at 100 degrees Celsius.",
+     "ความจริงทางวิทยาศาสตร์"
+    ],
+    [
+     "Our sales **are growing** quickly this quarter.",
+     "แนวโน้มช่วงนี้ (TOEIC)"
+    ]
+   ],
+   "say": [
+    "Listen, then repeat each sentence out loud. Copy my rhythm, not just the words."
+   ],
+   "th": [
+    "ฟังแล้วพูดตามออกเสียงทุกประโยค เลียนแบบจังหวะ ไม่ใช่แค่คำ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Signal words = instant answer",
+   "a": {
+    "title": "Simple",
+    "items": [
+     "always, usually, often",
+     "every day, on Mondays",
+     "never, rarely, twice a week"
+    ]
+   },
+   "b": {
+    "title": "Continuous",
+    "items": [
+     "now, right now, at the moment",
+     "Look! Listen! Shh!",
+     "these days, this week, currently"
+    ]
+   },
+   "say": [
+    "In the TOEIC, signal words give you the answer in three seconds.",
+    "Every day, usually, on Mondays: Simple. Now, at the moment, currently, Look, Listen: Continuous."
+   ],
+   "th": [
+    "ใน TOEIC คำบอกเวลาให้คำตอบในสามวินาที",
+    "every day, usually, on Mondays คือ Simple ส่วน now, at the moment, currently, Look, Listen คือ Continuous"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Traps Thai learners fall into",
+   "items": [
+    [
+     "She work at a bank.",
+     "She **works** at a bank.",
+     "he/she/it ต้องเติม s"
+    ],
+    [
+     "I am agree with you.",
+     "I **agree** with you.",
+     "agree เป็นกริยาแท้ ไม่ต้องมี am"
+    ],
+    [
+     "I'm knowing the answer.",
+     "I **know** the answer.",
+     "know want need like ไม่ใช้ -ing"
+    ],
+    [
+     "Does he likes coffee?",
+     "Does he **like** coffee?",
+     "หลัง does ใช้ V1"
+    ]
+   ],
+   "say": [
+    "Trap one: forgetting the s. Trap two: I am agree. In English, agree is already a verb.",
+    "Trap three: state verbs. Know, want, need, like, understand. We almost never use them with i n g."
+   ],
+   "th": [
+    "กับดักแรก ลืมเติม s กับดักที่สอง I am agree ในภาษาอังกฤษ agree เป็นกริยาอยู่แล้ว",
+    "กับดักที่สาม กริยาแสดงสภาวะ know want need like understand แทบไม่ใช้กับ ing เลย"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "TOEIC Part 5",
+   "q": "Ms. Tanaka usually ___ the sales report on Friday afternoons.",
+   "o": [
+    "submit",
+    "submits",
+    "is submitting",
+    "submitting"
+   ],
+   "a": 1,
+   "why": "usually + he/she → submits",
+   "say": [
+    "TOEIC style. Find the signal word first. Usually. That means a habit.",
+    "Ms. Tanaka is she, so the answer is submits, with an s."
+   ],
+   "th": [
+    "แนว TOEIC หาคำบอกเวลาก่อน usually แปลว่านิสัย",
+    "Ms. Tanaka คือ she คำตอบจึงเป็น submits มี s"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "TOEIC Part 5",
+   "q": "The IT team ___ the network at the moment, so the internet may be slow.",
+   "o": [
+    "upgrades",
+    "upgrade",
+    "is upgrading",
+    "has upgraded"
+   ],
+   "a": 2,
+   "why": "at the moment → is upgrading",
+   "say": [
+    "Next one. At the moment. That's a now signal.",
+    "The team is one group, so: is upgrading."
+   ],
+   "th": [
+    "ข้อต่อไป at the moment คือสัญญาณตอนนี้",
+    "the team เป็นกลุ่มเดียว ตอบ is upgrading"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "IELTS Speaking Part 1",
+   "cast": [
+    {
+     "name": "Examiner",
+     "v": "brian"
+    },
+    {
+     "name": "You",
+     "v": "will"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Do you work or are you a student?",
+     "ทำงานหรือเรียนอยู่"
+    ],
+    [
+     1,
+     "I'm a student. I study English at Bangkok University, and these days I'm preparing for the IELTS.",
+     "เป็นนักศึกษา เรียนเอกอังกฤษ ช่วงนี้กำลังเตรียมสอบ IELTS"
+    ],
+    [
+     0,
+     "What do you usually do in your free time?",
+     "เวลาว่างมักทำอะไร"
+    ],
+    [
+     1,
+     "I usually watch American YouTubers, but this month I'm reading a novel in English.",
+     "ปกติดูยูทูบเบอร์อเมริกัน แต่เดือนนี้กำลังอ่านนิยายภาษาอังกฤษ"
+    ]
+   ],
+   "say": [
+    "Now IELTS. Strong candidates mix both tenses in one answer. Listen to how."
+   ],
+   "th": [
+    "ต่อไป IELTS ผู้สอบที่ได้คะแนนดีจะผสมสองกาลในคำตอบเดียว ฟังว่าทำยังไง"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Memory hook: **Simple = a photo on your wall** (always there). **Continuous = a live video** (only now). เห็นคำถาม → ถามตัวเอง: รูปติดผนัง หรือ ไลฟ์สด?",
+   "say": [
+    "Here's your memory hook. Present Simple is a photo on your wall. It's always there.",
+    "Present Continuous is a live video. It's only happening now. Photo or live? Decide, and you're done.",
+    "Now close your eyes for two seconds and see the photo, then the live video. That image will stay with you."
+   ],
+   "th": [
+    "ภาพจำ Present Simple คือรูปที่ติดบนผนัง อยู่ตรงนั้นตลอด",
+    "Present Continuous คือไลฟ์สด เกิดแค่ตอนนี้ รูปหรือไลฟ์ ตัดสินใจได้ก็จบ",
+    "หลับตาสองวินาที นึกภาพรูปบนผนัง แล้วนึกภาพไลฟ์สด ภาพนี้จะติดอยู่กับคุณ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "My brother ___ in Chiang Mai.",
+   "o": [
+    "live",
+    "is live",
+    "living",
+    "lives"
+   ],
+   "a": 3,
+   "why": "my brother = he → lives"
+  },
+  {
+   "q": "Look! It ___ outside.",
+   "o": [
+    "is raining",
+    "rains",
+    "rain",
+    "raining"
+   ],
+   "a": 0,
+   "why": "Look! = กำลังเกิด → is raining"
+  },
+  {
+   "q": "___ you usually eat breakfast?",
+   "o": [
+    "Are",
+    "Do",
+    "Is",
+    "Does"
+   ],
+   "a": 1,
+   "why": "usually + you → Do"
+  },
+  {
+   "q": "She doesn't ___ meat.",
+   "o": [
+    "eats",
+    "eating",
+    "eat",
+    "is eating"
+   ],
+   "a": 2,
+   "why": "หลัง doesn't ใช้ V1"
+  },
+  {
+   "q": "I ___ what you mean.",
+   "o": [
+    "understands",
+    "am understanding",
+    "understanding",
+    "understand"
+   ],
+   "a": 3,
+   "why": "understand เป็นกริยาสภาวะ ไม่ใช้ -ing"
+  },
+  {
+   "q": "We ___ for the exam this week.",
+   "o": [
+    "are studying",
+    "studies",
+    "study",
+    "is studying"
+   ],
+   "a": 0,
+   "why": "this week = ชั่วคราว → are studying"
+  },
+  {
+   "q": "The shop ___ at 9 a.m. every day.",
+   "o": [
+    "opening",
+    "opens",
+    "is opening",
+    "open"
+   ],
+   "a": 1,
+   "why": "every day + it → opens"
+  },
+  {
+   "q": "Why ___ you laughing?",
+   "o": [
+    "do",
+    "does",
+    "are",
+    "is"
+   ],
+   "a": 2,
+   "why": "laughing → be: are"
+  },
+  {
+   "q": "He ___ coffee. He prefers tea.",
+   "o": [
+    "likes not",
+    "isn't liking",
+    "don't like",
+    "doesn't like"
+   ],
+   "a": 3,
+   "why": "like ไม่ใช้ -ing, he → doesn't"
+  },
+  {
+   "q": "Our company currently ___ new office software.",
+   "o": [
+    "is testing",
+    "tests",
+    "test",
+    "testing"
+   ],
+   "a": 0,
+   "why": "currently = ช่วงนี้ → is testing (TOEIC)"
+  },
+  {
+   "q": "The conference ___ at 9:00 tomorrow, according to the schedule.",
+   "o": [
+    "is start",
+    "starts",
+    "starting",
+    "start"
+   ],
+   "a": 1,
+   "why": "ตารางเวลา → Present Simple starts"
+  },
+  {
+   "q": "IELTS: \"What do you do?\" The best answer begins:",
+   "o": [
+    "I am study…",
+    "I studying…",
+    "I'm a student. I study…",
+    "I am do…"
+   ],
+   "a": 2,
+   "why": "I'm a student. I study… (ไม่มี am หน้ากริยา)"
+  }
+ ],
+ "notes": [
+  {
+   "h": "เติม s/es",
+   "items": [
+    "ทั่วไป +s: works · s, sh, ch, x, o +es: watches, goes · พยัญชนะ+y → ies: studies · have → has"
+   ]
+  },
+  {
+   "h": "กริยาสภาวะ (ไม่ใช้ -ing)",
+   "items": [
+    "know, understand, believe, mean, want, need, prefer, like, love, hate, own, belong, seem"
+   ]
+  }
+ ]
 }

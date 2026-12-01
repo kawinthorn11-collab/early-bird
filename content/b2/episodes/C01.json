@@ -1,25 +1,30 @@
 {
  "id": "C01",
- "week": 3,
+ "week": 1,
  "level": "A2",
  "track": "slang",
  "title_th": "ทักทายแบบวัยรุ่นอเมริกัน",
  "title_en": "Hey, what's up? Casual greetings",
- "goal_th": "ทักทายและตอบคำทักทายแบบเป็นกันเองที่วัยรุ่นอเมริกันใช้จริง และรู้ว่าคำไหนใช้กับใครได้",
+ "goal_th": "ทักทาย ตอบ และลาแบบที่วัยรุ่นอเมริกันพูดจริง เลือกระดับภาษาให้ถูกคน และต่อบทสนทนาได้อีก 2 ประโยค",
  "scenes": [
   {
    "k": "title",
    "big": "Hey, what's up?",
-   "sub": "ไม่มีใครพูด How do you do? แล้ว",
    "say": [
-    "สวัสดีครับ ชุดนี้เราจะพูดแบบวัยรุ่นอเมริกันกัน เริ่มจากการทักทาย ซึ่งต่างจากในหนังสือเรียนมาก เนทีฟรุ่นใหม่แทบไม่พูด how do you do หรือ I'm fine thank you and you เลยครับ"
-   ]
+    "Quick test. Someone says, what's up? If you look up at the sky, this clip is for you.",
+    "Today you learn how young Americans actually say hi, reply, and say bye."
+   ],
+   "th": [
+    "ทดสอบเร็ว ๆ ถ้ามีคนพูดว่า what's up แล้วคุณมองขึ้นฟ้า คลิปนี้สำหรับคุณ",
+    "วันนี้เรียนวิธีที่วัยรุ่นอเมริกันทักทาย ตอบ และบอกลาจริง ๆ"
+   ],
+   "sub": "Hey, what's up? Casual greetings"
   },
   {
    "k": "compare",
-   "head": "ทัก vs ตอบ",
+   "head": "Greeting → reply",
    "a": {
-    "title": "คำทัก",
+    "title": "They say",
     "items": [
      "Hey! / Hi!",
      "What's up? (wassup)",
@@ -29,59 +34,62 @@
     ]
    },
    "b": {
-    "title": "คำตอบ",
+    "title": "You say",
     "items": [
      "Not much, you?",
      "Pretty good, you?",
-     "Good, how about you?",
-     "Doing great!",
+     "Good! How about you?",
+     "Doing great, thanks.",
      "I know, right? It's been ages!"
     ]
    },
    "say": [
-    "คำทักที่ใช้บ่อยที่สุดคือ hey what's up และ how's it going",
-    "ระวังนะครับ what's up ไม่ได้ถามว่าเกิดอะไรขึ้น ตอบแค่ not much you ก็พอ",
-    "และ how's it going ตอบว่า pretty good you ครับ"
+    "What's up is not a real question. Just say, not much, you?",
+    "How's it going? Pretty good, you? Always bounce the question back. That keeps the conversation alive."
+   ],
+   "th": [
+    "what's up ไม่ใช่คำถามจริงจัง ตอบแค่ not much, you?",
+    "How's it going? ตอบ Pretty good, you? ถามกลับทุกครั้ง บทสนทนาจะได้ไปต่อ"
    ]
   },
   {
    "k": "dialogue",
-   "head": "เจอเพื่อนหน้าตึก",
+   "head": "Outside the lecture hall",
    "cast": [
     {
      "name": "Jake",
      "v": "liam"
     },
     {
-     "name": "Mia",
-     "v": "jess"
+     "name": "Ryan",
+     "v": "chris"
     }
    ],
    "turns": [
     [
      0,
-     "Yo, Mia! What's up?",
-     "เฮ้ มีอา ว่าไง"
+     "Yo, Ryan! What's up?",
+     "เฮ้ ไรอัน ว่าไง"
     ],
     [
      1,
      "Hey! Not much. Just heading to class. You?",
-     "ไม่มีอะไร กำลังไปเรียน แล้วนาย"
+     "ไม่มีอะไร กำลังไปเรียน แล้วนายล่ะ"
     ],
     [
      0,
      "Same. How's your week going?",
-     "เหมือนกัน สัปดาห์นี้เป็นไงบ้าง"
+     "เหมือนกัน สัปดาห์นี้เป็นไง"
     ],
     [
      1,
-     "Pretty good, honestly. Kinda busy, though.",
-     "ก็ดีนะ ยุ่งนิดหน่อย"
+     "Pretty good, honestly. Kinda busy, though. I've got two quizzes.",
+     "ก็ดี แต่ยุ่งนิดหน่อย มีควิซสองตัว"
     ],
     [
      0,
-     "Nice. Catch you later!",
-     "โอเค ไว้เจอกัน"
+     "Ugh, good luck. Catch you later!",
+     "สู้ ๆ ไว้เจอกัน"
     ],
     [
      1,
@@ -90,13 +98,15 @@
     ]
    ],
    "say": [
-    "ฟังเพื่อนสองคนทักกันหน้าตึก สังเกตว่าสั้นและเร็วมาก"
+    "Listen for the rhythm. Short, fast, friendly. Then pause and repeat each line."
+   ],
+   "th": [
+    "ฟังจังหวะ สั้น เร็ว เป็นกันเอง แล้วหยุดพูดตามทีละบรรทัด"
    ]
   },
   {
    "k": "examples",
-   "head": "บอกลาแบบวัยรุ่น",
-   "v": "liam",
+   "head": "Goodbyes",
    "items": [
     [
      "See ya!",
@@ -108,45 +118,78 @@
     ],
     [
      "Take it easy.",
-     "ดูแลตัวเองนะ ชิล ๆ"
-    ],
-    [
-     "I'm out. Peace!",
-     "ไปละ (กับเพื่อนสนิท)"
+     "ชิล ๆ ดูแลตัวเอง"
     ],
     [
      "Talk to you soon.",
-     "ไว้คุยกันนะ"
+     "ไว้คุยกัน"
+    ],
+    [
+     "I gotta run. See you tomorrow!",
+     "ต้องรีบไปแล้ว เจอกันพรุ่งนี้"
     ]
    ],
    "say": [
-    "คำบอกลาที่ใช้บ่อย ฟังแล้วพูดตามด้วยน้ำเสียงสบาย ๆ ครับ"
+    "Five ways to leave without sounding like a textbook."
+   ],
+   "th": [
+    "ห้าวิธีบอกลาโดยไม่ฟังเหมือนหนังสือเรียน"
    ]
   },
   {
    "k": "points",
-   "head": "ใช้กับใครได้",
+   "head": "Who can you say it to?",
    "items": [
-    "**Yo / Sup / I'm out. Peace!** → เพื่อนสนิทเท่านั้น",
-    "**Hey / What's up / How's it going** → เพื่อน เพื่อนร่วมชั้น คนวัยเดียวกัน",
-    "**Hi / How are you? / Nice to meet you** → อาจารย์ คนที่เพิ่งเจอ ที่ทำงาน"
+    "**Yo / Sup / Peace!** → close friends only",
+    "**Hey / What's up / How's it going** → classmates, people your age",
+    "**Hi / How are you? / Nice to meet you** → professors, interviews, work"
    ],
    "say": [
-    "สำคัญคือต้องรู้ว่าใช้กับใคร yo และ sup ใช้กับเพื่อนสนิทเท่านั้น",
-    "กับอาจารย์หรือคนที่เพิ่งเจอ ใช้ hi how are you ปลอดภัยที่สุดครับ"
+    "Register matters. Yo and sup are for close friends only.",
+    "For a professor or an IELTS examiner: hi, how are you, nice to meet you."
+   ],
+   "th": [
+    "ระดับภาษาสำคัญ yo กับ sup ใช้กับเพื่อนสนิทเท่านั้น",
+    "กับอาจารย์หรือผู้สอบ IELTS ใช้ hi, how are you, nice to meet you"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Natural reply?",
+   "q": "A classmate says: \"Hey, how's it going?\"",
+   "o": [
+    "I am fine, thank you, and you?",
+    "Pretty good, you?",
+    "It is going to the library.",
+    "Yes, it goes."
+   ],
+   "a": 1,
+   "why": "Pretty good, you? = natural + bounces back",
+   "say": [
+    "Which reply sounds natural? Think for three seconds.",
+    "Pretty good, you. Short, relaxed, and it bounces the question back."
+   ],
+   "th": [
+    "คำตอบไหนเป็นธรรมชาติ คิดสามวินาที",
+    "Pretty good, you? สั้น สบาย ๆ และถามกลับ"
    ]
   },
   {
    "k": "tip",
-   "text": "ตอบ **What's up?** ด้วย **Not much, you?** เสมอ ห้ามเล่ายาว เพราะมันแค่คำทักทาย",
+   "text": "Mirror trick: say **\"Hey! What's up?\"** to the mirror with a real smile 5 times. รอยยิ้มเปลี่ยนน้ำเสียงอัตโนมัติ ฟังเป็นมิตรขึ้นทันที",
    "say": [
-    "จำไว้ข้อเดียว what's up เป็นแค่คำทักทาย ตอบ not much you แล้วค่อยคุยต่อ ไม่ต้องเล่าชีวิตทั้งวันครับ"
+    "Mirror trick. Smile for real and say, hey, what's up, five times.",
+    "A smile changes the sound of your voice. People hear it, even on the phone."
+   ],
+   "th": [
+    "เคล็ดลับกระจก ยิ้มจริง ๆ แล้วพูด hey what's up ห้ารอบ",
+    "รอยยิ้มเปลี่ยนเสียงของคุณ คนฟังได้ยิน แม้แต่ทางโทรศัพท์"
    ]
   }
  ],
  "quiz": [
   {
-   "q": "A friend says \"What's up?\" The most natural reply is:",
+   "q": "A friend says \"What's up?\" Best reply:",
    "o": [
     "The sky.",
     "Up is up.",
@@ -168,7 +211,7 @@
    "why": "= How are you?"
   },
   {
-   "q": "Which greeting is best for a professor you just met?",
+   "q": "Best greeting for a professor you just met:",
    "o": [
     "Yo!",
     "Hi, nice to meet you.",
@@ -209,10 +252,10 @@
     "Hurry up."
    ],
    "a": 0,
-   "why": "ดูแลตัวเอง/ชิล ๆ"
+   "why": "ชิล ๆ ดูแลตัวเอง"
   },
   {
-   "q": "\"Yo\" and \"Sup\" are best used with:",
+   "q": "\"Yo\" and \"Sup\" are best with:",
    "o": [
     "job interviewers",
     "close friends",
@@ -223,15 +266,37 @@
    "why": "เพื่อนสนิทเท่านั้น"
   },
   {
-   "q": "\"See ya!\" means:",
+   "q": "\"I gotta run\" means:",
    "o": [
-    "Look at me!",
-    "I see you there.",
-    "Goodbye!",
-    "Yes."
+    "I'm going to the gym.",
+    "I love running.",
+    "I have to leave now.",
+    "I'm late for a race."
    ],
    "a": 2,
-   "why": "= See you"
+   "why": "ต้องรีบไปแล้ว"
+  },
+  {
+   "q": "Why bounce the question back (\"…, you?\")?",
+   "o": [
+    "To change the topic",
+    "To end the conversation",
+    "To sound formal",
+    "To keep the conversation going"
+   ],
+   "a": 3,
+   "why": "ให้คุยต่อได้"
+  },
+  {
+   "q": "IELTS examiner: \"Good morning. How are you today?\"",
+   "o": [
+    "I'm fine, thank you. A little nervous, but ready.",
+    "Not much.",
+    "Sup!",
+    "Yo, good."
+   ],
+   "a": 0,
+   "why": "สุภาพ + เพิ่มข้อมูล"
   }
  ]
 }

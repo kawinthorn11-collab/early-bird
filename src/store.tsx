@@ -11,7 +11,7 @@ export const dateKey = todayISO;
 
 export const defaultSettings = (): Settings => ({
   profile: defaultProfile(), name: '', theme: 'auto', music: false, musicTrack: 'calm', musicVol: 0.4, sfx: true,
-  stt: 'auto', aiModel: 'cx/gpt-6.1-terra', voice: 'male',
+  stt: 'auto', aiModel: 'cx/gpt-6.1-terra',
 });
 
 export const emptyProgress = (): Progress => ({

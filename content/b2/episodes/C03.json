@@ -1,59 +1,66 @@
 {
  "id": "C03",
- "week": 7,
+ "week": 3,
  "level": "A2",
  "track": "slang",
  "title_th": "คำเติมช่องว่าง: like, kinda, I mean, you know",
  "title_en": "Fillers and softeners: like, kinda, I mean, you know",
- "goal_th": "ใช้คำเติมและคำลดความแรงอย่างพอดี ให้พูดลื่นแบบเนทีฟ และรู้ว่าใช้มากเกินไปจะฟังไม่ดี",
+ "goal_th": "ใช้คำเติมให้พูดลื่นตอนกำลังคิด ใช้ be like เล่าเรื่อง และรู้ขอบเขต: ใช้ใน IELTS Speaking ได้นิดหน่อย ห้ามใช้ใน Writing",
  "scenes": [
   {
    "k": "title",
    "big": "Like, you know...",
-   "sub": "คำเล็ก ๆ ที่ทำให้ไม่เงียบตอนคิด",
    "say": [
-    "สวัสดีครับ คนไทยเวลาคิดไม่ออกจะพูดว่า อ่า หรือเงียบไปเลย แต่วัยรุ่นอเมริกันใช้คำเติมอย่าง like you know I mean ทำให้พูดลื่นแม้กำลังคิดอยู่ วันนี้เรามาเรียนใช้ให้พอดีครับ"
-   ]
+    "When Thai speakers need a second to think, they say um, or they freeze.",
+    "Native speakers use little words like, I mean, and you know. They buy thinking time and still sound fluent."
+   ],
+   "th": [
+    "เวลาคนไทยต้องคิดสักวินาที จะพูดว่า อ่า หรือนิ่งไปเลย",
+    "เนทีฟใช้คำเล็ก ๆ อย่าง like, I mean, you know ซื้อเวลาคิดแต่ยังฟังลื่น"
+   ],
+   "sub": "Fillers and softeners: like, kinda, I mean, you know"
   },
   {
    "k": "formula",
-   "head": "หน้าที่ของแต่ละคำ",
+   "head": "What each one does",
    "rows": [
     [
      "like",
-     "ยกตัวอย่าง/ประมาณ: It was like 10 bucks."
+     "about / for example: It was like ten bucks."
     ],
     [
-     "kinda / sorta",
-     "นิดหน่อย/ค่อนข้าง: I'm kinda tired."
+     "kinda / sort of",
+     "a bit: I'm kinda tired."
     ],
     [
      "I mean",
-     "ขยายความ/แก้คำพูด: It's good. I mean, not amazing."
+     "explain or correct: It's good. I mean, not amazing."
     ],
     [
      "you know",
-     "ชวนให้เห็นด้วย: It's, you know, complicated."
+     "invite agreement: It's, you know, complicated."
     ],
     [
      "basically",
-     "สรุปง่าย ๆ: Basically, we failed."
+     "sum up: Basically, we failed."
     ]
    ],
    "say": [
-    "like ใช้บอกประมาณ เช่น it was like ten bucks ประมาณสิบดอลลาร์",
-    "kinda ลดความแรง I mean ใช้ขยายหรือแก้คำพูด",
-    "you know ชวนให้ผู้ฟังเข้าใจ และ basically ใช้สรุปครับ"
+    "Like can mean about. It was like ten bucks.",
+    "Kinda softens. I mean explains or corrects what you just said. You know invites the listener in. Basically sums things up."
+   ],
+   "th": [
+    "like แปลว่าประมาณได้ It was like ten bucks",
+    "kinda ลดความแรง I mean ขยายหรือแก้คำพูด you know ชวนผู้ฟังให้เข้าใจ basically ใช้สรุป"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟังแล้วพูดตาม",
-   "v": "jess",
+   "head": "Shadow these",
    "items": [
     [
      "The party was like super crowded.",
-     "like = เน้น/ประมาณ"
+     "like = เน้น"
     ],
     [
      "I'm kinda hungry, actually.",
@@ -65,47 +72,38 @@
     ],
     [
      "He's, you know, a little shy.",
-     "you know = ชวนเข้าใจ"
+     "you know"
     ],
     [
      "Basically, we have to start over.",
-     "basically = สรุป"
+     "basically"
     ]
    ],
    "say": [
-    "ฟังและพูดตาม สังเกตว่าคำเติมพูดเบาและเร็ว ไม่ได้เน้นครับ"
-   ]
-  },
-  {
-   "k": "points",
-   "head": "like แบบเล่าเรื่อง",
-   "items": [
-    "**be like** = พูดว่า/ทำท่า: She was like, \"No way!\"",
-    "**And I'm like**, \"Seriously?\"",
-    "ใช้เล่าเรื่องกับเพื่อนเท่านั้น ไม่ใช้ในงานเขียน"
+    "Fillers are fast and light. Don't stress them."
    ],
-   "say": [
-    "อีกการใช้ที่วัยรุ่นใช้เยอะมาก คือ be like แทนคำว่า said เวลาเล่าว่าใครพูดอะไร เช่น she was like no way and I'm like seriously ใช้กับเพื่อนเท่านั้นครับ"
+   "th": [
+    "คำเติมพูดเร็วและเบา ไม่ต้องเน้น"
    ]
   },
   {
    "k": "dialogue",
-   "head": "เล่าเรื่องด้วย be like",
+   "head": "Storytelling with 'be like'",
    "cast": [
     {
      "name": "Jake",
      "v": "liam"
     },
     {
-     "name": "Mia",
-     "v": "jess"
+     "name": "Ryan",
+     "v": "chris"
     }
    ],
    "turns": [
     [
      0,
-     "So the professor walks in and she's like, \"Pop quiz!\"",
-     "อาจารย์เดินเข้ามาแล้วแบบ สอบย่อย"
+     "So the professor walks in, and she's like, \"Pop quiz!\"",
+     "อาจารย์เดินเข้ามา แล้วแบบ สอบย่อย"
     ],
     [
      1,
@@ -115,12 +113,12 @@
     [
      0,
      "I was like, frozen. I mean, I didn't read anything.",
-     "ฉันแบบ ช็อก คือไม่ได้อ่านอะไรเลย"
+     "ฉันแบบ ช็อก คือไม่ได้อ่านเลย"
     ],
     [
      1,
-     "Basically, you're doomed.",
-     "สรุปคือ จบเห่"
+     "Basically, you were doomed.",
+     "สรุปคือจบเห่"
     ],
     [
      0,
@@ -129,45 +127,57 @@
     ]
    ],
    "say": [
-    "ฟังบทสนทนาที่ใช้คำเติมแบบเป็นธรรมชาติ"
+    "Be like means said, or felt, when you tell a story to friends. She's like, pop quiz."
+   ],
+   "th": [
+    "be like แปลว่าพูดว่า หรือรู้สึก เวลาเล่าเรื่องให้เพื่อนฟัง She's like, pop quiz"
    ]
   },
   {
    "k": "fix",
-   "head": "ใช้มากเกินไป = ฟังไม่ดี",
+   "head": "Too much = bad",
    "items": [
     [
-     "Like, I like, went to like the mall and like…",
+     "Like, I like, went to like the mall…",
      "I went to the mall and, like, it was **so** crowded.",
-     "ใช้ like 1 ครั้งพอ"
+     "like ครั้งเดียวพอ"
     ],
     [
-     "IELTS: It's kinda important, you know.",
-     "IELTS: It's **quite** important.",
-     "สอบใช้ quite / fairly"
+     "IELTS Writing: It's kinda important.",
+     "It is **quite** important.",
+     "งานเขียนห้ามใช้"
     ],
     [
      "Email: Basically I kinda need help.",
-     "Email: **I'd appreciate your help with…**",
-     "งานเขียนไม่ใช้คำเติม"
+     "**I would appreciate your help with…**",
+     "อีเมลทางการ"
     ]
    ],
    "say": [
-    "ระวังใช้มากเกินไป ถ้าทุกประโยคมี like สามครั้ง จะฟังไม่น่าเชื่อถือ",
-    "ใน IELTS Speaking ใช้ได้นิดหน่อย แต่ควรใช้ quite fairly แทน kinda ครับ"
+    "Use them like salt. A little makes you sound natural. Too much, and you sound unsure.",
+    "In IELTS Speaking, a few are fine. In IELTS Writing and emails, never."
+   ],
+   "th": [
+    "ใช้เหมือนเกลือ นิดหน่อยฟังเป็นธรรมชาติ มากเกินไปฟังไม่มั่นใจ",
+    "IELTS Speaking ใช้ได้นิดหน่อย แต่ IELTS Writing และอีเมล ห้ามเด็ดขาด"
    ]
   },
   {
    "k": "tip",
-   "text": "ใช้ **I mean** และ **you know** แทนการพูด *อ่า…* เวลานึกไม่ออก จะฟังเหมือนคิดอยู่ ไม่ใช่ติด",
+   "text": "Swap rule: ทุกครั้งที่จะพูด **อ่า… / เอ่อ…** ให้เปลี่ยนเป็น **I mean…** หรือ **Let me think…** ผู้สอบจะได้ยินคนที่กำลังคิด ไม่ใช่คนที่ติด",
    "say": [
-    "เคล็ดลับ เวลานึกไม่ออก ให้พูด I mean หรือ you know แทน อ่า ผู้ฟังจะรู้สึกว่าเรากำลังคิด ไม่ใช่พูดไม่ได้ครับ"
+    "Swap rule. Every time you want to say uh, say I mean, or let me think.",
+    "The examiner hears someone thinking, not someone stuck. That protects your fluency score."
+   ],
+   "th": [
+    "กฎสลับ ทุกครั้งที่จะพูด อ่า ให้พูด I mean หรือ let me think แทน",
+    "ผู้สอบจะได้ยินคนที่กำลังคิด ไม่ใช่คนที่ติด ช่วยรักษาคะแนน fluency"
    ]
   }
  ],
  "quiz": [
   {
-   "q": "\"It cost like 200 baht\" — here \"like\" means:",
+   "q": "\"It cost like 200 baht\" — like means:",
    "o": [
     "exactly",
     "I enjoy",
@@ -175,7 +185,7 @@
     "about / around"
    ],
    "a": 3,
-   "why": "like = ประมาณ"
+   "why": "ประมาณ"
   },
   {
    "q": "\"I'm kinda tired\" means:",
@@ -186,7 +196,7 @@
     "kind and tired"
    ],
    "a": 0,
-   "why": "kinda = นิดหน่อย"
+   "why": "นิดหน่อย"
   },
   {
    "q": "\"She was like, 'No way!'\" means:",
@@ -197,10 +207,10 @@
     "She didn't speak."
    ],
    "a": 1,
-   "why": "be like = said (เล่าเรื่อง)"
+   "why": "be like = said"
   },
   {
-   "q": "Which is best in an IELTS essay?",
+   "q": "Best for an IELTS essay:",
    "o": [
     "It's kinda important.",
     "It's, you know, important.",
@@ -208,21 +218,21 @@
     "Basically it's like important."
    ],
    "a": 2,
-   "why": "งานเขียนไม่ใช้คำเติม"
+   "why": "ไม่ใช้คำเติมในงานเขียน"
   },
   {
-   "q": "\"I mean\" is often used to:",
+   "q": "\"I mean\" is used to:",
    "o": [
-    "agree with a command",
+    "agree with an order",
     "say goodbye",
     "ask the time",
-    "explain or correct what you just said"
+    "explain or correct what you said"
    ],
    "a": 3,
-   "why": "ขยาย/แก้คำพูด"
+   "why": "ขยาย/แก้"
   },
   {
-   "q": "Using \"like\" in every sentence can make you sound:",
+   "q": "Using \"like\" in every sentence sounds:",
    "o": [
     "less clear",
     "more formal",
@@ -230,29 +240,29 @@
     "older"
    ],
    "a": 0,
-   "why": "ใช้มากเกินไปฟังไม่ชัด"
+   "why": "ไม่ชัด"
   },
   {
-   "q": "\"Basically, we lost.\" — basically means:",
+   "q": "\"Basically, we lost.\" basically =",
    "o": [
     "Never",
-    "In short / simply put",
+    "In short",
     "At the base",
     "Slowly"
    ],
    "a": 1,
-   "why": "= สรุปง่าย ๆ"
+   "why": "สรุป"
   },
   {
-   "q": "Instead of \"uhhh…\" while thinking, you can say:",
+   "q": "Instead of \"uhh…\" in IELTS Speaking, say:",
    "o": [
-    "my bad",
-    "goodbye",
-    "you know…",
-    "no way"
+    "My bad.",
+    "Goodbye.",
+    "Let me think…",
+    "No way."
    ],
    "a": 2,
-   "why": "คำเติมถ่วงเวลา"
+   "why": "ซื้อเวลาอย่างเป็นธรรมชาติ"
   }
  ]
 }

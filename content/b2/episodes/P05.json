@@ -1,23 +1,28 @@
 {
  "id": "P05",
- "week": 10,
+ "week": 4,
  "level": "A2",
  "track": "sound",
  "title_th": "เสียง T แบบอเมริกัน: water เป็น wadder",
  "title_en": "The American flap T and stop T",
- "goal_th": "ออกเสียง T ระหว่างสระเป็นเสียง D เบา ๆ (flap T) และหยุดเสียง T ท้ายคำหรือหน้า n ได้แบบอเมริกัน",
+ "goal_th": "ออกเสียง flap T (water → wadder) และ stop T (button, what) แบบอเมริกัน รู้ว่าเมื่อไรต้องออกเสียง T เต็ม และฟังตัวเลขอย่าง thirty/thirteen ในข้อสอบออก",
  "scenes": [
   {
    "k": "title",
-   "big": "Wadder, Bedder, Ged it",
-   "sub": "เสียงที่ทำให้ฟังออกทันทีว่าเป็นอเมริกัน",
+   "big": "Wadder, Bedder",
+   "sub": "The American flap T and stop T",
    "say": [
-    "สวัสดีครับ วันนี้เป็นเสียงที่ทำให้สำเนียงอเมริกันต่างจากอังกฤษชัดที่สุด คือเสียง T คนอเมริกันแทบไม่ออกเสียง T เต็ม ๆ เวลาอยู่ระหว่างสระ แต่เปลี่ยนเป็นเสียงเหมือน D เบา ๆ ครับ"
+    "This one sound changes your accent more than anything else. The American T.",
+    "Americans rarely say a hard T between vowels. It becomes a quick, soft D."
+   ],
+   "th": [
+    "เสียงเดียวนี้เปลี่ยนสำเนียงของคุณได้มากที่สุด คือเสียง T แบบอเมริกัน",
+    "คนอเมริกันแทบไม่ออกเสียง T แข็งระหว่างสระ มันกลายเป็นเสียง D เบา ๆ เร็ว ๆ"
    ]
   },
   {
    "k": "formula",
-   "head": "Flap T: T ระหว่างสระ → d เบา",
+   "head": "Flap T: T between vowels → quick d",
    "rows": [
     [
      "water",
@@ -41,14 +46,17 @@
     ]
    ],
    "say": [
-    "เมื่อ T อยู่ระหว่างสระ และพยางค์ข้างหลังไม่ได้เน้น T จะกลายเป็นเสียงคล้าย ด เบามาก ลิ้นแตะเหงือกแว้บเดียว",
-    "water จึงเป็น wadder better เป็น bedder และข้ามคำก็เป็น เช่น get it เป็น gedit ครับ"
+    "When T sits between vowel sounds, and the next syllable isn't stressed, your tongue just taps once. Water. Better. City.",
+    "It works across words too. Get it. A lot of."
+   ],
+   "th": [
+    "เมื่อ T อยู่ระหว่างเสียงสระ และพยางค์ถัดไปไม่ได้เน้น ลิ้นแค่แตะครั้งเดียว water, better, city",
+    "ข้ามคำก็ได้ get it, a lot of"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟังแล้วพูดตาม",
-   "v": "liam",
+   "head": "Shadow",
    "items": [
     [
      "Can I get a bottle of water?",
@@ -72,38 +80,42 @@
     ]
    ],
    "say": [
-    "ฟังและพูดตาม ห้ามออกเสียง T แข็ง ๆ แบบ ท ทหาร ให้ลิ้นแตะเบา ๆ แล้วผ่านไปเลยครับ"
+    "No hard T sounds. Tap and move on."
+   ],
+   "th": [
+    "ห้ามออกเสียง T แข็ง แตะแล้วไปต่อ"
    ]
   },
   {
    "k": "formula",
-   "head": "Stop T: หยุดลมแทนการออกเสียง",
+   "head": "Stop T: hold the air",
    "rows": [
     [
-     "ท้ายคำ",
-     "wha(t), ge(t), ho(t), ri(ght)"
+     "end of a word",
+     "wha(t), ge(t), ri(ght)"
     ],
     [
-     "หน้า n",
+     "before n",
      "button → buh-n, mountain → moun-n"
     ],
     [
-     "หน้าพยัญชนะ",
-     "that guy → tha(t) guy"
+     "before a consonant",
+     "tha(t) guy"
     ]
    ],
    "say": [
-    "อีกแบบคือ stop T หรือการหยุดลม เมื่อ T อยู่ท้ายคำหรืออยู่หน้าเสียง n คนอเมริกันจะกั้นลมไว้ในคอ ไม่ปล่อยเสียง T ออกมา",
-    "button จึงฟังเหมือน บัท อึน ครับ"
+    "At the end of a word, or before an n sound, Americans often stop the air in the throat instead of releasing the T. Button. Mountain. That guy."
+   ],
+   "th": [
+    "ที่ท้ายคำ หรือก่อนเสียง n คนอเมริกันมักกั้นลมในคอแทนการปล่อยเสียง T เช่น button, mountain, that guy"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟัง stop T",
-   "v": "liam",
+   "head": "Hear the stop T",
    "items": [
     [
-     "Wait a minute, that's not right.",
+     "Wait a minute. That's not right.",
      "wait, that's, not, right"
     ],
     [
@@ -120,32 +132,52 @@
     ]
    ],
    "say": [
-    "ฟังเสียง T ที่ถูกหยุดไว้ สังเกตว่าแทบไม่ได้ยินเสียง T เลยครับ"
+    "You barely hear the T at all."
+   ],
+   "th": [
+    "แทบไม่ได้ยินเสียง T เลย"
    ]
   },
   {
-   "k": "points",
-   "head": "เมื่อไรออกเสียง T เต็ม",
-   "items": [
-    "**ต้นคำ:** **t**ime, **t**able, **t**oday",
-    "**ต้นพยางค์ที่เน้น:** a**TT**ack, ho**T**EL, I**T**ALian",
-    "**หลัง s:** s**t**op, s**t**udent"
-   ],
+   "k": "compare",
+   "head": "Listening trap: numbers",
+   "a": {
+    "title": "-teen = stress at the end",
+    "items": [
+     "thir**TEEN**, four**TEEN**, fif**TEEN**",
+     "clear T"
+    ]
+   },
+   "b": {
+    "title": "-ty = stress at the start",
+    "items": [
+     "**THIR**ty, **FOR**ty, **FIF**ty",
+     "flap T: thirdy, fordy"
+    ]
+   },
    "say": [
-    "แต่ถ้า T อยู่ต้นคำ หรือต้นพยางค์ที่เน้น หรือหลัง s ต้องออกเสียง T เต็ม ๆ เช่น time hotel student ครับ"
+    "Exam trap. Thirteen versus thirty. Thirteen stresses the end, with a clear T. Thirty stresses the start, with a flap: thirdy.",
+    "This difference decides answers in TOEIC and IELTS listening."
+   ],
+   "th": [
+    "กับดักข้อสอบ thirteen กับ thirty thirteen เน้นท้ายและ T ชัด ส่วน thirty เน้นหน้าและเป็น flap ฟังเป็น thirdy",
+    "ความต่างนี้ตัดสินคำตอบใน TOEIC และ IELTS listening"
    ]
   },
   {
    "k": "tip",
-   "text": "ฝึกประโยคนี้วันละ 5 รอบ: **\"I bought a lot of better water at a little city.\"**",
+   "text": "Tongue twister วันละ 5 รอบ: **\"I bought a lot of better water at a little city.\"** พูดลื่นเมื่อไร สำเนียงเปลี่ยนเมื่อนั้น",
    "say": [
-    "ประโยคฝึกลิ้นวันละห้ารอบ I bought a lot of better water at a little city มี flap T เกือบทุกคำ ถ้าพูดลื่นเมื่อไร สำเนียงจะเปลี่ยนชัดเจนครับ"
+    "Five times a day: I bought a lot of better water at a little city. When it flows, your accent has changed."
+   ],
+   "th": [
+    "วันละห้ารอบ I bought a lot of better water at a little city ถ้าพูดได้ลื่น สำเนียงคุณเปลี่ยนแล้ว"
    ]
   }
  ],
  "quiz": [
   {
-   "q": "In American English, \"water\" usually sounds like:",
+   "q": "In American English, \"water\" sounds like:",
    "o": [
     "wa-TER with a hard t",
     "wo-tah",
@@ -153,10 +185,10 @@
     "WAH-der"
    ],
    "a": 3,
-   "why": "flap T ระหว่างสระ"
+   "why": "flap T"
   },
   {
-   "q": "Which word has a flap T?",
+   "q": "Which has a flap T?",
    "o": [
     "city",
     "student",
@@ -164,10 +196,10 @@
     "stop"
    ],
    "a": 0,
-   "why": "t ระหว่างสระในพยางค์ไม่เน้น"
+   "why": "t ระหว่างสระ"
   },
   {
-   "q": "In \"button\", the T is usually:",
+   "q": "In \"button\", the T is:",
    "o": [
     "a full t",
     "a stop t (held in the throat)",
@@ -175,10 +207,10 @@
     "a th sound"
    ],
    "a": 1,
-   "why": "หน้า n → stop T"
+   "why": "ก่อน n"
   },
   {
-   "q": "Which word keeps a full T sound?",
+   "q": "Which keeps a full T?",
    "o": [
     "better",
     "later",
@@ -186,10 +218,10 @@
     "get it"
    ],
    "a": 2,
-   "why": "ต้นพยางค์ที่เน้น ho-TEL"
+   "why": "ho-TEL เน้น"
   },
   {
-   "q": "\"Get it\" in fast American speech sounds like:",
+   "q": "\"Get it\" sounds like:",
    "o": [
     "ge-tit",
     "get-tee",
@@ -197,18 +229,18 @@
     "GE-dit"
    ],
    "a": 3,
-   "why": "flap T ข้ามคำ"
+   "why": "flap ข้ามคำ"
   },
   {
-   "q": "After the letter s (stop, student), T is:",
+   "q": "You hear \"FIF-dy\" with stress at the start. The number is:",
    "o": [
-    "full t",
-    "a flap",
-    "silent",
-    "d"
+    "50",
+    "15",
+    "55",
+    "5"
    ],
    "a": 0,
-   "why": "หลัง s ออกเสียงเต็ม"
+   "why": "-ty เน้นหน้า = 50"
   },
   {
    "q": "The flap T is made by:",
@@ -219,18 +251,18 @@
     "a long hiss"
    ],
    "a": 1,
-   "why": "ลิ้นแตะเหงือกแว้บเดียว"
+   "why": "แตะลิ้น"
   },
   {
-   "q": "\"A lot of\" in casual American speech sounds like:",
+   "q": "\"thirTEEN\" has stress:",
    "o": [
-    "a-lot-off",
-    "a-lo-tof",
-    "a-LAH-da",
-    "a-lott"
+    "at the start",
+    "nowhere",
+    "at the end",
+    "twice"
    ],
    "a": 2,
-   "why": "flap + reduced of"
+   "why": "-teen เน้นท้าย"
   }
  ]
 }

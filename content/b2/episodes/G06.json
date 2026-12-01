@@ -1,49 +1,334 @@
 {
-  "id": "G06", "week": 8, "level": "A2", "track": "grammar",
-  "title_th": "เคยทำ ทำแล้ว ยังไม่ได้ทำ",
-  "title_en": "Present Perfect: experience, already, yet, just",
-  "goal_th": "ใช้ have/has + V3 เล่าประสบการณ์ และใช้ ever, never, already, yet, just ได้ถูกตำแหน่ง",
-  "scenes": [
-    { "k": "title", "big": "Have you ever...?", "sub": "Present Perfect ภาค 1: ประสบการณ์",
-      "say": ["สวัสดีค่ะ Present Perfect เป็นเรื่องที่คนไทยกลัวที่สุด เพราะภาษาไทยไม่มี แต่เจ้าของภาษาใช้ทุกวัน วันนี้เริ่มจากความหมายที่ง่ายที่สุดก่อน คือ เคย และ ทำแล้วค่ะ"] },
-    { "k": "formula", "head": "สูตร",
-      "rows": [["บอกเล่า", "S + have/has + V3"], ["ปฏิเสธ", "S + haven't/hasn't + V3"], ["คำถาม", "Have/Has + S + V3 ?"]],
-      "say": ["สูตรคือ have หรือ has ตามด้วยกริยาช่องสาม", "I you we they ใช้ have ส่วน he she it ใช้ has ค่ะ"] },
-    { "k": "timeline", "head": "อดีตที่เชื่อมกับตอนนี้",
-      "marks": [{ "label": "ช่วงชีวิตที่ผ่านมา (ไม่บอกเวลา)", "at": 8, "to": 60 }],
-      "say": ["ภาพของ Present Perfect คือช่วงตั้งแต่อดีตจนถึงตอนนี้", "เราไม่สนว่าเกิดเมื่อไหร่ สนแค่ว่า ถึงตอนนี้ เคยหรือยัง"] },
-    { "k": "examples", "head": "ประสบการณ์: ever / never", "v": "kind",
-      "items": [["**Have** you **ever been** to Japan?", "เคยไปญี่ปุ่นไหม"], ["I**'ve never eaten** durian ice cream.", "ไม่เคยกิน"], ["She **has visited** London twice.", "ไปมาสองครั้งแล้ว"], ["We**'ve seen** that movie before.", "เคยดูแล้ว"]],
-      "say": ["ever ใช้ในคำถาม แปลว่าเคยไหม never แปลว่าไม่เคย ฟังแล้วพูดตามค่ะ"] },
-    { "k": "points", "head": "already · yet · just",
-      "items": ["**already** = แล้ว (เร็วกว่าที่คิด): I've **already** finished.", "**yet** = ยัง (ปฏิเสธ/คำถาม ท้ายประโยค): Have you finished **yet**?", "**just** = เพิ่ง: She's **just** left."],
-      "say": ["already แปลว่าแล้ว วางหลัง have", "yet แปลว่ายัง ใช้ท้ายประโยคปฏิเสธและคำถาม", "just แปลว่าเพิ่ง วางหลัง have เหมือน already ค่ะ"] },
-    { "k": "dialogue", "head": "เช็กงานกลุ่ม",
-      "cast": [{ "name": "Nina", "v": "jess" }, { "name": "Pete", "v": "will" }],
-      "turns": [[0, "Have you finished your part of the report yet?", "ทำส่วนของรายงานเสร็จหรือยัง"], [1, "Almost. I've already written the introduction.", "เกือบแล้ว เขียนบทนำแล้ว"], [0, "Great. Has Ben sent the slides?", "ดีมาก เบ็นส่งสไลด์มาหรือยัง"], [1, "Yes, he's just sent them. I haven't checked them yet.", "เพิ่งส่งมา ผมยังไม่ได้เช็ก"]],
-      "say": ["ฟังการเช็กความคืบหน้างานกลุ่ม แบบที่จะเจอจริงในมหาวิทยาลัย"] },
-    { "k": "fix", "head": "พลาดบ่อย",
-      "items": [["Have you ever went to Phuket?", "Have you ever **been** to Phuket?", "หลัง have ใช้ V3"], ["She have finished.", "She **has** finished.", "she ใช้ has"], ["I've finished it yesterday.", "I **finished** it yesterday.", "มีเวลาชัดในอดีตใช้ Past Simple"], ["I didn't finish yet.", "I **haven't finished** yet.", "yet ไปกับ present perfect"]],
-      "say": ["ข้อสำคัญที่สุดคือ ถ้ามีเวลาในอดีตชัด ๆ อย่าง yesterday ห้ามใช้ Present Perfect ให้ใช้ Past Simple ค่ะ", "สัปดาห์ที่สิบเราจะลงลึกเรื่องนี้อีกรอบ"] },
-    { "k": "exam", "q": "I can't find my phone. I think I ___ it.", "o": ["have lost", "lose", "am losing", "had lose"], "a": 0, "why": "ผลยังอยู่ตอนนี้ (หาไม่เจอ) ไม่บอกเวลา → have lost",
-      "say": ["ข้อนี้ หาโทรศัพท์ไม่เจอตอนนี้ คือผลของการทำหายยังอยู่", "จึงตอบ have lost ค่ะ"] },
-    { "k": "tip", "text": "ถามเพื่อนทุกวัน: **Have you ever…?** แล้วถามต่อด้วย Past Simple **When did you…?**",
-      "say": ["เทคนิคคุยต่อ เปิดด้วย have you ever ถ้าเพื่อนตอบว่าเคย ให้ถามต่อด้วย past simple ว่า when did you go หรือ how was it เป็นบทสนทนาที่เป็นธรรมชาติมากค่ะ"] }
-  ],
-  "quiz": [
-    { "q": "___ you ever tried Korean food?", "o": ["Did", "Have", "Has", "Are"], "a": 1, "why": "ever + ประสบการณ์ → Have you ever tried" },
-    { "q": "She has ___ to Singapore three times.", "o": ["went", "go", "goes", "been"], "a": 3, "why": "has + V3 (been = เคยไปแล้วกลับมา)" },
-    { "q": "I haven't done my homework ___.", "o": ["yet", "already", "just", "ever"], "a": 0, "why": "ปฏิเสธ + ท้ายประโยค → yet" },
-    { "q": "The bus has ___ left. You missed it by a minute.", "o": ["yet", "ever", "just", "still"], "a": 2, "why": "เพิ่งไป → just" },
-    { "q": "We ___ the new professor yet.", "o": ["didn't meet", "haven't met", "don't meet", "hasn't met"], "a": 1, "why": "yet → present perfect, we → haven't" },
-    { "q": "He ___ his wallet last night.", "o": ["lost", "has lost", "have lost", "loses"], "a": 0, "why": "last night = เวลาชัดในอดีต → Past Simple" },
-    { "q": "I've ___ finished. Can I go now?", "o": ["yet", "ever", "since", "already"], "a": 3, "why": "เสร็จแล้ว → already" },
-    { "q": "\"Have you seen my keys?\" \"No, I ___.\"", "o": ["didn't", "don't", "haven't", "hadn't"], "a": 2, "why": "ตอบสั้นตาม have → haven't" },
-    { "q": "My sister ___ never flown on a plane.", "o": ["has", "have", "is", "did"], "a": 0, "why": "my sister = she → has" },
-    { "q": "How many countries ___ you visited?", "o": ["did", "do", "are", "have"], "a": 3, "why": "นับประสบการณ์ถึงตอนนี้ → have you visited" }
-  ],
-  "notes": [
-    { "h": "V3 ที่ใช้บ่อย", "items": ["be-been, do-done, go-gone/been, see-seen, eat-eaten", "write-written, take-taken, give-given, speak-spoken, forget-forgotten", "buy-bought, find-found, make-made, have-had, meet-met"] },
-    { "h": "been vs gone", "items": ["He has **been** to Japan. = เคยไปแล้วกลับมาแล้ว", "He has **gone** to Japan. = ไปแล้ว ตอนนี้อยู่ที่นั่น"] }
-  ]
+ "id": "G06",
+ "week": 3,
+ "level": "A2",
+ "track": "grammar",
+ "title_th": "เคยทำ ทำแล้ว ยังไม่ได้ทำ: Present Perfect",
+ "title_en": "Present Perfect: experience, already, yet, just",
+ "goal_th": "ใช้ have/has + V3 พูดประสบการณ์และผลที่ยังอยู่ ใช้ ever/never/already/yet/just ถูกตำแหน่ง รู้ว่าเมื่อไรห้ามใช้ และต่อบทสนทนาด้วย Past Simple",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Have you ever...?",
+   "say": [
+    "Present Perfect scares Thai learners because Thai doesn't have it. But native speakers use it every single day.",
+    "Think of it as the bridge between the past and right now."
+   ],
+   "th": [
+    "Present Perfect ทำให้คนไทยกลัว เพราะภาษาไทยไม่มี แต่เนทีฟใช้ทุกวัน",
+    "ให้คิดว่ามันคือสะพานเชื่อมอดีตกับตอนนี้"
+   ],
+   "sub": "Present Perfect: experience, already, yet, just"
+  },
+  {
+   "k": "formula",
+   "head": "Form",
+   "rows": [
+    [
+     "positive",
+     "S + have/has + V3"
+    ],
+    [
+     "negative",
+     "S + haven't/hasn't + V3"
+    ],
+    [
+     "question",
+     "Have/Has + S + V3 ?"
+    ]
+   ],
+   "say": [
+    "Have or has, plus the third form of the verb. I have seen. She has finished.",
+    "We care about the result now, not the exact time."
+   ],
+   "th": [
+    "have หรือ has บวกกริยาช่องสาม I have seen, She has finished",
+    "เราสนใจผลที่มีถึงตอนนี้ ไม่ใช่เวลาที่แน่นอน"
+   ]
+  },
+  {
+   "k": "timeline",
+   "head": "From the past up to now",
+   "marks": [
+    {
+     "label": "your life so far (no exact time)",
+     "at": 8,
+     "to": 60
+    }
+   ],
+   "say": [
+    "Picture a line from the past up to now. We don't say when. We only say: up to now, yes or no."
+   ],
+   "th": [
+    "นึกภาพเส้นจากอดีตถึงตอนนี้ เราไม่บอกว่าเมื่อไร บอกแค่ว่าถึงตอนนี้ เคยหรือยัง"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Five little words",
+   "items": [
+    "**ever** (questions): Have you **ever** been to Japan?",
+    "**never**: I've **never** tried durian.",
+    "**already** (sooner than expected): I've **already** finished.",
+    "**yet** (negative/question, at the end): Have you finished **yet**?",
+    "**just** (very recently): She's **just** left."
+   ],
+   "say": [
+    "Ever in questions. Never for zero times.",
+    "Already means sooner than expected. Yet goes at the end of negatives and questions. Just means a moment ago."
+   ],
+   "th": [
+    "ever ใช้ในคำถาม never คือไม่เคยเลย",
+    "already แปลว่าแล้ว เร็วกว่าที่คิด yet อยู่ท้ายประโยคปฏิเสธและคำถาม just แปลว่าเพิ่ง"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "Group project check-in",
+   "cast": [
+    {
+     "name": "Ryan",
+     "v": "chris"
+    },
+    {
+     "name": "Pete",
+     "v": "will"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Have you finished your part of the report yet?",
+     "ทำส่วนของรายงานเสร็จหรือยัง"
+    ],
+    [
+     1,
+     "Almost. I've already written the introduction.",
+     "เกือบแล้ว เขียนบทนำแล้ว"
+    ],
+    [
+     0,
+     "Great. Has Ben sent the slides?",
+     "ดีมาก เบ็นส่งสไลด์หรือยัง"
+    ],
+    [
+     1,
+     "He's just sent them, but I haven't checked them yet.",
+     "เพิ่งส่งมา แต่ยังไม่ได้เช็ก"
+    ]
+   ],
+   "say": [
+    "Every university group chat sounds like this. Listen and repeat."
+   ],
+   "th": [
+    "แชตกลุ่มในมหาลัยจะเป็นแบบนี้ ฟังแล้วพูดตาม"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "The killer trap",
+   "items": [
+    [
+     "I've finished it yesterday.",
+     "I **finished** it yesterday.",
+     "มีเวลาจบแล้ว → Past Simple"
+    ],
+    [
+     "Have you ever went to Phuket?",
+     "Have you ever **been** to Phuket?",
+     "have + V3"
+    ],
+    [
+     "She have finished.",
+     "She **has** finished.",
+     "she → has"
+    ],
+    [
+     "I didn't finish yet.",
+     "I **haven't finished** yet.",
+     "yet → present perfect"
+    ]
+   ],
+   "say": [
+    "The killer trap. If there's a finished time, like yesterday or last year, you cannot use present perfect. Use past simple."
+   ],
+   "th": [
+    "กับดักร้ายแรง ถ้ามีเวลาที่จบแล้วอย่าง yesterday หรือ last year ห้ามใช้ present perfect ให้ใช้ past simple"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "IELTS & TOEIC lines",
+   "items": [
+    [
+     "I've **never** been abroad, but I'd love to study in Australia.",
+     "IELTS Part 1"
+    ],
+    [
+     "Our team **has already exceeded** this quarter's sales target.",
+     "TOEIC"
+    ],
+    [
+     "The package **hasn't arrived yet**.",
+     "TOEIC Part 2/3"
+    ],
+    [
+     "**Have** you **ever** given a presentation in English?",
+     "interview"
+    ]
+   ],
+   "say": [
+    "Real exam sentences. Repeat them until they feel easy."
+   ],
+   "th": [
+    "ประโยคข้อสอบจริง พูดตามจนรู้สึกง่าย"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Conversation hack: เปิดด้วย **Have you ever…?** ถ้าเขาตอบว่าเคย → ถามต่อด้วย Past Simple **When did you go? How was it?** นี่คือวิธีที่เนทีฟคุยกันจริง",
+   "say": [
+    "Conversation hack. Open with, have you ever. If they say yes, switch to past simple. When did you go? How was it?",
+    "Perfect to open, past to dig deeper. That's exactly how native speakers do it."
+   ],
+   "th": [
+    "เทคนิคคุย เปิดด้วย have you ever ถ้าเขาตอบว่าเคย เปลี่ยนเป็น past simple When did you go? How was it?",
+    "perfect เปิด past ขุดต่อ เนทีฟคุยกันแบบนี้จริง ๆ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "___ you ever tried Korean food?",
+   "o": [
+    "Did",
+    "Are",
+    "Has",
+    "Have"
+   ],
+   "a": 3,
+   "why": "ever → Have"
+  },
+  {
+   "q": "She has ___ to Singapore three times.",
+   "o": [
+    "been",
+    "go",
+    "goes",
+    "went"
+   ],
+   "a": 0,
+   "why": "has + been"
+  },
+  {
+   "q": "I haven't done my homework ___.",
+   "o": [
+    "already",
+    "yet",
+    "just",
+    "ever"
+   ],
+   "a": 1,
+   "why": "ปฏิเสธ + yet"
+  },
+  {
+   "q": "The bus has ___ left. You missed it by a minute.",
+   "o": [
+    "yet",
+    "ever",
+    "just",
+    "still"
+   ],
+   "a": 2,
+   "why": "เพิ่ง → just"
+  },
+  {
+   "q": "He ___ his wallet last night.",
+   "o": [
+    "loses",
+    "has lost",
+    "have lost",
+    "lost"
+   ],
+   "a": 3,
+   "why": "last night → past simple"
+  },
+  {
+   "q": "I've ___ finished. Can I go now?",
+   "o": [
+    "already",
+    "ever",
+    "since",
+    "yet"
+   ],
+   "a": 0,
+   "why": "already"
+  },
+  {
+   "q": "\"Have you seen my keys?\" \"No, I ___.\"",
+   "o": [
+    "didn't",
+    "haven't",
+    "don't",
+    "hadn't"
+   ],
+   "a": 1,
+   "why": "haven't"
+  },
+  {
+   "q": "My sister ___ never flown on a plane.",
+   "o": [
+    "is",
+    "have",
+    "has",
+    "did"
+   ],
+   "a": 2,
+   "why": "she → has"
+  },
+  {
+   "q": "The client ___ the contract yet.",
+   "o": [
+    "didn't sign",
+    "not signed",
+    "doesn't sign",
+    "hasn't signed"
+   ],
+   "a": 3,
+   "why": "yet → hasn't signed (TOEIC)"
+  },
+  {
+   "q": "\"I've been to Japan.\" Best follow-up:",
+   "o": [
+    "When did you go?",
+    "When have you gone?",
+    "When you go?",
+    "When do you went?"
+   ],
+   "a": 0,
+   "why": "ถามต่อด้วย Past Simple"
+  },
+  {
+   "q": "How many countries ___ you visited?",
+   "o": [
+    "did",
+    "have",
+    "are",
+    "do"
+   ],
+   "a": 1,
+   "why": "จนถึงตอนนี้ → have"
+  },
+  {
+   "q": "Our sales ___ already exceeded the target.",
+   "o": [
+    "had been",
+    "has",
+    "have",
+    "are"
+   ],
+   "a": 2,
+   "why": "sales (พหูพจน์) → have"
+  }
+ ]
 }

@@ -4,7 +4,7 @@ export const HAS_SERVER = import.meta.env.DEV;
 export const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
 
 /** guide/ake speak Thai; the rest are English voices (see VOICES in scripts/generate-audio.mjs). */
-export type Voice = 'guide' | 'ake' | 'kind' | 'strict' | 'asian' | 'reader' | 'will' | 'jess' | 'charlie' | 'lily' | 'george' | 'liam';
+export type Voice = 'guide' | 'ake' | 'kind' | 'strict' | 'asian' | 'reader' | 'will' | 'jess' | 'charlie' | 'lily' | 'george' | 'liam' | 'chris' | 'eric' | 'brian';
 
 /** djb2 hash — must match scripts/lib.mjs so the generator and the app agree on file names. */
 export function audioKey(voice: string, text: string, slow = false) {

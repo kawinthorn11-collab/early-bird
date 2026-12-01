@@ -1,24 +1,28 @@
 {
  "id": "C02",
- "week": 5,
+ "week": 2,
  "level": "A2",
  "track": "slang",
  "title_th": "รีแอคแบบวัยรุ่น: No way! For real?",
  "title_en": "Reactions: no way, for real, that's wild, my bad",
- "goal_th": "ตอบสนองระหว่างฟังเพื่อนเล่าเรื่องด้วยคำรีแอคแบบอเมริกัน ทั้งตกใจ ดีใจ เห็นใจ และขอโทษแบบเป็นกันเอง",
+ "goal_th": "รีแอคระหว่างฟังด้วยคำและน้ำเสียงแบบอเมริกัน ทั้งตกใจ ดีใจ เห็นใจ ขอโทษ และใช้รีแอคเป็นทักษะ active listening ใน IELTS Part 3",
  "scenes": [
   {
    "k": "title",
    "big": "No Way!",
-   "sub": "ฟังแล้วต้องรีแอค",
    "say": [
-    "สวัสดีครับ เวลาเพื่อนเล่าเรื่อง ถ้าเราเงียบ เพื่อนจะคิดว่าเราไม่สนใจ วัยรุ่นอเมริกันรีแอคตลอดเวลา วันนี้เรามีคำรีแอคพร้อมน้ำเสียงให้ฝึกครับ"
-   ]
+    "When a friend tells you a story and you say nothing, they think you're bored.",
+    "Americans react all the time. Half the meaning is in the tone, so copy my voice, not just the words."
+   ],
+   "th": [
+    "เวลาเพื่อนเล่าเรื่องแล้วเราเงียบ เขาจะคิดว่าเราเบื่อ",
+    "คนอเมริกันรีแอคตลอดเวลา ความหมายครึ่งหนึ่งอยู่ที่น้ำเสียง เลียนแบบเสียงผม ไม่ใช่แค่คำ"
+   ],
+   "sub": "Reactions: no way, for real, that's wild, my bad"
   },
   {
    "k": "examples",
-   "head": "ตกใจ / ไม่อยากเชื่อ",
-   "v": "liam",
+   "head": "Shock",
    "items": [
     [
      "No way!",
@@ -37,18 +41,20 @@
      "บ้าไปแล้ว (ว้าว)"
     ],
     [
-     "Shut up! Really?",
-     "ไม่จริงอ่ะ (ไม่ได้ไล่ให้หุบปาก)"
+     "Wait, what?",
+     "เดี๋ยวนะ อะไรนะ"
     ]
    ],
    "say": [
-    "คำแสดงความตกใจ ฟังน้ำเสียงให้ดี เพราะครึ่งหนึ่งของความหมายอยู่ที่น้ำเสียงครับ"
+    "Shock first. Push your voice up high on the stressed word."
+   ],
+   "th": [
+    "เริ่มจากตกใจ ดันเสียงสูงขึ้นที่คำที่เน้น"
    ]
   },
   {
    "k": "examples",
-   "head": "ดีใจ / ชม",
-   "v": "jess",
+   "head": "Happy for them",
    "items": [
     [
      "That's awesome!",
@@ -56,25 +62,27 @@
     ],
     [
      "Let's go!",
-     "เย้ (ดีใจ เชียร์)"
+     "เย้! (เชียร์)"
     ],
     [
      "Good for you!",
      "ดีใจด้วยนะ"
     ],
     [
-     "Nice!",
-     "ดีเลย"
+     "You deserve it.",
+     "สมควรได้แล้ว"
     ]
    ],
    "say": [
-    "คำดีใจและชม let's go ไม่ได้แปลว่าไปกันเถอะเสมอ แต่ใช้ตะโกนเชียร์ตอนดีใจได้ครับ"
+    "Happy reactions. Let's go is a cheer, not always an invitation."
+   ],
+   "th": [
+    "รีแอคดีใจ Let's go คือคำเชียร์ ไม่ได้แปลว่าไปกันเถอะเสมอ"
    ]
   },
   {
    "k": "examples",
-   "head": "เห็นใจ / ขอโทษแบบเพื่อน",
-   "v": "liam",
+   "head": "Sympathy & sorry",
    "items": [
     [
      "Oh no, that sucks.",
@@ -86,7 +94,7 @@
     ],
     [
      "My bad!",
-     "โทษที (ความผิดฉันเอง)"
+     "โทษที (ผิดเล็กน้อย)"
     ],
     [
      "No worries.",
@@ -98,16 +106,19 @@
     ]
    ],
    "say": [
-    "คำเห็นใจและขอโทษแบบสบาย ๆ my bad ใช้ตอนทำผิดเล็กน้อย เช่น ชนไหล่เพื่อน ไม่ใช้กับเรื่องร้ายแรงนะครับ"
+    "Sympathy and apologies. My bad is only for small mistakes, like bumping into someone."
+   ],
+   "th": [
+    "เห็นใจและขอโทษ my bad ใช้กับความผิดเล็ก ๆ เท่านั้น เช่น ชนไหล่คนอื่น"
    ]
   },
   {
    "k": "dialogue",
-   "head": "เพื่อนเล่าข่าว",
+   "head": "Big news",
    "cast": [
     {
-     "name": "Mia",
-     "v": "jess"
+     "name": "Ryan",
+     "v": "chris"
     },
     {
      "name": "Jake",
@@ -128,7 +139,7 @@
     [
      0,
      "I know, right? But it starts on Monday.",
-     "ใช่ไหมล่ะ แต่เริ่มวันจันทร์นี้"
+     "ใช่ไหม แต่เริ่มวันจันทร์นี้"
     ],
     [
      1,
@@ -137,8 +148,8 @@
     ],
     [
      0,
-     "Yep. And I forgot to buy a laptop.",
-     "ใช่ แล้วลืมซื้อโน้ตบุ๊ก"
+     "Yep. And I don't have a laptop.",
+     "ใช่ แล้วยังไม่มีโน้ตบุ๊ก"
     ],
     [
      1,
@@ -147,44 +158,55 @@
     ]
    ],
    "say": [
-    "ฟังจังหวะรีแอคของเจค เขาตอบทุกประโยค ทำให้บทสนทนามีชีวิตครับ"
+    "Notice how Jake reacts to every single line. That's what keeps the energy up."
+   ],
+   "th": [
+    "สังเกตว่าเจครีแอคทุกบรรทัด นั่นคือสิ่งที่ทำให้บทสนทนามีพลัง"
    ]
   },
   {
    "k": "fix",
-   "head": "อย่าแปลตรงตัว",
+   "head": "Context changes everything",
    "items": [
     [
-     "Shut up! (ตั้งใจไล่)",
-     "**Shut up!** ด้วยน้ำเสียงตื่นเต้น = ไม่จริงอ่ะ",
-     "ระวังน้ำเสียง ใช้กับเพื่อนสนิทเท่านั้น"
+     "Shut up! (angry)",
+     "**Shut up!** (excited) = ไม่จริงอ่ะ",
+     "เฉพาะเพื่อนสนิท และต้องดูน้ำเสียง"
     ],
     [
-     "My bad. (ทำงานพังทั้งโปรเจกต์)",
+     "My bad. (ruined a whole project)",
      "**I'm really sorry. I messed up.**",
      "เรื่องใหญ่ต้องขอโทษจริงจัง"
     ],
     [
-     "That's sick. (คิดว่าแปลว่าป่วย)",
+     "That's sick. (คิดว่าป่วย)",
      "**That's sick!** = เจ๋งมาก (สแลง)",
-     "ความหมายขึ้นกับบริบท"
+     "บริบทกำหนดความหมาย"
     ]
    ],
    "say": [
-    "คำสแลงบางคำความหมายตรงข้ามกับตามตัว เช่น that's sick แปลว่าเจ๋งมาก และ shut up ด้วยเสียงตื่นเต้นแปลว่าไม่จริงอ่ะ ต้องดูบริบทและน้ำเสียงครับ"
+    "Some slang means the opposite of the dictionary. That's sick means that's amazing. Context decides."
+   ],
+   "th": [
+    "สแลงบางคำความหมายตรงข้ามกับพจนานุกรม That's sick แปลว่าเจ๋งมาก บริบทเป็นตัวตัดสิน"
    ]
   },
   {
    "k": "tip",
-   "text": "ดูคลิปคุยกันของ YouTuber อเมริกัน แล้วนับว่าเขา **รีแอค** กี่ครั้งใน 1 นาที แล้วลองรีแอคตามเสียงเขา",
+   "text": "Reaction workout: เปิดคลิป podcast อเมริกัน 1 นาที แล้ว **รีแอคออกเสียงทุกครั้งที่ผู้พูดหยุด** (Really? / No way! / Makes sense.) ฝึกหูและปากพร้อมกัน",
    "say": [
-    "การบ้าน ดูคลิปคุยกันของ YouTuber อเมริกันสักหนึ่งนาที นับว่าเขารีแอคกี่ครั้ง แล้วลองรีแอคตามด้วยน้ำเสียงเดียวกันครับ"
+    "Workout for today. Play one minute of an American podcast and react out loud every time the speaker pauses.",
+    "You train your ears and your mouth at the same time."
+   ],
+   "th": [
+    "การฝึกวันนี้ เปิดพอดแคสต์อเมริกันหนึ่งนาที แล้วรีแอคออกเสียงทุกครั้งที่ผู้พูดหยุด",
+    "ฝึกทั้งหูและปากพร้อมกัน"
    ]
   }
  ],
  "quiz": [
   {
-   "q": "Your friend says \"I won the lottery!\" You say:",
+   "q": "Friend: \"I won the lottery!\" You:",
    "o": [
     "That sucks.",
     "My bad.",
@@ -192,10 +214,10 @@
     "No way!"
    ],
    "a": 3,
-   "why": "ตกใจ/ไม่อยากเชื่อ"
+   "why": "ตกใจ"
   },
   {
-   "q": "You bump into your friend by accident. You say:",
+   "q": "You bump into a friend by accident:",
    "o": [
     "My bad!",
     "Let's go!",
@@ -203,7 +225,7 @@
     "For real?"
    ],
    "a": 0,
-   "why": "ขอโทษเรื่องเล็ก"
+   "why": "ผิดเล็กน้อย"
   },
   {
    "q": "\"That sucks\" means:",
@@ -214,10 +236,10 @@
     "That's funny."
    ],
    "a": 1,
-   "why": "= แย่จัง"
+   "why": "แย่จัง"
   },
   {
-   "q": "Someone says \"Sorry I'm late.\" A friendly reply is:",
+   "q": "\"Sorry I'm late.\" Friendly reply:",
    "o": [
     "Let's go!",
     "That's sick!",
@@ -247,7 +269,7 @@
     "Call a doctor."
    ],
    "a": 0,
-   "why": "sick = เจ๋ง (บริบทสแลง)"
+   "why": "เจ๋ง"
   },
   {
    "q": "\"My bad\" is NOT suitable when:",
@@ -269,7 +291,29 @@
     "Are you sure?"
    ],
    "a": 2,
-   "why": "ใช่ไหมล่ะ เห็นด้วยสุด ๆ"
+   "why": "เห็นด้วยสุด ๆ"
+  },
+  {
+   "q": "\"You deserve it\" is said when someone:",
+   "o": [
+    "loses a game",
+    "breaks a rule",
+    "is late",
+    "gets something good they worked for"
+   ],
+   "a": 3,
+   "why": "ยินดีกับความสำเร็จ"
+  },
+  {
+   "q": "IELTS Part 3: a natural way to react before answering is:",
+   "o": [
+    "That's an interesting question.",
+    "No way, dude!",
+    "Shut up!",
+    "My bad."
+   ],
+   "a": 0,
+   "why": "รีแอคแบบสุภาพในการสอบ"
   }
  ]
 }

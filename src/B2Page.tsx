@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { episodes, mocks, mockById, PHASES, TRACKS, weekOf, weekStart, asMCQ, type Track, type Mock } from './b2';
 import { useStore, addXp, markDone } from './store';
-import { speak, stopAll } from './audio';
+import { speak, stopAll, asset } from './audio';
 import { Pip } from './characters';
+import { studyDays, streaks } from './Portfolio';
 import { Quiz } from './Quiz';
 import { SheetLink } from './Episode';
 import { Back, Card, celebrate, go, rich } from './ui';
@@ -32,9 +33,9 @@ export function B2Page() {
     <div className="b2">
       <section className="b2-hero">
         <div className="b2-hero-txt">
-          <p className="eyebrow">หลักสูตรเข้มข้น 52 สัปดาห์</p>
-          <h1 className="riso" data-text={'A2 → B2\nใน 1 ปี'}><span>A2 → B2</span><span>ใน 1 ปี</span></h1>
-          <p>สัปดาห์ละ 1–2 คลิปแอนิเมชัน มีภาพประกอบทุกฉาก และเสียงพากย์ผู้ชาย (เลือกเสียงผู้หญิงได้) เนื้อหาครบทั้งแกรมมาร์ ออกเสียงแบบอเมริกัน ภาษาวัยรุ่น TOEIC และ IELTS ทุกคลิปมีแบบฝึกพร้อมเฉลย และชีทสรุป A4 ให้ดาวน์โหลด</p>
+          <p className="eyebrow">หลักสูตรเข้มข้น · B2 ก่อนเปิดภาค 1/1 (7 มิ.ย. 2570) · C1 ใน 1 ปี</p>
+          <h1 className="riso" data-text={'A2 → B2 → C1'}><span>A2 → B2 → C1</span></h1>
+          <p>สัปดาห์ละ 5 คลิปแบบเข้มข้น สอนเป็นภาษาอังกฤษโดยผู้ชายอเมริกันพร้อมซับไทย มี Marco รูปปั้นหินอ่อนเป็นโฮสต์ ภาพศิลปะทุกฉาก ครบทั้งแกรมมาร์ ออกเสียง ภาษาวัยรุ่น TOEIC และ IELTS ทุกคลิปมีข้อสอบในคลิป แบบฝึก 10–12 ข้อพร้อมเฉลย และชีท A4</p>
         </div>
         <div className="b2-meter" style={{ '--p': pct } as CSSProperties}>
           <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" /><circle className="fill" cx="60" cy="60" r="50" pathLength={100} /></svg>
@@ -50,7 +51,7 @@ export function B2Page() {
       </div>
 
       <Card className="b2-now" onClick={() => go((firstOpen && firstOpen.week < now ? firstOpen : thisWeek).to)}>
-        <div className="b2-now-pip"><Pip size={74} mood="wow" /></div>
+        <div className="b2-now-pip"><img src={asset('art/marco-wow.png')} alt="Marco" width={96} /></div>
         <div>
           <p className="eyebrow">สัปดาห์ที่ {now} · เริ่ม {thaiDate(weekStart(start, now))}</p>
           {firstOpen && firstOpen.week < now
@@ -60,6 +61,7 @@ export function B2Page() {
         </div>
       </Card>
 
+      <StreakCard />
       <ReviewCard />
 
       <Card className="b2-routine">
@@ -98,6 +100,25 @@ export function B2Page() {
         <p className="small muted">เริ่มคอร์สเมื่อ {thaiDate(start)} <button className="link" onClick={() => { if (confirm('เริ่มนับสัปดาห์ใหม่ตั้งแต่วันนี้? (ผลที่ทำไว้ยังอยู่)')) update((pp) => { pp.b2 = { start: todayISO(), eps: pp.b2?.eps ?? {} }; }); }}>เริ่มนับใหม่จากวันนี้</button></p>
       </Card>
     </div>
+  );
+}
+
+/** Scholarship evidence at a glance: study days, streak, minutes; opens the printable portfolio. */
+function StreakCard() {
+  const { p } = useStore();
+  const days = studyDays(p);
+  const { current, best } = streaks(days);
+  const min = Object.values(p.days).reduce((a, d) => a + (d.min ?? 0), 0);
+  const today = p.days[todayISO()]?.min ?? 0;
+  return (
+    <Card className="streak-card" onClick={() => go('/portfolio')}>
+      <div className="flame" aria-hidden="true">🔥<b>{current}</b></div>
+      <div>
+        <p className="eyebrow">สะสมสำหรับยื่นทุน Global Explorer</p>
+        <h3>เรียนมาแล้ว {days.length} วัน · ต่อเนื่อง {current} วัน (สูงสุด {best})</h3>
+        <p className="muted small">วันนี้ {today} นาที · รวม {Math.floor(min / 60)} ชม. {min % 60} นาที · กดดูพอร์ตโฟลิโอและบันทึกเป็น PDF →</p>
+      </div>
+    </Card>
   );
 }
 

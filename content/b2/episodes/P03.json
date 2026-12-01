@@ -1,35 +1,40 @@
 {
  "id": "P03",
- "week": 6,
+ "week": 2,
  "level": "A2",
  "track": "sound",
  "title_th": "จังหวะประโยค: คำสำคัญดัง คำเล็กเบา",
  "title_en": "Sentence stress and rhythm",
- "goal_th": "เน้นคำเนื้อหา (นาม กริยา คุณศัพท์) และพูดคำเล็กให้เบาและเร็ว เพื่อให้ได้จังหวะแบบอเมริกัน",
+ "goal_th": "เน้นคำเนื้อหาและพูดคำเล็กให้เบาเร็ว ได้จังหวะ stress-timed แบบอเมริกัน และย้ายจุดเน้นเพื่อเปลี่ยนความหมาย (Fluency + Pronunciation ใน IELTS)",
  "scenes": [
   {
    "k": "title",
    "big": "da-DUM da-DUM",
-   "sub": "ภาษาอังกฤษมีจังหวะเหมือนเพลง",
    "say": [
-    "สวัสดีครับ คนไทยพูดภาษาอังกฤษทุกคำดังเท่ากัน เพราะภาษาไทยเป็นแบบนั้น แต่ภาษาอังกฤษมีจังหวะ คำสำคัญดังและชัด คำเล็ก ๆ เบาและเร็ว เหมือนจังหวะเพลงครับ"
-   ]
+    "Thai speakers often give every word the same weight. It sounds like a typewriter. Tak tak tak tak.",
+    "English is a song. Big words are loud and clear. Small words are quick and soft. Let's find the beat."
+   ],
+   "th": [
+    "คนไทยมักให้น้ำหนักทุกคำเท่ากัน ฟังเหมือนเครื่องพิมพ์ดีด ต๊ะ ต๊ะ ต๊ะ",
+    "ภาษาอังกฤษคือเพลง คำสำคัญดังชัด คำเล็กเร็วและเบา มาหาจังหวะกัน"
+   ],
+   "sub": "Sentence stress and rhythm"
   },
   {
    "k": "compare",
-   "head": "คำไหนดัง คำไหนเบา",
+   "head": "Loud vs soft",
    "a": {
-    "title": "เน้น (content words)",
+    "title": "Stressed (content words)",
     "items": [
-     "นาม: **store, friend**",
-     "กริยาหลัก: **go, eat**",
-     "คุณศัพท์: **big, cool**",
-     "คำปฏิเสธ: **can't, don't**",
-     "คำถาม: **where, why**"
+     "nouns: **store, friend**",
+     "main verbs: **go, eat**",
+     "adjectives: **big, cool**",
+     "negatives: **can't, don't**",
+     "question words: **where, why**"
     ]
    },
    "b": {
-    "title": "เบา (function words)",
+    "title": "Unstressed (function words)",
     "items": [
      "a, an, the",
      "to, for, at, of",
@@ -39,89 +44,97 @@
     ]
    },
    "say": [
-    "คำที่ต้องเน้นคือคำที่มีความหมาย นาม กริยาหลัก คุณศัพท์ คำปฏิเสธ และคำถาม",
-    "คำที่เบาคือคำเล็ก ๆ อย่าง a the to and is ซึ่งเนทีฟพูดเร็วจนแทบไม่ได้ยินครับ"
+    "Stress the words that carry meaning: nouns, main verbs, adjectives, negatives, and question words.",
+    "Make the small grammar words soft and fast: a, the, to, of, and, is."
+   ],
+   "th": [
+    "เน้นคำที่มีความหมาย นาม กริยาหลัก คุณศัพท์ คำปฏิเสธ และคำถาม",
+    "คำเล็กทางไวยากรณ์ให้เบาและเร็ว a, the, to, of, and, is"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟังจังหวะ",
-   "v": "jess",
+   "head": "Tap the table on CAPITALS",
    "items": [
     [
      "I WANT to GO to the STORE.",
-     "เน้น 3 คำ"
+     "3 beats"
     ],
     [
      "She's GOT a BIG DOG.",
-     "เน้นนาม คุณศัพท์"
+     "3 beats"
     ],
     [
      "WHERE did you PUT my PHONE?",
-     "เน้นคำถาม กริยา นาม"
+     "3 beats"
     ],
     [
      "I CAN'T BELIEVE it!",
-     "can't ต้องเน้น"
+     "can't is stressed"
+    ],
+    [
+     "We NEED to FINISH the REPORT by FRIDAY.",
+     "4 beats"
     ]
    ],
    "say": [
-    "ฟังและพูดตาม เคาะโต๊ะตรงคำที่ตัวใหญ่ไปพร้อมกันด้วยครับ"
-   ]
-  },
-  {
-   "k": "points",
-   "head": "เคล็ดลับ: เวลาระหว่างคำเน้นเท่ากัน",
-   "items": [
-    "**CATS** CHASE MICE.",
-    "The **CATS** will CHASE the MICE.",
-    "The **CATS** have been CHASING the MICE.",
-    "ทั้งสามประโยคใช้เวลาเกือบเท่ากัน! คำเล็กถูกบีบให้เร็ว"
+    "Tap the table on every stressed word while you repeat."
    ],
-   "say": [
-    "มีความลับอยู่ข้อหนึ่ง ภาษาอังกฤษพยายามให้ระยะห่างระหว่างคำที่เน้นเท่ากัน",
-    "ประโยคที่มีคำเล็กเพิ่มเข้ามา จึงพูดคำเล็กเร็วขึ้น ไม่ใช่ช้าลงครับ"
+   "th": [
+    "เคาะโต๊ะทุกคำที่เน้นระหว่างพูดตาม"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟังสามประโยคเทียบกัน",
-   "v": "liam",
+   "head": "Same beat, more words",
    "items": [
     [
      "Cats chase mice.",
-     "3 จังหวะ"
+     "3 beats"
     ],
     [
      "The cats will chase the mice.",
-     "ยังคง 3 จังหวะ"
+     "still 3 beats"
     ],
     [
      "The cats have been chasing the mice.",
-     "ยังคง 3 จังหวะ"
+     "still 3 beats"
     ]
    ],
    "say": [
-    "ฟังสามประโยคนี้ แล้วพยายามพูดให้ใช้เวลาใกล้เคียงกันครับ"
+    "Here's the secret of English rhythm. The time between stresses stays about the same, so extra small words get squeezed and faster.",
+    "Try to say these three sentences in almost the same time."
+   ],
+   "th": [
+    "ความลับของจังหวะภาษาอังกฤษ ระยะห่างระหว่างคำเน้นเกือบเท่าเดิม คำเล็กที่เพิ่มมาจึงถูกบีบให้เร็วขึ้น",
+    "พยายามพูดสามประโยคนี้ให้ใช้เวลาใกล้เคียงกัน"
    ]
   },
   {
    "k": "points",
-   "head": "เน้นเพื่อความหมายพิเศษ",
+   "head": "Move the stress, change the message",
    "items": [
-    "**I** didn't take your pen. (คนอื่นเอาไป)",
-    "I didn't take **YOUR** pen. (เอาของคนอื่น)",
-    "I didn't take your **PEN**. (เอาอย่างอื่น)"
+    "**I** didn't take your pen. (someone else did)",
+    "I didn't take **YOUR** pen. (I took someone else's)",
+    "I didn't take your **PEN**. (I took something else)"
    ],
    "say": [
-    "นอกจากนี้ ย้ายจุดเน้นเพื่อเปลี่ยนความหมายได้ ประโยคเดียวกันเน้นคนละคำ ความหมายต่างกันเลยครับ"
+    "You can also move the stress to change the meaning. Same sentence, three different messages."
+   ],
+   "th": [
+    "ย้ายจุดเน้นเพื่อเปลี่ยนความหมายได้ ประโยคเดียวกัน สามความหมาย"
    ]
   },
   {
    "k": "tip",
-   "text": "ฝึกกับเพลงหรือแร็ปง่าย ๆ ที่ชอบ: **เคาะตามจังหวะ** แล้วสังเกตว่าคำเล็กเร็วแค่ไหน",
+   "text": "Song method: ร้องตามเพลงอเมริกันที่ชอบ 1 ท่อน วันละ 3 รอบ **เคาะตามจังหวะ** สมองจะดูดซับ rhythm โดยไม่ต้องพยายาม",
    "say": [
-    "เทคนิคฝึก ร้องตามเพลงภาษาอังกฤษที่ชอบ เคาะโต๊ะตามจังหวะ จะรู้เลยว่าคำเล็ก ๆ ถูกพูดเร็วแค่ไหน และเป็นวิธีที่สนุกที่สุดด้วยครับ"
+    "Your method. Sing one part of an American song you like, three times a day, tapping the beat.",
+    "Your brain absorbs the rhythm without trying. That's how native kids learn it."
+   ],
+   "th": [
+    "วิธีของคุณ ร้องตามเพลงอเมริกันที่ชอบหนึ่งท่อน วันละสามรอบ เคาะจังหวะไปด้วย",
+    "สมองดูดซับจังหวะโดยไม่ต้องพยายาม เด็กเนทีฟก็เรียนแบบนี้"
    ]
   }
  ],
@@ -135,10 +148,10 @@
     "nouns, main verbs, adjectives"
    ],
    "a": 3,
-   "why": "content words ต้องเน้น"
+   "why": "content words"
   },
   {
-   "q": "In \"I want to go to the store\", which word is NOT stressed?",
+   "q": "In \"I want to go to the store\", NOT stressed:",
    "o": [
     "the",
     "go",
@@ -146,10 +159,10 @@
     "want"
    ],
    "a": 0,
-   "why": "the เป็นคำเล็ก"
+   "why": "คำเล็ก"
   },
   {
-   "q": "Negative words like \"can't\" are usually:",
+   "q": "\"can't\" is usually:",
    "o": [
     "silent",
     "stressed",
@@ -157,10 +170,10 @@
     "skipped"
    ],
    "a": 1,
-   "why": "คำปฏิเสธต้องเน้น"
+   "why": "คำปฏิเสธเน้น"
   },
   {
-   "q": "When a sentence has more small words between stresses, the small words are said:",
+   "q": "More small words between stresses are said:",
    "o": [
     "slower",
     "louder",
@@ -168,7 +181,7 @@
     "twice"
    ],
    "a": 2,
-   "why": "คำเล็กถูกบีบให้เร็ว"
+   "why": "ถูกบีบให้เร็ว"
   },
   {
    "q": "\"I didn't take YOUR pen\" means:",
@@ -179,7 +192,7 @@
     "I took someone else's pen."
    ],
    "a": 3,
-   "why": "เน้น your = เอาของคนอื่น"
+   "why": "เน้น your"
   },
   {
    "q": "Which is a function word?",
@@ -190,10 +203,10 @@
     "run"
    ],
    "a": 0,
-   "why": "of เป็นบุพบท (คำเบา)"
+   "why": "of = คำเบา"
   },
   {
-   "q": "\"Where did you put my phone?\" The stressed words are:",
+   "q": "\"Where did you put my phone?\" stressed words:",
    "o": [
     "did, you, my",
     "where, put, phone",
@@ -201,10 +214,10 @@
     "did, my"
    ],
    "a": 1,
-   "why": "คำถาม + กริยา + นาม"
+   "why": "คำถาม กริยา นาม"
   },
   {
-   "q": "English rhythm is often compared to:",
+   "q": "English rhythm is like:",
    "o": [
     "random noise",
     "a flat line",
@@ -212,7 +225,7 @@
     "a whisper"
    ],
    "a": 2,
-   "why": "มีจังหวะเหมือนเพลง"
+   "why": "มีจังหวะ"
   }
  ]
 }

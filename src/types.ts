@@ -53,8 +53,6 @@ export type Settings = {
   profile: Profile; name: string;
   theme: 'auto' | 'light' | 'dark'; music: boolean; musicTrack: TrackId; musicVol: number; sfx: boolean;
   stt: 'auto' | 'local' | 'eleven' | 'webspeech'; aiModel: string;
-  /** Narrator voice for the A2→B2 clips. */
-  voice: 'male' | 'female';
 };
 
 export type Attempt = { q: string; s: string; ok: boolean; t: number };
@@ -63,7 +61,8 @@ export type SrsItem = { skill: string; qid: string; stage: number; due: number }
 export type Progress = {
   createdAt: number;
   xp: number;
-  days: Record<string, { xp: number; done: string[] }>;
+  /** `min`: active study minutes that day (counted while the app is open and in use). */
+  days: Record<string, { xp: number; done: string[]; min?: number }>;
   attempts: Attempt[];
   lastSeen: Record<string, number>;
   srs: Record<string, SrsItem>;

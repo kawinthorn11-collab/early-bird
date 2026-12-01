@@ -19,7 +19,8 @@ export type Level = 'A2' | 'B1' | 'B2';
 /** One question with its answer key. `a` is the index of the right option. */
 export type Q = { q: string; o: string[]; a: number; why: string };
 
-type SceneBase = { head?: string; say: string[] };
+/** `say`: narration lines (English for intensive lessons); `th`: the Thai subtitle for each line. */
+type SceneBase = { head?: string; say: string[]; th?: string[] };
 export type Scene = SceneBase & (
   | { k: 'title'; big: string; sub?: string }
   | { k: 'points'; items: string[] }
@@ -64,11 +65,12 @@ export const mocks: Mock[] = pick<Mock>(import.meta.glob('../content/b2/mocks/*.
 export const episodeById = (id: string) => episodes.find((e) => e.id === id);
 export const mockById = (id: string) => mocks.find((m) => m.id === id);
 
-export const PHASES: { level: Level | 'B1+'; from: number; to: number; th: string }[] = [
-  { level: 'A2', from: 1, to: 13, th: 'ปูพื้นให้แน่น' },
-  { level: 'B1', from: 14, to: 26, th: 'เล่าเรื่องได้ คุยได้ยาวขึ้น' },
-  { level: 'B1+', from: 27, to: 39, th: 'ใช้ในงานและข้อสอบ' },
-  { level: 'B2', from: 40, to: 52, th: 'คิดเป็นภาษาอังกฤษ เขียนเรียงความได้' },
+// Intensive plan: B1+/B2 before term 1/1 opens (7 Jun 2027), C1 within the year.
+export const PHASES: { level: string; from: number; to: number; th: string }[] = [
+  { level: 'A2→B1', from: 1, to: 8, th: 'ปูพื้นเร่งรัด 5 บทต่อสัปดาห์' },
+  { level: 'B1→B2', from: 9, to: 15, th: 'แกรมมาร์ B2 + เทคนิค TOEIC/IELTS' },
+  { level: 'B2 Bootcamp', from: 16, to: 27, th: 'ติวสอบเข้ม ก่อนเปิดภาค 1/1' },
+  { level: 'C1', from: 28, to: 52, th: 'ภาษาวิชาการ เขียน-พูดระดับสูง' },
 ];
 
 /** Course week for today (1-52), counted from the day the course was started. */
@@ -81,32 +83,34 @@ export const asMCQ = (q: Q, id: string, skill: string): MCQ => ({
 
 /* ---------- playback: an episode is a flat list of voice lines ---------- */
 export type Step = { scene: number; v: Voice; alt?: Voice; t: string; lang: 'th' | 'en'; sub?: string; who?: number; reveal: number };
-export type Gender = 'male' | 'female';
-/** Male pack: Thai narrator Ake + young American Liam. Female pack: Thai narrator Mali + the voice each scene was written for. */
-const narrator = (g: Gender): [Voice, Voice] => (g === 'male' ? ['ake', 'guide'] : ['guide', 'ake']);
-export const exampleVoice = (s: { v?: Voice }, g: Gender): [Voice, Voice] => (g === 'male' ? ['liam', s.v ?? 'reader'] : [s.v ?? 'reader', 'liam']);
+const THAI = /[\u0E00-\u0E7F]/;
+/** Male voices only: English narration by Liam (young American), examples by Will; lessons not yet rewritten in English keep Thai narration by Ake. */
+const narrator = (t: string): [Voice, Voice, 'th' | 'en'] => (THAI.test(t) ? ['ake', 'liam', 'th'] : ['liam', 'will', 'en']);
+export const exampleVoice = (s: { v?: Voice }): [Voice, Voice] => [s.v && s.v !== 'will' ? s.v : 'will', 'liam'];
 
 const itemCount = (s: Scene) =>
   s.k === 'points' ? s.items.length : s.k === 'formula' ? s.rows.length : s.k === 'timeline' ? s.marks.length
     : s.k === 'fix' ? s.items.length : s.k === 'compare' ? 2 : 1;
 
-export function stepsOf(ep: Pick<Episode, 'scenes'>, g: Gender = 'male'): Step[] {
-  const [nv, nalt] = narrator(g);
+/** Narration lines of a scene; English lines carry their Thai subtitle from `sub`. */
+const say = (s: Scene, scene: number, reveal: (i: number) => number): Step[] => s.say.map((t, i) => {
+  const [v, alt, lang] = narrator(t);
+  return { scene, v, alt, t, lang, sub: s.th?.[i], reveal: reveal(i) };
+});
+
+export function stepsOf(ep: Pick<Episode, 'scenes'>): Step[] {
   return ep.scenes.flatMap((s, scene): Step[] => {
     const n = s.say.length;
     if (s.k === 'examples') return [
-      ...s.say.map((t) => ({ scene, v: nv, alt: nalt, t, lang: 'th' as const, reveal: 0 })),
-      ...s.items.map(([en, th], i) => ({ scene, v: exampleVoice(s, g)[0], alt: exampleVoice(s, g)[1], t: en.replace(/\*\*/g, ''), lang: 'en' as const, sub: th, reveal: i + 1 })),
+      ...say(s, scene, () => 0),
+      ...s.items.map(([en, th], i) => ({ scene, v: exampleVoice(s)[0], alt: exampleVoice(s)[1], t: en.replace(/\*\*/g, ''), lang: 'en' as const, sub: th, reveal: i + 1 })),
     ];
     if (s.k === 'dialogue') return [
-      ...s.say.map((t) => ({ scene, v: nv, alt: nalt, t, lang: 'th' as const, reveal: 0 })),
+      ...say(s, scene, () => 0),
       ...s.turns.map(([who, en, th], i) => ({ scene, v: s.cast[who].v, t: en, lang: 'en' as const, sub: th, who, reveal: i + 1 })),
     ];
     const items = itemCount(s);
-    return s.say.map((t, i) => ({
-      scene, v: nv, alt: nalt, t, lang: 'th' as const,
-      reveal: s.k === 'exam' ? (i === n - 1 ? 1 : 0) : Math.ceil(((i + 1) / n) * items),
-    }));
+    return say(s, scene, (i) => (s.k === 'exam' ? (i === n - 1 ? 1 : 0) : Math.ceil(((i + 1) / n) * items)));
   });
 }
 

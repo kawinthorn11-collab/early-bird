@@ -1,27 +1,30 @@
 {
  "id": "C05",
- "week": 11,
+ "week": 4,
  "level": "A2",
  "track": "slang",
  "title_th": "ภาษาแชต: lol, idk, tbh, ngl, omw",
  "title_en": "Texting and DMs: abbreviations young Americans use",
- "goal_th": "อ่านและใช้คำย่อในแชตที่วัยรุ่นอเมริกันใช้บ่อย และรู้ว่าแชตไหนไม่ควรใช้",
+ "goal_th": "อ่านและใช้คำย่อในแชตที่วัยรุ่นอเมริกันใช้ เขียนข้อความให้ฟังเป็นมิตร และรู้ว่าแชตไหนต้องใช้ภาษาเต็ม (อาจารย์ ที่ทำงาน ทุน)",
  "scenes": [
   {
    "k": "title",
    "big": "lol idk tbh",
-   "sub": "อ่านแชตเพื่อนต่างชาติให้ออก",
+   "sub": "Texting and DMs: abbreviations young Americans use",
    "say": [
-    "สวัสดีครับ ถ้ามีเพื่อนต่างชาติ หรือเล่นโซเชียล จะเจอคำย่อเต็มไปหมด วันนี้เรามาถอดรหัสภาษาแชตแบบวัยรุ่นอเมริกันกันครับ"
+    "Your exchange-student friend texts you: ngl that quiz was wild lol, lmk if u wanna study. Can you read that? Let's decode it."
+   ],
+   "th": [
+    "เพื่อนแลกเปลี่ยนส่งข้อความมาว่า ngl that quiz was wild lol, lmk if u wanna study อ่านออกไหม มาถอดรหัสกัน"
    ]
   },
   {
    "k": "formula",
-   "head": "ชุดที่ใช้บ่อยที่สุด",
+   "head": "The core set",
    "rows": [
     [
      "lol",
-     "laughing out loud (ฮา / ขำ ๆ)"
+     "laughing out loud (ขำ)"
     ],
     [
      "idk",
@@ -33,11 +36,11 @@
     ],
     [
      "ngl",
-     "not gonna lie (บอกตรง ๆ)"
+     "not gonna lie"
     ],
     [
      "omw",
-     "on my way (กำลังไป)"
+     "on my way"
     ],
     [
      "brb",
@@ -45,22 +48,23 @@
     ],
     [
      "lmk",
-     "let me know (บอกด้วยนะ)"
+     "let me know"
     ],
     [
      "fr",
-     "for real (จริง ๆ)"
+     "for real"
     ]
    ],
    "say": [
-    "lol ขำ idk ไม่รู้ tbh พูดตรง ๆ ngl ไม่โกหกนะ",
-    "omw กำลังไป brb เดี๋ยวมา lmk บอกด้วยนะ และ fr แปลว่าจริง ๆ ครับ"
+    "These eight cover most chats. When you read them aloud, Americans usually say the full words. I don't know, to be honest, let me know."
+   ],
+   "th": [
+    "แปดคำนี้ครอบคลุมแชตส่วนใหญ่ เวลาพูดออกเสียง คนอเมริกันมักพูดคำเต็ม I don't know, to be honest, let me know"
    ]
   },
   {
    "k": "examples",
-   "head": "อ่านออกเสียงแบบเต็ม",
-   "v": "liam",
+   "head": "Say the full forms",
    "items": [
     [
      "I don't know, to be honest.",
@@ -71,7 +75,7 @@
      "ngl"
     ],
     [
-     "I'm on my way, be there in five.",
+     "I'm on my way. Be there in five.",
      "omw"
     ],
     [
@@ -84,16 +88,19 @@
     ]
    ],
    "say": [
-    "คำย่อเหล่านี้เวลาพูดออกเสียงจริง ส่วนใหญ่จะพูดเป็นคำเต็ม ฟังและพูดตามครับ"
+    "Shadow the spoken versions."
+   ],
+   "th": [
+    "พูดตามรูปที่พูดจริง"
    ]
   },
   {
    "k": "dialogue",
-   "head": "แชตกลุ่ม (อ่านเป็นเสียง)",
+   "head": "Group chat, read aloud",
    "cast": [
     {
-     "name": "Mia",
-     "v": "jess"
+     "name": "Ryan",
+     "v": "chris"
     },
     {
      "name": "Jake",
@@ -109,7 +116,7 @@
     [
      1,
      "On my way! Traffic is crazy, not gonna lie.",
-     "กำลังไป รถติดบ้ามาก ไม่โกหก"
+     "กำลังไป รถติดบ้ามาก"
     ],
     [
      0,
@@ -119,70 +126,82 @@
     [
      1,
      "Yes please, I'll pay you back. Let me know how much.",
-     "ได้เลย เดี๋ยวคืนเงิน บอกด้วยว่าเท่าไร"
+     "ได้เลย เดี๋ยวคืน บอกด้วยว่าเท่าไร"
     ],
     [
      0,
      "Two hundred. Hurry up, for real.",
-     "สองร้อย รีบมาเลยนะ จริง ๆ"
+     "สองร้อย รีบมานะ จริง ๆ"
     ]
    ],
    "say": [
-    "ฟังแชตกลุ่มที่อ่านออกเป็นเสียง แล้วลองนึกว่าในแชตจริงเขาย่อคำไหนบ้าง"
+    "Imagine this as a group chat. Which words would they abbreviate?"
+   ],
+   "th": [
+    "นึกว่านี่คือแชตกลุ่ม คำไหนที่เขาจะย่อ"
    ]
   },
   {
    "k": "compare",
-   "head": "ใช้ที่ไหนได้",
+   "head": "Where it's okay",
    "a": {
-    "title": "ใช้ได้",
+    "title": "OK",
     "items": [
-     "แชตกับเพื่อน",
-     "คอมเมนต์ในโซเชียล",
-     "กลุ่มเพื่อนในชั้นเรียน"
+     "friends' chats",
+     "social media comments",
+     "class group chat (casual)"
     ]
    },
    "b": {
-    "title": "ห้ามใช้",
+    "title": "Never",
     "items": [
-     "อีเมลถึงอาจารย์",
-     "สมัครงาน/ฝึกงาน",
-     "ข้อความถึงลูกค้าหรือหัวหน้า"
+     "emails to professors",
+     "internship / job messages",
+     "scholarship applications"
     ]
    },
    "say": [
-    "คำย่อใช้กับเพื่อนเท่านั้น ห้ามใช้ในอีเมลถึงอาจารย์ หรือข้อความถึงที่ทำงานเด็ดขาด จะดูไม่เป็นมืออาชีพทันทีครับ"
+    "Abbreviations are for friends. Never in an email to a professor, a job message, or your scholarship application. That instantly looks unprofessional."
+   ],
+   "th": [
+    "คำย่อใช้กับเพื่อน ห้ามใช้ในอีเมลถึงอาจารย์ ข้อความเรื่องงาน หรือใบสมัครทุน จะดูไม่เป็นมืออาชีพทันที"
    ]
   },
   {
    "k": "fix",
-   "head": "ระวังความหมาย",
+   "head": "Watch out",
    "items": [
     [
-     "lol (คิดว่าแปลว่า lots of love)",
-     "**lol** = ขำ ไม่ใช่ lots of love",
-     "ส่งในข่าวร้ายจะดูแย่มาก"
+     "lol (thinking it means lots of love)",
+     "**lol** = laughing",
+     "ส่งในข่าวร้ายจะแย่มาก"
     ],
     [
      "Email: idk when I can submit.",
-     "Email: **I'm not sure when I can submit.**",
+     "**I'm not sure when I can submit.**",
      "อีเมลทางการ"
     ],
     [
-     "k (ตอบสั้นแค่ k)",
+     "k (reply with just k)",
      "**okay!** / **sounds good!**",
-     "k คำเดียวอาจฟังเหมือนไม่พอใจ"
+     "k ตัวเดียวฟังเหมือนไม่พอใจ"
     ]
    ],
    "say": [
-    "ระวัง ตอบแค่ตัว k ตัวเดียว เพื่อนอเมริกันอาจรู้สึกว่าเราไม่พอใจ ใช้ okay หรือ sounds good ดีกว่าครับ"
+    "Big one: replying with just k can sound annoyed. Write okay, or sounds good."
+   ],
+   "th": [
+    "ข้อสำคัญ ตอบแค่ k ฟังเหมือนไม่พอใจ เขียน okay หรือ sounds good"
    ]
   },
   {
    "k": "tip",
-   "text": "สแลงในแชต **เปลี่ยนเร็วมาก** เห็นคำใหม่ให้ค้นในพจนานุกรมสแลงออนไลน์ แต่อย่าเพิ่งใช้จนเห็นเพื่อนใช้จริง",
+   "text": "Slang changes fast: เจอคำใหม่ **ค้นได้ แต่อย่ารีบใช้** รอให้เห็นเพื่อนเนทีฟใช้จริง 2–3 ครั้งก่อน",
    "say": [
-    "ข้อควรรู้ สแลงในแชตเปลี่ยนเร็วมาก ถ้าเห็นคำใหม่ ค้นความหมายได้ แต่รอให้เห็นเพื่อนเนทีฟใช้จริงก่อนค่อยใช้ตาม จะได้ไม่ใช้ผิดบริบทครับ"
+    "Slang changes fast. When you see a new one, look it up, but wait until you've seen a native friend use it a few times before you try it."
+   ],
+   "th": [
+    "สแลงเปลี่ยนเร็ว เจอคำใหม่ค้นได้ แต่รอจนเห็นเพื่อนเนทีฟใช้จริงสักสองสามครั้งก่อนค่อยใช้"
    ]
   }
  ],
@@ -196,7 +215,7 @@
     "I don't know"
    ],
    "a": 3,
-   "why": "idk = I don't know"
+   "why": "I don't know"
   },
   {
    "q": "\"omw\" means:",
@@ -262,7 +281,7 @@
     "formal"
    ],
    "a": 1,
-   "why": "อาจฟังไม่พอใจ"
+   "why": "เย็นชา"
   },
   {
    "q": "\"brb\" means:",

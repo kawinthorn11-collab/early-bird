@@ -11,7 +11,14 @@ import picsJson from '../content/b2/pics.json';
 type Pic = { file: string; title: string; creator: string; license: string; page: string };
 const PICS = picsJson as unknown as Record<string, (Pic | null)[]>;
 /** Photos for an episode, in scene order (scene n shows photo n mod count). */
-const picsOf = (id: string) => (PICS[id] ?? []).filter((x): x is Pic => !!x);
+import artJson from '../content/b2/art.json';
+const ART = artJson as Record<string, string[]>;
+/** Scene images: the Google Flow statue art when it exists, otherwise the free-licensed photos. */
+const picsOf = (id: string): Pic[] => ART[id]?.length
+  ? ART[id].map((file) => ({ file, title: '', creator: 'Google Flow', license: 'AI', page: '' }))
+  : (PICS[id] ?? []).filter((x): x is Pic => !!x).map((x) => ({ ...x, file: `pics/${x.file}` }));
+/** Marco, the marble-statue host: one sticker per mood. */
+const marco = (mood: 'talk' | 'think' | 'wow' | 'calm') => asset(`art/marco-${mood}.png`);
 const TILT = [-4, 3, -2.5, 5, -3.5, 2];
 import { todayISO } from './dates';
 
@@ -105,9 +112,7 @@ function SceneView({ s, reveal, step }: { s: Scene; reveal: number; step?: Step 
 
 /** The YouTube-style player: one stage, scenes in order, a voice line per step, chapters, speed and captions. */
 export function EpisodePlayer({ ep, onEnd }: { ep: Episode; onEnd?: () => void }) {
-  const { s: settings, setSettings } = useStore();
-  const gender = settings.voice ?? 'male';
-  const steps = useMemo(() => stepsOf(ep, gender), [ep, gender]);
+  const steps = useMemo(() => stepsOf(ep), [ep]);
   // playFrom runs across renders, so it reads the latest steps and speed from refs
   const live = useRef({ steps, rate: 1 });
   live.current.steps = steps;
@@ -161,9 +166,11 @@ export function EpisodePlayer({ ep, onEnd }: { ep: Episode; onEnd?: () => void }
         <div className="ep-bg" aria-hidden="true"><i /><i /><i /><b /><b /><b /></div>
         <div className="ep-badge">{TRACKS[ep.track].en} · {ep.level} · Week {ep.week}</div>
         <div className={`ep-scene ${pic ? 'has-pic' : ''} ${scene.k === 'title' ? 'is-title' : ''}`} key={`s${step.scene}`} style={{ '--tilt': `${TILT[step.scene % TILT.length]}deg` } as CSSProperties}>
-          {pic && <figure className="ep-photo"><span className="tape t1" /><span className="tape t2" /><img src={asset(`pics/${pic.file}`)} alt="" loading="lazy" /></figure>}
+          {pic && <figure className="ep-photo"><span className="tape t1" /><span className="tape t2" /><img src={asset(pic.file)} alt="" loading="lazy" /></figure>}
           <SceneView s={scene} reveal={started ? step.reveal : 0} step={step} /></div>
-        <div className={`ep-host ${playing && step.v === 'guide' ? 'talk' : ''}`} key={`h${k}`}><Pip size={64} mood={scene.k === 'tip' || scene.k === 'fix' ? 'wow' : scene.k === 'exam' ? 'think' : 'happy'} /></div>
+        <div className={`ep-host ${playing && step.v === 'liam' ? 'talk' : ''}`} key={`h${k}`}>
+          <img src={marco(!started ? 'calm' : scene.k === 'exam' ? 'think' : scene.k === 'tip' || scene.k === 'fix' || scene.k === 'title' ? 'wow' : 'talk')} alt="Marco" width={110} />
+        </div>
         {cc && started && <Caption key={`c${k}`} step={step} dur={dur} paused={!playing} />}
         {!playing && <button className="ep-big" onClick={() => playFrom(started && k < steps.length - 1 ? k : 0)} aria-label={started ? 'เล่นต่อ' : 'เล่น'}>
           <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor" /></svg>
@@ -181,9 +188,6 @@ export function EpisodePlayer({ ep, onEnd }: { ep: Episode; onEnd?: () => void }
         <button onClick={() => jumpScene(Math.min(ep.scenes.length - 1, step.scene + 1))} aria-label="ฉากถัดไป">⏭</button>
         <span className="ep-pos">{step.scene + 1}/{ep.scenes.length}</span>
         <span className="sp" />
-        <button className="ghost voice-pick" aria-label="เลือกเสียงพากย์" title="เสียงพากย์: ชายหรือหญิง"
-          onClick={() => { const was = playing; pause(); setSettings({ voice: gender === 'male' ? 'female' : 'male' }); if (was) setTimeout(() => playFrom(k), 60); }}>
-          เสียง: <b>{gender === 'male' ? 'ชาย' : 'หญิง'}</b></button>
         <button className="ghost" onClick={() => { const r = RATES[(RATES.indexOf(rate) + 1) % RATES.length]; setRate(r); live.current.rate = r; if (playing) { pause(); setTimeout(() => playFrom(k)); } }} aria-label="ความเร็ว">{rate}×</button>
         <button className={`ghost ${cc ? 'on' : ''}`} aria-pressed={cc} onClick={() => setCc(!cc)}>CC</button>
         <button className="ghost" aria-label="เต็มจอ" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : stage.current?.requestFullscreen?.())}>⛶</button>
@@ -198,11 +202,9 @@ export function EpisodePlayer({ ep, onEnd }: { ep: Episode; onEnd?: () => void }
 
 /** Every English line of the episode with normal and slow playback, for shadowing (listen, then say it the same way). */
 function ShadowList({ ep }: { ep: Episode }) {
-  const { s } = useStore();
-  const g = s.voice ?? 'male';
   const [now, setNow] = useState<string | null>(null);
   const lines: { en: string; th: string; v: Voice; alt?: Voice }[] = ep.scenes.flatMap((sc) =>
-    sc.k === 'examples' ? sc.items.map(([en, th]) => ({ en: en.replace(/\*\*/g, ''), th, v: exampleVoice(sc, g)[0], alt: exampleVoice(sc, g)[1] }))
+    sc.k === 'examples' ? sc.items.map(([en, th]) => ({ en: en.replace(/\*\*/g, ''), th, v: exampleVoice(sc)[0], alt: exampleVoice(sc)[1] }))
       : sc.k === 'dialogue' ? sc.turns.map(([who, en, th]) => ({ en, th, v: sc.cast[who].v })) : []);
   if (!lines.length) return null;
   const play = async (l: (typeof lines)[number], slow: boolean) => {
@@ -222,7 +224,7 @@ function ShadowList({ ep }: { ep: Episode }) {
 
 /** Creative Commons requires naming each photo's author and license. */
 function PicCredits({ id }: { id: string }) {
-  const list = picsOf(id);
+  const list = picsOf(id).filter((x) => x.license !== 'AI');
   if (!list.length) return null;
   return (
     <details className="pic-credits small muted">
@@ -244,6 +246,7 @@ function FocusIntro({ ep, onDone }: { ep: Episode; onDone: () => void }) {
   const inhale = inCycle < IN;
   return (
     <div className="ep-focus" role="dialog" aria-label="โฟกัสก่อนเริ่ม">
+      <img className="focus-marco" src={marco('calm')} alt="" />
       {breathing ? <>
         <div className={`fbreath ${inhale ? 'in' : 'out'}`} style={{ '--d': `${inhale ? IN : OUT}s` } as CSSProperties} key={Math.floor(t / (IN + OUT)) * 2 + (inhale ? 0 : 1)} />
         <p className="focus-say">{inhale ? 'หายใจเข้า… ช้า ๆ' : 'หายใจออก… ปล่อยเรื่องอื่นไว้ก่อน'}</p>

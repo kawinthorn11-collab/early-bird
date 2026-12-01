@@ -1,23 +1,28 @@
 {
  "id": "P04",
- "week": 8,
+ "week": 3,
  "level": "A2",
  "track": "sound",
- "title_th": "gonna, wanna, gotta: เสียงย่อที่วัยรุ่นพูดจริง",
+ "title_th": "gonna, wanna, gotta: เสียงย่อที่เนทีฟพูดจริง",
  "title_en": "Reductions: gonna, wanna, gotta, kinda, lemme",
- "goal_th": "ฟังและพูดรูปย่อแบบอเมริกันได้ และรู้ว่าใช้ในภาษาพูดเท่านั้น ไม่ใช้ในงานเขียน",
+ "goal_th": "ฟังรูปย่อแบบอเมริกันออก (สำคัญมากกับ TOEIC/IELTS Listening) พูดได้ตอนคุยกับเพื่อน และไม่เผลอเขียนในงานทางการ",
  "scenes": [
   {
    "k": "title",
    "big": "Gonna, Wanna, Gotta",
-   "sub": "สิ่งที่หนังสือเรียนไม่สอน แต่เนทีฟพูดทุกประโยค",
    "say": [
-    "สวัสดีครับ ถ้าเคยดูซีรีส์อเมริกันแล้วงงว่าทำไมเขาพูดไม่เหมือนในหนังสือ คำตอบคือเสียงย่อ หรือ reductions วันนี้เราจะฟังออก และพูดได้แบบวัยรุ่นอเมริกันครับ"
-   ]
+    "Ever watched an American series and thought, they're not speaking the English I learned? That's reductions.",
+    "Even TOEIC and IELTS listening speakers use them. If you can't hear them, you lose points."
+   ],
+   "th": [
+    "เคยดูซีรีส์อเมริกันแล้วคิดว่า นี่ไม่ใช่ภาษาอังกฤษที่เรียนมาไหม นั่นคือเสียงย่อ",
+    "ผู้พูดในข้อสอบฟัง TOEIC และ IELTS ก็ใช้ ถ้าฟังไม่ออกก็เสียคะแนน"
+   ],
+   "sub": "Reductions: gonna, wanna, gotta, kinda, lemme"
   },
   {
    "k": "formula",
-   "head": "คู่ที่ต้องรู้",
+   "head": "Know these",
    "rows": [
     [
      "going to",
@@ -28,12 +33,12 @@
      "→ wanna"
     ],
     [
-     "got to / have got to",
+     "have got to",
      "→ gotta"
     ],
     [
-     "kind of / sort of",
-     "→ kinda / sorta"
+     "kind of",
+     "→ kinda"
     ],
     [
      "let me / give me",
@@ -42,17 +47,24 @@
     [
      "don't know",
      "→ dunno"
+    ],
+    [
+     "did you / would you",
+     "→ didja / wouldja"
     ]
    ],
    "say": [
-    "นี่คือคู่ที่ใช้บ่อยที่สุด going to เป็น gonna want to เป็น wanna got to เป็น gotta",
-    "kind of เป็น kinda let me เป็น lemme give me เป็น gimme และ don't know เป็น dunno ครับ"
+    "Going to becomes gonna. Want to, wanna. Got to, gotta.",
+    "Kind of, kinda. Let me, lemme. Give me, gimme. And did you often sounds like didja."
+   ],
+   "th": [
+    "going to เป็น gonna, want to เป็น wanna, got to เป็น gotta",
+    "kind of เป็น kinda, let me เป็น lemme, give me เป็น gimme และ did you มักฟังเป็น didja"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟังแล้วพูดตาม",
-   "v": "liam",
+   "head": "Shadow these",
    "items": [
     [
      "I'm gonna grab some coffee.",
@@ -63,7 +75,7 @@
      "want to"
     ],
     [
-     "I gotta go, my mom's calling.",
+     "I gotta go. My mom's calling.",
      "have got to"
     ],
     [
@@ -79,38 +91,45 @@
      "give me a second"
     ],
     [
-     "I dunno, man.",
-     "don't know"
+     "Didja finish the report?",
+     "did you"
     ]
    ],
    "say": [
-    "ฟังเจ็ดประโยค แล้วพูดตามให้ลื่นเป็นคำเดียว อย่าแยกคำครับ"
+    "Say each one as a single word. Don't separate the pieces."
+   ],
+   "th": [
+    "พูดแต่ละอันเป็นก้อนเดียว อย่าแยกคำ"
    ]
   },
   {
    "k": "points",
-   "head": "ระวัง: gonna ใช้กับอนาคตเท่านั้น",
+   "head": "Grammar still matters",
    "items": [
-    "✓ I'm **gonna** study. (= going to + กริยา)",
-    "✗ I'm **gonna** the mall. → I'm **going to** the mall. (ไปสถานที่)",
-    "**wanna** ใช้แทน want to ได้ แต่ ~~He wanna~~ → He **wants to**"
+    "✓ I'm **gonna** study. (going to + verb)",
+    "✗ I'm gonna the mall → I'm **going to** the mall (place)",
+    "✗ He wanna → He **wants to**"
    ],
    "say": [
-    "ข้อระวังสำคัญ gonna ใช้ได้เฉพาะตอนพูดถึงอนาคตที่ตามด้วยกริยา ถ้าไปสถานที่ ต้องพูดเต็มว่า going to the mall",
-    "และ wanna ใช้กับ he she it ไม่ได้ ต้องพูดว่า he wants to ครับ"
+    "Gonna only replaces going to plus a verb. For a place, say going to the mall.",
+    "And wanna doesn't work with he or she. He wants to."
+   ],
+   "th": [
+    "gonna ใช้แทน going to ที่ตามด้วยกริยาเท่านั้น ถ้าไปสถานที่ พูดว่า going to the mall",
+    "และ wanna ใช้กับ he she ไม่ได้ ต้องเป็น he wants to"
    ]
   },
   {
    "k": "dialogue",
-   "head": "คุยแบบวัยรุ่น",
+   "head": "Two friends",
    "cast": [
     {
      "name": "Jake",
      "v": "liam"
     },
     {
-     "name": "Mia",
-     "v": "jess"
+     "name": "Ryan",
+     "v": "chris"
     }
    ],
    "turns": [
@@ -141,38 +160,49 @@
     ]
    ],
    "say": [
-    "ฟังบทสนทนาของเพื่อนสองคน นับดูว่าได้ยินเสียงย่อกี่คำ"
+    "Count the reductions. There are seven."
+   ],
+   "th": [
+    "นับเสียงย่อ มีเจ็ดคำ"
    ]
   },
   {
    "k": "fix",
-   "head": "อย่าเอาไปใช้ผิดที่",
+   "head": "Never in writing",
    "items": [
     [
      "Email: I'm gonna send the report.",
-     "Email: I**'m going to** send the report.",
-     "งานเขียน/ทางการใช้รูปเต็ม"
+     "I**'m going to** send the report.",
+     "อีเมลใช้รูปเต็ม"
     ],
     [
      "Essay: Students wanna learn.",
-     "Essay: Students **want to** learn.",
-     "IELTS Writing ห้ามใช้"
+     "Students **want to** learn.",
+     "IELTS Writing ห้าม"
     ],
     [
      "Interview: I gotta improve.",
-     "Interview: I **need to** improve.",
-     "สัมภาษณ์งานใช้รูปสุภาพ"
+     "I **need to** improve.",
+     "สัมภาษณ์ใช้รูปสุภาพ"
     ]
    ],
    "say": [
-    "สำคัญมาก รูปย่อเหล่านี้ใช้พูดกับเพื่อนเท่านั้น ห้ามเขียนในอีเมล เรียงความ หรือพูดตอนสัมภาษณ์งาน ใน IELTS Speaking ใช้ได้นิดหน่อย แต่ Writing ห้ามเด็ดขาดครับ"
+    "Hear them, use them with friends, but never write them in an email, an essay, or say them in a job interview."
+   ],
+   "th": [
+    "ฟังให้ออก ใช้กับเพื่อนได้ แต่ห้ามเขียนในอีเมลหรือเรียงความ และห้ามใช้ตอนสัมภาษณ์งาน"
    ]
   },
   {
    "k": "tip",
-   "text": "ดูซีรีส์อเมริกัน **เปิดซับอังกฤษ** แล้วจับตาว่าซับเขียน *going to* แต่หูได้ยิน *gonna* ตรงไหน",
+   "text": "Subtitle hunt: ดูซีรีส์อเมริกัน เปิดซับอังกฤษ ซับมักเขียนรูปเต็ม (*going to*) แต่หูได้ยินรูปย่อ (*gonna*) จับให้ได้ 10 ครั้งต่อตอน",
    "say": [
-    "การบ้าน ดูซีรีส์อเมริกันแบบเปิดซับภาษาอังกฤษ ซับมักเขียนรูปเต็ม แต่หูจะได้ยินรูปย่อ ลองจับให้ได้สิบที่ต่อตอนครับ"
+    "Your homework. Watch an American series with English subtitles. The subtitles say going to, but your ears hear gonna.",
+    "Catch ten of them per episode. Your listening score will thank you."
+   ],
+   "th": [
+    "การบ้าน ดูซีรีส์อเมริกันเปิดซับอังกฤษ ซับเขียน going to แต่หูได้ยิน gonna",
+    "จับให้ได้สิบครั้งต่อตอน คะแนนการฟังจะขอบคุณคุณ"
    ]
   }
  ],
@@ -208,7 +238,7 @@
     "I left."
    ],
    "a": 1,
-   "why": "gotta = have got to = ต้อง"
+   "why": "gotta = have to"
   },
   {
    "q": "Which is correct?",
@@ -219,7 +249,7 @@
     "I gotta the gym."
    ],
    "a": 2,
-   "why": "ไปสถานที่ใช้รูปเต็ม"
+   "why": "สถานที่ใช้รูปเต็ม"
   },
   {
    "q": "Which is correct?",
@@ -230,7 +260,7 @@
     "She wants to go."
    ],
    "a": 3,
-   "why": "he/she ใช้ wants to"
+   "why": "she wants to"
   },
   {
    "q": "\"Lemme\" means:",
@@ -241,7 +271,7 @@
     "love me"
    ],
    "a": 0,
-   "why": "lemme = let me"
+   "why": "let me"
   },
   {
    "q": "Where should you NOT use \"gonna\"?",
@@ -255,15 +285,15 @@
    "why": "งานเขียนทางการ"
   },
   {
-   "q": "\"It's kinda expensive.\" means it's ___ expensive.",
+   "q": "\"Didja\" in fast speech means:",
    "o": [
-    "very",
-    "not",
-    "a bit",
-    "too"
+    "didn't you",
+    "do you",
+    "did you",
+    "would you"
    ],
    "a": 2,
-   "why": "kinda = ค่อนข้าง/นิดหน่อย"
+   "why": "did you"
   }
  ]
 }

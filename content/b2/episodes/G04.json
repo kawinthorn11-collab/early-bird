@@ -1,77 +1,64 @@
 {
  "id": "G04",
- "week": 5,
+ "week": 2,
  "level": "A2",
  "track": "grammar",
  "title_th": "พูดถึงอนาคต: will, be going to, กำลังจะ",
  "title_en": "Future forms: will, going to, present continuous",
- "goal_th": "เลือก will, be going to หรือ present continuous ให้ตรงกับการตัดสินใจทันที แผนที่คิดไว้ หรือนัดที่ตกลงแล้ว",
+ "goal_th": "เลือก will / be going to / present continuous ให้ตรงกับการตัดสินใจทันที แผน หรือนัดที่ตกลงแล้ว รู้กฎ if/when + present และใช้ในอีเมลนัดหมายแบบ TOEIC",
  "scenes": [
   {
    "k": "title",
-   "big": "Talking about the Future",
-   "sub": "will · going to · กำลังจะ",
+   "big": "Talking About Tomorrow",
    "say": [
-    "สวัสดีค่ะ ภาษาไทยใช้คำว่าจะคำเดียวกับทุกอนาคต แต่ภาษาอังกฤษมีสามแบบหลัก วันนี้จะแยกให้เห็นชัด ๆ ว่าแบบไหนใช้ตอนไหนค่ะ"
-   ]
+    "Thai has one word for the future: จะ. English has three main forms, and each one sends a different message.",
+    "Choose the wrong one and you sound unplanned, or too certain. Let's master all three."
+   ],
+   "th": [
+    "ภาษาไทยมีคำเดียวสำหรับอนาคตคือ จะ แต่ภาษาอังกฤษมีสามแบบหลัก แต่ละแบบสื่อคนละอย่าง",
+    "เลือกผิดจะฟังเหมือนไม่ได้วางแผน หรือมั่นใจเกินไป มาเก่งให้ครบทั้งสามแบบ"
+   ],
+   "sub": "Future forms: will, going to, present continuous"
   },
   {
    "k": "formula",
-   "head": "สามสูตร",
+   "head": "Three forms",
    "rows": [
     [
-     "will",
-     "S + will + V1"
+     "will + V1",
+     "decide now / promise / offer / opinion"
     ],
     [
-     "going to",
-     "S + am/is/are + going to + V1"
+     "am/is/are going to + V1",
+     "plan already made / evidence"
     ],
     [
-     "นัดแล้ว",
-     "S + am/is/are + V-ing + เวลา"
+     "am/is/are + V-ing",
+     "fixed arrangement with a time"
     ]
    ],
    "say": [
-    "will ตามด้วยกริยาช่องหนึ่ง",
-    "be going to ต้องมี is am are และตามด้วยกริยาช่องหนึ่ง",
-    "แบบที่สามคือ present continuous ใช้กับนัดหมายที่ตกลงแล้ว มีเวลาชัด"
-   ]
-  },
-  {
-   "k": "compare",
-   "head": "will vs going to",
-   "a": {
-    "title": "will",
-    "items": [
-     "ตัดสินใจ **ตอนพูด**: I'll get it!",
-     "สัญญา/เสนอ: I'll help you.",
-     "เดาจากความคิด: I think it will rain."
-    ]
-   },
-   "b": {
-    "title": "going to",
-    "items": [
-     "**แผน** ที่คิดไว้ก่อน: I'm going to study abroad.",
-     "เดาจาก **หลักฐาน**: Look at the clouds. It's going to rain."
-    ]
-   },
-   "say": [
-    "will ใช้ตอนตัดสินใจทันที ตอนพูด หรือสัญญาและเสนอความช่วยเหลือ",
-    "going to ใช้กับแผนที่คิดไว้แล้ว หรือเดาจากสิ่งที่เห็นตรงหน้า เช่นเมฆดำจะฝนตกแน่ ๆ"
+    "Will is for decisions you make right now, promises, offers, and opinions.",
+    "Going to is for plans you already made, or predictions you can see coming.",
+    "And present continuous is for arrangements, things in your calendar with a time."
+   ],
+   "th": [
+    "will ใช้กับการตัดสินใจตอนพูด สัญญา ข้อเสนอ และความเห็น",
+    "going to ใช้กับแผนที่คิดไว้แล้ว หรือเดาจากสิ่งที่เห็น",
+    "present continuous ใช้กับนัดหมาย สิ่งที่อยู่ในปฏิทินและมีเวลาชัด"
    ]
   },
   {
    "k": "dialogue",
-   "head": "ฟังความต่าง",
+   "head": "Hear all three",
    "cast": [
     {
-     "name": "Mai",
-     "v": "jess"
+     "name": "Jake",
+     "v": "liam"
     },
     {
      "name": "Tom",
-     "v": "will"
+     "v": "chris"
     }
    ],
    "turns": [
@@ -92,42 +79,30 @@
     ],
     [
      1,
-     "I'm meeting my cousin on Saturday. We're going to visit a museum.",
-     "นัดลูกพี่ลูกน้องวันเสาร์ จะไปพิพิธภัณฑ์กัน"
+     "I'm meeting my cousin on Saturday. We're going to visit the new art museum.",
+     "นัดลูกพี่ลูกน้องวันเสาร์ จะไปพิพิธภัณฑ์ใหม่"
     ],
     [
      0,
-     "Nice. I think you'll enjoy it.",
-     "ดีจัง คิดว่าคุณต้องชอบ"
+     "Nice. I think you'll love it.",
+     "ดีเลย คิดว่าต้องชอบแน่"
     ]
    ],
    "say": [
-    "ฟังบทสนทนาสั้น ๆ แล้วลองเดาว่าแต่ละประโยคเป็นแบบไหน"
-   ]
-  },
-  {
-   "k": "points",
-   "head": "เฉลยบทสนทนา",
-   "items": [
-    "**I'll fix it.** ตัดสินใจทันทีตอนเห็นปัญหา",
-    "**I'm meeting** my cousin. นัดตกลงแล้ว มีวันชัด",
-    "**We're going to visit** แผนที่คิดไว้",
-    "**you'll enjoy it** เดาจากความคิดเห็น"
+    "Four future forms in one short chat. I'll fix it is a decision now. I'm meeting is an arrangement. Going to visit is a plan. You'll love it is an opinion."
    ],
-   "say": [
-    "I'll fix it คือตัดสินใจทันที",
-    "I'm meeting my cousin on Saturday คือนัดที่ตกลงแล้ว",
-    "We're going to visit คือแผน และ you'll enjoy it คือความเห็นเรื่องอนาคตค่ะ"
+   "th": [
+    "อนาคตสี่แบบในบทสั้น ๆ I'll fix it คือตัดสินใจตอนนั้น I'm meeting คือนัด going to visit คือแผน you'll love it คือความเห็น"
    ]
   },
   {
    "k": "fix",
-   "head": "พลาดบ่อย",
+   "head": "Traps",
    "items": [
     [
      "I will to go home.",
      "I **will go** home.",
-     "หลัง will ไม่มี to"
+     "ไม่มี to หลัง will"
     ],
     [
      "I going to study.",
@@ -135,82 +110,102 @@
      "ห้ามลืม am"
     ],
     [
-     "Tomorrow I go to the dentist at 3.",
-     "Tomorrow I**'m going** to the dentist at 3.",
-     "นัดแล้วใช้ continuous"
+     "If it will rain, we'll stay home.",
+     "If it **rains**, we'll stay home.",
+     "หลัง if/when ใช้ present"
     ],
     [
-     "If it will rain, we stay home.",
-     "If it **rains**, we**'ll stay** home.",
-     "หลัง if ไม่ใช้ will"
-    ]
-   ],
-   "say": [
-    "ข้อพลาดที่เจอเยอะคือใส่ to หลัง will หรือลืม am is are หน้า going to",
-    "อีกข้อสำคัญ หลังคำว่า if และ when ที่พูดถึงอนาคต ใช้ present simple ไม่ใช้ will ค่ะ"
-   ]
-  },
-  {
-   "k": "examples",
-   "head": "พูดตาม",
-   "v": "kind",
-   "items": [
-    [
-     "I'm going to take the TOEIC test next year.",
-     "แผนของเรา"
-    ],
-    [
-     "It's late. I'll call you tomorrow.",
-     "ตัดสินใจตอนพูด"
-    ],
-    [
-     "We're having a meeting at ten.",
-     "นัดตกลงแล้ว"
-    ],
-    [
-     "When I finish university, I'll work abroad.",
+     "When I will finish, I'll call you.",
+     "When I **finish**, I'll call you.",
      "when + present"
     ]
    ],
    "say": [
-    "ฟังและพูดตามสี่ประโยคนี้ ประโยคแรกเป็นแผนของเราจริง ๆ ด้วยนะคะ"
+    "The trap the TOEIC tests most: after if and when, we use present simple, even for the future.",
+    "If it rains, not if it will rain. When I finish, not when I will finish."
+   ],
+   "th": [
+    "กับดักที่ TOEIC ออกบ่อยที่สุด หลัง if กับ when ใช้ present simple แม้จะพูดถึงอนาคต",
+    "If it rains ไม่ใช่ if it will rain และ When I finish ไม่ใช่ when I will finish"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Business emails (TOEIC Part 6–7)",
+   "items": [
+    [
+     "I**'m meeting** the client at 10 a.m. on Thursday.",
+     "นัดแล้ว"
+    ],
+    [
+     "We**'re going to** launch the new app in March.",
+     "แผนบริษัท"
+    ],
+    [
+     "I**'ll send** you the file right away.",
+     "ตัดสินใจ/เสนอทันที"
+    ],
+    [
+     "Once the payment **arrives**, we will ship your order.",
+     "once + present"
+    ],
+    [
+     "The shuttle **leaves** at 7:30 tomorrow.",
+     "ตารางเวลา → present simple"
+    ]
+   ],
+   "say": [
+    "These are real business email patterns. You'll see them in TOEIC Part Six and Seven."
+   ],
+   "th": [
+    "นี่คือรูปแบบอีเมลธุรกิจจริง จะเจอใน TOEIC Part 6 และ 7"
    ]
   },
   {
    "k": "exam",
-   "q": "A: \"I don't have a pen.\" B: \"No problem. I ___ you mine.\"",
+   "head": "TOEIC Part 5",
+   "q": "When the new system ___ installed, all employees will receive training.",
    "o": [
-    "am going to lend",
-    "will lend",
-    "lend",
-    "am lending"
+    "will be",
+    "is",
+    "was",
+    "will have"
    ],
    "a": 1,
-   "why": "ตัดสินใจทันทีตอนได้ยินปัญหา → will",
+   "why": "When + present (passive) → is installed",
    "say": [
-    "ลองข้อนี้ เพื่อนบอกว่าไม่มีปากกา เราเสนอให้ยืมตอนนั้นเลย",
-    "จึงเป็นการตัดสินใจทันที ตอบ will lend ค่ะ"
+    "When, plus the future. Remember the rule. Present tense after when.",
+    "The system is installed, passive. Answer: is."
+   ],
+   "th": [
+    "when กับอนาคต จำกฎไว้ หลัง when ใช้ present",
+    "ระบบถูกติดตั้ง เป็น passive ตอบ is"
    ]
   },
   {
    "k": "tip",
-   "text": "ถาม 3 ข้อ: **ตัดสินใจตอนนี้?** → will · **คิดไว้แล้ว?** → going to · **นัดแล้วมีเวลา?** → -ing",
+   "text": "Memory hook: **will = ฟ้าแลบ ⚡ (ตัดสินใจทันที)** · **going to = แผนที่ 🗺️ (คิดไว้แล้ว)** · **-ing = ปฏิทิน 📅 (นัดแล้ว)**",
    "say": [
-    "สรุปคำถามสามข้อ ตัดสินใจตอนนี้ใช้ will คิดไว้แล้วใช้ going to นัดแล้วมีเวลาใช้ ing ค่ะ"
+    "Three pictures. Will is lightning, a sudden decision. Going to is a map, a plan. The i n g form is a calendar, an appointment.",
+    "Lightning, map, calendar. Close your eyes and see all three."
+   ],
+   "th": [
+    "สามภาพ will คือฟ้าแลบ ตัดสินใจทันที going to คือแผนที่ คือแผน ส่วน ing คือปฏิทิน คือนัดหมาย",
+    "ฟ้าแลบ แผนที่ ปฏิทิน หลับตานึกภาพทั้งสาม"
    ]
   }
  ],
  "quiz": [
   {
-   "q": "Look at that car! It ___ hit the tree!",
+   "q": "Look at those dark clouds! It ___ rain.",
    "o": [
     "will",
-    "is going to",
+    "is raining to",
     "goes to",
-    "is hitting to"
+    "is going to"
    ],
-   "a": 1,
-   "why": "เห็นหลักฐานตรงหน้า → going to"
+   "a": 3,
+   "why": "หลักฐาน → going to"
   },
   {
    "q": "A: \"It's cold in here.\" B: \"I ___ close the window.\"",
@@ -221,51 +216,106 @@
     "close"
    ],
    "a": 0,
-   "why": "ตัดสินใจทันที → I'll"
+   "why": "ตัดสินใจทันที"
   },
   {
    "q": "I ___ my dentist at 4 p.m. tomorrow. It's booked.",
    "o": [
     "will see",
-    "see",
     "am seeing",
+    "see",
     "saw"
    ],
-   "a": 2,
-   "why": "นัดตกลงแล้วมีเวลา → present continuous"
+   "a": 1,
+   "why": "นัดแล้ว"
   },
   {
-   "q": "She ___ to study in Japan next year. She's saving money now.",
-   "o": [
-    "will",
-    "goes",
-    "go",
-    "is going"
-   ],
-   "a": 3,
-   "why": "แผนที่คิดไว้แล้ว → is going (to study)"
-  },
-  {
-   "q": "If it ___ tomorrow, the trip will be cancelled.",
+   "q": "If it ___ tomorrow, the event will move indoors.",
    "o": [
     "will rain",
-    "rains",
     "is going to rain",
+    "rains",
     "rained"
    ],
+   "a": 2,
+   "why": "if + present"
+  },
+  {
+   "q": "I promise I ___ tell anyone.",
+   "o": [
+    "not will",
+    "am not going",
+    "don't",
+    "won't"
+   ],
+   "a": 3,
+   "why": "สัญญา → won't"
+  },
+  {
+   "q": "When I ___ home, I'll text you.",
+   "o": [
+    "get",
+    "will get",
+    "am going to get",
+    "got"
+   ],
+   "a": 0,
+   "why": "when + present"
+  },
+  {
+   "q": "What ___ you doing this evening?",
+   "o": [
+    "will",
+    "are",
+    "do",
+    "is"
+   ],
    "a": 1,
-   "why": "หลัง if (อนาคต) ใช้ present simple"
+   "why": "ถามนัด"
+  },
+  {
+   "q": "The company ___ open a new branch in Chiang Mai next year. The plan is approved.",
+   "o": [
+    "opens to",
+    "will to",
+    "is going to",
+    "going"
+   ],
+   "a": 2,
+   "why": "แผน → is going to"
+  },
+  {
+   "q": "The train ___ at 6:15 tomorrow morning.",
+   "o": [
+    "leaving",
+    "will leaving",
+    "is leave",
+    "leaves"
+   ],
+   "a": 3,
+   "why": "ตารางเวลา → present simple"
+  },
+  {
+   "q": "Once we ___ your payment, we will ship the order.",
+   "o": [
+    "receive",
+    "will receive",
+    "received",
+    "are receiving to"
+   ],
+   "a": 0,
+   "why": "once + present"
   },
   {
    "q": "I think the test ___ easy.",
    "o": [
     "is being",
-    "be",
+    "will be",
     "is going",
-    "will be"
+    "be"
    ],
-   "a": 3,
-   "why": "I think + ความเห็นเรื่องอนาคต → will be"
+   "a": 1,
+   "why": "ความเห็น → will"
   },
   {
    "q": "\"We ___ going to buy a new car.\"",
@@ -276,57 +326,7 @@
     "be"
    ],
    "a": 2,
-   "why": "we + are going to"
-  },
-  {
-   "q": "I promise I ___ tell anyone.",
-   "o": [
-    "won't",
-    "am not going",
-    "don't",
-    "not will"
-   ],
-   "a": 0,
-   "why": "สัญญา → will not = won't"
-  },
-  {
-   "q": "When I ___ home, I'll text you.",
-   "o": [
-    "will get",
-    "get",
-    "am going to get",
-    "got"
-   ],
-   "a": 1,
-   "why": "หลัง when (อนาคต) ใช้ present simple"
-  },
-  {
-   "q": "What ___ you doing this evening?",
-   "o": [
-    "will",
-    "do",
-    "are",
-    "is"
-   ],
-   "a": 2,
-   "why": "ถามแผน/นัด: What are you doing this evening?"
-  }
- ],
- "notes": [
-  {
-   "h": "คำบอกเวลาอนาคต",
-   "items": [
-    "tomorrow, tonight, next week/month/year",
-    "in two days, in 2028, soon, later",
-    "this weekend, on Friday, at 6 p.m."
-   ]
-  },
-  {
-   "h": "รูปย่อ",
-   "items": [
-    "I will → I'll, will not → won't",
-    "I am going to → I'm going to (พูดเร็ว: I'm gonna)"
-   ]
+   "why": "we are going to"
   }
  ]
 }

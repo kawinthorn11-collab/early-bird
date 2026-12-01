@@ -1,49 +1,338 @@
 {
-  "id": "G03", "week": 4, "level": "A2", "track": "grammar",
-  "title_th": "นับได้ นับไม่ได้ และคำบอกจำนวน",
-  "title_en": "Countable & uncountable: some, any, much, many",
-  "goal_th": "แยกคำนามนับได้กับนับไม่ได้ และเลือก some any much many a lot of a few a little ได้ถูก",
-  "scenes": [
-    { "k": "title", "big": "Count or Not?", "sub": "นับได้ นับไม่ได้ และคำบอกจำนวน",
-      "say": ["สวัสดีค่ะ วันนี้เป็นเรื่องที่โผล่ในข้อสอบ TOEIC บ่อยมาก คือคำนามนับได้ นับไม่ได้ และคำบอกจำนวนอย่าง much many some any ค่ะ"] },
-    { "k": "compare", "head": "สองกลุ่มหลัก",
-      "a": { "title": "นับได้", "items": ["a book → two books", "a student → students", "an idea → ideas", "a job → jobs"] },
-      "b": { "title": "นับไม่ได้", "items": ["water, rice, money", "information, advice", "homework, furniture", "work, news, traffic"] },
-      "say": ["คำนามนับได้ใส่ a หรือ an ได้ และเติม s เป็นพหูพจน์ได้", "คำนามนับไม่ได้ไม่ใส่ a และไม่เติม s เช่น water money", "ที่หลอกคนไทยมากคือ information advice homework furniture เพราะภาษาไทยนับได้ แต่ภาษาอังกฤษนับไม่ได้ค่ะ"] },
-    { "k": "formula", "head": "อยากนับคำนามนับไม่ได้",
-      "rows": [["ชิ้น", "a piece of + advice/information"], ["ถ้วย/แก้ว", "a cup of + coffee / a glass of + water"], ["ขวด/ถุง", "a bottle of + water / a bag of + rice"]],
-      "say": ["ถ้าอยากนับคำนามนับไม่ได้ ให้ใช้หน่วยนำหน้า", "เช่น a piece of advice คำแนะนำหนึ่งข้อ หรือ two cups of coffee กาแฟสองถ้วยค่ะ"] },
-    { "k": "points", "head": "some vs any",
-      "items": ["**some** ประโยคบอกเล่า: I have some money.", "**any** ปฏิเสธและคำถาม: Do you have any questions?", "**some** ในคำขอหรือข้อเสนอ: Would you like some tea?"],
-      "say": ["some ใช้ในประโยคบอกเล่า", "any ใช้ในประโยคปฏิเสธและคำถาม", "แต่ถ้าเป็นการเสนอหรือขอ อย่าง would you like หรือ can I have ใช้ some ได้ค่ะ"] },
-    { "k": "compare", "head": "many vs much",
-      "a": { "title": "นับได้", "items": ["many students", "a few friends (มีบ้าง)", "few friends (แทบไม่มี)", "How many…?"] },
-      "b": { "title": "นับไม่ได้", "items": ["much time", "a little money (มีบ้าง)", "little money (แทบไม่มี)", "How much…?"] },
-      "say": ["many และ a few ไปกับนามนับได้ much และ a little ไปกับนามนับไม่ได้", "ระวัง a few กับ few ความหมายต่างกัน มี a คือมีบ้าง ไม่มี a คือแทบไม่มีเลย ข้อสอบชอบออกค่ะ"] },
-    { "k": "examples", "head": "ฟังแล้วพูดตาม", "v": "reader",
-      "items": [["How **much** homework do you have?", "homework นับไม่ได้ → much"], ["There are **a lot of** people here.", "a lot of ใช้ได้ทั้งสองแบบ"], ["Can I give you **a piece of** advice?", "นับ advice ด้วย a piece of"], ["I have **a few** friends in Phuket.", "มีเพื่อนอยู่บ้าง"], ["We don't have **much** time.", "much ใช้มากในประโยคปฏิเสธ"]],
-      "say": ["ฟังตัวอย่างห้าประโยค แล้วพูดตามให้ติดปากนะคะ"] },
-    { "k": "fix", "head": "ที่พลาดกันบ่อย",
-      "items": [["Can you give me some informations?", "Can you give me some **information**?", "information ไม่เติม s"], ["I have many homeworks.", "I have **a lot of homework**.", "homework นับไม่ได้"], ["How many money do you need?", "How **much** money do you need?", "money นับไม่ได้"], ["She gave me an advice.", "She gave me **some advice**.", "advice ไม่ใส่ an"]],
-      "say": ["มาดูที่ผิดกันบ่อย informations homeworks advices ไม่มีจริงในภาษาอังกฤษ", "และ money ต้องถามด้วย how much ไม่ใช่ how many ค่ะ"] },
-    { "k": "exam", "q": "We need ___ more information before we decide.", "o": ["a few", "many", "a little", "several"], "a": 2, "why": "information นับไม่ได้ → a little (a few, many, several ใช้กับนับได้)",
-      "say": ["ข้อสอบสไตล์ TOEIC ดูคำนามหลังช่องว่างก่อน information นับได้หรือไม่ได้", "นับไม่ได้ จึงตอบ a little เพราะอีกสามตัวเลือกใช้กับนามนับได้ทั้งหมดค่ะ"] },
-    { "k": "tip", "text": "เจอโจทย์คำบอกจำนวน: **ดูคำนามข้างหลังก่อน** ว่านับได้ไหม แล้วค่อยเลือก",
-      "say": ["เคล็ดลับคือดูคำนามข้างหลังก่อนเสมอ แล้วค่อยเลือกคำบอกจำนวน ข้อสอบจะง่ายขึ้นทันทีค่ะ"] }
-  ],
-  "quiz": [
-    { "q": "There isn't ___ milk in the fridge.", "o": ["many", "any", "a few", "some"], "a": 1, "why": "ปฏิเสธ + นามนับไม่ได้ → any" },
-    { "q": "How ___ students are in your class?", "o": ["much", "little", "many", "lot"], "a": 2, "why": "students นับได้ → How many" },
-    { "q": "She gave me some useful ___.", "o": ["advices", "an advice", "advice", "advises"], "a": 2, "why": "advice นับไม่ได้ ไม่เติม s" },
-    { "q": "I have ___ friends here, so I'm not lonely.", "o": ["a few", "few", "a little", "little"], "a": 0, "why": "friends นับได้ + มีอยู่บ้าง (ไม่เหงา) → a few" },
-    { "q": "Would you like ___ coffee?", "o": ["any", "many", "a", "some"], "a": 3, "why": "ข้อเสนอ Would you like … → some" },
-    { "q": "We have very ___ time, so let's hurry.", "o": ["little", "few", "many", "a few"], "a": 0, "why": "time นับไม่ได้ + แทบไม่มี → little" },
-    { "q": "There ___ a lot of traffic this morning.", "o": ["were", "are", "was", "have"], "a": 2, "why": "traffic นับไม่ได้ → เอกพจน์ was" },
-    { "q": "Can I have two ___ water, please?", "o": ["glasses of", "glass", "waters", "pieces"], "a": 0, "why": "นับ water ด้วย glasses of" },
-    { "q": "How much ___ do you need for the trip?", "o": ["dollars", "coins", "money", "bills"], "a": 2, "why": "How much ต้องตามด้วยนามนับไม่ได้ → money" },
-    { "q": "The room has new ___.", "o": ["furniture", "furnitures", "a furniture", "furnitures pieces"], "a": 0, "why": "furniture นับไม่ได้ ไม่เติม s" }
-  ],
-  "notes": [
-    { "h": "นับไม่ได้ที่หลอกคนไทย", "items": ["information, advice, news, homework, work (งาน)", "furniture, equipment, luggage, baggage", "money, traffic, research, knowledge, feedback"] }
-  ]
+ "id": "G03",
+ "week": 2,
+ "level": "A2",
+ "track": "grammar",
+ "title_th": "นับได้ นับไม่ได้ และคำบอกจำนวน",
+ "title_en": "Countable & uncountable: some, any, much, many",
+ "goal_th": "แยกนามนับได้/ไม่ได้ (รวมคำที่หลอกคนไทย เช่น information, advice, equipment) เลือก some/any/much/many/a few/a little ถูก และทำข้อ TOEIC Part 5 แนวนี้ได้ใน 10 วินาที",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Count or Not?",
+   "say": [
+    "Can you count information? In Thai, yes. In English, no. And that difference costs Thai test takers easy points.",
+    "Let's fix it for good."
+   ],
+   "th": [
+    "information นับได้ไหม ในภาษาไทยได้ แต่ในภาษาอังกฤษไม่ได้ ความต่างนี้ทำให้คนไทยเสียคะแนนง่าย ๆ",
+    "มาแก้ให้จบกันไปเลย"
+   ],
+   "sub": "Countable & uncountable: some, any, much, many"
+  },
+  {
+   "k": "compare",
+   "head": "Two kinds of nouns",
+   "a": {
+    "title": "Countable",
+    "items": [
+     "a book → two books",
+     "an idea → ideas",
+     "a job → jobs",
+     "a suggestion → suggestions"
+    ]
+   },
+   "b": {
+    "title": "Uncountable",
+    "items": [
+     "information, advice, news",
+     "equipment, furniture, luggage",
+     "homework, research, feedback",
+     "money, traffic, work"
+    ]
+   },
+   "say": [
+    "Countable nouns take a or an, and they have a plural.",
+    "Uncountable nouns have no a and no s. And the dangerous ones for Thai speakers are information, advice, equipment, research, and feedback.",
+    "They are always singular. The information is useful. Never informations."
+   ],
+   "th": [
+    "นามนับได้ใส่ a หรือ an ได้ และมีรูปพหูพจน์",
+    "นามนับไม่ได้ไม่มี a ไม่มี s และตัวอันตรายสำหรับคนไทยคือ information, advice, equipment, research, feedback",
+    "เป็นเอกพจน์เสมอ The information is useful ห้ามใช้ informations"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Quantity words",
+   "rows": [
+    [
+     "countable",
+     "many / a few / few / several + plural"
+    ],
+    [
+     "uncountable",
+     "much / a little / little + noun"
+    ],
+    [
+     "both",
+     "some / any / a lot of / plenty of"
+    ],
+    [
+     "count an uncountable",
+     "a piece of advice / an item of equipment"
+    ]
+   ],
+   "say": [
+    "Many, a few, and several go with countable nouns. Much and a little go with uncountable nouns.",
+    "Some, any, and a lot of work with both.",
+    "To count an uncountable noun, use a unit. A piece of advice. Two items of equipment."
+   ],
+   "th": [
+    "many, a few, several ใช้กับนามนับได้ ส่วน much กับ a little ใช้กับนามนับไม่ได้",
+    "some, any, a lot of ใช้ได้ทั้งสองแบบ",
+    "ถ้าจะนับนามนับไม่ได้ ใช้หน่วย a piece of advice, two items of equipment"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "a few vs few — opposite feelings",
+   "a": {
+    "title": "a few / a little = some (positive)",
+    "items": [
+     "I have **a few** friends here. 🙂",
+     "We have **a little** time. Let's grab coffee."
+    ]
+   },
+   "b": {
+    "title": "few / little = almost none (negative)",
+    "items": [
+     "**Few** people came. 😟",
+     "There's **little** hope now."
+    ]
+   },
+   "say": [
+    "Here's the trap the TOEIC loves. A few means some. It's positive. Few, without a, means almost none. It's negative.",
+    "One tiny word, completely different meaning."
+   ],
+   "th": [
+    "กับดักที่ TOEIC ชอบ a few แปลว่ามีอยู่บ้าง ความหมายบวก ส่วน few ไม่มี a แปลว่าแทบไม่มี ความหมายลบ",
+    "คำเล็กคำเดียว ความหมายต่างกันสิ้นเชิง"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Say it right",
+   "items": [
+    [
+     "Could you give me some **information** about the course?",
+     "information ไม่เติม s"
+    ],
+    [
+     "She gave me **a great piece of advice**.",
+     "นับด้วย a piece of"
+    ],
+    [
+     "How **much** luggage are you bringing?",
+     "luggage นับไม่ได้"
+    ],
+    [
+     "We received **several** complaints this week.",
+     "several + นามพหูพจน์"
+    ],
+    [
+     "There's **too much** traffic on Sukhumvit today.",
+     "traffic นับไม่ได้"
+    ],
+    [
+     "Only **a few** seats are left, so book now.",
+     "มีอยู่บ้าง"
+    ]
+   ],
+   "say": [
+    "Repeat after me, and notice that the uncountable nouns never get an s."
+   ],
+   "th": [
+    "พูดตาม แล้วสังเกตว่านามนับไม่ได้ไม่มี s เลย"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "TOEIC Part 5",
+   "q": "All new staff must collect their safety ___ from the front desk.",
+   "o": [
+    "equipments",
+    "equipment",
+    "an equipment",
+    "equipping"
+   ],
+   "a": 1,
+   "why": "equipment นับไม่ได้ ไม่มี s",
+   "say": [
+    "Look at the options. Three of them try to make equipment countable.",
+    "Equipment is uncountable. The answer is just: equipment."
+   ],
+   "th": [
+    "ดูตัวเลือก สามตัวพยายามทำให้ equipment นับได้",
+    "equipment นับไม่ได้ ตอบแค่ equipment"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "TOEIC Part 5",
+   "q": "Very ___ applicants met all the requirements, so the deadline was extended.",
+   "o": [
+    "little",
+    "few",
+    "a little",
+    "much"
+   ],
+   "a": 1,
+   "why": "applicants นับได้ + ความหมายลบ (เลยต้องขยายเวลา) → few",
+   "say": [
+    "Applicants is countable, so little and much are out.",
+    "The deadline was extended, which is bad news. Negative meaning. So: few."
+   ],
+   "th": [
+    "applicants นับได้ little กับ much ตัดทิ้ง",
+    "ต้องขยายเวลา แปลว่าข่าวไม่ดี ความหมายลบ จึงตอบ few"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Memory hook: นึกภาพ **กองข้อมูล (information) เป็นน้ำในเหยือก** เทได้ แต่นับเป็นชิ้นไม่ได้ เช่นเดียวกับ advice, equipment, furniture: ของที่ 'เป็นกอง' นับไม่ได้",
+   "say": [
+    "Memory hook. Picture information as water in a jug. You can pour it, but you can't count it.",
+    "Advice, equipment, furniture, luggage. Anything that feels like a pile is uncountable."
+   ],
+   "th": [
+    "ภาพจำ นึกถึง information เป็นน้ำในเหยือก เทได้แต่นับไม่ได้",
+    "advice, equipment, furniture, luggage อะไรที่รู้สึกเป็นกอง ๆ นับไม่ได้"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "There isn't ___ milk in the fridge.",
+   "o": [
+    "many",
+    "some",
+    "a few",
+    "any"
+   ],
+   "a": 3,
+   "why": "ปฏิเสธ + นับไม่ได้ → any"
+  },
+  {
+   "q": "How ___ students are in your class?",
+   "o": [
+    "many",
+    "little",
+    "much",
+    "lot"
+   ],
+   "a": 0,
+   "why": "นับได้ → many"
+  },
+  {
+   "q": "She gave me some useful ___.",
+   "o": [
+    "advices",
+    "advice",
+    "an advice",
+    "advises"
+   ],
+   "a": 1,
+   "why": "advice นับไม่ได้"
+  },
+  {
+   "q": "I have ___ friends here, so I'm not lonely.",
+   "o": [
+    "a little",
+    "few",
+    "a few",
+    "little"
+   ],
+   "a": 2,
+   "why": "มีอยู่บ้าง (บวก)"
+  },
+  {
+   "q": "We received ___ feedback from customers.",
+   "o": [
+    "many",
+    "several",
+    "a few",
+    "a lot of"
+   ],
+   "a": 3,
+   "why": "feedback นับไม่ได้ → a lot of"
+  },
+  {
+   "q": "We have very ___ time, so let's hurry.",
+   "o": [
+    "little",
+    "few",
+    "many",
+    "a few"
+   ],
+   "a": 0,
+   "why": "นับไม่ได้ + แทบไม่มี"
+  },
+  {
+   "q": "There ___ a lot of traffic this morning.",
+   "o": [
+    "were",
+    "was",
+    "are",
+    "have"
+   ],
+   "a": 1,
+   "why": "traffic เอกพจน์ → was"
+  },
+  {
+   "q": "The research ___ published last month.",
+   "o": [
+    "were",
+    "are",
+    "was",
+    "have been"
+   ],
+   "a": 2,
+   "why": "research นับไม่ได้ → was"
+  },
+  {
+   "q": "How much ___ do you need for the trip?",
+   "o": [
+    "dollars",
+    "coins",
+    "bills",
+    "money"
+   ],
+   "a": 3,
+   "why": "How much + นับไม่ได้"
+  },
+  {
+   "q": "Please check your ___ before boarding.",
+   "o": [
+    "luggage",
+    "luggages",
+    "a luggage",
+    "luggage pieces is"
+   ],
+   "a": 0,
+   "why": "luggage นับไม่ได้"
+  },
+  {
+   "q": "The manager offered ___ suggestions for improving sales.",
+   "o": [
+    "much",
+    "several",
+    "a little",
+    "little"
+   ],
+   "a": 1,
+   "why": "suggestions นับได้ → several"
+  },
+  {
+   "q": "The new ___ arrived yesterday, including desks and chairs.",
+   "o": [
+    "furnitures",
+    "a furniture",
+    "furniture",
+    "furniture's"
+   ],
+   "a": 2,
+   "why": "furniture นับไม่ได้"
+  }
+ ]
 }

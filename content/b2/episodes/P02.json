@@ -1,139 +1,168 @@
 {
  "id": "P02",
- "week": 4,
+ "week": 2,
  "level": "A2",
  "track": "sound",
  "title_th": "เน้นพยางค์ให้ถูก แล้วคนจะเข้าใจทันที",
  "title_en": "Word stress: PREsent or preSENT?",
- "goal_th": "เน้นพยางค์ของคำที่ใช้บ่อยได้ถูก รู้หลักคำนามสองพยางค์ กริยาสองพยางค์ และคำนามผสม",
+ "goal_th": "เน้นพยางค์คำที่ใช้บ่อยได้ถูก ใช้กฎนาม/กริยาสองพยางค์ หางคำ -tion -ic -ity -ology และคำนามผสม เพื่อให้ผู้ฟังและเครื่องตรวจ IELTS เข้าใจทันที",
  "scenes": [
   {
    "k": "title",
    "big": "Word Stress",
-   "sub": "พยางค์ไหนดัง ยาว และสูงกว่า",
    "say": [
-    "สวัสดีครับ ถ้าเน้นพยางค์ผิด เนทีฟจะฟังไม่ออกเลย ถึงจะออกเสียงทุกตัวถูกก็ตาม พยางค์ที่เน้นจะดังกว่า ยาวกว่า และเสียงสูงกว่าพยางค์อื่นครับ"
-   ]
+    "You can pronounce every sound perfectly and still not be understood. Why? Wrong word stress.",
+    "Native listeners recognise words by their stress pattern first. Let's train your ear and your mouth."
+   ],
+   "th": [
+    "ออกเสียงทุกตัวถูกหมดแต่คนยังฟังไม่ออกได้ เพราะเน้นพยางค์ผิด",
+    "เนทีฟจำคำจากรูปแบบการเน้นก่อน มาฝึกทั้งหูและปาก"
+   ],
+   "sub": "Word stress: PREsent or preSENT?"
   },
   {
    "k": "compare",
-   "head": "คำเดียว ความหมายเปลี่ยนตามการเน้น",
+   "head": "Same spelling, different meaning",
    "a": {
-    "title": "นาม: เน้นหน้า",
+    "title": "Noun: stress first",
     "items": [
-     "**PRE**sent (ของขวัญ)",
-     "**RE**cord (บันทึก)",
-     "**OB**ject (วัตถุ)",
-     "**CON**tract (สัญญา)"
+     "**PRE**sent (a gift)",
+     "**RE**cord (a best score)",
+     "**OB**ject (a thing)",
+     "**CON**tract (an agreement)"
     ]
    },
    "b": {
-    "title": "กริยา: เน้นหลัง",
+    "title": "Verb: stress second",
     "items": [
-     "pre**SENT** (นำเสนอ)",
-     "re**CORD** (อัด)",
-     "ob**JECT** (คัดค้าน)",
-     "con**TRACT** (หดตัว)"
+     "pre**SENT** (to show)",
+     "re**CORD** (to save audio)",
+     "ob**JECT** (to disagree)",
+     "con**TRACT** (to get smaller)"
     ]
    },
    "say": [
-    "หลักใหญ่ คำสองพยางค์ที่เป็นคำนาม มักเน้นพยางค์หน้า ส่วนกริยามักเน้นพยางค์หลัง",
-    "เช่น present ถ้าเป็นของขวัญเน้นหน้า ถ้าเป็นการนำเสนอเน้นหลังครับ"
+    "Two-syllable nouns usually stress the first syllable. Verbs usually stress the second.",
+    "PREsent is a gift. preSENT means to show. Same letters, different word."
+   ],
+   "th": [
+    "นามสองพยางค์มักเน้นพยางค์แรก กริยามักเน้นพยางค์ที่สอง",
+    "PREsent คือของขวัญ preSENT คือนำเสนอ ตัวสะกดเดียวกัน คนละคำ"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟังความต่าง",
-   "v": "jess",
+   "head": "Hear it",
    "items": [
     [
      "I got you a PRESent.",
-     "นาม: เน้นหน้า"
+     "noun"
     ],
     [
      "I'm going to preSENT my project.",
-     "กริยา: เน้นหลัง"
+     "verb"
     ],
     [
      "She broke the world REcord!",
-     "นาม (สถิติ): เน้นหน้า"
+     "noun"
     ],
     [
-     "Can you reCORD this for me?",
-     "กริยา: เน้นหลัง"
+     "Can you reCORD this lecture?",
+     "verb"
     ]
    ],
    "say": [
-    "ฟังและพูดตาม ให้พยางค์ที่เน้นดังและยาวกว่าชัด ๆ"
+    "Listen and repeat. Make the stressed syllable louder, longer, and higher."
+   ],
+   "th": [
+    "ฟังและพูดตาม ทำพยางค์ที่เน้นให้ดังกว่า ยาวกว่า และสูงกว่า"
    ]
   },
   {
    "k": "points",
-   "head": "หางคำบอกการเน้น",
+   "head": "Suffix rules",
    "items": [
-    "**-tion / -sion:** เน้นก่อนหาง → infor**MA**tion, de**CI**sion",
-    "**-ic:** เน้นก่อนหาง → ter**RIF**ic, eco**NOM**ic",
-    "**-ity:** เน้นก่อนหาง → uni**VER**sity, a**BIL**ity",
-    "**-graphy / -ology:** pho**TOG**raphy, bi**OL**ogy"
+    "**-tion / -sion:** stress just before → infor**MA**tion, de**CI**sion",
+    "**-ic:** → eco**NOM**ic, ter**RIF**ic",
+    "**-ity:** → uni**VER**sity, a**BIL**ity",
+    "**-ology / -graphy:** → bi**OL**ogy, pho**TOG**raphy"
    ],
    "say": [
-    "หางคำช่วยเดาการเน้นได้ คำที่ลงท้ายด้วย tion ic และ ity เน้นพยางค์ก่อนหางเสมอ",
-    "เช่น information เน้น MA และ university เน้น VER ครับ"
+    "Suffixes tell you where the stress goes. With tion, ic, and ity, stress the syllable right before the ending.",
+    "InforMAtion. EcoNOMic. UniVERsity."
+   ],
+   "th": [
+    "หางคำบอกตำแหน่งเน้น tion, ic, ity เน้นพยางค์ก่อนหาง",
+    "inforMAtion, ecoNOMic, uniVERsity"
    ]
   },
   {
    "k": "examples",
-   "head": "คำที่คนไทยเน้นผิดบ่อย",
-   "v": "liam",
+   "head": "Words Thai learners stress wrong",
    "items": [
     [
      "PHOtograph, phoTOGraphy, photoGRAPHic",
-     "ตำแหน่งย้ายตามหาง"
+     "ย้ายตามหาง"
     ],
     [
-     "comFORTable? No — COMfortable.",
-     "เน้นหน้า"
+     "COMfortable",
+     "ไม่ใช่ comFORTable"
     ],
     [
      "deVELop, deVELopment",
      "เน้นพยางค์ที่ 2"
     ],
     [
-     "HOtel? No — hoTEL.",
-     "เน้นหลัง"
+     "hoTEL",
+     "ไม่ใช่ HOtel"
     ],
     [
-     "veGEtable? No — VEGetable.",
-     "เน้นหน้า"
+     "VEGetable",
+     "ไม่ใช่ veGEtable"
+    ],
+    [
+     "eCONomy, ecoNOMic",
+     "ย้ายตามหาง"
     ]
    ],
    "say": [
-    "ฟังคำที่คนไทยมักเน้นผิด แล้วพูดตามช้า ๆ สองรอบครับ"
+    "These are the words Thai speakers stress wrong most often. Say each one twice."
+   ],
+   "th": [
+    "คำที่คนไทยเน้นผิดบ่อยที่สุด พูดคำละสองรอบ"
    ]
   },
   {
    "k": "points",
-   "head": "คำนามผสม: เน้นคำแรก",
+   "head": "Compound nouns: stress the first word",
    "items": [
-    "**GREEN**house (เรือนกระจก) vs green **HOUSE** (บ้านสีเขียว)",
-    "**PHONE** number, **BUS** stop, **ICE** cream",
-    "**HOME**work, **BIRTH**day, **FOOT**ball"
+    "**GREEN**house (glass building) vs green **HOUSE** (a house that is green)",
+    "**PHONE** number · **BUS** stop · **ICE** cream",
+    "**HOME**work · **BIRTH**day · **FOOT**ball"
    ],
    "say": [
-    "คำนามที่เกิดจากสองคำรวมกัน เน้นคำแรก เช่น phone number bus stop homework ครับ"
+    "Compound nouns stress the first word. BUS stop. PHONE number. HOMEwork."
+   ],
+   "th": [
+    "คำนามผสมเน้นคำแรก BUS stop, PHONE number, HOMEwork"
    ]
   },
   {
    "k": "tip",
-   "text": "เปิดพจนานุกรมออนไลน์ เครื่องหมาย **ˈ** อยู่หน้าพยางค์ที่เน้น เช่น /ˈvedʒ.tə.bəl/",
+   "text": "Body anchor: **ตบมือเบา ๆ ตรงพยางค์ที่เน้น** ทุกครั้งที่ฝึกคำใหม่ การผูกเสียงกับการเคลื่อนไหวทำให้สมองจำแบบอัตโนมัติ",
    "say": [
-    "เวลาเจอคำใหม่ ดูเครื่องหมายขีดเล็ก ๆ ด้านบนในพจนานุกรม มันอยู่หน้าพยางค์ที่ต้องเน้น แล้วกดฟังเสียงอเมริกันทุกครั้งครับ"
+    "Body anchor. Clap softly on the stressed syllable whenever you practise a new word.",
+    "Linking sound to movement helps your brain store it automatically."
+   ],
+   "th": [
+    "ผูกกับร่างกาย ตบมือเบา ๆ ตรงพยางค์ที่เน้นทุกครั้งที่ฝึกคำใหม่",
+    "การผูกเสียงกับการเคลื่อนไหวช่วยให้สมองจำได้อัตโนมัติ"
    ]
   }
  ],
  "quiz": [
   {
-   "q": "\"I'll preSENT the slides.\" Here present is a:",
+   "q": "\"I'll preSENT the slides.\" — present is a:",
    "o": [
     "noun",
     "adverb",
@@ -144,7 +173,7 @@
    "why": "เน้นหลัง = กริยา"
   },
   {
-   "q": "Which stress is correct for \"vegetable\"?",
+   "q": "Correct stress for \"vegetable\":",
    "o": [
     "VEG-e-ta-ble",
     "ve-GE-ta-ble",
@@ -155,7 +184,7 @@
    "why": "VEG-tuh-bul"
   },
   {
-   "q": "Where is the stress in \"information\"?",
+   "q": "Stress in \"information\":",
    "o": [
     "IN",
     "MA",
@@ -163,7 +192,7 @@
     "tion"
    ],
    "a": 1,
-   "why": "-tion → เน้นพยางค์ก่อนหาง"
+   "why": "ก่อน -tion"
   },
   {
    "q": "\"Hotel\" is stressed on:",
@@ -177,9 +206,9 @@
    "why": "ho-TEL"
   },
   {
-   "q": "Compound nouns like \"bus stop\" are usually stressed on:",
+   "q": "Compound nouns like \"bus stop\" stress:",
    "o": [
-    "neither word",
+    "neither",
     "the second word",
     "both words",
     "the first word"
@@ -188,7 +217,7 @@
    "why": "BUS stop"
   },
   {
-   "q": "Which word is stressed on the second syllable?",
+   "q": "Which word stresses the second syllable?",
    "o": [
     "photography",
     "photograph",
@@ -199,15 +228,15 @@
    "why": "pho-TOG-ra-phy"
   },
   {
-   "q": "A stressed syllable is usually:",
+   "q": "Stress in \"economic\":",
    "o": [
-    "quieter and shorter",
-    "louder, longer and higher",
-    "always the last one",
-    "silent"
+    "E",
+    "NOM",
+    "co",
+    "ic"
    ],
    "a": 1,
-   "why": "ดัง ยาว สูงกว่า"
+   "why": "ก่อน -ic"
   },
   {
    "q": "\"Can you reCORD this?\" — record is a:",
@@ -219,6 +248,28 @@
    ],
    "a": 2,
    "why": "เน้นหลัง = กริยา"
+  },
+  {
+   "q": "A stressed syllable is usually:",
+   "o": [
+    "quieter and shorter",
+    "silent",
+    "always the last one",
+    "louder, longer and higher"
+   ],
+   "a": 3,
+   "why": "ดัง ยาว สูง"
+  },
+  {
+   "q": "Stress in \"university\":",
+   "o": [
+    "VER",
+    "ni",
+    "U",
+    "si"
+   ],
+   "a": 0,
+   "why": "ก่อน -ity"
   }
  ]
 }

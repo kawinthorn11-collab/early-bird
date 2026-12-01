@@ -5,6 +5,7 @@ import { AdvisorPage } from './AdvisorPage';
 // the A2→B2 course (~0.6 MB of lessons) loads only when one of its pages is opened
 const B2Page = lazy(() => import('./B2Page').then((m) => ({ default: m.B2Page })));
 const MockPage = lazy(() => import('./B2Page').then((m) => ({ default: m.MockPage })));
+const PortfolioPage = lazy(() => import('./Portfolio').then((m) => ({ default: m.PortfolioPage })));
 const EpisodePage = lazy(() => import('./Episode').then((m) => ({ default: m.EpisodePage })));
 import { CoursePage, UnitPlayer } from './Course';
 import { LessonPlayer } from './Lesson';
@@ -16,6 +17,7 @@ import { LearnPage } from './Learn';
 import { QuickRun } from './QuickRun';
 import { Disclaimer, celebrate, go } from './ui';
 import { reducedMotion } from './motion';
+import { useStudyTimer } from './studyTimer';
 
 export const APP_NAME = 'Early Bird';
 
@@ -59,7 +61,7 @@ function XpChip({ xp }: { xp: number }) {
 
 const TABS: { path: string; label: string; match: string[] }[] = [
   { path: '', label: 'วันนี้', match: ['', 'run', 'daily'] },
-  { path: 'b2', label: 'A2→B2', match: ['b2', 'ep', 'mock'] },
+  { path: 'b2', label: 'A2→C1', match: ['b2', 'ep', 'mock', 'portfolio'] },
   { path: 'plan', label: 'แผน 4 ปี', match: ['plan', 'course', 'lesson', 'advisor'] },
   { path: 'calendar', label: 'ปฏิทิน', match: ['calendar'] },
   { path: 'speak', label: 'ฝึกพูด', match: ['speak', 'interview', 'builder', 'survival', 'calm', 'voice-progress', 'videos', 'video', 'vocab'] },
@@ -70,6 +72,7 @@ export default function App() {
   const { ready, p, s, setSettings } = useStore();
   const h = useHash();
   useTheme();
+  useStudyTimer();
   const [, a = '', b, c] = h.split('/');
   const route = a.replace(/[^a-z-]/g, '') || 'home';
   useEffect(() => { document.documentElement.dataset.route = route; }, [route]);
@@ -80,6 +83,7 @@ export default function App() {
     case 'run': page = <QuickRun />; break;
     case 'daily': page = <DailyPage />; break;
     case 'b2': page = <B2Page />; break;
+    case 'portfolio': page = <PortfolioPage />; break;
     case 'ep': page = <EpisodePage key={b} id={b} />; break;
     case 'mock': page = <MockPage key={b} id={b} />; break;
     case 'plan': page = <PlanPage />; break;
