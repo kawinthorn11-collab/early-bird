@@ -10,40 +10,49 @@
   {
    "k": "title",
    "big": "The person who...",
-   "sub": "รวมสองประโยคให้เป็นประโยคเดียวที่ฉลาดขึ้น",
+   "sub": "Two sentences become one smart sentence",
    "say": [
-    "สวัสดีค่ะ ถ้าอยากให้ประโยคยาวขึ้นแบบระดับ B1 B2 ต้องใช้ relative clause ได้ คือส่วนที่ขยายคำนาม เหมือนคำว่า ที่ หรือ ซึ่ง ในภาษาไทยค่ะ"
+    "Want longer, smarter sentences? You need relative clauses. They do the job of the Thai words thee and sueng.",
+    "One sentence, more information. That's how B1 and B2 writers sound."
+   ],
+   "th": [
+    "อยากพูดประโยคยาวและฉลาดขึ้นไหม ต้องใช้ relative clause ทำหน้าที่เหมือนคำว่า ที่ และ ซึ่ง ในภาษาไทย",
+    "ประโยคเดียว ข้อมูลมากขึ้น นี่คือเสียงของคนเขียนระดับ B1 B2"
    ]
   },
   {
    "k": "formula",
-   "head": "เลือกคำเชื่อม",
+   "head": "Pick the right connector",
    "rows": [
     [
-     "คน",
+     "people",
      "who / that"
     ],
     [
-     "สิ่งของ สัตว์",
+     "things, animals",
      "which / that"
     ],
     [
-     "สถานที่",
+     "places",
      "where (= in/at which)"
     ],
     [
-     "ของใคร",
+     "possession",
      "whose + noun"
     ]
    ],
    "say": [
-    "ขยายคนใช้ who หรือ that ขยายสิ่งของใช้ which หรือ that",
-    "ขยายสถานที่ใช้ where และบอกความเป็นเจ้าของใช้ whose ตามด้วยคำนามค่ะ"
+    "People take who. Things take which. That works for both, in a clause without commas.",
+    "Places take where. And whose means 'belonging to', so a noun always follows it. Whose car. Whose essay."
+   ],
+   "th": [
+    "คนใช้ who สิ่งของใช้ which ส่วน that ใช้ได้ทั้งสองแบบ ในประโยคที่ไม่มีลูกน้ำ",
+    "สถานที่ใช้ where และ whose แปลว่า ของใคร จึงมีคำนามตามเสมอ whose car, whose essay"
    ]
   },
   {
    "k": "examples",
-   "head": "รวมสองประโยค",
+   "head": "Two sentences → one",
    "v": "eric",
    "items": [
     [
@@ -64,48 +73,59 @@
     ]
    ],
    "say": [
-    "ฟังตัวอย่างการรวมสองประโยคเป็นประโยคเดียว"
+    "Four sentences. Each one used to be two. Repeat them, and feel the clause flow right after the noun."
+   ],
+   "th": [
+    "สี่ประโยค แต่ละประโยคเคยเป็นสองประโยค พูดตาม แล้วรู้สึกว่าส่วนขยายไหลต่อจากคำนามทันที"
    ]
   },
   {
    "k": "compare",
-   "head": "มีลูกน้ำ vs ไม่มีลูกน้ำ",
+   "head": "Commas change the meaning",
    "a": {
-    "title": "ไม่มีลูกน้ำ: ระบุตัว",
+    "title": "No commas: which one?",
     "items": [
      "My brother **who lives in Japan** is a chef.",
-     "(มีพี่น้องหลายคน คนที่อยู่ญี่ปุ่น)",
-     "ใช้ that ได้"
+     "(I have several brothers. This one.)",
+     "that is OK"
     ]
    },
    "b": {
-    "title": "มีลูกน้ำ: ข้อมูลเสริม",
+    "title": "Commas: extra info",
     "items": [
      "My father, **who is 55**, still plays football.",
-     "(มีพ่อคนเดียว แค่เพิ่มข้อมูล)",
-     "**ห้ามใช้ that**"
+     "(Only one father. Just extra info.)",
+     "**Never use that**"
     ]
    },
    "say": [
-    "แบบไม่มีลูกน้ำ ใช้ระบุว่าหมายถึงคนไหน ถ้าตัดออกความหมายเปลี่ยน",
-    "แบบมีลูกน้ำ เป็นแค่ข้อมูลเสริม ตัดออกได้ และห้ามใช้ that ในแบบนี้เด็ดขาด ข้อสอบชอบออกตรงนี้ค่ะ"
+    "No commas means the clause tells you which person. My brother who lives in Japan. I have other brothers, and this tells you which one.",
+    "Commas mean extra information. My father, who is fifty-five. You only have one father. And the exam trap: never use that after a comma."
+   ],
+   "th": [
+    "ไม่มีลูกน้ำ แปลว่าส่วนขยายช่วยระบุตัว My brother who lives in Japan มีพี่น้องหลายคน ประโยคนี้บอกว่าคนไหน",
+    "มีลูกน้ำ คือข้อมูลเสริม My father, who is fifty-five มีพ่อคนเดียว และกับดักข้อสอบคือ ห้ามใช้ that หลังลูกน้ำ"
    ]
   },
   {
    "k": "points",
-   "head": "ละคำเชื่อมได้เมื่อเป็นกรรม",
+   "head": "Drop it when it's the object",
    "items": [
-    "The book **(that) I borrowed** is great. → ละได้ (I เป็นประธานของส่วนขยาย)",
-    "The man **who called** you is here. → ละไม่ได้ (who เป็นประธาน)"
+    "The book **(that) I borrowed** is great. → can drop it (I is the subject)",
+    "The man **who called** you is here. → can't drop it (who is the subject)"
    ],
    "say": [
-    "เทคนิคพูดให้เป็นธรรมชาติ ถ้าคำเชื่อมเป็นกรรม ตัดทิ้งได้ เช่น the book I borrowed",
-    "แต่ถ้าคำเชื่อมเป็นประธานของกริยาข้างหลัง ตัดไม่ได้ค่ะ"
+    "Native speakers drop the connector all the time. The book I borrowed. The guy I met. That's fine when the connector is the object.",
+    "But if the connector is the subject of the next verb, keep it. The man who called you. Without who, the sentence breaks."
+   ],
+   "th": [
+    "เจ้าของภาษาตัดคำเชื่อมทิ้งตลอด the book I borrowed, the guy I met ทำได้เมื่อคำเชื่อมเป็นกรรม",
+    "แต่ถ้าคำเชื่อมเป็นประธานของกริยาตัวถัดไป ต้องเก็บไว้ the man who called you ถ้าตัด who ประโยคพัง"
    ]
   },
   {
    "k": "fix",
-   "head": "พลาดบ่อย",
+   "head": "Traps",
    "items": [
     [
      "The man which helped me…",
@@ -129,7 +149,12 @@
     ]
    ],
    "say": [
-    "ข้อสุดท้ายคนไทยพลาดบ่อย เพราะภาษาไทยพูดว่า ผู้หญิงที่เธอนั่ง ภาษาอังกฤษต้องตัด she ออกค่ะ"
+    "Four classic mistakes. Which for a person. Where plus an extra in. That after a comma.",
+    "The last one is very Thai. In Thai we say 'the girl that she sits'. In English, who is already the subject, so delete she."
+   ],
+   "th": [
+    "ข้อผิดคลาสสิกสี่ข้อ ใช้ which กับคน ใส่ in ซ้ำหลัง where และใช้ that หลังลูกน้ำ",
+    "ข้อสุดท้ายเป็นแบบไทยมาก ภาษาไทยพูดว่า ผู้หญิงที่เธอนั่ง แต่ภาษาอังกฤษ who เป็นประธานแล้ว จึงต้องตัด she"
    ]
   },
   {
@@ -144,15 +169,25 @@
    "a": 1,
    "why": "รายงาน 'ของ' พนักงาน → whose + noun",
    "say": [
-    "ข้อนี้หลังช่องว่างเป็นคำนาม report ทันที",
-    "แปลว่ารายงานของพนักงานคนนั้น จึงตอบ whose ค่ะ"
-   ]
+    "Look right after the blank. Report. A noun, immediately.",
+    "The report belongs to the employee. Possession plus a noun equals whose."
+   ],
+   "th": [
+    "ดูคำหลังช่องว่าง report เป็นคำนามทันที",
+    "รายงานเป็นของพนักงาน ความเป็นเจ้าของบวกคำนาม เท่ากับ whose"
+   ],
+   "head": "TOEIC Part 5"
   },
   {
    "k": "tip",
-   "text": "เห็น **คำนามตามหลังช่องว่างทันที** → คิดถึง **whose** ก่อน",
+   "text": "Noun right after the blank? Think **whose** first. Then make it personal: **I have a friend who…**",
    "say": [
-    "เคล็ดลับ TOEIC ถ้าหลังช่องว่างเป็นคำนามทันที ให้นึกถึง whose ก่อนเลยค่ะ"
+    "TOEIC shortcut. A noun right after the blank? Think whose first.",
+    "Now make it yours. Say one sentence about a real friend. I have a friend who... Sentences about your own life stick much better."
+   ],
+   "th": [
+    "ทางลัด TOEIC คำนามตามหลังช่องว่างทันที นึกถึง whose ก่อน",
+    "ทำให้เป็นของคุณ พูดหนึ่งประโยคเกี่ยวกับเพื่อนจริง ๆ I have a friend who... ประโยคที่เกี่ยวกับชีวิตตัวเองจำได้ดีกว่ามาก"
    ]
   }
  ],
@@ -171,12 +206,12 @@
   {
    "q": "This is the phone ___ I want to buy.",
    "o": [
-    "who",
-    "where",
     "that",
+    "where",
+    "who",
     "whose"
    ],
-   "a": 2,
+   "a": 0,
    "why": "สิ่งของ → that/which"
   },
   {
@@ -193,12 +228,12 @@
   {
    "q": "I met a girl ___ father is a famous singer.",
    "o": [
-    "whose",
-    "who",
     "which",
+    "who",
+    "whose",
     "that"
    ],
-   "a": 0,
+   "a": 2,
    "why": "พ่อ 'ของ' เธอ → whose"
   },
   {
@@ -215,12 +250,12 @@
   {
    "q": "The students ___ passed the test got certificates.",
    "o": [
-    "which",
-    "whose",
     "who",
+    "whose",
+    "which",
     "where"
    ],
-   "a": 2,
+   "a": 0,
    "why": "คน → who"
   },
   {
@@ -237,12 +272,12 @@
   {
    "q": "Do you know the reason ___ she left?",
    "o": [
-    "why",
-    "which",
     "where",
+    "which",
+    "why",
     "whose"
    ],
-   "a": 0,
+   "a": 2,
    "why": "the reason why"
   },
   {
@@ -259,13 +294,35 @@
   {
    "q": "The company ___ I work for is expanding.",
    "o": [
-    "who",
-    "where",
     "which",
+    "where",
+    "who",
     "whose"
    ],
-   "a": 2,
+   "a": 0,
    "why": "work for (บุพบท for อยู่ท้าย) → which/that"
+  },
+  {
+   "q": "The man ___ I spoke to on the phone was very helpful.",
+   "o": [
+    "whose",
+    "who",
+    "where",
+    "which"
+   ],
+   "a": 1,
+   "why": "คน (เป็นกรรม) → who/that หรือละได้"
+  },
+  {
+   "q": "He passed the exam, ___ surprised everyone.",
+   "o": [
+    "that",
+    "what",
+    "which",
+    "who"
+   ],
+   "a": 2,
+   "why": "which อ้างทั้งประโยค หลังลูกน้ำ"
   }
  ],
  "notes": [

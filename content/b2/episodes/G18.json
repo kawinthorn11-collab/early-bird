@@ -10,43 +10,52 @@
   {
    "k": "title",
    "big": "I've been waiting!",
-   "sub": "เน้นว่าทำมานานแค่ไหน",
+   "sub": "How long have you been doing it?",
    "say": [
-    "สวัสดีค่ะ เวลาเพื่อนมาสายแล้วเราอยากบอกว่า รอมาครึ่งชั่วโมงแล้วนะ ภาษาอังกฤษใช้ I've been waiting for half an hour วันนี้มาเรียนกาลที่เน้นระยะเวลานี้กันค่ะ"
+    "Your friend is late, and you want to say: I've been waiting for half an hour!",
+    "That's the present perfect continuous. It's all about how long something has been going on."
+   ],
+   "th": [
+    "เพื่อนมาสาย แล้วเราอยากบอกว่า รอมาครึ่งชั่วโมงแล้วนะ I've been waiting for half an hour",
+    "นั่นคือ present perfect continuous กาลที่เน้นว่าทำมานานแค่ไหนแล้ว"
    ]
   },
   {
    "k": "formula",
-   "head": "สูตร",
+   "head": "The formula",
    "rows": [
     [
-     "บอกเล่า",
+     "positive",
      "S + have/has + been + V-ing"
     ],
     [
-     "ปฏิเสธ",
+     "negative",
      "S + haven't/hasn't + been + V-ing"
     ],
     [
-     "คำถาม",
+     "question",
      "Have/Has + S + been + V-ing ?"
     ],
     [
-     "ถามระยะเวลา",
+     "how long",
      "How long have you been + V-ing ?"
     ]
    ],
    "say": [
-    "สูตรยาวหน่อย have หรือ has ตามด้วย been แล้วกริยาเติม ing",
-    "คำถามที่ใช้บ่อยที่สุดคือ how long have you been ทำอะไรมานานแค่ไหนแล้วค่ะ"
+    "The formula is long, but it's always the same. Have or has, then been, then the verb with i-n-g.",
+    "The most useful question: how long have you been doing it?"
+   ],
+   "th": [
+    "สูตรยาว แต่เหมือนเดิมทุกครั้ง have หรือ has ตามด้วย been แล้วกริยาเติม ing",
+    "คำถามที่มีประโยชน์ที่สุด how long have you been doing it ทำมานานแค่ไหนแล้ว"
    ]
   },
   {
    "k": "timeline",
-   "head": "เริ่มในอดีต ยังทำอยู่",
+   "head": "Started in the past, still going",
    "marks": [
     {
-     "label": "เริ่มรอ 6:00",
+     "label": "started 6:00",
      "at": 30
     },
     {
@@ -55,43 +64,50 @@
      "to": 60
     },
     {
-     "label": "อาจรอต่อ",
+     "label": "may continue",
      "at": 72
     }
    ],
    "say": [
-    "ภาพคือการกระทำที่เริ่มในอดีต ทำต่อเนื่องมาถึงตอนนี้ และอาจทำต่อไปอีก",
-    "จุดเน้นคือความต่อเนื่องและระยะเวลา ว่าทำมานานแค่ไหนค่ะ"
+    "Here's the picture. It started in the past, it's been going on until now, and it may keep going.",
+    "The focus is the activity and the time. How long."
+   ],
+   "th": [
+    "ภาพคือ เริ่มในอดีต ทำต่อเนื่องมาถึงตอนนี้ และอาจทำต่อไปอีก",
+    "จุดเน้นคือกิจกรรมและระยะเวลา ว่านานแค่ไหน"
    ]
   },
   {
    "k": "compare",
-   "head": "เน้นระยะเวลา vs เน้นผล",
+   "head": "Activity vs result",
    "a": {
-    "title": "Perfect Continuous: กิจกรรม/ระยะเวลา",
+    "title": "Perfect Continuous: activity / time",
     "items": [
      "I**'ve been writing** my essay all morning.",
-     "(ยังไม่เสร็จ เหนื่อยแล้ว)",
+     "(not finished, and I'm tired)",
      "How long…?"
     ]
    },
    "b": {
-    "title": "Present Perfect: ผล/จำนวน",
+    "title": "Present Perfect: result / number",
     "items": [
      "I**'ve written** three pages.",
-     "(ได้ผลงานสามหน้า)",
+     "(three pages done)",
      "How many / How much…?"
     ]
    },
    "say": [
-    "เทียบให้ชัด I've been writing all morning เน้นว่าเขียนมาตลอดทั้งเช้า อาจยังไม่เสร็จ",
-    "I've written three pages เน้นผลลัพธ์ว่าได้กี่หน้า",
-    "ถ้ามีตัวเลขจำนวนชิ้น ใช้ present perfect ธรรมดาค่ะ"
+    "I've been writing all morning. That's about the activity. Maybe it's not finished.",
+    "I've written three pages. That's about the result. If you count things, use the normal present perfect."
+   ],
+   "th": [
+    "I've been writing all morning เน้นกิจกรรม อาจยังไม่เสร็จ",
+    "I've written three pages เน้นผลลัพธ์ ถ้านับจำนวนชิ้น ใช้ present perfect ธรรมดา"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟังแล้วพูดตาม",
+   "head": "Listen and repeat",
    "v": "chris",
    "items": [
     [
@@ -116,32 +132,39 @@
     ]
    ],
    "say": [
-    "ประโยคที่สาม you look tired have you been studying ใช้เมื่อเห็นผลข้างเคียงของการกระทำที่เพิ่งทำต่อเนื่องมา ฟังแล้วพูดตามค่ะ"
+    "Repeat all five. Number three is special. You look tired. Have you been studying? You see the side effect of an activity that just happened."
+   ],
+   "th": [
+    "พูดตามทั้งห้าประโยค ประโยคที่สามพิเศษ you look tired, have you been studying ใช้เมื่อเห็นผลข้างเคียงของสิ่งที่เพิ่งทำต่อเนื่องมา"
    ]
   },
   {
    "k": "fix",
-   "head": "พลาดบ่อย",
+   "head": "Traps",
    "items": [
     [
      "I am waiting for one hour.",
      "I**'ve been waiting** for an hour.",
-     "ระยะเวลาถึงตอนนี้"
+     "time up to now"
     ],
     [
      "I've been knowing her for years.",
      "I**'ve known** her for years.",
-     "know ไม่ใช้ -ing"
+     "no -ing with know"
     ],
     [
      "She has been read five books.",
      "She **has read** five books.",
-     "จำนวน → perfect ธรรมดา"
+     "a number → simple perfect"
     ]
    ],
    "say": [
-    "ข้อแรกเป็นข้อผิดที่คนไทยพูดบ่อยที่สุด I am waiting for one hour ต้องเป็น I've been waiting for an hour",
-    "และกริยาแสดงสภาวะอย่าง know ใช้ present perfect ธรรมดาเหมือนเดิมค่ะ"
+    "The number one Thai mistake: I am waiting for one hour. Say, I've been waiting for an hour.",
+    "And state verbs like know, like and believe don't take i-n-g. I've known her for years."
+   ],
+   "th": [
+    "ข้อผิดอันดับหนึ่งของคนไทย I am waiting for one hour ให้พูด I've been waiting for an hour",
+    "และกริยาสภาวะอย่าง know, like, believe ไม่เติม ing ใช้ I've known her for years"
    ]
   },
   {
@@ -156,15 +179,25 @@
    "a": 1,
    "why": "since + ยังดำเนินอยู่ → has been looking",
    "say": [
-    "ข้อนี้มี since last spring และยังหาอยู่",
-    "จึงตอบ has been looking ค่ะ"
-   ]
+    "Since last spring, and they're still looking.",
+    "An action that started in the past and is still going. Has been looking."
+   ],
+   "th": [
+    "since last spring และยังหาอยู่",
+    "การกระทำที่เริ่มในอดีตและยังดำเนินอยู่ ตอบ has been looking"
+   ],
+   "head": "TOEIC Part 5"
   },
   {
    "k": "tip",
-   "text": "IELTS Speaking: **I've been + V-ing + for/since** ใช้ตอบคำถามแนะนำตัว เช่น *I've been studying English at BU since June.*",
+   "text": "IELTS Speaking Part 1: **I've been + V-ing + for/since** — *I've been studying English at BU since June.*",
    "say": [
-    "ใน IELTS Speaking Part 1 เวลาถูกถามเรื่องงานหรือการเรียน ลองใช้ I've been studying English since June จะแสดงความหลากหลายของกาลได้ทันทีค่ะ"
+    "In IELTS Speaking part one, when they ask about work or study, use this tense.",
+    "I've been studying English since June. One sentence, and you've shown a B2 structure."
+   ],
+   "th": [
+    "ใน IELTS Speaking พาร์ตหนึ่ง เวลาถูกถามเรื่องงานหรือการเรียน ใช้กาลนี้",
+    "I've been studying English since June ประโยคเดียว ก็โชว์โครงสร้างระดับ B2 แล้ว"
    ]
   }
  ],
@@ -278,6 +311,28 @@
    ],
    "a": 0,
    "why": "How many → present perfect"
+  },
+  {
+   "q": "\"Your eyes are red.\" \"I ___ all night.\"",
+   "o": [
+    "cry",
+    "have been crying",
+    "am cry",
+    "have cried three"
+   ],
+   "a": 1,
+   "why": "เห็นผลข้างเคียงตอนนี้ → have been + V-ing"
+  },
+  {
+   "q": "She ___ English since 2020.",
+   "o": [
+    "is teaching",
+    "teaches",
+    "has been teaching",
+    "taught since"
+   ],
+   "a": 2,
+   "why": "since + ยังทำอยู่ → has been teaching"
   }
  ],
  "notes": [

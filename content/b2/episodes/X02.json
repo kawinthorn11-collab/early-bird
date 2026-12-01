@@ -10,51 +10,65 @@
   {
    "k": "title",
    "big": "Part 1 & Part 2",
-   "sub": "31 ข้อแรก เก็บคะแนนให้เต็มที่สุด",
+   "sub": "31 quick questions. Take every point.",
    "say": [
-    "สวัสดีค่ะ พาร์ตหนึ่งกับสองเป็นข้อสั้น ๆ สามสิบเอ็ดข้อ ถ้ารู้กับดัก จะเก็บคะแนนได้เกือบเต็ม วันนี้เรามาฝึกฟังแบบคนออกข้อสอบคิดกันค่ะ"
+    "Parts one and two are thirty-one short questions. Know the traps, and you can score close to perfect here.",
+    "Today you learn to listen like the person who wrote the test."
+   ],
+   "th": [
+    "พาร์ตหนึ่งและสองเป็นข้อสั้นสามสิบเอ็ดข้อ รู้กับดัก ก็เก็บคะแนนได้เกือบเต็ม",
+    "วันนี้เราจะฝึกฟังแบบคนออกข้อสอบคิด"
    ]
   },
   {
    "k": "points",
-   "head": "Part 1: ก่อนเสียงเริ่ม",
+   "head": "Part 1: before the audio starts",
    "items": [
-    "ดูรูป 3 วินาที: **ใคร ทำอะไร อยู่ที่ไหน มีของอะไร**",
-    "คนเดียว → ฟัง **กริยา -ing** (is typing, is holding)",
-    "ไม่มีคน → ฟัง **passive** (is being…, has been placed)",
-    "ตัดตัวเลือกที่พูดถึง **สิ่งที่ไม่มีในรูป**"
+    "Scan the photo for 3 seconds: **who, doing what, where, what objects**",
+    "People → listen for the **-ing verb** (is typing, is holding)",
+    "No people → listen for the **passive** (is being…, has been placed)",
+    "Cross out any option about **something not in the photo**"
    ],
    "say": [
-    "ก่อนเสียงเริ่ม ดูรูปเร็ว ๆ แล้วถามตัวเองว่า ใคร ทำอะไร อยู่ที่ไหน มีของอะไรบ้าง",
-    "ถ้ามีคน ตั้งใจฟังกริยาเติม ing ถ้าไม่มีคน มักเป็นประโยค passive ที่บอกตำแหน่งของสิ่งของ",
-    "และตัดตัวเลือกที่พูดถึงสิ่งที่ไม่มีในรูปทิ้งทันทีค่ะ"
+    "Before the audio starts, scan the photo. Who? Doing what? Where? What objects?",
+    "People in the photo? Listen for the i-n-g verb. No people? It's usually a passive sentence about where things are.",
+    "Any option that mentions something you can't see? Cross it out immediately."
+   ],
+   "th": [
+    "ก่อนเสียงเริ่ม กวาดตาดูรูป ใคร ทำอะไร ที่ไหน มีของอะไร",
+    "มีคนในรูป ฟังกริยาเติม ing ไม่มีคน มักเป็นประโยค passive บอกตำแหน่งของสิ่งของ",
+    "ตัวเลือกไหนพูดถึงสิ่งที่ไม่เห็นในรูป ตัดทิ้งทันที"
    ]
   },
   {
    "k": "compare",
-   "head": "กับดักใหญ่ Part 1",
+   "head": "The biggest Part 1 trap",
    "a": {
-    "title": "is being + V3 (กำลังถูกทำ ต้องมีคนทำ)",
+    "title": "is being + V3 (someone is doing it now)",
     "items": [
      "The chairs **are being stacked**.",
-     "→ ต้องเห็นคนกำลังซ้อนเก้าอี้"
+     "→ you must see a person stacking them"
     ]
    },
    "b": {
-    "title": "has been / is + V3 (อยู่ในสภาพ)",
+    "title": "has been / is + V3 (a state)",
     "items": [
      "The chairs **have been stacked**.",
-     "→ เก้าอี้ซ้อนอยู่แล้ว ไม่มีคนก็ได้"
+     "→ already stacked, no person needed"
     ]
    },
    "say": [
-    "กับดักที่หลอกคนเยอะที่สุด is being stacked แปลว่ากำลังถูกซ้อนอยู่ ต้องเห็นคนทำในรูป",
-    "แต่ have been stacked แปลว่าถูกซ้อนไว้แล้ว ไม่ต้องมีคนในรูปค่ะ"
+    "Are being stacked means someone is stacking them right now. You need to see a person doing it.",
+    "Have been stacked means they're already in a stack. No person needed. This trap catches more people than any other."
+   ],
+   "th": [
+    "are being stacked แปลว่ามีคนกำลังซ้อนอยู่ตอนนี้ ต้องเห็นคนทำในรูป",
+    "have been stacked แปลว่าถูกซ้อนไว้แล้ว ไม่ต้องมีคน กับดักนี้หลอกคนได้มากที่สุด"
    ]
   },
   {
    "k": "examples",
-   "head": "ประโยคบรรยายรูปแบบ TOEIC",
+   "head": "TOEIC-style photo sentences",
    "v": "charlie",
    "items": [
     [
@@ -75,27 +89,35 @@
     ]
    ],
    "say": [
-    "ฟังสำเนียงออสเตรเลียแบบที่เจอในข้อสอบ TOEIC จริง ซึ่งมีทั้งอเมริกัน อังกฤษ แคนาดา และออสเตรเลีย"
+    "Charlie reads these with an Australian accent. The real test mixes American, British, Canadian and Australian voices."
+   ],
+   "th": [
+    "ชาร์ลีอ่านด้วยสำเนียงออสเตรเลีย ข้อสอบจริงผสมสำเนียงอเมริกัน อังกฤษ แคนาดา และออสเตรเลีย"
    ]
   },
   {
    "k": "points",
-   "head": "Part 2: ฟังคำแรกให้ทัน",
+   "head": "Part 2: catch the first word",
    "items": [
-    "**Who / Where / When / Why / How** → คำตอบต้องตรงชนิด",
-    "Yes/No question → คำตอบอาจไม่มี yes/no เลย",
-    "ตัวเลือกที่ **เสียงซ้ำกับคำถาม** มักผิด",
-    "คำตอบอ้อม ๆ มักถูก: I'm not sure. / Let me check."
+    "**Who / Where / When / Why / How** → the answer must match",
+    "Yes/No question → the answer may have no yes or no at all",
+    "Options that **repeat a sound** from the question are usually wrong",
+    "Indirect answers are often right: I'm not sure. / Let me check."
    ],
    "say": [
-    "พาร์ตสองชี้ขาดที่คำแรกของคำถาม ถ้าได้ยิน where คำตอบต้องเป็นสถานที่ when ต้องเป็นเวลา",
-    "กับดักคือตัวเลือกที่มีคำซ้ำหรือเสียงคล้ายคำในคำถาม มักผิด",
-    "และคำตอบอ้อม ๆ อย่าง I'm not sure หรือ let me check มักเป็นคำตอบที่ถูกค่ะ"
+    "In part two, everything depends on the first word. Where needs a place. When needs a time.",
+    "Options that repeat a word or a sound from the question are usually traps.",
+    "And indirect answers, like I'm not sure, or let me check, are very often correct."
+   ],
+   "th": [
+    "พาร์ตสองทุกอย่างขึ้นกับคำแรก where ต้องตอบสถานที่ when ต้องตอบเวลา",
+    "ตัวเลือกที่มีคำหรือเสียงซ้ำกับคำถามมักเป็นกับดัก",
+    "และคำตอบอ้อม ๆ อย่าง I'm not sure หรือ let me check มักเป็นคำตอบที่ถูก"
    ]
   },
   {
    "k": "dialogue",
-   "head": "ลองฟัง 3 ข้อ",
+   "head": "Try three",
    "cast": [
     {
      "name": "Q",
@@ -139,12 +161,15 @@
     ]
    ],
    "say": [
-    "ฟังสามข้อ ข้อสุดท้ายระวัง why don't we ไม่ได้ถามเหตุผล แต่เป็นการชวน จึงตอบว่า good idea ค่ะ"
+    "Three quick ones. Careful with the last. Why don't we is not asking for a reason. It's a suggestion, so the answer is, good idea."
+   ],
+   "th": [
+    "สามข้อเร็ว ๆ ระวังข้อสุดท้าย why don't we ไม่ได้ถามเหตุผล แต่เป็นการชวน คำตอบจึงเป็น good idea"
    ]
   },
   {
    "k": "fix",
-   "head": "ตัวเลือกหลอกที่เจอบ่อย",
+   "head": "Classic decoys",
    "items": [
     [
      "Q: Where's the copier? A: Yes, I'll copy it.",
@@ -163,12 +188,17 @@
     ]
    ],
    "say": [
-    "สามแบบนี้คือกับดักคลาสสิก เสียงคล้าย ตอบผิดชนิด และคำซ้ำจากคำถาม ฝึกตัดทิ้งให้ไวค่ะ"
+    "Three classic decoys. A similar sound, like copy and copier. The wrong type of answer, like a time for a who question.",
+    "And a word repeated from the question. Train yourself to cross these out fast."
+   ],
+   "th": [
+    "กับดักคลาสสิกสามแบบ เสียงคล้าย เช่น copy กับ copier ตอบผิดชนิด เช่นตอบเวลาให้คำถาม who",
+    "และคำซ้ำจากคำถาม ฝึกตัดทิ้งให้ไว"
    ]
   },
   {
    "k": "exam",
-   "q": "(ฟัง) \"How long will the repairs take?\"",
+   "q": "(listen) \"How long will the repairs take?\"",
    "o": [
     "About two hours.",
     "Yes, they're long.",
@@ -177,15 +207,25 @@
    "a": 0,
    "why": "How long = ระยะเวลา → About two hours.",
    "say": [
-    "ข้อสอบพาร์ตสอง คำถามว่า how long will the repairs take",
-    "ถามระยะเวลา คำตอบคือ about two hours ส่วนตัวเลือกอื่นเป็นกับดักเสียงซ้ำค่ะ"
-   ]
+    "How long will the repairs take? How long asks for a length of time.",
+    "About two hours. The other options repeat sounds from the question. Classic decoys."
+   ],
+   "th": [
+    "How long will the repairs take ถามระยะเวลา",
+    "ตอบ about two hours ตัวเลือกอื่นเป็นเสียงซ้ำจากคำถาม กับดักคลาสสิก"
+   ],
+   "head": "TOEIC Part 2"
   },
   {
    "k": "tip",
-   "text": "Part 2 ตั้งใจฟัง **คำแรก** ของคำถามเหมือนชีวิตขึ้นอยู่กับมัน แล้ว **ตัดตัวเลือกที่เสียงซ้ำ** ก่อน",
+   "text": "Part 2: catch the **first word** like your life depends on it, then **cross out sound-alikes** first.",
    "say": [
-    "สรุป พาร์ตสองฟังคำแรกให้ชัด แล้วตัดตัวเลือกที่เสียงซ้ำทิ้งก่อน คะแนนจะขึ้นเร็วมากค่ะ"
+    "Summary. Lock onto the first word. Cross out the sound-alikes. Your part two score will jump fast.",
+    "Practice idea. When you watch any English show, pause after a question and guess the type of answer before they reply."
+   ],
+   "th": [
+    "สรุป จับคำแรกให้แม่น ตัดตัวเลือกเสียงซ้ำทิ้ง คะแนนพาร์ตสองจะขึ้นเร็วมาก",
+    "ไอเดียฝึก เวลาดูรายการภาษาอังกฤษ กดหยุดหลังคำถาม แล้วเดาชนิดคำตอบก่อนเขาตอบ"
    ]
   }
  ],
@@ -292,6 +332,27 @@
    ],
    "a": 0,
    "why": "พูดถึงสิ่งที่ไม่มีในรูป → ตัดทิ้ง"
+  },
+  {
+   "q": "Q: \"How often does the shuttle bus run?\"",
+   "o": [
+    "It runs fast.",
+    "Every fifteen minutes.",
+    "At the bus stop."
+   ],
+   "a": 1,
+   "why": "how often → ความถี่"
+  },
+  {
+   "q": "Photo: a man holding a ladder. Which is correct?",
+   "o": [
+    "A ladder is being painted.",
+    "The ladders have been stored.",
+    "A man is holding a ladder.",
+    "A man is climbing a tree."
+   ],
+   "a": 2,
+   "why": "มีคน → กริยา -ing ที่เห็นจริงในรูป"
   }
  ],
  "notes": [

@@ -10,56 +10,70 @@
   {
    "k": "title",
    "big": "Part 5 Speed Run",
-   "sub": "30 ข้อ ใน 10 นาที",
+   "sub": "30 questions in 10 minutes",
    "say": [
-    "สวัสดีค่ะ พาร์ตห้ามีสามสิบข้อ และเราต้องทำให้เสร็จในสิบนาที เพื่อเหลือเวลาให้พาร์ตเจ็ด วันนี้เราจะฝึกดูโจทย์แล้วรู้ทันทีว่าเป็นโจทย์แบบไหน และตอบได้โดยไม่ต้องแปลทั้งประโยคค่ะ"
+    "Part five has thirty questions, and you want them done in ten minutes. That saves time for part seven.",
+    "Today you learn to spot the question type at a glance, and answer many of them without translating the whole sentence."
+   ],
+   "th": [
+    "พาร์ตห้ามีสามสิบข้อ และเราต้องทำให้เสร็จในสิบนาที เพื่อเหลือเวลาให้พาร์ตเจ็ด",
+    "วันนี้จะฝึกดูแวบเดียวรู้ว่าเป็นโจทย์แบบไหน และตอบหลายข้อได้โดยไม่ต้องแปลทั้งประโยค"
    ]
   },
   {
    "k": "points",
-   "head": "ดูตัวเลือกก่อน: 3 แบบ",
+   "head": "Read the options first: 3 types",
    "items": [
-    "**ชนิดคำ:** success / successful / successfully / succeed → ดูตำแหน่ง",
-    "**แกรมมาร์:** has sent / sent / is sending → ดูเวลาและประธาน",
-    "**ศัพท์:** reduce / remove / reply / reserve → ต้องแปล"
+    "**Word form:** success / successful / successfully / succeed → look at the position",
+    "**Grammar:** has sent / sent / is sending → check time words and subject",
+    "**Vocabulary:** reduce / remove / reply / reserve → you must translate"
    ],
    "say": [
-    "ก่อนอ่านโจทย์ ให้ดูตัวเลือกก่อน ถ้าเป็นคำเดียวกันคนละชนิด เป็นโจทย์ชนิดคำ ดูแค่ตำแหน่งก็ตอบได้",
-    "ถ้าเป็นกริยาคนละกาล เป็นโจทย์แกรมมาร์",
-    "ถ้าเป็นคำต่างกันหมด เป็นโจทย์ศัพท์ ต้องแปลความหมายค่ะ"
+    "Read the options before the sentence. Same word in different forms? It's a word form question. Just check the position.",
+    "Same verb in different tenses? Grammar. Check the time words and the subject.",
+    "Totally different words? Vocabulary. That's the only type where you really need the meaning."
+   ],
+   "th": [
+    "อ่านตัวเลือกก่อนประโยค คำเดียวกันคนละรูป เป็นโจทย์ชนิดคำ ดูแค่ตำแหน่ง",
+    "กริยาเดียวกันคนละกาล เป็นโจทย์แกรมมาร์ ดูคำบอกเวลาและประธาน",
+    "คำต่างกันหมด เป็นโจทย์ศัพท์ แบบเดียวที่ต้องรู้ความหมายจริง ๆ"
    ]
   },
   {
    "k": "formula",
-   "head": "ตำแหน่ง → ชนิดคำ",
+   "head": "Position → word form",
    "rows": [
     [
-     "หน้าคำนาม",
+     "before a noun",
      "adjective: a **successful** launch"
     ],
     [
-     "หลัง a/the/คุณศัพท์",
+     "after a / the / adjective",
      "noun: the **success** of"
     ],
     [
-     "ขยายกริยา/คุณศัพท์",
+     "describing a verb or adjective",
      "adverb: **successfully** completed"
     ],
     [
-     "หลังประธาน (ไม่มีกริยา)",
+     "after the subject (no verb yet)",
      "verb: The team **succeeded**"
     ]
    ],
    "say": [
-    "จำตำแหน่งสี่แบบนี้ หน้าคำนามต้องเป็นคุณศัพท์",
-    "หลัง a the หรือหลังคุณศัพท์ต้องเป็นคำนาม",
-    "ถ้าขยายกริยาหรือคุณศัพท์ต้องเป็น adverb ซึ่งมักลงท้ายด้วย ly",
-    "และถ้าประโยคยังไม่มีกริยาแท้ ช่องว่างต้องเป็นกริยาค่ะ"
+    "Four positions. Before a noun, adjective. After a or the, noun.",
+    "Describing a verb or an adjective, adverb, usually ending in l-y.",
+    "And if the sentence has no main verb yet, the blank is the verb."
+   ],
+   "th": [
+    "สี่ตำแหน่ง หน้าคำนามเป็นคุณศัพท์ หลัง a หรือ the เป็นคำนาม",
+    "ขยายกริยาหรือคุณศัพท์เป็น adverb มักลงท้ายด้วย ly",
+    "และถ้าประโยคยังไม่มีกริยาแท้ ช่องว่างคือกริยา"
    ]
   },
   {
    "k": "examples",
-   "head": "หางคำบอกชนิดคำ",
+   "head": "Suffixes give it away",
    "v": "will",
    "items": [
     [
@@ -80,7 +94,10 @@
     ]
    ],
    "say": [
-    "หางของคำช่วยบอกชนิดคำได้ทันที ฟังและจำกลุ่มหางคำเหล่านี้"
+    "Word endings tell you the type instantly. Listen, and lock in these four groups."
+   ],
+   "th": [
+    "หางคำบอกชนิดคำได้ทันที ฟังแล้วจำสี่กลุ่มนี้ให้ขึ้นใจ"
    ]
   },
   {
@@ -95,9 +112,14 @@
    "a": 2,
    "why": "ขยายกริยา completed → adverb successfully",
    "say": [
-    "ลองทำแบบจับเวลา ตัวเลือกเป็นคำเดียวกันคนละชนิด เป็นโจทย์ชนิดคำ",
-    "ช่องว่างอยู่หลังกริยา completed the project ทำหน้าที่ขยายกริยา จึงตอบ successfully ไม่ต้องแปลเลยค่ะ"
-   ]
+    "Same word, different forms. Word form question. Don't translate.",
+    "The blank comes after completed the project. It describes the verb, so, successfully. Five seconds, done."
+   ],
+   "th": [
+    "คำเดียวกันคนละรูป เป็นโจทย์ชนิดคำ ไม่ต้องแปล",
+    "ช่องว่างอยู่หลัง completed the project ขยายกริยา จึงตอบ successfully ห้าวินาทีจบ"
+   ],
+   "head": "Timed: word form"
   },
   {
    "k": "exam",
@@ -111,28 +133,37 @@
    "a": 0,
    "why": "ลดเวลา → reduce the time",
    "say": [
-    "ข้อนี้ตัวเลือกต่างกันหมด เป็นโจทย์ศัพท์ ต้องแปล",
-    "ซอฟต์แวร์จะลดเวลาที่ใช้ดำเนินการคำสั่งซื้อ ตอบ reduce ค่ะ"
-   ]
+    "All four options are different words. Vocabulary. Now you translate.",
+    "The software will cut the time needed to process orders. Cut means reduce."
+   ],
+   "th": [
+    "ตัวเลือกต่างกันหมด เป็นโจทย์ศัพท์ ตอนนี้ต้องแปล",
+    "ซอฟต์แวร์จะลดเวลาที่ใช้ดำเนินการคำสั่งซื้อ ลด คือ reduce"
+   ],
+   "head": "Timed: vocabulary"
   },
   {
    "k": "points",
-   "head": "แกรมมาร์ที่ออกบ่อย",
+   "head": "Grammar that shows up a lot",
    "items": [
-    "คำเชื่อม: **although** + ประโยค / **despite** + นาม",
-    "สรรพนาม: **their / them / themselves**",
-    "บุพบท: **by** Friday, **until** 5, **within** 3 days",
-    "กาล + passive: **has been approved**",
-    "คู่คำ: **either…or**, **neither…nor**, **both…and**"
+    "Linkers: **although** + clause / **despite** + noun",
+    "Pronouns: **their / them / themselves**",
+    "Prepositions: **by** Friday, **until** 5, **within** 3 days",
+    "Tense + passive: **has been approved**",
+    "Pairs: **either…or**, **neither…nor**, **both…and**"
    ],
    "say": [
-    "หัวข้อแกรมมาร์ที่ออกบ่อย คำเชื่อม although กับ despite สรรพนาม บุพบทเวลา กาลกับ passive และคู่คำอย่าง either or",
-    "ทั้งหมดนี้เราเรียนมาแล้วในตอนก่อน ๆ และจะลงลึกเรื่องคำเชื่อมในสัปดาห์ที่สามสิบสองค่ะ"
+    "The grammar that shows up again and again. Although and despite. Pronouns. Time prepositions. Tenses and the passive. And pairs like either or.",
+    "You've already met all of these. Part five just tests them fast."
+   ],
+   "th": [
+    "แกรมมาร์ที่ออกซ้ำ ๆ although กับ despite สรรพนาม บุพบทเวลา กาลและ passive และคู่คำอย่าง either or",
+    "ทั้งหมดนี้เราเจอมาแล้ว พาร์ตห้าแค่ทดสอบแบบเร็ว"
    ]
   },
   {
    "k": "fix",
-   "head": "กับดักที่เจอบ่อย",
+   "head": "Traps",
    "items": [
     [
      "despite the rain was heavy",
@@ -151,14 +182,24 @@
     ]
    ],
    "say": [
-    "despite ตามด้วยคำนามเท่านั้น ถ้าเป็นประโยคต้องใช้ although ข้อนี้ออกแทบทุกชุดค่ะ"
+    "Despite is followed by a noun only. If a full clause follows, you need although. This one shows up in almost every test.",
+    "And before a noun, always the adjective. A successful event. Not a success event."
+   ],
+   "th": [
+    "despite ตามด้วยคำนามเท่านั้น ถ้าตามด้วยประโยคต้องใช้ although ข้อนี้ออกแทบทุกชุด",
+    "และหน้าคำนามต้องเป็นคุณศัพท์ a successful event ไม่ใช่ a success event"
    ]
   },
   {
    "k": "tip",
-   "text": "ทำ Part 5 วันละ **10 ข้อ จับเวลา 3 นาที 20 วินาที** ข้อไหนผิดจดลงสมุดกับดัก",
+   "text": "Do Part 5 **10 questions a day, timed at 3 min 20 s**. Every miss goes into your **trap notebook**.",
    "say": [
-    "การฝึกที่ได้ผลที่สุด ทำพาร์ตห้าวันละสิบข้อ จับเวลาสามนาทียี่สิบวินาที ข้อไหนผิดให้จดลงสมุดกับดักของตัวเอง แล้วอ่านทวนทุกสัปดาห์ค่ะ"
+    "The training that works best. Ten part five questions a day. Three minutes twenty seconds on the clock.",
+    "Every mistake goes into your trap notebook. Read it once a week. Your mistakes are your best teacher."
+   ],
+   "th": [
+    "วิธีฝึกที่ได้ผลที่สุด ทำพาร์ตห้าวันละสิบข้อ จับเวลาสามนาทียี่สิบวินาที",
+    "ทุกข้อที่ผิดจดลงสมุดกับดัก อ่านทวนสัปดาห์ละครั้ง ข้อผิดของเราคือครูที่ดีที่สุด"
    ]
   }
  ],
@@ -177,12 +218,12 @@
   {
    "q": "Please read the instructions ___ before you begin.",
    "o": [
-    "careful",
-    "care",
     "carefully",
+    "care",
+    "careful",
     "carefulness"
    ],
-   "a": 2,
+   "a": 0,
    "why": "ขยายกริยา read → adverb"
   },
   {
@@ -199,12 +240,12 @@
   {
    "q": "___ the bad weather, the flight left on time.",
    "o": [
-    "Despite",
-    "Although",
     "Because",
+    "Although",
+    "Despite",
     "However"
    ],
-   "a": 0,
+   "a": 2,
    "why": "ตามด้วยนามวลี → Despite"
   },
   {
@@ -221,12 +262,12 @@
   {
    "q": "The staff completed the survey ___.",
    "o": [
-    "them",
-    "their",
     "themselves",
+    "their",
+    "them",
     "they"
    ],
-   "a": 2,
+   "a": 0,
    "why": "ทำเอง → themselves"
   },
   {
@@ -243,12 +284,12 @@
   {
    "q": "Customers can pay ___ by credit card or in cash.",
    "o": [
-    "either",
-    "neither",
     "both",
+    "neither",
+    "either",
     "whether"
    ],
-   "a": 0,
+   "a": 2,
    "why": "either … or"
   },
   {
@@ -265,13 +306,35 @@
   {
    "q": "The new policy will take effect ___ next month.",
    "o": [
-    "start",
-    "started",
     "starting",
+    "started",
+    "start",
     "starts"
    ],
-   "a": 2,
+   "a": 0,
    "why": "starting next month = เริ่มตั้งแต่เดือนหน้า"
+  },
+  {
+   "q": "The ___ of the new branch is planned for May.",
+   "o": [
+    "open",
+    "opening",
+    "opened",
+    "openly"
+   ],
+   "a": 1,
+   "why": "หลัง The → noun opening"
+  },
+  {
+   "q": "___ the price was high, many customers bought it.",
+   "o": [
+    "Despite",
+    "Because of",
+    "Although",
+    "In spite"
+   ],
+   "a": 2,
+   "why": "ตามด้วยประโยค → Although"
   }
  ],
  "notes": [

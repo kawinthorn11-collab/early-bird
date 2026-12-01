@@ -10,41 +10,51 @@
   {
    "k": "title",
    "big": "Hello, this is...",
-   "sub": "โทรศัพท์และอีเมลแบบมืออาชีพ",
+   "sub": "Phone calls and emails, the professional way",
    "say": [
-    "สวัสดีค่ะ ช่วงสามของคอร์สเราจะใช้ภาษาอังกฤษในงานจริง เริ่มจากโทรศัพท์และอีเมล ซึ่งใช้ตอนฝึกงานสหกิจ และออกในข้อสอบ TOEIC พาร์ตสาม สี่ และเจ็ดด้วยค่ะ"
+    "Now we use English for real work. Phone calls and emails. You'll need them in your co-op internship.",
+    "They also appear in TOEIC parts three, four and seven. Learn them once, use them everywhere."
+   ],
+   "th": [
+    "ตอนนี้เราใช้ภาษาอังกฤษในงานจริง โทรศัพท์และอีเมล ต้องใช้ตอนฝึกงานสหกิจ",
+    "และออกใน TOEIC พาร์ตสาม สี่ และเจ็ด เรียนครั้งเดียว ใช้ได้ทุกที่"
    ]
   },
   {
    "k": "formula",
-   "head": "โครงการโทรศัพท์",
+   "head": "The phone call frame",
    "rows": [
     [
-     "แนะนำตัว",
-     "Hello, this is + ชื่อ + from + บริษัท"
+     "introduce",
+     "Hello, this is + name + from + company"
     ],
     [
-     "ขอสาย",
-     "Could I speak to + ชื่อ, please?"
+     "ask for someone",
+     "Could I speak to + name, please?"
     ],
     [
-     "บอกธุระ",
-     "I'm calling about + เรื่อง"
+     "reason",
+     "I'm calling about + topic"
     ],
     [
-     "ฝากข้อความ",
+     "leave a message",
      "Could you ask him/her to call me back?"
     ]
    ],
    "say": [
+    "Work calls have a clear frame. Introduce yourself with this is, not I am.",
+    "Ask for someone with could I speak to. Give the reason with I'm calling about.",
+    "If they're not there, say: could you ask her to call me back?"
+   ],
+   "th": [
     "โทรศัพท์งานมีโครงชัดเจน แนะนำตัวด้วย this is ไม่ใช่ I am",
     "ขอสายด้วย could I speak to บอกธุระด้วย I'm calling about",
-    "และถ้าคนที่ต้องการไม่อยู่ ขอให้โทรกลับด้วย could you ask him to call me back ค่ะ"
+    "ถ้าคนนั้นไม่อยู่ พูดว่า could you ask her to call me back"
    ]
   },
   {
    "k": "dialogue",
-   "head": "โทรหาบริษัท",
+   "head": "Calling a company",
    "cast": [
     {
      "name": "Receptionist",
@@ -93,12 +103,15 @@
     ]
    ],
    "say": [
-    "ฟังพีทโทรหาบริษัทเรื่องสัมภาษณ์ฝึกงาน สังเกตประโยคมาตรฐานทุกประโยค"
+    "Listen to Pete call a company about an internship interview. Notice that every line is a standard phrase."
+   ],
+   "th": [
+    "ฟังพีทโทรหาบริษัทเรื่องสัมภาษณ์ฝึกงาน สังเกตว่าทุกประโยคเป็นประโยคมาตรฐาน"
    ]
   },
   {
    "k": "examples",
-   "head": "ประโยคช่วยชีวิตทางโทรศัพท์",
+   "head": "Phone lifesavers",
    "v": "brian",
    "items": [
     [
@@ -119,43 +132,51 @@
     ]
    ],
    "say": [
-    "ประโยคเหล่านี้ช่วยเราได้มากตอนฟังไม่ทัน อย่าอายที่จะใช้ค่ะ"
+    "These save you when you can't catch something. Don't be shy. Professionals use them all the time."
+   ],
+   "th": [
+    "ประโยคเหล่านี้ช่วยตอนฟังไม่ทัน อย่าอาย มืออาชีพก็ใช้ตลอด"
    ]
   },
   {
    "k": "formula",
-   "head": "โครงอีเมลงาน",
+   "head": "The work email frame",
    "rows": [
     [
-     "ขึ้นต้น",
+     "greeting",
      "Dear Ms. Harris, / Hi Anna,"
     ],
     [
-     "เปิด",
+     "opening",
      "I'm writing to + V1 …"
     ],
     [
-     "เนื้อหา",
-     "1–2 ย่อหน้า สั้น ชัด"
+     "body",
+     "1–2 short, clear paragraphs"
     ],
     [
-     "ขอให้ทำ",
+     "request",
      "Could you please …? / I would appreciate it if …"
     ],
     [
-     "ปิด",
+     "closing",
      "I look forward to hearing from you. Best regards,"
     ]
    ],
    "say": [
-    "อีเมลงานก็มีโครงมาตรฐาน ขึ้นต้นด้วย dear ตามด้วยคำนำหน้าและนามสกุล",
-    "เปิดด้วย I'm writing to บอกจุดประสงค์ทันที เนื้อหาสั้นและชัด",
-    "ขอให้ทำอะไรด้วย could you please และปิดด้วย I look forward to hearing from you ค่ะ"
+    "Emails have a frame too. Dear, plus a title and family name.",
+    "Open with I'm writing to, and give the purpose right away. Keep the body short.",
+    "Ask with could you please. Close with I look forward to hearing from you."
+   ],
+   "th": [
+    "อีเมลก็มีโครง ขึ้นต้นด้วย dear ตามด้วยคำนำหน้าและนามสกุล",
+    "เปิดด้วย I'm writing to บอกจุดประสงค์ทันที เนื้อหาสั้น",
+    "ขอให้ทำด้วย could you please และปิดด้วย I look forward to hearing from you"
    ]
   },
   {
    "k": "examples",
-   "head": "ตัวอย่างอีเมล",
+   "head": "A model email",
    "v": "will",
    "items": [
     [
@@ -176,22 +197,25 @@
     ]
    ],
    "say": [
-    "ฟังอีเมลยืนยันนัดสัมภาษณ์สั้น ๆ ที่ครบทุกส่วน"
+    "Listen to a short email confirming an interview. Every part of the frame is here."
+   ],
+   "th": [
+    "ฟังอีเมลสั้น ๆ ยืนยันนัดสัมภาษณ์ ครบทุกส่วนของโครง"
    ]
   },
   {
    "k": "fix",
-   "head": "พลาดบ่อย",
+   "head": "Traps",
    "items": [
     [
-     "Hello, I am Pete. (โทรศัพท์)",
+     "Hello, I am Pete. (phone)",
      "Hello, **this is** Pete.",
-     "ทางโทรศัพท์ใช้ this is"
+     "on the phone: this is"
     ],
     [
      "Dear Mrs. Anna,",
      "**Dear Ms. Harris,** / **Hi Anna,**",
-     "Ms./Mr. + นามสกุล"
+     "Ms./Mr. + family name"
     ],
     [
      "Please reply me.",
@@ -201,19 +225,28 @@
     [
      "I want to know the price.",
      "**Could you let me know** the price?",
-     "สุภาพกว่า"
+     "more polite"
     ]
    ],
    "say": [
-    "ระวังการใช้คำนำหน้า Ms หรือ Mr ต้องตามด้วยนามสกุล ไม่ใช่ชื่อต้น",
-    "และ reply ต้องมี to เสมอค่ะ"
+    "Ms. and Mr. go with the family name, never the first name. Dear Ms. Harris.",
+    "And reply always takes to. Please reply to me. Or even better, please let me know."
+   ],
+   "th": [
+    "Ms. และ Mr. ใช้กับนามสกุล ไม่ใช่ชื่อต้น Dear Ms. Harris",
+    "และ reply ต้องมี to เสมอ please reply to me หรือดีกว่านั้น please let me know"
    ]
   },
   {
    "k": "tip",
-   "text": "เขียนอีเมลให้ **อ่านจบใน 30 วินาที**: จุดประสงค์ในประโยคแรก ขอให้ทำอะไรให้ชัด",
+   "text": "Write emails that can be **read in 30 seconds**: purpose in line one, a clear request.",
    "say": [
-    "เคล็ดลับอีเมลงาน ต้องอ่านจบได้ในสามสิบวินาที บอกจุดประสงค์ในประโยคแรก และบอกให้ชัดว่าอยากให้ผู้รับทำอะไรค่ะ"
+    "The thirty-second rule. Your reader should finish your email in thirty seconds.",
+    "Purpose in the first line. A clear request. Done."
+   ],
+   "th": [
+    "กฎสามสิบวินาที ผู้รับต้องอ่านอีเมลจบได้ในสามสิบวินาที",
+    "จุดประสงค์ในบรรทัดแรก ขอให้ทำอะไรให้ชัด จบ"
    ]
   }
  ],
@@ -327,6 +360,28 @@
    ],
    "a": 0,
    "why": "ขอให้พูดซ้ำแบบสุภาพ"
+  },
+  {
+   "q": "\"Could you speak a little more ___, please?\"",
+   "o": [
+    "slow",
+    "slowly",
+    "slower than",
+    "slowness"
+   ],
+   "a": 1,
+   "why": "ขยายกริยา speak → slowly"
+  },
+  {
+   "q": "Which is the best way to open a work email?",
+   "o": [
+    "I am Pete. I want internship.",
+    "Hey! What's up?",
+    "I'm writing to ask about the internship.",
+    "Reply me soon."
+   ],
+   "a": 2,
+   "why": "I'm writing to + จุดประสงค์"
   }
  ],
  "notes": [

@@ -10,30 +10,40 @@
   {
    "k": "title",
    "big": "TOEIC Listening & Reading",
-   "sub": "ข้อสอบวัดภาษาอังกฤษในการทำงาน",
+   "sub": "The workplace English test employers ask for",
    "say": [
-    "สวัสดีค่ะ เข้าสู่สาย TOEIC แล้ว TOEIC Listening and Reading เป็นข้อสอบที่บริษัทในไทยใช้รับคนเข้าทำงานมากที่สุด นักศึกษาเอกอังกฤษควรมีคะแนนก่อนจบ วันนี้จะเห็นภาพรวมทั้งหมดในตอนเดียวค่ะ"
+    "TOEIC Listening and Reading is one of the tests Thai employers ask for most. As an English major, you want a strong score before you graduate.",
+    "Today you get the whole map in one clip. Seven parts, two hundred questions, one plan."
+   ],
+   "th": [
+    "TOEIC Listening and Reading เป็นข้อสอบที่นายจ้างในไทยขอบ่อยที่สุดตัวหนึ่ง นักศึกษาเอกอังกฤษควรมีคะแนนดี ๆ ก่อนจบ",
+    "วันนี้จะเห็นแผนที่ทั้งหมดในคลิปเดียว เจ็ดพาร์ต สองร้อยข้อ หนึ่งแผน"
    ]
   },
   {
    "k": "points",
-   "head": "ภาพรวม",
+   "head": "The big picture",
    "items": [
-    "ปรนัย **200 ข้อ** ทั้งหมด 4 ตัวเลือก (Part 2 มี 3 ตัวเลือก)",
-    "**Listening** 100 ข้อ ประมาณ **45 นาที**",
-    "**Reading** 100 ข้อ **75 นาที**",
-    "คะแนนเต็ม **990** (ฟัง 5–495, อ่าน 5–495)",
-    "เนื้อหาเป็นเรื่อง **ที่ทำงาน** และชีวิตประจำวัน"
+    "**200** multiple-choice questions, 4 options (Part 2 has 3)",
+    "**Listening:** 100 questions, about **45 minutes**",
+    "**Reading:** 100 questions, **75 minutes**",
+    "Top score **990** (each section 5–495)",
+    "Topics: **the workplace** and everyday life"
    ],
    "say": [
-    "ข้อสอบมีสองร้อยข้อ ฟังหนึ่งร้อยข้อประมาณสี่สิบห้านาที อ่านหนึ่งร้อยข้อเจ็ดสิบห้านาที",
+    "Two hundred questions. Listening is a hundred questions in about forty-five minutes. Reading is a hundred in seventy-five.",
+    "The top score is nine ninety. Each section is worth up to four ninety-five.",
+    "Everything happens at work. Emails, meetings, hotel bookings, business trips."
+   ],
+   "th": [
+    "สองร้อยข้อ การฟังหนึ่งร้อยข้อประมาณสี่สิบห้านาที การอ่านหนึ่งร้อยข้อเจ็ดสิบห้านาที",
     "คะแนนเต็มเก้าร้อยเก้าสิบ แต่ละส่วนเต็มสี่ร้อยเก้าสิบห้า",
-    "เนื้อหาเป็นเรื่องในที่ทำงาน เช่น อีเมล ประชุม การจองโรงแรม และการเดินทางค่ะ"
+    "เนื้อหาเป็นเรื่องในที่ทำงาน อีเมล ประชุม จองโรงแรม เดินทางไปทำงาน"
    ]
   },
   {
    "k": "chart",
-   "head": "จำนวนข้อแต่ละพาร์ต",
+   "head": "Questions per part",
    "kind": "bar",
    "labels": [
     "P1",
@@ -46,7 +56,7 @@
    ],
    "series": [
     {
-     "name": "จำนวนข้อ",
+     "name": "questions",
      "data": [
       6,
       25,
@@ -59,78 +69,95 @@
     }
    ],
    "say": [
-    "ดูกราฟจำนวนข้อ พาร์ตหนึ่งถึงสี่เป็นการฟัง พาร์ตห้าถึงเจ็ดเป็นการอ่าน",
-    "พาร์ตเจ็ดการอ่านมีมากที่สุดห้าสิบสี่ข้อ และเป็นพาร์ตที่คนหมดเวลาบ่อยที่สุดค่ะ"
+    "Look at the bars. Parts one to four are listening. Parts five to seven are reading.",
+    "Part seven is the giant. Fifty-four questions, and it's where most people run out of time."
+   ],
+   "th": [
+    "ดูกราฟแท่ง พาร์ตหนึ่งถึงสี่เป็นการฟัง ห้าถึงเจ็ดเป็นการอ่าน",
+    "พาร์ตเจ็ดใหญ่ที่สุด ห้าสิบสี่ข้อ และเป็นพาร์ตที่คนหมดเวลาบ่อยที่สุด"
    ]
   },
   {
    "k": "formula",
-   "head": "Listening 4 พาร์ต",
+   "head": "Listening: 4 parts",
    "rows": [
     [
      "Part 1 (6)",
-     "ดูรูป → เลือกประโยคที่บรรยายรูปถูก"
+     "Photo → pick the sentence that describes it"
     ],
     [
      "Part 2 (25)",
-     "ฟังคำถาม → เลือกคำตอบ (3 ตัวเลือก)"
+     "Question → pick the reply (3 options)"
     ],
     [
      "Part 3 (39)",
-     "บทสนทนา 2–3 คน → 3 คำถามต่อชุด"
+     "Conversations, 2–3 speakers → 3 questions each"
     ],
     [
      "Part 4 (30)",
-     "คนพูดคนเดียว (ประกาศ ข้อความเสียง) → 3 คำถาม"
+     "One speaker (announcement, voicemail) → 3 questions"
     ]
    ],
    "say": [
-    "การฟังมีสี่พาร์ต พาร์ตหนึ่งดูรูป พาร์ตสองคำถามคำตอบสั้น ๆ",
-    "พาร์ตสามบทสนทนา และพาร์ตสี่คนพูดคนเดียว เช่นประกาศหรือข้อความเสียง",
-    "ตัวเลือกในพาร์ตหนึ่งและสองไม่ได้พิมพ์ในข้อสอบ ต้องฟังอย่างเดียวค่ะ"
+    "Part one, photos. Part two, a question and three short replies.",
+    "Part three, conversations. Part four, one person talking, like an announcement or a voicemail.",
+    "In parts one and two, the options are not printed. You hear them once, and that's it."
+   ],
+   "th": [
+    "พาร์ตหนึ่งดูรูป พาร์ตสองคำถามกับคำตอบสั้นสามตัวเลือก",
+    "พาร์ตสามบทสนทนา พาร์ตสี่คนพูดคนเดียว เช่นประกาศหรือข้อความเสียง",
+    "พาร์ตหนึ่งและสองไม่มีตัวเลือกพิมพ์ไว้ ได้ยินครั้งเดียวเท่านั้น"
    ]
   },
   {
    "k": "formula",
-   "head": "Reading 3 พาร์ต",
+   "head": "Reading: 3 parts",
    "rows": [
     [
      "Part 5 (30)",
-     "เติมคำในประโยค: แกรมมาร์ + คำศัพท์"
+     "Sentence gaps: grammar + vocabulary"
     ],
     [
      "Part 6 (16)",
-     "เติมคำในข้อความ 4 ชุด (มีเติมทั้งประโยคด้วย)"
+     "Gaps in 4 short texts (some full sentences)"
     ],
     [
      "Part 7 (54)",
-     "อ่านจับใจความ: ข้อความเดี่ยว คู่ และสามชิ้น"
+     "Reading: single, double and triple texts"
     ]
    ],
    "say": [
-    "การอ่านมีสามพาร์ต พาร์ตห้าเติมคำในประโยค เป็นแกรมมาร์ที่เราเรียนมาทั้งหมด",
-    "พาร์ตหกเติมคำในข้อความ และพาร์ตเจ็ดอ่านจับใจความ มีทั้งข้อความเดี่ยวและหลายชิ้นที่ต้องโยงข้อมูลข้ามกันค่ะ"
+    "Part five, fill the gap in one sentence. That's all the grammar you've learned so far.",
+    "Part six, gaps inside short texts. Part seven, reading. Single texts, plus sets of two or three texts you have to connect."
+   ],
+   "th": [
+    "พาร์ตห้าเติมคำในประโยค คือแกรมมาร์ทั้งหมดที่เรียนมา",
+    "พาร์ตหกเติมคำในข้อความ พาร์ตเจ็ดอ่านจับใจความ มีทั้งข้อความเดี่ยว และชุดสองสามชิ้นที่ต้องโยงข้อมูลกัน"
    ]
   },
   {
    "k": "points",
-   "head": "แผนเวลา Reading 75 นาที",
+   "head": "Reading time plan: 75 minutes",
    "items": [
-    "Part 5: ประมาณ **10 นาที** (ข้อละ 20 วินาที)",
-    "Part 6: ประมาณ **8 นาที**",
-    "Part 7: ที่เหลือ **55 นาที**",
-    "ข้อไหนเกิน 1 นาที **เดาแล้วข้าม** ไม่มีหักคะแนน"
+    "Part 5: about **10 minutes** (20 seconds each)",
+    "Part 6: about **8 minutes**",
+    "Part 7: the remaining **55 minutes**",
+    "Stuck over 1 minute? **Guess and move on.** No penalty."
    ],
    "say": [
-    "แผนเวลาที่แนะนำ พาร์ตห้าสิบนาที พาร์ตหกแปดนาที เหลือเวลาให้พาร์ตเจ็ดห้าสิบห้านาที",
-    "TOEIC ไม่หักคะแนนตอบผิด ห้ามเว้นว่างเด็ดขาด ข้อไหนติดเกินหนึ่งนาทีให้เดาแล้วไปต่อค่ะ"
+    "The time plan. Part five in ten minutes. Part six in eight. That leaves fifty-five minutes for part seven.",
+    "TOEIC doesn't take points away for wrong answers. Never leave a blank. Stuck for a minute? Guess and go."
+   ],
+   "th": [
+    "แผนเวลา พาร์ตห้าสิบนาที พาร์ตหกแปดนาที เหลือห้าสิบห้านาทีให้พาร์ตเจ็ด",
+    "TOEIC ไม่หักคะแนนตอบผิด ห้ามเว้นว่าง ติดเกินหนึ่งนาที เดาแล้วไปต่อ"
    ]
   },
   {
    "k": "compare",
-   "head": "ตั้งเป้าคะแนน (โดยประมาณ)",
+   "head": "Set a target (rough guide)",
    "a": {
-    "title": "ระดับ CEFR โดยประมาณ",
+    "title": "Approx. CEFR",
     "items": [
      "~550+ : B1",
      "~785+ : B2",
@@ -138,23 +165,32 @@
     ]
    },
    "b": {
-    "title": "งานในไทยมักขอ",
+    "title": "Jobs in Thailand often ask for",
     "items": [
-     "หลายบริษัท: 500–600+",
-     "สายการบิน/โรงแรม: 600–750+",
-     "บริษัทข้ามชาติ: 750+"
+     "Many companies: 500–600+",
+     "Airlines / hotels: 600–750+",
+     "Multinationals: 750+"
     ]
    },
    "say": [
-    "เทียบคร่าว ๆ คะแนนประมาณห้าร้อยห้าสิบขึ้นไปอยู่ระดับ B1 และราวเจ็ดร้อยแปดสิบห้าขึ้นไปเป็น B2",
-    "เป้าหมายของเราใน 1 ปีคือเจ็ดร้อยขึ้นไป ตัวเลขเกณฑ์ของแต่ละบริษัทเปลี่ยนได้ ให้เช็กประกาศรับสมัครจริงเสมอนะคะ"
+    "Roughly, five fifty and up is around B1. Seven eighty-five and up is around B2.",
+    "Your target: B2 level before term one starts, then higher by the end of the year. Company requirements vary, so always check the real job ad."
+   ],
+   "th": [
+    "คร่าว ๆ ห้าร้อยห้าสิบขึ้นไปประมาณ B1 เจ็ดร้อยแปดสิบห้าขึ้นไปประมาณ B2",
+    "เป้าของคุณคือระดับ B2 ก่อนเปิดเทอมหนึ่ง แล้วสูงขึ้นอีกภายในสิ้นปี เกณฑ์แต่ละบริษัทต่างกัน เช็กประกาศรับสมัครจริงเสมอ"
    ]
   },
   {
    "k": "tip",
-   "text": "ก่อนสอบจริง: เช็กรอบสอบ ค่าสอบ และเอกสารที่ **เว็บไซต์ผู้จัดสอบอย่างเป็นทางการในไทย** เท่านั้น",
+   "text": "Before you book: check test dates, fees and documents on the **official test organiser's website in Thailand** only.",
    "say": [
-    "ข้อมูลรอบสอบ ค่าสอบ และเอกสารที่ต้องใช้ เปลี่ยนได้ทุกปี ให้เช็กที่เว็บไซต์ผู้จัดสอบอย่างเป็นทางการก่อนสมัครทุกครั้ง แล้วตอนหน้าเราจะเจาะพาร์ตหนึ่งกับสองกันค่ะ"
+    "Test dates, fees and documents can change every year. Check the official organiser's website before you book.",
+    "Next clip: parts one and two, and the traps the test makers love."
+   ],
+   "th": [
+    "รอบสอบ ค่าสอบ และเอกสาร เปลี่ยนได้ทุกปี เช็กเว็บไซต์ผู้จัดสอบอย่างเป็นทางการก่อนจองเสมอ",
+    "คลิปหน้า พาร์ตหนึ่งและสอง กับดักที่คนออกข้อสอบชอบใช้"
    ]
   }
  ],
@@ -164,118 +200,139 @@
    "o": [
     "100",
     "150",
-    "200",
-    "120"
+    "120",
+    "200"
    ],
-   "a": 2,
+   "a": 3,
    "why": "ฟัง 100 + อ่าน 100 = 200 ข้อ"
   },
   {
    "q": "What is the highest possible total score?",
    "o": [
-    "900",
     "990",
+    "900",
     "1000",
     "495"
    ],
-   "a": 1,
+   "a": 0,
    "why": "คะแนนเต็ม 990 (ส่วนละ 495)"
   },
   {
    "q": "How long is the Reading section?",
    "o": [
     "45 minutes",
-    "60 minutes",
     "75 minutes",
+    "60 minutes",
     "90 minutes"
    ],
-   "a": 2,
+   "a": 1,
    "why": "Reading 75 นาที"
   },
   {
    "q": "In which part do you look at photographs?",
    "o": [
-    "Part 1",
-    "Part 2",
     "Part 3",
+    "Part 2",
+    "Part 1",
     "Part 5"
    ],
-   "a": 0,
+   "a": 2,
    "why": "Part 1 = Photographs"
   },
   {
    "q": "Part 2 is different because each question has only ___ options.",
    "o": [
     "two",
-    "three",
+    "five",
     "four",
-    "five"
+    "three"
    ],
-   "a": 1,
+   "a": 3,
    "why": "Question–Response มี 3 ตัวเลือก"
   },
   {
    "q": "Which part has the most questions?",
    "o": [
-    "Part 3",
+    "Part 7",
     "Part 5",
     "Part 4",
-    "Part 7"
+    "Part 3"
    ],
-   "a": 3,
+   "a": 0,
    "why": "Part 7 มี 54 ข้อ"
   },
   {
    "q": "Part 5 tests mainly:",
    "o": [
-    "grammar and vocabulary in sentences",
     "long conversations",
+    "grammar and vocabulary in sentences",
     "photographs",
     "short talks"
    ],
-   "a": 0,
+   "a": 1,
    "why": "Incomplete Sentences = แกรมมาร์ + ศัพท์"
   },
   {
    "q": "If you don't know an answer in TOEIC, you should:",
    "o": [
     "leave it blank",
-    "guess and move on",
     "go back at the end only",
+    "guess and move on",
     "choose two answers"
    ],
-   "a": 1,
+   "a": 2,
    "why": "ไม่หักคะแนน → เดาแล้วไปต่อ"
   },
   {
    "q": "In Part 4, you hear:",
    "o": [
-    "one speaker giving a talk or message",
+    "two passages to read",
     "a photograph description",
     "a question with three replies",
-    "two passages to read"
+    "one speaker giving a talk or message"
    ],
-   "a": 0,
+   "a": 3,
    "why": "Part 4 = Short Talks คนพูดคนเดียว"
   },
   {
    "q": "A TOEIC score around 785 or above is roughly:",
    "o": [
-    "A2",
-    "B1",
     "B2",
+    "B1",
+    "A2",
     "A1"
    ],
-   "a": 2,
+   "a": 0,
    "why": "ประมาณ B2 (เทียบคร่าว ๆ)"
+  },
+  {
+   "q": "In Parts 1 and 2, the answer options are:",
+   "o": [
+    "printed in the test book",
+    "only heard, not printed",
+    "shown on a screen",
+    "written by you"
+   ],
+   "a": 1,
+   "why": "ตัวเลือก Part 1–2 ไม่ได้พิมพ์ ฟังอย่างเดียว"
+  },
+  {
+   "q": "About how long should you spend on Part 5?",
+   "o": [
+    "30 minutes",
+    "55 minutes",
+    "10 minutes",
+    "2 minutes"
+   ],
+   "a": 2,
+   "why": "ประมาณ 10 นาที เพื่อเหลือเวลาให้ Part 7"
   }
  ],
  "notes": [
   {
-   "h": "แผนเตรียม TOEIC ในคอร์สนี้",
+   "h": "สาย TOEIC ในคอร์สนี้",
    "items": [
-    "W21 ภาพรวม · W23 Part 1–2 · W25 Part 5 · W26 ข้อสอบจำลอง",
-    "W29 Part 3–4 · W31 Part 6–7 · W49 กลยุทธ์สุดท้าย",
+    "ภาพรวม → Part 1–2 → Part 5 → Part 3–4 → Part 6–7 → ข้อสอบจำลอง",
     "ทุกวัน: ศัพท์ธุรกิจ 10 คำ + ฟังพอดแคสต์ธุรกิจ 10 นาที"
    ]
   },

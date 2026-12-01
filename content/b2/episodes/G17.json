@@ -10,37 +10,47 @@
   {
    "k": "title",
    "big": "It must be...",
-   "sub": "นักสืบภาษาอังกฤษ: เดาจากหลักฐาน",
+   "sub": "English detective: guess from the evidence",
    "say": [
-    "สวัสดีค่ะ วันนี้เราจะเป็นนักสืบกัน เวลาเห็นหลักฐานแล้วเดาว่าน่าจะเป็นอะไร ภาษาอังกฤษใช้ must might และ can't โดยแต่ละตัวบอกระดับความมั่นใจต่างกันค่ะ"
+    "Today you're a detective. You see evidence, and you make a guess. English does this with must, might and can't.",
+    "Each one shows a different level of confidence. Pick the right one, and you sound smart and careful at the same time."
+   ],
+   "th": [
+    "วันนี้คุณคือนักสืบ เห็นหลักฐานแล้วเดา ภาษาอังกฤษใช้ must, might และ can't",
+    "แต่ละตัวบอกระดับความมั่นใจต่างกัน เลือกถูก จะฟังทั้งฉลาดและรอบคอบ"
    ]
   },
   {
    "k": "formula",
-   "head": "มาตรวัดความมั่นใจ",
+   "head": "The confidence meter",
    "rows": [
     [
-     "มั่นใจ 90% ว่าใช่",
+     "90% sure it's true",
      "must + V1"
     ],
     [
-     "อาจจะ 50%",
+     "maybe, 50%",
      "might / may / could + V1"
     ],
     [
-     "มั่นใจ 90% ว่าไม่ใช่",
+     "90% sure it's NOT true",
      "can't + V1"
     ]
    ],
    "say": [
-    "ลองนึกถึงมาตรวัด must คือเกือบแน่ใจว่าใช่",
-    "might may could คืออาจจะ ประมาณห้าสิบห้าสิบ",
-    "can't คือเกือบแน่ใจว่าไม่ใช่ ระวังนะคะ ตรงข้ามของ must ในความหมายนี้คือ can't ไม่ใช่ mustn't"
+    "Picture a meter. Must means you're almost sure it's true.",
+    "Might, may and could mean maybe. Around fifty-fifty.",
+    "Can't means you're almost sure it's not true. Careful: the opposite of must here is can't, not mustn't."
+   ],
+   "th": [
+    "นึกถึงมาตรวัด must คือเกือบแน่ใจว่าใช่",
+    "might, may, could คืออาจจะ ประมาณห้าสิบห้าสิบ",
+    "can't คือเกือบแน่ใจว่าไม่ใช่ ระวัง ตรงข้ามของ must ในความหมายนี้คือ can't ไม่ใช่ mustn't"
    ]
   },
   {
    "k": "examples",
-   "head": "ตอนนี้",
+   "head": "Guessing about now",
    "v": "george",
    "items": [
     [
@@ -61,34 +71,41 @@
     ]
    ],
    "say": [
-    "ฟังการเดาเรื่องตอนนี้จากหลักฐานรอบตัว"
+    "Listen to guesses about right now, based on evidence. George reads them with a British accent."
+   ],
+   "th": [
+    "ฟังการเดาเรื่องตอนนี้จากหลักฐาน จอร์จอ่านด้วยสำเนียงอังกฤษ"
    ]
   },
   {
    "k": "formula",
-   "head": "เดาเรื่องอดีต",
+   "head": "Guessing about the past",
    "rows": [
     [
-     "อดีต ใช่แน่",
+     "past, sure",
      "must + have + V3"
     ],
     [
-     "อดีต อาจจะ",
-     "might/may/could + have + V3"
+     "past, maybe",
+     "might / may / could + have + V3"
     ],
     [
-     "อดีต ไม่ใช่แน่",
-     "can't/couldn't + have + V3"
+     "past, sure NOT",
+     "can't / couldn't + have + V3"
     ]
    ],
    "say": [
+    "To guess about something that already happened, add have plus verb three.",
+    "The ground is wet. It must have rained. You didn't see the rain, but the evidence is clear."
+   ],
+   "th": [
     "ถ้าเดาเรื่องที่เกิดไปแล้ว เพิ่ม have บวกกริยาช่องสาม",
-    "เช่น the ground is wet it must have rained พื้นเปียก ฝนต้องตกแน่ ๆ ค่ะ"
+    "พื้นเปียก it must have rained ไม่ได้เห็นฝนตก แต่หลักฐานชัด"
    ]
   },
   {
    "k": "examples",
-   "head": "อดีต",
+   "head": "The past",
    "v": "eric",
    "items": [
     [
@@ -109,22 +126,25 @@
     ]
    ],
    "say": [
-    "ฟังการเดาเรื่องอดีต สังเกตว่าเจ้าของภาษาพูด must have เร็วเป็น มัสทัฟ"
+    "Listen for the sound. Native speakers say must have very fast. Must've. Might've. Could've. Repeat it that way."
+   ],
+   "th": [
+    "ฟังเสียงให้ดี เจ้าของภาษาพูด must have เร็วมาก เป็น มัสทัฟ ไมท์ทัฟ คูดทัฟ พูดตามแบบนั้น"
    ]
   },
   {
    "k": "fix",
-   "head": "พลาดบ่อย",
+   "head": "Traps",
    "items": [
     [
-     "He mustn't be at home. (เดา)",
+     "He mustn't be at home. (guess)",
      "He **can't be** at home.",
-     "เดาว่าไม่ใช่ใช้ can't"
+     "guessing 'not' → can't"
     ],
     [
      "She must went home.",
      "She **must have gone** home.",
-     "อดีตใช้ have + V3"
+     "past → have + V3"
     ],
     [
      "It might rained last night.",
@@ -133,7 +153,12 @@
     ]
    ],
    "say": [
-    "mustn't แปลว่าห้าม ใช้เดาไม่ได้ ถ้าเดาว่าไม่ใช่ต้องใช้ can't ค่ะ"
+    "Mustn't means it's not allowed. You can't use it for guessing. To guess no, use can't.",
+    "And for the past, never put verb two after must. Must have gone. Might have rained."
+   ],
+   "th": [
+    "mustn't แปลว่าห้าม ใช้เดาไม่ได้ ถ้าเดาว่าไม่ใช่ต้องใช้ can't",
+    "และเรื่องอดีต ห้ามใส่ช่องสองหลัง must ต้องเป็น must have gone, might have rained"
    ]
   },
   {
@@ -148,15 +173,25 @@
    "a": 1,
    "why": "เดาเรื่องที่เกิดแล้ว (already) อย่างมั่นใจ → must have gone",
    "say": [
-    "ข้อนี้ไม่อยู่ที่โต๊ะ และมีคำว่า already แปลว่าเกิดไปแล้ว",
-    "เดาแบบมั่นใจในอดีต จึงตอบ must have gone ค่ะ"
-   ]
+    "He isn't at his desk, and we see the word already. So it happened in the past.",
+    "A confident guess about the past. Must have gone."
+   ],
+   "th": [
+    "เขาไม่อยู่ที่โต๊ะ และมีคำว่า already แปลว่าเกิดไปแล้ว",
+    "เดาแบบมั่นใจเรื่องอดีต ตอบ must have gone"
+   ],
+   "head": "TOEIC Part 5"
   },
   {
    "k": "tip",
-   "text": "ใช้ใน IELTS Speaking เวลาไม่แน่ใจ: **It might be…** / **It could have been…** ฟังเป็นธรรมชาติกว่า *I don't know*",
+   "text": "IELTS Speaking, not sure? Say **It might be…** / **It could have been…** instead of *I don't know*.",
    "say": [
-    "เทคนิค IELTS เวลาไม่แน่ใจ อย่าตอบแค่ I don't know ให้ใช้ it might be หรือ it could have been แล้วเดาต่อ จะได้คะแนนไวยากรณ์ด้วยค่ะ"
+    "IELTS trick. When you're not sure, don't just say I don't know.",
+    "Say, it might be, or it could have been, and keep guessing. You keep talking, and you show off grammar at the same time."
+   ],
+   "th": [
+    "เทคนิค IELTS เวลาไม่แน่ใจ อย่าตอบแค่ I don't know",
+    "ให้พูด it might be หรือ it could have been แล้วเดาต่อ ได้พูดต่อ และโชว์ไวยากรณ์ไปพร้อมกัน"
    ]
   }
  ],
@@ -270,6 +305,28 @@
    ],
    "a": 0,
    "why": "มั่นใจจากหลักฐาน → must"
+  },
+  {
+   "q": "\"Is that Mike?\" \"It ___ be. Mike is much taller.\"",
+   "o": [
+    "must",
+    "can't",
+    "might",
+    "should"
+   ],
+   "a": 1,
+   "why": "มั่นใจว่าไม่ใช่ → can't"
+  },
+  {
+   "q": "The meeting room is empty. The meeting ___ already.",
+   "o": [
+    "can't finish",
+    "must finish",
+    "must have finished",
+    "might finishing"
+   ],
+   "a": 2,
+   "why": "เดาเรื่องที่เกิดแล้ว → must have + V3"
   }
  ],
  "notes": [

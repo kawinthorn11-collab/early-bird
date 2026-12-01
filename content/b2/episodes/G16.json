@@ -10,14 +10,19 @@
   {
    "k": "title",
    "big": "She said that...",
-   "sub": "เล่าต่อว่าคนอื่นพูดอะไร",
+   "sub": "Tell people what others said",
    "say": [
-    "สวัสดีค่ะ ในชีวิตจริงเราเล่าต่อคำพูดคนอื่นตลอด เช่น อาจารย์บอกว่าพรุ่งนี้มีสอบ วันนี้มาเรียนวิธีเล่าต่อแบบถูกแกรมมาร์ ที่เรียกว่า reported speech ค่ะ"
+    "Your teacher says there's a test tomorrow. Later, you tell your friend. That's reported speech, and you use it every single day.",
+    "The main move is simple. Step the tense one step back into the past."
+   ],
+   "th": [
+    "อาจารย์บอกว่าพรุ่งนี้มีสอบ แล้วเราไปเล่าต่อให้เพื่อน นั่นคือ reported speech ซึ่งเราใช้ทุกวัน",
+    "หลักสำคัญง่ายมาก ถอยกาลไปหนึ่งขั้นสู่อดีต"
    ]
   },
   {
    "k": "formula",
-   "head": "ถอยกาลหนึ่งขั้น",
+   "head": "One step back",
    "rows": [
     [
      "present simple",
@@ -37,13 +42,17 @@
     ]
    ],
    "say": [
-    "หลักใหญ่คือถอยกาลไปหนึ่งขั้น เพราะตอนที่เราเล่า คำพูดนั้นกลายเป็นอดีตแล้ว",
-    "present กลายเป็น past past กลายเป็น past perfect will เป็น would และ can เป็น could ค่ะ"
+    "When you report, the words are already in the past. So present becomes past, and past becomes past perfect.",
+    "Will becomes would. Can becomes could. Learn this card, and half the topic is done."
+   ],
+   "th": [
+    "ตอนเล่าต่อ คำพูดนั้นกลายเป็นอดีตแล้ว present จึงเป็น past และ past เป็น past perfect",
+    "will เป็น would, can เป็น could จำการ์ดนี้ได้ ก็จบไปครึ่งเรื่อง"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟังเทียบ",
+   "head": "Listen and compare",
    "v": "brian",
    "items": [
     [
@@ -64,34 +73,41 @@
     ]
    ],
    "say": [
-    "ฟังการเปลี่ยนแต่ละคู่ สังเกตว่านอกจากกาล สรรพนามและคำบอกเวลาก็เปลี่ยนด้วยค่ะ"
+    "Listen to each pair. Pronouns and time words change too. I becomes she. Yesterday becomes the day before."
+   ],
+   "th": [
+    "ฟังทีละคู่ สรรพนามและคำบอกเวลาก็เปลี่ยนด้วย I เป็น she และ yesterday เป็น the day before"
    ]
   },
   {
    "k": "compare",
    "head": "say vs tell",
    "a": {
-    "title": "say (ไม่ต้องมีคนฟัง)",
+    "title": "say (no listener needed)",
     "items": [
      "She **said** (that) she was busy.",
-     "She **said to me** that… (ต้องมี to)"
+     "She **said to me** that… (needs to)"
     ]
    },
    "b": {
-    "title": "tell + คน",
+    "title": "tell + person",
     "items": [
      "She **told me** (that) she was busy.",
-     "~~She told that…~~ ผิด"
+     "~~She told that…~~ wrong"
     ]
    },
    "say": [
-    "say กับ tell ต่างกันตรงที่ tell ต้องตามด้วยคนเสมอ told me told him",
-    "ส่วน say ไม่ต้องมีคนฟัง ถ้าจะใส่ต้องมี to เช่น said to me ค่ะ"
+    "Say and tell. Tell always needs a person right after it. Told me. Told him.",
+    "Say doesn't need a listener. If you add one, use to. She said to me."
+   ],
+   "th": [
+    "say กับ tell, tell ต้องตามด้วยคนเสมอ told me, told him",
+    "say ไม่ต้องมีคนฟัง ถ้าจะใส่ต้องมี to เช่น she said to me"
    ]
   },
   {
    "k": "formula",
-   "head": "คำถาม และคำสั่ง",
+   "head": "Questions and commands",
    "rows": [
     [
      "Yes/No",
@@ -99,22 +115,27 @@
     ],
     [
      "Wh-",
-     "asked + wh + S + V (ไม่สลับ)"
+     "asked + wh + S + V (no inversion)"
     ],
     [
-     "คำสั่ง/ขอ",
-     "told/asked + คน + (not) to + V1"
+     "commands / requests",
+     "told/asked + person + (not) to + V1"
     ]
    ],
    "say": [
-    "ถ้าเล่าคำถาม yes no ใช้ asked if และเรียงประโยคแบบบอกเล่า ไม่สลับกริยาช่วย",
-    "คำถาม wh ก็เช่นกัน เช่น she asked where I lived",
-    "ส่วนคำสั่งหรือคำขอใช้ told หรือ asked แล้วตามด้วยคน และ to หรือ not to ค่ะ"
+    "Yes-no questions become asked if, and the word order goes back to a normal statement. He asked if I was ready.",
+    "Wh questions too. She asked where I lived. Not, where did I live.",
+    "Commands use told or asked, plus a person, plus to. She told us to close the door. She told me not to be late."
+   ],
+   "th": [
+    "คำถาม yes no ใช้ asked if และเรียงคำแบบประโยคบอกเล่า He asked if I was ready",
+    "คำถาม wh ก็เช่นกัน she asked where I lived ไม่ใช่ where did I live",
+    "คำสั่งใช้ told หรือ asked ตามด้วยคนและ to เช่น told us to close the door, told me not to be late"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟังแล้วพูดตาม",
+   "head": "Listen and repeat",
    "v": "strict",
    "items": [
     [
@@ -135,12 +156,15 @@
     ]
    ],
    "say": [
-    "ฟังและพูดตามสี่ประโยค ระวังลำดับคำในคำถามที่ถูกเล่าต่อ"
+    "Repeat all four. Watch the word order in the reported questions. Subject first, then the verb."
+   ],
+   "th": [
+    "พูดตามทั้งสี่ประโยค ระวังลำดับคำในคำถามที่ถูกเล่าต่อ ประธานมาก่อนกริยา"
    ]
   },
   {
    "k": "fix",
-   "head": "พลาดบ่อย",
+   "head": "Traps",
    "items": [
     [
      "He told that he was hungry.",
@@ -159,8 +183,12 @@
     ]
    ],
    "say": [
-    "ข้อผิดอันดับหนึ่งคือ told that ไม่มีคน",
-    "และอันดับสองคือยังเรียงเป็นคำถามอยู่ทั้งที่เป็นการเล่าต่อแล้วค่ะ"
+    "Mistake one: told that, with no person. Mistake two: keeping question order, like she asked where did I live.",
+    "Mistake three: he told me don't worry. The fix is, he told me not to worry."
+   ],
+   "th": [
+    "ข้อผิดที่หนึ่ง told that โดยไม่มีคน ข้อสอง ยังเรียงแบบคำถาม เช่น she asked where did I live",
+    "ข้อสาม he told me don't worry ที่ถูกคือ he told me not to worry"
    ]
   },
   {
@@ -175,15 +203,25 @@
    "a": 1,
    "why": "คำถามที่ถูกเล่าต่อ → เรียงแบบบอกเล่า + ถอยกาล",
    "say": [
-    "ข้อนี้เป็นคำถามที่ถูกเล่าต่อ ต้องเรียงแบบบอกเล่า ประธานก่อนกริยา",
-    "และถอย will เป็น would ตอบ the order would arrive ค่ะ"
-   ]
+    "This is a reported question, so it uses statement order. Subject, then verb.",
+    "And will steps back to would. The order would arrive."
+   ],
+   "th": [
+    "นี่คือคำถามที่ถูกเล่าต่อ จึงเรียงแบบบอกเล่า ประธานแล้วตามด้วยกริยา",
+    "และ will ถอยเป็น would ตอบ the order would arrive"
+   ],
+   "head": "TOEIC Part 5"
   },
   {
    "k": "tip",
-   "text": "ถ้าสิ่งที่พูด **ยังจริงอยู่** ไม่ถอยกาลก็ได้: He said the library **opens** at 8.",
+   "text": "Still true now? No back-shift needed: He said the library **opens** at 8. Tonight: report one thing someone told you today.",
    "say": [
-    "หมายเหตุสุดท้าย ถ้าสิ่งที่พูดยังเป็นจริงอยู่ตอนเล่า ไม่ต้องถอยกาลก็ได้ เช่นห้องสมุดเปิดแปดโมงเหมือนเดิมค่ะ"
+    "One exception. If it's still true now, you can keep the present. He said the library opens at eight.",
+    "Tonight's mission. Report one thing someone told you today. In English. Out loud."
+   ],
+   "th": [
+    "ข้อยกเว้นหนึ่ง ถ้ายังเป็นจริงอยู่ตอนนี้ ใช้ present ได้ He said the library opens at eight",
+    "ภารกิจคืนนี้ เล่าต่อหนึ่งเรื่องที่มีคนบอกคุณวันนี้ เป็นภาษาอังกฤษ พูดออกเสียง"
    ]
   }
  ],
@@ -202,12 +240,12 @@
   {
    "q": "She ___ me that the class was cancelled.",
    "o": [
-    "said",
-    "spoke",
     "told",
+    "spoke",
+    "said",
     "talked"
    ],
-   "a": 2,
+   "a": 0,
    "why": "มี me → told"
   },
   {
@@ -224,12 +262,12 @@
   {
    "q": "He asked me ___ I liked spicy food.",
    "o": [
-    "if",
-    "that",
     "what",
+    "that",
+    "if",
     "do"
    ],
-   "a": 0,
+   "a": 2,
    "why": "yes/no question → if/whether"
   },
   {
@@ -246,12 +284,12 @@
   {
    "q": "The doctor told me ___ more water.",
    "o": [
-    "drink",
-    "drinking",
     "to drink",
+    "drinking",
+    "drink",
     "drank"
    ],
-   "a": 2,
+   "a": 0,
    "why": "told + คน + to V"
   },
   {
@@ -268,12 +306,12 @@
   {
    "q": "\"I visited Paris last year.\" → He said he ___ Paris the year before.",
    "o": [
-    "had visited",
-    "has visited",
     "visited",
+    "has visited",
+    "had visited",
     "visits"
    ],
-   "a": 0,
+   "a": 2,
    "why": "past → past perfect"
   },
   {
@@ -290,13 +328,35 @@
   {
    "q": "\"Can you swim?\" → He asked if I ___ swim.",
    "o": [
-    "can",
-    "may",
     "could",
+    "may",
+    "can",
     "will"
    ],
-   "a": 2,
+   "a": 0,
    "why": "can → could"
+  },
+  {
+   "q": "She asked me where ___.",
+   "o": [
+    "did I live",
+    "I lived",
+    "do I live",
+    "lived I"
+   ],
+   "a": 1,
+   "why": "คำถามที่ถูกเล่าต่อ → เรียงแบบบอกเล่า"
+  },
+  {
+   "q": "\"I'm leaving tomorrow.\" → He said he was leaving ___.",
+   "o": [
+    "tomorrow ago",
+    "yesterday",
+    "the next day",
+    "the day before"
+   ],
+   "a": 2,
+   "why": "tomorrow → the next day"
   }
  ],
  "notes": [

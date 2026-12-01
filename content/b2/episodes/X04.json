@@ -10,78 +10,97 @@
   {
    "k": "title",
    "big": "Part 3 & Part 4",
-   "sub": "69 ข้อ หัวใจของคะแนนฟัง",
+   "sub": "69 questions: the heart of your listening score",
    "say": [
-    "สวัสดีค่ะ พาร์ตสามกับสี่รวมกันหกสิบเก้าข้อ เกินครึ่งของคะแนนฟัง เคล็ดลับไม่ใช่ฟังให้ออกทุกคำ แต่คือรู้ล่วงหน้าว่าต้องฟังหาอะไรค่ะ"
+    "Parts three and four together are sixty-nine questions. That's more than half your listening score.",
+    "The secret is not understanding every word. It's knowing what to listen for before the audio starts."
+   ],
+   "th": [
+    "พาร์ตสามและสี่รวมกันหกสิบเก้าข้อ เกินครึ่งของคะแนนฟัง",
+    "เคล็ดลับไม่ใช่ฟังออกทุกคำ แต่คือรู้ก่อนเสียงเริ่มว่าต้องฟังหาอะไร"
    ]
   },
   {
    "k": "points",
-   "head": "จังหวะทอง: อ่านล่วงหน้า",
+   "head": "The golden moment: preview",
    "items": [
-    "ระหว่างเสียงอ่านคำสั่ง → **อ่านคำถาม 3 ข้อของชุดแรก**",
-    "ขีดเส้นใต้ **คำสำคัญ**: who, where, why, what will … do next",
-    "ฟังไปตอบไป **ห้ามรอจนจบ**",
-    "ตอบเสร็จ → **อ่านคำถามชุดถัดไปทันที**"
+    "While the directions play → **read the 3 questions of set one**",
+    "Underline **key words**: who, where, why, what will … do next",
+    "Answer while you listen. **Don't wait for the end.**",
+    "Done? → **read the next set right away**"
    ],
    "say": [
-    "จังหวะทองคือช่วงที่เสียงอ่านคำสั่ง ให้รีบอ่านคำถามสามข้อของชุดแรกเลย",
+    "The golden moment is while the directions are playing. Use it to read the three questions of the first set.",
+    "Underline the key words, then answer while you listen. Don't wait for the conversation to end.",
+    "Once you've answered, read the next set right away. Keep this rhythm all the way through."
+   ],
+   "th": [
+    "จังหวะทองคือช่วงที่เสียงอ่านคำสั่ง ใช้อ่านคำถามสามข้อของชุดแรก",
     "ขีดเส้นใต้คำสำคัญ แล้วฟังไปตอบไป ไม่ต้องรอให้บทสนทนาจบ",
-    "พอตอบครบ ให้อ่านคำถามชุดต่อไปทันที ใช้เวลาที่เสียงอ่านคำถามทำแบบนี้ไปตลอดค่ะ"
+    "ตอบครบแล้ว อ่านคำถามชุดต่อไปทันที รักษาจังหวะนี้ไปจนจบ"
    ]
   },
   {
    "k": "compare",
-   "head": "ลำดับคำถามตามเนื้อเรื่อง",
+   "head": "Questions follow the story",
    "a": {
-    "title": "คำถามทั่วไป",
+    "title": "General questions",
     "items": [
      "What is the conversation mainly about?",
      "Where do the speakers probably work?",
-     "→ ฟังจาก **ช่วงต้น**"
+     "→ listen at the **start**"
     ]
    },
    "b": {
-    "title": "คำถามเจาะจง/ต่อไป",
+    "title": "Specific / next steps",
     "items": [
      "What does the woman ask for?",
      "What will the man probably do next?",
-     "→ **กลาง** และ **ท้าย**"
+     "→ **middle** and **end**"
     ]
    },
    "say": [
-    "คำถามสามข้อมักเรียงตามเนื้อเรื่อง ข้อแรกมักถามเรื่องหลักหรือสถานที่ คำตอบอยู่ช่วงต้น",
-    "ข้อสุดท้ายมักถามว่าจะทำอะไรต่อ คำตอบอยู่ประโยคท้าย ๆ ค่ะ"
+    "The three questions usually follow the story. The first often asks about the topic or place. The answer comes early.",
+    "The last often asks what someone will do next. The answer comes at the end."
+   ],
+   "th": [
+    "คำถามสามข้อมักเรียงตามเนื้อเรื่อง ข้อแรกมักถามหัวข้อหรือสถานที่ คำตอบมาช่วงต้น",
+    "ข้อสุดท้ายมักถามว่าใครจะทำอะไรต่อ คำตอบอยู่ช่วงท้าย"
    ]
   },
   {
    "k": "compare",
-   "head": "กับดัก: คำเดียวกัน vs paraphrase",
+   "head": "Trap: same words vs paraphrase",
    "say": [
-    "กับดักใหญ่ที่สุด ตัวเลือกที่ถูกมักไม่ใช้คำเดิม แต่พูดใหม่ด้วยคำอื่น เรียกว่า paraphrase",
-    "เช่นได้ยิน printer is jammed ตัวเลือกที่ถูกเขียนว่า some equipment is broken",
-    "ส่วนตัวเลือกที่มีคำเดียวกับที่ได้ยินเป๊ะ ๆ มักเป็นกับดัก ต้องเช็กว่าตอบคำถามนั้นจริงไหมค่ะ"
+    "The biggest trap. The right option usually doesn't use the same words. It says it another way. That's a paraphrase.",
+    "You hear, the printer is jammed. The right option says, some equipment is broken.",
+    "An option with the exact words you heard is often a trap. Check that it really answers the question."
    ],
    "a": {
-    "title": "ถูก = พูดใหม่ด้วยคำอื่น",
+    "title": "Right = said in other words",
     "items": [
-     "ได้ยิน: the **printer** is jammed",
-     "ตัวเลือกถูก: **Some equipment** is broken.",
-     "ได้ยิน: I'll **email** the schedule → **Send** some information"
+     "You hear: the **printer** is jammed",
+     "Right option: **Some equipment** is broken.",
+     "You hear: I'll **email** the schedule → **Send** some information"
     ]
    },
    "b": {
-    "title": "กับดัก = คำซ้ำเป๊ะ",
+    "title": "Trap = exact same words",
     "items": [
-     "ตัวเลือกที่มีคำตรงกับที่ได้ยินเป๊ะ มักผิด",
-     "ได้ยิน *Thursday* แต่ถามเรื่องอื่น อย่าเลือกเพราะคุ้นหู",
-     "เช็กว่าตอบ **คำถามนี้** จริงไหม"
+     "An option with the exact words you heard is often wrong",
+     "You heard *Thursday*, but the question is about something else",
+     "Check that it answers **this question**"
     ]
-   }
+   },
+   "th": [
+    "กับดักใหญ่ที่สุด ตัวเลือกที่ถูกมักไม่ใช้คำเดิม แต่พูดด้วยคำอื่น เรียกว่า paraphrase",
+    "ได้ยิน the printer is jammed ตัวเลือกที่ถูกเขียนว่า some equipment is broken",
+    "ตัวเลือกที่มีคำตรงกับที่ได้ยินเป๊ะ ๆ มักเป็นกับดัก เช็กว่าตอบคำถามนั้นจริงไหม"
+   ]
   },
   {
    "k": "dialogue",
-   "head": "ลองฟังชุดหนึ่ง",
+   "head": "Try one set",
    "cast": [
     {
      "name": "Woman",
@@ -115,41 +134,58 @@
     ]
    ],
    "say": [
-    "ลองฟังชุดนี้ แล้วคิดในใจว่าปัญหาคืออะไร ผู้หญิงต้องการอะไร และผู้ชายจะทำอะไรต่อ"
+    "Try this set. In your head, answer three questions. What's the problem? What does the woman want? What will the man do next?"
+   ],
+   "th": [
+    "ลองฟังชุดนี้ ตอบในใจสามข้อ ปัญหาคืออะไร ผู้หญิงต้องการอะไร ผู้ชายจะทำอะไรต่อ"
    ]
   },
   {
    "k": "points",
-   "head": "เฉลยและการ paraphrase",
+   "head": "Answers and paraphrases",
    "items": [
-    "ปัญหา: a broken leg → **A product was damaged.**",
-    "ผู้หญิงต้องการ: a replacement → **A new item.**",
-    "ผู้ชายจะทำ: arrange a delivery → **Send another desk.**"
+    "Problem: a broken leg → **A product was damaged.**",
+    "She wants: a replacement → **A new item.**",
+    "He will: arrange a delivery → **Send another desk.**"
    ],
    "say": [
-    "เฉลย ปัญหาคือขาโต๊ะหัก ตัวเลือกที่ถูกเขียนว่า a product was damaged",
-    "ผู้หญิงต้องการ replacement คือของชิ้นใหม่ และผู้ชายจะจัดส่งโต๊ะตัวใหม่ เห็นไหมคะว่าไม่มีตัวเลือกไหนใช้คำเดิมเลย"
+    "The problem: a broken desk leg. The right option says, a product was damaged.",
+    "She wants a replacement, so, a new item. He'll arrange a delivery, so, send another desk. Not one option used the original words."
+   ],
+   "th": [
+    "ปัญหา ขาโต๊ะหัก ตัวเลือกที่ถูกเขียนว่า a product was damaged",
+    "เธอต้องการ replacement คือของชิ้นใหม่ เขาจะจัดส่ง คือส่งโต๊ะตัวใหม่ ไม่มีตัวเลือกไหนใช้คำเดิมเลย"
    ]
   },
   {
    "k": "points",
-   "head": "คำถามพิเศษ",
+   "head": "Special questions",
    "items": [
-    "**Graphic question:** ดูตาราง/แผนที่ แล้วฟังข้อมูลที่ **ไม่อยู่** ในรูป",
-    "**Intention question:** Why does the man say, \"That's a surprise\"? → ดู **ประโยคก่อนหน้า**",
-    "**Part 4:** ประโยคแรกบอก **ประเภท** (announcement, voicemail, tour, ad)"
+    "**Graphic question:** look at the table or map, then listen for the info that is **not** in it",
+    "**Intention question:** Why does the man say, \"That's a surprise\"? → listen to **the line before**",
+    "**Part 4:** the first sentence tells you the **type** (announcement, voicemail, tour, ad)"
    ],
    "say": [
-    "มีคำถามพิเศษสองแบบ แบบกราฟิกให้ดูตารางหรือแผนที่ คำตอบได้จากการเชื่อมข้อมูลในรูปกับที่ได้ยิน",
-    "แบบถามเจตนา ทำไมผู้พูดพูดประโยคนี้ ให้ฟังบริบทประโยคก่อนหน้า",
-    "และพาร์ตสี่ ประโยคแรกจะบอกว่าเป็นประกาศ ข้อความเสียง หรือโฆษณา ซึ่งช่วยตอบคำถามแรกได้ทันทีค่ะ"
+    "Two special types. Graphic questions: connect what you see in the table or map with what you hear.",
+    "Intention questions ask why someone says a line. The answer is in the line just before it.",
+    "And in part four, the first sentence tells you if it's an announcement, a voicemail or an ad. That often answers question one."
+   ],
+   "th": [
+    "คำถามพิเศษสองแบบ แบบกราฟิก เชื่อมสิ่งที่เห็นในตารางหรือแผนที่กับสิ่งที่ได้ยิน",
+    "แบบถามเจตนา ถามว่าทำไมผู้พูดพูดประโยคนี้ คำตอบอยู่ในประโยคก่อนหน้า",
+    "และพาร์ตสี่ ประโยคแรกบอกว่าเป็นประกาศ ข้อความเสียง หรือโฆษณา มักตอบคำถามแรกได้ทันที"
    ]
   },
   {
    "k": "tip",
-   "text": "ฝึก **ฟังแล้วพูดคำตอบด้วยคำของตัวเอง** (paraphrase) วันละ 1 ชุด จะเห็นคำตอบที่ถูกเร็วขึ้นมาก",
+   "text": "Daily drill: listen to one set, then **say the answers in your own words** (paraphrase).",
    "say": [
-    "การฝึกประจำวัน ฟังหนึ่งชุด แล้วลองเล่าคำตอบด้วยคำของตัวเอง เป็นการฝึก paraphrase ทักษะเดียวกับที่ข้อสอบวัด และใช้ได้กับ IELTS ด้วยค่ะ"
+    "Your daily drill. Listen to one set, then say the answers in your own words.",
+    "That's paraphrasing, the exact skill the test measures. And it works for IELTS too."
+   ],
+   "th": [
+    "การฝึกประจำวัน ฟังหนึ่งชุด แล้วพูดคำตอบด้วยคำของตัวเอง",
+    "นั่นคือการ paraphrase ทักษะเดียวกับที่ข้อสอบวัด และใช้กับ IELTS ได้ด้วย"
    ]
   }
  ],
@@ -263,6 +299,28 @@
    ],
    "a": 0,
    "why": "3 คำถามต่อชุด"
+  },
+  {
+   "q": "You hear: \"Our flight has been pushed back two hours.\" Which option is a paraphrase?",
+   "o": [
+    "The flight is pushed.",
+    "The flight is delayed.",
+    "Two flights are back.",
+    "The flight was cancelled."
+   ],
+   "a": 1,
+   "why": "pushed back = delayed"
+  },
+  {
+   "q": "In Part 4, \"Thank you for calling City Bank. Our office is now closed\" is most likely:",
+   "o": [
+    "a tour",
+    "a radio ad",
+    "a recorded message",
+    "a meeting"
+   ],
+   "a": 2,
+   "why": "ข้อความอัตโนมัติทางโทรศัพท์"
   }
  ],
  "notes": [
