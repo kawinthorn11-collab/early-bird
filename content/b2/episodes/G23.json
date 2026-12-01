@@ -10,36 +10,45 @@
   {
    "k": "title",
    "big": "Nominalisation",
-   "sub": "เขียนให้ดูเป็นวิชาการด้วยคำนาม",
+   "sub": "Sound academic by using nouns",
    "say": [
-    "สวัสดีค่ะ ภาษาพูดใช้กริยาเยอะ แต่ภาษาวิชาการใช้คำนามเยอะ การแปลงกริยาเป็นคำนาม เรียกว่า nominalisation ทำให้งานเขียน IELTS ดูเป็นวิชาการทันที และเป็นพื้นฐานของโจทย์ชนิดคำใน TOEIC ด้วยค่ะ"
+    "Spoken English uses lots of verbs. Academic English uses lots of nouns.",
+    "Turning verbs into nouns is called nominalisation. It makes IELTS writing sound academic, and it's the base of TOEIC word form questions."
+   ],
+   "th": [
+    "ภาษาพูดใช้กริยาเยอะ ภาษาวิชาการใช้คำนามเยอะ",
+    "การแปลงกริยาเป็นคำนาม เรียกว่า nominalisation ทำให้ IELTS Writing ฟังวิชาการ และเป็นพื้นฐานของโจทย์ชนิดคำใน TOEIC"
    ]
   },
   {
    "k": "compare",
-   "head": "พูด vs เขียนวิชาการ",
+   "head": "Spoken vs academic",
    "a": {
-    "title": "ภาษาพูด (กริยา)",
+    "title": "Spoken (verbs)",
     "items": [
      "Prices **rose** quickly, so people **were worried**.",
      "If we **reduce** waste, the city will be cleaner."
     ]
    },
    "b": {
-    "title": "ภาษาวิชาการ (คำนาม)",
+    "title": "Academic (nouns)",
     "items": [
      "**The rapid rise in prices** caused **public concern**.",
      "**A reduction in waste** would lead to **a cleaner city**."
     ]
    },
    "say": [
-    "ดูความต่าง ภาษาพูดบอกว่าราคาขึ้นเร็ว คนเลยกังวล",
-    "ภาษาวิชาการแปลงเป็นคำนามวลี the rapid rise in prices caused public concern สั้นกว่า และดูเป็นทางการกว่ามากค่ะ"
+    "Spoken: prices rose quickly, so people were worried.",
+    "Academic: the rapid rise in prices caused public concern. Shorter, and much more formal."
+   ],
+   "th": [
+    "ภาษาพูด prices rose quickly, so people were worried",
+    "ภาษาวิชาการ the rapid rise in prices caused public concern สั้นกว่า และเป็นทางการกว่ามาก"
    ]
   },
   {
    "k": "formula",
-   "head": "หางคำนามจากกริยา",
+   "head": "Noun endings from verbs",
    "rows": [
     [
      "-tion / -sion",
@@ -59,14 +68,17 @@
     ]
    ],
    "say": [
-    "หางคำนามจากกริยาที่ใช้บ่อย tion sion เช่น reduction decision",
-    "ment เช่น development improvement ance ence เช่น performance",
-    "และ al กับ ure เช่น arrival failure ค่ะ"
+    "Nouns from verbs. T-I-O-N and S-I-O-N, like reduction and decision. M-E-N-T, like development.",
+    "A-N-C-E and E-N-C-E, like performance. And A-L and U-R-E, like arrival and failure."
+   ],
+   "th": [
+    "คำนามจากกริยา tion, sion เช่น reduction, decision และ ment เช่น development",
+    "ance, ence เช่น performance และ al, ure เช่น arrival, failure"
    ]
   },
   {
    "k": "formula",
-   "head": "หางคำนามจากคุณศัพท์",
+   "head": "Noun endings from adjectives",
    "rows": [
     [
      "-ity",
@@ -86,13 +98,17 @@
     ]
    ],
    "say": [
-    "คำนามจากคุณศัพท์ ity เช่น ability popularity ness เช่น awareness",
-    "ce เช่น importance difference และ th เช่น strength length ค่ะ"
+    "Nouns from adjectives. I-T-Y, like ability. N-E-S-S, like awareness.",
+    "C-E, like importance. And T-H, like strength and length."
+   ],
+   "th": [
+    "คำนามจากคุณศัพท์ ity เช่น ability และ ness เช่น awareness",
+    "ce เช่น importance และ th เช่น strength, length"
    ]
   },
   {
    "k": "examples",
-   "head": "แปลงเป็นวิชาการ",
+   "head": "Make it academic",
    "v": "george",
    "items": [
     [
@@ -113,22 +129,25 @@
     ]
    ],
    "say": [
-    "ฟังการแปลงประโยคเป็นคำนามวลี ใช้ในบทนำและบทสรุปของเรียงความได้เลยค่ะ"
+    "Listen to each sentence turn into a noun phrase. Use these in your essay introductions and conclusions."
+   ],
+   "th": [
+    "ฟังแต่ละประโยคแปลงเป็นคำนามวลี ใช้ในบทนำและบทสรุปของเรียงความได้เลย"
    ]
   },
   {
    "k": "fix",
-   "head": "พลาดบ่อย",
+   "head": "Traps",
    "items": [
     [
      "The develop of technology…",
      "The **development** of technology…",
-     "หลัง the ต้องเป็นนาม"
+     "after the → noun"
     ],
     [
      "There is a lot of important in education.",
      "Education is of great **importance**.",
-     "important เป็นคุณศัพท์"
+     "important is an adjective"
     ],
     [
      "The increase of prices…",
@@ -137,7 +156,12 @@
     ]
    ],
    "say": [
-    "ระวังบุพบท increase rise fall ตามด้วย in เมื่อบอกสิ่งที่เพิ่มขึ้น เช่น an increase in prices ค่ะ"
+    "After the, you need a noun. The development of technology, not the develop.",
+    "And increase, rise and fall take in. An increase in prices."
+   ],
+   "th": [
+    "หลัง the ต้องเป็นคำนาม the development of technology ไม่ใช่ the develop",
+    "และ increase, rise, fall ใช้ in เช่น an increase in prices"
    ]
   },
   {
@@ -152,15 +176,25 @@
    "a": 2,
    "why": "หลัง The + ก่อน of → noun: introduction",
    "say": [
-    "โจทย์ชนิดคำ หลัง the และก่อน of ต้องเป็นคำนาม",
-    "ตอบ introduction ค่ะ"
-   ]
+    "Word form question. After the, and before of. That spot needs a noun.",
+    "Introduction."
+   ],
+   "th": [
+    "โจทย์ชนิดคำ หลัง the และก่อน of ตำแหน่งนี้ต้องเป็นคำนาม",
+    "ตอบ introduction"
+   ],
+   "head": "TOEIC Part 5"
   },
   {
    "k": "tip",
-   "text": "จดศัพท์เป็น **ครอบครัวคำ**: decide · decision · decisive · decisively แทนการจดคำเดียว",
+   "text": "Learn words as **word families**: decide · decision · decisive · decisively — not one word at a time.",
    "say": [
-    "เทคนิคจดศัพท์ ให้จดเป็นครอบครัวคำ กริยา นาม คุณศัพท์ และ adverb ช่วยทั้ง TOEIC พาร์ตห้า และ IELTS lexical resource ค่ะ"
+    "Vocabulary hack. Learn words as families. Decide, decision, decisive, decisively.",
+    "One family helps you in TOEIC part five and in IELTS vocabulary scores at the same time."
+   ],
+   "th": [
+    "เทคนิคจำศัพท์ จดเป็นครอบครัวคำ decide, decision, decisive, decisively",
+    "ครอบครัวเดียวช่วยทั้ง TOEIC พาร์ตห้า และคะแนนคำศัพท์ IELTS ไปพร้อมกัน"
    ]
   }
  ],
@@ -274,6 +308,28 @@
    ],
    "a": 0,
    "why": "-ity → noun"
+  },
+  {
+   "q": "There has been a sharp ___ in the number of online shoppers.",
+   "o": [
+    "increasing",
+    "increase",
+    "increased",
+    "increasingly"
+   ],
+   "a": 1,
+   "why": "a sharp + noun"
+  },
+  {
+   "q": "The ___ of the team surprised everyone.",
+   "o": [
+    "strong",
+    "strongly",
+    "strength",
+    "strengthen"
+   ],
+   "a": 2,
+   "why": "หลัง the → noun strength"
   }
  ],
  "notes": [

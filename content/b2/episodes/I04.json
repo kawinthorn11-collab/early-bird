@@ -10,41 +10,51 @@
   {
    "k": "title",
    "big": "Writing Task 1",
-   "sub": "150 คำ 20 นาที โครงที่ใช้ได้ทุกกราฟ",
+   "sub": "150 words, 20 minutes, one frame for every chart",
    "say": [
-    "สวัสดีค่ะ Writing Task 1 ให้เวลาประมาณยี่สิบนาที เขียนอย่างน้อยหนึ่งร้อยห้าสิบคำ บรรยายกราฟ ตาราง แผนที่ หรือกระบวนการ วันนี้เราจะได้โครงสี่ย่อหน้าที่ใช้ได้กับทุกโจทย์ค่ะ"
+    "Writing task one gives you about twenty minutes to write at least a hundred and fifty words. A graph, a table, a map or a process.",
+    "Today you get a four-paragraph frame that works for every one of them."
+   ],
+   "th": [
+    "Writing Task 1 ให้เวลาประมาณยี่สิบนาที เขียนอย่างน้อยหนึ่งร้อยห้าสิบคำ บรรยายกราฟ ตาราง แผนที่ หรือกระบวนการ",
+    "วันนี้ได้โครงสี่ย่อหน้าที่ใช้ได้กับทุกแบบ"
    ]
   },
   {
    "k": "formula",
-   "head": "โครง 4 ย่อหน้า",
+   "head": "4-paragraph frame",
    "rows": [
     [
      "1. Introduction",
-     "paraphrase โจทย์ 1 ประโยค"
+     "paraphrase the task in 1 sentence"
     ],
     [
      "2. Overview",
-     "แนวโน้มหลัก 2 อย่าง (ไม่มีตัวเลข)"
+     "2 main trends (no numbers)"
     ],
     [
      "3. Body 1",
-     "รายละเอียด + ตัวเลข กลุ่มที่ 1"
+     "details + numbers, group 1"
     ],
     [
      "4. Body 2",
-     "รายละเอียด + ตัวเลข กลุ่มที่ 2"
+     "details + numbers, group 2"
     ]
    ],
    "say": [
-    "โครงมีสี่ย่อหน้า ย่อหน้าแรกเขียนโจทย์ใหม่ด้วยคำของเราหนึ่งประโยค",
-    "ย่อหน้าที่สองคือ overview บอกแนวโน้มหลักสองอย่าง ไม่ต้องใส่ตัวเลข",
-    "ย่อหน้าสามและสี่ ลงรายละเอียดพร้อมตัวเลข แบ่งข้อมูลเป็นสองกลุ่มค่ะ"
+    "Paragraph one rewrites the task in your own words. One sentence.",
+    "Paragraph two is the overview. Two main trends, no numbers.",
+    "Paragraphs three and four give the details with numbers, split into two groups."
+   ],
+   "th": [
+    "ย่อหน้าแรกเขียนโจทย์ใหม่ด้วยคำของเรา หนึ่งประโยค",
+    "ย่อหน้าสองคือ overview แนวโน้มหลักสองอย่าง ไม่ใส่ตัวเลข",
+    "ย่อหน้าสามและสี่ลงรายละเอียดพร้อมตัวเลข แบ่งเป็นสองกลุ่ม"
    ]
   },
   {
    "k": "chart",
-   "head": "ตัวอย่างโจทย์: ผู้ใช้จักรยานเช่าในเมือง (พันครั้ง/เดือน)",
+   "head": "Sample task: city bike rentals (thousands per month)",
    "kind": "bar",
    "labels": [
     "2022",
@@ -73,14 +83,17 @@
     }
    ],
    "say": [
-    "ดูกราฟตัวอย่าง การเช่าจักรยานวันธรรมดาเพิ่มขึ้นทุกปี จากสี่หมื่นเป็นเก้าหมื่นห้าพันครั้ง",
-    "ส่วนวันหยุดค่อนข้างคงที่ อยู่ราวสามหมื่นครั้ง",
-    "นี่แหละคือสองแนวโน้มหลักที่ต้องใส่ใน overview ค่ะ"
+    "Look at the sample. Weekday rentals rose every year, from forty thousand to ninety-five thousand.",
+    "Weekend rentals stayed fairly flat, around thirty thousand. Those are the two trends for your overview."
+   ],
+   "th": [
+    "ดูกราฟตัวอย่าง การเช่าวันธรรมดาเพิ่มขึ้นทุกปี จากสี่หมื่นเป็นเก้าหมื่นห้าพัน",
+    "วันหยุดค่อนข้างคงที่ ราวสามหมื่น นี่คือสองแนวโน้มสำหรับ overview"
    ]
   },
   {
    "k": "examples",
-   "head": "Intro + Overview",
+   "head": "Intro + overview",
    "v": "eric",
    "items": [
     [
@@ -97,7 +110,10 @@
     ]
    ],
    "say": [
-    "ฟังบทนำและ overview สังเกตว่า overview ไม่มีตัวเลขเลย มีแต่แนวโน้มและการเปรียบเทียบ"
+    "Listen to the introduction and overview. Notice that the overview has no numbers at all. Just trends and comparisons."
+   ],
+   "th": [
+    "ฟังบทนำและ overview สังเกตว่า overview ไม่มีตัวเลขเลย มีแค่แนวโน้มและการเปรียบเทียบ"
    ]
   },
   {
@@ -119,52 +135,69 @@
     ]
    ],
    "say": [
-    "ฟังย่อหน้า body เลือกตัวเลขที่สำคัญ ไม่ต้องใส่ทุกตัว และใช้คำเปรียบเทียบอย่าง by contrast ค่ะ"
+    "Now the body. Pick the key numbers, not every number. And compare with words like by contrast."
+   ],
+   "th": [
+    "ต่อด้วย body เลือกตัวเลขสำคัญ ไม่ต้องใส่ทุกตัว และเปรียบเทียบด้วยคำอย่าง by contrast"
    ]
   },
   {
    "k": "fix",
-   "head": "พลาดบ่อย",
+   "head": "Traps",
    "items": [
     [
-     "The graph shows the number of bike rentals… (ลอกโจทย์ทั้งประโยค)",
+     "The graph shows the number of bike rentals… (copied task)",
      "The bar chart **compares** how many bikes were rented…",
-     "ต้อง paraphrase"
+     "paraphrase it"
     ],
     [
      "I think people like cycling more.",
-     "(ตัดทิ้ง)",
-     "Task 1 ห้ามใส่ความเห็น"
+     "(delete it)",
+     "no opinions in Task 1"
     ],
     [
      "In 2022 40, in 2023 55, in 2024 70…",
      "Weekday rentals **climbed steadily from 40,000 to 70,000**.",
-     "ไม่ไล่ตัวเลขทีละตัว"
+     "don't list every number"
     ]
    ],
    "say": [
-    "สามข้อห้าม ห้ามลอกโจทย์ทั้งประโยค ห้ามใส่ความเห็นส่วนตัว และห้ามไล่ตัวเลขทีละตัวโดยไม่มีการเปรียบเทียบค่ะ"
+    "Three don'ts. Don't copy the task sentence. Don't give your opinion.",
+    "And don't list every number one by one without comparing."
+   ],
+   "th": [
+    "สามข้อห้าม ห้ามลอกประโยคโจทย์ ห้ามใส่ความเห็น",
+    "และห้ามไล่ตัวเลขทีละตัวโดยไม่เปรียบเทียบ"
    ]
   },
   {
    "k": "points",
-   "head": "ประเภทอื่นที่อาจเจอ",
+   "head": "Other task types",
    "items": [
-    "**Process:** ใช้ passive + First, Next, Finally",
-    "**Map:** ใช้ was replaced by, was converted into, to the north of",
-    "**Pie chart:** ใช้ accounted for, the largest proportion",
-    "**Table:** เลือกค่าสูงสุด/ต่ำสุด/ที่เปลี่ยนมากสุด"
+    "**Process:** passive + First, Next, Finally",
+    "**Map:** was replaced by, was converted into, to the north of",
+    "**Pie chart:** accounted for, the largest proportion",
+    "**Table:** pick the highest, lowest and biggest change"
    ],
    "say": [
-    "นอกจากกราฟยังมีแบบกระบวนการที่ใช้ passive แบบแผนที่ที่ใช้คำว่า was replaced by",
-    "แบบวงกลมใช้ accounted for และแบบตาราง ให้เลือกค่าสูงสุด ต่ำสุด และที่เปลี่ยนมากที่สุดค่ะ"
+    "Other types. A process uses the passive, with first, next, finally. A map uses was replaced by.",
+    "A pie chart uses accounted for. And for a table, pick the highest, the lowest and the biggest change."
+   ],
+   "th": [
+    "แบบอื่น ๆ กระบวนการใช้ passive กับ first, next, finally แผนที่ใช้ was replaced by",
+    "แผนภูมิวงกลมใช้ accounted for และตาราง เลือกค่าสูงสุด ต่ำสุด และที่เปลี่ยนมากที่สุด"
    ]
   },
   {
    "k": "tip",
-   "text": "ใช้เวลา: **3 นาทีวางแผน** (หา 2 แนวโน้ม) · **15 นาทีเขียน** · **2 นาทีตรวจ** (-s, คำนำหน้า, ตัวเลข)",
+   "text": "Timing: **3 min planning** (find 2 trends) · **15 min writing** · **2 min checking** (-s, articles, numbers)",
    "say": [
-    "แบ่งเวลา สามนาทีวางแผนหาสองแนวโน้ม สิบห้านาทีเขียน และสองนาทีตรวจ เน้นตรวจ s ท้ายคำนาม คำนำหน้า และตัวเลขให้ตรงกราฟค่ะ"
+    "Your timing. Three minutes to plan and find two trends. Fifteen minutes to write.",
+    "Two minutes to check. Plural s, articles, and numbers that match the chart."
+   ],
+   "th": [
+    "แบ่งเวลา สามนาทีวางแผนหาสองแนวโน้ม สิบห้านาทีเขียน",
+    "สองนาทีตรวจ s ท้ายคำนาม คำนำหน้า และตัวเลขให้ตรงกราฟ"
    ]
   }
  ],
@@ -278,6 +311,28 @@
    ],
    "a": 0,
    "why": "By contrast (หรือ In contrast) = ในทางกลับกัน"
+  },
+  {
+   "q": "Which sentence is an overview?",
+   "o": [
+    "In 2022 there were 40,000 rentals.",
+    "Overall, weekday rentals grew much faster than weekend rentals.",
+    "I think cycling is healthy.",
+    "The chart shows bikes."
+   ],
+   "a": 1,
+   "why": "overview = แนวโน้มหลัก ไม่มีตัวเลข"
+  },
+  {
+   "q": "\"Weekday rentals ___ at 40,000 in 2022.\"",
+   "o": [
+    "were stand",
+    "stayed up",
+    "stood",
+    "standing"
+   ],
+   "a": 2,
+   "why": "stand at + ตัวเลข"
   }
  ],
  "notes": [

@@ -10,14 +10,19 @@
   {
    "k": "title",
    "big": "Writing Task 2",
-   "sub": "ครึ่งหนึ่งของคะแนน Writing อยู่ที่นี่",
+   "sub": "Half your Writing score lives here",
    "say": [
-    "สวัสดีค่ะ Writing Task 2 คือเรียงความอย่างน้อยสองร้อยห้าสิบคำ ใช้เวลาประมาณสี่สิบนาที และมีน้ำหนักมากกว่า Task 1 วันนี้เราจะได้โครงเรียงความที่ใช้ได้กับโจทย์ทุกประเภทค่ะ"
+    "Writing task two is an essay of at least two hundred and fifty words, in about forty minutes. It counts more than task one.",
+    "Today you get one essay frame that works for every question type."
+   ],
+   "th": [
+    "Writing Task 2 คือเรียงความอย่างน้อยสองร้อยห้าสิบคำ ในประมาณสี่สิบนาที มีน้ำหนักมากกว่า Task 1",
+    "วันนี้ได้โครงเรียงความเดียวที่ใช้ได้กับโจทย์ทุกประเภท"
    ]
   },
   {
    "k": "formula",
-   "head": "4 ประเภทโจทย์",
+   "head": "4 question types",
    "rows": [
     [
      "Opinion",
@@ -37,67 +42,81 @@
     ]
    ],
    "say": [
+    "First, identify the question type.",
+    "Opinion asks how much you agree. Discussion asks for both sides, then your view.",
+    "Problem-solution asks for problems and fixes. Two-part has two questions. Answer both, or your task response score is capped."
+   ],
+   "th": [
     "อ่านโจทย์ให้ออกก่อนว่าเป็นประเภทไหน",
-    "opinion ถามว่าเห็นด้วยแค่ไหน discussion ให้พูดทั้งสองฝั่งแล้วบอกความเห็น",
-    "problem solution ถามปัญหาและทางแก้ และ two part มีสองคำถาม ต้องตอบครบทั้งสองข้อ ไม่อย่างนั้นคะแนน task response ถูกจำกัดค่ะ"
+    "opinion ถามว่าเห็นด้วยแค่ไหน discussion ให้พูดสองฝั่งแล้วบอกความเห็น",
+    "problem solution ถามปัญหาและทางแก้ two part มีสองคำถาม ต้องตอบครบ ไม่อย่างนั้นคะแนน task response ถูกจำกัด"
    ]
   },
   {
    "k": "formula",
-   "head": "โครงเรียงความ",
+   "head": "The essay frame",
    "rows": [
     [
-     "Introduction (40–50 คำ)",
-     "paraphrase โจทย์ + thesis (คำตอบของเรา)"
+     "Introduction (40–50 words)",
+     "paraphrase the question + thesis (your answer)"
     ],
     [
-     "Body 1 (80–100 คำ)",
-     "เหตุผล/มุมมองที่ 1 + อธิบาย + ตัวอย่าง"
+     "Body 1 (80–100 words)",
+     "reason / view 1 + explain + example"
     ],
     [
-     "Body 2 (80–100 คำ)",
-     "เหตุผล/มุมมองที่ 2 + อธิบาย + ตัวอย่าง"
+     "Body 2 (80–100 words)",
+     "reason / view 2 + explain + example"
     ],
     [
-     "Conclusion (30–40 คำ)",
-     "สรุปคำตอบ ไม่เพิ่มประเด็นใหม่"
+     "Conclusion (30–40 words)",
+     "sum up your answer, no new ideas"
     ]
    ],
    "say": [
-    "โครงสี่ย่อหน้า บทนำเขียนโจทย์ใหม่และบอกคำตอบของเราทันที เรียกว่า thesis",
-    "ย่อหน้า body สองย่อหน้า แต่ละย่อหน้ามีหนึ่งเหตุผลหลัก พร้อมคำอธิบายและตัวอย่าง",
-    "บทสรุปย้ำคำตอบ ห้ามเพิ่มประเด็นใหม่ค่ะ"
+    "Four paragraphs. The introduction rewrites the question and gives your answer right away. That's your thesis.",
+    "Two body paragraphs, each with one main reason, an explanation and an example.",
+    "The conclusion repeats your answer. No new ideas."
+   ],
+   "th": [
+    "สี่ย่อหน้า บทนำเขียนโจทย์ใหม่และบอกคำตอบของเราทันที เรียกว่า thesis",
+    "body สองย่อหน้า แต่ละย่อหน้ามีหนึ่งเหตุผลหลัก พร้อมคำอธิบายและตัวอย่าง",
+    "บทสรุปย้ำคำตอบ ห้ามเพิ่มประเด็นใหม่"
    ]
   },
   {
    "k": "formula",
-   "head": "ย่อหน้า PEEL",
+   "head": "The PEEL paragraph",
    "rows": [
     [
      "Point",
-     "ประโยคหัวข้อ: One major advantage is that…"
+     "topic sentence: One major advantage is that…"
     ],
     [
      "Explain",
-     "อธิบาย: This is because… / As a result…"
+     "This is because… / As a result…"
     ],
     [
      "Example",
-     "ตัวอย่าง: For instance, in Thailand…"
+     "For instance, in Thailand…"
     ],
     [
      "Link",
-     "เชื่อมกลับคำถาม: Therefore, …"
+     "back to the question: Therefore, …"
     ]
    ],
    "say": [
-    "ทุกย่อหน้า body ใช้สูตร PEEL ประโยคหัวข้อ อธิบาย ยกตัวอย่าง แล้วเชื่อมกลับไปที่คำถาม",
-    "สูตรนี้คล้าย O R E ที่เราฝึกพูดในสัปดาห์ที่สิบแปด แต่ละเอียดกว่าค่ะ"
+    "Every body paragraph follows PEEL. Point, explain, example, link back to the question.",
+    "It's the same thinking you use when you give a reason and an example in speaking, just more detailed."
+   ],
+   "th": [
+    "ทุกย่อหน้า body ใช้สูตร PEEL ประเด็น อธิบาย ตัวอย่าง แล้วเชื่อมกลับไปที่คำถาม",
+    "เป็นวิธีคิดเดียวกับตอนให้เหตุผลและตัวอย่างในการพูด แค่ละเอียดกว่า"
    ]
   },
   {
    "k": "examples",
-   "head": "ตัวอย่าง: Opinion essay",
+   "head": "Model: opinion essay",
    "v": "george",
    "items": [
     [
@@ -118,58 +137,74 @@
     ]
    ],
    "say": [
-    "ฟังตัวอย่างบทนำและย่อหน้าแรกของ opinion essay สังเกตว่าบทนำบอกคำตอบชัดตั้งแต่ประโยคที่สอง"
+    "Listen to the introduction and first body paragraph of an opinion essay. The answer is clear by the second sentence."
+   ],
+   "th": [
+    "ฟังบทนำและย่อหน้าแรกของ opinion essay คำตอบชัดตั้งแต่ประโยคที่สอง"
    ]
   },
   {
    "k": "fix",
-   "head": "พลาดบ่อยของคนไทย",
+   "head": "Common Thai mistakes",
    "items": [
     [
      "Nowadays, technology is very important in our life.",
      "**In recent decades**, technology has transformed **almost every aspect of daily life**.",
-     "เปิดกว้างเกินไป ไม่เข้าโจทย์"
+     "too general, off-topic"
     ],
     [
      "In my opinion, I think…",
      "**I firmly believe that** …",
-     "ไม่ซ้ำความหมาย"
+     "don't say it twice"
     ],
     [
      "Firstly… Secondly… Thirdly… Lastly…",
      "One major reason… **Furthermore**, … **On the other hand**, …",
-     "คำเชื่อมหลากหลาย"
+     "vary your linkers"
     ],
     [
-     "(ไม่มี thesis)",
+     "(no thesis)",
      "**I largely agree / disagree** because …",
-     "ต้องตอบคำถามในบทนำ"
+     "answer in the intro"
     ]
    ],
    "say": [
-    "ข้อผิดที่ผู้สอบเห็นบ่อยมาก เปิดด้วย nowadays technology is very important ซึ่งกว้างเกินไป",
-    "และบทนำที่ไม่บอกคำตอบของเรา ทำให้คะแนน task response ต่ำค่ะ"
+    "Examiners see this all the time. Nowadays, technology is very important. Far too general.",
+    "And an introduction with no clear answer keeps your task response score low."
+   ],
+   "th": [
+    "ผู้สอบเห็นแบบนี้บ่อยมาก nowadays technology is very important กว้างเกินไป",
+    "และบทนำที่ไม่มีคำตอบชัดเจน ทำให้คะแนน task response ต่ำ"
    ]
   },
   {
    "k": "points",
-   "head": "แผนเวลา 40 นาที",
+   "head": "40-minute plan",
    "items": [
-    "**5 นาที** อ่านโจทย์ ขีดคำสำคัญ วางแผน 2 เหตุผล + ตัวอย่าง",
-    "**30 นาที** เขียน",
-    "**5 นาที** ตรวจ: กริยาตามประธาน, -s, คำนำหน้า, คำเชื่อม",
-    "ทำ **Task 2 ก่อน** Task 1 ก็ได้ (คะแนนมากกว่า)"
+    "**5 min:** read, underline key words, plan 2 reasons + examples",
+    "**30 min:** write",
+    "**5 min:** check verbs and subjects, -s, articles, linkers",
+    "You can do **Task 2 first** (it's worth more)"
    ],
    "say": [
-    "แผนเวลา ห้านาทีวางแผน สามสิบนาทีเขียน ห้านาทีตรวจ",
-    "และหลายคนเลือกทำ Task 2 ก่อน เพราะคะแนนมากกว่า ทำได้ค่ะ"
+    "The plan. Five minutes to plan, thirty to write, five to check.",
+    "Many people do task two first, because it's worth more. That's allowed."
+   ],
+   "th": [
+    "แผน ห้านาทีวางแผน สามสิบนาทีเขียน ห้านาทีตรวจ",
+    "หลายคนทำ Task 2 ก่อน เพราะคะแนนมากกว่า ทำได้"
    ]
   },
   {
    "k": "tip",
-   "text": "เขียนเรียงความ **สัปดาห์ละ 1 ชิ้น** แล้วตรวจกับเช็กลิสต์ 4 เกณฑ์ เก็บข้อผิดซ้ำ ๆ ไว้เป็นรายการส่วนตัว",
+   "text": "Write **one essay a week**, check it against the 4 criteria, and keep a list of your repeated mistakes.",
    "say": [
-    "การบ้านถึงวันสอบ เขียนสัปดาห์ละหนึ่งชิ้น ตรวจกับสี่เกณฑ์ แล้วเก็บข้อผิดที่เจอซ้ำเป็นรายการส่วนตัว ทุกชิ้นถัดไปให้เช็กรายการนี้ก่อนส่งค่ะ"
+    "Homework until test day. One essay a week. Check it against the four criteria.",
+    "Keep a list of your repeated mistakes, and check that list before you finish every new essay."
+   ],
+   "th": [
+    "การบ้านถึงวันสอบ เขียนสัปดาห์ละหนึ่งชิ้น ตรวจกับสี่เกณฑ์",
+    "เก็บรายการข้อผิดที่เจอซ้ำ แล้วเช็กรายการนี้ก่อนส่งทุกชิ้นถัดไป"
    ]
   }
  ],
@@ -179,10 +214,10 @@
    "o": [
     "150",
     "200",
-    "250",
-    "300"
+    "300",
+    "250"
    ],
-   "a": 2,
+   "a": 3,
    "why": "อย่างน้อย 250 คำ"
   },
   {
@@ -199,34 +234,34 @@
   {
    "q": "A thesis statement should appear in the:",
    "o": [
-    "introduction",
     "conclusion only",
+    "introduction",
     "second body paragraph",
     "title"
    ],
-   "a": 0,
+   "a": 1,
    "why": "บอกคำตอบตั้งแต่บทนำ"
   },
   {
    "q": "In PEEL, the second E stands for:",
    "o": [
     "Ending",
-    "Example",
     "Essay",
+    "Example",
     "Evaluation"
    ],
-   "a": 1,
+   "a": 2,
    "why": "Point–Explain–Example–Link"
   },
   {
    "q": "The conclusion should:",
    "o": [
     "add a new argument",
-    "summarise your answer",
+    "repeat the introduction word for word",
     "ask the reader a question",
-    "repeat the introduction word for word"
+    "summarise your answer"
    ],
-   "a": 1,
+   "a": 3,
    "why": "สรุปคำตอบ ไม่เพิ่มประเด็นใหม่"
   },
   {
@@ -255,11 +290,11 @@
    "q": "How long should you spend planning Task 2?",
    "o": [
     "0 minutes",
-    "About 5 minutes",
     "20 minutes",
+    "About 5 minutes",
     "30 minutes"
    ],
-   "a": 1,
+   "a": 2,
    "why": "~5 นาที"
   },
   {
@@ -267,10 +302,10 @@
    "o": [
     "Furthermore,",
     "For instance,",
-    "On the other hand,",
-    "As a result,"
+    "As a result,",
+    "On the other hand,"
    ],
-   "a": 2,
+   "a": 3,
    "why": "On the other hand = อีกด้านหนึ่ง"
   },
   {
@@ -283,6 +318,28 @@
    ],
    "a": 0,
    "why": "บอกระดับความเห็นด้วย"
+  },
+  {
+   "q": "\"Some people think X, while others think Y. Discuss both views.\" Your essay must:",
+   "o": [
+    "cover only X",
+    "cover both views",
+    "describe a chart",
+    "be a letter"
+   ],
+   "a": 1,
+   "why": "discussion → พูดทั้งสองฝั่ง"
+  },
+  {
+   "q": "Which is the best thesis for an opinion essay?",
+   "o": [
+    "Technology is important nowadays.",
+    "There are many views about this.",
+    "I largely agree, as free tuition promotes equal opportunity.",
+    "Let me tell you about my life."
+   ],
+   "a": 2,
+   "why": "บอกจุดยืน + เหตุผล"
   }
  ],
  "notes": [
