@@ -1,8 +1,8 @@
-// npm run generate:audio [-- --budget 12000 --dry --b2]
+// npm run generate:audio [-- --budget 12000 --dry --b2 --engine kokoro]
 // Pre-generates every voice line once (ElevenLabs API, key from .env only) and stores it as public/audio/<hash>.mp3.
 // Files already in manifest.json are never paid for again. Slow versions are made locally with ffmpeg (no credits).
 import { readFile, writeFile, appendFile, access } from 'node:fs/promises';
-import { execFile } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { promisify } from 'node:util';
 import path from 'node:path';
 import { loadContent, audioKey, ROOT } from './lib.mjs';
@@ -84,6 +84,30 @@ const seen = new Set();
 const ONLY_B2 = args.includes('--b2'); // spend credits on Road to B2 lines only
 const todo = jobs.filter((j) => !ONLY_B2 || j.prio === 0).sort((a, b) => a.prio - b.prio || a.order - b.order).filter((j) => { const k = audioKey(j.voice, j.text); if (seen.has(k) || manifest[k]) return false; seen.add(k); return true; });
 const slowTodo = jobs.filter((j) => j.slow && !manifest[audioKey(j.voice, j.text, true)]);
+
+// --engine kokoro: free, open-source local voice (scripts/tts/kokoro_tts.py), same file names, so the app needs no change
+if (flag('engine', 'elevenlabs') === 'kokoro') {
+  const KOKORO = ['liam', 'will', 'brian', 'chris', 'eric', 'george'];
+  const local = todo.filter((j) => KOKORO.includes(j.voice));
+  console.log(`kokoro: ${local.length} lines (${todo.length - local.length} skipped: voice not mapped)`);
+  if (DRY || !local.length) process.exit(0);
+  const py = path.join(process.env.HOME, '.cache/early-bird-tts/bin/python');
+  const job = local.map((j) => ({ voice: j.voice, text: j.text, out: path.join(AUDIO, `${audioKey(j.voice, j.text)}.mp3`) }));
+  await new Promise((ok, fail) => {
+    const p = spawn(py, [path.join(ROOT, 'scripts/tts/kokoro_tts.py')], { stdio: ['pipe', 'inherit', 'ignore'] });
+    p.on('exit', (code) => (code === 0 ? ok() : fail(new Error(`kokoro exited ${code}`))));
+    p.stdin.end(JSON.stringify(job));
+  });
+  for (const j of local) { const k = audioKey(j.voice, j.text); await access(path.join(AUDIO, `${k}.mp3`)); manifest[k] = `${k}.mp3`; }
+  for (const j of slowTodo) {
+    const k = audioKey(j.voice, j.text), ks = audioKey(j.voice, j.text, true);
+    if (manifest[k] && !manifest[ks]) { await run('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(AUDIO, manifest[k]), '-filter:a', 'atempo=0.78', path.join(AUDIO, `${ks}.mp3`)]); manifest[ks] = `${ks}.mp3`; }
+  }
+  await writeFile(manPath, JSON.stringify(manifest));
+  await appendFile(path.join(ROOT, 'AUDIO_REPORT.md'), `\n## รอบ ${new Date().toISOString().slice(0, 16).replace('T', ' ')}\n- Kokoro-82M (ฟรี, open source, รันในเครื่อง) · สร้าง ${local.length} ไฟล์\n`);
+  console.log(`kokoro: done, ${local.length} files`);
+  process.exit(0);
+}
 
 const key = await env();
 let creditsLeft = Infinity;
