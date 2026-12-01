@@ -15,9 +15,9 @@ export function Explain({ q, picked }: { q: MCQ; picked: number }) {
   return (
     <div className={`explain ${ok ? 'ok' : 'no'}`}>
       <div className="explain-head">{ok ? cheer() : comfort()}</div>
-      {!ok && <p><b>ที่เลือก "{q.options[picked]}" ผิดเพราะ:</b> {q.why_wrong[picked]}</p>}
+      {!ok && q.why_wrong[picked] && <p><b>ที่เลือก "{q.options[picked]}" ผิดเพราะ:</b> {q.why_wrong[picked]}</p>}
       <p><b>คำตอบคือ "{q.options[q.answer]}":</b> {q.explanation_th}</p>
-      <button className="link" onClick={() => setAll(!all)}>{all ? 'ซ่อน' : 'ดูว่าทำไมตัวเลือกอื่นผิดทุกตัว'}</button>
+      {q.why_wrong.some(Boolean) && <button className="link" onClick={() => setAll(!all)}>{all ? 'ซ่อน' : 'ดูว่าทำไมตัวเลือกอื่นผิดทุกตัว'}</button>}
       {all && (
         <ul className="why">
           {q.options.map((o, i) => i !== q.answer && <li key={i}><b>{o}</b>: {q.why_wrong[i]}</li>)}
