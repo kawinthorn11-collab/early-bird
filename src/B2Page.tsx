@@ -6,7 +6,7 @@ import { Pip } from './characters';
 import { studyDays, streaks } from './Portfolio';
 import { Quiz } from './Quiz';
 import { SheetLink } from './Episode';
-import { Back, Card, celebrate, go, launch, rich } from './ui';
+import { Back, Card, burst, celebrate, go, launch, rich } from './ui';
 import { CountUp } from './motion';
 import { thaiDate, todayISO } from './dates';
 
@@ -28,6 +28,10 @@ export function B2Page() {
   const firstOpen = nodes.find((n) => !done[n.id]);
   const pct = Math.round((100 * nDone) / Math.max(1, nodes.length));
   const shown = filter === 'all' ? nodes : nodes.filter((n) => n.track === filter);
+  const weeks = [...shown.reduce((m, n) => m.set(n.week, [...(m.get(n.week) ?? []), n]), new Map<number, Node[]>())];
+  const nextId = (firstOpen && firstOpen.week <= now ? firstOpen : thisWeek)?.id;
+  const [open, setOpen] = useState(() => new Set([now, firstOpen?.week ?? now]));
+  const toggle = (w: number) => setOpen((o) => { const s = new Set(o); s.has(w) ? s.delete(w) : s.add(w); return s; });
 
   return (
     <div className="b2">
@@ -82,16 +86,33 @@ export function B2Page() {
           <button key={t} className={`chip t-${t} ${filter === t ? 'on' : ''}`} aria-pressed={filter === t} onClick={() => setFilter(t)}>{t === 'all' ? 'ทั้งหมด' : TRACKS[t].th}</button>))}
       </div>
 
-      <ol className="b2-road" key={filter}>
-        {shown.map((n, i) => (
-          <li key={n.id} className={`node t-${n.track} ${done[n.id] ? 'done' : ''} ${n.week === now ? 'now' : ''}`} style={{ '--i': i } as CSSProperties}>
-            <button onClick={(e) => launch(n.to, e, { color: getComputedStyle(e.currentTarget).getPropertyValue('--tk').trim() || undefined, label: `W${n.week}` })}>
-              <span className="wk">W{n.week}</span>
-              <span className="nm">{n.title}</span>
-              <span className="tg">{n.track === 'mock' ? 'ข้อสอบจำลอง' : `${TRACKS[n.track].th} · ${n.level}`}{done[n.id] && ` · ${done[n.id].best}%`}</span>
-            </button>
-          </li>))}
-      </ol>
+      <div className="b2-road" key={filter}>
+        {weeks.map(([w, ns], wi) => {
+          const d = ns.filter((n) => done[n.id]).length, all = d === ns.length, isOpen = open.has(w);
+          return (
+            <section key={w} className={`wk-grp ${w === now ? 'now' : ''} ${all ? 'all' : ''} ${isOpen ? 'open' : ''}`} style={{ '--i': wi } as CSSProperties}>
+              <button className="wk-head" aria-expanded={isOpen} onClick={(e) => { burst(e); toggle(w); }}>
+                <span className="wk-n">W{w}</span>
+                <span className="wk-mid">
+                  <b>{w === now ? 'สัปดาห์นี้' : `สัปดาห์ที่ ${w}`}{w < now && !all && <em> · ยังค้าง</em>}</b>
+                  <span className="wk-dots" aria-label={`เสร็จ ${d} จาก ${ns.length}`}>{ns.map((n) => <i key={n.id} className={`t-${n.track} ${done[n.id] ? 'on' : ''}`} />)}</span>
+                </span>
+                <span className="wk-count" aria-hidden="true">{all ? '🏆' : `${d}/${ns.length}`}</span>
+              </button>
+              {isOpen && (
+                <ol className="wk-list">
+                  {ns.map((n, i) => (
+                    <li key={n.id} className={`node t-${n.track} ${done[n.id] ? 'done' : ''} ${n.id === nextId ? 'now' : ''}`} style={{ '--i': i } as CSSProperties}>
+                      <button onClick={(e) => launch(n.to, e, { color: getComputedStyle(e.currentTarget).getPropertyValue('--tk').trim() || undefined, label: `W${n.week}` })}>
+                        <span className="wk">{n.week}.{i + 1}</span>
+                        <span className="nm">{n.title}</span>
+                        <span className="tg">{n.track === 'mock' ? 'ข้อสอบจำลอง' : `${TRACKS[n.track].th} · ${n.level}`}{done[n.id] && ` · ${done[n.id].best}%`}</span>
+                      </button>
+                    </li>))}
+                </ol>)}
+            </section>);
+        })}
+      </div>
 
       <Card>
         <h3>ชีทสรุปทั้งเล่ม</h3>
