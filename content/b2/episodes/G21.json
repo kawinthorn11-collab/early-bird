@@ -10,75 +10,91 @@
   {
    "k": "title",
    "big": "By the time I arrived...",
-   "sub": "อดีตซ้อนอดีต",
+   "sub": "A past before the past",
    "say": [
-    "สวัสดีค่ะ ยินดีต้อนรับสู่ช่วง B2 ช่วงสุดท้ายของคอร์ส เริ่มด้วย past perfect หรืออดีตซ้อนอดีต ซึ่งเป็นกาลที่ทำให้การเล่าเรื่องของเราฟังเหมือนนักเขียนจริง ๆ ค่ะ"
+    "Welcome to the B2 stage. We start with the past perfect, the past before the past.",
+    "It's the tense that makes your stories sound like a real writer wrote them."
+   ],
+   "th": [
+    "ยินดีต้อนรับสู่ช่วง B2 เริ่มด้วย past perfect อดีตซ้อนอดีต",
+    "กาลที่ทำให้การเล่าเรื่องของเราฟังเหมือนนักเขียนตัวจริง"
    ]
   },
   {
    "k": "formula",
-   "head": "สูตร",
+   "head": "The formula",
    "rows": [
     [
-     "บอกเล่า",
+     "positive",
      "S + had + V3"
     ],
     [
-     "ปฏิเสธ",
+     "negative",
      "S + hadn't + V3"
     ],
     [
-     "คำถาม",
+     "question",
      "Had + S + V3 ?"
     ]
    ],
    "say": [
-    "สูตรง่ายมาก had ตามด้วยกริยาช่องสาม ใช้ had กับทุกประธาน ไม่ต้องผันค่ะ"
+    "The formula is easy. Had, plus verb three. Had works with every subject. Nothing changes."
+   ],
+   "th": [
+    "สูตรง่ายมาก had บวกกริยาช่องสาม ใช้ had กับทุกประธาน ไม่ต้องผัน"
    ]
   },
   {
    "k": "timeline",
-   "head": "สองเหตุการณ์ในอดีต",
+   "head": "Two past events",
    "marks": [
     {
-     "label": "หนังเริ่มแล้ว (had started)",
+     "label": "movie had started",
      "at": 20
     },
     {
-     "label": "ฉันมาถึง (arrived)",
+     "label": "I arrived",
      "at": 40
     }
    ],
    "say": [
+    "Picture two events in the past. The one that happened first takes had plus verb three.",
+    "When I arrived, the movie had started. The movie started first, so: had started."
+   ],
+   "th": [
     "ภาพคือมีสองเหตุการณ์ในอดีต เหตุการณ์ที่เกิดก่อนใช้ had บวกช่องสาม",
-    "เช่น when I arrived the movie had started ตอนฉันมาถึง หนังเริ่มไปแล้ว หนังเริ่มก่อน จึงใช้ had started ค่ะ"
+    "When I arrived, the movie had started หนังเริ่มก่อน จึงใช้ had started"
    ]
   },
   {
    "k": "compare",
-   "head": "ความหมายเปลี่ยน",
+   "head": "One word, new meaning",
    "a": {
     "title": "Past Simple",
     "items": [
      "When I arrived, the movie **started**.",
-     "= มาถึงปุ๊บ หนังเริ่มปั๊บ (ทันเห็นตอนเริ่ม)"
+     "= I arrived, then it started (I saw the start)"
     ]
    },
    "b": {
     "title": "Past Perfect",
     "items": [
      "When I arrived, the movie **had started**.",
-     "= หนังเริ่มไปก่อนแล้ว (พลาดตอนต้น)"
+     "= it started before I came (I missed the start)"
     ]
    },
    "say": [
-    "สองประโยคนี้ต่างกันแค่ had แต่ความหมายต่างกันมาก",
-    "ซ้ายคือมาทันตอนหนังเริ่ม ขวาคือมาไม่ทัน หนังเริ่มไปแล้วค่ะ"
+    "These two sentences differ by one word, had. But the meaning changes a lot.",
+    "On the left, you made it in time. On the right, you missed the beginning."
+   ],
+   "th": [
+    "สองประโยคนี้ต่างกันแค่คำเดียว คือ had แต่ความหมายต่างกันมาก",
+    "ซ้ายคือมาทันตอนหนังเริ่ม ขวาคือพลาดตอนต้นไปแล้ว"
    ]
   },
   {
    "k": "examples",
-   "head": "คำที่มากับ Past Perfect",
+   "head": "Words that come with the past perfect",
    "v": "george",
    "items": [
     [
@@ -99,25 +115,32 @@
     ]
    ],
    "say": [
-    "ฟังคำที่มักมากับ past perfect by the time before after และ because"
+    "Listen for the words that often bring the past perfect. By the time. Before. After. Because."
+   ],
+   "th": [
+    "ฟังคำที่มักมากับ past perfect by the time, before, after, because"
    ]
   },
   {
    "k": "points",
-   "head": "กาลเล่าเรื่อง 3 ตัว",
+   "head": "The 3 story tenses",
    "items": [
-    "**Past Continuous:** ฉากหลัง — It **was raining** and I **was walking** home.",
-    "**Past Simple:** เหตุการณ์หลัก — Suddenly, a man **stopped** me.",
-    "**Past Perfect:** ย้อนเรื่องก่อนหน้า — I realised I **had seen** him before."
+    "**Past Continuous:** the background — It **was raining** and I **was walking** home.",
+    "**Past Simple:** the main events — Suddenly, a man **stopped** me.",
+    "**Past Perfect:** the flashback — I realised I **had seen** him before."
    ],
    "say": [
-    "นักเขียนใช้สามกาลร่วมกัน past continuous ปูฉากหลัง past simple เดินเรื่อง และ past perfect ย้อนไปเรื่องที่เกิดก่อนหน้า",
-    "ใช้ครบสามกาลใน IELTS Speaking Part 2 คะแนนไวยากรณ์ขึ้นแน่นอนค่ะ"
+    "Writers mix three tenses. Past continuous paints the background. Past simple moves the story.",
+    "Past perfect jumps back to something earlier. Use all three in IELTS speaking part two, and your grammar score goes up."
+   ],
+   "th": [
+    "นักเขียนผสมสามกาล past continuous ปูฉากหลัง past simple เดินเรื่อง",
+    "past perfect ย้อนไปเรื่องที่เกิดก่อน ใช้ครบสามกาลใน IELTS Speaking Part 2 คะแนนไวยากรณ์ขึ้น"
    ]
   },
   {
    "k": "fix",
-   "head": "พลาดบ่อย",
+   "head": "Traps",
    "items": [
     [
      "I had went to Japan before.",
@@ -127,16 +150,21 @@
     [
      "When I arrived, she already left.",
      "When I arrived, she **had already left**.",
-     "เกิดก่อน → had + V3"
+     "earlier event → had + V3"
     ],
     [
      "I had eaten breakfast this morning.",
      "I **ate** breakfast this morning.",
-     "เหตุการณ์เดียว ไม่ต้อง past perfect"
+     "one event → past simple"
     ]
    ],
    "say": [
-    "อย่าใช้ past perfect พร่ำเพรื่อ ถ้ามีเหตุการณ์เดียวหรือเล่าตามลำดับอยู่แล้ว ใช้ past simple ก็พอค่ะ"
+    "Don't overuse it. One event, or events told in order? Past simple is enough.",
+    "Use the past perfect only when you need to jump back."
+   ],
+   "th": [
+    "อย่าใช้พร่ำเพรื่อ เหตุการณ์เดียว หรือเล่าตามลำดับอยู่แล้ว ใช้ past simple ก็พอ",
+    "ใช้ past perfect เฉพาะตอนต้องย้อนกลับไป"
    ]
   },
   {
@@ -151,15 +179,25 @@
    "a": 1,
    "why": "by the time + อดีต → เหตุการณ์ที่เกิดก่อนใช้ had + V3",
    "say": [
-    "เห็น by the time กับเหตุการณ์ในอดีต",
-    "การประชุมจบก่อนผู้จัดการมาถึง จึงตอบ had already ended ค่ะ"
-   ]
+    "By the time, plus a past event. That's the signal.",
+    "The meeting ended before the manager arrived. Had already ended."
+   ],
+   "th": [
+    "by the time ตามด้วยเหตุการณ์ในอดีต นั่นคือสัญญาณ",
+    "การประชุมจบก่อนผู้จัดการมาถึง ตอบ had already ended"
+   ],
+   "head": "TOEIC Part 5"
   },
   {
    "k": "tip",
-   "text": "เล่าเรื่อง 2 นาที (IELTS Part 2) ให้มี **ฉากหลัง + เหตุการณ์ + ย้อนอดีต** อย่างละ 1 ประโยค",
+   "text": "2-minute story (IELTS Part 2): one sentence each of **background + event + flashback**.",
    "say": [
-    "การบ้าน เล่าเรื่องสองนาทีให้มีฉากหลัง เหตุการณ์หลัก และย้อนอดีตอย่างละหนึ่งประโยค อัดเสียงแล้วฟังทวนค่ะ"
+    "Homework. Tell a two-minute story with one background sentence, one main event, and one flashback.",
+    "Record yourself, then listen back. Hearing your own voice is how you catch your own mistakes."
+   ],
+   "th": [
+    "การบ้าน เล่าเรื่องสองนาที มีฉากหลังหนึ่งประโยค เหตุการณ์หลักหนึ่งประโยค และย้อนอดีตหนึ่งประโยค",
+    "อัดเสียงตัวเอง แล้วฟังทวน การได้ยินเสียงตัวเองคือวิธีจับข้อผิดของตัวเอง"
    ]
   }
  ],
@@ -273,6 +311,28 @@
    ],
    "a": 0,
    "why": "ส่งก่อนจุดในอดีต → had submitted"
+  },
+  {
+   "q": "She couldn't get in because she ___ her keys at the office.",
+   "o": [
+    "has left",
+    "had left",
+    "leaves",
+    "was leave"
+   ],
+   "a": 1,
+   "why": "ลืมกุญแจก่อน → had left"
+  },
+  {
+   "q": "Which sentence needs the past perfect?",
+   "o": [
+    "I woke up and had a shower.",
+    "Yesterday I watched a film.",
+    "When we arrived, the bus ___ (leave), so we walked.",
+    "I usually walk to class."
+   ],
+   "a": 2,
+   "why": "รถออกก่อนเรามาถึง → had left"
   }
  ],
  "notes": [

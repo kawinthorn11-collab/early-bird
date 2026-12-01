@@ -10,111 +10,140 @@
   {
    "k": "title",
    "big": "True, False or Not Given?",
-   "sub": "ข้อสอบที่หลอกคนเก่งที่สุด",
+   "sub": "The question type that tricks smart people",
    "say": [
-    "สวัสดีค่ะ True False Not Given คือประเภทคำถามที่คนไทยเสียคะแนนมากที่สุดใน IELTS Reading ไม่ใช่เพราะอ่านไม่ออก แต่เพราะใช้ความรู้ส่วนตัวตอบ วันนี้มาฝึกคิดแบบผู้ออกข้อสอบค่ะ"
+    "True, False, Not Given loses Thai test takers more points than anything else in IELTS reading.",
+    "Not because they can't read, but because they answer from their own knowledge. Today you think like the examiner."
+   ],
+   "th": [
+    "True False Not Given ทำให้คนไทยเสียคะแนนมากที่สุดใน IELTS Reading",
+    "ไม่ใช่เพราะอ่านไม่ออก แต่เพราะใช้ความรู้ส่วนตัวตอบ วันนี้มาคิดแบบผู้ออกข้อสอบ"
    ]
   },
   {
    "k": "formula",
-   "head": "นิยามที่ต้องจำ",
+   "head": "Definitions to memorise",
    "rows": [
     [
      "TRUE",
-     "ข้อความในบทความ **ตรงกับ** ข้อความโจทย์"
+     "the text **agrees** with the statement"
     ],
     [
      "FALSE",
-     "บทความ **ขัดแย้ง** กับโจทย์ (บอกตรงข้าม)"
+     "the text **contradicts** it (says the opposite)"
     ],
     [
      "NOT GIVEN",
-     "บทความ **ไม่ได้บอก** ข้อมูลนี้เลย"
+     "the text **doesn't say** anything about it"
     ]
    ],
    "say": [
+    "True: the text says the same thing as the statement.",
+    "False: the text clearly says the opposite.",
+    "Not given: the text says nothing about it. Whether it's true in real life doesn't matter."
+   ],
+   "th": [
     "True คือบทความบอกตรงกับโจทย์",
-    "False คือบทความบอกตรงข้าม ขัดแย้งกับโจทย์ชัดเจน",
-    "Not Given คือบทความไม่ได้พูดถึงข้อมูลนั้นเลย จะจริงในโลกหรือไม่ ไม่เกี่ยว"
+    "False คือบทความบอกตรงข้ามชัดเจน",
+    "Not Given คือบทความไม่พูดถึงเลย จริงในโลกหรือไม่ ไม่เกี่ยว"
    ]
   },
   {
    "k": "compare",
    "head": "False vs Not Given",
    "a": {
-    "title": "บทความ: \"The museum opened in 1990.\"",
+    "title": "Text: \"The museum opened in 1990.\"",
     "items": [
-     "โจทย์: The museum opened in 1985. → **FALSE**",
-     "(บทความบอกปีอื่น = ขัดแย้ง)"
+     "Statement: The museum opened in 1985. → **FALSE**",
+     "(a different year = contradiction)"
     ]
    },
    "b": {
-    "title": "บทความเดิม",
+    "title": "Same text",
     "items": [
-     "โจทย์: The museum is the largest in Asia. → **NOT GIVEN**",
-     "(บทความไม่พูดถึงขนาดเลย)"
+     "Statement: The museum is the largest in Asia. → **NOT GIVEN**",
+     "(size is never mentioned)"
     ]
    },
    "say": [
-    "ดูตัวอย่าง บทความบอกพิพิธภัณฑ์เปิดปีหนึ่งเก้าเก้าศูนย์",
-    "ถ้าโจทย์บอกปีหนึ่งเก้าแปดห้า เป็น False เพราะขัดแย้ง",
-    "ถ้าโจทย์บอกว่าใหญ่ที่สุดในเอเชีย เป็น Not Given เพราะบทความไม่พูดเรื่องขนาดเลยค่ะ"
+    "The text says the museum opened in nineteen ninety.",
+    "If the statement says nineteen eighty-five, that's false. It contradicts the text.",
+    "If it says the museum is the largest in Asia, that's not given. The text never mentions size."
+   ],
+   "th": [
+    "บทความบอกพิพิธภัณฑ์เปิดปีหนึ่งเก้าเก้าศูนย์",
+    "ถ้าโจทย์บอกหนึ่งเก้าแปดห้า เป็น False เพราะขัดแย้ง",
+    "ถ้าโจทย์บอกว่าใหญ่ที่สุดในเอเชีย เป็น Not Given เพราะบทความไม่พูดเรื่องขนาดเลย"
    ]
   },
   {
    "k": "points",
-   "head": "ระวังคำบอกปริมาณ",
+   "head": "Watch the quantity words",
    "items": [
-    "**all / always / never / only** ในโจทย์ = ต้องเช็กให้ตรงเป๊ะ",
-    "บทความ: **some** students… โจทย์: **all** students… → **FALSE**",
-    "บทความ: may / might… โจทย์: will definitely… → **FALSE**",
-    "คำตอบเรียง **ตามลำดับ** ในบทความ"
+    "**all / always / never / only** in a statement = check it exactly",
+    "Text: **some** students… Statement: **all** students… → **FALSE**",
+    "Text: may / might… Statement: will definitely… → **FALSE**",
+    "Answers come **in the same order** as the text"
    ],
    "say": [
-    "คำเล็ก ๆ อย่าง all always only some may ทำให้คำตอบเปลี่ยน",
+    "Small words like all, always, only, some and may change the answer.",
+    "The text says some, the statement says all. That's false.",
+    "Good news: the answers follow the order of the text, so you can find them faster."
+   ],
+   "th": [
+    "คำเล็ก ๆ อย่าง all, always, only, some, may เปลี่ยนคำตอบได้",
     "บทความบอก some แต่โจทย์บอก all เป็น False",
-    "และข่าวดีคือคำตอบ True False Not Given เรียงตามลำดับในบทความ ช่วยให้หาเจอเร็วขึ้นค่ะ"
+    "ข่าวดี คำตอบเรียงตามลำดับในบทความ ช่วยให้หาเจอเร็วขึ้น"
    ]
   },
   {
    "k": "points",
-   "head": "Matching Headings",
+   "head": "Matching headings",
    "items": [
-    "อ่าน **ประโยคแรกและสุดท้าย** ของย่อหน้า",
-    "ถามว่า: ย่อหน้านี้ **พูดเรื่องอะไรเป็นหลัก**?",
-    "ระวังหัวข้อที่ตรงกับ **รายละเอียดเล็ก** แต่ไม่ใช่ใจความหลัก",
-    "ทำย่อหน้าที่ง่ายก่อน ตัดตัวเลือกออกไปเรื่อย ๆ"
+    "Read the **first and last sentences** of the paragraph",
+    "Ask: what is this paragraph **mainly about**?",
+    "Beware headings that match a **small detail**, not the main idea",
+    "Do the easy paragraphs first, and cross options out"
    ],
    "say": [
+    "Matching headings means choosing a title for each paragraph. Read the first and last sentences first.",
+    "Ask yourself: what is this paragraph mainly about?",
+    "The trap is a heading that matches a small detail, but not the main idea."
+   ],
+   "th": [
     "Matching headings คือเลือกหัวข้อให้แต่ละย่อหน้า อ่านประโยคแรกและสุดท้ายก่อน",
-    "ถามตัวเองว่าย่อหน้านี้พูดเรื่องอะไรเป็นหลัก",
-    "กับดักคือหัวข้อที่มีคำตรงกับรายละเอียดเล็ก ๆ ในย่อหน้า แต่ไม่ใช่ใจความหลักค่ะ"
+    "ถามตัวเองว่า ย่อหน้านี้พูดเรื่องอะไรเป็นหลัก",
+    "กับดักคือหัวข้อที่ตรงกับรายละเอียดเล็ก ๆ แต่ไม่ใช่ใจความหลัก"
    ]
   },
   {
    "k": "formula",
-   "head": "แผนเวลา 60 นาที",
+   "head": "60-minute time plan",
    "rows": [
     [
      "Passage 1",
-     "~17 นาที (ง่ายสุด)"
+     "~17 min (easiest)"
     ],
     [
      "Passage 2",
-     "~20 นาที"
+     "~20 min"
     ],
     [
      "Passage 3",
-     "~23 นาที (ยากสุด)"
+     "~23 min (hardest)"
     ],
     [
-     "ข้อติดเกิน 2 นาที",
-     "เดา จดไว้ ไปต่อ"
+     "stuck over 2 min",
+     "guess, mark it, move on"
     ]
    ],
    "say": [
+    "The time plan. About seventeen minutes for passage one, twenty for passage two, and twenty-three for passage three, the hardest.",
+    "IELTS doesn't take marks off for wrong answers either. Never leave a blank."
+   ],
+   "th": [
     "แผนเวลา บทความแรกประมาณสิบเจ็ดนาที บทความสองยี่สิบนาที บทความสามยี่สิบสามนาที เพราะยากที่สุด",
-    "IELTS ไม่หักคะแนนตอบผิด ห้ามเว้นว่างเช่นกันค่ะ"
+    "IELTS ก็ไม่หักคะแนนตอบผิด ห้ามเว้นว่าง"
    ]
   },
   {
@@ -128,15 +157,25 @@
    "a": 1,
    "why": "บทความบอกแค่ some researchers + may แต่โจทย์บอก all + improves (แน่นอน) → ขัดแย้ง",
    "say": [
-    "ลองข้อนี้ บทความบอกว่านักวิจัยบางคนเชื่อว่ากาแฟอาจช่วยความจำ",
-    "โจทย์บอกว่ากาแฟช่วยความจำของทุกคน ซึ่งขัดแย้งกับคำว่า some และ may จึงเป็น False ค่ะ"
-   ]
+    "The text says some researchers believe coffee may improve memory.",
+    "The statement says coffee improves memory for all people. That contradicts some and may. False."
+   ],
+   "th": [
+    "บทความบอกว่านักวิจัยบางคนเชื่อว่ากาแฟอาจช่วยความจำ",
+    "โจทย์บอกว่ากาแฟช่วยความจำของทุกคน ซึ่งขัดแย้งกับ some และ may จึงเป็น False"
+   ],
+   "head": "Try one"
   },
   {
    "k": "tip",
-   "text": "ห้ามใช้ความรู้ส่วนตัว: ตอบจาก **สิ่งที่บทความเขียนเท่านั้น** แม้โจทย์จะจริงในโลกก็ตาม",
+   "text": "No outside knowledge: answer from **what the text says only**, even if the statement is true in real life.",
    "say": [
-    "กฎเหล็ก ตอบจากสิ่งที่บทความเขียนเท่านั้น ต่อให้เรารู้ว่าโจทย์จริงในโลก ถ้าบทความไม่บอก ก็คือ Not Given ค่ะ"
+    "The iron rule. Answer only from what the text says.",
+    "Even if you know the statement is true in real life, if the text doesn't say it, it's not given."
+   ],
+   "th": [
+    "กฎเหล็ก ตอบจากสิ่งที่บทความเขียนเท่านั้น",
+    "ต่อให้รู้ว่าโจทย์จริงในโลก ถ้าบทความไม่บอก ก็คือ Not Given"
    ]
   }
  ],
@@ -244,6 +283,27 @@
    ],
    "a": 2,
    "why": "Passage 3 ยากสุด"
+  },
+  {
+   "q": "Text: \"The library rarely opens on Sundays.\" Statement: \"The library is always open on Sundays.\"",
+   "o": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "a": 1,
+   "why": "rarely ≠ always → ขัดแย้ง"
+  },
+  {
+   "q": "In matching headings, a heading that repeats a word from one small detail is often:",
+   "o": [
+    "the right answer",
+    "a True statement",
+    "the title of the passage",
+    "a trap"
+   ],
+   "a": 3,
+   "why": "ตรงรายละเอียดเล็ก ไม่ใช่ใจความหลัก"
   }
  ],
  "notes": [

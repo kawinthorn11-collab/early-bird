@@ -10,14 +10,19 @@
   {
    "k": "title",
    "big": "I had my hair cut",
-   "sub": "ให้คนอื่นทำให้ และ passive ระดับวิชาการ",
+   "sub": "Getting things done, and academic passives",
    "say": [
-    "สวัสดีค่ะ คนไทยชอบพูดว่า I cut my hair ทั้งที่ไปร้านตัดผม ซึ่งแปลว่าตัดเอง วันนี้เราจะแก้เรื่องนี้ และเรียน passive ระดับสูงที่ใช้ในงานเขียน IELTS ค่ะ"
+    "Thai learners often say, I cut my hair, after going to a salon. In English, that means you cut it yourself.",
+    "Today we fix that, and learn the high-level passives you need for IELTS writing."
+   ],
+   "th": [
+    "คนไทยชอบพูดว่า I cut my hair หลังไปร้านตัดผม ภาษาอังกฤษแปลว่าตัดเอง",
+    "วันนี้เราแก้เรื่องนี้ และเรียน passive ระดับสูงที่ต้องใช้ใน IELTS Writing"
    ]
   },
   {
    "k": "formula",
-   "head": "Causative: ให้คนอื่นทำให้",
+   "head": "Causative: someone does it for you",
    "rows": [
     [
      "have",
@@ -25,21 +30,25 @@
     ],
     [
      "get",
-     "S + get + object + V3 (ภาษาพูด)"
+     "S + get + object + V3 (spoken)"
     ],
     [
-     "อดีต",
+     "past",
      "I had my car repaired."
     ]
    ],
    "say": [
-    "โครงสร้าง causative คือ have หรือ get ตามด้วยสิ่งของ แล้วกริยาช่องสาม",
-    "แปลว่าเราจ้างหรือให้คนอื่นทำให้ เช่น I had my hair cut ฉันไปตัดผมมา ช่างเป็นคนตัด ไม่ใช่ตัดเองค่ะ"
+    "The causative. Have or get, then the thing, then verb three.",
+    "It means you pay or ask someone else to do it. I had my hair cut. The barber cut it, not you."
+   ],
+   "th": [
+    "causative คือ have หรือ get ตามด้วยสิ่งของ แล้วกริยาช่องสาม",
+    "แปลว่าจ้างหรือให้คนอื่นทำให้ I had my hair cut ช่างเป็นคนตัด ไม่ใช่เราตัดเอง"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟังแล้วพูดตาม",
+   "head": "Listen and repeat",
    "v": "eric",
    "items": [
     [
@@ -60,23 +69,26 @@
     ]
    ],
    "say": [
-    "ฟังและพูดตาม สังเกตว่าสิ่งของอยู่ระหว่าง have กับกริยาช่องสามเสมอ"
+    "Repeat after Eric. The thing always sits between have and verb three."
+   ],
+   "th": [
+    "พูดตามเอริค สิ่งของอยู่ระหว่าง have กับกริยาช่องสามเสมอ"
    ]
   },
   {
    "k": "formula",
-   "head": "Passive ทุกกาล",
+   "head": "Passives in every tense",
    "rows": [
     [
-     "กำลังถูกทำ",
+     "being done now",
      "is/are being + V3"
     ],
     [
-     "ถูกทำแล้ว",
+     "already done",
      "has/have been + V3"
     ],
     [
-     "ถูกทำไปก่อน",
+     "done earlier",
      "had been + V3"
     ],
     [
@@ -84,41 +96,50 @@
      "should/can/must + be + V3"
     ],
     [
-     "modal อดีต",
+     "modal past",
      "should have been + V3"
     ]
    ],
    "say": [
-    "passive ทุกกาล ยังใช้หลักเดิม เปลี่ยนแค่ verb to be",
-    "is being สำหรับกำลังถูกทำ has been สำหรับถูกทำแล้ว had been ก่อนจุดในอดีต",
-    "และ should have been แปลว่าควรจะถูกทำแต่ไม่ได้ทำ ใช้ติแบบสุภาพค่ะ"
+    "Passives in every tense follow the same rule. Only the be verb changes.",
+    "Is being, for right now. Has been, for already done. Had been, for before a past point.",
+    "And should have been means it should have happened, but didn't. A polite way to criticise."
+   ],
+   "th": [
+    "passive ทุกกาลใช้หลักเดียวกัน เปลี่ยนแค่ verb to be",
+    "is being คือกำลังถูกทำ has been คือถูกทำแล้ว had been คือก่อนจุดหนึ่งในอดีต",
+    "และ should have been แปลว่าควรถูกทำแต่ไม่ได้ทำ เป็นการติแบบสุภาพ"
    ]
   },
   {
    "k": "formula",
-   "head": "Passive รายงาน (วิชาการ)",
+   "head": "Reporting passives (academic)",
    "rows": [
     [
      "It + passive + that",
-     "It is said / believed / thought that + ประโยค"
+     "It is said / believed / thought that + clause"
     ],
     [
      "S + passive + to V",
      "Coffee is believed to be good for the brain."
     ],
     [
-     "อดีต",
+     "past",
      "He is thought to have left the country."
     ]
    ],
    "say": [
+    "In academic writing, when you don't want to say who said it, use it is said that, or it is believed that.",
+    "Or move the topic to the front. Coffee is believed to be good for the brain. Perfect for IELTS task two."
+   ],
+   "th": [
     "ในงานเขียนวิชาการ ถ้าไม่อยากบอกว่าใครพูด ใช้ it is said that หรือ it is believed that",
-    "หรือย้ายสิ่งที่พูดถึงขึ้นมาเป็นประธาน เช่น coffee is believed to be good for the brain ใช้ใน IELTS Writing Task 2 ได้ดีมากค่ะ"
+    "หรือย้ายหัวข้อขึ้นมาเป็นประธาน coffee is believed to be good for the brain เหมาะกับ IELTS Task 2 มาก"
    ]
   },
   {
    "k": "examples",
-   "head": "ภาษาวิชาการ",
+   "head": "Academic English",
    "v": "george",
    "items": [
     [
@@ -139,31 +160,39 @@
     ]
    ],
    "say": [
-    "ฟังประโยคแบบวิชาการ ใช้ในเรียงความ IELTS ได้ทันที"
+    "Listen to these academic sentences. You can drop them into an IELTS essay today."
+   ],
+   "th": [
+    "ฟังประโยควิชาการเหล่านี้ ใส่ในเรียงความ IELTS ได้ตั้งแต่วันนี้"
    ]
   },
   {
    "k": "fix",
-   "head": "พลาดบ่อย",
+   "head": "Traps",
    "items": [
     [
      "I cut my hair at the salon.",
      "I **had my hair cut** at the salon.",
-     "ช่างตัดให้ → causative"
+     "someone else did it → causative"
     ],
     [
-     "I had cut my hair. (ร้านตัดให้)",
+     "I had cut my hair. (the salon did it)",
      "I had **my hair cut**.",
-     "ลำดับ: have + สิ่งของ + V3"
+     "order: have + thing + V3"
     ],
     [
      "It is believe that…",
      "It is **believed** that…",
-     "passive ต้อง V3"
+     "passive needs V3"
     ]
    ],
    "say": [
-    "ลำดับคำสำคัญมาก I had cut my hair แปลว่าฉันตัดผมเองไปแล้ว ส่วน I had my hair cut แปลว่าให้ช่างตัดให้ ต่างกันแค่ลำดับค่ะ"
+    "Word order changes everything. I had cut my hair means you cut it yourself.",
+    "I had my hair cut means someone did it for you. Same words, different order."
+   ],
+   "th": [
+    "ลำดับคำเปลี่ยนทุกอย่าง I had cut my hair แปลว่าตัดเอง",
+    "I had my hair cut แปลว่าให้คนอื่นตัดให้ คำเดียวกัน ลำดับต่างกัน"
    ]
   },
   {
@@ -178,15 +207,25 @@
    "a": 1,
    "why": "at the moment + ถูกทำ → are being upgraded",
    "say": [
-    "ข้อนี้ at the moment บอกว่ากำลังเกิด และคอมพิวเตอร์ถูกอัปเกรด",
-    "จึงตอบ are being upgraded ค่ะ"
-   ]
+    "At the moment tells you it's happening now. And the computers don't upgrade themselves. They are upgraded.",
+    "Now plus passive. Are being upgraded."
+   ],
+   "th": [
+    "at the moment บอกว่ากำลังเกิดตอนนี้ และคอมพิวเตอร์ไม่ได้อัปเกรดตัวเอง แต่ถูกอัปเกรด",
+    "ตอนนี้บวก passive ตอบ are being upgraded"
+   ],
+   "head": "TOEIC Part 5"
   },
   {
    "k": "tip",
-   "text": "IELTS Task 2: เปิดย่อหน้าด้วย **It is often argued that…** หรือ **It is widely believed that…** ฟังเป็นวิชาการทันที",
+   "text": "IELTS Task 2: open a paragraph with **It is often argued that…** or **It is widely believed that…**",
    "say": [
-    "เคล็ดลับเรียงความ เปิดย่อหน้าด้วย it is often argued that หรือ it is widely believed that จะฟังเป็นภาษาวิชาการทันทีค่ะ"
+    "Essay tip. Open a paragraph with it is often argued that, or it is widely believed that.",
+    "Instantly academic. And it gives you a smooth way to present the other side."
+   ],
+   "th": [
+    "เคล็ดลับเรียงความ เปิดย่อหน้าด้วย it is often argued that หรือ it is widely believed that",
+    "ฟังเป็นวิชาการทันที และเป็นทางเปิดอีกฝั่งความเห็นได้อย่างลื่นไหล"
    ]
   }
  ],
@@ -300,6 +339,28 @@
    ],
    "a": 0,
    "why": "is known + to V"
+  },
+  {
+   "q": "I'm going to ___ my suit cleaned before the interview.",
+   "o": [
+    "make",
+    "get",
+    "let",
+    "do"
+   ],
+   "a": 1,
+   "why": "get + object + V3"
+  },
+  {
+   "q": "The results ___ to be announced next week.",
+   "o": [
+    "expect",
+    "are expecting",
+    "are expected",
+    "expected"
+   ],
+   "a": 2,
+   "why": "S + be + V3 + to V"
   }
  ],
  "notes": [

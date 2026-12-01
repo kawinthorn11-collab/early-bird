@@ -10,55 +10,69 @@
   {
    "k": "title",
    "big": "IELTS Listening",
-   "sub": "40 ข้อ 4 พาร์ต และกับดักที่ซ่อนอยู่",
+   "sub": "40 questions, 4 parts, and the hidden traps",
    "say": [
-    "สวัสดีค่ะ IELTS Listening ต่างจาก TOEIC ตรงที่ต้องเขียนคำตอบเอง สะกดผิดคือผิดทั้งข้อ วันนี้เราจะรู้จักสี่พาร์ต และกับดักที่ผู้สอบใช้บ่อยที่สุดค่ะ"
+    "IELTS listening is different from TOEIC. You write the answers yourself. Spell it wrong, and the whole answer is wrong.",
+    "Today: the four parts, and the traps examiners use most."
+   ],
+   "th": [
+    "IELTS Listening ต่างจาก TOEIC ต้องเขียนคำตอบเอง สะกดผิดคือผิดทั้งข้อ",
+    "วันนี้ รู้จักสี่พาร์ต และกับดักที่ผู้ออกข้อสอบใช้บ่อยที่สุด"
    ]
   },
   {
    "k": "formula",
-   "head": "4 พาร์ต: ง่าย → ยาก",
+   "head": "4 parts: easy → hard",
    "rows": [
     [
      "Part 1",
-     "บทสนทนา 2 คน เรื่องชีวิตประจำวัน (จองห้อง สมัครคอร์ส)"
+     "2 people, everyday life (booking a room, joining a course)"
     ],
     [
      "Part 2",
-     "คนพูดคนเดียว เรื่องทั่วไป (ทัวร์ ประกาศ แผนที่)"
+     "1 speaker, general topic (tour, announcement, map)"
     ],
     [
      "Part 3",
-     "บทสนทนา 2–4 คน เรื่องการเรียน (นักศึกษากับอาจารย์)"
+     "2–4 people, study topic (students and a tutor)"
     ],
     [
      "Part 4",
-     "บรรยายวิชาการ 1 คน (ยากที่สุด)"
+     "1 speaker, academic lecture (hardest)"
     ]
    ],
    "say": [
-    "พาร์ตหนึ่งเป็นบทสนทนาสองคนเรื่องชีวิตประจำวัน เช่น จองห้องหรือสมัครคอร์ส",
-    "พาร์ตสองคนพูดคนเดียวเรื่องทั่วไป มักมีแผนที่",
-    "พาร์ตสามเป็นการคุยเรื่องการเรียน และพาร์ตสี่เป็นการบรรยายวิชาการ ยากที่สุดค่ะ"
+    "Part one: two people, an everyday situation, like booking a room.",
+    "Part two: one speaker on a general topic, often with a map.",
+    "Part three: a discussion about studies. Part four: an academic lecture. The hardest."
+   ],
+   "th": [
+    "พาร์ตหนึ่ง สองคน สถานการณ์ประจำวัน เช่นจองห้อง",
+    "พาร์ตสอง คนพูดคนเดียวเรื่องทั่วไป มักมีแผนที่",
+    "พาร์ตสาม คุยเรื่องการเรียน พาร์ตสี่ บรรยายวิชาการ ยากที่สุด"
    ]
   },
   {
    "k": "points",
-   "head": "อ่านคำสั่งจำนวนคำให้ดี",
+   "head": "Read the word limit",
    "items": [
-    "**ONE WORD ONLY** → 1 คำเท่านั้น",
-    "**NO MORE THAN TWO WORDS AND/OR A NUMBER** → ไม่เกิน 2 คำ และ/หรือ ตัวเลข",
-    "เกินจำนวนคำ = **ผิดทั้งข้อ** แม้ความหมายถูก",
-    "a / the นับเป็นคำ ถ้าไม่จำเป็นอย่าใส่"
+    "**ONE WORD ONLY** → exactly 1 word",
+    "**NO MORE THAN TWO WORDS AND/OR A NUMBER** → max 2 words and/or a number",
+    "Too many words = **wrong**, even if the meaning is right",
+    "a / the count as words. Skip them unless needed."
    ],
    "say": [
-    "คำสั่งเรื่องจำนวนคำสำคัญมาก ถ้าโจทย์บอก one word only แต่เราเขียนสองคำ ผิดทั้งข้อทันที",
-    "และคำอย่าง a กับ the ก็นับเป็นคำ ถ้าไม่จำเป็นอย่าใส่ค่ะ"
+    "The word limit is a big deal. If it says one word only and you write two, it's wrong. Instantly.",
+    "And small words like a and the count too. Leave them out unless you need them."
+   ],
+   "th": [
+    "จำนวนคำสำคัญมาก ถ้าโจทย์บอก one word only แต่เขียนสองคำ ผิดทันที",
+    "และคำเล็ก ๆ อย่าง a กับ the ก็นับ ถ้าไม่จำเป็นอย่าใส่"
    ]
   },
   {
    "k": "dialogue",
-   "head": "Part 1: จองห้องพัก",
+   "head": "Part 1: booking a room",
    "cast": [
     {
      "name": "Receptionist",
@@ -102,36 +116,48 @@
     ]
    ],
    "say": [
-    "ฟังบทสนทนาพาร์ตหนึ่ง สังเกตกับดักสองจุด คือการสะกดชื่อ และการเปลี่ยนคำตอบกลางประโยค"
+    "Listen to a part one conversation. Watch for two traps. The spelling of a name, and an answer that changes in the middle."
+   ],
+   "th": [
+    "ฟังบทสนทนาพาร์ตหนึ่ง ระวังกับดักสองจุด การสะกดชื่อ และคำตอบที่เปลี่ยนกลางประโยค"
    ]
   },
   {
    "k": "points",
-   "head": "กับดักที่เพิ่งได้ยิน",
+   "head": "The traps you just heard",
    "items": [
-    "**เปลี่ยนใจ:** three… **actually, make that four** → คำตอบคือ **4**",
+    "**Change of mind:** three… **actually, make that four** → answer **4**",
     "**double-five** = 55, **oh** = 0",
-    "ฟังคำสัญญาณ: actually, sorry, no wait, I mean",
-    "สะกดชื่อ: ระวัง **G/J, A/E/I, B/V, M/N**"
+    "Signal words: actually, sorry, no wait, I mean",
+    "Spelling: watch **G/J, A/E/I, B/V, M/N**"
    ],
    "say": [
-    "กับดักแรกคือการเปลี่ยนใจ ผู้พูดบอกสามคืน แล้วแก้เป็นสี่ ฟังคำสัญญาณอย่าง actually sorry no wait",
-    "ตัวเลข double five คือห้าห้า และ oh คือศูนย์",
-    "และตอนสะกด ระวังตัวที่คนไทยสับสน เช่น G กับ J และ A E I ค่ะ"
+    "Trap one, a change of mind. He said three, then changed it to four. Listen for actually, sorry, no wait.",
+    "Double five means five five, and oh means zero.",
+    "When names are spelled, watch the letters Thai learners mix up. G and J. A, E and I."
+   ],
+   "th": [
+    "กับดักแรก เปลี่ยนใจ เขาบอกสาม แล้วแก้เป็นสี่ ฟังคำว่า actually, sorry, no wait",
+    "double five คือห้าห้า และ oh คือศูนย์",
+    "ตอนสะกดชื่อ ระวังตัวที่คนไทยสับสน G กับ J และ A, E, I"
    ]
   },
   {
    "k": "points",
-   "head": "Part 2: แผนที่",
+   "head": "Part 2: maps",
    "items": [
-    "ดูแผนที่ก่อน หา **จุดเริ่มต้น** (You are here / entrance)",
-    "ฟังคำทิศ: **opposite, next to, at the end of, on the corner**",
-    "ติดตามด้วยปลายปากกาตามที่ผู้พูดพาเดิน",
-    "ทิศ: north / south / east / west of"
+    "Look at the map first. Find the **starting point** (You are here / entrance)",
+    "Listen for: **opposite, next to, at the end of, on the corner**",
+    "Follow with your pen as the speaker walks you through",
+    "Directions: north / south / east / west of"
    ],
    "say": [
-    "พาร์ตสองมักมีแผนที่ ดูแผนที่ก่อนเสียงเริ่ม หาจุดเริ่มต้นให้เจอ",
-    "แล้วใช้ปลายปากกาเดินตามผู้พูด ฟังคำบอกตำแหน่งอย่าง opposite next to และ at the end of ที่เราเรียนตั้งแต่สัปดาห์ที่หกค่ะ"
+    "Part two often has a map. Before the audio starts, find the starting point.",
+    "Then follow the speaker with your pen. Listen for opposite, next to, at the end of. Words you already know."
+   ],
+   "th": [
+    "พาร์ตสองมักมีแผนที่ ก่อนเสียงเริ่ม หาจุดเริ่มต้นให้เจอ",
+    "แล้วใช้ปากกาเดินตามผู้พูด ฟังคำว่า opposite, next to, at the end of คำที่เรารู้แล้ว"
    ]
   },
   {
@@ -146,15 +172,25 @@
    "a": 1,
    "why": "ผู้พูดแก้จาก three เป็น four (make that four)",
    "say": [
-    "จากบทสนทนาเมื่อกี้ จำนวนคืนคือเท่าไหร่คะ",
-    "คำตอบคือสี่ เพราะผู้พูดแก้จากสามเป็นสี่ ใครตอบสามโดนกับดักค่ะ"
-   ]
+    "From the conversation, how many nights?",
+    "Four. He changed three to four. If you wrote three, you fell for the trap."
+   ],
+   "th": [
+    "จากบทสนทนา พักกี่คืน",
+    "สี่ เขาแก้จากสามเป็นสี่ ใครเขียนสาม โดนกับดัก"
+   ],
+   "head": "IELTS Part 1"
   },
   {
    "k": "tip",
-   "text": "ฝึกเขียน **ตัวสะกดและตัวเลขตามเสียง** วันละ 5 นาที: ชื่อคน ถนน เบอร์โทร วันที่ ราคา",
+   "text": "5 minutes a day: listen to **spellings and numbers** and write them — names, streets, phone numbers, dates, prices.",
    "say": [
-    "ฝึกทุกวันห้านาที ฟังการสะกดชื่อ ถนน เบอร์โทร วันที่ และราคา แล้วเขียนตาม คะแนนพาร์ตหนึ่งจะเกือบเต็มค่ะ"
+    "Five minutes a day. Listen to spellings and numbers, and write them down. Names, streets, phone numbers, dates, prices.",
+    "Do this for two weeks, and part one becomes almost free points."
+   ],
+   "th": [
+    "วันละห้านาที ฟังการสะกดและตัวเลขแล้วเขียนตาม ชื่อ ถนน เบอร์โทร วันที่ ราคา",
+    "ทำสองสัปดาห์ พาร์ตหนึ่งจะกลายเป็นคะแนนเกือบฟรี"
    ]
   }
  ],
@@ -268,6 +304,28 @@
    ],
    "a": 0,
    "why": "actually = จริง ๆ แล้ว (มักแก้คำตอบ)"
+  },
+  {
+   "q": "Instruction: NO MORE THAN TWO WORDS. Which answer breaks the rule?",
+   "o": [
+    "city centre",
+    "the city centre",
+    "centre",
+    "downtown"
+   ],
+   "a": 1,
+   "why": "the city centre = 3 คำ"
+  },
+  {
+   "q": "You hear \"W-I-double L-S\". You write:",
+   "o": [
+    "WILS",
+    "WIILS",
+    "WILLS",
+    "WELLS"
+   ],
+   "a": 2,
+   "why": "double L = LL"
   }
  ],
  "notes": [

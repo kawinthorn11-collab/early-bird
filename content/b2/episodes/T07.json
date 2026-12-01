@@ -10,45 +10,55 @@
   {
    "k": "title",
    "big": "As you can see...",
-   "sub": "พรีเซนต์ให้มั่นใจ และอธิบายกราฟให้ชัด",
+   "sub": "Present with confidence. Explain graphs clearly.",
    "say": [
-    "สวัสดีค่ะ เอกอังกฤษต้องพรีเซนต์บ่อยมาก และการบรรยายกราฟคือหัวใจของ IELTS Writing Task 1 วันนี้เราจะเรียนทั้งสองอย่างในตอนเดียวค่ะ"
+    "As an English major, you'll present a lot. And describing graphs is the heart of IELTS Writing task one.",
+    "Today you learn both in one clip."
+   ],
+   "th": [
+    "เอกอังกฤษต้องพรีเซนต์บ่อยมาก และการบรรยายกราฟคือหัวใจของ IELTS Writing Task 1",
+    "วันนี้เรียนทั้งสองอย่างในคลิปเดียว"
    ]
   },
   {
    "k": "formula",
-   "head": "โครงการพรีเซนต์",
+   "head": "The presentation frame",
    "rows": [
     [
-     "เปิด",
-     "Today I'm going to talk about + หัวข้อ"
+     "open",
+     "Today I'm going to talk about + topic"
     ],
     [
-     "บอกโครง",
+     "outline",
      "First, … Then, … Finally, …"
     ],
     [
-     "เปลี่ยนหัวข้อ",
-     "Moving on to + หัวข้อถัดไป"
+     "move on",
+     "Moving on to + next topic"
     ],
     [
-     "ชี้ภาพ",
+     "point to a visual",
      "As you can see in this chart, …"
     ],
     [
-     "ปิด",
+     "close",
      "To sum up, … Thank you. Any questions?"
     ]
    ],
    "say": [
-    "การพรีเซนต์ที่ดีบอกผู้ฟังตลอดว่าเราอยู่ตรงไหน",
-    "เปิดด้วย today I'm going to talk about บอกโครงด้วย first then finally",
-    "เปลี่ยนหัวข้อด้วย moving on to ชี้ภาพด้วย as you can see และปิดด้วย to sum up ค่ะ"
+    "A good presentation always tells the audience where they are.",
+    "Open with today I'm going to talk about. Outline with first, then, finally.",
+    "Move on with moving on to. Point with as you can see. Close with to sum up."
+   ],
+   "th": [
+    "พรีเซนต์ที่ดีบอกผู้ฟังตลอดว่าเราอยู่ตรงไหน",
+    "เปิดด้วย today I'm going to talk about บอกโครงด้วย first, then, finally",
+    "เปลี่ยนหัวข้อด้วย moving on to ชี้ภาพด้วย as you can see ปิดด้วย to sum up"
    ]
   },
   {
    "k": "chart",
-   "head": "ยอดสมาชิกชมรมภาษาอังกฤษ (คน)",
+   "head": "English club members",
    "kind": "line",
    "labels": [
     "Jan",
@@ -60,7 +70,7 @@
    ],
    "series": [
     {
-     "name": "สมาชิก",
+     "name": "members",
      "data": [
       20,
       35,
@@ -72,64 +82,75 @@
     }
    ],
    "say": [
-    "ดูกราฟนี้ สมาชิกชมรมเพิ่มขึ้นอย่างรวดเร็วตั้งแต่มกราคมถึงมีนาคม",
-    "จากนั้นลดลงเล็กน้อยในเดือนเมษายน คงที่ในเดือนพฤษภาคม และพุ่งสูงสุดที่เก้าสิบคนในเดือนมิถุนายน"
+    "Look at this graph. Membership grew fast from January to March.",
+    "Then it dipped a little in April, stayed flat in May, and shot up to a peak of ninety in June."
+   ],
+   "th": [
+    "ดูกราฟนี้ สมาชิกเพิ่มขึ้นเร็วตั้งแต่มกราคมถึงมีนาคม",
+    "จากนั้นลดลงเล็กน้อยในเมษายน คงที่ในพฤษภาคม แล้วพุ่งขึ้นสูงสุดที่เก้าสิบคนในมิถุนายน"
    ]
   },
   {
    "k": "compare",
-   "head": "คำบรรยายแนวโน้ม",
+   "head": "Trend words",
    "a": {
-    "title": "ขึ้น",
+    "title": "Up",
     "items": [
      "rise / increase / grow",
-     "**rocket / soar** (พุ่งแรง)",
-     "reach a peak of (สูงสุด)"
+     "**rocket / soar** (very fast)",
+     "reach a peak of (the highest point)"
     ]
    },
    "b": {
-    "title": "ลง / คงที่",
+    "title": "Down / flat",
     "items": [
      "fall / decrease / decline / drop",
-     "**plummet** (ดิ่งแรง)",
-     "remain stable / level off (คงที่)"
+     "**plummet** (very fast)",
+     "remain stable / level off (flat)"
     ]
    },
    "say": [
-    "คำกริยาขาขึ้น rise increase grow ถ้าพุ่งแรงใช้ soar หรือ rocket",
-    "ขาลง fall decrease decline ถ้าดิ่งแรงใช้ plummet",
-    "และถ้าคงที่ใช้ remain stable หรือ level off ค่ะ"
+    "Going up: rise, increase, grow. Very fast? Soar or rocket.",
+    "Going down: fall, decrease, decline. Very fast? Plummet. And flat: remain stable, or level off."
+   ],
+   "th": [
+    "ขาขึ้น rise, increase, grow ถ้าเร็วมาก soar หรือ rocket",
+    "ขาลง fall, decrease, decline ถ้าดิ่งแรง plummet และคงที่ remain stable หรือ level off"
    ]
   },
   {
    "k": "formula",
-   "head": "บอกระดับ",
+   "head": "How much?",
    "rows": [
     [
-     "มาก/เร็ว",
+     "a lot / fast",
      "sharply / dramatically / significantly"
     ],
     [
-     "ปานกลาง",
+     "medium",
      "steadily / gradually"
     ],
     [
-     "น้อย",
+     "a little",
      "slightly / marginally"
     ],
     [
-     "รูปคำนาม",
-     "a sharp rise / a slight fall + in + สิ่งที่วัด"
+     "noun form",
+     "a sharp rise / a slight fall + in + what you measure"
     ]
    ],
    "say": [
-    "เติมคำวิเศษณ์บอกระดับ sharply dramatically คือมาก steadily gradually คือค่อย ๆ slightly คือเล็กน้อย",
-    "และเขียนเป็นรูปคำนามได้ด้วย เช่น there was a sharp rise in membership ค่ะ"
+    "Add an adverb for size. Sharply and dramatically mean a lot. Steadily and gradually mean step by step. Slightly means a little.",
+    "Or use the noun form. There was a sharp rise in membership."
+   ],
+   "th": [
+    "เติมคำวิเศษณ์บอกขนาด sharply, dramatically คือมาก steadily, gradually คือค่อย ๆ slightly คือเล็กน้อย",
+    "หรือใช้รูปคำนาม there was a sharp rise in membership"
    ]
   },
   {
    "k": "examples",
-   "head": "บรรยายกราฟข้างบน",
+   "head": "Describing the graph above",
    "v": "eric",
    "items": [
     [
@@ -150,44 +171,56 @@
     ]
    ],
    "say": [
-    "ฟังการบรรยายกราฟครบทุกช่วง ใช้โครงนี้ใน IELTS Task 1 ได้เลยค่ะ"
+    "Listen to a full description of every stage. You can use this frame in IELTS task one tomorrow."
+   ],
+   "th": [
+    "ฟังการบรรยายกราฟครบทุกช่วง ใช้โครงนี้ใน IELTS Task 1 ได้เลย"
    ]
   },
   {
    "k": "fix",
-   "head": "พลาดบ่อย",
+   "head": "Traps",
    "items": [
     [
      "The number was increased.",
      "The number **increased**.",
-     "increase ไม่ต้องเป็น passive"
+     "no passive needed"
     ],
     [
      "It rose sharp.",
      "It rose **sharply**.",
-     "ขยายกริยาใช้ adverb"
+     "verb → adverb"
     ],
     [
      "There was a sharply rise.",
      "There was a **sharp** rise.",
-     "ขยายนามใช้ adjective"
+     "noun → adjective"
     ],
     [
      "It rose to 20 percents.",
      "It rose **to 20 percent**.",
-     "percent ไม่เติม s"
+     "no s on percent"
     ]
    ],
    "say": [
-    "ข้อแรก increased ไม่ต้องใช้ was นำหน้า เพราะตัวเลขเพิ่มขึ้นเอง",
-    "และระวัง rose sharply ใช้ adverb แต่ a sharp rise ใช้ adjective ค่ะ"
+    "The number increased, not was increased. Numbers go up by themselves.",
+    "And watch the pairs. Rose sharply uses an adverb. A sharp rise uses an adjective."
+   ],
+   "th": [
+    "the number increased ไม่ใช่ was increased ตัวเลขขึ้นเอง",
+    "และระวังคู่นี้ rose sharply ใช้ adverb แต่ a sharp rise ใช้ adjective"
    ]
   },
   {
    "k": "tip",
-   "text": "ทุกกราฟต้องมี **overview**: ภาพรวม 1–2 ประโยค เช่น *Overall, membership increased over the period.*",
+   "text": "Every graph needs an **overview**: 1–2 sentences on the big picture — *Overall, membership increased over the period.*",
    "say": [
-    "เคล็ดลับสำคัญที่สุดของ IELTS Task 1 ต้องมี overview คือสรุปภาพรวมหนึ่งถึงสองประโยค ถ้าไม่มี คะแนนด้าน task achievement จะถูกจำกัดทันทีค่ะ"
+    "The most important IELTS task one tip. Every answer needs an overview, one or two sentences about the big picture.",
+    "No overview, and your task achievement score is capped right away."
+   ],
+   "th": [
+    "เคล็ดลับสำคัญที่สุดของ IELTS Task 1 ทุกคำตอบต้องมี overview สรุปภาพรวมหนึ่งถึงสองประโยค",
+    "ถ้าไม่มี overview คะแนน task achievement ถูกจำกัดทันที"
    ]
   }
  ],
@@ -301,6 +334,28 @@
    ],
    "a": 0,
    "why": "overview = ภาพรวมทั้งช่วงเวลา"
+  },
+  {
+   "q": "\"Prices ___ off at around $20 after March.\"",
+   "o": [
+    "peaked",
+    "levelled",
+    "rocketed",
+    "plummeted"
+   ],
+   "a": 1,
+   "why": "level off = คงที่"
+  },
+  {
+   "q": "Which sentence is correct?",
+   "o": [
+    "There was a gradually increase.",
+    "Sales increased gradual.",
+    "There was a gradual increase in sales.",
+    "Sales were increased gradually by."
+   ],
+   "a": 2,
+   "why": "a + adjective + noun"
   }
  ],
  "notes": [

@@ -10,82 +10,99 @@
   {
    "k": "title",
    "big": "IELTS",
-   "sub": "ข้อสอบเรียนต่อและย้ายประเทศ",
+   "sub": "The test for studying and working abroad",
    "say": [
-    "สวัสดีค่ะ เข้าสู่สาย IELTS แล้ว ถ้าอยากเรียนต่อต่างประเทศ ทำงานต่างประเทศ หรือแลกเปลี่ยน IELTS คือข้อสอบที่ต้องใช้ วันนี้เราจะดูภาพรวมทั้งหมดก่อนลงลึกทีละทักษะค่ะ"
+    "Welcome to the IELTS track. Studying abroad, working abroad, exchange programmes. IELTS is the test they ask for.",
+    "Today you get the full picture, before we go deep into each skill."
+   ],
+   "th": [
+    "เข้าสู่สาย IELTS เรียนต่อ ทำงานต่างประเทศ โครงการแลกเปลี่ยน IELTS คือข้อสอบที่เขาขอ",
+    "วันนี้จะเห็นภาพรวมทั้งหมด ก่อนลงลึกทีละทักษะ"
    ]
   },
   {
    "k": "compare",
-   "head": "สองแบบ",
+   "head": "Two versions",
    "a": {
     "title": "Academic",
     "items": [
-     "เรียนต่อมหาวิทยาลัย",
-     "Reading: บทความวิชาการ",
-     "Writing Task 1: กราฟ/แผนภาพ"
+     "University study",
+     "Reading: academic articles",
+     "Writing Task 1: graphs and diagrams"
     ]
    },
    "b": {
     "title": "General Training",
     "items": [
-     "ทำงาน/ย้ายถิ่นฐาน",
-     "Reading: ข้อความชีวิตประจำวันและงาน",
-     "Writing Task 1: เขียนจดหมาย"
+     "Work and migration",
+     "Reading: everyday and work texts",
+     "Writing Task 1: a letter"
     ]
    },
    "say": [
-    "IELTS มีสองแบบ Academic สำหรับเรียนต่อ และ General Training สำหรับทำงานหรือย้ายถิ่นฐาน",
-    "Listening กับ Speaking เหมือนกันทั้งสองแบบ ต่างกันที่ Reading และ Writing",
-    "คอร์สนี้จะเน้น Academic เพราะเหมาะกับนักศึกษาที่สุดค่ะ"
+    "There are two versions. Academic, for university. General Training, for work or migration.",
+    "Listening and speaking are the same in both. Reading and writing are different. This course focuses on Academic, because it fits students best."
+   ],
+   "th": [
+    "มีสองแบบ Academic สำหรับเรียนต่อ General Training สำหรับทำงานหรือย้ายถิ่นฐาน",
+    "Listening กับ Speaking เหมือนกันทั้งสองแบบ ต่างกันที่ Reading และ Writing คอร์สนี้เน้น Academic เพราะเหมาะกับนักศึกษาที่สุด"
    ]
   },
   {
    "k": "formula",
-   "head": "4 ทักษะ",
+   "head": "Four skills",
    "rows": [
     [
      "Listening",
-     "4 parts · 40 ข้อ · ~30 นาที"
+     "4 parts · 40 questions · ~30 min"
     ],
     [
      "Reading",
-     "3 passages · 40 ข้อ · 60 นาที"
+     "3 passages · 40 questions · 60 min"
     ],
     [
      "Writing",
-     "2 tasks · 60 นาที (T1 150+ คำ, T2 250+ คำ)"
+     "2 tasks · 60 min (T1 150+ words, T2 250+ words)"
     ],
     [
      "Speaking",
-     "3 parts · 11–14 นาที · ตัวต่อตัวกับผู้สอบ"
+     "3 parts · 11–14 min · face to face with an examiner"
     ]
    ],
    "say": [
-    "Listening สี่พาร์ต สี่สิบข้อ ประมาณสามสิบนาที",
-    "Reading สามบทความ สี่สิบข้อ หกสิบนาที",
-    "Writing สองงาน หกสิบนาที งานแรกอย่างน้อยหนึ่งร้อยห้าสิบคำ งานที่สองอย่างน้อยสองร้อยห้าสิบคำ",
-    "และ Speaking สามพาร์ต สิบเอ็ดถึงสิบสี่นาที คุยตัวต่อตัวกับผู้สอบค่ะ"
+    "Listening: four parts, forty questions, about thirty minutes. Reading: three passages, forty questions, sixty minutes.",
+    "Writing: two tasks in sixty minutes. At least a hundred and fifty words, then at least two hundred and fifty.",
+    "Speaking: three parts, eleven to fourteen minutes, face to face with an examiner."
+   ],
+   "th": [
+    "Listening สี่พาร์ต สี่สิบข้อ ประมาณสามสิบนาที Reading สามบทความ สี่สิบข้อ หกสิบนาที",
+    "Writing สองงานในหกสิบนาที งานแรกอย่างน้อยหนึ่งร้อยห้าสิบคำ งานที่สองอย่างน้อยสองร้อยห้าสิบคำ",
+    "Speaking สามพาร์ต สิบเอ็ดถึงสิบสี่นาที คุยตัวต่อตัวกับผู้สอบ"
    ]
   },
   {
    "k": "points",
-   "head": "การคิดคะแนน",
+   "head": "How scoring works",
    "items": [
-    "แต่ละทักษะได้ **band 0–9** (มีครึ่ง เช่น 6.5)",
-    "Overall = **ค่าเฉลี่ย 4 ทักษะ** ปัดเป็น .0 หรือ .5 ที่ใกล้ที่สุด",
-    "Writing Task 2 มีน้ำหนัก **มากกว่า** Task 1",
-    "Writing/Speaking ให้คะแนนตาม **4 เกณฑ์**"
+    "Each skill gets a **band from 0 to 9** (halves too, like 6.5)",
+    "Overall = **the average of 4 skills**, rounded to the nearest .0 or .5",
+    "Writing Task 2 counts **more** than Task 1",
+    "Writing and Speaking are marked on **4 criteria**"
    ],
    "say": [
-    "แต่ละทักษะได้คะแนน band ศูนย์ถึงเก้า มีครึ่งคะแนน เช่น หกจุดห้า",
+    "Each skill gets a band from zero to nine, with halves, like six point five.",
+    "Your overall band is the average of the four, rounded to the nearest whole or half.",
+    "In writing, task two counts more than task one. Writing and speaking are each marked on four criteria."
+   ],
+   "th": [
+    "แต่ละทักษะได้ band ศูนย์ถึงเก้า มีครึ่งคะแนน เช่น หกจุดห้า",
     "คะแนนรวมคือค่าเฉลี่ยสี่ทักษะ ปัดเป็นจุดศูนย์หรือจุดห้าที่ใกล้ที่สุด",
-    "Writing งานที่สองมีน้ำหนักมากกว่างานแรก และ Writing กับ Speaking ให้คะแนนตามสี่เกณฑ์ค่ะ"
+    "Writing งานที่สองมีน้ำหนักมากกว่างานแรก Writing และ Speaking ให้คะแนนตามสี่เกณฑ์"
    ]
   },
   {
    "k": "compare",
-   "head": "4 เกณฑ์ Writing / Speaking",
+   "head": "The 4 criteria",
    "a": {
     "title": "Writing",
     "items": [
@@ -105,14 +122,17 @@
     ]
    },
    "say": [
-    "เกณฑ์ Writing คือ ตอบโจทย์ครบไหม การเชื่อมโยง คำศัพท์ และไวยากรณ์",
-    "เกณฑ์ Speaking คือ ความคล่องและการเชื่อมโยง คำศัพท์ ไวยากรณ์ และการออกเสียง",
-    "ทุกอย่างที่เราเรียนมาสามสิบสี่สัปดาห์ ตรงกับเกณฑ์เหล่านี้ทั้งหมดค่ะ"
+    "Writing: did you answer the task, is it well connected, how good is your vocabulary, how good is your grammar.",
+    "Speaking: fluency, vocabulary, grammar and pronunciation. Everything you've practised so far feeds these criteria."
+   ],
+   "th": [
+    "Writing ตอบโจทย์ครบไหม เชื่อมโยงดีไหม คำศัพท์ดีแค่ไหน ไวยากรณ์ดีแค่ไหน",
+    "Speaking ความคล่อง คำศัพท์ ไวยากรณ์ และการออกเสียง ทุกอย่างที่ฝึกมา ตรงกับเกณฑ์เหล่านี้"
    ]
   },
   {
    "k": "chart",
-   "head": "เทียบ band กับ CEFR (โดยประมาณ)",
+   "head": "Band vs CEFR (rough guide)",
    "kind": "bar",
    "labels": [
     "B1",
@@ -121,7 +141,7 @@
    ],
    "series": [
     {
-     "name": "band ต่ำสุดโดยประมาณ",
+     "name": "approx. minimum band",
      "data": [
       4,
       5.5,
@@ -130,29 +150,42 @@
     }
    ],
    "say": [
-    "เทียบคร่าว ๆ ระดับ B1 อยู่ราวสี่ถึงห้า B2 ราวห้าจุดห้าถึงหกจุดห้า และ C1 เริ่มที่เจ็ด",
-    "เป้าหมายปลายปีของเราคือ B2 หรือ band หกขึ้นไป ซึ่งมหาวิทยาลัยต่างประเทศหลายแห่งรับเข้าเรียนปริญญาตรีค่ะ"
+    "Roughly, B1 is around band four to five. B2 is around five point five to six point five. C1 starts at seven.",
+    "Your path: B2, around band six, before term one. Then push towards seven, which is C1."
+   ],
+   "th": [
+    "คร่าว ๆ B1 ราว band สี่ถึงห้า B2 ราวห้าจุดห้าถึงหกจุดห้า C1 เริ่มที่เจ็ด",
+    "เส้นทางของคุณ B2 ประมาณ band หก ก่อนเปิดเทอมหนึ่ง แล้วดันขึ้นไปที่เจ็ด ซึ่งคือ C1"
    ]
   },
   {
    "k": "points",
-   "head": "ข่าวล่าสุด (ตรวจ พ.ย. 2569)",
+   "head": "Latest news (checked Nov 2026)",
    "items": [
-    "หลายประเทศเลิกสอบแบบ **กระดาษ** ตั้งแต่กลางปี 2026 เหลือแบบ **คอมพิวเตอร์**",
-    "Speaking ยังเป็น **ตัวต่อตัวกับผู้สอบ**",
-    "รูปแบบข้อสอบ ประเภทคำถาม และการให้คะแนน **ไม่เปลี่ยน**",
-    "เช็กรอบสอบและราคาที่ **ศูนย์สอบทางการในไทย** ก่อนสมัคร"
+    "Many countries have moved from **paper** to **computer** delivery since mid-2026",
+    "Speaking is still **face to face with an examiner**",
+    "Format, question types and scoring are **unchanged**",
+    "Check dates and prices at the **official test centre in Thailand** before booking"
    ],
    "say": [
-    "ข่าวล่าสุด ผู้จัดสอบประกาศว่าหลายประเทศเลิกสอบแบบกระดาษตั้งแต่กลางปีสองพันยี่สิบหก เหลือแบบคอมพิวเตอร์ แต่ Speaking ยังคุยกับคนจริง",
-    "รูปแบบข้อสอบและการให้คะแนนไม่เปลี่ยน แต่ให้เช็กรอบสอบที่ศูนย์ในไทยก่อนสมัครทุกครั้งค่ะ"
+    "Recent news. The organisers announced that many countries moved from paper to computer delivery in twenty twenty-six. Speaking is still with a real person.",
+    "The format and the scoring didn't change. Always check dates and fees with the official centre in Thailand before you book."
+   ],
+   "th": [
+    "ข่าวล่าสุด ผู้จัดสอบประกาศว่าหลายประเทศเปลี่ยนจากสอบกระดาษเป็นคอมพิวเตอร์ในปีสองพันยี่สิบหก Speaking ยังคุยกับคนจริง",
+    "รูปแบบและการให้คะแนนไม่เปลี่ยน เช็กวันสอบและค่าสอบกับศูนย์ทางการในไทยก่อนจองเสมอ"
    ]
   },
   {
    "k": "tip",
-   "text": "ฝึกพิมพ์ภาษาอังกฤษให้คล่อง เพราะสอบแบบคอมพิวเตอร์ต้อง **พิมพ์ Writing** เป้าหมาย 30 คำต่อนาที",
+   "text": "Practise typing in English: computer IELTS means you **type your Writing**. Target: 30 words a minute.",
    "say": [
-    "เตรียมตัวสำหรับสอบแบบคอมพิวเตอร์ ฝึกพิมพ์ภาษาอังกฤษให้ได้อย่างน้อยสามสิบคำต่อนาที เพราะ Writing ต้องพิมพ์ทั้งหมดค่ะ"
+    "Get ready for the computer test. Your writing has to be typed.",
+    "Practise typing English until you reach thirty words a minute. Five minutes a day is enough."
+   ],
+   "th": [
+    "เตรียมตัวสำหรับสอบแบบคอมพิวเตอร์ Writing ต้องพิมพ์ทั้งหมด",
+    "ฝึกพิมพ์ภาษาอังกฤษให้ได้สามสิบคำต่อนาที วันละห้านาทีก็พอ"
    ]
   }
  ],
@@ -266,6 +299,28 @@
    ],
    "a": 0,
    "why": "Academic Task 1 = ข้อมูลภาพ"
+  },
+  {
+   "q": "Listening and Speaking in Academic and General Training are:",
+   "o": [
+    "completely different",
+    "the same",
+    "only for Academic",
+    "optional"
+   ],
+   "a": 1,
+   "why": "Listening/Speaking เหมือนกันทั้งสองแบบ"
+  },
+  {
+   "q": "Scores of 6.5, 6.0, 7.0 and 6.5 give an overall band of about:",
+   "o": [
+    "6.0",
+    "7.0",
+    "6.5",
+    "5.5"
+   ],
+   "a": 2,
+   "why": "เฉลี่ย 6.5"
   }
  ],
  "notes": [
