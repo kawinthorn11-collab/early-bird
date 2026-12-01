@@ -17,7 +17,7 @@ import { setSfx, sfx, HAS_SERVER } from './audio';
 import { TRACKS as SOUNDS, playMusic, setMusicVolume, type TrackId } from './music';
 import { reducedMotion } from './motion';
 
-const PIP_LINES = ['แค่ 2 นาที เดี๋ยวก็จบ', 'วันนี้ไม่ต้องเก่ง แค่เริ่ม', 'เตรียมโจทย์ไว้ 6 ข้อแล้ว', 'มีข้อพูดด้วย 1 ประโยค', 'แตะปุ่มเหลืองเลย'];
+const PIP_LINES = ['วันนี้ไม่ต้องเก่ง แค่เริ่ม', 'เตรียมโจทย์ไว้ 6 ข้อแล้ว', 'มีข้อพูดด้วย 1 ประโยค'];
 const WEEK = ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'];
 let arrived = false;
 
@@ -46,7 +46,7 @@ export function Home() {
     <div className={`home ${arrive ? 'arrive' : ''}`} onPointerDown={() => arrive && setArrive(false)}>
       <section className="entry">
         <div className="entry-copy">
-          <p className="kicker">{s.name ? `${s.name} ` : ''}{ranToday ? 'วันนี้ทำแล้ว เก่งมาก' : 'ไม่ต้องคิด ไม่ต้องเลือก'}</p>
+          {s.name && <p className="kicker">สวัสดี {s.name}</p>}
           <h1 className="riso" data-text={ranToday ? 'ครบแล้ว\nวันนี้' : 'วันนี้\nเอาแค่\n2 นาที'}>
             {ranToday ? <><span>ครบแล้ว</span><span>วันนี้</span></> : <><span>วันนี้</span><span>เอาแค่</span><span>2 นาที</span></>}
           </h1>
@@ -61,8 +61,8 @@ export function Home() {
             <span className="go-face"><b>{ranToday ? 'อีกรอบ' : 'เริ่ม'}</b><small>2 นาที</small></span>
           </button>
           <div className="pip-perch" aria-hidden="true">
-            <span className="pip-say">{ranToday ? 'วันนี้ครบแล้วนะ' : line}</span>
-            <Pip size={92} mood={ranToday ? 'wow' : 'happy'} />
+            <span className="pip-say">{ranToday ? 'พรุ่งนี้เจอกันนะ' : line}</span>
+            <Pip size={92} mood={ranToday ? 'wow' : 'happy'} still />
           </div>
         </div>
       </section>
@@ -70,7 +70,6 @@ export function Home() {
       <section className="today-grid">
         {next && (
           <div className="countdown">
-            <span className="eyebrow">นับถอยหลัง</span>
             <p className="count-n"><b>{next.days}</b> วัน</p>
             <p className="count-what">ถึงวันเปิด{shortTerm(next.term)} <span className="nowrap">{thaiDate(next.term.start)}</span></p>
             {!next.term.startKnown && <p className="est">{ESTIMATE_NOTE}</p>}
@@ -189,8 +188,8 @@ export function PlanPage() {
     <div className="plan-page">
       <p className="eyebrow">{s.profile.cohort === '2' ? 'รุ่น 2' : `รุ่น ${s.profile.cohort}`} · {TRACKS[s.profile.track]}</p>
       <h1 className="page-title">แผน 4 ปีของฉัน</h1>
-      <p className="muted">ตาม Year Plan 2570 รวม <b>{totalCredits(terms)} หน่วยกิต</b> แตะวิชาเพื่อดูคำอธิบายรายวิชาและหน่วยเตรียมตัว เปลี่ยนรุ่นหรือแผนได้ใน <a href="#/settings">ตั้งค่า</a></p>
-      <a className="card clickable adv-cta" href="#/advisor"><b>ยังไม่รู้จะลงวิชาเลือกอะไร?</b><span>ตอบ 3 ข้อเรื่องอาชีพในฝัน แล้ว Jev ช่วยวางวิชาเลือกทุกช่อง พร้อมตัวสำรองถ้าวิชาเต็ม →</span></a>
+      <p className="muted">ตาม Year Plan 2570 รวม <b>{totalCredits(terms)} หน่วยกิต</b> · เปลี่ยนรุ่นหรือแผนได้ใน <a href="#/settings">ตั้งค่า</a></p>
+      <a className="card clickable adv-cta" href="#/advisor"><b>ยังไม่รู้จะลงวิชาเลือกอะไร?</b><span>ตอบ 3 ข้อเรื่องอาชีพในฝัน แล้วดูวิชาเลือกที่เหมาะกับทุกช่อง พร้อมตัวสำรอง →</span></a>
       <ul className="legend" aria-label="สถานะ">
         {(['pre-study', 'now', 'later', 'past'] as TermStatus[]).map((k) => <li key={k} className={`status ${k}`}>{STATUS[k]}</li>)}
       </ul>

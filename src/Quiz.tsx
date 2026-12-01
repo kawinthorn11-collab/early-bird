@@ -15,9 +15,9 @@ export function Explain({ q, picked }: { q: MCQ; picked: number }) {
   return (
     <div className={`explain ${ok ? 'ok' : 'no'}`}>
       <div className="explain-head">{ok ? cheer() : comfort()}</div>
-      {!ok && <p><b>ที่เลือก "{q.options[picked]}" ผิดเพราะ:</b> {q.why_wrong[picked]}</p>}
+      {!ok && q.why_wrong[picked] && <p><b>ที่เลือก "{q.options[picked]}" ผิดเพราะ:</b> {q.why_wrong[picked]}</p>}
       <p><b>คำตอบคือ "{q.options[q.answer]}":</b> {q.explanation_th}</p>
-      <button className="link" onClick={() => setAll(!all)}>{all ? 'ซ่อน' : 'ดูว่าทำไมตัวเลือกอื่นผิดทุกตัว'}</button>
+      {q.why_wrong.some(Boolean) && <button className="link" onClick={() => setAll(!all)}>{all ? 'ซ่อน' : 'ดูว่าทำไมตัวเลือกอื่นผิดทุกตัว'}</button>}
       {all && (
         <ul className="why">
           {q.options.map((o, i) => i !== q.answer && <li key={i}><b>{o}</b>: {q.why_wrong[i]}</li>)}
@@ -78,7 +78,7 @@ export function Quiz({ items, onDone, title, srsKeys, context, onIndex }: {
     <div>
       <div className="quiz-top"><span>{title}</span><span>ข้อ {i + 1}/{qs.length} · ถูก <span className="bump" key={score}>{score}</span></span></div>
       <ol className="qdots" aria-hidden="true">{qs.map((_, k) => <li key={k} className={k < marks.length ? (marks[k] ? 'ok' : 'no') : k === i ? 'now' : ''} style={{ '--k': k } as CSSProperties} />)}</ol>
-      {answered && combo >= 3 && <div className="combo" key={i} role="status">🔥 {combo} ติด!</div>}
+      {answered && combo >= 3 && <div className="q-combo" key={i} role="status">ถูก {combo} ข้อติด</div>}
       <QuestionCard key={`${q.id}-${i}`} q={q} context={context?.(q)} onAnswered={(ok) => {
         setAnswered(true);
         setMarks((m) => [...m, ok]);

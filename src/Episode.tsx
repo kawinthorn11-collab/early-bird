@@ -3,7 +3,7 @@ import { episodeById, stepsOf, exampleVoice, asMCQ, TRACKS, type Episode, type S
 import { speak, stopAll, sfx, asset, type Voice } from './audio';
 import { Quiz } from './Quiz';
 import { useStore, addXp, markDone, DAY } from './store';
-import { Back, Card, celebrate, go, rich } from './ui';
+import { Back, Card, Icon, celebrate, go, rich } from './ui';
 import { CountUp, reducedMotion } from './motion';
 import picsJson from '../content/b2/pics.json';
 
@@ -162,7 +162,7 @@ export function EpisodePlayer({ ep, onEnd }: { ep: Episode; onEnd?: () => void }
   return (
     <div className={`ep-player t-${ep.track} ${reducedMotion() ? 'still' : ''}`}>
       <div className="ep-stage" ref={stage}>
-        <div className="ep-bg" aria-hidden="true"><i /><i /><i /><b /><b /><b /></div>
+        <div className="ep-bg" aria-hidden="true"><i /><i /><i /></div>
         <div className="ep-badge">{TRACKS[ep.track].en} · {ep.level} · Week {ep.week}</div>
         <div className={`ep-scene ${pic ? 'has-pic' : ''} ${scene.k === 'title' ? 'is-title' : ''}`} key={`s${step.scene}`} style={{ '--tilt': `${TILT[step.scene % TILT.length]}deg` } as CSSProperties}>
           {pic && <figure className="ep-photo"><span className="tape t1" /><span className="tape t2" /><img src={asset(pic.file)} alt="" loading="lazy" /></figure>}
@@ -174,7 +174,7 @@ export function EpisodePlayer({ ep, onEnd }: { ep: Episode; onEnd?: () => void }
         {!playing && <button className="ep-big" onClick={() => playFrom(started && k < steps.length - 1 ? k : 0)} aria-label={started ? 'เล่นต่อ' : 'เล่น'}>
           <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor" /></svg>
           <span>{!started ? 'เล่นตอนนี้' : k >= steps.length - 1 ? 'ดูอีกรอบ' : 'เล่นต่อ'}</span></button>}
-        {!playing && !started && !focus && <button className="ep-focus-btn" onClick={() => setFocus(true)}>🧘 โฟกัส 60 วินาทีก่อนเริ่ม</button>}
+        {!playing && !started && !focus && <button className="ep-focus-btn" onClick={() => setFocus(true)}>โฟกัส 60 วินาทีก่อนเริ่ม</button>}
         {focus && <FocusIntro ep={ep} onDone={() => { setFocus(false); playFrom(0); }} />}
       </div>
       <div className="ep-bar" role="slider" aria-label="ตำแหน่งในตอน" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={k + 1}>
@@ -182,14 +182,14 @@ export function EpisodePlayer({ ep, onEnd }: { ep: Episode; onEnd?: () => void }
         {chapters.map((c) => <button key={c.i} className="ep-tick" style={{ left: `${c.at * 100}%` }} title={c.name} aria-label={`ไปที่ ${c.name}`} onClick={() => jumpScene(c.i)} />)}
       </div>
       <div className="ep-ctrl">
-        <button onClick={() => jumpScene(Math.max(0, step.scene - 1))} aria-label="ฉากก่อนหน้า">⏮</button>
-        <button className="primary" onClick={() => (playing ? pause() : playFrom(k >= steps.length - 1 ? 0 : k))}>{playing ? '⏸ หยุด' : '▶ เล่น'}</button>
-        <button onClick={() => jumpScene(Math.min(ep.scenes.length - 1, step.scene + 1))} aria-label="ฉากถัดไป">⏭</button>
+        <button onClick={() => jumpScene(Math.max(0, step.scene - 1))} aria-label="ฉากก่อนหน้า"><Icon name="prev" /></button>
+        <button className="primary" onClick={() => (playing ? pause() : playFrom(k >= steps.length - 1 ? 0 : k))}>{playing ? <><Icon name="pause" />หยุด</> : <><Icon name="play" />เล่น</>}</button>
+        <button onClick={() => jumpScene(Math.min(ep.scenes.length - 1, step.scene + 1))} aria-label="ฉากถัดไป"><Icon name="next" /></button>
         <span className="ep-pos">{step.scene + 1}/{ep.scenes.length}</span>
         <span className="sp" />
         <button className="ghost" onClick={() => { const r = RATES[(RATES.indexOf(rate) + 1) % RATES.length]; setRate(r); live.current.rate = r; if (playing) { pause(); setTimeout(() => playFrom(k)); } }} aria-label="ความเร็ว">{rate}×</button>
         <button className={`ghost ${cc ? 'on' : ''}`} aria-pressed={cc} onClick={() => setCc(!cc)}>CC</button>
-        <button className="ghost" aria-label="เต็มจอ" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : stage.current?.requestFullscreen?.())}>⛶</button>
+        <button className="ghost" aria-label="เต็มจอ" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : stage.current?.requestFullscreen?.())}><Icon name="expand" /></button>
       </div>
       <details className="ep-chapters">
         <summary>บทในตอนนี้ ({ep.scenes.length})</summary>
@@ -215,7 +215,7 @@ function ShadowList({ ep }: { ep: Episode }) {
       <ol>{lines.map((l, i) => (
         <li key={i} className={now?.startsWith(l.en) ? 'now' : ''}>
           <span><span lang="en">{l.en}</span><small className="muted">{l.th}</small></span>
-          <span className="sl-btns"><button className="ghost" aria-label="ฟัง" onClick={() => play(l, false)}>▶</button><button className="ghost" aria-label="ฟังช้า" onClick={() => play(l, true)}>🐢</button></span>
+          <span className="sl-btns"><button className="ghost" aria-label="ฟัง" onClick={() => play(l, false)}><Icon name="play" /></button><button className="ghost" aria-label="ฟังช้า" onClick={() => play(l, true)}>ช้า</button></span>
         </li>))}</ol>
     </details>
   );

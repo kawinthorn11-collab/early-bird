@@ -30,8 +30,8 @@ export function VideosPage() {
   return (
     <div>
       <Back />
-      <h2>คลิปเสริม</h2>
-      <p className="muted">คลิปทุกลิงก์ถูกเปิดตรวจแล้วว่าเล่นได้และตรงหัวข้อ (วันที่ตรวจอยู่ใต้คลิป) · อ่านโน้ตก่อนดู แล้วตอบคำถาม 3 ข้อหลังดู</p>
+      <h1 className="page-title">คลิปเสริม</h1>
+      <p className="muted">อ่านโน้ตก่อนดู แล้วตอบคำถาม 3 ข้อหลังดู</p>
       <div className="tabs wrap">{videos.topics.map((t) => <button key={t.id} className={t.id === topic ? 'on' : ''} onClick={() => setTopic(t.id)}>{t.name_th}</button>)}</div>
       <div className="grid2">{videos.videos.filter((v) => v.topic === topic).map((v) => (
         <Card key={v.id} onClick={() => go(`/video/${v.id}`)}>
@@ -86,7 +86,7 @@ export function VideoPage({ id }: { id: string }) {
   return (
     <div>
       <Back to="/videos" />
-      <h2>{v.title}</h2>
+      <h1 className="ep-h1">{v.title}</h1>
       <Card className="note"><b>โน้ตก่อนดู: ศัพท์สำคัญ</b>
         <div className="terms">{v.notes_th.vocab.map(([en, t]) => <span key={en} className="term"><b>{en}</b> = {t}</span>)}</div>
       </Card>
@@ -115,9 +115,11 @@ export function VocabPage() {
   return (
     <div>
       <Back />
-      <h2>คลังศัพท์ของฉัน ({p.vocab.length})</h2>
-      {!p.vocab.length && <Card>คลิกคำในซับของคลิปเพื่อเก็บคำ</Card>}
-      {p.vocab.map((x) => <Card key={x.word}><div className="row spread"><span><b>{x.word}</b> = {x.th}</span><button className="link" onClick={() => update((pp) => { pp.vocab = pp.vocab.filter((y) => y.word !== x.word); })}>ลบ</button></div></Card>)}
+      <h1 className="page-title">คลังศัพท์ของฉัน ({p.vocab.length})</h1>
+      {!p.vocab.length && <p className="muted">แตะคำในซับของคลิปเพื่อเก็บคำ</p>}
+      <ul className="phrase-list">
+        {p.vocab.map((x) => <li key={x.word}><span><b lang="en">{x.word}</b> = {x.th}</span><button className="link" onClick={() => update((pp) => { pp.vocab = pp.vocab.filter((y) => y.word !== x.word); })}>ลบ</button></li>)}
+      </ul>
     </div>
   );
 }

@@ -69,7 +69,7 @@ export function LessonPlayer({ id }: { id: string }) {
       <header className="lesson-head" style={tint(villainColor(l.villain))}>
         <div>
           <p className="eyebrow">ด่าน {l.id}</p>
-          <h2>{l.title_th}</h2>
+          <h1 className="ep-h1">{l.title_th}</h1>
           <p className="muted">{l.title_en} · <span className="mark" aria-hidden="true" />ตัวป่วน {villainName(l.villain)}</p>
         </div>
         <Villain id={l.villain} size={72} still reacts />
@@ -102,7 +102,7 @@ export function LessonPlayer({ id }: { id: string }) {
 
       {step === 3 && (
         <div>
-          <p className="muted">ประโยคเดี่ยว 5 ข้อ → ย่อหน้าสั้น 3 ข้อ · ตอบแล้วดู <b>ทำไมตัวเลือกอื่นผิด</b> ทุกข้อ นี่แหละที่ทำให้โจทย์พลิกแล้วไม่มึน</p>
+          <p className="muted">ประโยคเดี่ยว 5 ข้อ แล้วย่อหน้าสั้น 3 ข้อ · ตอบแล้วอ่านว่า<b>ทำไมตัวเลือกอื่นผิด</b></p>
           <Quiz items={practice} title="ฝึกไล่ระดับ" onDone={(ok, n) => { setScore((s) => ({ ok: s.ok + ok, n: s.n + n })); next(); }} />
         </div>
       )}

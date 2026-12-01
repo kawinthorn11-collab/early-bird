@@ -7,7 +7,7 @@ export function LearnPage() {
   return (
     <div className="learn">
       <Back />
-      <h2>วิธีเรียนให้จำ</h2>
+      <h1 className="page-title">วิธีเรียนให้จำ</h1>
       <p className="muted">สรุปจากงานวิจัยด้านการเรียนรู้ บอกตรง ๆ ว่าข้อไหนหลักฐานแน่น ข้อไหนยังไม่ชัด และแอปนี้ใช้ข้อนั้นตรงไหน</p>
       <ol className="tips">
         {tips.map((t, i) => (

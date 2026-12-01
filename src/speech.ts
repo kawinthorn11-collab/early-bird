@@ -162,7 +162,7 @@ export async function feedback(a: Analysis, ctx: { target?: string; question?: s
   }
   const miss = ctx.target ? [...unheard(ctx.target, a.transcript)].map((i) => tokens(ctx.target!)[i]) : [];
   const good =
-    a.loudOk >= 0.6 ? 'เสียงดังพอแล้ว เข็มอยู่โซนเขียวเกือบตลอด 👍'
+    a.loudOk >= 0.6 ? 'เสียงดังพอแล้ว เข็มอยู่โซนเขียวเกือบตลอด'
     : ctx.target && miss.length <= 1 && a.words.length ? 'ออกเสียงชัด ระบบฟังออกเกือบทุกคำ'
     : a.wpm >= 90 && a.wpm <= 160 ? `ความเร็วกำลังดี (${a.wpm} คำ/นาที)`
     : a.words.length && a.fillers === 0 ? 'ไม่มี um / uh เลย เยี่ยม'

@@ -31,7 +31,7 @@ export function Pip({ size = 120, mood = 'happy', still = false }: { size?: numb
 
 const VILLAINS: Record<string, { color: string; glyph: string; name: string }> = {
   prepo: { color: '#765ce0', glyph: 'by', name: 'Prepo ปูหนีบบุพบท' },
-  tikki: { color: '#ff6c2f', glyph: '⏱', name: 'Tikki ตัวป่วนเวลา' },
+  tikki: { color: '#ff6c2f', glyph: '-ed', name: 'Tikki ตัวป่วนเวลา' },
   knotto: { color: '#00a07a', glyph: '&', name: 'Knotto ปมคำเชื่อม' },
   morphy: { color: '#e8327c', glyph: '-ly', name: 'Morphy ร่างแปลง' },
   boo: { color: '#4f6b8a', glyph: '?', name: 'Boo ผีชี้ผิดตัว' },
