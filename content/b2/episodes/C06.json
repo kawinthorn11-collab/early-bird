@@ -5,73 +5,83 @@
  "track": "slang",
  "title_th": "ชมแบบวัยรุ่น: That's fire! You killed it!",
  "title_en": "Compliments and hype: fire, killed it, low-key",
- "goal_th": "ชมเพื่อนแบบเป็นธรรมชาติ ตอบรับคำชม และใช้ low-key / high-key ได้ถูกความหมาย",
+ "goal_th": "ชมเพื่อนแบบเจาะจงและเป็นธรรมชาติ รับคำชมโดยไม่ปฏิเสธแบบคนไทย และใช้ low-key / high-key ถูกความหมาย",
  "scenes": [
   {
    "k": "title",
    "big": "You Killed It!",
-   "sub": "ชมให้เพื่อนยิ้ม แบบวัยรุ่นอเมริกัน",
+   "sub": "Compliments and hype: fire, killed it, low-key",
    "say": [
-    "สวัสดีครับ คนอเมริกันชมกันบ่อยมาก และคำชมแบบวัยรุ่นก็ต่างจากในหนังสือเยอะ วันนี้เรามาฝึกชม และรับคำชมแบบไม่เขินกันครับ"
+    "Americans compliment each other all the time, and they expect you to accept compliments, not reject them.",
+    "Today: how to hype your friends, and how to take a compliment like a native."
+   ],
+   "th": [
+    "คนอเมริกันชมกันตลอด และคาดหวังให้เรารับคำชม ไม่ใช่ปฏิเสธ",
+    "วันนี้ วิธีชมเพื่อน และวิธีรับคำชมแบบเนทีฟ"
    ]
   },
   {
    "k": "examples",
-   "head": "คำชมแบบวัยรุ่น",
-   "v": "liam",
+   "head": "Hype phrases",
    "items": [
     [
      "That's fire!",
-     "เจ๋งสุด ๆ (เพลง รองเท้า อาหาร)"
+     "เจ๋งสุด ๆ"
     ],
     [
      "You killed it!",
-     "ทำได้สุดยอด (พรีเซนต์ แข่ง)"
-    ],
-    [
-     "I love your vibe.",
-     "ชอบสไตล์/บรรยากาศของเธอ"
-    ],
-    [
-     "That fit is clean.",
-     "ชุดนี้ดูดี (fit = outfit)"
+     "ทำได้สุดยอด"
     ],
     [
      "You nailed it!",
      "ทำได้เป๊ะ"
+    ],
+    [
+     "I love your vibe.",
+     "ชอบพลังงาน/สไตล์ของเธอ"
+    ],
+    [
+     "That fit is clean.",
+     "ชุดนี้ดูดีมาก"
     ]
    ],
    "say": [
-    "ฟังคำชม you killed it ไม่ได้แปลว่าฆ่า แต่แปลว่าทำได้ยอดเยี่ยม เช่นหลังเพื่อนพรีเซนต์เสร็จครับ"
+    "You killed it doesn't mean murder. It means you did amazingly well."
+   ],
+   "th": [
+    "you killed it ไม่ได้แปลว่าฆ่า แปลว่าทำได้ยอดเยี่ยม"
    ]
   },
   {
    "k": "compare",
    "head": "low-key vs high-key",
    "a": {
-    "title": "low-key = แอบ ๆ / นิดหน่อย",
+    "title": "low-key = secretly / a little",
     "items": [
      "I'm **low-key** obsessed with this song.",
      "= แอบติดเพลงนี้"
     ]
    },
    "b": {
-    "title": "high-key = ชัดเจน / มาก",
+    "title": "high-key = openly / very",
     "items": [
      "I'm **high-key** excited for the trip.",
      "= ตื่นเต้นสุด ๆ ไม่ปิดบัง"
     ]
    },
    "say": [
-    "low-key แปลว่าแอบ ๆ หรือนิดหน่อย high-key แปลว่าชัดเจนมาก วัยรุ่นใช้นำหน้าความรู้สึกบ่อยมากครับ"
+    "Low-key means secretly, or a little. High-key means very, and openly."
+   ],
+   "th": [
+    "low-key แปลว่าแอบ ๆ หรือนิดหน่อย high-key แปลว่ามากและไม่ปิดบัง"
    ]
   },
   {
    "k": "dialogue",
-   "head": "หลังพรีเซนต์",
+   "head": "After the presentation",
    "cast": [
     {
-     "name": "Mia",
+     "name": "Ryan",
      "v": "chris"
     },
     {
@@ -87,7 +97,7 @@
     ],
     [
      1,
-     "Thanks! I was low-key nervous, though.",
+     "Thanks, man! I was low-key nervous, though.",
      "ขอบใจ แต่แอบตื่นเต้นนะ"
     ],
     [
@@ -97,39 +107,20 @@
     ],
     [
      1,
-     "Appreciate it. Your part was great too.",
-     "ขอบคุณนะ ส่วนของเธอก็ดีมาก"
+     "Appreciate it. Your demo was great too.",
+     "ขอบคุณนะ เดโมของนายก็ดีมาก"
     ]
    ],
    "say": [
-    "ฟังการชมและตอบรับคำชม สังเกตว่าเจคชมกลับด้วย ซึ่งเป็นมารยาทที่ดีครับ"
-   ]
-  },
-  {
-   "k": "examples",
-   "head": "รับคำชมให้เป็นธรรมชาติ",
-   "v": "liam",
-   "items": [
-    [
-     "Thanks, I appreciate it!",
-     "ขอบคุณมาก"
-    ],
-    [
-     "Aw, that means a lot.",
-     "ซึ้งเลย"
-    ],
-    [
-     "Thanks! I got it on sale.",
-     "ขอบคุณ ได้มาลดราคา (รับแล้วเสริม)"
-    ]
+    "Notice Jake accepts, shares a feeling, and compliments back. That's the native pattern."
    ],
-   "say": [
-    "คนไทยมักปฏิเสธคำชมว่า no no ไม่ดีหรอก แต่คนอเมริกันจะรับคำชมด้วย thanks I appreciate it ครับ"
+   "th": [
+    "สังเกตว่าเจครับคำชม เล่าความรู้สึก แล้วชมกลับ นี่คือรูปแบบของเนทีฟ"
    ]
   },
   {
    "k": "fix",
-   "head": "อย่าปฏิเสธคำชม",
+   "head": "Don't reject compliments",
    "items": [
     [
      "A: Nice shirt! B: No, it's ugly.",
@@ -137,25 +128,31 @@
      "ปฏิเสธแรงฟังแปลก"
     ],
     [
-     "You killed him! (ตั้งใจชม)",
+     "You killed him! (meant as praise)",
      "You **killed it**!",
      "ต้องเป็น it เท่านั้น"
     ],
     [
-     "Your food is fire. (ตอนเผ็ดจริง)",
-     "บริบทสำคัญ: fire = เจ๋ง",
-     "ใช้กับสิ่งที่ชอบ"
+     "Good job. (to everything)",
+     "**Your intro was fire, that joke was so good!**",
+     "ชมเจาะจงฟังจริงใจ"
     ]
    ],
    "say": [
-    "ระวัง you killed it ต้องใช้ it เท่านั้น ถ้าพูด killed him ความหมายเปลี่ยนเป็นเรื่องร้ายแรงทันทีครับ"
+    "Thai culture says no, no, it's nothing. In English, that sounds strange. Just say thanks and add something."
+   ],
+   "th": [
+    "วัฒนธรรมไทยมักตอบว่า ไม่หรอก ไม่มีอะไร ในภาษาอังกฤษฟังแปลก แค่พูดขอบคุณแล้วเสริมอะไรนิดหน่อย"
    ]
   },
   {
    "k": "tip",
-   "text": "ชมให้ **เจาะจง** ฟังจริงใจกว่า: แทน *Good job.* ใช้ **Your intro was fire — that joke was so good!**",
+   "text": "Specific = sincere: แทน *Good job* ให้บอก **อะไร** ที่ดี เช่น *The way you explained the chart was so clear.* สมองคนฟังจำคำชมที่เจาะจงได้นานกว่าและรู้สึกจริงใจกว่า",
    "say": [
-    "เคล็ดลับ คำชมที่เจาะจงฟังจริงใจกว่าเสมอ บอกว่าชอบตรงไหน ไม่ใช่แค่ good job ครับ"
+    "Specific praise feels sincere. Don't just say good job. Say what was good. The way you explained that chart was so clear."
+   ],
+   "th": [
+    "คำชมที่เจาะจงฟังจริงใจ อย่าพูดแค่ good job บอกว่าอะไรดี The way you explained that chart was so clear"
    ]
   }
  ],
@@ -169,10 +166,10 @@
     "You did a great job!"
    ],
    "a": 3,
-   "why": "killed it = ทำได้ยอด"
+   "why": "ทำได้ยอด"
   },
   {
-   "q": "\"That song is fire\" means the song is:",
+   "q": "\"That song is fire\" means:",
    "o": [
     "really good",
     "too loud for the neighbours",
@@ -180,7 +177,7 @@
     "old"
    ],
    "a": 0,
-   "why": "fire = เจ๋ง"
+   "why": "เจ๋ง"
   },
   {
    "q": "\"I'm low-key excited\" means:",
@@ -191,10 +188,10 @@
     "angry"
    ],
    "a": 1,
-   "why": "low-key = แอบ/นิดหน่อย"
+   "why": "แอบ"
   },
   {
-   "q": "Someone says \"Nice shoes!\" A natural reply is:",
+   "q": "\"Nice shoes!\" Natural reply:",
    "o": [
     "No, they're terrible.",
     "Why are you even asking me?",
@@ -205,7 +202,7 @@
    "why": "รับคำชม"
   },
   {
-   "q": "\"That fit is clean\" talks about:",
+   "q": "\"That fit is clean\" is about:",
    "o": [
     "water",
     "a gym with lots of machines",
@@ -218,13 +215,13 @@
   {
    "q": "\"I'm high-key tired\" means:",
    "o": [
-    "very tired, clearly",
+    "very tired, openly",
     "a little bit tired today",
     "not tired",
     "tired of heights"
    ],
    "a": 0,
-   "why": "high-key = มาก/ชัดเจน"
+   "why": "มาก"
   },
   {
    "q": "\"You nailed it!\" means:",
@@ -235,7 +232,7 @@
     "You missed it."
    ],
    "a": 1,
-   "why": "nailed it = ทำได้เป๊ะ"
+   "why": "เป๊ะ"
   },
   {
    "q": "The best compliment is usually:",
@@ -246,7 +243,7 @@
     "in a whisper"
    ],
    "a": 2,
-   "why": "เจาะจงฟังจริงใจ"
+   "why": "เจาะจง"
   }
  ]
 }

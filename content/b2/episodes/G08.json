@@ -5,182 +5,217 @@
  "track": "grammar",
  "title_th": "ต้อง ไม่จำเป็นต้อง ควร ห้าม",
  "title_en": "Modals: must, have to, don't have to, should",
- "goal_th": "แยก must, have to, don't have to, mustn't และ should ได้ และให้คำแนะนำอย่างสุภาพ",
+ "goal_th": "แยก must / have to / don't have to / mustn't / should ได้ทันที ให้คำแนะนำแบบนุ่ม และอ่านกฎในประกาศหรืออีเมลแบบ TOEIC Part 7 ออก",
  "scenes": [
   {
    "k": "title",
    "big": "Must or Should?",
-   "sub": "ต้อง · ไม่จำเป็น · ควร · ห้าม",
+   "sub": "Modals: must, have to, don't have to, should",
    "say": [
-    "สวัสดีค่ะ วันนี้เป็นเรื่องกริยาช่วยที่บอกหน้าที่และคำแนะนำ ซึ่งใช้ทุกวันตั้งแต่กฎในหอพัก ไปจนถึงข้อแนะนำการสอบ ระวังกับดักใหญ่เรื่อง mustn't กับ don't have to ด้วยนะคะ"
+    "Rules, advice, and permission. You'll read them in every company notice in the TOEIC, and use them every day.",
+    "One pair is a famous trap: mustn't and don't have to. By the end, you'll never mix them up again."
+   ],
+   "th": [
+    "กฎ คำแนะนำ และการอนุญาต อ่านเจอในประกาศบริษัทใน TOEIC ทุกชุด และใช้ทุกวัน",
+    "มีคู่หนึ่งที่เป็นกับดักดัง mustn't กับ don't have to จบคลิปนี้จะไม่สับสนอีกเลย"
    ]
   },
   {
    "k": "formula",
-   "head": "สูตรร่วม",
+   "head": "Shared form",
    "rows": [
     [
      "modal",
-     "S + must/should/can + V1"
+     "S + must / should / can + V1"
     ],
     [
      "have to",
-     "S + have/has to + V1"
+     "S + have / has to + V1"
     ],
     [
-     "อดีต",
-     "had to + V1"
+     "past",
+     "had to + V1 (must has no past)"
     ]
    ],
    "say": [
-    "กริยาช่วยอย่าง must should ตามด้วยกริยาช่องหนึ่ง ไม่เติม s ไม่มี to",
-    "ส่วน have to ต้องผันตามประธาน he has to และอดีตใช้ had to เพราะ must ไม่มีรูปอดีตค่ะ"
+    "Modals take the base verb. No s, no to. She must go. You should rest.",
+    "Have to changes with the subject: he has to. And for the past, use had to, because must has no past form."
+   ],
+   "th": [
+    "กริยาช่วยตามด้วยกริยารูปปกติ ไม่เติม s ไม่มี to She must go, You should rest",
+    "have to เปลี่ยนตามประธาน he has to และอดีตใช้ had to เพราะ must ไม่มีรูปอดีต"
    ]
   },
   {
    "k": "points",
-   "head": "ความหมาย",
+   "head": "Meanings",
    "items": [
-    "**must** ต้อง (ผู้พูดคิดว่าสำคัญ / ป้ายกฎ)",
-    "**have to** ต้อง (กฎจากภายนอก)",
-    "**should** ควร (คำแนะนำ)",
-    "**mustn't** ห้าม!",
-    "**don't have to** ไม่จำเป็นต้อง (ทำก็ได้ไม่ทำก็ได้)"
+    "**must** = necessary (speaker's view / signs)",
+    "**have to** = necessary (outside rule)",
+    "**should** = advice",
+    "**mustn't** = NOT allowed",
+    "**don't have to** = not necessary (your choice)"
    ],
    "say": [
-    "must กับ have to แปลว่าต้องคล้ายกัน must มักมาจากความคิดผู้พูดหรือป้าย have to มาจากกฎภายนอก",
-    "should แปลว่าควร ใช้ให้คำแนะนำ",
-    "และสองตัวสุดท้ายต่างกันมาก mustn't แปลว่าห้าม แต่ don't have to แปลว่าไม่จำเป็นต้อง"
+    "Must and have to both mean necessary. Should gives advice.",
+    "And now the big one. Mustn't means it's forbidden. Don't have to means it's not necessary, you can choose."
+   ],
+   "th": [
+    "must กับ have to แปลว่าจำเป็นต้อง should ใช้ให้คำแนะนำ",
+    "และข้อสำคัญ mustn't แปลว่าห้าม ส่วน don't have to แปลว่าไม่จำเป็น เลือกเองได้"
    ]
   },
   {
    "k": "compare",
-   "head": "กับดักใหญ่",
+   "head": "The famous trap",
    "a": {
-    "title": "mustn't = ห้าม",
+    "title": "mustn't = forbidden",
     "items": [
-     "You **mustn't** cheat in the exam.",
-     "You **mustn't** smoke here."
+     "You **mustn't** use your phone during the exam.",
+     "Visitors **mustn't** enter this area."
     ]
    },
    "b": {
-    "title": "don't have to = ไม่ต้องก็ได้",
+    "title": "don't have to = optional",
     "items": [
-     "You **don't have to** wear a uniform on Saturday.",
+     "You **don't have to** wear a uniform on Saturdays.",
      "We **don't have to** buy the book. It's online."
     ]
    },
    "say": [
-    "ดูสองฝั่งนี้ให้ดี ฝั่งซ้ายห้ามทำเด็ดขาด ฝั่งขวาไม่ต้องทำก็ได้ ข้อสอบชอบเอามาหลอกกันค่ะ"
+    "Left side: forbidden. Right side: optional. Say them out loud and feel the difference."
+   ],
+   "th": [
+    "ฝั่งซ้ายห้าม ฝั่งขวาไม่ต้องก็ได้ พูดออกเสียงแล้วรู้สึกถึงความต่าง"
    ]
   },
   {
    "k": "examples",
-   "head": "กฎในมหาวิทยาลัย",
-   "v": "george",
+   "head": "Company notices (TOEIC Part 7)",
    "items": [
     [
-     "Students **must** show their ID card at the exam room.",
-     "ต้องแสดงบัตร"
+     "All visitors **must** sign in at reception.",
+     "ต้องลงชื่อ"
     ],
     [
-     "You **have to** register before the deadline.",
-     "ต้องลงทะเบียนก่อนกำหนด"
+     "Employees **have to** submit receipts within 30 days.",
+     "ต้องส่งใบเสร็จ"
     ],
     [
-     "You **don't have to** print the assignment.",
-     "ไม่ต้องพิมพ์ก็ได้"
+     "You **don't have to** print the form. Submit it online.",
+     "ไม่จำเป็นต้องพิมพ์"
     ],
     [
-     "You **shouldn't** stay up all night before a test.",
-     "ไม่ควรอดนอน"
+     "Staff **mustn't** share their passwords.",
+     "ห้ามแชร์รหัส"
+    ],
+    [
+     "You **should** back up your files every week.",
+     "ควรสำรองไฟล์"
     ],
     [
      "I **had to** retake the quiz last week.",
-     "อดีตใช้ had to"
+     "อดีต → had to"
     ]
    ],
    "say": [
-    "ฟังกฎและคำแนะนำในมหาวิทยาลัย แล้วพูดตามค่ะ"
+    "Real notice language. Repeat each sentence like you're reading the rule to a new colleague."
+   ],
+   "th": [
+    "ภาษาประกาศจริง พูดตามเหมือนอ่านกฎให้เพื่อนร่วมงานใหม่ฟัง"
    ]
   },
   {
    "k": "examples",
-   "head": "ให้คำแนะนำแบบนุ่ม",
-   "v": "chris",
+   "head": "Soft advice",
    "items": [
     [
      "Maybe you **should** talk to your advisor.",
-     "maybe ทำให้นุ่มขึ้น"
+     "maybe นุ่มลง"
     ],
     [
      "If I were you, I'**d** start early.",
-     "ถ้าเป็นฉันนะ"
+     "ถ้าเป็นฉัน"
     ],
     [
      "Why don't you join a study group?",
-     "ลอง… ดูไหม"
+     "ลองดูไหม"
     ],
     [
      "You **might want to** check the deadline.",
-     "อาจจะลอง… ดู"
+     "อาจจะลอง"
     ]
    ],
    "say": [
-    "เวลาแนะนำเพื่อน ถ้าพูดแค่ you should ตรง ๆ อาจฟังเหมือนสั่ง ลองใช้รูปที่นุ่มกว่านี้ค่ะ"
+    "You should can sound bossy. These four are softer and very natural."
+   ],
+   "th": [
+    "you should อาจฟังเหมือนสั่ง สี่แบบนี้นุ่มกว่าและเป็นธรรมชาติมาก"
    ]
   },
   {
    "k": "fix",
-   "head": "พลาดบ่อย",
+   "head": "Traps",
    "items": [
     [
      "You must to go.",
      "You **must go**.",
-     "หลัง must ไม่มี to"
+     "ไม่มี to"
     ],
     [
      "She have to work.",
      "She **has to** work.",
-     "she ใช้ has to"
+     "she → has"
     ],
     [
      "I must finished it yesterday.",
      "I **had to finish** it yesterday.",
-     "อดีตของ must คือ had to"
+     "อดีต → had to"
     ],
     [
      "You should to rest.",
      "You **should rest**.",
-     "หลัง should ไม่มี to"
+     "ไม่มี to"
     ]
    ],
    "say": [
-    "จุดพลาดคือใส่ to หลัง must และ should",
-    "และอย่าลืมว่า must ไม่มีรูปอดีต เมื่อวานต้องทำ ให้ใช้ had to ค่ะ"
+    "No to after must or should. And for yesterday, use had to."
+   ],
+   "th": [
+    "หลัง must กับ should ไม่มี to และเรื่องเมื่อวานใช้ had to"
    ]
   },
   {
    "k": "exam",
-   "q": "The library is free. You ___ pay to use it.",
+   "head": "TOEIC Part 5",
+   "q": "Parking is free for guests, so they ___ pay at the gate.",
    "o": [
     "mustn't",
     "don't have to",
-    "shouldn't",
+    "shouldn't to",
     "can't"
    ],
    "a": 1,
-   "why": "ฟรี = ไม่จำเป็นต้องจ่าย → don't have to",
+   "why": "ฟรี = ไม่จำเป็นต้องจ่าย",
    "say": [
-    "ข้อนี้ห้องสมุดฟรี ถามว่าเราต้องจ่ายไหม",
-    "ไม่จำเป็นต้องจ่าย จึงตอบ don't have to ไม่ใช่ mustn't เพราะไม่ได้ห้ามจ่ายค่ะ"
+    "Parking is free. Are guests forbidden to pay, or is it just not necessary?",
+    "Not necessary. So: don't have to."
+   ],
+   "th": [
+    "ที่จอดฟรี แขกถูกห้ามจ่าย หรือแค่ไม่จำเป็น",
+    "ไม่จำเป็น จึงตอบ don't have to"
    ]
   },
   {
    "k": "tip",
-   "text": "แปลในหัวให้ชัด: **mustn't = ห้าม** · **don't have to = ไม่ต้องก็ได้**",
+   "text": "Memory hook: **mustn't = 🚫 ป้ายห้ามเข้า** · **don't have to = 🆓 ป้ายฟรี** นึกป้ายสองอันนี้ทุกครั้งที่เจอข้อนี้",
    "say": [
-    "จำสองประโยคนี้ให้ขึ้นใจ mustn't แปลว่าห้าม don't have to แปลว่าไม่ต้องก็ได้ แล้วจะไม่พลาดข้อนี้อีกเลยค่ะ"
+    "Picture two signs. Mustn't is a red no-entry sign. Don't have to is a green free sign.",
+    "Red or green. You'll see them in your head in the exam."
+   ],
+   "th": [
+    "นึกภาพสองป้าย mustn't คือป้ายห้ามเข้าสีแดง don't have to คือป้ายฟรีสีเขียว",
+    "แดงหรือเขียว คุณจะเห็นในหัวตอนสอบ"
    ]
   }
  ],
@@ -194,18 +229,18 @@
     "mustn't"
    ],
    "a": 3,
-   "why": "ผิดกฎ = ห้าม → mustn't"
+   "why": "ห้าม"
   },
   {
    "q": "Tomorrow is a holiday, so we ___ get up early.",
    "o": [
-    "mustn't",
-    "must",
     "don't have to",
+    "must",
+    "mustn't",
     "have to"
    ],
-   "a": 2,
-   "why": "วันหยุด = ไม่จำเป็นต้องตื่นเช้า"
+   "a": 0,
+   "why": "ไม่จำเป็น"
   },
   {
    "q": "You look tired. You ___ go to bed.",
@@ -216,17 +251,17 @@
     "should to"
    ],
    "a": 1,
-   "why": "คำแนะนำ → should + V1"
+   "why": "คำแนะนำ"
   },
   {
    "q": "My brother ___ wear a uniform at work.",
    "o": [
-    "has to",
-    "must to",
     "have to",
+    "must to",
+    "has to",
     "haves to"
    ],
-   "a": 0,
+   "a": 2,
    "why": "he → has to"
   },
   {
@@ -241,68 +276,81 @@
    "why": "อดีต → had to"
   },
   {
-   "q": "\"___ I bring my laptop to class?\" \"Yes, you need it.\"",
-   "o": [
-    "Do",
-    "Should to",
-    "Must",
-    "Have"
-   ],
-   "a": 2,
-   "why": "Must I …? ถามว่าต้อง… ไหม (หรือ Do I have to …?)"
-  },
-  {
    "q": "If I were you, I ___ apply for the scholarship.",
    "o": [
-    "will",
     "would",
+    "will",
     "am",
     "must"
    ],
-   "a": 1,
-   "why": "If I were you, I'd (would) … = ถ้าเป็นฉัน…"
+   "a": 0,
+   "why": "If I were you, I'd"
   },
   {
-   "q": "You ___ be late. The teacher closes the door at 9.",
+   "q": "You ___ be late. The door closes at 9.",
    "o": [
-    "mustn't",
     "don't have to",
+    "mustn't",
     "needn't",
     "doesn't have to"
    ],
-   "a": 0,
-   "why": "ห้ามมาสาย → mustn't"
+   "a": 1,
+   "why": "ห้ามสาย"
   },
   {
    "q": "Why don't you ___ a study group?",
    "o": [
     "to join",
     "joining",
-    "joined",
-    "join"
+    "join",
+    "joined"
    ],
-   "a": 3,
+   "a": 2,
    "why": "Why don't you + V1"
   },
   {
    "q": "Does she ___ work on Saturdays?",
    "o": [
     "has to",
+    "had to",
     "must",
-    "have to",
-    "had to"
+    "have to"
+   ],
+   "a": 3,
+   "why": "Does + have to"
+  },
+  {
+   "q": "Employees ___ submit expense reports within 30 days.",
+   "o": [
+    "must",
+    "must to",
+    "musts",
+    "musting"
+   ],
+   "a": 0,
+   "why": "must + V1 (TOEIC)"
+  },
+  {
+   "q": "Applicants ___ include a photo, but it is recommended.",
+   "o": [
+    "mustn't",
+    "don't have to",
+    "must",
+    "have to"
+   ],
+   "a": 1,
+   "why": "ไม่บังคับ"
+  },
+  {
+   "q": "Visitors ___ smoke anywhere in the hospital.",
+   "o": [
+    "don't have to",
+    "needn't",
+    "mustn't",
+    "should"
    ],
    "a": 2,
-   "why": "Does + S + have to (ไม่ใช่ has)"
-  }
- ],
- "notes": [
-  {
-   "h": "ระดับความแรง",
-   "items": [
-    "must / have to (ต้อง) > should / ought to (ควร) > could / might want to (อาจจะลอง)",
-    "need to = จำเป็นต้อง, don't need to = ไม่จำเป็น (≈ don't have to)"
-   ]
+   "why": "ห้ามสูบ"
   }
  ]
 }

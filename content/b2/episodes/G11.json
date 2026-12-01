@@ -5,47 +5,54 @@
  "track": "grammar",
  "title_th": "to + V หรือ V-ing ตามหลังกริยา",
  "title_en": "Gerunds and infinitives",
- "goal_th": "จำกลุ่มกริยาที่ตามด้วย to + V1 และกลุ่มที่ตามด้วย V-ing ได้ และใช้ V-ing หลังบุพบทได้ถูก",
+ "goal_th": "จำกริยากลุ่ม + to V และ + V-ing ที่ออก TOEIC บ่อย ใช้ V-ing หลังบุพบท (รวม look forward to) และรู้กริยาที่ความหมายเปลี่ยน (stop, remember)",
  "scenes": [
   {
    "k": "title",
-   "big": "To do or Doing?",
-   "sub": "กริยาที่ตามหลังกริยา",
+   "big": "To Do or Doing?",
+   "sub": "Gerunds and infinitives",
    "say": [
-    "สวัสดีค่ะ เวลากริยาสองตัวมาเจอกัน ตัวหลังจะเป็น to บวกกริยา หรือกริยาเติม ing ขึ้นอยู่กับกริยาตัวหน้า เรื่องนี้ TOEIC Part 5 ออกเกือบทุกชุดเลยค่ะ"
+    "When two verbs meet, is the second one to plus verb, or verb i n g? It depends on the first verb.",
+    "TOEIC Part Five tests this in almost every set. Let's make it automatic."
+   ],
+   "th": [
+    "เมื่อกริยาสองตัวมาเจอกัน ตัวหลังเป็น to บวกกริยา หรือกริยาเติม ing ขึ้นกับกริยาตัวแรก",
+    "TOEIC Part 5 ออกเรื่องนี้เกือบทุกชุด มาทำให้เป็นอัตโนมัติ"
    ]
   },
   {
    "k": "compare",
-   "head": "สองกลุ่มหลัก",
+   "head": "Two big groups",
    "a": {
-    "title": "+ to V1 (มองไปอนาคต)",
+    "title": "+ to V1 (looking ahead)",
     "items": [
      "want, need, hope, plan",
-     "decide, agree, promise",
-     "expect, would like, refuse",
-     "learn, manage, afford"
+     "decide, agree, promise, refuse",
+     "expect, would like, afford, manage",
+     "offer, intend, arrange, fail"
     ]
    },
    "b": {
-    "title": "+ V-ing (ทำอยู่/เคยทำ)",
+    "title": "+ V-ing (doing / done)",
     "items": [
-     "enjoy, finish, avoid",
-     "mind, suggest, consider",
-     "keep, practise, miss",
-     "can't stand, give up"
+     "enjoy, finish, avoid, mind",
+     "suggest, consider, recommend, keep",
+     "practise, miss, postpone, delay",
+     "can't stand, give up, deny, risk"
     ]
    },
    "say": [
-    "กลุ่มแรกตามด้วย to กับกริยา มักมองไปข้างหน้า เช่น want plan decide hope",
-    "กลุ่มที่สองตามด้วย ing มักเกี่ยวกับการกระทำที่ทำอยู่หรือเคยทำ เช่น enjoy finish avoid suggest",
-    "ไม่มีทางลัด ต้องจำเป็นกลุ่ม แต่ฟังบ่อย ๆ จะเริ่มรู้สึกเองค่ะ"
+    "Group one takes to plus verb. These verbs usually look ahead: want, plan, decide, hope, agree.",
+    "Group two takes i n g. Enjoy, finish, avoid, suggest, consider, recommend. Learn them as a list, then as sentences."
+   ],
+   "th": [
+    "กลุ่มแรกตามด้วย to บวกกริยา มักมองไปข้างหน้า want, plan, decide, hope, agree",
+    "กลุ่มสองตามด้วย ing enjoy, finish, avoid, suggest, consider, recommend จำเป็นรายการ แล้วจำเป็นประโยค"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟังให้ติดหู",
-   "v": "brian",
+   "head": "Pairs to memorise",
    "items": [
     [
      "I **want to improve** my speaking.",
@@ -56,7 +63,7 @@
      "decide + to V"
     ],
     [
-     "I **enjoy watching** English movies.",
+     "I **enjoy watching** American YouTubers.",
      "enjoy + V-ing"
     ],
     [
@@ -64,102 +71,97 @@
      "finish + V-ing"
     ],
     [
-     "He **suggested taking** a break.",
-     "suggest + V-ing"
+     "The manager **suggested postponing** the meeting.",
+     "suggest + V-ing (TOEIC)"
+    ],
+    [
+     "We **can't afford to lose** this client.",
+     "afford + to V"
     ]
    ],
    "say": [
-    "ฟังและพูดตามห้าประโยค ให้หูจำเสียงคู่ของกริยา"
+    "Memorise the pair, not the single word. Want to improve. Enjoy watching. Suggest postponing."
+   ],
+   "th": [
+    "จำเป็นคู่ ไม่ใช่คำเดี่ยว want to improve, enjoy watching, suggest postponing"
    ]
   },
   {
    "k": "points",
-   "head": "หลังบุพบท ใช้ V-ing เสมอ",
+   "head": "After a preposition: always V-ing",
    "items": [
     "interested **in learning**",
     "good **at speaking**",
     "**before leaving** / **after finishing**",
-    "look forward **to hearing** from you",
-    "**instead of driving**"
+    "**instead of driving**",
+    "look forward **to hearing** from you (to = preposition!)"
    ],
    "say": [
-    "กฎที่ใช้ได้ทุกครั้ง หลังบุพบทต้องเป็น ing เช่น interested in learning good at speaking",
-    "ระวัง look forward to ตรงนี้ to เป็นบุพบท จึงตามด้วย ing ว่า look forward to hearing from you ใช้ปิดอีเมลบ่อยมาก"
+    "After any preposition, use i n g. Interested in learning. Good at speaking.",
+    "Watch out for look forward to. That to is a preposition, so it's: I look forward to hearing from you. It ends thousands of business emails."
+   ],
+   "th": [
+    "หลังบุพบททุกตัวใช้ ing interested in learning, good at speaking",
+    "ระวัง look forward to ตัว to เป็นบุพบท จึงเป็น I look forward to hearing from you ใช้ปิดอีเมลธุรกิจนับพันฉบับ"
    ]
   },
   {
    "k": "compare",
-   "head": "ความหมายเปลี่ยน",
+   "head": "Meaning changes",
    "a": {
-    "title": "stop / remember + V-ing",
+    "title": "+ V-ing",
     "items": [
-     "stop **smoking** = เลิกสูบ",
-     "remember **locking** = จำได้ว่าล็อกแล้ว"
+     "stop **smoking** = quit",
+     "remember **locking** = I remember that I locked it"
     ]
    },
    "b": {
-    "title": "stop / remember + to V",
+    "title": "+ to V",
     "items": [
-     "stop **to buy** coffee = หยุดเพื่อไปซื้อ",
-     "remember **to lock** = อย่าลืมล็อก"
+     "stop **to buy** coffee = stop in order to buy",
+     "remember **to lock** = don't forget to lock"
     ]
    },
    "say": [
-    "มีกริยาบางตัวใช้ได้ทั้งสองแบบ แต่ความหมายเปลี่ยน",
-    "stop smoking แปลว่าเลิกสูบ stop to buy แปลว่าหยุดเพื่อไปซื้อ",
-    "remember to lock แปลว่าอย่าลืมล็อก ส่วน remember locking คือจำได้ว่าล็อกไปแล้วค่ะ"
-   ]
-  },
-  {
-   "k": "fix",
-   "head": "พลาดบ่อย",
-   "items": [
-    [
-     "I enjoy to read.",
-     "I enjoy **reading**.",
-     "enjoy + V-ing"
-    ],
-    [
-     "She wants going home.",
-     "She wants **to go** home.",
-     "want + to V"
-    ],
-    [
-     "I'm interested in learn Korean.",
-     "I'm interested in **learning** Korean.",
-     "หลังบุพบทใช้ V-ing"
-    ],
-    [
-     "I look forward to meet you.",
-     "I look forward to **meeting** you.",
-     "to ตัวนี้เป็นบุพบท"
-    ]
+    "A few verbs change meaning. Stop smoking means quit. Stop to buy coffee means pause in order to buy it.",
+    "Remember to lock means don't forget. Remember locking means you have the memory of locking it."
    ],
-   "say": [
-    "ข้อสุดท้ายผิดกันแม้แต่ในอีเมลจริง จำไว้ว่า look forward to meeting you ค่ะ"
+   "th": [
+    "กริยาบางตัวความหมายเปลี่ยน stop smoking คือเลิก stop to buy coffee คือหยุดเพื่อไปซื้อ",
+    "remember to lock คืออย่าลืมล็อก remember locking คือจำได้ว่าล็อกไปแล้ว"
    ]
   },
   {
    "k": "exam",
-   "q": "The manager suggested ___ the meeting until Friday.",
+   "head": "TOEIC Part 5",
+   "q": "The committee is considering ___ the conference to a larger venue.",
    "o": [
-    "to postpone",
-    "postpone",
-    "postponing",
-    "postponed"
+    "to move",
+    "move",
+    "moving",
+    "moved"
    ],
    "a": 2,
-   "why": "suggest + V-ing → postponing",
+   "why": "consider + V-ing",
    "say": [
-    "TOEIC ชอบออก suggest มาก suggest ตามด้วยอะไรคะ",
-    "ตามด้วย ing จึงตอบ postponing ค่ะ"
+    "Considering. Which group is consider in?",
+    "The i n g group. So: moving."
+   ],
+   "th": [
+    "considering consider อยู่กลุ่มไหน",
+    "กลุ่ม ing จึงตอบ moving"
    ]
   },
   {
    "k": "tip",
-   "text": "สร้างประโยคของตัวเอง 1 ประโยคต่อ 1 กริยา เช่น **I avoid eating late.** จำเป็นคู่ ไม่จำเป็นคำ",
+   "text": "Personal sentences: แต่งประโยคเกี่ยวกับตัวเอง **1 ประโยคต่อ 1 กริยา** เช่น *I avoid eating late.* *I plan to study in the US.* สมองจำเรื่องของตัวเองได้ดีที่สุด (self-reference effect)",
    "say": [
-    "วิธีจำที่ได้ผลที่สุดคือแต่งประโยคเกี่ยวกับตัวเองหนึ่งประโยคต่อกริยาหนึ่งตัว จำเป็นคู่ ไม่ใช่จำเป็นคำเดี่ยว ๆ ค่ะ"
+    "Make one personal sentence per verb. I avoid eating late. I plan to study in the US.",
+    "Your brain remembers information about yourself best. Psychologists call it the self-reference effect."
+   ],
+   "th": [
+    "แต่งประโยคเกี่ยวกับตัวเองหนึ่งประโยคต่อกริยาหนึ่งตัว I avoid eating late, I plan to study in the US",
+    "สมองจำข้อมูลเกี่ยวกับตัวเองได้ดีที่สุด นักจิตวิทยาเรียกว่า self-reference effect"
    ]
   }
  ],
@@ -178,12 +180,12 @@
   {
    "q": "Would you mind ___ the window?",
    "o": [
-    "to close",
-    "close",
     "closing",
+    "close",
+    "to close",
     "closed"
    ],
-   "a": 2,
+   "a": 0,
    "why": "mind + V-ing"
   },
   {
@@ -195,17 +197,17 @@
     "gives"
    ],
    "a": 1,
-   "why": "หลังบุพบท at → V-ing"
+   "why": "หลังบุพบท"
   },
   {
    "q": "We can't afford ___ a new car.",
    "o": [
-    "to buy",
-    "buy",
     "buying",
+    "buy",
+    "to buy",
     "bought"
    ],
-   "a": 0,
+   "a": 2,
    "why": "afford + to V"
   },
   {
@@ -222,12 +224,12 @@
   {
    "q": "I look forward to ___ from you.",
    "o": [
+    "hearing",
     "hear",
     "heard",
-    "hearing",
     "be hearing"
    ],
-   "a": 2,
+   "a": 0,
    "why": "look forward to + V-ing"
   },
   {
@@ -239,60 +241,62 @@
     "turned off"
    ],
    "a": 1,
-   "why": "อย่าลืมทำ (อนาคต) → remember to V"
+   "why": "อย่าลืม → to V"
   },
   {
    "q": "They agreed ___ the project by Monday.",
    "o": [
-    "to finish",
     "finishing",
     "finish",
+    "to finish",
     "finished"
    ],
-   "a": 0,
+   "a": 2,
    "why": "agree + to V"
   },
   {
-   "q": "I gave up ___ sugar in my coffee.",
+   "q": "The consultant recommended ___ the budget.",
    "o": [
-    "to put",
-    "put",
-    "puts",
-    "putting"
+    "to reduce",
+    "reduced",
+    "reduce",
+    "reducing"
    ],
    "a": 3,
-   "why": "give up + V-ing"
+   "why": "recommend + V-ing"
   },
   {
    "q": "Instead of ___ a taxi, we walked.",
    "o": [
-    "take",
-    "to take",
     "taking",
-    "took"
+    "to take",
+    "took",
+    "take"
+   ],
+   "a": 0,
+   "why": "หลังบุพบท"
+  },
+  {
+   "q": "The company plans ___ 50 new staff next year.",
+   "o": [
+    "hiring",
+    "to hire",
+    "hire",
+    "hired"
+   ],
+   "a": 1,
+   "why": "plan + to V"
+  },
+  {
+   "q": "He stopped ___ coffee because it kept him awake.",
+   "o": [
+    "to drink",
+    "drink",
+    "drinking",
+    "drank"
    ],
    "a": 2,
-   "why": "หลังบุพบท of → V-ing"
-  }
- ],
- "notes": [
-  {
-   "h": "+ to V1 (เพิ่ม)",
-   "items": [
-    "offer, seem, tend, intend, arrange, fail, choose, deserve"
-   ]
-  },
-  {
-   "h": "+ V-ing (เพิ่ม)",
-   "items": [
-    "recommend, deny, delay, postpone, risk, imagine, admit, appreciate"
-   ]
-  },
-  {
-   "h": "ได้ทั้งคู่ ความหมายเกือบเท่าเดิม",
-   "items": [
-    "like, love, hate, prefer, start, begin, continue"
-   ]
+   "why": "เลิก → V-ing"
   }
  ]
 }

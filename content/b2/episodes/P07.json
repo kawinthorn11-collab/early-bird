@@ -3,45 +3,54 @@
  "week": 6,
  "level": "B1",
  "track": "sound",
- "title_th": "เสียงท้ายคำ: -s, -ed และพยัญชนะท้ายที่คนไทยหายบ่อย",
+ "title_th": "เสียงท้ายคำ: -s, -ed และพยัญชนะท้าย",
  "title_en": "Final sounds: -s, -ed and ending consonants",
- "goal_th": "ออกเสียงท้ายคำ -s (s/z/iz), -ed (t/d/id) และพยัญชนะท้ายอย่าง l, s, v, ch ให้ได้ยินชัด",
+ "goal_th": "ออกเสียงท้ายคำ -s (s/z/ɪz) -ed (t/d/ɪd) และพยัญชนะท้าย l, s, v, ch ให้ชัด เพราะผู้ตรวจ IELTS ใช้เสียงท้ายตัดสินทั้ง pronunciation และ grammar",
  "scenes": [
   {
    "k": "title",
    "big": "Don't Drop the End!",
-   "sub": "เสียงท้ายคำบอกความหมายและแกรมมาร์",
+   "sub": "Final sounds: -s, -ed and ending consonants",
    "say": [
-    "สวัสดีครับ ภาษาไทยไม่ออกเสียงท้ายคำบางตัว คนไทยจึงมักกลืนเสียงท้ายในภาษาอังกฤษ ทำให้ wait กับ way หรือ walk กับ walked ฟังเหมือนกัน วันนี้เราจะเก็บเสียงท้ายให้ครบครับ"
+    "Thai speakers often swallow the ends of English words. Then walk sounds like walked, and wait sounds like way.",
+    "In IELTS, a missing s or ed can cost you in both pronunciation and grammar. Let's fix the endings."
+   ],
+   "th": [
+    "คนไทยมักกลืนเสียงท้ายคำภาษาอังกฤษ walk ฟังเหมือน walked และ wait ฟังเหมือน way",
+    "ใน IELTS เสียง s หรือ ed ที่หายไปทำให้เสียคะแนนทั้งการออกเสียงและไวยากรณ์ มาแก้เสียงท้ายกัน"
    ]
   },
   {
    "k": "formula",
-   "head": "-s มี 3 เสียง",
+   "head": "-s has three sounds",
    "rows": [
     [
-     "/s/ หลังเสียงไม่ก้อง",
+     "/s/ after voiceless",
      "cats, books, stops, laughs"
     ],
     [
-     "/z/ หลังเสียงก้อง",
+     "/z/ after voiced",
      "dogs, plays, friends, loves"
     ],
     [
-     "/ɪz/ หลัง s, z, sh, ch, j",
+     "/ɪz/ after s, z, sh, ch, j",
      "buses, watches, pages, washes"
     ]
    ],
    "say": [
-    "เสียง s ท้ายคำมีสามแบบ หลังเสียงที่ไม่ก้องอย่าง t k p เป็นเสียง ส",
-    "หลังเสียงก้องและสระเป็นเสียง z เหมือนผึ้งบิน",
-    "และหลังเสียงฟู่อย่าง s sh ch เพิ่มพยางค์ อิซ ครับ"
+    "After voiceless sounds like t, k, p, it's a sharp s. Cats. Books.",
+    "After voiced sounds and vowels, it buzzes like a bee: z. Dogs. Plays.",
+    "After hissing sounds, add a syllable: iz. Buses. Watches."
+   ],
+   "th": [
+    "หลังเสียงไม่ก้องอย่าง t, k, p เป็นเสียง s แหลม cats, books",
+    "หลังเสียงก้องและสระ จะสั่นเหมือนผึ้งเป็น z dogs, plays",
+    "หลังเสียงฟู่ เพิ่มพยางค์ อิซ buses, watches"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟัง -s",
-   "v": "liam",
+   "head": "Hear -s",
    "items": [
     [
      "She likes cats.",
@@ -61,34 +70,15 @@
     ]
    ],
    "say": [
-    "ฟังและพูดตาม ให้เสียงท้ายได้ยินชัดจนเกินจริงไปก่อนครับ"
-   ]
-  },
-  {
-   "k": "formula",
-   "head": "-ed มี 3 เสียง (ทบทวน)",
-   "rows": [
-    [
-     "/t/",
-     "walked, watched, laughed"
-    ],
-    [
-     "/d/",
-     "played, called, lived"
-    ],
-    [
-     "/ɪd/ หลัง t, d",
-     "wanted, needed, decided"
-    ]
+    "Exaggerate the endings at first. Over-pronouncing is the fastest way to fix them."
    ],
-   "say": [
-    "ed ก็มีสามเสียงเหมือนที่เคยเรียน เสียง ท เสียง ด และเพิ่มพยางค์ อิด หลัง t กับ d ครับ"
+   "th": [
+    "ตอนแรกให้ออกเสียงท้ายเกินจริง การออกเสียงเกินคือวิธีแก้ที่เร็วที่สุด"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟัง -ed",
-   "v": "liam",
+   "head": "Hear -ed",
    "items": [
     [
      "I walked to school.",
@@ -108,14 +98,17 @@
     ]
    ],
    "say": [
-    "ฟังเสียง ed ระวังอย่าเติมพยางค์ อิด ทุกคำ เพราะ walked ไม่ใช่ วอล์กกิด ครับ"
+    "And ed. Walked is one syllable. Only after t or d do we add id."
+   ],
+   "th": [
+    "และ ed walked มีพยางค์เดียว เพิ่ม อิด เฉพาะหลัง t หรือ d"
    ]
   },
   {
    "k": "compare",
-   "head": "พยัญชนะท้ายที่คนไทยเปลี่ยนเสียง",
+   "head": "Thai-style endings vs English",
    "a": {
-    "title": "คนไทยมักพูด",
+    "title": "Thai habit",
     "items": [
      "school → สกูน",
      "five → ฟาย",
@@ -124,27 +117,28 @@
     ]
    },
    "b": {
-    "title": "ควรเป็น",
+    "title": "Target",
     "items": [
-     "schoo**l** (ลิ้นแตะ L)",
-     "fi**v**e (ฟันแตะปากล่าง)",
-     "ni**ce** (ลมฟู่ s)",
-     "mu**ch** (ช ท้าย)"
+     "schoo**l** (tongue touches)",
+     "fi**v**e (teeth on lip)",
+     "ni**ce** (hiss)",
+     "mu**ch** (ch)"
     ]
    },
    "say": [
-    "พยัญชนะท้ายบางตัวไม่มีในภาษาไทย เราจึงเปลี่ยนเป็นเสียงที่คุ้น เช่น school เป็น สกูน",
-    "ต้องให้ลิ้นแตะตัว L ให้ฟันแตะปากล่างตอน V และปล่อยลมฟู่ตอน S ครับ"
+    "Thai changes some final consonants into familiar sounds. School becomes skoon. Fix it: tongue up for l, teeth on lip for v, a real hiss for s."
+   ],
+   "th": [
+    "ภาษาไทยเปลี่ยนพยัญชนะท้ายบางตัวเป็นเสียงที่คุ้น school กลายเป็น สกูน แก้โดย ลิ้นแตะสำหรับ l ฟันแตะปากสำหรับ v และเสียงฟู่จริงสำหรับ s"
    ]
   },
   {
    "k": "examples",
-   "head": "ฝึกคำคู่",
-   "v": "liam",
+   "head": "Minimal pairs",
    "items": [
     [
      "wait — way",
-     "มี t / ไม่มี"
+     "t / none"
     ],
     [
      "five — fine",
@@ -156,18 +150,24 @@
     ],
     [
      "feel — fee",
-     "l / ไม่มี"
+     "l / none"
     ]
    ],
    "say": [
-    "ฟังคู่คำที่ต่างกันแค่เสียงท้าย ถ้าเราไม่ออกเสียงท้าย ความหมายจะเปลี่ยนทันทีครับ"
+    "If you drop the ending, the word changes. Listen and repeat each pair."
+   ],
+   "th": [
+    "ถ้าทิ้งเสียงท้าย คำจะเปลี่ยน ฟังและพูดตามทีละคู่"
    ]
   },
   {
    "k": "tip",
-   "text": "อัดเสียงตัวเองพูด **\"She likes it. He wanted five nice schools.\"** แล้วฟังว่าได้ยินเสียงท้ายครบไหม",
+   "text": "Record & compare: อัดเสียง **\"She likes it. He wanted five nice schools.\"** ฟังกลับ ถ้าไม่ได้ยินเสียงท้ายครบ แปลว่ายังกลืนอยู่ ทำซ้ำจนครบ",
    "say": [
-    "การบ้าน อัดเสียงตัวเองพูดประโยคบนจอ แล้วฟังว่าได้ยินเสียงท้ายครบทุกคำไหม เสียงท้ายเป็นสิ่งที่ผู้สอบ IELTS ฟังในเกณฑ์ pronunciation ด้วยครับ"
+    "Record yourself saying: she likes it, he wanted five nice schools. Play it back. If you can't hear every ending, do it again."
+   ],
+   "th": [
+    "อัดเสียงตัวเองพูด she likes it, he wanted five nice schools แล้วฟังกลับ ถ้าไม่ได้ยินเสียงท้ายครบ ทำใหม่"
    ]
   }
  ],
@@ -181,7 +181,7 @@
     "/z/"
    ],
    "a": 3,
-   "why": "g ก้อง → /z/"
+   "why": "/z/"
   },
   {
    "q": "The -s in \"cats\" sounds like:",
@@ -192,10 +192,10 @@
     "/sh/"
    ],
    "a": 0,
-   "why": "t ไม่ก้อง → /s/"
+   "why": "/s/"
   },
   {
-   "q": "Which word adds an extra syllable (/ɪz/)?",
+   "q": "Which adds a syllable (/ɪz/)?",
    "o": [
     "books",
     "watches",
@@ -214,7 +214,7 @@
     "wal"
    ],
    "a": 2,
-   "why": "k ไม่ก้อง → /t/"
+   "why": "/t/"
   },
   {
    "q": "Which -ed word has an extra syllable?",
@@ -228,18 +228,18 @@
    "why": "d → /ɪd/"
   },
   {
-   "q": "To say \"v\" in \"five\", you:",
+   "q": "To say \"v\" in \"five\":",
    "o": [
-    "touch top teeth to the bottom lip",
+    "top teeth on bottom lip",
     "close both lips",
-    "touch the tongue to the teeth",
+    "tongue to teeth",
     "say \"y\""
    ],
    "a": 0,
-   "why": "ฟันบนแตะริมฝีปากล่าง"
+   "why": "ฟันแตะปาก"
   },
   {
-   "q": "If you drop the final t in \"wait\", it can sound like:",
+   "q": "Dropping the t in \"wait\" makes it sound like:",
    "o": [
     "white",
     "way",
@@ -247,18 +247,18 @@
     "weight"
    ],
    "a": 1,
-   "why": "wait → way"
+   "why": "way"
   },
   {
-   "q": "The -s in \"loves\" sounds like:",
+   "q": "Missing -s and -ed endings in IELTS Speaking can lower:",
    "o": [
-    "/s/",
-    "/ɪz/",
-    "/z/",
-    "silent"
+    "nothing",
+    "only the reading score",
+    "pronunciation and grammar scores",
+    "the listening score"
    ],
    "a": 2,
-   "why": "v ก้อง → /z/"
+   "why": "ทั้งสองเกณฑ์"
   }
  ]
 }

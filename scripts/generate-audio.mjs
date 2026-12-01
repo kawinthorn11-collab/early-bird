@@ -59,7 +59,7 @@ for (const e of await readDir('episodes')) {
     if (s.k === 'dialogue') s.turns.forEach(([who, en]) => add(0, s.cast[who].v, en, true, MODEL_B2, e.week));
   }
 }
-if (!onlyEps) for (const m of await readDir('mocks')) for (const s of m.sections) (s.audio ?? []).forEach(([v, x]) => add(0, v, x, false, MODEL_B2, m.week));
+if (!onlyEps || onlyEps.includes('MOCKS')) for (const m of await readDir('mocks')) for (const s of m.sections) (s.audio ?? []).forEach(([v, x]) => add(0, v, x, false, MODEL_B2, m.week));
 // 1. interview questions (+ follow-ups) in the interviewer's own voice
 add(1, 'kind', "Good morning. Please have a seat. Let's begin.");
 for (const q of c.interview.questions) { const v = interviewerFor(q.id); add(1, v, q.q); q.follow.forEach((f) => add(1, v, f)); }

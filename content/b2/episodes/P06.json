@@ -5,43 +5,52 @@
  "track": "sound",
  "title_th": "เชื่อมเสียงระหว่างคำ: turn it off → tur-ni-doff",
  "title_en": "Linking sounds between words",
- "goal_th": "เชื่อมพยัญชนะท้ายเข้ากับสระของคำถัดไป เชื่อมเสียงที่เหมือนกัน และใส่เสียง y/w เชื่อมสระ ให้พูดเป็นสายเดียวแบบเนทีฟ",
+ "goal_th": "เชื่อมพยัญชนะกับสระ เสียงที่เหมือนกัน และสระกับสระ รู้เสียงผสม didja/gotcha และฟังประโยคพูดเร็วในข้อสอบออก",
  "scenes": [
   {
    "k": "title",
    "big": "Turn_it_off",
-   "sub": "เนทีฟไม่พูดทีละคำ แต่พูดเป็นสาย",
+   "sub": "Linking sounds between words",
    "say": [
-    "สวัสดีครับ เหตุผลที่เราฟังเนทีฟไม่ทัน เพราะเขาไม่ได้พูดทีละคำ แต่เชื่อมคำต่อกันเป็นสายยาว ถ้าเราเชื่อมเป็น จะฟังออกง่ายขึ้นและพูดลื่นขึ้นทันทีครับ"
+    "Why does fast English sound like one long word? Because native speakers link words together.",
+    "Learn the three linking rules, and both your listening and your fluency jump."
+   ],
+   "th": [
+    "ทำไมภาษาอังกฤษพูดเร็วฟังเหมือนคำยาวคำเดียว เพราะเนทีฟเชื่อมคำเข้าด้วยกัน",
+    "เรียนกฎการเชื่อมสามข้อ ทั้งการฟังและความคล่องของคุณจะดีขึ้นทันที"
    ]
   },
   {
    "k": "formula",
-   "head": "3 แบบหลัก",
+   "head": "Three linking rules",
    "rows": [
     [
-     "พยัญชนะ + สระ",
+     "consonant + vowel",
      "turn it off → tur-ni-doff"
     ],
     [
-     "เสียงเดียวกัน",
-     "bad day → ba-day, big girl → bi-girl"
+     "same sound",
+     "bad day → ba-day"
     ],
     [
-     "สระ + สระ",
-     "go out → go-wout, I am → I-yam"
+     "vowel + vowel",
+     "go out → go-wout · I am → I-yam"
     ]
    ],
    "say": [
-    "แบบแรก พยัญชนะท้ายคำย้ายไปเป็นเสียงต้นของคำถัดไปที่ขึ้นด้วยสระ",
-    "แบบที่สอง ถ้าเสียงท้ายและเสียงต้นเหมือนกัน พูดครั้งเดียวแต่ยาวขึ้นนิด",
-    "แบบที่สาม สระชนสระ ใส่เสียง ว หรือ ย เล็ก ๆ คั่นครับ"
+    "Rule one. A final consonant jumps onto the next vowel. Turn it off becomes tur ni doff.",
+    "Rule two. Two identical sounds merge into one longer sound. Bad day.",
+    "Rule three. Between two vowels, add a tiny w or y. Go out. I am."
+   ],
+   "th": [
+    "กฎแรก พยัญชนะท้ายกระโดดไปเกาะสระของคำถัดไป turn it off เป็น tur ni doff",
+    "กฎสอง เสียงเหมือนกันสองตัวรวมเป็นเสียงเดียวที่ยาวขึ้น bad day",
+    "กฎสาม ระหว่างสระสองตัว ใส่เสียง w หรือ y เล็ก ๆ go out, I am"
    ]
   },
   {
    "k": "examples",
-   "head": "พยัญชนะ + สระ",
-   "v": "liam",
+   "head": "Consonant + vowel",
    "items": [
     [
      "Turn it off.",
@@ -56,65 +65,40 @@
      "che-ki-dout"
     ],
     [
-     "What's up?",
-     "wha-tsup"
-    ],
-    [
      "Come on in.",
      "co-mo-nin"
+    ],
+    [
+     "Hold on a second.",
+     "hol-do-na"
     ]
    ],
    "say": [
-    "ฟังและพูดตาม ให้เสียงท้ายวิ่งไปต่อกับคำถัดไปเลย ไม่มีช่องว่างครับ"
-   ]
-  },
-  {
-   "k": "examples",
-   "head": "เสียงเดียวกัน และสระชนสระ",
-   "v": "liam",
-   "items": [
-    [
-     "I had a bad day.",
-     "ba-day"
-    ],
-    [
-     "Let's take care.",
-     "tay-care"
-    ],
-    [
-     "Do it again.",
-     "do-wi-dagain"
-    ],
-    [
-     "See you at the party.",
-     "see-yu-wat"
-    ],
-    [
-     "She is so excited.",
-     "she-yiz, so-wex"
-    ]
+    "No gaps between words. Let them flow."
    ],
-   "say": [
-    "ฟังการเชื่อมเสียงที่เหมือนกัน และการใส่เสียง ว กับ ย เบา ๆ ระหว่างสระครับ"
+   "th": [
+    "ไม่มีช่องว่างระหว่างคำ ปล่อยให้ไหลต่อกัน"
    ]
   },
   {
    "k": "points",
-   "head": "เสียงผสมใหม่ที่เกิดขึ้น",
+   "head": "New sounds from linking",
    "items": [
-    "**t + you** → ch: Did you…? → **didja**, Got you → **gotcha**",
-    "**d + you** → j: Would you…? → **wouldja**",
+    "**t + you** → ch: Got you → **gotcha**",
+    "**d + you** → j: Did you…? → **didja**",
+    "**What do you** → **whaddaya**",
     "**s + you** → sh: Bless you → **blesh-you**"
    ],
    "say": [
-    "บางคู่เชื่อมแล้วเกิดเสียงใหม่ T บวก you กลายเป็นเสียง ช เช่น gotcha",
-    "D บวก you กลายเป็นเสียง จ เช่น did you ฟังเป็น didja ครับ"
+    "Some pairs create new sounds. T plus you becomes ch. Gotcha. D plus you becomes j. Didja."
+   ],
+   "th": [
+    "บางคู่สร้างเสียงใหม่ T บวก you เป็นเสียง ช gotcha และ D บวก you เป็นเสียง จ didja"
    ]
   },
   {
    "k": "examples",
-   "head": "พูดให้ลื่น",
-   "v": "liam",
+   "head": "Fast-speech sentences",
    "items": [
     [
      "Did you eat yet?",
@@ -131,34 +115,44 @@
     [
      "Would you mind?",
      "wouldja mind"
+    ],
+    [
+     "Let me know if you need anything.",
+     "lemme-know-i-fyou"
     ]
    ],
    "say": [
-    "ประโยคเหล่านี้ใช้บ่อยมากในชีวิตจริง ฝึกให้ลื่นเป็นก้อนเดียวครับ"
+    "These are exactly the chunks that make listening tests feel fast. Shadow them until they feel easy."
+   ],
+   "th": [
+    "นี่คือก้อนเสียงที่ทำให้ข้อสอบฟังรู้สึกเร็ว พูดตามจนรู้สึกง่าย"
    ]
   },
   {
    "k": "tip",
-   "text": "ฝึก **shadowing**: เปิดประโยคแบบช้า 🐢 พูดตาม → แบบปกติ ▶ พูดตาม ให้ลื่นเป็นสายเดียวไม่มีเว้นวรรค",
+   "text": "Shadowing 3-step: 🐢 ช้า → ▶ ปกติ → ▶ ปกติโดยไม่ดูตัวหนังสือ ใช้รายการฝึกพูดตามใต้คลิปนี้ วันละ 5 นาที",
    "say": [
-    "วิธีฝึกที่ดีที่สุดคือ shadowing ใช้รายการฝึกพูดตามใต้คลิปนี้ ฟังแบบช้าแล้วพูดตาม จากนั้นฟังแบบปกติแล้วพูดตามให้ไวเท่าเขาครับ"
+    "Use the shadowing list under this clip. Slow version first. Then normal speed. Then normal speed without looking at the text. Five minutes a day."
+   ],
+   "th": [
+    "ใช้รายการฝึกพูดตามใต้คลิปนี้ เริ่มจากแบบช้า แล้วความเร็วปกติ แล้วความเร็วปกติโดยไม่ดูตัวหนังสือ วันละห้านาที"
    ]
   }
  ],
  "quiz": [
   {
-   "q": "\"Turn it off\" in natural speech sounds like:",
+   "q": "\"Turn it off\" in natural speech:",
    "o": [
-    "turn / it / off (separate)",
+    "turn / it / off",
     "tu-noff",
     "turn-off-it",
     "tur-ni-doff"
    ],
    "a": 3,
-   "why": "พยัญชนะท้ายเชื่อมกับสระถัดไป"
+   "why": "เชื่อม"
   },
   {
-   "q": "\"Did you\" in fast speech often sounds like:",
+   "q": "\"Did you\" in fast speech:",
    "o": [
     "didja",
     "di-you",
@@ -180,7 +174,7 @@
    "why": "t + you → ch"
   },
   {
-   "q": "In \"go out\", speakers often add a small ___ sound.",
+   "q": "In \"go out\" speakers add a small ___ sound.",
    "o": [
     "s",
     "t",
@@ -188,7 +182,7 @@
     "k"
    ],
    "a": 2,
-   "why": "สระชนสระ → w"
+   "why": "vowel + vowel → w"
   },
   {
    "q": "In \"bad day\", the two d sounds are:",
@@ -199,10 +193,10 @@
     "joined into one longer d"
    ],
    "a": 3,
-   "why": "เสียงเดียวกันเชื่อมเป็นหนึ่ง"
+   "why": "รวมเป็นหนึ่ง"
   },
   {
-   "q": "\"I am\" in linked speech sounds like:",
+   "q": "\"I am\" in linked speech:",
    "o": [
     "I-yam",
     "I-wam",
@@ -210,29 +204,29 @@
     "eye-ham"
    ],
    "a": 0,
-   "why": "สระชนสระ → y"
+   "why": "y"
   },
   {
-   "q": "Linking makes your English sound:",
+   "q": "\"What do you want?\" often sounds like:",
    "o": [
-    "slower and choppy",
-    "more natural and smooth",
-    "more formal",
-    "louder"
+    "what-do-you-want slowly",
+    "whaddaya want",
+    "wha-do want",
+    "watch you want"
    ],
    "a": 1,
-   "why": "พูดเป็นสายเดียว"
+   "why": "ย่อ"
   },
   {
-   "q": "\"Check it out\" sounds like:",
+   "q": "Linking mainly helps your:",
    "o": [
-    "che-kout",
-    "check / it / out",
-    "che-ki-dout",
-    "chek-tout"
+    "handwriting",
+    "spelling",
+    "fluency and listening",
+    "grammar tests only"
    ],
    "a": 2,
-   "why": "เชื่อม + flap T"
+   "why": "พูดลื่นและฟังออก"
   }
  ]
 }

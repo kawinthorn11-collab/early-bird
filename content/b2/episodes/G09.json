@@ -5,60 +5,66 @@
  "track": "grammar",
  "title_th": "in on at: บุพบทเวลาและสถานที่",
  "title_en": "Prepositions of time and place: in, on, at",
- "goal_th": "เลือก in, on, at สำหรับเวลาและสถานที่ได้ถูก รวมถึงข้อยกเว้นที่ข้อสอบชอบออก",
+ "goal_th": "เลือก in/on/at ของเวลาและสถานที่ได้ถูก รู้ข้อยกเว้น (at night, next Monday) และวลี TOEIC อย่าง on time/in time, by/until",
  "scenes": [
   {
    "k": "title",
    "big": "In · On · At",
-   "sub": "สามคำเล็ก ๆ ที่หลอกคนทั้งโลก",
+   "sub": "Prepositions of time and place: in, on, at",
    "say": [
-    "สวัสดีค่ะ ยินดีต้อนรับสู่ช่วง B1 นะคะ เริ่มด้วยบุพบทสามตัวที่สั้นที่สุดแต่พลาดบ่อยที่สุด in on at วันนี้มีภาพสามเหลี่ยมกลับหัวช่วยจำค่ะ"
+    "Three tiny words. Thousands of mistakes. In, on, and at.",
+    "Today you get one picture that solves almost every case: an upside-down triangle."
+   ],
+   "th": [
+    "สามคำเล็ก ๆ ข้อผิดเป็นพัน in, on, at",
+    "วันนี้คุณจะได้ภาพเดียวที่แก้ได้เกือบทุกกรณี สามเหลี่ยมกลับหัว"
    ]
   },
   {
    "k": "points",
-   "head": "สามเหลี่ยมกลับหัว: ใหญ่ → เล็ก",
+   "head": "Time: big → small",
    "items": [
-    "**in** ช่วงใหญ่: in 2027, in June, in the morning, in summer",
-    "**on** วัน/วันที่: on Monday, on 7 June, on my birthday",
-    "**at** จุดเวลา: at 9 a.m., at noon, at night, at the weekend (UK)"
+    "**in** big periods: in 2027, in June, in the morning, in summer",
+    "**on** days & dates: on Monday, on 7 June, on my birthday",
+    "**at** exact points: at 9 a.m., at noon, at night"
    ],
    "say": [
-    "นึกภาพสามเหลี่ยมกลับหัว ด้านบนกว้างที่สุดคือ in ใช้กับปี เดือน ฤดู และช่วงของวัน",
-    "ตรงกลางคือ on ใช้กับวันและวันที่",
-    "ปลายแหลมเล็กที่สุดคือ at ใช้กับเวลาที่เป็นจุด เช่น at nine at noon"
+    "Picture an upside-down triangle. The wide top is in: years, months, seasons, parts of the day.",
+    "The middle is on: days and dates.",
+    "The sharp point at the bottom is at: exact times. At nine. At noon."
+   ],
+   "th": [
+    "นึกภาพสามเหลี่ยมกลับหัว ด้านบนกว้างคือ in ปี เดือน ฤดู ช่วงของวัน",
+    "ตรงกลางคือ on วันและวันที่",
+    "ปลายแหลมด้านล่างคือ at เวลาที่เป็นจุด at nine, at noon"
    ]
   },
   {
    "k": "points",
-   "head": "สถานที่ใช้หลักเดียวกัน",
+   "head": "Place: the same idea",
    "items": [
-    "**in** อยู่ข้างใน/พื้นที่ใหญ่: in the room, in Bangkok, in Thailand",
-    "**on** อยู่บนพื้นผิว/เส้น: on the table, on the wall, on the 3rd floor, on Sukhumvit Road",
-    "**at** จุด/สถานที่ทำกิจกรรม: at the bus stop, at home, at work, at BU"
+    "**in** inside / big areas: in the room, in Bangkok, in Thailand",
+    "**on** surfaces / lines / floors: on the table, on Sukhumvit Road, on the 3rd floor",
+    "**at** points / activity places: at the bus stop, at home, at work, at BU"
    ],
    "say": [
-    "สถานที่ก็คล้ายกัน in คือข้างในหรือพื้นที่ใหญ่ เมือง ประเทศ",
-    "on คือบนพื้นผิว บนชั้นของตึก และบนถนน",
-    "at คือจุดหรือสถานที่ที่เราไปทำกิจกรรม เช่น at home at work at the station"
+    "Places follow the same idea. In for inside or big areas. On for surfaces, roads, and floors. At for a point or a place where you do something. At home. At work."
+   ],
+   "th": [
+    "สถานที่ใช้หลักเดียวกัน in คือข้างในหรือพื้นที่ใหญ่ on คือพื้นผิว ถนน ชั้น at คือจุดหรือสถานที่ทำกิจกรรม at home, at work"
    ]
   },
   {
    "k": "examples",
-   "head": "ฟังแล้วพูดตาม",
-   "v": "eric",
+   "head": "Your real schedule",
    "items": [
     [
-     "Term 1/1 starts **on** the 7th of June.",
+     "Term 1/1 starts **on** Monday, the 7th **of** June.",
      "วันที่ → on"
     ],
     [
      "My class is **at** 2:30 **on** Tuesdays.",
-     "เวลา at, วัน on"
-    ],
-    [
-     "I was born **in** 2008.",
-     "ปี → in"
+     "at เวลา, on วัน"
     ],
     [
      "The lab is **on** the fourth floor.",
@@ -67,110 +73,83 @@
     [
      "Let's meet **at** the main gate.",
      "จุดนัด → at"
+    ],
+    [
+     "I'll be **in** Chiang Mai **in** December.",
+     "in เมือง, in เดือน"
+    ],
+    [
+     "Please submit the report **by** Friday.",
+     "by = ภายใน"
     ]
    ],
    "say": [
-    "ฟังตัวอย่างที่ใช้กับตารางเรียนของเราจริง ๆ"
+    "These sentences use your real BU schedule. Repeat them."
+   ],
+   "th": [
+    "ประโยคเหล่านี้ใช้ตารางเรียนจริงของคุณ พูดตาม"
    ]
   },
   {
    "k": "compare",
-   "head": "ข้อยกเว้นที่ต้องจำ",
+   "head": "Exceptions & TOEIC pairs",
    "a": {
-    "title": "ใช้ at",
+    "title": "Watch these",
     "items": [
-     "**at** night",
-     "**at** the weekend (UK)",
-     "**at** Christmas",
+     "**at** night (but in the morning)",
+     "**next** Monday / **last** year / **this** week / **every** day = no preposition",
      "**at** the end of the month"
     ]
    },
    "b": {
-    "title": "ไม่ใช้บุพบท",
+    "title": "TOEIC favourites",
     "items": [
-     "**next** Monday",
-     "**last** year",
-     "**this** morning",
-     "**every** day / tomorrow"
+     "**on time** = exactly on schedule",
+     "**in time** = early enough",
+     "**by** Friday = no later than",
+     "**until** Friday = continuing up to"
     ]
    },
    "say": [
-    "ข้อยกเว้นสำคัญคือ in the morning แต่ at night",
-    "และถ้ามี next last this every หรือ tomorrow ไม่ต้องใส่บุพบทเลยค่ะ ห้ามพูดว่า on next Monday"
-   ]
-  },
-  {
-   "k": "compare",
-   "head": "in time vs on time",
-   "a": {
-    "title": "on time",
-    "items": [
-     "ตรงเวลาพอดี",
-     "The train left **on time**."
-    ]
-   },
-   "b": {
-    "title": "in time",
-    "items": [
-     "ทันเวลา (ก่อนสาย)",
-     "We arrived **in time** for the movie."
-    ]
-   },
-   "say": [
-    "สองวลีนี้ข้อสอบ TOEIC ชอบมาก on time แปลว่าตรงเวลาพอดีตามตาราง",
-    "in time แปลว่าทันเวลา ก่อนที่จะสายเกินไปค่ะ"
-   ]
-  },
-  {
-   "k": "fix",
-   "head": "พลาดบ่อย",
-   "items": [
-    [
-     "See you on next Friday.",
-     "See you **next Friday**.",
-     "next ไม่ใช้บุพบท"
-    ],
-    [
-     "I live at Bangkok.",
-     "I live **in** Bangkok.",
-     "เมือง → in"
-    ],
-    [
-     "The meeting is in Monday.",
-     "The meeting is **on** Monday.",
-     "วัน → on"
-    ],
-    [
-     "I'll arrive in 5 p.m.",
-     "I'll arrive **at** 5 p.m.",
-     "เวลา → at"
-    ]
+    "Exceptions. At night. And with next, last, this, and every, no preposition at all. Not on next Monday.",
+    "And the TOEIC loves these pairs. On time means on schedule. In time means early enough. By Friday means no later than. Until Friday means continuing up to Friday."
    ],
-   "say": [
-    "สี่ข้อนี้เจอบ่อยในงานเขียนของนักศึกษาไทย ลองอ่านข้อที่ถูกออกเสียงดัง ๆ ให้ชินค่ะ"
+   "th": [
+    "ข้อยกเว้น at night และถ้ามี next, last, this, every ไม่ต้องใส่บุพบทเลย ไม่ใช่ on next Monday",
+    "และ TOEIC ชอบคู่เหล่านี้ on time ตรงเวลา in time ทันเวลา by Friday ไม่เกินวันศุกร์ until Friday ต่อเนื่องจนถึงวันศุกร์"
    ]
   },
   {
    "k": "exam",
-   "q": "The new office will open ___ March 3.",
+   "head": "TOEIC Part 5",
+   "q": "The renovation work will continue ___ the end of March.",
    "o": [
-    "in",
+    "by",
+    "until",
     "at",
-    "on",
-    "by"
+    "on"
    ],
-   "a": 2,
-   "why": "วันที่ March 3 → on",
+   "a": 1,
+   "why": "continue (ต่อเนื่อง) → until",
    "say": [
-    "ข้อนี้ March อย่างเดียวใช้ in แต่ March three เป็นวันที่",
-    "จึงต้องตอบ on ค่ะ ข้อสอบชอบหลอกตรงนี้"
+    "The work will continue. Continuing up to a point in time.",
+    "That's until. By would mean finished no later than."
+   ],
+   "th": [
+    "งานจะดำเนินต่อไป ต่อเนื่องจนถึงจุดหนึ่ง",
+    "นั่นคือ until ส่วน by แปลว่าเสร็จไม่เกินเวลานั้น"
    ]
   },
   {
    "k": "tip",
-   "text": "สามเหลี่ยมกลับหัว: **in** (ใหญ่) → **on** (วัน) → **at** (จุด) · มี **next/last/this/every** = ไม่ใส่",
+   "text": "Draw it: วาด **สามเหลี่ยมกลับหัว in-on-at** ไว้มุมกระดาษทุกครั้งที่ทำข้อสอบ ภาพที่วาดเองจำได้ดีกว่าภาพที่ดูเฉย ๆ",
    "say": [
-    "วาดสามเหลี่ยมกลับหัวไว้มุมกระดาษตอนสอบ แล้วถามตัวเองว่าคำนี้ใหญ่ กลาง หรือเป็นจุดค่ะ"
+    "Draw the triangle yourself, right now, on paper. In at the top, on in the middle, at at the point.",
+    "Things you draw yourself stick much better than things you only look at."
+   ],
+   "th": [
+    "วาดสามเหลี่ยมเองเดี๋ยวนี้บนกระดาษ in ด้านบน on ตรงกลาง at ที่ปลายแหลม",
+    "สิ่งที่วาดเองติดหัวมากกว่าสิ่งที่แค่ดู"
    ]
   }
  ],
@@ -179,11 +158,11 @@
    "q": "My birthday is ___ August.",
    "o": [
     "on",
-    "in",
+    "by",
     "at",
-    "by"
+    "in"
    ],
-   "a": 1,
+   "a": 3,
    "why": "เดือน → in"
   },
   {
@@ -201,12 +180,12 @@
    "q": "We have English ___ Wednesday afternoons.",
    "o": [
     "in",
-    "at",
     "on",
+    "at",
     "by"
    ],
-   "a": 2,
-   "why": "วัน (+ช่วง) → on"
+   "a": 1,
+   "why": "วัน → on"
   },
   {
    "q": "I don't like driving ___ night.",
@@ -217,84 +196,95 @@
     "by"
    ],
    "a": 2,
-   "why": "at night (ข้อยกเว้น)"
+   "why": "at night"
   },
   {
    "q": "Let's have lunch ___.",
    "o": [
     "on next Tuesday",
-    "next Tuesday",
+    "in next Tuesday",
     "at next Tuesday",
-    "in next Tuesday"
+    "next Tuesday"
    ],
-   "a": 1,
-   "why": "next ไม่ใส่บุพบท"
+   "a": 3,
+   "why": "next ไม่มีบุพบท"
   },
   {
    "q": "Her office is ___ the 12th floor.",
    "o": [
-    "in",
-    "at",
     "on",
+    "at",
+    "in",
     "over"
    ],
-   "a": 2,
+   "a": 0,
    "why": "ชั้น → on"
   },
   {
-   "q": "I'll wait for you ___ the bus stop.",
+   "q": "Did you get there ___ time to see the start?",
    "o": [
     "at",
     "in",
     "on",
-    "into"
-   ],
-   "a": 0,
-   "why": "จุด → at"
-  },
-  {
-   "q": "Did you get there ___ time to see the start of the show?",
-   "o": [
-    "at",
-    "on",
-    "in",
     "by"
    ],
-   "a": 2,
-   "why": "ทันเวลา → in time"
-  },
-  {
-   "q": "She grew up ___ a small village in Isan.",
-   "o": [
-    "at",
-    "in",
-    "on",
-    "to"
-   ],
    "a": 1,
-   "why": "ในหมู่บ้าน (พื้นที่) → in"
+   "why": "in time"
   },
   {
    "q": "The flight was ___ time. It didn't leave late.",
    "o": [
     "in",
     "at",
-    "for",
-    "on"
+    "on",
+    "for"
+   ],
+   "a": 2,
+   "why": "on time"
+  },
+  {
+   "q": "Please return the form ___ Friday at the latest.",
+   "o": [
+    "until",
+    "during",
+    "since",
+    "by"
    ],
    "a": 3,
-   "why": "ตรงเวลาตามตาราง → on time"
-  }
- ],
- "notes": [
+   "why": "by = ไม่เกิน"
+  },
   {
-   "h": "วลีที่ใช้บ่อยในงาน (TOEIC)",
-   "items": [
-    "at the end of the month / in the end (สุดท้าย)",
-    "on behalf of, on schedule, on sale",
-    "in advance, in charge of, in person",
-    "by Friday (ภายใน/ไม่เกิน), until Friday (จนถึง)"
-   ]
+   "q": "The store will be closed ___ further notice.",
+   "o": [
+    "until",
+    "by",
+    "at",
+    "in"
+   ],
+   "a": 0,
+   "why": "until further notice"
+  },
+  {
+   "q": "The new branch opens ___ May 3.",
+   "o": [
+    "in",
+    "on",
+    "at",
+    "by the"
+   ],
+   "a": 1,
+   "why": "วันที่ → on"
+  },
+  {
+   "q": "She grew up ___ a small village in Isan.",
+   "o": [
+    "at",
+    "on",
+    "in",
+    "to"
+   ],
+   "a": 2,
+   "why": "ในหมู่บ้าน → in"
   }
  ]
 }
