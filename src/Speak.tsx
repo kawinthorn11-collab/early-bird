@@ -127,10 +127,8 @@ export function SpeakHub({ step }: { step?: number }) {
   if (step === 4) return <OwnStep />;
   return (
     <div>
-      <Back />
-      <h2>บันไดความกล้า</h2>
-      <p className="muted">ฝึกพูดสำหรับคลาส EN101 Everyday English และ ENL111 Listening and Speaking I: แนะนำตัว เล่าความสนใจ แสดงความเห็น และตอบคำถามในห้อง</p>
-      <p className="muted">ไม่มีการหักคะแนน พูดผิดได้เต็มที่ ทำครบ 3 รอบในขั้นไหน ขั้นถัดไปจะปลดล็อก</p>
+      <h1 className="page-title">บันไดความกล้า</h1>
+      <p className="muted">ซ้อมพูดสำหรับ EN101 และ ENL111 ไม่มีหักคะแนน ทำครบ 3 รอบในขั้นไหน ขั้นถัดไปจะเปิด</p>
       <ol className="ladder stagger">
         {STEPS.map((x) => (
           <li key={x.n}>
@@ -175,12 +173,12 @@ function Shadow() {
   return (
     <div>
       <Back to="/speak" />
-      <h2>ขั้น 1 · Shadowing</h2>
-      <p className="muted">กด ▶ แล้วพูดตาม <b>พร้อมกัน</b> แบบเงา ไม่ต้องกลัวผิด ไม่มีการตรวจ ({ses.n}/{ses.need})</p>
+      <h1 className="page-title">ขั้น 1 · Shadowing</h1>
+      <p className="muted">กดฟัง แล้วพูดตาม <b>พร้อมกัน</b> แบบเงา ไม่มีการตรวจ ({ses.n}/{ses.need})</p>
       <Card className="shadow-card">
         <div className="big-text">{x.text}</div><div className="muted">{x.th}</div>
         <div className="row center">
-          <button onClick={() => speak(x.text, 'reader')}>▶ ปกติ</button>
+          <button onClick={() => speak(x.text, 'reader')}><Icon name="speaker" />ฟัง</button>
           <button onClick={() => speak(x.text, 'reader', { slow: true })}>ช้า</button>
           {!r.rec ? <button onClick={r.start}><Icon name="mic" />เปิดมาตรวัดความดัง</button> : <button onClick={() => r.stop()}>ปิดมาตรวัด</button>}
         </div>
@@ -199,7 +197,7 @@ function ReadAloud() {
   return (
     <div>
       <Back to="/speak" />
-      <h2>ขั้น 2 · อ่านออกเสียง</h2>
+      <h1 className="page-title">ขั้น 2 · อ่านออกเสียง</h1>
       <p className="muted">ฟังตัวอย่างก่อนได้ แล้วอัดเสียงอ่านเอง ({ses.n}/{ses.need})</p>
       <Card>
         <div className="big-text">{x.text}</div><div className="muted">{x.th}</div>
@@ -219,7 +217,7 @@ function FrameStep() {
   return (
     <div>
       <Back to="/speak" />
-      <h2>ขั้น 3 · ตอบจากโครง</h2>
+      <h1 className="page-title">ขั้น 3 · ตอบจากโครง</h1>
       <p className="muted">พูดตามโครง เติมช่องว่างด้วยเรื่องของเราเอง 3–4 ประโยค ({ses.n}/{ses.need})</p>
       <Card>
         <div className="big-text">{q.q} <Listen onClick={() => speak(q.q, interviewerFor(q.id))} /></div>
@@ -244,11 +242,11 @@ function OwnStep() {
   return (
     <div>
       <Back to="/speak" />
-      <h2>ขั้น 4 · ตอบเอง</h2>
+      <h1 className="page-title">ขั้น 4 · ตอบเอง</h1>
       <p className="muted">ฟังคำถาม คิด 20 วินาที แล้วตอบเองเลย ({ses.n}/{ses.need})</p>
       <Card>
         <div className="big-text">{q.q}</div>
-        {think === null && <button className="primary" onClick={() => { speak(q.q, interviewerFor(q.id)); setThink(20); }}>▶ ฟังคำถาม + เริ่มคิด 20 วินาที</button>}
+        {think === null && <button className="primary" onClick={() => { speak(q.q, interviewerFor(q.id)); setThink(20); }}><Icon name="speaker" />ฟังคำถาม แล้วคิด 20 วินาที</button>}
         {think !== null && think > 0 && <div className="think">คิดได้อีก {think} วินาที… <div className="muted small">{q.tip_th}</div><button className="link" onClick={() => setThink(0)}>พร้อมแล้ว</button></div>}
         {think === 0 && <>
           {p.myAnswers[q.id] && <details><summary>คำตอบที่ฉันเตรียมไว้</summary><p>{p.myAnswers[q.id].en}</p></details>}
@@ -264,12 +262,14 @@ export function Survival() {
   return (
     <div>
       <Back to="/speak" />
-      <h2>ประโยคเอาตัวรอด</h2>
-      <p className="muted">ใช้เมื่อฟังไม่ทัน คิดไม่ออก หรืออยากซื้อเวลา ในคลาส อาจารย์ชอบคนที่สื่อสารต่อได้มากกว่าคนที่เงียบ</p>
-      {interview.survival.map((x) => (
-        <Card key={x.en}><div className="row spread"><div><b>{x.en}</b><div className="muted">{x.th}</div></div>
-          <div className="row"><button onClick={() => speak(x.en, 'reader')}>ฟัง</button><button onClick={() => speak(x.en, 'reader', { slow: true })}>ช้า</button></div></div></Card>
-      ))}
+      <h1 className="page-title">ประโยคเอาตัวรอด</h1>
+      <p className="muted">ใช้เมื่อฟังไม่ทัน คิดไม่ออก หรืออยากซื้อเวลา พูดประโยคเหล่านี้ดีกว่าเงียบ</p>
+      <ul className="phrase-list">
+        {interview.survival.map((x) => (
+          <li key={x.en}><div><b lang="en">{x.en}</b><div className="muted">{x.th}</div></div>
+            <div className="row"><button onClick={() => speak(x.en, 'reader')}><Icon name="speaker" />ฟัง</button><button onClick={() => speak(x.en, 'reader', { slow: true })}>ช้า</button></div></li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -295,7 +295,7 @@ export function Calm() {
   return (
     <div>
       <Back to="/speak" />
-      <h2>ลดความประหม่า</h2>
+      <h1 className="page-title">ลดความประหม่า</h1>
       <Card>
         <h3>หายใจ 4-7-8 (3 รอบ)</h3>
         <div className="breath-wrap" style={{ '--d': `${phase ? BREATH_SEC[phase.name] : 4}s` } as CSSProperties}>
@@ -345,7 +345,7 @@ export function VoiceProgress() {
   return (
     <div>
       <Back to="/speak" />
-      <h2>พัฒนาการเสียงของฉัน</h2>
+      <h1 className="page-title">พัฒนาการเสียงของฉัน</h1>
       {!list.length && <Card>ยังไม่มีเสียงที่อัดไว้ ลองขั้น 2 อ่านออกเสียงก่อน</Card>}
       {weeks.length > 0 && <Card>
         <LineChart title="คำต่อนาที (เป้า 100–140)" pts={weeks.map((w) => w.wpm)} labels={weeks.map((w) => w.w.slice(5))} />
@@ -356,8 +356,8 @@ export function VoiceProgress() {
       {list.length > 0 && <Card>
         <h3>ฟังเทียบ: สัปดาห์แรก ({firstWeek}) vs ล่าสุด</h3>
         <div className="grid2">
-          <div><b>สัปดาห์แรก</b>{firsts.map((r) => <div key={r.id} className="rec-row"><button onClick={() => play(r.id)}>▶</button> {r.prompt.slice(0, 50)} <span className="muted small">{r.wpm} wpm</span></div>)}</div>
-          <div><b>ล่าสุด</b>{lasts.map((r) => <div key={r.id} className="rec-row"><button onClick={() => play(r.id)}>▶</button> {r.prompt.slice(0, 50)} <span className="muted small">{r.wpm} wpm</span></div>)}</div>
+          <div><b>สัปดาห์แรก</b>{firsts.map((r) => <div key={r.id} className="rec-row"><button aria-label="เล่นเสียง" onClick={() => play(r.id)}><Icon name="play" /></button> {r.prompt.slice(0, 50)} <span className="muted small">{r.wpm} wpm</span></div>)}</div>
+          <div><b>ล่าสุด</b>{lasts.map((r) => <div key={r.id} className="rec-row"><button aria-label="เล่นเสียง" onClick={() => play(r.id)}><Icon name="play" /></button> {r.prompt.slice(0, 50)} <span className="muted small">{r.wpm} wpm</span></div>)}</div>
         </div>
       </Card>}
     </div>
@@ -402,7 +402,7 @@ export function DailyQuestion() {
   return (
     <section className="daily-q">
       <div className="daily-q-head">
-        <span className="eyebrow">คำถามฝึกพูดประจำวัน (EN101 / ENL111) · ไม่มีถูกผิด</span>
+        <span className="eyebrow">คำถามฝึกพูดวันนี้ · ไม่มีถูกผิด</span>
         {done && <span className="done-tag"><Icon name="check" />พูดแล้ววันนี้</span>}
       </div>
       <div className="daily-q-cast">

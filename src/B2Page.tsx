@@ -6,7 +6,7 @@ import { Pip } from './characters';
 import { studyDays, streaks } from './Portfolio';
 import { Quiz } from './Quiz';
 import { SheetLink } from './Episode';
-import { Back, Card, burst, celebrate, go, launch, rich } from './ui';
+import { Back, Card, Icon, burst, celebrate, go, launch, rich } from './ui';
 import { CountUp } from './motion';
 import { thaiDate, todayISO } from './dates';
 
@@ -37,9 +37,9 @@ export function B2Page() {
     <div className="b2">
       <section className="b2-hero">
         <div className="b2-hero-txt">
-          <p className="eyebrow">หลักสูตรเข้มข้น · B2 ก่อนเปิดภาค 1/1 (7 มิ.ย. 2570) · C1 ใน 1 ปี</p>
+          <p className="eyebrow">B2 ก่อนเปิดภาค 1/1 · C1 ใน 1 ปี</p>
           <h1 className="riso" data-text={'A2 → B2 → C1'}><span>A2 → B2 → C1</span></h1>
-          <p>สัปดาห์ละ 5 คลิปแบบเข้มข้น สอนเป็นภาษาอังกฤษโดยผู้ชายอเมริกันพร้อมซับไทย มี Marco รูปปั้นหินอ่อนเป็นโฮสต์ ภาพศิลปะทุกฉาก ครบทั้งแกรมมาร์ ออกเสียง ภาษาวัยรุ่น TOEIC และ IELTS ทุกคลิปมีข้อสอบในคลิป แบบฝึก 10–12 ข้อพร้อมเฉลย และชีท A4</p>
+          <p>{episodes.length} ตอน สอนเป็นภาษาอังกฤษพร้อมซับไทย ทุกตอนมีแบบฝึกพร้อมเฉลยและชีทสรุป A4 · ข้อสอบจำลอง {mocks.length} ชุด</p>
         </div>
         <div className="b2-meter" style={{ '--p': pct } as CSSProperties}>
           <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" /><circle className="fill" cx="60" cy="60" r="50" pathLength={100} /></svg>
@@ -55,13 +55,13 @@ export function B2Page() {
       </div>
 
       <Card className="b2-now" onClick={(e) => { const n = firstOpen && firstOpen.week < now ? firstOpen : thisWeek; launch(n.to, e, { label: `W${n.week}` }); }}>
-        <div className="b2-now-pip"><img src={asset('art/marco-wow.png')} alt="Marco" width={96} /></div>
+        <div className="b2-now-pip"><img src={asset('art/marco-wow.png')} alt="" width={96} /></div>
         <div>
           <p className="eyebrow">สัปดาห์ที่ {now} · เริ่ม {thaiDate(weekStart(start, now))}</p>
           {firstOpen && firstOpen.week < now
             ? <><h2>ตามให้ทัน: {firstOpen.title}</h2><p className="muted">มีตอนก่อนหน้าที่ยังไม่ได้ดู ทำตอนนี้ก่อนนะ</p></>
             : <><h2>{thisWeek.title}</h2><p className="muted">ดูวิดีโอ ทำแบบฝึก แล้วเก็บชีทสรุปไว้ทบทวน</p></>}
-          <span className="button primary">▶ ไปเรียนตอนนี้</span>
+          <span className="button primary">ไปเรียนตอนนี้</span>
         </div>
       </Card>
 
@@ -97,7 +97,7 @@ export function B2Page() {
                   <b>{w === now ? 'สัปดาห์นี้' : `สัปดาห์ที่ ${w}`}{w < now && !all && <em> · ยังค้าง</em>}</b>
                   <span className="wk-dots" aria-label={`เสร็จ ${d} จาก ${ns.length}`}>{ns.map((n) => <i key={n.id} className={`t-${n.track} ${done[n.id] ? 'on' : ''}`} />)}</span>
                 </span>
-                <span className="wk-count" aria-hidden="true">{all ? '🏆' : `${d}/${ns.length}`}</span>
+                <span className="wk-count" aria-hidden="true">{all ? <Icon name="trophy" size={24} /> : `${d}/${ns.length}`}</span>
               </button>
               {isOpen && (
                 <ol className="wk-list">
@@ -106,7 +106,7 @@ export function B2Page() {
                       <button onClick={(e) => launch(n.to, e, { color: getComputedStyle(e.currentTarget).getPropertyValue('--tk').trim() || undefined, label: `W${n.week}` })}>
                         <span className="wk">{n.week}.{i + 1}</span>
                         <span className="nm">{n.title}</span>
-                        <span className="tg">{n.track === 'mock' ? 'ข้อสอบจำลอง' : `${TRACKS[n.track].th} · ${n.level}`}{done[n.id] && ` · ${done[n.id].best}%`}</span>
+                        <span className="tg">{n.id === nextId && <b className="now-tag">ถึงคิวแล้ว · </b>}{n.track === 'mock' ? 'ข้อสอบจำลอง' : `${TRACKS[n.track].th} · ${n.level}`}{done[n.id] && ` · ${done[n.id].best}%`}</span>
                       </button>
                     </li>))}
                 </ol>)}
@@ -133,11 +133,10 @@ function StreakCard() {
   const today = p.days[todayISO()]?.min ?? 0;
   return (
     <Card className="streak-card" onClick={() => go('/portfolio')}>
-      <div className="flame" aria-hidden="true">🔥<b>{current}</b></div>
+      <p className="streak-n"><b>{current}</b><small>วันติดกัน</small></p>
       <div>
-        <p className="eyebrow">สะสมสำหรับยื่นทุน Global Explorer</p>
-        <h3>เรียนมาแล้ว {days.length} วัน · ต่อเนื่อง {current} วัน (สูงสุด {best})</h3>
-        <p className="muted small">วันนี้ {today} นาที · รวม {Math.floor(min / 60)} ชม. {min % 60} นาที · กดดูพอร์ตโฟลิโอและบันทึกเป็น PDF →</p>
+        <h3>พอร์ตโฟลิโอสำหรับยื่นทุน Global Explorer</h3>
+        <p className="muted small">เรียนแล้ว {days.length} วัน · ติดกันสูงสุด {best} วัน · รวม {Math.floor(min / 60)} ชม. {min % 60} นาที (วันนี้ {today} นาที)</p>
       </div>
     </Card>
   );
@@ -155,8 +154,7 @@ function ReviewCard() {
   if (done) return <Card className="review-card"><h3>ทวนเสร็จแล้ว {done[0]}/{done[1]}</h3><p className="muted small">ข้อที่ตอบถูกจะเว้นระยะยาวขึ้น ข้อที่ผิดจะกลับมาพรุ่งนี้</p></Card>;
   return (
     <Card className="review-card">
-      <p className="eyebrow">ทวนความจำวันนี้</p>
-      <h3>มี {due.length} ข้อจากคลิปที่ดูไปแล้ว</h3>
+      <h3>ทวนความจำ {due.length} ข้อจากคลิปที่ดูแล้ว</h3>
       <p className="muted small">การดึงความจำออกมาตอนใกล้ลืม ทำให้จำได้นานกว่าการดูซ้ำ ใช้เวลาราว {Math.ceil(due.length / 3)} นาที</p>
       {open ? <Quiz items={due.map(([, v]) => allB2.get(v.qid)!)} srsKeys={due.map(([k]) => k)} title="ทวนความจำ" onDone={(ok, n) => setDone([ok, n])} />
         : <button className="primary" onClick={() => setOpen(true)}>เริ่มทวน →</button>}
@@ -187,8 +185,8 @@ function ListenBox({ lines }: { lines: [string, string][] }) {
       <div className={`wave ${state === 'play' ? 'on' : ''}`} aria-hidden="true">{Array.from({ length: 24 }, (_, k) => <i key={k} style={{ '--k': k } as CSSProperties} />)}</div>
       <div className="row">
         {state === 'play'
-          ? <button onClick={() => { run.current++; stopAll(); setState('done'); }}>⏹ หยุด ({i + 1}/{lines.length})</button>
-          : <button className="primary" onClick={play}>{plays ? '↻ ฟังอีกรอบ' : '▶ เริ่มฟัง'}</button>}
+          ? <button onClick={() => { run.current++; stopAll(); setState('done'); }}><Icon name="stop" />หยุด ({i + 1}/{lines.length})</button>
+          : <button className="primary" onClick={play}>{plays ? <><Icon name="replay" />ฟังอีกรอบ</> : <><Icon name="play" />เริ่มฟัง</>}</button>}
         <span className="muted small">{plays === 0 ? 'สอบจริงฟังได้รอบเดียว ลองอ่านคำถามก่อนกดฟัง' : `ฟังไปแล้ว ${plays} รอบ`}</span>
         {plays > 0 && <button className="link" onClick={() => setScript(!script)}>{script ? 'ซ่อนบทพูด' : 'ดูบทพูด'}</button>}
       </div>
@@ -270,7 +268,7 @@ function MockSection({ m, i, clock, onDone }: { m: Mock; i: number; clock: strin
   const items = useMemo(() => s.qs.map((q, k) => asMCQ(q, `${m.id}-${i}-${k}`, `${m.title_th}: ${s.title}`)), [m, i]);
   return (
     <Card className="mock-sec">
-      <div className="quiz-top"><span>ส่วนที่ {i + 1}/{m.sections.length}</span><span className="clock">⏱ {clock}</span></div>
+      <div className="quiz-top"><span>ส่วนที่ {i + 1}/{m.sections.length}</span><span className="clock"><Icon name="timer" size={16} />{clock}</span></div>
       <h2>{s.title}</h2>
       <p className="muted">{s.how_th}</p>
       {s.audio && <ListenBox lines={s.audio} />}
@@ -298,9 +296,8 @@ export function B2Teaser() {
     <Card className={`b2-teaser t-${ep.track}`} onClick={() => go(start ? `/ep/${ep.id}` : '/b2')}>
       <div className="b2-teaser-art" aria-hidden="true"><span>A2</span><i /><span>B2</span></div>
       <div>
-        <p className="eyebrow">{start ? `A2→B2 · สัปดาห์ที่ ${w}` : 'ใหม่ · หลักสูตร A2→B2 ใน 1 ปี'}</p>
-        <h3>{start ? ep.title_th : 'วิดีโอสอนแกรมมาร์ พูดคุย TOEIC IELTS 52 ตอน'}</h3>
-        <p className="muted small">{start ? `${TRACKS[ep.track].th} · ${ep.level} · มีชีท A4` : 'มีเสียงพากย์ แบบฝึกพร้อมเฉลย และชีทสรุปดาวน์โหลดได้'}</p>
+        <h3>{start ? ep.title_th : `คอร์ส A2→B2 · ${episodes.length} ตอน`}</h3>
+        <p className="muted small">{start ? `สัปดาห์ที่ ${w} · ${TRACKS[ep.track].th} · ${ep.level}` : 'แกรมมาร์ พูดคุย TOEIC IELTS · ทุกตอนมีแบบฝึกและชีท A4'}</p>
       </div>
     </Card>
   );

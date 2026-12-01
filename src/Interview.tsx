@@ -86,7 +86,7 @@ export function InterviewRoom() {
   if (stage === 'lobby') return (
     <div>
       <Back to="/speak" />
-      <h2>วงคุยในคลาสจำลอง</h2>
+      <h1 className="page-title">วงคุยในคลาสจำลอง</h1>
       <div className="panel-row stagger">{WHO.map((w) => <div key={w} className="judge"><Interviewer id={w} /><b>{INTERVIEWERS[w].name}</b><div className="small muted">{INTERVIEWERS[w].role}</div></div>)}</div>
       <Card>
         <p>ซ้อมพูดแบบคลาส EN101 / ENL111 ประมาณ 5–8 นาที อาจารย์และเพื่อนจะถามต่อจากคำตอบของเรา กด “ตอบ” เมื่อพร้อม และกด “ตอบจบแล้ว” เมื่อพูดจบ ผลตอบกลับจะสรุปให้ตอนท้ายทีเดียว ไม่ขัดจังหวะ</p>
@@ -99,7 +99,7 @@ export function InterviewRoom() {
   const t = turns[cur];
   if (stage === 'end') return (
     <div>
-      <h2>จบวงคุยแล้ว</h2>
+      <h1 className="page-title">จบวงคุยแล้ว</h1>
       <p>ตอบไป {turns.filter((x) => x.a).length} คำถาม เก่งมากที่อยู่จนจบ คลาสจริงก็จะรู้สึกแบบนี้แหละ</p>
       {turns.map((x, i) => (
         <Card key={i}>

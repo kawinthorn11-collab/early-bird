@@ -38,8 +38,8 @@ export function Builder() {
   return (
     <div>
       <Back to="/speak" />
-      <h2>สร้างคำตอบของฉันเอง</h2>
-      <p className="muted">เขียน <b>เรื่องจริง</b> ของเราเป็นภาษาไทย แอปจะช่วยเรียบเรียงเป็นอังกฤษง่าย ๆ ที่พูดได้จริง โดยไม่แต่งเรื่องเพิ่ม อาจารย์หรือเพื่อนถามต่อเมื่อไหร่ เราจะตอบได้เพราะมันคือเรื่องของเราเอง</p>
+      <h1 className="page-title">สร้างคำตอบของฉันเอง</h1>
+      <p className="muted">เขียน <b>เรื่องจริง</b> ของเราเป็นภาษาไทย แล้วเรียบเรียงเป็นอังกฤษง่าย ๆ ที่พูดได้จริง โดยไม่แต่งเรื่องเพิ่ม พอโดนถามต่อ เราก็ตอบได้เพราะเป็นเรื่องของเราเอง</p>
       <label className="field">คำถาม <select value={qid} onChange={(e) => pick(e.target.value)}>
         {interview.categories.map((c) => <optgroup key={c.id} label={c.name_th}>{interview.questions.filter((x) => x.cat === c.id).map((x) => <option key={x.id} value={x.id}>{p.myAnswers[x.id] ? '✓ ' : ''}{x.q}</option>)}</optgroup>)}
       </select></label>

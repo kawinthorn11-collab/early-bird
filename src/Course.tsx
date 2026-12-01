@@ -151,7 +151,7 @@ function Unit({ code, u }: { code: string; u: CourseUnit }) {
       <Back to={`/course/${code}`} />
       <header className="unit-head">
         <p className="eyebrow">{code} · หน่วย {units.indexOf(u) + 1}/{units.length} · ประมาณ {u.minutes} นาที</p>
-        <h2>{u.title_th}</h2>
+        <h1 className="ep-h1">{u.title_th}</h1>
         <p className="muted">{u.title_en}</p>
         {done && <p className="done-banner"><Check size={18} /> ทำเสร็จแล้วเมื่อ {thaiDate(done.done)} ทำซ้ำเพื่อทบทวนได้</p>}
         <p className="covers small muted">จากคำอธิบายรายวิชา: “{u.covers}”</p>
