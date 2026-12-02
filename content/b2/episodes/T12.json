@@ -1,0 +1,420 @@
+{
+ "id": "T12",
+ "week": 21,
+ "level": "B2",
+ "track": "talk",
+ "title_th": "อีเมลทางการ: ร้องเรียนและขอให้ดำเนินการ แบบหนักแน่นแต่สุภาพ",
+ "title_en": "Formal emails: complaints and requests",
+ "goal_th": "เขียนอีเมลร้องเรียนตามโครง หัวเรื่องชัด จุดประสงค์ ข้อเท็จจริง ผลกระทบ สิ่งที่ต้องการ และกำหนดเวลา ใช้น้ำเสียงหนักแน่นแต่สุภาพโดยเล่าข้อเท็จจริงแทนการกล่าวโทษ ใช้สำนวนขอแบบทางการ และเขียนอีเมลติดตามเมื่อยังไม่ได้รับคำตอบ",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "I am writing to complain about…",
+   "sub": "Firm, polite, and hard to ignore",
+   "say": [
+    "Week twenty-one. Week ten gave you a basic work email. Today: emails that fix problems.",
+    "Complaints that get results, formal requests, and follow-ups."
+   ],
+   "th": [
+    "สัปดาห์ที่ยี่สิบเอ็ด สัปดาห์ที่สิบเราได้โครงอีเมลงานแบบพื้นฐานไปแล้ว วันนี้คืออีเมลที่แก้ปัญหาได้จริง",
+    "อีเมลร้องเรียนที่ได้ผล การขอแบบทางการ และอีเมลติดตาม"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "A complaint email in six parts",
+   "rows": [
+    [
+     "subject",
+     "Order 4471: damaged item, refund requested"
+    ],
+    [
+     "purpose",
+     "I am writing to complain about … / regarding …"
+    ],
+    [
+     "facts",
+     "On 3 May I ordered … However, it arrived …"
+    ],
+    [
+     "impact",
+     "As a result, I was unable to …"
+    ],
+    [
+     "action",
+     "I would therefore like a full refund / a replacement."
+    ],
+    [
+     "deadline + close",
+     "I would appreciate a reply by Friday. I look forward to hearing from you."
+    ]
+   ],
+   "say": [
+    "Six parts. A subject line with the order number and what you want. Then: I am writing to complain about.",
+    "Facts with dates, the impact, the action you want, and a deadline."
+   ],
+   "th": [
+    "หกส่วน หัวเรื่องที่มีเลขออร์เดอร์และสิ่งที่ต้องการ แล้วตามด้วย I am writing to complain about",
+    "ข้อเท็จจริงพร้อมวันที่ ผลกระทบ สิ่งที่ต้องการให้ทำ และกำหนดเวลา"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Angry vs firm",
+   "a": {
+    "title": "Angry (gets ignored)",
+    "items": [
+     "Your company is useless!!!",
+     "You broke my headphones.",
+     "Fix this NOW or else."
+    ]
+   },
+   "b": {
+    "title": "Firm and polite (gets answered)",
+    "items": [
+     "I am **disappointed** with the service I received.",
+     "The headphones **arrived damaged**.",
+     "I would **expect** a replacement **within seven days**."
+    ]
+   },
+   "say": [
+    "Anger gets ignored. Describe facts, not people: not you broke it, but it arrived damaged.",
+    "Firm means specific: I would expect a replacement within seven days."
+   ],
+   "th": [
+    "ความโกรธมักถูกเมิน ให้เล่าข้อเท็จจริง ไม่ใช่ตำหนิคน ไม่ใช่ you broke it แต่เป็น it arrived damaged",
+    "หนักแน่นแปลว่าเจาะจง I would expect a replacement within seven days"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "A model complaint",
+   "v": "will",
+   "items": [
+    [
+     "Dear Sir or Madam,",
+     "ไม่รู้ชื่อผู้รับ"
+    ],
+    [
+     "I am writing to **complain about** a pair of headphones that I ordered from your website last week.",
+     "จุดประสงค์ในบรรทัดแรก"
+    ],
+    [
+     "When the parcel **arrived**, the left speaker did not work, and the box had clearly been opened.",
+     "ข้อเท็จจริง ไม่ตำหนิคน"
+    ],
+    [
+     "**I would therefore be grateful if you could** send a replacement or issue a full refund.",
+     "สิ่งที่ต้องการ"
+    ],
+    [
+     "**I have attached** a photo of the damage, and I look forward to your reply by the end of the week.",
+     "หลักฐาน + กำหนดเวลา"
+    ],
+    [
+     "Yours faithfully,",
+     "ปิดท้ายคู่กับ Dear Sir or Madam"
+    ]
+   ],
+   "say": [
+    "A model complaint: no anger, just facts and a clear request. Repeat each line."
+   ],
+   "th": [
+    "อีเมลร้องเรียนตัวอย่าง ไม่มีความโกรธ มีแค่ข้อเท็จจริงและคำขอที่ชัดเจน พูดตามทีละบรรทัด"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Formal request language",
+   "rows": [
+    [
+     "strong and polite",
+     "I would be grateful if you could …"
+    ],
+    [
+     "softer",
+     "I was wondering whether it would be possible to …"
+    ],
+    [
+     "with a reason",
+     "Could you please … , as …"
+    ],
+    [
+     "attachments",
+     "Please find attached … · I have attached …"
+    ],
+    [
+     "avoid",
+     "Please kindly … · Please revert · I want you to …"
+    ]
+   ],
+   "say": [
+    "To ask: I would be grateful if you could. Softer: I was wondering whether it would be possible to.",
+    "For files: please find attached. And skip please kindly."
+   ],
+   "th": [
+    "เวลาขอใช้ I would be grateful if you could ถ้าอยากนุ่มลง ใช้ I was wondering whether it would be possible to",
+    "บอกไฟล์แนบด้วย please find attached และไม่ต้องใช้ please kindly"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "No reply? Follow up",
+   "rows": [
+    [
+     "follow up",
+     "I am writing to follow up on my email of 3 May,"
+    ],
+    [
+     "no reply yet",
+     "… to which I have not yet received a reply."
+    ],
+    [
+     "restate",
+     "As I explained, … I would still like …"
+    ],
+    [
+     "next step",
+     "If this is not resolved by 20 May, I will have to take the matter further."
+    ]
+   ],
+   "say": [
+    "No reply? I am writing to follow up on my email of the third of May, to which I have not yet received a reply.",
+    "Then name a next step: if this is not resolved by Friday, I will have to take the matter further."
+   ],
+   "th": [
+    "ยังไม่ตอบเหรอ เขียนว่า I am writing to follow up on my email of 3 May, to which I have not yet received a reply",
+    "แล้วบอกขั้นต่อไป if this is not resolved by Friday, I will have to take the matter further"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Traps",
+   "items": [
+    [
+     "I am writing to complain your delivery service.",
+     "I am writing to **complain about** your delivery service.",
+     "complain about + เรื่อง · complain to + คน/บริษัท"
+    ],
+    [
+     "I would like to request for a refund.",
+     "I would like to **request a refund**.",
+     "request (กริยา) ไม่ต้องมี for"
+    ],
+    [
+     "I look forward to hear from you.",
+     "I look forward to **hearing** from you.",
+     "look forward to + V-ing"
+    ],
+    [
+     "Dear Sir or Madam, … Yours sincerely,",
+     "Dear Sir or Madam, … **Yours faithfully,**",
+     "ไม่รู้ชื่อ → faithfully (แบบอังกฤษ)"
+    ]
+   ],
+   "say": [
+    "Complain about the problem, to the company. Request has no for: request a refund.",
+    "Look forward to takes an I. N. G. verb: hearing. Dear Sir or Madam pairs with yours faithfully."
+   ],
+   "th": [
+    "complain about + ปัญหา complain to + บริษัท และ request ไม่มี for ใช้ request a refund",
+    "look forward to ตามด้วย V-ing เป็น hearing และ Dear Sir or Madam คู่กับ yours faithfully"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "TOEIC Part 6: choose the sentence",
+   "q": "Email: \"The printer I bought on 2 June stopped working after two days. ___ I have attached a copy of my receipt.\" Which sentence best fills the gap?",
+   "o": [
+    "Your products are always terrible, and I hate them.",
+    "I would therefore be grateful if you could arrange a repair or a replacement.",
+    "Thank you for your fast and excellent service.",
+    "I am writing to ask whether your shop will be open during the coming public holiday."
+   ],
+   "a": 1,
+   "why": "ช่องนี้อยู่หลังข้อเท็จจริงและก่อนไฟล์แนบ → ต้องเป็นสิ่งที่ต้องการให้ทำ · ข้อแรกโกรธและไม่ได้ขออะไร · ข้อสามขัดกับปัญหา · ข้อสี่เปลี่ยนเรื่อง",
+   "say": [
+    "Option one is angry and asks for nothing. Option three praises the service. Option four changes the topic.",
+    "After the facts comes the action: I would therefore be grateful if you could arrange a repair."
+   ],
+   "th": [
+    "ตัวเลือกแรกโกรธและไม่ได้ขออะไร ตัวเลือกที่สามชมบริการ ตัวเลือกที่สี่เปลี่ยนเรื่อง",
+    "หลังข้อเท็จจริงต้องตามด้วยสิ่งที่ต้องการ I would therefore be grateful if you could arrange a repair"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Before you hit send: the **subject line** says what you want · the **first line** says why you are writing · the **facts** have dates and numbers · **one clear action** + **a deadline** · no capitals, no exclamation marks, no blame. Then read it as the receiver: would you want to help?",
+   "say": [
+    "Before you send: does the subject say what you want? Is there one clear action and a deadline?",
+    "Delete capitals and blame, then read it as the receiver: would you want to help?"
+   ],
+   "th": [
+    "ก่อนส่ง หัวเรื่องบอกสิ่งที่ต้องการไหม มีสิ่งที่ขอชัดเจนหนึ่งข้อและกำหนดเวลาไหม",
+    "ลบตัวพิมพ์ใหญ่ทั้งคำและการกล่าวโทษ แล้วอ่านแบบผู้รับ เราอยากช่วยคนนี้ไหม"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "\"I am writing to complain ___ the noise from the building site.\"",
+   "o": [
+    "for",
+    "about",
+    "on",
+    "regarding to"
+   ],
+   "a": 1,
+   "why": "complain about + เรื่องที่ร้องเรียน · regarding ไม่มี to"
+  },
+  {
+   "q": "Which subject line is best for a complaint email?",
+   "o": [
+    "Order 2290: wrong size delivered, exchange requested",
+    "Problem!!!",
+    "A quick question about something that happened with my recent order",
+    "Hello"
+   ],
+   "a": 0,
+   "why": "หัวเรื่องที่ดีมีเลขอ้างอิง ปัญหา และสิ่งที่ต้องการ ผู้รับรู้เรื่องทันทีโดยไม่ต้องเปิดอ่าน"
+  },
+  {
+   "q": "Which sentence states the facts without blaming anyone?",
+   "o": [
+    "You sent me the wrong book.",
+    "Your staff obviously don't care.",
+    "The book that arrived was not the one I ordered.",
+    "Your warehouse team clearly never checks anything before sending it."
+   ],
+   "a": 2,
+   "why": "เล่าสิ่งที่เกิดขึ้น (the book that arrived) แทนการชี้นิ้วว่าใครผิด"
+  },
+  {
+   "q": "\"I would be grateful if you ___ send me a replacement.\"",
+   "o": [
+    "can",
+    "will",
+    "could",
+    "would be"
+   ],
+   "a": 2,
+   "why": "I would be grateful if you could… = สำนวนขอแบบทางการ"
+  },
+  {
+   "q": "\"I would like to ___ a refund.\"",
+   "o": [
+    "request for",
+    "request",
+    "ask",
+    "demand to"
+   ],
+   "a": 1,
+   "why": "request เป็นกริยาที่ตามด้วยกรรมเลย ไม่มี for · ask ต้องเป็น ask for"
+  },
+  {
+   "q": "\"I look forward to ___ from you.\"",
+   "o": [
+    "hear",
+    "heard",
+    "be hearing",
+    "hearing"
+   ],
+   "a": 3,
+   "why": "look forward to (to เป็นบุพบท) + V-ing"
+  },
+  {
+   "q": "\"Please find ___ a copy of my receipt.\"",
+   "o": [
+    "attached",
+    "attaching",
+    "attach",
+    "to attach"
+   ],
+   "a": 0,
+   "why": "Please find attached… = กรุณาดูไฟล์แนบ"
+  },
+  {
+   "q": "The email begins \"Dear Sir or Madam\". The best closing in British style is:",
+   "o": [
+    "Yours sincerely,",
+    "With warmest wishes,",
+    "Yours faithfully,",
+    "Cheers,"
+   ],
+   "a": 2,
+   "why": "ไม่รู้ชื่อผู้รับ → Yours faithfully · รู้ชื่อ → Yours sincerely"
+  },
+  {
+   "q": "\"I am writing to follow ___ on my email of 3 May.\"",
+   "o": [
+    "back",
+    "up",
+    "after",
+    "on"
+   ],
+   "a": 1,
+   "why": "follow up on = ติดตามเรื่อง"
+  },
+  {
+   "q": "\"…, to ___ I have not yet received a reply.\"",
+   "o": [
+    "that",
+    "what",
+    "whose",
+    "which"
+   ],
+   "a": 3,
+   "why": "reply to + my email → to which (หลังบุพบทใช้ which ไม่ใช่ that)"
+  },
+  {
+   "q": "Which line names a next step without sounding rude?",
+   "o": [
+    "Do this or you will be sorry.",
+    "I am never buying anything from you again!",
+    "I will tell every person I know never to shop with your awful company again.",
+    "If this is not resolved by 20 May, I will have to take the matter further."
+   ],
+   "a": 3,
+   "why": "บอกกำหนดเวลาและขั้นต่อไปอย่างสงบ ไม่ขู่ ไม่ประชด"
+  },
+  {
+   "q": "An email says: \"I was wondering whether it would be possible to extend the deadline.\" This sounds:",
+   "o": [
+    "polite and soft",
+    "rude and demanding",
+    "too casual for a lecturer",
+    "like a complaint"
+   ],
+   "a": 0,
+   "why": "I was wondering whether it would be possible to… = ขอแบบนุ่มนวลและสุภาพมาก"
+  }
+ ],
+ "notes": [
+  {
+   "h": "โครงอีเมลร้องเรียน",
+   "items": [
+    "Subject: เลขอ้างอิง + ปัญหา + สิ่งที่ต้องการ",
+    "I am writing to complain about / regarding …",
+    "On (วันที่), I … However, … · As a result, …",
+    "I would therefore like … · I would appreciate a reply by …"
+   ]
+  },
+  {
+   "h": "สำนวนขอแบบทางการ",
+   "items": [
+    "I would be grateful if you could … · I would appreciate it if you could …",
+    "I was wondering whether it would be possible to …",
+    "Please find attached … · I have attached …",
+    "ไม่ต้องใช้: Please kindly · Please revert · I want you to"
+   ]
+  },
+  {
+   "h": "ขึ้นต้น ลงท้าย และติดตาม",
+   "items": [
+    "Dear Sir or Madam → Yours faithfully (UK) / Sincerely (US)",
+    "Dear Ms Tan / Dear Dr Lee → Yours sincerely / Best regards",
+    "I am writing to follow up on my email of …, to which I have not yet received a reply."
+   ]
+  }
+ ]
+}

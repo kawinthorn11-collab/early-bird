@@ -1,0 +1,403 @@
+{
+ "id": "G29",
+ "week": 20,
+ "level": "B2",
+ "track": "grammar",
+ "title_th": "Past modals ขั้นสูง: เดาเรื่องในอดีต ติ เสียดาย และ needn't have กับ didn't need to",
+ "title_en": "Past modals and deduction: must have, can't have, should have, needn't have",
+ "goal_th": "ไล่ระดับความมั่นใจเรื่องในอดีตได้ห้าขั้น (must have, may well have, might have, might not have, can't have) ใช้รูป continuous และ passive (must have been doing / can't have been sent) ใช้ should have และ could have บอกความเสียดายหรือการติ และแยก needn't have + V3 (ทำไปแล้วแต่ไม่จำเป็น) ออกจาก didn't need to + V1",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "It can't have been sent",
+   "sub": "Past modals at B2: guess, criticise, regret",
+   "say": [
+    "Week twenty. Week ten gave you must have and can't have. Today we go further.",
+    "A five-step scale, continuous and passive guesses, should have, and needn't have versus didn't need to."
+   ],
+   "th": [
+    "สัปดาห์ที่ยี่สิบ สัปดาห์ที่สิบเราได้ must have กับ can't have ไปแล้ว วันนี้ไปไกลกว่านั้น",
+    "สเกลความมั่นใจห้าขั้น การเดาแบบ continuous และ passive, should have และ needn't have เทียบกับ didn't need to"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Five steps of certainty (past)",
+   "rows": [
+    [
+     "almost sure: yes",
+     "must have + V3"
+    ],
+    [
+     "probably",
+     "may well have + V3"
+    ],
+    [
+     "perhaps",
+     "might / may / could have + V3"
+    ],
+    [
+     "perhaps not",
+     "might not / may not have + V3"
+    ],
+    [
+     "almost sure: no",
+     "can't / couldn't have + V3"
+    ]
+   ],
+   "say": [
+    "Three steps aren't enough now. May well have means probably: she may well have missed the bus.",
+    "Might not have means perhaps not. Can't have means you're almost sure it didn't happen."
+   ],
+   "th": [
+    "สามขั้นไม่พอแล้ว may well have แปลว่าน่าจะ เช่น she may well have missed the bus",
+    "might not have แปลว่าอาจจะไม่ ส่วน can't have แปลว่าเกือบแน่ใจว่าไม่ได้เกิดขึ้น"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Upgrade: continuous and passive",
+   "rows": [
+    [
+     "in progress",
+     "must have been + V-ing → He must have been driving."
+    ],
+    [
+     "done to it",
+     "must have been + V3 → The file must have been deleted."
+    ],
+    [
+     "done to it, no",
+     "can't have been + V3 → It can't have been sent yet."
+    ],
+    [
+     "done to it, maybe",
+     "might have been + V3 → It might have been lost."
+    ]
+   ],
+   "say": [
+    "Action in progress? Add been plus I. N. G. He didn't answer, so he must have been driving.",
+    "Something done to it? Add been plus verb three: the email can't have been sent yet."
+   ],
+   "th": [
+    "กำลังทำอยู่ตอนนั้นเหรอ เติม been + -ing เขาไม่รับสาย เขาคงกำลังขับรถอยู่",
+    "มีอะไรถูกกระทำเหรอ เติม been + V3 อีเมลยังไม่น่าจะถูกส่ง"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "The streets are dry. It **can't have rained** much last night.",
+     "ถนนแห้ง → ฝนไม่น่าตกมาก"
+    ],
+    [
+     "She's not here yet. She **may well have missed** the bus.",
+     "may well have = น่าจะ (ค่อนข้างมั่นใจ)"
+    ],
+    [
+     "My laptop is warm. Someone **must have been using** it.",
+     "continuous: มีคนกำลังใช้อยู่ก่อนหน้านี้"
+    ],
+    [
+     "There's no tracking number. The parcel **might not have been sent** yet.",
+     "passive + อาจจะยังไม่"
+    ]
+   ],
+   "say": [
+    "Four guesses. Each one starts with the evidence, then the modal. Listen, then repeat."
+   ],
+   "th": [
+    "สี่ประโยคคาดเดา แต่ละประโยคเริ่มจากหลักฐาน แล้วตามด้วย modal ฟังแล้วพูดตาม"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "should have vs could have",
+   "a": {
+    "title": "should have + V3",
+    "items": [
+     "I **should have saved** my work. (I didn't)",
+     "You **shouldn't have paid** in cash. (you did)",
+     "The bus **should have arrived** by now. (expected)"
+    ]
+   },
+   "b": {
+    "title": "could have + V3",
+    "items": [
+     "We **could have taken** a taxi. (we didn't)",
+     "You **could have warned** me! (criticism)",
+     "It **could have been** worse. (relief)"
+    ]
+   },
+   "say": [
+    "Should have: the right thing didn't happen. I should have saved my work. Or expected: the bus should have arrived by now.",
+    "Could have: possible, but nobody did it. We could have taken a taxi."
+   ],
+   "th": [
+    "should have คือสิ่งที่ควรทำไม่ได้เกิดขึ้น I should have saved my work หรือแปลว่าคาดว่าน่าจะเกิดแล้ว the bus should have arrived by now",
+    "could have คือเป็นไปได้ แต่ไม่มีใครทำ we could have taken a taxi"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "needn't have vs didn't need to",
+   "a": {
+    "title": "needn't have + V3",
+    "items": [
+     "I **needn't have cooked**. They'd already eaten.",
+     "= I cooked, and it was a waste",
+     "The action **happened**"
+    ]
+   },
+   "b": {
+    "title": "didn't need to + V1",
+    "items": [
+     "I **didn't need to cook**. They'd already eaten.",
+     "= it wasn't necessary (so usually I didn't)",
+     "The action **may not have happened**"
+    ]
+   },
+   "say": [
+    "Needn't have plus verb three means you did it, but it was a waste: I needn't have cooked.",
+    "Didn't need to only says it wasn't necessary. Usually, you didn't do it."
+   ],
+   "th": [
+    "needn't have + V3 แปลว่าทำไปแล้ว แต่เสียแรงเปล่า I needn't have cooked",
+    "didn't need to บอกแค่ว่าไม่จำเป็น ส่วนใหญ่แปลว่าไม่ได้ทำ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Traps",
+   "items": [
+    [
+     "He must have forget his keys.",
+     "He **must have forgotten** his keys.",
+     "หลัง have ต้องเป็น V3 เสมอ"
+    ],
+    [
+     "You should had told me.",
+     "You **should have told** me.",
+     "ห้าม should had · modal + have + V3"
+    ],
+    [
+     "Maybe she was busy. She couldn't have come.",
+     "Maybe she was busy. She **might not have come**.",
+     "couldn't have = เป็นไปไม่ได้ ไม่ใช่ 'อาจจะไม่'"
+    ],
+    [
+     "I needn't have to bring cash.",
+     "I **needn't have brought** cash.",
+     "needn't have + V3 ไม่มี to"
+    ]
+   ],
+   "say": [
+    "Every past modal takes have plus verb three. Not must have forget, not should had.",
+    "And couldn't have means impossible. For maybe not, say might not have."
+   ],
+   "th": [
+    "past modal ทุกตัวตามด้วย have + V3 ไม่ใช่ must have forget และไม่ใช่ should had",
+    "และ couldn't have แปลว่าเป็นไปไม่ได้ ถ้าหมายถึงอาจจะไม่ ให้พูด might not have"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "TOEIC Part 5",
+   "q": "Mr. Ortiz printed copies of the agenda for everyone, but the meeting was moved online. He ___ them.",
+   "o": [
+    "didn't need print",
+    "needn't have printed",
+    "mustn't have printed",
+    "can't have printed"
+   ],
+   "a": 1,
+   "why": "เขาพิมพ์ไปแล้ว แต่ไม่จำเป็นเพราะประชุมออนไลน์ → needn't have printed · didn't need print ผิดไวยากรณ์ (ต้องมี to) · mustn't ใช้กับข้อห้าม · can't have = เป็นไปไม่ได้ ขัดกับที่เขาพิมพ์ไปแล้ว",
+   "say": [
+    "Didn't need print is broken grammar, and mustn't is for rules. Can't have means he didn't print them.",
+    "He printed them, and it was a waste of paper. He needn't have printed them."
+   ],
+   "th": [
+    "didn't need print ผิดไวยากรณ์ และ mustn't ใช้กับกฎ ส่วน can't have แปลว่าเขาไม่ได้พิมพ์",
+    "เขาพิมพ์ไปแล้ว และเปลืองกระดาษเปล่า ๆ จึงตอบ needn't have printed"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "IELTS Speaking Part 2: add **one regret** (I should have checked the time) and **one guess** (the shop must have closed early) to your story. Task 2: **may well have** sounds careful and academic (the new policy may well have reduced traffic).",
+   "say": [
+    "In a speaking story, add one regret and one guess. I should have checked the time. The shop must have closed early.",
+    "In essays, may well have sounds careful and academic."
+   ],
+   "th": [
+    "ในเรื่องเล่าตอนสอบพูด เพิ่มความเสียดายหนึ่งครั้ง และการเดาหนึ่งครั้ง I should have checked the time. The shop must have closed early.",
+    "ในเรียงความ may well have ฟังรอบคอบและเป็นวิชาการ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "The streets are completely dry. It ___ much last night.",
+   "o": [
+    "must have rained",
+    "can't have rained",
+    "should have rained",
+    "needn't have rained"
+   ],
+   "a": 1,
+   "why": "ถนนแห้งสนิท = หลักฐานว่าฝนไม่น่าตก → can't have rained (เกือบแน่ใจว่าไม่เกิด)"
+  },
+  {
+   "q": "Tom didn't pick up when I called at eight. He ___. He never answers on the road.",
+   "o": [
+    "must have been driving",
+    "must drive",
+    "should have driven",
+    "can't have driven"
+   ],
+   "a": 0,
+   "why": "ตอนนั้นกำลังทำอยู่ + มั่นใจ → must have been + V-ing"
+  },
+  {
+   "q": "My bike isn't where I locked it. It ___.",
+   "o": [
+    "must have stolen",
+    "might have been stealing",
+    "must have been stolen",
+    "must be stolen"
+   ],
+   "a": 2,
+   "why": "จักรยานถูกขโมย (passive) + มั่นใจ → must have been stolen · must have stolen แปลว่าจักรยานไปขโมยของเอง"
+  },
+  {
+   "q": "I ___ the tickets online. When we got there, the cinema was almost empty.",
+   "o": [
+    "needn't have booked",
+    "didn't need booking",
+    "mustn't have booked",
+    "needn't book"
+   ],
+   "a": 0,
+   "why": "จองไปแล้ว แต่ไม่จำเป็นเพราะโรงหนังว่าง → needn't have booked"
+  },
+  {
+   "q": "We ___ a taxi, but we decided to walk and got completely soaked.",
+   "o": [
+    "must have taken",
+    "can't have taken",
+    "needn't have taken",
+    "could have taken"
+   ],
+   "a": 3,
+   "why": "เป็นไปได้แต่ไม่ได้ทำ → could have taken"
+  },
+  {
+   "q": "You ___ me for help! I was free all weekend.",
+   "o": [
+    "must have asked",
+    "needn't have asked",
+    "should have asked",
+    "can't have asked"
+   ],
+   "a": 2,
+   "why": "ติว่าควรทำแต่ไม่ได้ทำ → should have asked"
+  },
+  {
+   "q": "Maybe she didn't get my message. = She ___ my message.",
+   "o": [
+    "couldn't have received",
+    "might not have received",
+    "shouldn't have received",
+    "can't have received"
+   ],
+   "a": 1,
+   "why": "อาจจะไม่ → might not have · couldn't have / can't have = เป็นไปไม่ได้ (มั่นใจเกินไป)"
+  },
+  {
+   "q": "The 9:15 train ___ by now. Is there a problem on the line?",
+   "o": [
+    "must arrive",
+    "could arrive",
+    "needn't have arrived",
+    "should have arrived"
+   ],
+   "a": 3,
+   "why": "คาดว่าน่าจะถึงแล้วแต่ยังไม่ถึง → should have arrived"
+  },
+  {
+   "q": "The meeting was cancelled, so I ___ go in. I stayed home instead.",
+   "o": [
+    "needn't have",
+    "didn't need to",
+    "mustn't",
+    "couldn't have"
+   ],
+   "a": 1,
+   "why": "ไม่จำเป็น และไม่ได้ไปจริง (อยู่บ้าน) + ตามด้วย go (V1) → didn't need to"
+  },
+  {
+   "q": "Which sentence is correct?",
+   "o": [
+    "She must have forget the code.",
+    "She must had forgotten the code.",
+    "She must have been forgotten the code.",
+    "She must have forgotten the code."
+   ],
+   "a": 3,
+   "why": "must + have + V3 (forgotten) · ห้าม had · been ทำให้กลายเป็น passive ซึ่งผิดความหมาย"
+  },
+  {
+   "q": "The report still says DRAFT at the top. It ___ by the manager yet.",
+   "o": [
+    "can't have approved",
+    "couldn't have been approving",
+    "can't have been approved",
+    "mustn't be approved"
+   ],
+   "a": 2,
+   "why": "รายงานถูกอนุมัติ (passive) + มั่นใจว่ายังไม่ → can't have been approved"
+  },
+  {
+   "q": "\"She may well have left already.\" This means:",
+   "o": [
+    "She has probably left.",
+    "She has definitely left.",
+    "She definitely hasn't left.",
+    "She left, and it was a mistake."
+   ],
+   "a": 0,
+   "why": "may well have = น่าจะ (ค่อนข้างมั่นใจ แต่ไม่ร้อยเปอร์เซ็นต์)"
+  }
+ ],
+ "notes": [
+  {
+   "h": "สเกลความมั่นใจ (อดีต)",
+   "items": [
+    "must have + V3 (เกือบแน่ใจว่าใช่)",
+    "may well have + V3 (น่าจะ)",
+    "might / may / could have + V3 (อาจจะ)",
+    "might not / may not have + V3 (อาจจะไม่)",
+    "can't / couldn't have + V3 (เกือบแน่ใจว่าไม่)"
+   ]
+  },
+  {
+   "h": "ติ เสียดาย และสิ่งที่ไม่จำเป็น",
+   "items": [
+    "should have + V3 = ควรทำแต่ไม่ได้ทำ / น่าจะเกิดแล้วแต่ยัง",
+    "shouldn't have + V3 = ไม่ควรทำแต่ทำไปแล้ว",
+    "could have + V3 = ทำได้แต่ไม่ได้ทำ / ติเบา ๆ",
+    "needn't have + V3 = ทำไปแล้วแต่ไม่จำเป็น · didn't need to + V1 = ไม่จำเป็น (มักไม่ได้ทำ)"
+   ]
+  },
+  {
+   "h": "รูปขั้นสูง",
+   "items": [
+    "must have been + V-ing (กำลังทำอยู่ตอนนั้น)",
+    "must have been + V3 (ถูกกระทำ)",
+    "เสียงพูดเร็ว: must've, should've, couldn't've"
+   ]
+  }
+ ]
+}

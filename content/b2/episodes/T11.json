@@ -1,0 +1,439 @@
+{
+ "id": "T11",
+ "week": 20,
+ "level": "B2",
+ "track": "talk",
+ "title_th": "ขอร้องและต่อรองในที่ทำงาน: ขอแบบนุ่ม ปฏิเสธอย่างมืออาชีพ และหาจุดกึ่งกลาง",
+ "title_en": "Requests and negotiating at work",
+ "goal_th": "ขอสิ่งที่ใหญ่ขึ้น (เวลา งบ ความช่วยเหลือ) ด้วย I was wondering if / Would it be possible to / Is there any chance ปฏิเสธโดยไม่ปิดประตูด้วย I'd love to, but… + What I can do is… ต่อรองแบบแลกเปลี่ยน (If you can…, I can…) และทวนข้อตกลงก่อนจบทุกครั้ง",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Would it be possible…?",
+   "sub": "Ask for more, say no nicely, meet in the middle",
+   "say": [
+    "Week twenty. Week three gave you could you and would you mind. At work, requests get bigger: more time, money or help.",
+    "Today: soft frames for big requests, polite refusals, and trading your way to a deal."
+   ],
+   "th": [
+    "สัปดาห์ที่ยี่สิบ สัปดาห์ที่สามเราได้ could you และ would you mind ไปแล้ว แต่ในที่ทำงาน คำขอจะใหญ่ขึ้น ขอเวลา ขอเงิน หรือขอความช่วยเหลือ",
+    "วันนี้ โครงประโยคนุ่ม ๆ สำหรับคำขอใหญ่ การปฏิเสธอย่างสุภาพ และการแลกเปลี่ยนจนได้ข้อตกลง"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Big requests, soft frames",
+   "rows": [
+    [
+     "softest",
+     "I was wondering if you could …"
+    ],
+    [
+     "possibility",
+     "Would it be possible to + V1 …?"
+    ],
+    [
+     "expecting a no",
+     "Is there any chance you could …?"
+    ],
+    [
+     "shrink it",
+     "just · a quick … · a couple of days"
+    ],
+    [
+     "give a reason",
+     "…, because the client moved the date."
+    ]
+   ],
+   "say": [
+    "For a big request, step back in time: I was wondering if you could. The past makes it softer, not past.",
+    "Is there any chance fits when you expect a no. Just, or a couple of days, makes it sound smaller."
+   ],
+   "th": [
+    "คำขอใหญ่ ให้ถอยกาล I was wondering if you could กาลอดีตทำให้นุ่มลง ไม่ได้หมายถึงอดีต",
+    "is there any chance ใช้เมื่อคิดว่าอาจโดนปฏิเสธ และ just หรือ a couple of days ทำให้คำขอฟังเล็กลง"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Saying no, keeping the door open",
+   "a": {
+    "title": "Too direct",
+    "items": [
+     "No, I can't.",
+     "That's impossible.",
+     "That's not my job."
+    ]
+   },
+   "b": {
+    "title": "Professional",
+    "items": [
+     "**I'd love to help, but** I'm tied up until Friday.",
+     "**I'm afraid that won't be possible** this week.",
+     "**What I can do is** check it on Monday morning."
+    ]
+   },
+   "say": [
+    "A flat no sounds rude in English too. Soften it: I'd love to help, but I'm tied up until Friday.",
+    "Then add an offer: what I can do is check it on Monday morning."
+   ],
+   "th": [
+    "การปฏิเสธห้วน ๆ ในภาษาอังกฤษก็ฟังหยาบ ทำให้นุ่มก่อน I'd love to help, but I'm tied up until Friday",
+    "แล้วเสนอทางเลือก what I can do is check it on Monday morning"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Negotiating moves",
+   "rows": [
+    [
+     "trade",
+     "If you can …, I can …"
+    ],
+    [
+     "explore",
+     "What if we …? · Would you be open to …?"
+    ],
+    [
+     "meet halfway",
+     "How about we split the difference?"
+    ],
+    [
+     "final offer",
+     "I'm afraid that's as far as I can go."
+    ],
+    [
+     "confirm",
+     "So, just to confirm, we've agreed that …"
+    ]
+   ],
+   "say": [
+    "Negotiating is trading: if you can send the photos by Tuesday, I can finish by Thursday.",
+    "Explore with what if, meet halfway with split the difference, and confirm the deal out loud."
+   ],
+   "th": [
+    "การต่อรองคือการแลกเปลี่ยน if you can send the photos by Tuesday, I can finish by Thursday",
+    "หาทางเลือกด้วย what if หาจุดกึ่งกลางด้วย split the difference และทวนข้อตกลงออกเสียง"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "Moving a deadline",
+   "cast": [
+    {
+     "name": "Mark",
+     "v": "brian"
+    },
+    {
+     "name": "Daniel",
+     "v": "eric"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Daniel, have you got a minute? The client wants the brochure design by Wednesday instead of Friday.",
+     "แดเนียล ว่างสักครู่ไหม ลูกค้าอยากได้งานออกแบบโบรชัวร์วันพุธแทนวันศุกร์"
+    ],
+    [
+     1,
+     "Wednesday? I'm afraid that would be very difficult. I'm still waiting for their photos.",
+     "วันพุธเหรอครับ คงยากมากครับ ผมยังรอรูปจากเขาอยู่เลย"
+    ],
+    [
+     0,
+     "I understand. Is there any chance you could have a first draft ready by then?",
+     "เข้าใจ พอจะมีทางทำร่างแรกให้เสร็จทันไหม"
+    ],
+    [
+     1,
+     "What I can do is send a draft with sample photos on Wednesday. If they can send the real photos by Tuesday, I can finish everything by Thursday.",
+     "ที่ผมทำได้คือส่งร่างพร้อมรูปตัวอย่างวันพุธ ถ้าเขาส่งรูปจริงภายในวันอังคาร ผมจะทำเสร็จทั้งหมดภายในวันพฤหัส"
+    ],
+    [
+     0,
+     "Thursday morning would work. Would you be open to a short call with their team, too?",
+     "เช้าวันพฤหัสได้เลย แล้วโอเคไหมถ้าจะคุยสั้น ๆ กับทีมเขาด้วย"
+    ],
+    [
+     1,
+     "Sure, if it's under half an hour. So, just to confirm: draft on Wednesday, photos by Tuesday, final version Thursday morning.",
+     "ได้ครับ ถ้าไม่เกินครึ่งชั่วโมง ขอทวนนะครับ ร่างวันพุธ รูปภายในวันอังคาร ฉบับสุดท้ายเช้าวันพฤหัส"
+    ],
+    [
+     0,
+     "Perfect. Thanks for being so flexible.",
+     "เยี่ยม ขอบคุณที่ยืดหยุ่นให้นะ"
+    ]
+   ],
+   "say": [
+    "A manager asks a designer to finish two days early. Listen for the soft no, the offer and the trade."
+   ],
+   "th": [
+    "ผู้จัดการขอให้นักออกแบบทำงานเสร็จเร็วขึ้นสองวัน ฟังการปฏิเสธแบบนุ่ม ข้อเสนอ และการแลกเปลี่ยน"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Lines for any work negotiation",
+   "v": "will",
+   "items": [
+    [
+     "**I was wondering if** I could leave an hour early on Friday.",
+     "ขอแบบนุ่มที่สุด"
+    ],
+    [
+     "**Would it be possible to** move our meeting to the afternoon?",
+     "ถามความเป็นไปได้"
+    ],
+    [
+     "**I understand your position**, but our budget is fixed this year.",
+     "ยอมรับมุมมองอีกฝ่ายก่อนแย้ง"
+    ],
+    [
+     "**Let me check** with my team and **let you know** by tomorrow.",
+     "ขอเวลาก่อนตอบตกลง"
+    ],
+    [
+     "**That sounds reasonable.** Let's go with that.",
+     "ตกลง"
+    ]
+   ],
+   "say": [
+    "Five lines you can use in any work negotiation. Repeat them in a calm, friendly voice."
+   ],
+   "th": [
+    "ห้าประโยคที่ใช้ได้ในการต่อรองงานทุกแบบ พูดตามด้วยน้ำเสียงสงบและเป็นมิตร"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Traps",
+   "items": [
+    [
+     "I want you to give me more time.",
+     "**Would it be possible to** have a bit more time?",
+     "I want you to… ฟังเหมือนสั่ง"
+    ],
+    [
+     "I was wondering if you can help me.",
+     "I was wondering if you **could** help me.",
+     "was wondering → could (ถอยกาลให้เข้ากัน)"
+    ],
+    [
+     "Would it be possible to extending the deadline?",
+     "Would it be possible to **extend** the deadline?",
+     "possible to + V1"
+    ],
+    [
+     "OK, bye! (no summary)",
+     "**So, just to confirm**, the report is due Thursday.",
+     "ทวนข้อตกลงก่อนจบทุกครั้ง"
+    ]
+   ],
+   "say": [
+    "I want you to give me more time sounds like an order. Say would it be possible to have a bit more time.",
+    "After I was wondering if, use could. After possible to, use the base verb. And always confirm."
+   ],
+   "th": [
+    "I want you to give me more time ฟังเหมือนคำสั่ง ให้พูด would it be possible to have a bit more time",
+    "หลัง I was wondering if ใช้ could หลัง possible to ใช้กริยาช่องหนึ่ง และทวนข้อตกลงทุกครั้ง"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Best reply",
+   "q": "Your manager asks you to take on a new project, but you already have two urgent deadlines. Best reply?",
+   "o": [
+    "No, sorry, I'm far too busy right now to take on anything else.",
+    "Sure, no problem! I'll start today and somehow finish all three.",
+    "I'd love to, but I'm tied up with two deadlines. Could it wait until Monday?",
+    "Honestly, I don't think that kind of project is really my job."
+   ],
+   "a": 2,
+   "why": "ตอบรับน้ำใจ + บอกเหตุผล + เสนอทางเลือก (เลื่อนเป็นวันจันทร์) · ข้อ 1 ปฏิเสธห้วน · ข้อ 2 รับปากเกินตัว · ข้อ 4 ปิดบทสนทนา",
+   "say": [
+    "A flat no sounds rude, a promise you can't keep is worse, and not my job ends the talk.",
+    "The best reply is warm, gives a reason, and offers a trade: could it wait until Monday?"
+   ],
+   "th": [
+    "ปฏิเสธห้วน ๆ ฟังหยาบ รับปากทั้งที่ทำไม่ได้แย่กว่า และ not my job ปิดบทสนทนา",
+    "คำตอบที่ดีที่สุดอบอุ่น บอกเหตุผล และเสนอการแลกเปลี่ยน could it wait until Monday?"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Negotiation routine: **soft request + reason** → listen → **trade** (If you…, I can…) → **confirm** out loud. Never end on a flat no: add **What I can do is…**",
+   "say": [
+    "Your routine: a soft request with a reason, then listen, then trade: if you can, I can.",
+    "Never end on a flat no. Add what I can do is, and the talk keeps going."
+   ],
+   "th": [
+    "ขั้นตอน ขอแบบนุ่มพร้อมเหตุผล แล้วฟัง แล้วแลกเปลี่ยน if you can, I can",
+    "อย่าจบด้วยการปฏิเสธห้วน ๆ เติม what I can do is แล้วบทสนทนาจะไปต่อได้"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which request is the softest?",
+   "o": [
+    "Send me the full report by Friday at the latest.",
+    "Can you send the report by Friday?",
+    "I was wondering if you could send it by Friday.",
+    "You need to send me the full report by Friday."
+   ],
+   "a": 2,
+   "why": "I was wondering if you could… = นุ่มที่สุด (ถอยกาล)"
+  },
+  {
+   "q": "\"I was wondering if you ___ help me with the slides.\"",
+   "o": [
+    "can",
+    "could",
+    "would like",
+    "are"
+   ],
+   "a": 1,
+   "why": "was wondering (กาลอดีต) → could ให้เข้ากัน"
+  },
+  {
+   "q": "\"Would it be possible ___ the meeting to Thursday?\"",
+   "o": [
+    "moving",
+    "move",
+    "for move",
+    "to move"
+   ],
+   "a": 3,
+   "why": "possible to + V1 → to move (หลัง possible ต้องมี to + กริยาช่องหนึ่ง)"
+  },
+  {
+   "q": "\"Is there any ___ you could cover my shift on Saturday?\"",
+   "o": [
+    "chance",
+    "luck",
+    "moment",
+    "hope"
+   ],
+   "a": 0,
+   "why": "Is there any chance… = พอจะมีทางไหม (คาดว่าอาจโดนปฏิเสธ)"
+  },
+  {
+   "q": "Which is the most professional way to refuse?",
+   "o": [
+    "That's completely impossible, sorry.",
+    "No. I can't do that this week.",
+    "Why are you asking me to do that?",
+    "I'm afraid that won't be possible."
+   ],
+   "a": 3,
+   "why": "I'm afraid… ทำให้การปฏิเสธนุ่มลงและสุภาพ"
+  },
+  {
+   "q": "\"I'd love to help, but I'm ___ up until Friday.\"",
+   "o": [
+    "held",
+    "tied",
+    "filled",
+    "kept"
+   ],
+   "a": 1,
+   "why": "tied up = ยุ่ง ติดงานอยู่"
+  },
+  {
+   "q": "After saying no, the best way to keep the talk going:",
+   "o": [
+    "What I can do is check it tomorrow.",
+    "Anyway, that's all I can say about it.",
+    "You should probably ask someone else.",
+    "Maybe some other year, when I'm free."
+   ],
+   "a": 0,
+   "why": "What I can do is… = เสนอทางเลือก ไม่ปิดประตู"
+  },
+  {
+   "q": "\"___ you can send the data today, I can finish the report by Thursday.\"",
+   "o": [
+    "Unless",
+    "Although",
+    "If",
+    "So"
+   ],
+   "a": 2,
+   "why": "แลกเปลี่ยน: If you can…, I can…"
+  },
+  {
+   "q": "\"Would you be ___ to a shorter contract?\"",
+   "o": [
+    "free",
+    "ready",
+    "willing",
+    "open"
+   ],
+   "a": 3,
+   "why": "be open to + คำนาม = ยินดีพิจารณา (willing / ready ต้องตามด้วย to + V1)"
+  },
+  {
+   "q": "\"How about we split the ___?\" (meet in the middle)",
+   "o": [
+    "half",
+    "difference",
+    "middle",
+    "price"
+   ],
+   "a": 1,
+   "why": "split the difference = แบ่งส่วนต่างกันคนละครึ่ง"
+  },
+  {
+   "q": "\"I'm afraid that's as ___ as I can go.\" (final offer)",
+   "o": [
+    "far",
+    "much",
+    "long",
+    "high"
+   ],
+   "a": 0,
+   "why": "as far as I can go = ได้เท่านี้จริง ๆ (ข้อเสนอสุดท้าย)"
+  },
+  {
+   "q": "At the end of a negotiation, you should:",
+   "o": [
+    "leave quickly before anything changes",
+    "ask for one more small thing",
+    "confirm what you agreed out loud",
+    "say nothing and email much later"
+   ],
+   "a": 2,
+   "why": "ทวนข้อตกลง (So, just to confirm…) กันเข้าใจผิด"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ขอแบบนุ่ม (จากนุ่มมากไปน้อย)",
+   "items": [
+    "I was wondering if you could…",
+    "Would it be possible to + V1…?",
+    "Is there any chance you could…?",
+    "Could you possibly…? · Would you mind + V-ing…?"
+   ]
+  },
+  {
+   "h": "ปฏิเสธโดยไม่ปิดประตู",
+   "items": [
+    "I'd love to help, but I'm tied up until…",
+    "I'm afraid that won't be possible this week.",
+    "What I can do is… · How about… instead?"
+   ]
+  },
+  {
+   "h": "ต่อรองและปิดดีล",
+   "items": [
+    "If you can…, I can… · What if we…?",
+    "Would you be open to + noun / V-ing?",
+    "How about we split the difference? · That's as far as I can go.",
+    "So, just to confirm, we've agreed that…"
+   ]
+  }
+ ]
+}

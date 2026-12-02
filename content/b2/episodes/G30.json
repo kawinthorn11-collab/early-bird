@@ -1,0 +1,410 @@
+{
+ "id": "G30",
+ "week": 21,
+ "level": "B2",
+ "track": "grammar",
+ "title_th": "Noun clause และคำถามซ้อนขั้นสูง: whether กับ if, that กับ what, It is … that และ the fact that",
+ "title_en": "Noun clauses and embedded questions: whether vs if, that vs what, and the fact that",
+ "goal_th": "ใช้ประโยคย่อยทั้งประโยคแทนคำนามได้ทั้งตำแหน่งประธาน กรรม และหลังบุพบท เรียงคำในคำถามซ้อนให้ถูกแม้เป็นคำถามที่ถามประธาน ใส่จุดหรือเครื่องหมายคำถามได้ถูก เลือก whether หรือ if ได้ถูกที่ แยก that กับ what และใช้ It is … that / the fact that ในงานเขียนทางการ",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "It depends on whether…",
+   "sub": "Whole clauses that do a noun's job",
+   "say": [
+    "Week twenty-one. A noun clause is a whole clause doing a noun's job.",
+    "Today: embedded questions, whether or if, that or what, and the fact that."
+   ],
+   "th": [
+    "สัปดาห์ที่ยี่สิบเอ็ด noun clause คือประโยคย่อยทั้งประโยคที่ทำหน้าที่แทนคำนาม",
+    "วันนี้ คำถามซ้อน whether หรือ if, that หรือ what และ the fact that"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Embedded questions: the deeper rules",
+   "a": {
+    "title": "Direct question",
+    "items": [
+     "When **does** the library close?",
+     "Who **sent** the email?",
+     "Did the parcel arrive?"
+    ]
+   },
+   "b": {
+    "title": "Inside another sentence",
+    "items": [
+     "Do you know when the library **closes**?",
+     "Do you know who **sent** the email? (subject question: no change)",
+     "I wonder whether the parcel arrived. (statement: no question mark)"
+    ]
+   },
+   "say": [
+    "Inside a sentence, do, does and did disappear: do you know when the library closes?",
+    "If who is the subject, nothing moves. And I wonder whether it arrived takes a full stop."
+   ],
+   "th": [
+    "เมื่ออยู่ในประโยคอื่น do, does, did หายไป do you know when the library closes?",
+    "ถ้า who เป็นประธาน ไม่ต้องย้ายอะไร และ I wonder whether it arrived ลงท้ายด้วยจุด"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "if or whether?",
+   "rows": [
+    [
+     "both are fine",
+     "I'm not sure if / whether the class is cancelled."
+    ],
+    [
+     "after a preposition",
+     "It depends on whether it rains."
+    ],
+    [
+     "at the start (subject)",
+     "Whether we win doesn't matter."
+    ],
+    [
+     "before to + verb",
+     "She can't decide whether to apply."
+    ],
+    [
+     "right before or not",
+     "whether or not you agree"
+    ]
+   ],
+   "say": [
+    "After not sure, if and whether both work. But some seats take whether only.",
+    "After a preposition, at the start, before to plus a verb, and before or not. It depends on whether, never on if."
+   ],
+   "th": [
+    "หลัง not sure ใช้ if หรือ whether ก็ได้ แต่บางตำแหน่งใช้ได้แค่ whether",
+    "หลังบุพบท ขึ้นต้นประโยค หน้า to + กริยา และหน้า or not ต้องเป็น it depends on whether ห้าม on if"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "that or what?",
+   "a": {
+    "title": "that = a complete idea",
+    "items": [
+     "I believe **that** the plan will work.",
+     "Nothing is missing after that.",
+     "Often dropped: I think (that) he's right."
+    ]
+   },
+   "b": {
+    "title": "what = the thing that",
+    "items": [
+     "I believe **what** she told me.",
+     "A gap inside: she told me ___.",
+     "**What** you said surprised everyone."
+    ]
+   },
+   "say": [
+    "That introduces a complete idea: I believe that the plan will work.",
+    "What means the thing that, so its clause has a gap: I believe what she told me."
+   ],
+   "th": [
+    "that นำความคิดที่สมบูรณ์ I believe that the plan will work",
+    "what แปลว่า สิ่งที่ ประโยคย่อยของมันจึงมีช่องว่าง I believe what she told me"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Formal seats for that-clauses",
+   "rows": [
+    [
+     "heavy subject → it",
+     "That he resigned surprised us. → It surprised us that he resigned."
+    ],
+    [
+     "it + adjective + that",
+     "It is clear that … · It is unlikely that …"
+    ],
+    [
+     "after a preposition",
+     "despite the fact that … · due to the fact that …"
+    ],
+    [
+     "noun + that",
+     "the claim that … · the idea that …"
+    ]
+   ],
+   "say": [
+    "A that clause as subject sounds heavy. Start with it instead: it surprised us that he resigned.",
+    "After a preposition, write the fact that: despite the fact that. Essays love the claim that."
+   ],
+   "th": [
+    "that-clause ที่เป็นประธานฟังดูหนัก ให้ขึ้นต้นด้วย it แทน it surprised us that he resigned",
+    "หลังบุพบทต้องเขียน the fact that เช่น despite the fact that และเรียงความชอบใช้ the claim that"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "I was wondering **whether** you could extend the deadline by two days.",
+     "ขอแบบสุภาพมาก (อีเมลถึงอาจารย์)"
+    ],
+    [
+     "Do you happen to know **who is** in charge of the scholarship office?",
+     "who เป็นประธาน → ไม่สลับคำ"
+    ],
+    [
+     "**Whether** online exams are fair depends on **how** they are supervised.",
+     "whether ขึ้นต้นประโยค + how หลังบุพบท"
+    ],
+    [
+     "**It is unlikely that** the library will open on Sunday.",
+     "It + adjective + that"
+    ],
+    [
+     "**Despite the fact that** the course was free, few people signed up.",
+     "บุพบท + the fact that"
+    ]
+   ],
+   "say": [
+    "Five lines for emails and essays. Notice the word order, then repeat."
+   ],
+   "th": [
+    "ห้าประโยคสำหรับอีเมลและเรียงความ สังเกตการเรียงคำ แล้วพูดตาม"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Traps",
+   "items": [
+    [
+     "Could you tell me what time does the exam start?",
+     "Could you tell me what time **the exam starts**?",
+     "ตัด does แล้วเติม -s ที่กริยา"
+    ],
+    [
+     "It depends on if the bus is on time.",
+     "It depends **on whether** the bus is on time.",
+     "หลังบุพบทใช้ whether เท่านั้น"
+    ],
+    [
+     "Despite that it rained, the match continued.",
+     "**Despite the fact that** it rained, the match continued.",
+     "บุพบท + the fact that"
+    ],
+    [
+     "That he said was not true.",
+     "**What** he said was not true.",
+     "he said ___ มีช่องว่าง → what"
+    ],
+    [
+     "I'm not sure what should I do.",
+     "I'm not sure **what to do**.",
+     "ประธานเดียวกัน → wh + to V"
+    ]
+   ],
+   "say": [
+    "What time the exam starts: does disappears, and start becomes starts. After on, only whether.",
+    "Despite needs the fact that. He said something, so what he said. And what to do, not what should I do."
+   ],
+   "th": [
+    "what time the exam starts ตัด does ออก แล้ว start เปลี่ยนเป็น starts และหลัง on ใช้ได้แค่ whether",
+    "despite ต้องตามด้วย the fact that เขาพูดอะไรบางอย่าง จึงเป็น what he said และใช้ what to do ไม่ใช่ what should I do"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "TOEIC Part 5",
+   "q": "The board has not yet decided ___ to renew the contract with the supplier.",
+   "o": [
+    "if",
+    "that",
+    "whether",
+    "what"
+   ],
+   "a": 2,
+   "why": "หน้า to + กริยาใช้ได้แค่ whether · if + to V ผิด · that ไม่ตามด้วย to V · what ต้องมีช่องว่าง แต่ renew the contract มีกรรมครบแล้ว",
+   "say": [
+    "If never comes before to plus a verb, and neither does that. What needs a gap, but the contract fills it.",
+    "Only one word works: whether to renew the contract."
+   ],
+   "th": [
+    "if ไม่มาหน้า to + กริยา that ก็เช่นกัน ส่วน what ต้องมีช่องว่าง แต่ the contract เติมเต็มแล้ว",
+    "มีคำเดียวที่ใช้ได้ whether to renew the contract"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Essay upgrade: open one body paragraph with **Whether … depends on how …** and use **It is (un)likely that …** once. Email upgrade: **I was wondering whether you could …** Final check: no **do / does / did** and no question order inside a clause.",
+   "say": [
+    "Essay upgrade: whether a tool works depends on how it is used.",
+    "Email upgrade: I was wondering whether you could help. Final check: no do, does or did inside."
+   ],
+   "th": [
+    "อัปเกรดเรียงความ whether a tool works depends on how it is used",
+    "อัปเกรดอีเมล I was wondering whether you could help เช็กรอบสุดท้าย ห้ามมี do, does, did ในประโยคย่อย"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Do you know where ___?",
+   "o": [
+    "does the manager sit",
+    "the manager sits",
+    "sits the manager",
+    "the manager does sit"
+   ],
+   "a": 1,
+   "why": "คำถามซ้อน → ประธาน + กริยา ตัด does แล้วเติม -s: where the manager sits"
+  },
+  {
+   "q": "Can you tell me who ___ this report?",
+   "o": [
+    "wrote",
+    "did write",
+    "did he write",
+    "was write"
+   ],
+   "a": 0,
+   "why": "who เป็นประธาน (ใครเขียน) → ไม่สลับคำ ไม่มี did: who wrote"
+  },
+  {
+   "q": "Our trip depends ___ the weather is good.",
+   "o": [
+    "if",
+    "on if",
+    "on whether",
+    "that"
+   ],
+   "a": 2,
+   "why": "หลังบุพบท on ใช้ได้แค่ whether"
+  },
+  {
+   "q": "___ the new app is safe is still unclear.",
+   "o": [
+    "If",
+    "That if",
+    "What",
+    "Whether"
+   ],
+   "a": 3,
+   "why": "ขึ้นต้นประโยค (เป็นประธาน) ใช้ whether ไม่ใช่ if · what ต้องมีช่องว่าง แต่ the new app is safe ครบแล้ว"
+  },
+  {
+   "q": "She asked me ___ or not I had finished the reading.",
+   "o": [
+    "if",
+    "whether",
+    "that",
+    "what"
+   ],
+   "a": 1,
+   "why": "หน้า or not ทันทีใช้ whether (if or not ไม่เป็นธรรมชาติ)"
+  },
+  {
+   "q": "___ she told us about the exam turned out to be wrong.",
+   "o": [
+    "That",
+    "What",
+    "Which",
+    "It"
+   ],
+   "a": 1,
+   "why": "she told us ___ มีช่องว่าง (บอกอะไร) → what = สิ่งที่"
+  },
+  {
+   "q": "The teacher believes ___ regular feedback improves writing.",
+   "o": [
+    "what",
+    "whether if",
+    "that",
+    "about"
+   ],
+   "a": 2,
+   "why": "ความคิดสมบูรณ์ ไม่มีช่องว่าง → believe that"
+  },
+  {
+   "q": "___ the course was expensive, it was worth every baht.",
+   "o": [
+    "Despite",
+    "Despite that",
+    "In spite",
+    "Despite the fact that"
+   ],
+   "a": 3,
+   "why": "despite เป็นบุพบท ตามด้วยประโยคไม่ได้ → despite the fact that"
+  },
+  {
+   "q": "___ that the deadline has been moved.",
+   "o": [
+    "It is clear",
+    "Is clear",
+    "Clear is",
+    "That is clear"
+   ],
+   "a": 0,
+   "why": "ย้าย that-clause ไปท้าย แล้วใช้ it เป็นประธาน: It is clear that…"
+  },
+  {
+   "q": "I've read the instructions twice, but I still don't know what ___.",
+   "o": [
+    "should I do",
+    "do I",
+    "I do it",
+    "to do"
+   ],
+   "a": 3,
+   "why": "ประธานเดียวกัน → wh + to V: what to do (ไม่สลับเป็นคำถาม)"
+  },
+  {
+   "q": "Which sentence is punctuated correctly?",
+   "o": [
+    "I wonder why the bus is late?",
+    "I wonder why is the bus late.",
+    "I wonder why the bus is late.",
+    "I wonder, why the bus is late."
+   ],
+   "a": 2,
+   "why": "ประโยคหลัก I wonder เป็นบอกเล่า → ลงท้ายด้วยจุด และเรียงประธาน + กริยา"
+  },
+  {
+   "q": "Many people reject the claim ___ technology always improves learning.",
+   "o": [
+    "that",
+    "what",
+    "which",
+    "whether that"
+   ],
+   "a": 0,
+   "why": "noun + that-clause บอกเนื้อหาของ claim และประโยคหลัง that สมบูรณ์ → the claim that"
+  }
+ ],
+ "notes": [
+  {
+   "h": "คำถามซ้อน (embedded questions)",
+   "items": [
+    "Do you know / Could you tell me / I was wondering / Do you happen to know + wh / if / whether + ประธาน + กริยา",
+    "who / what เป็นประธาน → ไม่ต้องสลับ: Do you know who called?",
+    "ประโยคหลักบอกเล่า → ลงท้ายด้วยจุด: I wonder why he left."
+   ]
+  },
+  {
+   "h": "ใช้ได้แค่ whether",
+   "items": [
+    "หลังบุพบท: depends on whether · the question of whether",
+    "ขึ้นต้นประโยค: Whether … is still unclear.",
+    "หน้า to V: whether to apply · หน้า or not: whether or not"
+   ]
+  },
+  {
+   "h": "that / what และรูปทางการ",
+   "items": [
+    "that + ประโยคสมบูรณ์ · what + ประโยคที่มีช่องว่าง (= the thing that)",
+    "It is clear / likely / essential that…",
+    "บุพบท + the fact that: despite / due to / apart from the fact that",
+    "noun + that: the claim / idea / belief that…"
+   ]
+  }
+ ]
+}

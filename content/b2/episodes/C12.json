@@ -1,0 +1,431 @@
+{
+ "id": "C12",
+ "week": 20,
+ "level": "B2",
+ "track": "slang",
+ "title_th": "สำนวนที่คนอเมริกันใช้ทุกวัน: a lot on my plate, up in the air, on the fence, sleep on it, hit it off, under the weather, ring a bell, get the hang of it",
+ "title_en": "Everyday idioms: busy, undecided, people and feelings",
+ "goal_th": "เข้าใจและใช้สำนวน 8 ตัวที่ได้ยินบ่อยในชีวิตจริงได้ถูกความหมายและถูกบริบท (แผน vs คน, ป่วยนิดหน่อย vs ป่วยหนัก) รู้ว่าส่วนไหนของสำนวนเปลี่ยนรูปได้ ส่วนไหนห้ามแตะ และรู้ว่าเมื่อไรควรใช้คำธรรมดาแทน",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "I'll sleep on it",
+   "sub": "Eight idioms Americans use every day",
+   "say": [
+    "Week twenty. In an idiom, the words don't add up to the meaning. Under the weather means a little sick, not out in the rain.",
+    "Today: eight idioms you'll really hear, and how to use them without sounding strange."
+   ],
+   "th": [
+    "สัปดาห์ที่ยี่สิบ ในสำนวน ความหมายของแต่ละคำรวมกันแล้วไม่ใช่ความหมายจริง under the weather แปลว่าป่วยนิดหน่อย ไม่ใช่ตากฝน",
+    "วันนี้ สำนวนแปดตัวที่ได้ยินจริง และวิธีใช้ให้ไม่ฟังแปลก"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Group one: busy and undecided",
+   "rows": [
+    [
+     "a lot on my plate",
+     "very busy, too many tasks"
+    ],
+    [
+     "up in the air",
+     "not decided yet (plans)"
+    ],
+    [
+     "on the fence",
+     "can't choose (people)"
+    ],
+    [
+     "sleep on it",
+     "decide tomorrow, after thinking"
+    ]
+   ],
+   "say": [
+    "Group one. A lot on my plate means very busy. Up in the air is for plans that aren't decided yet.",
+    "On the fence is for a person who can't choose. Sleep on it means wait until tomorrow to decide."
+   ],
+   "th": [
+    "กลุ่มที่หนึ่ง a lot on my plate แปลว่ายุ่งมาก up in the air ใช้กับแผนที่ยังไม่ได้ตัดสินใจ",
+    "on the fence ใช้กับคนที่เลือกไม่ได้ sleep on it แปลว่ารอถึงพรุ่งนี้ค่อยตัดสินใจ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Group two: people and feelings",
+   "rows": [
+    [
+     "hit it off",
+     "like each other right away"
+    ],
+    [
+     "under the weather",
+     "a little sick"
+    ],
+    [
+     "ring a bell",
+     "sound familiar"
+    ],
+    [
+     "get the hang of it",
+     "learn how to do it"
+    ]
+   ],
+   "say": [
+    "Group two. People hit it off when they get along from the first minute. Under the weather means a little sick.",
+    "A name rings a bell when it sounds familiar. You get the hang of something when you learn how to do it."
+   ],
+   "th": [
+    "กลุ่มที่สอง คน hit it off เมื่อเข้ากันได้ตั้งแต่นาทีแรก under the weather แปลว่าป่วยนิดหน่อย",
+    "ชื่อที่ rings a bell คือชื่อที่ฟังคุ้น ๆ และเรา get the hang of บางอย่าง เมื่อเราทำเป็นแล้ว"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "What can change, what can't",
+   "a": {
+    "title": "The verb changes",
+    "items": [
+     "**I've got / I have** a lot on my plate",
+     "We **hit** it off · They **really hit** it off",
+     "It **rang** a bell · Does that **ring** a bell?"
+    ]
+   },
+   "b": {
+    "title": "The rest never changes",
+    "items": [
+     "under **the** weather ✓ · under the weathers ✗",
+     "get the hang **of** it ✓ · get the hang on it ✗",
+     "**sleep on** it ✓ · sleep about it ✗"
+    ]
+   },
+   "say": [
+    "The verb changes with time and subject: we hit it off, it rang a bell, does that ring a bell?",
+    "Everything else is frozen. Under the weather, never weathers. Get the hang of it, never on it."
+   ],
+   "th": [
+    "กริยาเปลี่ยนตามเวลาและประธาน we hit it off, it rang a bell, does that ring a bell?",
+    "ส่วนอื่นห้ามแตะ under the weather ไม่ใช่ weathers และ get the hang of it ไม่ใช่ on it"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "Catching up after a new job",
+   "cast": [
+    {
+     "name": "Kevin",
+     "v": "chris"
+    },
+    {
+     "name": "Leo",
+     "v": "will"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Hey, how's the new job going?",
+     "เฮ้ งานใหม่เป็นไงบ้าง"
+    ],
+    [
+     1,
+     "Busy! I've got a lot on my plate, but I'm slowly getting the hang of it.",
+     "ยุ่งสุด ๆ งานเยอะมาก แต่ค่อย ๆ ทำเป็นแล้ว"
+    ],
+    [
+     0,
+     "Nice. And your manager? Do you two get along?",
+     "ดีเลย แล้วหัวหน้าล่ะ เข้ากันได้ไหม"
+    ],
+    [
+     1,
+     "Totally. We hit it off on day one. Her name's Dana Ruiz. Does that ring a bell?",
+     "เข้ากันสุด ๆ คลิกกันตั้งแต่วันแรก ชื่อดาน่า รุยซ์ คุ้น ๆ ไหม"
+    ],
+    [
+     0,
+     "Hmm, it does ring a bell. Anyway, are you still coming on the beach trip?",
+     "อืม คุ้น ๆ นะ ว่าแต่ยังไปทริปทะเลอยู่ไหม"
+    ],
+    [
+     1,
+     "It's kind of up in the air. I'm a bit under the weather, so I'm on the fence.",
+     "ยังไม่แน่เลย รู้สึกไม่ค่อยสบายนิดหน่อย เลยยังลังเลอยู่"
+    ],
+    [
+     0,
+     "No pressure. Sleep on it and text me tomorrow.",
+     "ไม่ต้องรีบ คิดก่อนแล้วพรุ่งนี้ทักมาบอก"
+    ]
+   ],
+   "say": [
+    "Two friends catch up after one starts a new job. All eight idioms are in here. Count them."
+   ],
+   "th": [
+    "เพื่อนสองคนคุยอัปเดตกันหลังคนหนึ่งเริ่มงานใหม่ สำนวนครบทั้งแปดตัวอยู่ในนี้ ลองนับดู"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Same idioms at work and at uni",
+   "v": "eric",
+   "items": [
+    [
+     "Sorry, I can't join the committee. I've got **a lot on my plate** this month.",
+     "ยุ่งมาก (ใช้ปฏิเสธแบบนุ่ม ๆ ได้)"
+    ],
+    [
+     "The date of the field trip is still **up in the air**.",
+     "แผนยังไม่แน่นอน"
+    ],
+    [
+     "I'm **on the fence** about taking the evening course.",
+     "ลังเล (be on the fence about + สิ่งที่เลือก)"
+    ],
+    [
+     "He's been **under the weather** since Monday, so he's studying from home.",
+     "ไม่ค่อยสบาย"
+    ],
+    [
+     "Coding is hard at first, but you'll **get the hang of it**.",
+     "เดี๋ยวก็ทำเป็น"
+    ]
+   ],
+   "say": [
+    "You'll hear these at work and at university too. Listen, then repeat."
+   ],
+   "th": [
+    "สำนวนเหล่านี้ได้ยินในที่ทำงานและมหาวิทยาลัยด้วย ฟังแล้วพูดตาม"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Traps",
+   "items": [
+    [
+     "My weekend plan is on the fence.",
+     "My weekend plan is **up in the air**.",
+     "on the fence ใช้กับคน · up in the air ใช้กับแผน"
+    ],
+    [
+     "I hit off with my roommate.",
+     "My roommate and I **hit it off**.",
+     "ต้องมี it และเป็นเรื่องของสองคน"
+    ],
+    [
+     "I'm very under the weather. I have a high fever.",
+     "I'm **really sick**. I have a high fever.",
+     "under the weather = ป่วยนิดหน่อยเท่านั้น"
+    ],
+    [
+     "That name rings the bell.",
+     "That name **rings a bell**.",
+     "a bell ไม่ใช่ the bell"
+    ]
+   ],
+   "say": [
+    "Plans are up in the air, but people are on the fence. And hit it off always needs it.",
+    "Under the weather is only a little sick. With a high fever, just say you're really sick."
+   ],
+   "th": [
+    "แผน up in the air แต่คน on the fence และ hit it off ต้องมี it เสมอ",
+    "under the weather คือป่วยนิดหน่อยเท่านั้น ถ้ามีไข้สูง พูดตรง ๆ ว่า I'm really sick"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Natural reply?",
+   "q": "Coworker: \"Are we still having the team dinner on Friday?\" Nobody has decided yet. Best reply?",
+   "o": [
+    "It's still sitting on the fence.",
+    "It's kind of up in the air.",
+    "That really rings a bell for me.",
+    "We totally hit it off on Friday."
+   ],
+   "a": 1,
+   "why": "แผนยังไม่ได้ตัดสินใจ → up in the air · on the fence ใช้กับคน · rings a bell = ฟังคุ้น · hit it off ใช้กับคนที่ถูกคอกัน",
+   "say": [
+    "On the fence describes a person, not a dinner. Rings a bell means familiar, and hit it off is about people.",
+    "The dinner plan isn't decided, so: it's kind of up in the air."
+   ],
+   "th": [
+    "on the fence ใช้บรรยายคน ไม่ใช่มื้อเย็น rings a bell แปลว่าคุ้น และ hit it off เป็นเรื่องของคน",
+    "แผนมื้อเย็นยังไม่ได้ตัดสินใจ จึงตอบ it's kind of up in the air"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "IELTS Speaking: one **natural** idiom, used correctly, can help (I've got a lot on my plate this term). Forced, old ones (it's raining cats and dogs) can hurt. In essays, use the plain word: **busy, undecided, familiar, unwell**.",
+   "say": [
+    "In IELTS speaking, one natural idiom used correctly can help. Five forced ones can hurt.",
+    "In essays, use the plain words instead: busy, undecided, familiar and unwell."
+   ],
+   "th": [
+    "ในการสอบพูด IELTS สำนวนที่เป็นธรรมชาติและใช้ถูกหนึ่งตัวช่วยได้ แต่ห้าตัวที่ยัดเยียดอาจทำให้เสียคะแนน",
+    "ในเรียงความ ใช้คำธรรมดาแทน busy, undecided, familiar และ unwell"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "\"I've got a lot on my plate this week.\" means:",
+   "o": [
+    "I'm very busy.",
+    "I'm eating too much.",
+    "I'm cooking for guests.",
+    "I'm on a diet."
+   ],
+   "a": 0,
+   "why": "a lot on my plate = งานล้นมือ ยุ่งมาก"
+  },
+  {
+   "q": "\"The schedule is still up in the air.\" means:",
+   "o": [
+    "It is online.",
+    "It is not decided yet.",
+    "It has been cancelled completely.",
+    "It is very exciting."
+   ],
+   "a": 1,
+   "why": "up in the air = ยังไม่แน่นอน ยังไม่ได้ตัดสินใจ"
+  },
+  {
+   "q": "I can't decide which course to take. I'm ___.",
+   "o": [
+    "up in the air",
+    "under the weather",
+    "on the fence",
+    "hitting it off"
+   ],
+   "a": 2,
+   "why": "คนที่ลังเลเลือกไม่ได้ → on the fence (up in the air ใช้กับแผน)"
+  },
+  {
+   "q": "\"Let me ___ on it and tell you tomorrow.\"",
+   "o": [
+    "rest",
+    "dream",
+    "nap",
+    "sleep"
+   ],
+   "a": 3,
+   "why": "sleep on it = ขอคิดก่อน พรุ่งนี้ค่อยตอบ"
+  },
+  {
+   "q": "My new roommate and I ___ right away. We talked until 2 a.m.",
+   "o": [
+    "hit it off",
+    "hit off",
+    "hit it on",
+    "hit each off"
+   ],
+   "a": 0,
+   "why": "hit it off = ถูกคอกันตั้งแต่แรก (ต้องมี it)"
+  },
+  {
+   "q": "\"I'm a bit under the weather.\" The speaker is:",
+   "o": [
+    "sad about the rain",
+    "seriously ill",
+    "a little sick",
+    "outside in a storm"
+   ],
+   "a": 2,
+   "why": "under the weather = ไม่ค่อยสบายนิดหน่อย ไม่ใช่ป่วยหนัก และไม่เกี่ยวกับฝน"
+  },
+  {
+   "q": "\"Dana Ruiz? Hmm, that name ___ a bell.\"",
+   "o": [
+    "hits",
+    "rings",
+    "makes",
+    "calls"
+   ],
+   "a": 1,
+   "why": "ring a bell = ฟังคุ้น ๆ"
+  },
+  {
+   "q": "\"It's hard at first, but you'll get the hang ___ it.\"",
+   "o": [
+    "on",
+    "with",
+    "for",
+    "of"
+   ],
+   "a": 3,
+   "why": "get the hang of it (ใช้ of เท่านั้น)"
+  },
+  {
+   "q": "Which sentence is correct?",
+   "o": [
+    "My weekend plan is on the fence.",
+    "My weekend plan is up in the air.",
+    "My weekend plan is under the weather.",
+    "My weekend plan rings a bell."
+   ],
+   "a": 1,
+   "why": "แผนที่ยังไม่แน่นอน → up in the air"
+  },
+  {
+   "q": "You have a high fever and can't get out of bed. Best description:",
+   "o": [
+    "I'm a bit under the weather.",
+    "I'm on the fence.",
+    "I've got a lot on my plate.",
+    "I'm really sick."
+   ],
+   "a": 3,
+   "why": "ไข้สูงลุกไม่ไหว = ป่วยหนัก → I'm really sick (under the weather เบาเกินไป)"
+  },
+  {
+   "q": "In an IELTS essay, instead of \"have a lot on their plate\", it is better to write:",
+   "o": [
+    "have heavy workloads",
+    "have full dishes",
+    "eat many plates",
+    "be hungry often"
+   ],
+   "a": 0,
+   "why": "เรียงความใช้คำธรรมดาที่ตรงความหมาย → heavy workloads"
+  },
+  {
+   "q": "\"Does the name Tom Kurt ring a bell?\" Natural reply:",
+   "o": [
+    "No, ring me later.",
+    "Yes, it's very loud.",
+    "Yes, it sounds familiar.",
+    "No, I don't have a bell."
+   ],
+   "a": 2,
+   "why": "ring a bell = คุ้น → Yes, it sounds familiar."
+  }
+ ],
+ "notes": [
+  {
+   "h": "ยุ่งและลังเล",
+   "items": [
+    "have a lot on my plate = งานล้นมือ",
+    "up in the air = (แผน) ยังไม่แน่นอน",
+    "be on the fence (about…) = (คน) ลังเล",
+    "sleep on it = ขอคิดก่อน พรุ่งนี้ค่อยตอบ"
+   ]
+  },
+  {
+   "h": "คนและความรู้สึก",
+   "items": [
+    "hit it off (with someone) = ถูกคอกันตั้งแต่แรก",
+    "under the weather = ไม่ค่อยสบายนิดหน่อย",
+    "ring a bell = ฟังคุ้น ๆ",
+    "get the hang of it = จับทางได้ ทำเป็นแล้ว"
+   ]
+  },
+  {
+   "h": "คำธรรมดาสำหรับเรียงความ",
+   "items": [
+    "a lot on one's plate → busy / a heavy workload",
+    "up in the air → undecided / uncertain",
+    "under the weather → unwell · ring a bell → familiar"
+   ]
+  }
+ ]
+}

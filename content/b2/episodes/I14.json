@@ -1,0 +1,354 @@
+{
+ "id": "I14",
+ "week": 21,
+ "level": "B2",
+ "track": "ielts",
+ "title_th": "IELTS Reading เชิงลึก: True/False/Not Given กับ Yes/No/Not Given และกับดักขั้นสูง",
+ "title_en": "IELTS Reading in depth: True/False/Not Given vs Yes/No/Not Given",
+ "goal_th": "แยกได้ว่าโจทย์ถามข้อเท็จจริง (True/False/Not Given) หรือความเห็นของผู้เขียน (Yes/No/Not Given) แยกความเห็นของผู้เขียนออกจากความเห็นของคนอื่นที่ผู้เขียนยกมา และไม่หลงกับดักตรงครึ่งเดียว การเปรียบเทียบ และเหตุ-ผล ที่บทความไม่ได้บอก",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Facts or views?",
+   "sub": "True/False/Not Given vs Yes/No/Not Given",
+   "say": [
+    "Week twenty-one. You learned true, false and not given in week twelve. Now we go deeper.",
+    "Today: yes, no, not given, and three traps that catch strong readers."
+   ],
+   "th": [
+    "สัปดาห์ที่ยี่สิบเอ็ด เราเรียน true, false, not given ไปแล้วในสัปดาห์ที่สิบสอง ตอนนี้ลงลึกกว่าเดิม",
+    "วันนี้ yes, no, not given และกับดักสามแบบที่คนอ่านเก่ง ๆ ก็ยังพลาด"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Read the instructions first",
+   "a": {
+    "title": "True / False / Not Given",
+    "items": [
+     "Do the statements agree with the **information** in the passage?",
+     "Facts: dates, numbers, events, results",
+     "Common in passages that **describe or explain**"
+    ]
+   },
+   "b": {
+    "title": "Yes / No / Not Given",
+    "items": [
+     "Do the statements agree with the **views** or **claims** of the writer?",
+     "Opinions: should, arguably, unfortunately, I doubt",
+     "Common in passages that **argue**"
+    ]
+   },
+   "say": [
+    "True, false, not given checks information: dates, numbers, results.",
+    "Yes, no, not given checks the writer's views. Look for opinion words like should and arguably."
+   ],
+   "th": [
+    "true, false, not given เช็กข้อมูล วันที่ ตัวเลข ผลลัพธ์",
+    "yes, no, not given เช็กความเห็นของผู้เขียน มองหาคำบอกความเห็น เช่น should และ arguably"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Passage: a writer's view",
+   "items": [
+    "Many universities now give every first-year student a tablet, and some lecturers claim that typed notes are just as effective as handwritten ones.",
+    "I am not convinced. Typing is faster, but that speed tempts students to copy lectures word for word instead of thinking about them.",
+    "Writing by hand, by contrast, forces learners to choose what matters.",
+    "That said, banning laptops from lecture halls would be a mistake, since some students depend on them."
+   ],
+   "say": [
+    "Sentence one reports what some lecturers claim. Sentence two is the writer's own view.",
+    "Then the writer adds a limit: a laptop ban would be a mistake."
+   ],
+   "th": [
+    "ประโยคแรกรายงานสิ่งที่อาจารย์บางคนอ้าง ประโยคที่สองคือความเห็นของผู้เขียนเอง",
+    "แล้วผู้เขียนเพิ่มข้อจำกัด การห้ามใช้แล็ปท็อปจะเป็นความผิดพลาด"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Yes / No / Not Given",
+   "q": "Statement: \"Typed notes are as effective as handwritten notes.\" Does this agree with the views of the writer?",
+   "o": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+   ],
+   "a": 1,
+   "why": "ประโยคนี้เป็นสิ่งที่อาจารย์บางคนอ้าง (some lecturers claim) ไม่ใช่ผู้เขียน · ผู้เขียนตอบทันทีว่า I am not convinced = ไม่เห็นด้วย → NO",
+   "say": [
+    "The same words are in the passage, so yes is tempting. But some lecturers say them, not the writer.",
+    "The writer replies, I am not convinced. So the answer is no."
+   ],
+   "th": [
+    "คำเดียวกันอยู่ในบทความ เลยน่าตอบ yes แต่คนพูดคืออาจารย์บางคน ไม่ใช่ผู้เขียน",
+    "ผู้เขียนตอบว่า I am not convinced คำตอบจึงเป็น no"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Whose voice is it?",
+   "rows": [
+    [
+     "other people's view",
+     "some argue · critics claim · it is often said that"
+    ],
+    [
+     "writer agrees",
+     "This is clearly true. · Rightly, …"
+    ],
+    [
+     "writer disagrees",
+     "I am not convinced. · This is unlikely to …"
+    ],
+    [
+     "writer stays silent",
+     "only reports the view → NOT GIVEN"
+    ]
+   ],
+   "say": [
+    "Some argue and critics claim report other people. Does the writer then accept the idea, or reject it?",
+    "If the writer never reacts, the answer is not given."
+   ],
+   "th": [
+    "some argue กับ critics claim คือการรายงานความเห็นคนอื่น แล้วผู้เขียนรับหรือปฏิเสธความคิดนั้น",
+    "ถ้าผู้เขียนไม่แสดงท่าทีเลย คำตอบคือ not given"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Three advanced Not Given traps",
+   "items": [
+    "**Half match:** the text supports one part of the statement but says nothing about the other part",
+    "**Comparison:** the text mentions A and B but never compares them (cheaper, more popular, the first)",
+    "**Cause:** two things happen together, but the text never says one **caused** the other",
+    "If the text clearly says the opposite of any part, it is **False / No**, not Not Given"
+   ],
+   "say": [
+    "Trap one: half match, where one part is never mentioned. Trap two: a comparison the text never makes.",
+    "Trap three: cause. Two things happened, but did one cause the other?"
+   ],
+   "th": [
+    "กับดักแรก ตรงครึ่งเดียว มีส่วนหนึ่งที่ไม่ถูกพูดถึงเลย กับดักที่สอง การเปรียบเทียบที่บทความไม่เคยทำ",
+    "กับดักที่สาม เหตุและผล มีสองเรื่องเกิดขึ้น แต่เรื่องหนึ่งทำให้เกิดอีกเรื่องจริงไหม"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "True / False / Not Given",
+   "q": "Text: \"In March, the town opened a second bus route. During the same month, the number of cars entering the centre fell.\" Statement: \"The new bus route led to a fall in car traffic.\"",
+   "o": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "a": 2,
+   "why": "บทความบอกแค่ว่าสองเรื่องเกิดในเดือนเดียวกัน ไม่ได้บอกว่าสายรถเมล์ใหม่ทำให้รถยนต์ลดลง (led to = เป็นสาเหตุ) → NOT GIVEN",
+   "say": [
+    "Both facts are in the text, in the same month. So true looks safe.",
+    "But led to means caused, and the text never says that. Same time is not cause. Not given."
+   ],
+   "th": [
+    "ข้อเท็จจริงทั้งสองอยู่ในบทความ ในเดือนเดียวกัน true จึงดูปลอดภัย",
+    "แต่ led to แปลว่าเป็นสาเหตุ และบทความไม่ได้พูดแบบนั้น เกิดพร้อมกันไม่ใช่เหตุและผล คำตอบคือ not given"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "The decision test",
+   "rows": [
+    [
+     "find it",
+     "scan for a name, a number or a rare word · answers follow text order"
+    ],
+    [
+     "contradicted?",
+     "the text clearly says the opposite → FALSE / NO"
+    ],
+    [
+     "fully supported?",
+     "every part, even only, all, first, caused → TRUE / YES"
+    ],
+    [
+     "anything else",
+     "NOT GIVEN"
+    ]
+   ],
+   "say": [
+    "Find the spot. Does the text clearly say the opposite? Then false, or no.",
+    "Is every part supported, even only and first? Then true, or yes. Anything else is not given."
+   ],
+   "th": [
+    "หาจุดในบทความ บทความพูดตรงข้ามชัด ๆ ไหม ถ้าใช่ตอบ false หรือ no",
+    "ทุกส่วนมีหลักฐานไหม รวมถึง only และ first ถ้าใช่ตอบ true หรือ yes นอกนั้นคือ not given"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Before you answer, ask **whose voice** the statement is in (the writer or other people?) and circle the **risky words**: only, all, first, more, caused, should. One unsupported part = **Not Given**. Never answer from your own knowledge.",
+   "say": [
+    "Before you answer, ask whose voice it is, and circle risky words: only, all, first, caused.",
+    "One unsupported word means not given. Never use your own knowledge."
+   ],
+   "th": [
+    "ก่อนตอบ ถามว่าเป็นเสียงของใคร แล้ววงคำเสี่ยง only, all, first, caused",
+    "คำเดียวที่ไม่มีหลักฐาน แปลว่า not given และห้ามใช้ความรู้ของตัวเอง"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "The instructions say: \"Do the statements agree with the claims of the writer?\" Which answer set do you use?",
+   "o": [
+    "Yes / No / Not Given",
+    "True / False / Not Given",
+    "A, B, C or D",
+    "Agree / Disagree / Unsure"
+   ],
+   "a": 0,
+   "why": "claims / views of the writer (ความเห็นของผู้เขียน) → Yes / No / Not Given · information (ข้อเท็จจริง) → True / False / Not Given"
+  },
+  {
+   "q": "Writer: \"Typing is faster than writing by hand, but that speed tempts students to copy word for word.\" Statement: \"Students can type faster than they write by hand.\" (Yes / No / Not Given)",
+   "o": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+   ],
+   "a": 0,
+   "why": "ผู้เขียนเขียนเองว่า typing is faster than writing by hand → ตรงกับข้อความ → YES"
+  },
+  {
+   "q": "Writer: \"Banning laptops from lecture halls would be a mistake.\" Statement: \"Laptops should be banned from lecture halls.\" (Yes / No / Not Given)",
+   "o": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+   ],
+   "a": 1,
+   "why": "ผู้เขียนบอกว่าการห้ามเป็นความผิดพลาด → ขัดกับข้อความ → NO"
+  },
+  {
+   "q": "Writer: \"Some critics argue that homework should be abolished. This view has become popular among parents.\" Statement: \"Homework should be abolished.\" (Yes / No / Not Given)",
+   "o": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+   ],
+   "a": 2,
+   "why": "ผู้เขียนแค่รายงานว่ามีคนคิดแบบนี้และความคิดนี้แพร่หลาย ไม่ได้บอกว่าตัวเองเห็นด้วยหรือไม่ → NOT GIVEN"
+  },
+  {
+   "q": "Which phrase shows the writer's own opinion, not a reported one?",
+   "o": [
+    "Critics claim that…",
+    "It is often said that…",
+    "Some experts argue that…",
+    "I am not convinced that…"
+   ],
+   "a": 3,
+   "why": "I am not convinced = ความเห็นของผู้เขียนเอง · อีกสามข้อเป็นการรายงานความเห็นคนอื่น"
+  },
+  {
+   "q": "Text: \"The library is the only building on campus that stays open overnight.\" Statement: \"Several campus buildings are open all night.\" (True / False / Not Given)",
+   "o": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "a": 1,
+   "why": "only = มีแค่ตึกเดียว · several = หลายตึก → ขัดกันชัดเจน → FALSE"
+  },
+  {
+   "q": "Text: \"The museum opened a new science wing in May and also extended its weekend hours.\" Statement: \"The science wing is the most popular part of the museum.\" (True / False / Not Given)",
+   "o": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "a": 2,
+   "why": "บทความไม่ได้เปรียบเทียบความนิยม (most popular) → กับดักการเปรียบเทียบ → NOT GIVEN"
+  },
+  {
+   "q": "Text: \"Students who joined the reading club read more books and also reported feeling less stressed.\" Statement: \"Club members said they felt less stressed.\" (True / False / Not Given)",
+   "o": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+   ],
+   "a": 0,
+   "why": "reported feeling less stressed = said they felt less stressed (คำพ้องความหมาย) → TRUE"
+  },
+  {
+   "q": "Text: \"The bridge was finished in two years.\" Statement: \"The bridge was finished in two years and cost less than planned.\" Why is the answer Not Given?",
+   "o": [
+    "The years do not match.",
+    "Nothing is said about cost.",
+    "The text says it cost more than planned.",
+    "Most bridges go over budget."
+   ],
+   "a": 1,
+   "why": "ส่วนแรกตรง แต่ส่วนเรื่องค่าใช้จ่ายไม่มีในบทความเลย → กับดักตรงครึ่งเดียว"
+  },
+  {
+   "q": "Text: \"After the café opened, more students began studying in the library.\" Statement: \"The café caused more students to study in the library.\" What is the trap?",
+   "o": [
+    "a number trap",
+    "a spelling trap",
+    "a cause trap",
+    "a time trap"
+   ],
+   "a": 2,
+   "why": "after = เกิดทีหลัง ไม่ได้แปลว่าเป็นสาเหตุ (caused) → กับดักเหตุ-ผล"
+  },
+  {
+   "q": "Which word in a statement should make you check the text most carefully?",
+   "o": [
+    "the",
+    "students",
+    "and",
+    "only"
+   ],
+   "a": 3,
+   "why": "only / all / first เป็นคำเสี่ยง คำเดียวเปลี่ยนคำตอบได้ทั้งข้อ"
+  },
+  {
+   "q": "You know from real life that a statement is true, but the passage says nothing about it. What do you answer?",
+   "o": [
+    "True: it is a well-known fact",
+    "False: the text is wrong",
+    "Skip it and leave it blank",
+    "Not given: the text says nothing"
+   ],
+   "a": 3,
+   "why": "ตอบจากบทความเท่านั้น ไม่ใช่ความรู้ของเรา · และ IELTS ไม่หักคะแนนข้อผิด ห้ามเว้นว่าง"
+  }
+ ],
+ "notes": [
+  {
+   "h": "True/False/Not Given กับ Yes/No/Not Given",
+   "items": [
+    "information (ข้อเท็จจริง) → True / False / Not Given",
+    "views / claims of the writer (ความเห็น) → Yes / No / Not Given",
+    "False / No = บทความพูดตรงข้ามชัดเจน · Not Given = ข้อมูลไม่พอจะตัดสิน"
+   ]
+  },
+  {
+   "h": "กับดัก Not Given ขั้นสูง",
+   "items": [
+    "ตรงครึ่งเดียว: อีกครึ่งของประโยคไม่มีในบทความ",
+    "เปรียบเทียบ: บทความพูดถึง A และ B แต่ไม่ได้เทียบกัน",
+    "เหตุ-ผล: เกิดพร้อมกันหรือต่อกัน ไม่ได้แปลว่าเป็นสาเหตุ (caused, led to, because of)",
+    "เสียงคนอื่น: some argue / critics claim ที่ผู้เขียนไม่แสดงท่าที"
+   ]
+  },
+  {
+   "h": "คำเสี่ยงที่ต้องวง",
+   "items": [
+    "only · all · always · never · first · most",
+    "more / less than · caused · led to · should · will definitely"
+   ]
+  }
+ ]
+}
