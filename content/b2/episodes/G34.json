@@ -1,0 +1,407 @@
+{
+ "id": "G34",
+ "week": 25,
+ "level": "B2",
+ "track": "grammar",
+ "title_th": "เงื่อนไขที่ไม่ใช้ if: unless, provided that, as long as, otherwise, but for และ were to",
+ "title_en": "Conditionals beyond if: unless, provided that, otherwise, but for, were to",
+ "goal_th": "ใช้ unless (เว้นแต่ว่า) ให้ถูก และรู้ว่าเมื่อไรต้องใช้ if … not แทน ใช้ provided / providing (that), as long as, on condition that และ only if (พร้อมการกลับกริยา) สำหรับเงื่อนไขที่เข้มงวด ใช้ otherwise แทนประโยค if ที่ซ่อนอยู่ให้ถูกกาล ใช้ but for + คำนาม (= if it weren't for / if it hadn't been for) และใช้ were to หรือ Were … to สมมติอนาคตที่ไม่น่าเกิดหรือขอร้องอย่างสุภาพ",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Unless, otherwise, but for…",
+   "sub": "Conditions without if",
+   "say": [
+    "You'll pass, unless you skip this week. Unless, provided that, otherwise. Same idea as if, sharper tools.",
+    "Six ways to set a condition without if, and the traps behind them."
+   ],
+   "th": [
+    "คุณจะผ่าน เว้นแต่จะข้ามสัปดาห์นี้ Unless, provided that, otherwise ความหมายแบบ if แต่คมกว่า",
+    "หกวิธีตั้งเงื่อนไขโดยไม่ใช้ if และกับดักที่ซ่อนอยู่"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Unless = except if",
+   "a": {
+    "title": "Unless works: except if",
+    "items": [
+     "**Unless** it rains, we'll eat outside. (= except if it rains)",
+     "You can't enter **unless** you have a ticket.",
+     "Present tense after unless, never **will**"
+    ]
+   },
+   "b": {
+    "title": "Unless fails: the not is the cause",
+    "items": [
+     "I'll be surprised **if** he **doesn't** call. ✗ unless he calls",
+     "He'd look smarter **if** he **didn't** wear that jacket. ✗ unless",
+     "Surprise or feeling caused by the not → keep **if … not**"
+    ]
+   },
+   "say": [
+    "Unless means except if: unless it rains, we'll eat outside. Use present tense after it, never will.",
+    "But when the not itself causes the result, keep if not. I'll be surprised if he doesn't call."
+   ],
+   "th": [
+    "unless แปลว่า เว้นแต่ว่า unless it rains, we'll eat outside หลัง unless ใช้ปัจจุบันกาล ไม่ใช้ will",
+    "แต่ถ้าสิ่งที่ไม่เกิดเป็นต้นเหตุของผลลัพธ์ ให้ใช้ if not เช่น I'll be surprised if he doesn't call"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Strong conditions: only in this case",
+   "rows": [
+    [
+     "provided / providing (that)",
+     "You can join provided that you register by Friday."
+    ],
+    [
+     "as long as",
+     "You can borrow it as long as you return it."
+    ],
+    [
+     "on condition that",
+     "They'll lend us the room on condition that we clean it."
+    ],
+    [
+     "only if + inversion",
+     "Only if the price falls will we buy."
+    ],
+    [
+     "tense",
+     "present for the future: provided it stays dry"
+    ]
+   ],
+   "say": [
+    "Provided that, providing, as long as and on condition that all mean only if this happens.",
+    "Start with only if, and the main clause flips: only if the price falls will we buy."
+   ],
+   "th": [
+    "provided that, providing, as long as และ on condition that แปลว่า ก็ต่อเมื่อสิ่งนี้เกิดขึ้น",
+    "ถ้าขึ้นต้นด้วย only if ประโยคหลักต้องกลับกริยา only if the price falls will we buy"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Otherwise = if not (the sentence before)",
+   "rows": [
+    [
+     "future",
+     "Leave now. Otherwise, you'll miss the train."
+    ],
+    [
+     "present, unreal",
+     "I'm busy. Otherwise, I'd help you."
+    ],
+    [
+     "past, unreal",
+     "We took a taxi. Otherwise, we'd have been late."
+    ],
+    [
+     "spoken",
+     "Hurry up, or (else) you'll miss it."
+    ]
+   ],
+   "say": [
+    "Otherwise means if not, pointing back. Leave now. Otherwise, you'll miss the train.",
+    "Match the tense: I'm busy. Otherwise, I'd help. We took a taxi. Otherwise, we'd have been late."
+   ],
+   "th": [
+    "otherwise แปลว่า ถ้าไม่อย่างนั้น ชี้กลับไปที่ประโยคก่อนหน้า leave now. Otherwise, you'll miss the train.",
+    "เลือกกาลให้ตรง I'm busy. Otherwise, I'd help. และ we took a taxi. Otherwise, we'd have been late."
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "But for and were to",
+   "a": {
+    "title": "But for + noun = without",
+    "items": [
+     "**But for** your help, I **would have failed**.",
+     "= **If it hadn't been for** your help, … (past)",
+     "**If it weren't for** the noise, I'd love this flat. (now)",
+     "a noun after but for, not a subject + verb"
+    ]
+   },
+   "b": {
+    "title": "Were to = an unlikely or polite future",
+    "items": [
+     "If prices **were to** double, many shops **would** close.",
+     "Formal, no if: **Were** prices **to** double, …",
+     "Polite: If you **were to** move the date, would that help?"
+    ]
+   },
+   "say": [
+    "But for plus a noun means without it. But for your help, I would have failed.",
+    "Were to makes a future idea unlikely, or a request polite: if prices were to double, shops would close."
+   ],
+   "th": [
+    "but for + คำนาม แปลว่า ถ้าไม่มีสิ่งนั้น but for your help, I would have failed",
+    "were to ทำให้เรื่องอนาคตฟังดูไม่น่าเกิด หรือทำให้คำขอสุภาพ if prices were to double, shops would close"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "**Unless** the weather improves, the outdoor ceremony will move to the main hall.",
+     "unless = เว้นแต่ (ปัจจุบันกาล ไม่ใช้ will)"
+    ],
+    [
+     "You can submit the essay late, **provided that** you email your tutor first.",
+     "provided that = ก็ต่อเมื่อ"
+    ],
+    [
+     "Save your file every ten minutes. **Otherwise**, you could lose hours of work.",
+     "otherwise = ถ้าไม่ทำแบบนั้น"
+    ],
+    [
+     "**But for** a last-minute goal, the team would have lost the final.",
+     "but for + คำนาม = ถ้าไม่มี (อดีต)"
+    ],
+    [
+     "**Were** the university **to** raise its fees, fewer students would apply.",
+     "Were … to = สมมติอนาคตที่ไม่น่าเกิด (ทางการ)"
+    ]
+   ],
+   "say": [
+    "Five sentences. Find the condition in each one, then repeat."
+   ],
+   "th": [
+    "ห้าประโยค หาเงื่อนไขในแต่ละประโยค แล้วพูดตาม"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Traps",
+   "items": [
+    [
+     "You can't park here unless you will have a permit.",
+     "You can't park here **unless** you **have** a permit.",
+     "หลัง unless / provided / as long as ใช้ปัจจุบันกาล แม้จะพูดถึงอนาคต"
+    ],
+    [
+     "I'll be amazed unless she gets the job.",
+     "I'll be amazed **if** she **doesn't** get the job.",
+     "ความแปลกใจเกิดเพราะสิ่งที่ไม่เกิด → if … not ไม่ใช่ unless"
+    ],
+    [
+     "But for you helped me, I would fail.",
+     "**But for your help**, I **would have failed**.",
+     "but for + คำนาม · ผลในอดีตใช้ would have V3"
+    ],
+    [
+     "Only if you practice every day you will improve.",
+     "Only if you practice every day **will you** improve.",
+     "only if ขึ้นต้นประโยค → กลับกริยาในประโยคหลัก"
+    ]
+   ],
+   "say": [
+    "After unless and provided, use present tense. And a surprise caused by a not needs if not.",
+    "But for takes a noun, not a clause. Only if at the start flips the next verb: will you improve."
+   ],
+   "th": [
+    "หลัง unless และ provided ใช้ปัจจุบันกาล และความแปลกใจที่เกิดเพราะสิ่งที่ไม่เกิด ต้องใช้ if not",
+    "but for ตามด้วยคำนาม ไม่ใช่ประโยค และ only if ที่ขึ้นต้นประโยคทำให้กริยาถัดไปกลับ เป็น will you improve"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "TOEIC Part 5",
+   "q": "Employees may work from home on Fridays ___ their weekly reports are submitted on time.",
+   "o": [
+    "unless",
+    "otherwise",
+    "provided that",
+    "but for"
+   ],
+   "a": 2,
+   "why": "ทำงานจากบ้านได้ก็ต่อเมื่อส่งรายงานตรงเวลา = เงื่อนไขที่เข้มงวด → provided that · unless ทำให้ความหมายกลับ (เว้นแต่ส่งตรงเวลา) · otherwise เชื่อมสองประโยคแบบนี้ไม่ได้ · but for ต้องตามด้วยคำนาม ไม่ใช่ประโยค",
+   "say": [
+    "Unless flips the meaning. But for needs a noun, and otherwise can't join these two clauses.",
+    "Working from home depends on the reports, so the condition word is provided that."
+   ],
+   "th": [
+    "unless ทำให้ความหมายกลับด้าน but for ต้องตามด้วยคำนาม และ otherwise เชื่อมสองประโยคย่อยนี้ไม่ได้",
+    "การทำงานจากบ้านขึ้นอยู่กับการส่งรายงาน คำเงื่อนไขที่ถูกจึงเป็น provided that"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "IELTS Task 2 upgrade: in each essay, use **one strong condition** (provided that, as long as) and **one formal hypothesis** (were to, but for). Then check two things: **present tense** after unless and provided, and **a noun** after but for.",
+   "say": [
+    "In each essay, try one strong condition, like provided that, and one formal one, like were to.",
+    "Then check: present tense after unless and provided, and a noun after but for."
+   ],
+   "th": [
+    "ในเรียงความแต่ละเรื่อง ลองใช้เงื่อนไขแบบเข้มงวดหนึ่งครั้ง เช่น provided that และแบบทางการหนึ่งครั้ง เช่น were to",
+    "แล้วเช็กว่า หลัง unless และ provided ใช้ปัจจุบันกาล และหลัง but for เป็นคำนาม"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "___ you have a valid student card, you can't borrow books from the library.",
+   "o": [
+    "If",
+    "Unless",
+    "Provided",
+    "As long as"
+   ],
+   "a": 1,
+   "why": "ไม่มีบัตรก็ยืมไม่ได้ = เว้นแต่จะมีบัตร → Unless (= If you don't have) · If / Provided / As long as ทำให้ความหมายกลับ"
+  },
+  {
+   "q": "You can borrow my camera ___ you bring it back by Sunday.",
+   "o": [
+    "providing",
+    "unless",
+    "otherwise",
+    "but for"
+   ],
+   "a": 0,
+   "why": "ยืมได้ก็ต่อเมื่อคืนภายในวันอาทิตย์ → providing (= provided that) · but for ตามด้วยคำนาม · otherwise ไม่ใช้เชื่อมแบบนี้"
+  },
+  {
+   "q": "I'll be very surprised ___ Ken doesn't win the prize.",
+   "o": [
+    "unless",
+    "provided",
+    "if",
+    "otherwise"
+   ],
+   "a": 2,
+   "why": "ความแปลกใจเกิดเพราะเคนไม่ชนะ (สิ่งที่ไม่เกิดเป็นต้นเหตุ) → if … not · ใช้ unless ไม่ได้"
+  },
+  {
+   "q": "We should book the tickets today. ___, they might sell out.",
+   "o": [
+    "Unless",
+    "Provided that",
+    "But for",
+    "Otherwise"
+   ],
+   "a": 3,
+   "why": "ถ้าไม่จองวันนี้ ตั๋วอาจหมด → Otherwise ชี้กลับไปที่ประโยคก่อน (= if we don't book today)"
+  },
+  {
+   "q": "I'm working this weekend. Otherwise, I ___ to the beach with you.",
+   "o": [
+    "will go",
+    "would go",
+    "went",
+    "would have gone"
+   ],
+   "a": 1,
+   "why": "ความจริงตอนนี้คือต้องทำงาน → ถ้าไม่ต้องทำงานก็จะไป = สมมติปัจจุบัน would + V1"
+  },
+  {
+   "q": "Our flight was delayed. Otherwise, we ___ in time for the dinner.",
+   "o": [
+    "would arrive",
+    "will arrive",
+    "would have arrived",
+    "had arrived"
+   ],
+   "a": 2,
+   "why": "เรื่องในอดีต (เครื่องดีเลย์ไปแล้ว) → otherwise + would have V3"
+  },
+  {
+   "q": "___ the heavy rain, the festival would have been a great success.",
+   "o": [
+    "But for",
+    "Unless",
+    "Provided",
+    "Otherwise"
+   ],
+   "a": 0,
+   "why": "ตามด้วยคำนาม (the heavy rain) + ผลสมมติในอดีต → But for = ถ้าไม่มีฝนหนัก"
+  },
+  {
+   "q": "If it ___ for my brother's advice, I would have chosen the wrong course.",
+   "o": [
+    "wasn't",
+    "weren't",
+    "isn't",
+    "hadn't been"
+   ],
+   "a": 3,
+   "why": "ผลในอดีต (would have chosen) → if it hadn't been for = ถ้าไม่มีคำแนะนำของพี่ชาย · if it weren't for ใช้กับปัจจุบัน"
+  },
+  {
+   "q": "If the city ___ ban cars from the center, how would people get to work?",
+   "o": [
+    "were to",
+    "will",
+    "would",
+    "is going to"
+   ],
+   "a": 0,
+   "why": "สมมติอนาคตที่ไม่น่าเกิด + would ในอีกฝั่ง → If … were to + V1"
+  },
+  {
+   "q": "___ the company to move abroad, most of its staff would not follow.",
+   "o": [
+    "If",
+    "Were",
+    "Should",
+    "Had"
+   ],
+   "a": 1,
+   "why": "Were + ประธาน + to + V1 = If the company were to move (แบบทางการ ไม่มี if) · Should / Had ไม่ตามด้วย to"
+  },
+  {
+   "q": "Only if the price drops ___ a new laptop.",
+   "o": [
+    "I will buy",
+    "I buy",
+    "will I buy",
+    "I would buy"
+   ],
+   "a": 2,
+   "why": "Only if ขึ้นต้นประโยค → ประโยคหลักกลับกริยา will I buy"
+  },
+  {
+   "q": "\"You can go out as long as you finish your homework.\" This means:",
+   "o": [
+    "You can go out and do your homework later.",
+    "You can't go out at all tonight.",
+    "You don't need to do your homework.",
+    "You must finish your homework first."
+   ],
+   "a": 3,
+   "why": "as long as = ก็ต่อเมื่อ → ต้องทำการบ้านให้เสร็จก่อนจึงออกไปได้"
+  }
+ ],
+ "notes": [
+  {
+   "h": "unless และเงื่อนไขแบบเข้มงวด",
+   "items": [
+    "unless = เว้นแต่ (= if … not) · ตามด้วยปัจจุบันกาล แม้พูดถึงอนาคต",
+    "ห้ามใช้ unless เมื่อสิ่งที่ไม่เกิดเป็นต้นเหตุ: I'll be surprised if he doesn't call.",
+    "provided (that) / providing (that) / as long as / on condition that = ก็ต่อเมื่อ",
+    "Only if + ประโยค + กริยากลับ: Only if the price falls will we buy."
+   ]
+  },
+  {
+   "h": "otherwise = ถ้าไม่อย่างนั้น",
+   "items": [
+    "ชี้กลับไปที่ประโยคก่อนหน้า: Leave now. Otherwise, you'll miss the train.",
+    "ปัจจุบันไม่จริง: I'm busy. Otherwise, I'd help.",
+    "อดีตไม่จริง: We took a taxi. Otherwise, we'd have been late.",
+    "ภาษาพูด: …, or (else) …"
+   ]
+  },
+  {
+   "h": "สมมติแบบทางการ",
+   "items": [
+    "but for + คำนาม = if it weren't for (ตอนนี้) / if it hadn't been for (อดีต)",
+    "If + ประธาน + were to + V1, … would … (อนาคตที่ไม่น่าเกิด หรือขอร้องอย่างสุภาพ)",
+    "Were + ประธาน + to + V1, … (ทางการ ไม่มี if)"
+   ]
+  }
+ ]
+}

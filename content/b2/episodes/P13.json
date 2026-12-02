@@ -1,0 +1,386 @@
+{
+ "id": "P13",
+ "week": 22,
+ "level": "B2",
+ "track": "sound",
+ "title_th": "เสียงเน้นในตระกูลคำวิชาการ: เติมท้ายคำแล้วเสียงเน้นย้ายที่",
+ "title_en": "Word stress in academic word families",
+ "goal_th": "รู้ว่าท้ายคำแบบไหนไม่ย้ายเสียงเน้น (-ment, -ness, -er, -ful, -able) แบบไหนดึงเสียงเน้นไปไว้พยางค์ก่อนท้ายคำ (-ic, -ical, -ity, -ian, -ial) และแบบไหนรับเสียงเน้นเอง (-ee, -eer, -ese) ออกเสียงตระกูลคำวิชาการที่เสียงเน้นย้ายได้ถึงสามที่ (analyze, analysis, analytical) ลดสระที่ไม่เน้นเป็นเสียง schwa และใช้เสียงเน้นแยกคำนามกับกริยาอย่าง increase / exports ตอนบรรยายกราฟ",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "ANalyze → aNALysis → anaLYTical",
+   "sub": "Academic word families: when the stress jumps",
+   "say": [
+    "Say analyze. Now analysis. Did the strong beat jump? It should. Long words move their stress, and listeners notice.",
+    "When a word grows a suffix, the stress often jumps. Hit the wrong syllable, and listeners may miss it."
+   ],
+   "th": [
+    "ลองพูด analyze แล้วพูด analysis เสียงหนักกระโดดไหม ควรกระโดดนะ คำยาวย้ายเสียงหนัก และคนฟังสังเกตได้",
+    "เมื่อคำเติมท้ายคำ เสียงเน้นมักกระโดด เน้นผิดพยางค์ คนฟังอาจจับคำไม่ได้"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Three kinds of suffix",
+   "rows": [
+    [
+     "stays put",
+     "-ment -ness -er -ful -able → deVELop → deVELopment"
+    ],
+    [
+     "jumps to just before",
+     "-ic -ical -ity -ian -ial → HIStory → hisTORical"
+    ],
+    [
+     "lands on the suffix",
+     "-ee -eer -ese → trainEE · volunTEER · JapanESE"
+    ]
+   ],
+   "say": [
+    "Some suffixes leave the stress alone: develop, development. Employ, employer.",
+    "Others pull it just before them: history, historical. A few take it themselves: trainee, volunteer."
+   ],
+   "th": [
+    "ท้ายคำบางตัวไม่ย้ายเสียงเน้น develop, development / employ, employer",
+    "บางตัวดึงเสียงเน้นมาไว้ก่อนหน้ามัน history, historical บางตัวรับเสียงเน้นเอง trainee, volunteer"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Families that jump",
+   "v": "eric",
+   "items": [
+    [
+     "**analyze**, **analysis**, **analytical**",
+     "AN-a-lyze → a-NAL-y-sis → an-a-LYT-i-cal"
+    ],
+    [
+     "**politics**, **political**, **politician**",
+     "POL-i-tics → po-LIT-i-cal → pol-i-TI-cian"
+    ],
+    [
+     "**democrat**, **democracy**, **democratic**",
+     "DEM-o-crat → de-MOC-ra-cy → dem-o-CRAT-ic"
+    ],
+    [
+     "**philosophy**, **philosophical**",
+     "phi-LOS-o-phy → phil-o-SOPH-i-cal"
+    ],
+    [
+     "**strategy**, **strategic**",
+     "STRAT-e-gy → stra-TE-gic"
+    ]
+   ],
+   "say": [
+    "Listen to the strong syllable move to the right as each word grows. Then say the whole family yourself."
+   ],
+   "th": [
+    "ฟังพยางค์ที่เน้นเลื่อนไปทางขวาเมื่อคำยาวขึ้น แล้วพูดทั้งตระกูลคำด้วยตัวเอง"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "The vowel changes too",
+   "a": {
+    "title": "Stressed: full, clear vowel",
+    "items": [
+     "**DEM**ocrat: dem as in bed",
+     "**POL**itics: pol as in doll",
+     "**AT**om: at as in cat"
+    ]
+   },
+   "b": {
+    "title": "Unstressed: weak uh (schwa)",
+    "items": [
+     "de**MOC**racy: de → duh",
+     "po**LIT**ical: po → puh",
+     "a**TOM**ic: a → uh"
+    ]
+   },
+   "say": [
+    "When stress moves, vowels change. Democrat starts with a full, clear vowel. In democracy, it shrinks to uh.",
+    "Keep every vowel full, and the rhythm goes flat and words get harder to catch."
+   ],
+   "th": [
+    "เมื่อเสียงเน้นย้าย สระก็เปลี่ยน democrat ขึ้นต้นด้วยสระเต็มและชัด แต่ใน democracy หดเหลือเสียง เออะ",
+    "ถ้าออกเสียงสระเต็มทุกตัว จังหวะจะแบน และคนฟังจับคำได้ยากขึ้น"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Noun or verb? Stress decides (graph language)",
+   "items": [
+    "a sharp **IN**crease (noun) → sales in**CREASED** (verb)",
+    "a slight **DE**crease → numbers de**CREASED**",
+    "rice **EX**ports → Thailand ex**PORTS** rice",
+    "good **PRO**gress → the project pro**GRESSED**"
+   ],
+   "say": [
+    "In graph language, stress shows noun or verb: a sharp increase, but sales increased.",
+    "Exports and progress work the same way. Use this pattern when you describe charts."
+   ],
+   "th": [
+    "ในภาษาบรรยายกราฟ เสียงเน้นบอกว่าเป็นคำนามหรือกริยา a sharp increase เน้นหน้า แต่ sales increased เน้นหลัง",
+    "exports กับ progress ก็เหมือนกัน ใช้กฎนี้ตอนบรรยายกราฟ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Common stress slips",
+   "items": [
+    [
+     "de-ve-lop-MENT",
+     "de**VEL**opment",
+     "-ment ไม่ย้ายเสียงเน้น ยังเน้นที่ VEL เหมือน develop"
+    ],
+    [
+     "CAN-a-di-an",
+     "ca**NA**dian",
+     "-ian ดึงเสียงเน้นมาไว้ก่อนท้ายคำ (CAN-a-da → ca-NA-di-an)"
+    ],
+    [
+     "IN-ter-view-ee",
+     "interview**EE**",
+     "-ee รับเสียงเน้นเอง เหมือน trainee · ข้อยกเว้น: comMITtee, COFfee"
+    ],
+    [
+     "AN-a-lyt-i-cal",
+     "ana**LYT**ical",
+     "-ical ดึงเสียงเน้นมาไว้พยางค์ก่อนหน้า"
+    ]
+   ],
+   "say": [
+    "Development keeps the stress of develop. Canadian moves it: Canada, Canadian.",
+    "Interviewee stresses the ending, like trainee. Exceptions: committee and coffee."
+   ],
+   "th": [
+    "development เน้นตำแหน่งเดียวกับ develop แต่ Canadian ย้ายเสียงเน้น Canada, Canadian",
+    "interviewee เน้นท้ายคำ เหมือน trainee ข้อยกเว้นคือ committee กับ coffee"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Say them in sentences",
+   "v": "george",
+   "items": [
+    [
+     "The **analysis** points to a **strategic** mistake.",
+     "a-NAL-y-sis · stra-TE-gic"
+    ],
+    [
+     "She works as a **volunteer** for a **political** campaign.",
+     "vol-un-TEER · po-LIT-i-cal"
+    ],
+    [
+     "A healthy **democracy** needs **democratic** habits, not just elections.",
+     "de-MOC-ra-cy · dem-o-CRAT-ic"
+    ],
+    [
+     "Both the **employer** and the **interviewee** signed the form.",
+     "em-PLOY-er · in-ter-view-EE"
+    ]
+   ],
+   "say": [
+    "Now in sentences. Make each stressed syllable long and loud, and let the weak ones go soft."
+   ],
+   "th": [
+    "ทีนี้ในประโยค พยางค์ที่เน้นให้ยาวและดัง ส่วนพยางค์เบาปล่อยให้เบา"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Odd one out",
+   "q": "Which word has its main stress on a different syllable from the other three?",
+   "o": [
+    "development",
+    "volunteer",
+    "analysis",
+    "political"
+   ],
+   "a": 1,
+   "why": "de-VEL-op-ment, a-NAL-y-sis, po-LIT-i-cal เน้นพยางค์ที่สองทั้งหมด · vol-un-TEER เน้นพยางค์ที่สาม (-eer รับเสียงเน้นเอง)",
+   "say": [
+    "Development, analysis and political all hit the second syllable. Count the beats.",
+    "Volunteer stresses its ending, the third syllable. That's the odd one out."
+   ],
+   "th": [
+    "development, analysis และ political เน้นพยางค์ที่สองทั้งหมด ลองนับพยางค์",
+    "volunteer เน้นท้ายคำ คือพยางค์ที่สาม จึงเป็นตัวที่ต่าง"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Family notebook: one line per academic family, with the **stressed syllable underlined** in every member: a**nal**ysis · ana**lyt**ical. Before a presentation, check your **five longest words** in a dictionary: the ˈ mark comes **just before** the stressed syllable.",
+   "say": [
+    "Keep a family notebook, with the stressed syllable underlined in every word.",
+    "Before a presentation, look up your five longest words. The stress mark sits just before the strong syllable."
+   ],
+   "th": [
+    "ทำสมุดตระกูลคำ ขีดเส้นใต้พยางค์ที่เน้นในทุกคำ",
+    "ก่อนพรีเซนต์ เปิดพจนานุกรมเช็กคำที่ยาวที่สุดห้าคำ เครื่องหมายเน้นเสียงอยู่หน้าพยางค์ที่เน้นพอดี"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Where is the main stress in \"analysis\"?",
+   "o": [
+    "AN-a-ly-sis",
+    "a-NAL-y-sis",
+    "a-na-LY-sis",
+    "a-na-ly-SIS"
+   ],
+   "a": 1,
+   "why": "a-NAL-y-sis · ต่างจาก analyze ที่เน้น AN"
+  },
+  {
+   "q": "Where is the main stress in \"analytical\"?",
+   "o": [
+    "an-a-LYT-i-cal",
+    "AN-a-lyt-i-cal",
+    "a-NAL-yt-i-cal",
+    "an-a-lyt-I-cal"
+   ],
+   "a": 0,
+   "why": "-ical ดึงเสียงเน้นมาไว้พยางค์ก่อนหน้า → an-a-LYT-i-cal"
+  },
+  {
+   "q": "Which suffix does NOT move the stress?",
+   "o": [
+    "-ical",
+    "-ity",
+    "-ian",
+    "-ment"
+   ],
+   "a": 3,
+   "why": "-ment ไม่ย้ายเสียงเน้น (deVELop → deVELopment) · -ical, -ity, -ian ดึงเสียงเน้นมาไว้ก่อนท้ายคำ"
+  },
+  {
+   "q": "Where is the main stress in \"politician\"?",
+   "o": [
+    "POL-i-ti-cian",
+    "po-LI-ti-cian",
+    "pol-i-TI-cian",
+    "pol-i-ti-CIAN"
+   ],
+   "a": 2,
+   "why": "-ian ดึงเสียงเน้นมาไว้พยางค์ก่อนหน้า → pol-i-TI-cian"
+  },
+  {
+   "q": "Which word has its stress ON the suffix?",
+   "o": [
+    "employer",
+    "trainee",
+    "movement",
+    "careful"
+   ],
+   "a": 1,
+   "why": "-ee รับเสียงเน้นเอง → trai-NEE · -er, -ment, -ful ไม่ย้ายเสียงเน้น"
+  },
+  {
+   "q": "In \"democracy\", the first syllable \"de\" sounds like:",
+   "o": [
+    "a full 'dee'",
+    "a stressed 'DEM'",
+    "silent",
+    "a weak 'duh'"
+   ],
+   "a": 3,
+   "why": "พยางค์ที่ไม่เน้นมักกลายเป็นเสียง schwa (เออะ) → duh"
+  },
+  {
+   "q": "\"There was a sharp increase in sales.\" Here, increase is stressed on:",
+   "o": [
+    "the first syllable (IN-crease)",
+    "the second syllable (in-CREASE)",
+    "both syllables equally",
+    "neither syllable"
+   ],
+   "a": 0,
+   "why": "increase ในประโยคนี้เป็นคำนาม (a sharp increase) → เน้นพยางค์แรก"
+  },
+  {
+   "q": "\"Thailand exports rice to many countries.\" Here, exports is a verb, so it sounds like:",
+   "o": [
+    "EX-ports",
+    "ex-PORTS",
+    "EX-PORTS (both strong)",
+    "ex-ports (no stress)"
+   ],
+   "a": 1,
+   "why": "กริยาสองพยางค์คู่นี้เน้นพยางค์หลัง → ex-PORTS · คำนามเน้นพยางค์หน้า (rice EX-ports)"
+  },
+  {
+   "q": "Which pair keeps the stress on the SAME syllable?",
+   "o": [
+    "history → historical",
+    "Canada → Canadian",
+    "develop → development",
+    "strategy → strategic"
+   ],
+   "a": 2,
+   "why": "-ment ไม่ย้ายเสียงเน้น · คู่อื่นเสียงเน้นย้ายทั้งหมด (HIS → TOR, CAN → NA, STRAT → TE)"
+  },
+  {
+   "q": "Which word is stressed on the third syllable?",
+   "o": [
+    "political",
+    "development",
+    "democracy",
+    "volunteer"
+   ],
+   "a": 3,
+   "why": "vol-un-TEER (-eer รับเสียงเน้นเอง) · อีกสามคำเน้นพยางค์ที่สอง"
+  },
+  {
+   "q": "Why do unstressed vowels matter?",
+   "o": [
+    "Keeping every vowel full blurs English rhythm.",
+    "Unstressed vowels are always written in capitals.",
+    "English has no unstressed vowels at all.",
+    "They are only used in British English."
+   ],
+   "a": 0,
+   "why": "ภาษาอังกฤษมีจังหวะหนักเบา สระที่ไม่เน้นจะเบาลง (schwa) ถ้าออกเสียงเต็มทุกตัว คนฟังจับคำยาก"
+  },
+  {
+   "q": "In a dictionary, the stress mark ˈ appears:",
+   "o": [
+    "just after the stressed syllable",
+    "at the end of the word",
+    "before the stressed syllable",
+    "under the vowel"
+   ],
+   "a": 2,
+   "why": "เครื่องหมาย ˈ อยู่หน้าพยางค์ที่เน้น เช่น /əˈnæl.ə.sɪs/"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ท้ายคำสามแบบ",
+   "items": [
+    "ไม่ย้าย: -ment, -ness, -er, -ful, -able (deVELop → deVELopment, emPLOY → emPLOYer)",
+    "ดึงเสียงเน้นไปไว้ก่อนท้ายคำ: -ic, -ical, -ity, -ian, -ial (HIStory → hisTORical, CANada → caNAdian)",
+    "รับเสียงเน้นเอง: -ee, -eer, -ese (trainEE, volunTEER, JapanESE) · ข้อยกเว้น: comMITtee, COFfee"
+   ]
+  },
+  {
+   "h": "ตระกูลคำที่เสียงเน้นย้าย",
+   "items": [
+    "ANalyze → aNALysis → anaLYTical",
+    "POLitics → poLITical → poliTIcian",
+    "DEMocrat → deMOCracy → demoCRATic",
+    "phiLOSophy → philoSOPHical · STRATegy → straTEgic · ATom → aTOMic"
+   ]
+  },
+  {
+   "h": "คำนาม / กริยา ในการบรรยายกราฟ",
+   "items": [
+    "INcrease / inCREASE · DEcrease / deCREASE",
+    "EXport / exPORT · PROgress / proGRESS",
+    "สระที่ไม่เน้นมักกลายเป็นเสียง เออะ (schwa): deMOCracy, poLITical"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "id": "X14",
+ "week": 24,
+ "level": "B2",
+ "track": "toeic",
+ "title_th": "TOEIC Part 7 สามข้อความ (triple passages): จัดแผนที่ชุดข้อความ ถือเบาะแสข้ามสามชิ้น และข้อมูลใหม่ล้มข้อมูลเก่า",
+ "title_en": "TOEIC Part 7 triple passages: map the set, carry clues, track changes",
+ "goal_th": "ใช้เวลาสั้น ๆ ติดป้ายแต่ละข้อความ (ประเภท ผู้ส่ง วันที่) วงกฎในข้อความแรก (ราคา กำหนดเวลา or more, by) มาร์กคำบอกการเปลี่ยนแปลง (moved, swapped, instead) เชื่อมข้อมูลสองถึงสามข้อความเพื่อตอบ เชื่อข้อความที่ลงวันที่ทีหลังเมื่อข้อมูลขัดกัน และจับคู่คนจากบทบาทแม้ชื่อเปลี่ยน",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Three texts, one story",
+   "sub": "Triple passages: map, carry, update",
+   "say": [
+    "A web page, an email, and a reply. Three texts, five questions, one story. Map it first, and it's easy.",
+    "The new skill: tracking changes. A later text can cancel an earlier one."
+   ],
+   "th": [
+    "หน้าเว็บ อีเมล และอีเมลตอบกลับ สามข้อความ ห้าคำถาม เรื่องเดียว วางแผนก่อน แล้วจะง่าย",
+    "ทักษะใหม่คือการตามการเปลี่ยนแปลง ข้อความที่มาทีหลังล้างข้อความก่อนหน้าได้"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Map the set first",
+   "items": [
+    "**Label each text:** type, sender, date (web page · email · reply)",
+    "**Circle the rules** in text one: prices, deadlines, **or more**, **by**",
+    "**Mark the change words:** moved, swapped, instead, no longer",
+    "**Three-text questions** often come last in the set"
+   ],
+   "say": [
+    "First, label each text: type, sender and date. Then circle the rules: prices, deadlines, or more, and by.",
+    "Mark change words: moved, swapped, instead. Three-text questions often come last."
+   ],
+   "th": [
+    "ขั้นแรก ติดป้ายแต่ละข้อความ ประเภท ผู้ส่ง และวันที่ แล้ววงกฎ ราคา กำหนดเวลา คำว่า or more และ by",
+    "มาร์กคำบอกการเปลี่ยนแปลง เช่น moved, swapped, instead คำถามที่ต้องใช้สามข้อความมักมาท้ายชุด"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Text 1: web page",
+   "items": [
+    "**Riverside Business Skills Day** · Saturday, May 9 · Hall C",
+    "10:00 a.m. **Negotiation Basics** · 2:00 p.m. **Writing Clear Emails**",
+    "Fee: $60 per person · groups of **four or more**: **$50** each",
+    "Register **by April 20** to receive a **free lunch voucher**."
+   ],
+   "say": [
+    "Text one, a web page: two sessions, a group price, and a deadline bonus.",
+    "These rules rarely answer alone. They wait for a fact in another text."
+   ],
+   "th": [
+    "ข้อความที่หนึ่ง หน้าเว็บ สองหัวข้อ ราคากลุ่ม และของแถมถ้าลงทะเบียนทันกำหนด",
+    "กฎแบบนี้แทบไม่เคยตอบคำถามได้เอง มันรอข้อเท็จจริงจากข้อความอื่น"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Text 2: email, April 24",
+   "items": [
+    "**From:** Ana Cruz, Office Manager, Delmar Logistics · **To:** Registration desk",
+    "I'd like to register **four** of our staff for the Skills Day.",
+    "One of them, **Mr. Park**, has a client visit that morning and **cannot arrive until 1:30**.",
+    "He is most interested in **negotiation**. Could he still join that session?"
+   ],
+   "say": [
+    "Text two, an email dated April twenty-fourth. Note the date, the number four and Mr. Park's problem.",
+    "He arrives at one thirty, but negotiation is at ten. Remember that."
+   ],
+   "th": [
+    "ข้อความที่สอง อีเมลลงวันที่ยี่สิบสี่เมษายน สังเกตวันที่ ตัวเลขสี่ และปัญหาของคุณพาร์ก",
+    "เขามาถึงบ่ายโมงครึ่ง แต่ negotiation เริ่มสิบโมง จำไว้"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Text 3: reply, April 25",
+   "items": [
+    "**From:** Leo Grant, Event Coordinator · **To:** Ana Cruz",
+    "Thank you for registering your team.",
+    "Because of a speaker's travel plans, the two sessions have **swapped times**.",
+    "Your invoice will follow. Payment is due **on the day of the event**."
+   ],
+   "say": [
+    "Text three, the reply. One small word changes everything: swapped.",
+    "Negotiation moves to the afternoon. When texts disagree, the latest one wins."
+   ],
+   "th": [
+    "ข้อความที่สาม อีเมลตอบกลับ คำเล็ก ๆ คำเดียวเปลี่ยนทุกอย่าง คือ swapped",
+    "หัวข้อ negotiation ย้ายไปช่วงบ่าย เมื่อข้อความขัดกัน ข้อความล่าสุดชนะ"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Two texts",
+   "q": "How much will Delmar Logistics pay for each employee?",
+   "o": [
+    "$60",
+    "$40",
+    "$55",
+    "$50"
+   ],
+   "a": 3,
+   "why": "ข้อความที่สองลงทะเบียนสี่คน + ข้อความที่หนึ่งบอกว่ากลุ่มสี่คนขึ้นไปจ่ายคนละ $50 → $50 · $60 คือราคาปกติ เป็นกับดักของคนที่อ่านแค่ข้อความแรก",
+   "say": [
+    "Sixty dollars is the normal fee, a trap if you read only text one.",
+    "Text two says four staff. Text one says four or more pay fifty each. Fifty dollars."
+   ],
+   "th": [
+    "หกสิบดอลลาร์คือราคาปกติ เป็นกับดักถ้าอ่านแค่ข้อความแรก",
+    "ข้อความที่สองบอกว่าสี่คน ข้อความที่หนึ่งบอกว่าสี่คนขึ้นไปจ่ายคนละห้าสิบ จึงตอบห้าสิบดอลลาร์"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Three texts",
+   "q": "Which session will Mr. Park most likely attend?",
+   "o": [
+    "Writing Clear Emails, at 2:00 p.m.",
+    "Negotiation Basics, at 2:00 p.m.",
+    "Negotiation Basics, at 10:00 a.m.",
+    "None, because he arrives too late"
+   ],
+   "a": 1,
+   "why": "ข้อความที่สอง: มาถึง 1:30 และสนใจ negotiation · ข้อความที่หนึ่ง: เดิม negotiation 10:00 · ข้อความที่สาม: สองหัวข้อสลับเวลา → negotiation ย้ายไป 14:00 · 10:00 a.m. เป็นข้อมูลเก่า",
+   "say": [
+    "Text one puts negotiation at ten, too early for Mr. Park. That's old information.",
+    "Text three swaps the sessions, so negotiation moves to two, after he arrives: Negotiation Basics, at two p.m."
+   ],
+   "th": [
+    "ข้อความที่หนึ่งให้ negotiation อยู่สิบโมง เช้าเกินไปสำหรับคุณพาร์ก นั่นเป็นข้อมูลเก่า",
+    "ข้อความที่สามสลับเวลา negotiation จึงย้ายไปบ่ายสอง หลังเขามาถึง จึงตอบ Negotiation Basics ตอนบ่ายสอง"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Two traps of triple sets",
+   "a": {
+    "title": "Old information",
+    "items": [
+     "Text 1 says 10:00, text 3 says **swapped**",
+     "When texts disagree, the **later date** wins",
+     "Change words: moved, postponed, instead, no longer"
+    ]
+   },
+   "b": {
+    "title": "New names",
+    "items": [
+     "Ms. Cruz → **the office manager** → **you**",
+     "Delmar Logistics → **your team**",
+     "Match people by **role**, not only by name"
+    ]
+   },
+   "say": [
+    "Trap one: old information. When texts disagree, trust the later date.",
+    "Trap two: new names. Ms. Cruz becomes the office manager, or just you. Match people by their role."
+   ],
+   "th": [
+    "กับดักแรก ข้อมูลเก่า เมื่อข้อความขัดกัน ให้เชื่อข้อความที่ลงวันที่ทีหลัง",
+    "กับดักที่สอง ชื่อเปลี่ยน คุณครูซกลายเป็น the office manager หรือแค่ you ให้จับคู่คนจากบทบาท"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Triple-set routine (about **five minutes** a set): **label** the three texts → **circle the rules** in text 1 → **mark change words** → answer one-text questions first → finish with the cross-text ones. Write the clue path: **4 staff → group rate → $50**.",
+   "say": [
+    "Routine: label the texts, circle the rules, mark change words, and answer one-text questions first.",
+    "For cross-text questions, write the clue path: four staff, group rate, fifty."
+   ],
+   "th": [
+    "ขั้นตอน ติดป้ายข้อความ วงกฎ มาร์กคำบอกการเปลี่ยนแปลง แล้วตอบข้อที่ใช้ข้อความเดียวก่อน",
+    "ข้อที่ต้องใช้หลายข้อความ ให้เขียนเส้นทางเบาะแส สี่คน ราคากลุ่ม ห้าสิบ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What is suggested about the Delmar Logistics staff?",
+   "o": [
+    "They will not get lunch vouchers.",
+    "They registered before April 20.",
+    "They will each pay $60.",
+    "They will attend only the morning session."
+   ],
+   "a": 0,
+   "why": "ลงทะเบียน 24 เมษายน หลังกำหนด 20 เมษายน → ไม่ได้คูปองอาหารกลางวัน (ต้องใช้ข้อความที่หนึ่งกับสอง)"
+  },
+  {
+   "q": "Why did Ms. Cruz write the email?",
+   "o": [
+    "To complain that the group price is too high",
+    "To register staff and ask about a session",
+    "To cancel a booking for her whole team",
+    "To ask for a different event date"
+   ],
+   "a": 1,
+   "why": "อีเมลลงทะเบียนพนักงานสี่คน และถามว่าคุณพาร์กเข้าหัวข้อ negotiation ได้ไหม"
+  },
+  {
+   "q": "In text 3, the word \"swapped\" is closest in meaning to",
+   "o": [
+    "canceled",
+    "delayed",
+    "shortened",
+    "exchanged"
+   ],
+   "a": 3,
+   "why": "swap = สลับกัน แลกกัน → exchanged · canceled / delayed เป็นความหมายที่ผิด"
+  },
+  {
+   "q": "According to the reply, when is payment due?",
+   "o": [
+    "by April 20",
+    "on April 25",
+    "on the day of the event",
+    "when the invoice is sent"
+   ],
+   "a": 2,
+   "why": "ข้อความที่สามบอก Payment is due on the day of the event"
+  },
+  {
+   "q": "Text 1 says a meeting is on Tuesday. Text 3, sent later, says it has been postponed by one day. When is the meeting?",
+   "o": [
+    "Monday",
+    "Tuesday",
+    "Thursday",
+    "Wednesday"
+   ],
+   "a": 3,
+   "why": "postpone = เลื่อนออกไป ข้อความทีหลังชนะ → อังคาร + หนึ่งวัน = พุธ"
+  },
+  {
+   "q": "When two texts in a set give different information, you should usually trust:",
+   "o": [
+    "the longer of the two texts",
+    "the text with the later date",
+    "the first text you read",
+    "whichever text has more numbers in it"
+   ],
+   "a": 1,
+   "why": "ข้อความที่มาทีหลังมักเป็นการแก้ไขหรืออัปเดตข้อมูลเดิม"
+  },
+  {
+   "q": "In text 3, \"your team\" refers to:",
+   "o": [
+    "Leo Grant's staff",
+    "the event speakers",
+    "Delmar Logistics staff",
+    "the people who work at Hall C"
+   ],
+   "a": 2,
+   "why": "อีเมลตอบ Ana Cruz ซึ่งลงทะเบียนพนักงานของ Delmar Logistics → your team = พนักงาน Delmar"
+  },
+  {
+   "q": "Which word in a later text most clearly signals a change of plan?",
+   "o": [
+    "instead",
+    "attached",
+    "sincerely",
+    "pleased"
+   ],
+   "a": 0,
+   "why": "instead = แทน บอกว่าแผนเปลี่ยน · คำอื่นเป็นคำทั่วไปในอีเมล"
+  },
+  {
+   "q": "Ad: \"Members receive 15% off.\" Email: \"I joined as a member last week.\" Invoice: full price, no discount. What will the customer most likely do?",
+   "o": [
+    "cancel the membership right away",
+    "pay a late fee",
+    "order a different item",
+    "ask for the member discount"
+   ],
+   "a": 3,
+   "why": "เป็นสมาชิกแล้ว (ข้อความที่สอง) ควรได้ลด 15% (ข้อความที่หนึ่ง) แต่ใบแจ้งหนี้ไม่ลด (ข้อความที่สาม) → ขอส่วนลด"
+  },
+  {
+   "q": "Which question most likely needs all three texts?",
+   "o": [
+    "What is the main purpose of the web page about the event?",
+    "Who wrote the reply to Ms. Cruz?",
+    "At what time will Mr. Park attend a session?",
+    "Where will the Skills Day take place?"
+   ],
+   "a": 2,
+   "why": "ต้องใช้เวลาเดิม (ข้อความที่หนึ่ง) เวลามาถึงของคุณพาร์ก (ข้อความที่สอง) และการสลับเวลา (ข้อความที่สาม)"
+  },
+  {
+   "q": "What is the best order inside a triple-passage set?",
+   "o": [
+    "Hardest questions first, then the easy ones",
+    "One-text questions first, cross-text ones last",
+    "Read every word of all three texts before looking at any question",
+    "Answer the questions in random order"
+   ],
+   "a": 1,
+   "why": "ข้อที่ใช้ข้อความเดียวทำเร็ว และได้ข้อมูลไว้ใช้ต่อ แล้วค่อยทำข้อที่ต้องโยงหลายข้อความ"
+  },
+  {
+   "q": "Web page: \"Fee: $60. Groups of four or more: $50 each.\" Email: \"Please register the three of us.\" How much will each person pay?",
+   "o": [
+    "$60",
+    "$50",
+    "$45",
+    "$150"
+   ],
+   "a": 0,
+   "why": "สามคน ไม่ถึงเงื่อนไข four or more → จ่ายราคาปกติ $60"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ขั้นตอนทำชุดสามข้อความ",
+   "items": [
+    "ติดป้าย: ประเภท · ผู้ส่ง · วันที่ ของแต่ละข้อความ",
+    "วงกฎในข้อความแรก: ราคา กำหนดเวลา or more, by, members only",
+    "มาร์กคำเปลี่ยนแปลง: moved, swapped, postponed, instead, no longer",
+    "ตอบข้อที่ใช้ข้อความเดียวก่อน แล้วค่อยทำข้อข้ามข้อความ"
+   ]
+  },
+  {
+   "h": "กับดัก",
+   "items": [
+    "ข้อมูลเก่า: ข้อความที่ลงวันที่ทีหลังชนะ",
+    "ชื่อเปลี่ยน: ชื่อ ↔ ตำแหน่ง ↔ you / your team",
+    "ราคาปกติ vs ราคาพิเศษ: เช็กว่าเข้าเงื่อนไขไหม (จำนวน วันที่ สมาชิก)"
+   ]
+  },
+  {
+   "h": "เส้นทางเบาะแส",
+   "items": [
+    "4 staff → group rate → $50",
+    "arrives 1:30 → negotiation → swapped → 2:00 p.m.",
+    "registered April 24 → deadline April 20 → no lunch voucher"
+   ]
+  }
+ ]
+}

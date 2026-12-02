@@ -1,0 +1,416 @@
+{
+ "id": "X12",
+ "week": 22,
+ "level": "B2",
+ "track": "toeic",
+ "title_th": "TOEIC Part 2 ขั้นสูง: กับดักคำตอบ คำถามเลือก tag question และประโยคบอกเล่า",
+ "title_en": "TOEIC Part 2: question-response traps",
+ "goal_th": "จับกับดัก Part 2 ระดับ B2 ได้ ได้แก่ คำเดียวกันแต่คนละความหมาย คำที่เกี่ยวข้องแต่ไม่ได้ตอบ ผิดกาลหรือผิดบุคคล และตอบ yes / no กับคำถาม Wh- ตอบคำถามเลือก (A or B) ด้วย either, neither, whichever ตอบ tag question และคำถามปฏิเสธตามข้อเท็จจริง รู้ว่า Would you mind…? → Not at all คือการตอบรับ ตอบประโยคบอกเล่าที่ไม่ใช่คำถาม และเลือกคำตอบอ้อมที่ถูก เช่น บอกคนที่รู้ ยังไม่ได้ตัดสินใจ หรือถามกลับ",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Not at all.",
+   "sub": "Part 2 at B2: right answers that don't sound like answers",
+   "say": [
+    "Could you send me the file? The right answer might be: it's on your desk. No yes, no no. That's Part two.",
+    "Today, harder traps, and right answers that don't sound like answers."
+   ],
+   "th": [
+    "ช่วยส่งไฟล์ให้หน่อยได้ไหม คำตอบที่ถูกอาจเป็น มันอยู่บนโต๊ะคุณแล้ว ไม่มี yes ไม่มี no นี่แหละ Part 2",
+    "วันนี้ กับดักที่ยากขึ้น และคำตอบที่ถูกแต่ฟังไม่เหมือนคำตอบ"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Four traps beyond sound-alikes",
+   "items": [
+    "**Same word, new meaning:** Did you book the room? → ✗ It's a good book.",
+    "**Related word:** When does the flight leave? → ✗ The pilot was friendly.",
+    "**Wrong time or person:** When did the order arrive? → ✗ Tomorrow morning.",
+    "**Yes / no to a Wh- question:** Where's the meeting? → ✗ Yes, it is."
+   ],
+   "say": [
+    "Trap one: the same word, new meaning. Book a room, then a good book. Trap two: a related word, like pilot for a flight.",
+    "Trap three: the wrong time or person. Trap four: yes or no for a where question."
+   ],
+   "th": [
+    "กับดักแรก คำเดิมคนละความหมาย book a room กับ a good book กับดักที่สอง คำที่เกี่ยวข้อง เช่น ถามเที่ยวบินแต่ตอบเรื่องนักบิน",
+    "กับดักที่สาม ผิดกาลหรือผิดบุคคล กับดักที่สี่ ตอบ yes หรือ no กับคำถาม where"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Choice questions and tag questions",
+   "a": {
+    "title": "A or B?",
+    "items": [
+     "Tea or coffee? → **Either is fine.**",
+     "Train or bus? → **Neither. I'm driving.**",
+     "This room or that one? → **Whichever is free.**",
+     "✗ **Yes, please.** (never yes / no)"
+    ]
+   },
+   "b": {
+    "title": "Tag and negative questions",
+    "items": [
+     "You've met Ms. Ito, haven't you? → **Yes, at the trade fair.**",
+     "Isn't the store open today? → **No, it's a holiday.**",
+     "Answer the **fact**, not the grammar"
+    ]
+   },
+   "say": [
+    "A choice question never takes yes or no. Listen for either, neither or whichever.",
+    "For tag and negative questions, answer the fact. Isn't the store open? No, it's a holiday."
+   ],
+   "th": [
+    "คำถามให้เลือกไม่ตอบ yes หรือ no ฟังหา either, neither หรือ whichever",
+    "tag question และคำถามปฏิเสธ ตอบตามข้อเท็จจริง Isn't the store open? No, it's a holiday แปลว่าร้านปิด"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Requests, offers and suggestions",
+   "rows": [
+    [
+     "Would you mind …?",
+     "Not at all. = yes, I'll do it"
+    ],
+    [
+     "Could you …?",
+     "Sure. · Right away. · I'm afraid I can't."
+    ],
+    [
+     "Why don't we …? / How about …?",
+     "Good idea. · That sounds great."
+    ],
+    [
+     "Would you like me to …?",
+     "That would be great, thanks."
+    ],
+    [
+     "How come …?",
+     "= why → give a reason"
+    ]
+   ],
+   "say": [
+    "Would you mind checking this? Not at all means sure, I'll do it.",
+    "How come is a casual why, so it needs a reason: it's being repainted."
+   ],
+   "th": [
+    "Would you mind checking this? ตอบ Not at all แปลว่า ได้เลย ยินดีทำ",
+    "how come คือ why แบบไม่เป็นทางการ จึงต้องตอบด้วยเหตุผล เช่น it's being repainted"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "Indirect, but correct",
+   "cast": [
+    {
+     "name": "Ken",
+     "v": "brian"
+    },
+    {
+     "name": "Sam",
+     "v": "chris"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Where's the budget report?",
+     "รายงานงบประมาณอยู่ไหน"
+    ],
+    [
+     1,
+     "Lena took it to the meeting.",
+     "ลีน่าเอาไปที่ห้องประชุม"
+    ],
+    [
+     0,
+     "When is the new manager starting?",
+     "ผู้จัดการคนใหม่เริ่มงานเมื่อไหร่"
+    ],
+    [
+     1,
+     "It hasn't been announced yet.",
+     "ยังไม่ได้ประกาศเลย"
+    ],
+    [
+     0,
+     "Who's ordering lunch for the workshop?",
+     "ใครจะสั่งอาหารกลางวันให้เวิร์กช็อป"
+    ],
+    [
+     1,
+     "Isn't that Mark's job?",
+     "นั่นเป็นหน้าที่ของมาร์กไม่ใช่เหรอ"
+    ],
+    [
+     0,
+     "The printer on the third floor is jammed again.",
+     "เครื่องพิมพ์ชั้นสามกระดาษติดอีกแล้ว"
+    ],
+    [
+     1,
+     "I'll call the repair service.",
+     "เดี๋ยวผมโทรเรียกช่างซ่อมเอง"
+    ]
+   ],
+   "say": [
+    "Three questions and a statement. All four answers are right, but none is direct."
+   ],
+   "th": [
+    "สามคำถามกับหนึ่งประโยคบอกเล่า คำตอบถูกทั้งสี่ข้อ แต่ไม่มีข้อไหนตอบตรง ๆ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Choose the meaning, not the echo",
+   "items": [
+    [
+     "Q: Has the shipment been sent? A: The ship sails at noon.",
+     "A: **It's going out this afternoon.**",
+     "ship / shipment เสียงซ้ำ แต่ไม่ได้ตอบ"
+    ],
+    [
+     "Q: Who's going to the trade fair? A: She went last year.",
+     "A: **Ms. Lee and I are.**",
+     "ถามอนาคต + ใคร → ตอบคนที่จะไป"
+    ],
+    [
+     "Q: Would you mind checking my slides? A: Yes, I'd mind.",
+     "A: **Not at all. Send them over.**",
+     "Not at all = ยินดีช่วย"
+    ],
+    [
+     "Q: The heater isn't working. A: Yes, it works hard.",
+     "A: **I'll call maintenance.**",
+     "ประโยคบอกเล่า → ตอบด้วยการเสนอช่วย"
+    ]
+   ],
+   "say": [
+    "Each wrong answer echoes a word: shipment and ship, going and went. The right one reacts to the meaning.",
+    "A statement like the heater isn't working wants a reaction, often an offer."
+   ],
+   "th": [
+    "คำตอบผิดแต่ละข้อสะท้อนคำจากคำถาม shipment กับ ship, going กับ went คำตอบที่ถูกตอบสนองต่อความหมาย",
+    "ประโยคบอกเล่าอย่าง the heater isn't working ต้องการการตอบสนอง ซึ่งมักเป็นการเสนอช่วย"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "TOEIC Part 2",
+   "q": "(listen) \"Would you like the report printed or sent by email?\"",
+   "o": [
+    "Yes, I'd like that.",
+    "Email is fine, thanks.",
+    "I sent it yesterday."
+   ],
+   "a": 1,
+   "why": "คำถามให้เลือก (A or B) ต้องตอบด้วยการเลือก → Email is fine · Yes, I'd like that ตอบ yes กับคำถามเลือก (กับดัก) · I sent it yesterday ยืมคำ sent และผิดเวลา",
+   "say": [
+    "Yes, I'd like that answers a choice with yes: the classic trap. I sent it yesterday borrows sent.",
+    "A choice question needs a choice: email is fine, thanks."
+   ],
+   "th": [
+    "Yes, I'd like that ตอบ yes กับคำถามให้เลือก นี่คือกับดักคลาสสิก ส่วน I sent it yesterday ยืมคำว่า sent",
+    "คำถามให้เลือกต้องตอบด้วยการเลือก จึงตอบ email is fine, thanks"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "TOEIC Part 2",
+   "q": "(listen) \"Where can I find the updated price list?\"",
+   "o": [
+    "Daniel has a copy.",
+    "It's updated every month.",
+    "At a lower price."
+   ],
+   "a": 0,
+   "why": "ถาม where แต่คำตอบบอกคนที่มีเอกสาร = บอกว่าไปเอาได้จากใคร (คำตอบอ้อมที่ถูก) · updated และ price เป็นคำที่ยืมมาจากคำถาม ไม่ได้บอกว่าหาได้ที่ไหน",
+   "say": [
+    "Updated and price are echoes: they repeat the question but never say where to look.",
+    "Daniel has a copy tells you who to ask, so it answers where indirectly."
+   ],
+   "th": [
+    "updated กับ price เป็นคำสะท้อน ซ้ำคำจากคำถาม แต่ไม่ได้บอกว่าต้องไปหาที่ไหน",
+    "Daniel has a copy บอกว่าต้องไปขอจากใคร จึงเป็นคำตอบอ้อมที่ถูกสำหรับ where"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Part 2 routine: **first word → answer type**, then cross out **echoes** (same word, sound-alike, related word) and **yes / no** for Wh- and choice questions. Two options left? Pick the one that **moves the conversation forward**: a person, a next step, or a question back.",
+   "say": [
+    "Your routine: first word, answer type, then cross out echoes and any yes or no after where, when or who.",
+    "Two options left? Pick the one that moves the talk forward."
+   ],
+   "th": [
+    "ขั้นตอน ฟังคำแรก รู้ประเภทคำตอบ แล้วตัดคำสะท้อน และตัด yes หรือ no หลัง where, when หรือ who",
+    "เหลือสองตัวเลือกเหรอ เลือกตัวที่พาบทสนทนาไปต่อ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "\"Did you book a table for the client dinner?\"",
+   "o": [
+    "Yes, for seven thirty.",
+    "I left the book on the table.",
+    "The client is very nice.",
+    "Dinner was delicious."
+   ],
+   "a": 0,
+   "why": "ถามว่าจองแล้วหรือยัง → Yes, for seven thirty · book กับ table ถูกยืมไปใช้คนละความหมาย · client / dinner เป็นคำซ้ำจากคำถาม"
+  },
+  {
+   "q": "\"When will the new software be installed?\"",
+   "o": [
+    "It was installed by Mr. Ruiz.",
+    "Sometime next week, I think.",
+    "It's very soft.",
+    "Yes, it will."
+   ],
+   "a": 1,
+   "why": "ถาม when + อนาคต → Sometime next week · was installed ผิดเวลาและไม่ได้บอกเวลา · yes ใช้ตอบคำถาม when ไม่ได้"
+  },
+  {
+   "q": "\"Would you mind sending me the agenda?\"",
+   "o": [
+    "Yes, I'd mind.",
+    "The agenda has five items.",
+    "Not at all, I'll do it now.",
+    "It was sent by mail."
+   ],
+   "a": 2,
+   "why": "Would you mind…? → Not at all = ยินดีทำให้ · Yes, I'd mind แปลว่าไม่อยากทำ"
+  },
+  {
+   "q": "\"Should we meet on Monday or Tuesday?\"",
+   "o": [
+    "Yes, let's meet.",
+    "We met on Monday.",
+    "It's a weekly meeting.",
+    "Either works for me."
+   ],
+   "a": 3,
+   "why": "คำถามให้เลือก → Either works for me (วันไหนก็ได้) · ห้ามตอบ yes · We met ผิดเวลา"
+  },
+  {
+   "q": "\"You've already paid the invoice, haven't you?\"",
+   "o": [
+    "Yes, on Friday.",
+    "Have you paid?",
+    "An invoice is a bill.",
+    "It's a paid holiday."
+   ],
+   "a": 0,
+   "why": "tag question → ตอบตามข้อเท็จจริง Yes, on Friday (จ่ายแล้วเมื่อวันศุกร์) · paid holiday ยืมคำ paid"
+  },
+  {
+   "q": "\"Isn't the cafeteria open on Saturdays?\"",
+   "o": [
+    "Yes, I opened it.",
+    "No, only on weekdays.",
+    "Saturday is my day off.",
+    "A new menu."
+   ],
+   "a": 1,
+   "why": "คำถามปฏิเสธ → ตอบตามข้อเท็จจริง No, only on weekdays = วันเสาร์ปิด · Saturday is my day off ยืมคำแต่ไม่ได้ตอบ"
+  },
+  {
+   "q": "\"How come the elevator is closed?\"",
+   "o": [
+    "By the stairs.",
+    "It's being repaired.",
+    "Come this way.",
+    "On the fifth floor."
+   ],
+   "a": 1,
+   "why": "How come = Why → ตอบเหตุผล It's being repaired · Come this way ยืมเสียง come"
+  },
+  {
+   "q": "\"The projector in Room B isn't working.\"",
+   "o": [
+    "Room B is on the left.",
+    "It's a new project.",
+    "I'll call technical support.",
+    "Yes, it is working."
+   ],
+   "a": 2,
+   "why": "ประโยคบอกเล่าที่แจ้งปัญหา → ตอบด้วยการเสนอช่วย · project / projector เสียงคล้าย"
+  },
+  {
+   "q": "\"Who's organizing the retirement party?\"",
+   "o": [
+    "It's next Friday.",
+    "He retired last year.",
+    "At the Grand Hotel.",
+    "Isn't Jenny doing it?"
+   ],
+   "a": 3,
+   "why": "ถามกลับแบบอ้อมว่าเป็นเจนนี่ไม่ใช่เหรอ = บอกคน · ตัวเลือกอื่นตอบเวลา สถานที่ หรือยืมคำ retire"
+  },
+  {
+   "q": "\"Where should I put these boxes?\"",
+   "o": [
+    "Anywhere by the door.",
+    "Yes, they're heavy.",
+    "I put them in the van yesterday.",
+    "Two boxes, please."
+   ],
+   "a": 0,
+   "why": "ถาม where → Anywhere by the door (บอกที่) · I put them… yesterday ผิดเวลา · yes ตอบ where ไม่ได้"
+  },
+  {
+   "q": "In Part 2, an option that repeats a word from the question is usually:",
+   "o": [
+    "the right answer",
+    "a polite answer",
+    "a trap",
+    "a choice"
+   ],
+   "a": 2,
+   "why": "ตัวเลือกที่ซ้ำคำหรือเสียงจากคำถามมักเป็นตัวหลอก"
+  },
+  {
+   "q": "\"Has the budget been approved yet?\"",
+   "o": [
+    "A tight budget.",
+    "Yes, I proved it in class.",
+    "No, I haven't been.",
+    "It's still under review."
+   ],
+   "a": 3,
+   "why": "ยังไม่อนุมัติ กำลังพิจารณาอยู่ = คำตอบอ้อมที่ถูก · prove / approve เสียงคล้าย · I haven't been ผิดประธาน"
+  }
+ ],
+ "notes": [
+  {
+   "h": "กับดัก Part 2 ระดับ B2",
+   "items": [
+    "คำเดียวกันคนละความหมาย: book a room / a good book",
+    "คำที่เกี่ยวข้อง: flight → pilot, gate (ไม่ได้ตอบ)",
+    "ผิดกาลหรือผิดบุคคล: When did…? → ห้ามตอบ tomorrow",
+    "ตอบ yes / no กับคำถาม Wh- หรือคำถามเลือก A or B"
+   ]
+  },
+  {
+   "h": "คำตอบที่ถูกแต่ดูอ้อม",
+   "items": [
+    "บอกคนที่รู้: Lena has it. / Ask Mr. Kim.",
+    "ยังไม่ตัดสินใจ: It hasn't been decided yet. / I'm not sure.",
+    "ถามกลับ: Isn't that Mark's job?",
+    "ประโยคบอกเล่า → เสนอช่วย: I'll call maintenance."
+   ]
+  },
+  {
+   "h": "คำถามพิเศษ",
+   "items": [
+    "Would you mind…? → Not at all. (= ยินดี)",
+    "A or B? → Either is fine. / Neither. / Whichever is cheaper.",
+    "tag / negative question → ตอบตามข้อเท็จจริง",
+    "How come…? = ทำไม → ตอบเหตุผล"
+   ]
+  }
+ ]
+}

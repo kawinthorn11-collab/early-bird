@@ -1,0 +1,453 @@
+{
+ "id": "T14",
+ "week": 25,
+ "level": "B2",
+ "track": "talk",
+ "title_th": "ทำงานกลุ่มออนไลน์: แก้ปัญหาไมค์และสัญญาณ ถามความหมายให้ชัด และสรุปงานก่อนวางสาย",
+ "title_en": "Online group work: tech trouble, clarifying and clear next steps",
+ "goal_th": "ใช้ประโยคมาตรฐานในการประชุมออนไลน์ (You're on mute, You're breaking up, Sorry, go ahead, Can everyone see my screen?) แยกการไม่ได้ยินกับการไม่เข้าใจ ถามความหมายพร้อมสองตัวเลือก (When you say…, do you mean… or…?) ทวนความเข้าใจ (So, if I've got this right…) แก้ความเข้าใจผิดเรื่องที่ตัวเองพูด (What I meant was…, I'm not saying…, just that…) แบ่งงาน และสรุปว่าใครทำอะไร ภายในเมื่อไร",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Sorry, you're on mute",
+   "sub": "Online group work: hear it, check it, agree on it",
+   "say": [
+    "Sorry, you're on mute. You've heard it, and you've said it. Today, the English that saves a messy group call.",
+    "Today: tech trouble, checking what people mean, and ending every call with a clear plan."
+   ],
+   "th": [
+    "Sorry, you're on mute คุณเคยได้ยิน เคยพูด วันนี้คือภาษาอังกฤษที่ช่วยกู้คอลงานกลุ่มที่วุ่นวาย",
+    "วันนี้ ปัญหาเทคนิค การเช็กว่าอีกฝ่ายหมายถึงอะไร และการจบทุกสายด้วยแผนที่ชัดเจน"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Tech trouble on a call",
+   "rows": [
+    [
+     "no sound",
+     "I think you're on mute. · Sorry, I was on mute."
+    ],
+    [
+     "bad connection",
+     "You're breaking up. · Your video froze."
+    ],
+    [
+     "talking at once",
+     "Sorry, go ahead. · No, you go first."
+    ],
+    [
+     "sharing",
+     "Can everyone see my screen? · I'll drop the link in the chat."
+    ],
+    [
+     "camera",
+     "Could you turn your camera on?"
+    ]
+   ],
+   "say": [
+    "No sound? I think you're on mute. A bad connection? You're breaking up. Talking at once? Sorry, go ahead.",
+    "Sharing? Can everyone see my screen? And you turn a camera on. You don't open it."
+   ],
+   "th": [
+    "ไม่มีเสียง พูดว่า I think you're on mute สัญญาณไม่ดี you're breaking up พูดชนกัน sorry, go ahead",
+    "แชร์จอ ถามว่า can everyone see my screen? และกล้องใช้ turn on ไม่ใช้ open"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Didn't hear it, or didn't get it?",
+   "a": {
+    "title": "Didn't hear it",
+    "items": [
+     "Sorry, I missed that last part.",
+     "Could you say that again?",
+     "You cut out after the word deadline."
+    ]
+   },
+   "b": {
+    "title": "Didn't get the meaning",
+    "items": [
+     "**What exactly do you mean by** heavy?",
+     "**When you say** shorter, **do you mean** fewer slides **or** less talking?",
+     "**Could you give me an example?**"
+    ]
+   },
+   "say": [
+    "Two different problems. Didn't hear it? Ask for a repeat: sorry, I missed that last part.",
+    "Heard it, but didn't get it? Ask about the meaning, with two choices: fewer slides, or less talking?"
+   ],
+   "th": [
+    "สองปัญหาที่ต่างกัน ไม่ได้ยิน ขอให้พูดซ้ำ sorry, I missed that last part",
+    "ได้ยินแต่ไม่เข้าใจ ถามเรื่องความหมายพร้อมสองตัวเลือก fewer slides, or less talking?"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Check, then fix",
+   "rows": [
+    [
+     "check their point",
+     "So, if I've got this right, you're saying …?"
+    ],
+    [
+     "check gently",
+     "Correct me if I'm wrong, but …"
+    ],
+    [
+     "fix your point",
+     "What I meant was … · Let me put it another way."
+    ],
+    [
+     "narrow your point",
+     "I'm not saying …, just that …"
+    ],
+    [
+     "check the group",
+     "Does that make sense? · Is everyone okay with that?"
+    ]
+   ],
+   "say": [
+    "Check their point: so, if I've got this right, you're saying the intro is too long?",
+    "Fix your own point: what I meant was. Or narrow it: I'm not saying we cut it, just that we move it."
+   ],
+   "th": [
+    "ทวนความเห็นของอีกฝ่าย so, if I've got this right, you're saying the intro is too long?",
+    "แก้ความเข้าใจผิดเรื่องที่เราพูด what I meant was หรือจำกัดให้ชัด I'm not saying we cut it, just that we move it"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "Group call: the slides",
+   "cast": [
+    {
+     "name": "Leo",
+     "v": "brian"
+    },
+    {
+     "name": "Sam",
+     "v": "chris"
+    },
+    {
+     "name": "Ken",
+     "v": "eric"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Can everyone see my screen? This is our draft for Friday's presentation.",
+     "ทุกคนเห็นจอผมไหม นี่คือร่างสำหรับพรีเซนต์วันศุกร์"
+    ],
+    [
+     1,
+     "Yes, we can. Ken, I think you're on mute.",
+     "เห็นครับ เคน ผมว่านายปิดไมค์อยู่นะ"
+    ],
+    [
+     2,
+     "Sorry, I was on mute. I said the middle part feels a bit heavy.",
+     "โทษที ปิดไมค์อยู่ ผมบอกว่าช่วงกลางดูหนักไปหน่อย"
+    ],
+    [
+     0,
+     "When you say heavy, do you mean too much text, or too many slides?",
+     "ที่บอกว่าหนัก หมายถึงตัวหนังสือเยอะไป หรือสไลด์เยอะไป"
+    ],
+    [
+     2,
+     "Too much text. I'm not saying we cut the data, just that we put it in a chart.",
+     "ตัวหนังสือเยอะไป ผมไม่ได้บอกให้ตัดข้อมูลนะ แค่ให้ทำเป็นกราฟ"
+    ],
+    [
+     1,
+     "So, if I've got this right, you want one chart instead of three text slides?",
+     "ถ้าผมเข้าใจถูก นายอยากได้กราฟหนึ่งอันแทนสไลด์ตัวหนังสือสามหน้าใช่ไหม"
+    ],
+    [
+     2,
+     "Exactly. I can make it tonight.",
+     "ใช่เลย ผมทำให้คืนนี้ได้"
+    ],
+    [
+     0,
+     "Great. Just to recap: Ken does the chart tonight, Sam checks the sources, and I'll fix the intro. Did I miss anything?",
+     "เยี่ยม สรุปนะ เคนทำกราฟคืนนี้ แซมเช็กแหล่งอ้างอิง ผมแก้บทนำ ตกหล่นอะไรไหม"
+    ],
+    [
+     1,
+     "No, that's it. I'll post the plan in the group chat.",
+     "ไม่มีแล้ว เดี๋ยวผมโพสต์แผนในแชทกลุ่ม"
+    ]
+   ],
+   "say": [
+    "Three classmates on a call. Listen for a mute problem, a meaning check, and a recap at the end."
+   ],
+   "th": [
+    "เพื่อนร่วมชั้นสามคนคุยผ่านวิดีโอคอล ฟังหาปัญหาปิดไมค์ การเช็กความหมาย และการสรุปตอนท้าย"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Dividing the work",
+   "v": "will",
+   "items": [
+    [
+     "**Shall we split it by section?** Each of us takes one part.",
+     "เสนอการแบ่งงาน"
+    ],
+    [
+     "**I can take** the literature review, **if nobody else wants it**.",
+     "อาสารับงาน"
+    ],
+    [
+     "**Who's going to** put the slides together?",
+     "ถามว่าใครรับผิดชอบ"
+    ],
+    [
+     "**Let's aim to have** the first drafts done **by Wednesday night**.",
+     "ตั้งกำหนดส่ง"
+    ],
+    [
+     "**Just to recap**, I'm on the data and you're on the conclusion. **Did I miss anything?**",
+     "สรุปก่อนวางสาย"
+    ]
+   ],
+   "say": [
+    "Five lines for dividing the work and closing the call. Listen, then repeat."
+   ],
+   "th": [
+    "ห้าประโยคสำหรับแบ่งงานและปิดการประชุม ฟังแล้วพูดตาม"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Traps",
+   "items": [
+    [
+     "Can you open the camera?",
+     "Could you **turn on** your camera?",
+     "กล้อง ไฟ คอมพิวเตอร์ ใช้ turn on / switch on ไม่ใช้ open"
+    ],
+    [
+     "You are mute.",
+     "You're **on mute**.",
+     "on mute = ปิดไมค์อยู่ · be mute = พูดไม่ได้"
+    ],
+    [
+     "Your voice is broken.",
+     "You're **breaking up**.",
+     "สัญญาณขาด ๆ หาย ๆ ใช้ breaking up"
+    ],
+    [
+     "What? I don't understand you.",
+     "**Sorry, I'm not sure I follow.** Do you mean … or …?",
+     "บอกว่าไม่เข้าใจอย่างสุภาพ แล้วเสนอตัวเลือก"
+    ]
+   ],
+   "say": [
+    "Turn on your camera, don't open it. And say you're on mute. You are mute means you can't speak at all.",
+    "Your voice isn't broken: you're breaking up. And swap what for: sorry, I'm not sure I follow."
+   ],
+   "th": [
+    "ใช้ turn on your camera ไม่ใช่ open และพูดว่า you're on mute เพราะ you are mute แปลว่าพูดไม่ได้เลย",
+    "เสียงไม่ได้พัง แต่สัญญาณขาด ๆ หาย ๆ คือ you're breaking up และแทนคำว่า what ด้วย sorry, I'm not sure I follow"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Best clarifying question",
+   "q": "Your group leader says, \"Let's make the report more professional.\" You're not sure what to change. Best reply?",
+   "o": [
+    "What? I don't really understand what you mean.",
+    "Okay, sure. I'll change everything in it tonight.",
+    "Professional is a hard word. Can you repeat it again?",
+    "When you say professional, do you mean the language or the layout?"
+   ],
+   "a": 3,
+   "why": "ตัวเลือกสุดท้ายถามความหมายพร้อมสองตัวเลือก ชัดและสุภาพ · ตัวเลือกแรกฟังห้วน · ตัวเลือกที่สองเดาเอาเองและเสียเวลา · ตัวเลือกที่สามขอให้พูดซ้ำทั้งที่ได้ยินชัดแล้ว และ repeat again ซ้ำซ้อน",
+   "say": [
+    "The first sounds rude. The second guesses. The third asks for a repeat, but you heard the word fine.",
+    "The last one checks the meaning with two choices: the language or the layout? That's the best reply."
+   ],
+   "th": [
+    "ตัวเลือกแรกฟังห้วน ตัวเลือกที่สองเดาเอาเอง ตัวเลือกที่สามขอให้พูดซ้ำ ทั้งที่ได้ยินคำนั้นชัดแล้ว",
+    "ตัวเลือกสุดท้ายเช็กความหมายพร้อมสองตัวเลือก ภาษาหรือรูปแบบหน้า นี่คือคำตอบที่ดีที่สุด"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Call routine: **check sound** at the start → ask **When you say X, do you mean A or B?** for anything vague → **recap** at the end: who does what, by when → **post the recap** in the group chat.",
+   "say": [
+    "Routine: check sound first, ask about meaning with two choices, and recap who does what, by when.",
+    "Then post the recap in the group chat, so nobody can say they forgot."
+   ],
+   "th": [
+    "ขั้นตอน เช็กเสียงก่อน ถามความหมายพร้อมสองตัวเลือก และสรุปว่าใครทำอะไร ภายในเมื่อไร",
+    "แล้วโพสต์สรุปในแชทกลุ่ม จะได้ไม่มีใครบอกว่าลืม"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "A classmate is talking, but you hear nothing. You say:",
+   "o": [
+    "I think you're on mute.",
+    "You are mute.",
+    "Your voice is broken.",
+    "Please open your sound."
+   ],
+   "a": 0,
+   "why": "ไม่มีเสียงเพราะปิดไมค์ → you're on mute · you are mute = พูดไม่ได้"
+  },
+  {
+   "q": "His voice keeps cutting in and out. You say:",
+   "o": [
+    "You're breaking down.",
+    "You're breaking up.",
+    "You're breaking out.",
+    "You're breaking off."
+   ],
+   "a": 1,
+   "why": "สัญญาณขาด ๆ หาย ๆ → breaking up · break down = เสีย (รถ เครื่อง) หรือร้องไห้"
+  },
+  {
+   "q": "Could you turn ___ your camera, please?",
+   "o": [
+    "open",
+    "in",
+    "on",
+    "up"
+   ],
+   "a": 2,
+   "why": "turn on your camera = เปิดกล้อง · ไม่ใช้ open กับอุปกรณ์ไฟฟ้า"
+  },
+  {
+   "q": "You and a classmate start speaking at the same time. A polite reply:",
+   "o": [
+    "Stop, it's my turn now.",
+    "Wait, I'm talking first.",
+    "Be quiet for a second.",
+    "Sorry, go ahead."
+   ],
+   "a": 3,
+   "why": "พูดชนกัน → Sorry, go ahead. (เชิญพูดก่อน) สุภาพที่สุด"
+  },
+  {
+   "q": "You heard the words but didn't get the meaning. Best question:",
+   "o": [
+    "Could you say that again, louder?",
+    "What exactly do you mean by that?",
+    "Sorry, you cut out there.",
+    "Can you hear me okay?"
+   ],
+   "a": 1,
+   "why": "ได้ยินแต่ไม่เข้าใจ → ถามความหมาย ไม่ใช่ขอให้พูดซ้ำ"
+  },
+  {
+   "q": "\"When you say shorter, do you mean fewer slides ___ less talking?\"",
+   "o": [
+    "or",
+    "and",
+    "but",
+    "so"
+   ],
+   "a": 0,
+   "why": "เสนอสองตัวเลือกให้เลือก → or"
+  },
+  {
+   "q": "\"So, if I've ___ this right, you want one chart instead of three slides?\"",
+   "o": [
+    "took",
+    "made",
+    "got",
+    "put"
+   ],
+   "a": 2,
+   "why": "if I've got this right = ถ้าฉันเข้าใจถูก ใช้ทวนความเข้าใจ"
+  },
+  {
+   "q": "Your classmate misunderstood your idea. You say:",
+   "o": [
+    "You're wrong. Listen again.",
+    "What I meant was, we keep the data in a chart.",
+    "I already said it before.",
+    "Never mind, forget it."
+   ],
+   "a": 1,
+   "why": "What I meant was … = อธิบายสิ่งที่ตัวเองหมายถึงใหม่อย่างสุภาพ ไม่โทษอีกฝ่าย"
+  },
+  {
+   "q": "\"I'm not saying we cut the data, just ___ we move it.\"",
+   "o": [
+    "that",
+    "what",
+    "which",
+    "if"
+   ],
+   "a": 0,
+   "why": "I'm not saying …, just that … = ไม่ได้บอกว่า… แค่บอกว่า…"
+  },
+  {
+   "q": "Which line helps a group divide the work?",
+   "o": [
+    "Does that make sense?",
+    "Can everyone see my screen?",
+    "I think you're on mute.",
+    "Shall we split it by section?"
+   ],
+   "a": 3,
+   "why": "split it by section = แบ่งงานตามส่วน"
+  },
+  {
+   "q": "\"Let's ___ to have the first drafts done by Wednesday night.\"",
+   "o": [
+    "target",
+    "goal",
+    "aim",
+    "plan on"
+   ],
+   "a": 2,
+   "why": "aim to + V1 = ตั้งเป้าว่าจะ · goal เป็นคำนาม · plan on ตามด้วย V-ing"
+  },
+  {
+   "q": "The best way to end an online group meeting:",
+   "o": [
+    "Just leave when the talking stops.",
+    "Say goodbye and hope everyone remembers.",
+    "Ask everyone to turn off their cameras.",
+    "Recap who does what, and by when."
+   ],
+   "a": 3,
+   "why": "สรุปก่อนวางสายเสมอ ว่าใครทำอะไร ภายในเมื่อไร แล้วโพสต์ในแชทกลุ่ม"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ปัญหาเทคนิค",
+   "items": [
+    "I think you're on mute. · You're breaking up. · Your video froze.",
+    "Sorry, go ahead. · No, you go first.",
+    "Can everyone see my screen? · I'll drop the link in the chat.",
+    "turn on / turn off your camera (ไม่ใช้ open / close)"
+   ]
+  },
+  {
+   "h": "ไม่ได้ยิน vs ไม่เข้าใจ",
+   "items": [
+    "ไม่ได้ยิน: Sorry, I missed that last part. · You cut out after …",
+    "ไม่เข้าใจ: What exactly do you mean by …? · When you say …, do you mean … or …?",
+    "ทวน: So, if I've got this right, you're saying …? · Correct me if I'm wrong, but …",
+    "แก้ความเข้าใจผิด: What I meant was … · I'm not saying …, just that …"
+   ]
+  },
+  {
+   "h": "แบ่งงานและปิดสาย",
+   "items": [
+    "Shall we split it by section? · I can take … · Who's going to …?",
+    "Let's aim to have … done by …",
+    "Just to recap, … Did I miss anything? → โพสต์สรุปในแชทกลุ่ม"
+   ]
+  }
+ ]
+}

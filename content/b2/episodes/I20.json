@@ -1,0 +1,376 @@
+{
+ "id": "I20",
+ "week": 26,
+ "level": "B2",
+ "track": "ielts",
+ "title_th": "IELTS Writing: เกณฑ์ให้คะแนนสี่ด้านแบบภาษาง่าย ความต่างระหว่างราว 6 กับราว 7 และวิธีให้คะแนนงานตัวเอง",
+ "title_en": "IELTS Writing: the four criteria in plain words, and scoring yourself",
+ "goal_th": "อธิบายเกณฑ์สี่ด้าน (Task Response / Task Achievement, Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy) ด้วยภาษาตัวเอง รู้ว่าแต่ละด้านมีน้ำหนักเท่ากัน แยกงานระดับราว 6 กับราว 7 ในแต่ละด้าน รู้ปัญหาที่กดคะแนนเร็ว (ตอบไม่ครบ คำไม่ถึง ไม่แบ่งย่อหน้า ประโยคง่ายล้วน) ทำโปรไฟล์คะแนนสี่ด้านเพื่อหาด้านที่อ่อนที่สุด และให้คะแนนงานตัวเองด้วยการอ่านสี่รอบ รอบละหนึ่งเกณฑ์",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Score yourself first",
+   "sub": "Four criteria, in plain words",
+   "say": [
+    "Two essays, same ideas. One gets a six, one gets a seven. The difference is four criteria. Let's see them.",
+    "You'll see what each one really checks, then score your own essay, one criterion at a time."
+   ],
+   "th": [
+    "สองเรียงความ ไอเดียเดียวกัน อันหนึ่งได้หก อีกอันได้เจ็ด ความต่างอยู่ที่เกณฑ์สี่ข้อ มาดูกัน",
+    "เราจะดูว่าแต่ละข้อตรวจอะไรจริง ๆ แล้วให้คะแนนเรียงความของตัวเองทีละเกณฑ์"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Four criteria, equal weight",
+   "items": [
+    "**Task Response** (Task 2) / **Task Achievement** (Task 1): did you answer every part, with a clear point and developed ideas?",
+    "**Coherence and Cohesion:** can the reader follow you? Paragraphs, order, linkers, words like this and it",
+    "**Lexical Resource:** precise words, natural word partners, correct spelling and word forms",
+    "**Grammatical Range and Accuracy:** a mix of sentence types, and how many sentences have no mistakes"
+   ],
+   "say": [
+    "Task response: did you answer every part? Coherence and cohesion: can the reader follow you?",
+    "Lexical resource is word choice. Grammatical range and accuracy is variety plus correctness."
+   ],
+   "th": [
+    "Task Response ตอบครบทุกส่วนไหม Coherence and Cohesion ผู้อ่านตามเราทันไหม",
+    "Lexical Resource คือการเลือกคำ Grammatical Range and Accuracy คือความหลากหลายบวกความถูกต้อง"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "From six to seven: ideas and flow",
+   "rows": [
+    [
+     "Task Response, around 6",
+     "every part answered, but some ideas stay thin"
+    ],
+    [
+     "Task Response, around 7",
+     "one clear position all the way; each idea explained and backed up"
+    ],
+    [
+     "Coherence, around 6",
+     "paragraphs are there, but linkers feel stuck on; some this or it is unclear"
+    ],
+    [
+     "Coherence, around 7",
+     "each paragraph has one job; links and pointers feel natural"
+    ]
+   ],
+   "say": [
+    "Ideas: around six, every part is answered, but some points stay thin. Around seven, each idea is developed.",
+    "Flow: around six, linkers feel stuck on. Around seven, each paragraph has one job."
+   ],
+   "th": [
+    "ด้านความคิด ราวหก ตอบครบทุกส่วน แต่บางประเด็นยังบาง ราวเจ็ด ทุกความคิดได้รับการขยายความ",
+    "ด้านความลื่นไหล ราวหก คำเชื่อมดูเหมือนแปะไว้ ราวเจ็ด แต่ละย่อหน้ามีหน้าที่เดียว"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "From six to seven: words and grammar",
+   "rows": [
+    [
+     "Lexical, around 6",
+     "enough words for the topic; tries new ones, with some slips"
+    ],
+    [
+     "Lexical, around 7",
+     "precise words and natural partners; only a few slips"
+    ],
+    [
+     "Grammar, around 6",
+     "simple and complex sentences; errors, but the meaning stays clear"
+    ],
+    [
+     "Grammar, around 7",
+     "plenty of complex sentences, and lots with no mistakes at all"
+    ]
+   ],
+   "say": [
+    "Words: around six, new words come with slips. Around seven, words are precise and natural.",
+    "Grammar: around six, errors don't block meaning. Around seven, many sentences have no errors."
+   ],
+   "th": [
+    "ด้านคำศัพท์ ราวหก ลองคำใหม่แต่ยังพลาด ราวเจ็ด คำแม่นและเป็นธรรมชาติ",
+    "ด้านไวยากรณ์ ราวหก ผิดบ้างแต่ยังเข้าใจได้ ราวเจ็ด หลายประโยคไม่ผิดเลย"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Problems that hold a score down fast",
+   "items": [
+    "One part of the question **not answered** → Task Response drops",
+    "**Under the word count** (150 for Task 1, 250 for Task 2) → Task Response or Achievement drops",
+    "**No paragraphs**, or notes and bullet points → Coherence drops",
+    "**Only simple sentences**, even with zero errors → Grammatical Range stays low"
+   ],
+   "say": [
+    "Skip part of the question, or write too few words, and task response drops fast.",
+    "No paragraphs hurts coherence. Only simple sentences, even perfect ones, keep grammar low."
+   ],
+   "th": [
+    "ข้ามบางส่วนของโจทย์ หรือเขียนคำไม่ถึง Task Response จะลดเร็วมาก",
+    "ไม่แบ่งย่อหน้าทำให้ Coherence ลด และประโยคง่ายล้วน แม้ไม่ผิดเลย ก็ทำให้คะแนนไวยากรณ์ต่ำ"
+   ]
+  },
+  {
+   "k": "chart",
+   "head": "Practice profile (made up): one essay, four criteria",
+   "kind": "bar",
+   "labels": [
+    "Task Response",
+    "Coherence",
+    "Lexical",
+    "Grammar"
+   ],
+   "series": [
+    {
+     "name": "Self-score",
+     "data": [
+      6,
+      6,
+      6,
+      5
+     ]
+    }
+   ],
+   "unit": "band",
+   "say": [
+    "A made-up profile from one practice essay: six, six, six, and grammar at five.",
+    "They count equally, so one more band in grammar lifts the average by a quarter. Fix the lowest first."
+   ],
+   "th": [
+    "โปรไฟล์สมมุติจากเรียงความฝึกหนึ่งชิ้น หก หก หก และไวยากรณ์ได้ห้า",
+    "ทั้งสี่ด้านนับเท่ากัน ไวยากรณ์ขึ้นหนึ่งแบนด์ ค่าเฉลี่ยก็ขึ้นหนึ่งในสี่ แก้ด้านที่ต่ำที่สุดก่อน"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "One paragraph: which criterion notices?",
+   "v": "george",
+   "items": [
+    [
+     "Many people believe that working from home is better for employees.",
+     "Task Response: ประโยคหลักชัด แต่ยังไม่บอกเหตุผล"
+    ],
+    [
+     "They don't need to travel, so they has more time for their family.",
+     "Grammar: they has → they have"
+    ],
+    [
+     "Also, working from home is good because it is good for the environment.",
+     "Lexical: good ซ้ำ → beneficial · Coherence: Also ขึ้นต้นซ้ำ ๆ"
+    ],
+    [
+     "For example, fewer cars on the road means cleaner air in big cities.",
+     "Task Response: ตัวอย่างชัด ช่วยพัฒนาความคิด"
+    ]
+   ],
+   "say": [
+    "Four sentences from one paragraph. Which criterion would an examiner notice first?"
+   ],
+   "th": [
+    "สี่ประโยคจากย่อหน้าเดียว ผู้ตรวจจะสังเกตเกณฑ์ไหนก่อน"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Which criterion is lowest?",
+   "q": "An essay answers every part of the question in a clear order, but almost every sentence is short and simple: \"Cars cause pollution. They are noisy. People should take the bus.\" Which criterion is most likely the lowest?",
+   "o": [
+    "Task Response",
+    "Grammatical Range and Accuracy",
+    "Coherence and Cohesion",
+    "Lexical Resource"
+   ],
+   "a": 1,
+   "why": "ตอบครบ (Task Response ไม่มีปัญหา) เรียงลำดับชัด (Coherence พอใช้) คำง่ายแต่ถูก · ปัญหาหลักคือประโยคง่ายล้วน ขาดความหลากหลาย → Grammatical Range and Accuracy ต่ำสุด",
+   "say": [
+    "Every part is answered, the order is clear, and the words are simple but correct.",
+    "The problem is range: only short, simple sentences. So, grammatical range and accuracy."
+   ],
+   "th": [
+    "ตอบครบทุกส่วน ลำดับชัด และคำง่ายแต่ถูกต้อง",
+    "ปัญหาคือความหลากหลาย มีแต่ประโยคสั้นและง่าย จึงตอบ Grammatical Range and Accuracy"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Score yourself in **four reads**, one criterion each. Read one: underline the answer to **every part** of the question. Read two: write each paragraph's **job** in the margin. Read three: circle **repeated words**. Read four: tick sentences with **no mistakes** and count the **complex** ones. Give each criterion a band, find the **lowest**, and train only that one next week.",
+   "say": [
+    "Score yourself in four reads. One: every part answered? Two: one job per paragraph?",
+    "Three: circle repeated words. Four: tick error-free sentences. Then train the lowest one."
+   ],
+   "th": [
+    "ให้คะแนนตัวเองด้วยการอ่านสี่รอบ รอบหนึ่ง ตอบครบทุกส่วนไหม รอบสอง ย่อหน้าละหนึ่งหน้าที่ไหม",
+    "รอบสาม วงคำที่ซ้ำ รอบสี่ ติ๊กประโยคที่ไม่ผิดเลย แล้วฝึกเกณฑ์ที่ต่ำที่สุด"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Repeating \"good\" and \"important\" many times mainly affects:",
+   "o": [
+    "Lexical Resource",
+    "Task Response",
+    "Coherence and Cohesion",
+    "the word count"
+   ],
+   "a": 0,
+   "why": "คำซ้ำ ไม่แม่น = Lexical Resource (การเลือกคำ) · ลองใช้ beneficial, crucial แทน"
+  },
+  {
+   "q": "How much does each of the four writing criteria count?",
+   "o": [
+    "Grammar counts double",
+    "Equally, one quarter each",
+    "Task Response counts half",
+    "It depends on the examiner"
+   ],
+   "a": 1,
+   "why": "ทั้งสี่เกณฑ์มีน้ำหนักเท่ากัน คนละหนึ่งในสี่"
+  },
+  {
+   "q": "An essay is well organized but never answers the second question in the prompt. Which criterion suffers most?",
+   "o": [
+    "Lexical Resource",
+    "Coherence and Cohesion",
+    "Task Response",
+    "Grammatical Range and Accuracy"
+   ],
+   "a": 2,
+   "why": "ไม่ตอบบางส่วนของโจทย์ → Task Response ลดลงชัดเจน แม้จัดเรียงดี"
+  },
+  {
+   "q": "Task 1 is marked on Task ___; Task 2 is marked on Task ___.",
+   "o": [
+    "Response; Achievement",
+    "Accuracy; Response",
+    "Achievement; Coherence",
+    "Achievement; Response"
+   ],
+   "a": 3,
+   "why": "Task 1 ใช้ Task Achievement · Task 2 ใช้ Task Response ส่วนอีกสามเกณฑ์เหมือนกัน"
+  },
+  {
+   "q": "A writer starts almost every sentence with \"Firstly\", \"Moreover\" or \"Furthermore\". This mostly affects:",
+   "o": [
+    "Task Response",
+    "Coherence and Cohesion",
+    "Lexical Resource only",
+    "nothing; more linkers are always better"
+   ],
+   "a": 1,
+   "why": "คำเชื่อมที่ใส่ทุกประโยคดูแปะไว้ ไม่เป็นธรรมชาติ → Coherence and Cohesion"
+  },
+  {
+   "q": "Which describes grammar at around band seven rather than six?",
+   "o": [
+    "only simple sentences, all correct",
+    "a mix of sentences, with errors that block meaning",
+    "plenty of complex sentences, many with no mistakes",
+    "long sentences that are full of errors"
+   ],
+   "a": 2,
+   "why": "ราวเจ็ด = ประโยคซับซ้อนหลากหลาย และมีประโยคจำนวนมากที่ไม่ผิดเลย"
+  },
+  {
+   "q": "Your profile: Task Response 6, Coherence 6, Lexical 6, Grammar 5. Which criterion should you train first?",
+   "o": [
+    "Task Response",
+    "Coherence and Cohesion",
+    "Lexical Resource",
+    "Grammatical Range and Accuracy"
+   ],
+   "a": 3,
+   "why": "สี่เกณฑ์นับเท่ากัน ยกด้านที่ต่ำที่สุด (ไวยากรณ์) ขึ้นก่อนคุ้มที่สุด"
+  },
+  {
+   "q": "Raising one criterion by one full band changes the average by:",
+   "o": [
+    "0.25 of a band",
+    "0.5 of a band",
+    "one full band",
+    "two full bands"
+   ],
+   "a": 0,
+   "why": "สี่เกณฑ์นับเท่ากัน หนึ่งแบนด์ หารสี่ = ค่าเฉลี่ยขึ้น 0.25"
+  },
+  {
+   "q": "Which sentence is the most precise for Lexical Resource?",
+   "o": [
+    "Pollution is a very big and bad problem for all people.",
+    "Pollution is a big big problem.",
+    "Pollution is bad, very bad.",
+    "Pollution threatens public health."
+   ],
+   "a": 3,
+   "why": "threatens public health แม่นและเป็นคำคู่กันที่เป็นธรรมชาติ · ประโยคยาวไม่ได้แปลว่าคำศัพท์ดี"
+  },
+  {
+   "q": "In the four-read check, \"write each paragraph's job in the margin\" tests:",
+   "o": [
+    "Coherence and Cohesion",
+    "Lexical Resource",
+    "spelling",
+    "Task Response only"
+   ],
+   "a": 0,
+   "why": "แต่ละย่อหน้ามีหน้าที่เดียวชัดเจนไหม = การจัดระบบและความลื่นไหล (Coherence and Cohesion)"
+  },
+  {
+   "q": "Your Task 2 essay has 210 words. What happens?",
+   "o": [
+    "Nothing, if the grammar is good",
+    "The examiner ignores the last paragraph",
+    "It is marked down in Task Response",
+    "Only spelling is checked"
+   ],
+   "a": 2,
+   "why": "Task 2 ต้องอย่างน้อย 250 คำ เขียนไม่ถึงถูกหักใน Task Response"
+  },
+  {
+   "q": "Which is a sign of weak Coherence and Cohesion?",
+   "o": [
+    "clear paragraphs, each with one main idea",
+    "\"this\" and \"it\" that point to nothing clear",
+    "a clear position in the introduction",
+    "a precise word like \"substantial\""
+   ],
+   "a": 1,
+   "why": "this / it ที่ไม่รู้ว่าหมายถึงอะไร = การอ้างอิงไม่ชัด เป็นปัญหา Coherence and Cohesion"
+  }
+ ],
+ "notes": [
+  {
+   "h": "สี่เกณฑ์ (นับเท่ากัน คนละ 1/4)",
+   "items": [
+    "Task Response (Task 2) / Task Achievement (Task 1): ตอบครบทุกส่วน จุดยืนชัด ความคิดพัฒนา",
+    "Coherence and Cohesion: ย่อหน้า ลำดับ คำเชื่อม คำอ้างอิง (this, it, such)",
+    "Lexical Resource: คำแม่น คำคู่กันเป็นธรรมชาติ สะกดและรูปคำถูก",
+    "Grammatical Range and Accuracy: ประโยคหลากหลาย + จำนวนประโยคที่ไม่ผิดเลย"
+   ]
+  },
+  {
+   "h": "ราว 6 → ราว 7 (สรุปด้วยภาษาเราเอง)",
+   "items": [
+    "ความคิด: ตอบครบแต่บาง → ทุกความคิดมีคำอธิบายและตัวอย่าง",
+    "ความลื่นไหล: คำเชื่อมแปะ → แต่ละย่อหน้ามีหน้าที่เดียว เชื่อมเป็นธรรมชาติ",
+    "คำศัพท์: ลองคำใหม่แต่พลาด → คำแม่น คำคู่ถูก พลาดน้อย",
+    "ไวยากรณ์: ผิดแต่เข้าใจได้ → ประโยคซับซ้อนมาก และไม่ผิดเลยหลายประโยค"
+   ]
+  },
+  {
+   "h": "ให้คะแนนตัวเอง: อ่านสี่รอบ",
+   "items": [
+    "รอบ 1 ขีดเส้นใต้คำตอบของทุกส่วนในโจทย์ · รอบ 2 เขียนหน้าที่ของแต่ละย่อหน้า",
+    "รอบ 3 วงคำซ้ำ · รอบ 4 ติ๊กประโยคที่ไม่ผิด และนับประโยคซับซ้อน",
+    "ให้แบนด์แต่ละเกณฑ์ → หาด้านต่ำสุด → ฝึกด้านนั้นสัปดาห์หน้า",
+    "เกณฑ์ฉบับเต็มเผยแพร่สาธารณะ อ่านประกอบได้ แต่ฝึกจากเช็กลิสต์ของตัวเอง"
+   ]
+  }
+ ]
+}

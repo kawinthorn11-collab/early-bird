@@ -1,0 +1,396 @@
+{
+ "id": "X16",
+ "week": 27,
+ "level": "B2",
+ "track": "toeic",
+ "title_th": "TOEIC ทบทวนก่อนวันสอบ: กฎทั้งเจ็ด Part ในหน้าเดียว แผนวันสอบ และแผนเพิ่มคะแนนจากบันทึกข้อผิด",
+ "title_en": "TOEIC test-day review and a score plan",
+ "goal_th": "ทบทวนกฎหลักของทั้งเจ็ด Part ในหน้าเดียว (Part 1 สภาพหรือการกระทำ, Part 2 คำแรกและตัดตัวเลือกเสียงสะท้อน, Part 3–4 พรีวิว คำถามกราฟิก และคำถามเจตนา, Part 5 กฎยี่สิบวินาที, Part 6 วันที่และประโยคแทรก, Part 7 คำศัพท์ในบริบทและข้อความล่าสุดชนะ) วางแผนวันสอบตั้งแต่คืนก่อนจนถึงสองนาทีสุดท้าย และทำแผนคะแนนด้วยบันทึกข้อผิดแยกตาม Part และสาเหตุ แยกรูรั่วจากความรู้กับรูรั่วจากเวลา แล้วแก้สองจุดใหญ่ก่อน",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Two hours. One plan.",
+   "sub": "TOEIC test-day review and a score plan",
+   "say": [
+    "Two hours, two hundred questions, one plan. This is the last bootcamp week, so let's make it count.",
+    "Today: every TOEIC rule on one screen, three warm-ups, and a score plan."
+   ],
+   "th": [
+    "สองชั่วโมง สองร้อยข้อ แผนเดียว นี่คือสัปดาห์สุดท้ายของ bootcamp มาทำให้คุ้ม",
+    "วันนี้ กฎ TOEIC ทุกข้อในหน้าจอเดียว ข้อวอร์มอัพสามข้อ และแผนเพิ่มคะแนน"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Seven parts on one screen",
+   "rows": [
+    [
+     "Part 1 · W9, W23",
+     "state or action? is being + V3 needs someone doing it"
+    ],
+    [
+     "Part 2 · W9, W22",
+     "first word → answer type · cross out echoes · no yes / no to Wh- or A-or-B"
+    ],
+    [
+     "Parts 3–4 · W10, W18",
+     "preview during the directions · graphic: hear the other column · quoted line: hear the line before"
+    ],
+    [
+     "Part 5 · W16, W23",
+     "20 seconds each · position → word form · noun after the gap → preposition"
+    ],
+    [
+     "Part 6 · W19",
+     "dates → tense · sentence gap last: back, link, ahead, logic"
+    ],
+    [
+     "Part 7 · W20, W24",
+     "purpose in the first lines · swap-test vocabulary · the later date wins"
+    ]
+   ],
+   "say": [
+    "Listening: state or action, the first word, no echoes, and preview for parts three and four.",
+    "Reading: twenty seconds and position, dates and the four checks, then swap-test words and trust the later date."
+   ],
+   "th": [
+    "การฟัง สภาพหรือการกระทำ คำแรก ตัดคำสะท้อน และพรีวิวคำถามสำหรับ Part 3–4",
+    "การอ่าน ข้อละยี่สิบวินาทีและดูตำแหน่ง ดูวันที่และเช็กสี่ข้อ แล้วลองแทนคำ และเชื่อข้อความที่ลงวันที่ทีหลัง"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Warm-up 1 · Part 2",
+   "q": "(listen) \"Could you cover my shift on Saturday?\"",
+   "o": [
+    "On Saturday morning.",
+    "The shift key is stuck.",
+    "Sorry, I'm away this weekend."
+   ],
+   "a": 2,
+   "why": "คำขอร้อง (Could you…?) ตอบปฏิเสธอ้อม ๆ พร้อมเหตุผลได้ → Sorry, I'm away this weekend · On Saturday morning ตอบว่าเมื่อไร ไม่ได้ตอบว่าช่วยได้ไหม · shift key เป็นคำเดิมแต่คนละความหมาย (W22)",
+   "say": [
+    "On Saturday morning answers when, not whether. The shift key is an echo with a new meaning.",
+    "A polite no with a reason is a real answer: sorry, I'm away this weekend."
+   ],
+   "th": [
+    "On Saturday morning ตอบว่าเมื่อไร ไม่ได้ตอบว่าได้หรือไม่ ส่วน shift key เป็นคำสะท้อนที่ความหมายใหม่",
+    "การปฏิเสธอย่างสุภาพพร้อมเหตุผลก็คือคำตอบจริง sorry, I'm away this weekend"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Warm-up 2 · Part 5",
+   "q": "___ the shipment arrives, please check every box for damage.",
+   "o": [
+    "During",
+    "Once",
+    "Due to",
+    "In case of"
+   ],
+   "a": 1,
+   "why": "หลังช่องว่างเป็นประโยค (the shipment arrives = ประธาน + กริยา) → ต้องใช้คำเชื่อม Once · During, Due to, In case of ตามด้วยคำนาม (W23)",
+   "say": [
+    "Right of the gap: a subject and a verb. During, due to and in case of need a noun.",
+    "A clause needs a conjunction: once it arrives."
+   ],
+   "th": [
+    "ทางขวาของช่องว่างมีประธานและกริยา ส่วน during, due to และ in case of ต้องตามด้วยคำนาม",
+    "ประโยคต้องใช้คำเชื่อม จึงตอบ once it arrives"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Warm-up 3 · Part 7, two texts",
+   "q": "Notice (March 2): \"Staff training will take place on Friday, March 10.\" Email (March 7): \"As the trainer is unwell, Friday's session has been moved to the following Monday.\" When will the training take place?",
+   "o": [
+    "Friday, March 10",
+    "Tuesday, March 7",
+    "Friday, March 17",
+    "Monday, March 13"
+   ],
+   "a": 3,
+   "why": "อีเมลลงวันที่ทีหลังจึงชนะ (W24) · ย้ายจากศุกร์ที่ 10 ไปวันจันทร์ถัดไป = 13 มีนาคม · March 10 เป็นแผนเดิม · March 7 เป็นแค่วันที่ส่งอีเมล",
+   "say": [
+    "March tenth is the old plan. March seventh is just the email date.",
+    "The later text wins: the following Monday, March thirteenth."
+   ],
+   "th": [
+    "สิบมีนาคมคือแผนเดิม ส่วนเจ็ดมีนาคมเป็นแค่วันที่ส่งอีเมล",
+    "ข้อความที่มาทีหลังชนะ วันจันทร์ถัดไป คือสิบสามมีนาคม"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Test day, start to finish",
+   "items": [
+    "**The night before:** the ID the organiser asks for (check the official notice), pencils, an eraser. No new lessons. Sleep.",
+    "**Morning:** fifteen minutes of English audio to wake up your ears. Arrive early.",
+    "**Listening:** read the next set of questions while the directions play. Missed one? Let it go.",
+    "**Reading:** Part 5 about 10 minutes · Part 6 about 8 · Part 7 the rest",
+    "**Last two minutes:** an answer for every question. A wrong answer costs nothing."
+   ],
+   "say": [
+    "The night before: your ID, pencils and sleep. No new lessons. In the morning, fifteen minutes of English audio.",
+    "Preview while the directions play. In reading, ten, eight, then the rest. Never leave a blank."
+   ],
+   "th": [
+    "คืนก่อนสอบ บัตรประจำตัว ดินสอ และนอนให้พอ ไม่เรียนบทใหม่ ตอนเช้าฟังภาษาอังกฤษสิบห้านาที",
+    "พรีวิวคำถามระหว่างที่คำสั่งกำลังเล่น ตอนอ่าน สิบนาที แปดนาที ที่เหลือให้ Part 7 และห้ามเว้นข้อว่าง"
+   ]
+  },
+  {
+   "k": "chart",
+   "head": "Find your leaks (made-up practice test)",
+   "kind": "bar",
+   "labels": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7"
+   ],
+   "series": [
+    {
+     "name": "questions",
+     "data": [
+      6,
+      25,
+      39,
+      30,
+      30,
+      16,
+      54
+     ]
+    },
+    {
+     "name": "wrong (made up)",
+     "data": [
+      1,
+      8,
+      9,
+      7,
+      5,
+      3,
+      14
+     ]
+    }
+   ],
+   "say": [
+    "Made-up results. Part seven has the most mistakes: fourteen out of fifty-four.",
+    "But part two lost eight out of twenty-five, almost one in three. Fix the worst share first."
+   ],
+   "th": [
+    "ผลที่สมมติขึ้น Part 7 ผิดมากที่สุด สิบสี่จากห้าสิบสี่ข้อ",
+    "แต่ Part 2 ผิดแปดจากยี่สิบห้า เกือบหนึ่งในสาม ให้แก้ส่วนที่ผิดเป็นสัดส่วนสูงสุดก่อน"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Two kinds of leak",
+   "a": {
+    "title": "Knowledge leak",
+    "items": [
+     "mistakes **all through** a part",
+     "the **same trap** again: echoes, word forms, old dates",
+     "fix: rewatch that week's clip, then **ten questions a day**"
+    ]
+   },
+   "b": {
+    "title": "Time leak",
+    "items": [
+     "the **last questions** of Part 7 guessed or blank",
+     "fine on single texts, lost on **triple sets**",
+     "fix: Part 5 in **ten minutes**, one-text questions first"
+    ]
+   },
+   "say": [
+    "A knowledge leak: mistakes all through a part, often one trap. Rewatch that week and drill ten a day.",
+    "A time leak: the last part seven questions are guesses. Fix it with speed in part five."
+   ],
+   "th": [
+    "รูรั่วจากความรู้ ผิดกระจายทั้ง Part และมักเป็นกับดักเดิม ดูคลิปของสัปดาห์นั้นซ้ำ แล้วฝึกวันละสิบข้อ",
+    "รูรั่วจากเวลา ข้อท้าย ๆ ของ Part 7 กลายเป็นการเดา แก้ด้วยการทำ Part 5 ให้เร็วขึ้น"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Score plan, four steps: **one full timed test** (200 questions, 2 hours) → an **error log**: part + reason (word · trap · time · careless) → one week on your **top two leaks** → re-test those parts, then one more full test. Book only through the **official organiser's website**.",
+   "say": [
+    "Score plan: one timed full test, then an error log of part and reason: word, trap, time or careless.",
+    "Spend a week on your top two leaks, re-test them, then take one more full test."
+   ],
+   "th": [
+    "แผนคะแนน ทำข้อสอบเต็มชุดแบบจับเวลา แล้วจดบันทึกข้อผิดตาม Part และสาเหตุ ไม่รู้ศัพท์ ติดกับดัก หมดเวลา หรือสะเพร่า",
+    "ใช้หนึ่งสัปดาห์แก้รูรั่วใหญ่สองจุด ทดสอบซ้ำ แล้วทำข้อสอบเต็มชุดอีกครั้ง"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Photo: chairs stacked in an empty hall, with no people in it. Which statement could be correct?",
+   "o": [
+    "The chairs are being stacked.",
+    "Some chairs have been stacked.",
+    "A worker is stacking the chairs.",
+    "The chairs are being moved."
+   ],
+   "a": 1,
+   "why": "ไม่มีคนในภาพ → has been + V3 (สภาพที่เสร็จแล้ว) · is being + V3 หรือ is stacking ต้องเห็นคนกำลังทำอยู่ (W9, W23)"
+  },
+  {
+   "q": "You hear: \"Who's in charge of the new client account?\" Best reply:",
+   "o": [
+    "Yes, I'm in charge of it.",
+    "It's a new account.",
+    "Ms. Reyes is, I believe.",
+    "By the end of the month."
+   ],
+   "a": 2,
+   "why": "Who → ต้องตอบเป็นคน · ตอบ Yes กับคำถาม Wh- ไม่ได้ · It's a new account เป็นคำสะท้อน · By the end of the month ตอบเวลา (W22)"
+  },
+  {
+   "q": "You hear: \"Should we take the train or drive?\" Best reply:",
+   "o": [
+    "Let's drive. It's quicker.",
+    "Yes, we really should.",
+    "I trained for a month.",
+    "The drive there was nice."
+   ],
+   "a": 0,
+   "why": "คำถามแบบ A หรือ B ห้ามตอบ yes / no · trained และ drive there เป็นคำที่เสียงหรือคำซ้ำแต่ไม่ได้ตอบ · เลือกขับรถพร้อมเหตุผล (W22)"
+  },
+  {
+   "q": "In a Part 3 graphic question, the options are all prices. What should you listen for?",
+   "o": [
+    "the prices in the options",
+    "the speakers' names",
+    "the first word of the question",
+    "the item in the other column"
+   ],
+   "a": 3,
+   "why": "ตัวเลือกคือคอลัมน์หนึ่ง เสียงจะพูดข้อมูลอีกคอลัมน์ (วัน ขนาด ชื่อสินค้า) ให้หาแถวนั้นแล้วเลื่อนข้ามไป (W18)"
+  },
+  {
+   "q": "A question asks why the man says, \"It's not my call.\" You should listen most carefully to:",
+   "o": [
+    "the line before it and the reaction after",
+    "the first sentence of the talk",
+    "every number in the conversation",
+    "the last word of the conversation"
+   ],
+   "a": 0,
+   "why": "คำถามเจตนาผู้พูด ฟังประโยคก่อนหน้าและปฏิกิริยาหลังจากนั้น ตัวเลือกที่แปลตรงตัวมักเป็นกับดัก (W18)"
+  },
+  {
+   "q": "The new filing system has ___ reduced the time we spend looking for documents.",
+   "o": [
+    "noticeable",
+    "noticeably",
+    "notice",
+    "noticing"
+   ],
+   "a": 1,
+   "why": "has ___ reduced → ช่องว่างขยายกริยา ต้องเป็น adverb (-ly) (W16)"
+  },
+  {
+   "q": "Please read the terms carefully prior to ___ the form.",
+   "o": [
+    "sign",
+    "signed",
+    "signing",
+    "have signed"
+   ],
+   "a": 2,
+   "why": "prior to เป็นบุพบท to ตัวนี้ตามด้วย V-ing เหมือน look forward to (W23)"
+  },
+  {
+   "q": "Memo dated May 3: \"The parking area ___ from May 20 to May 22 while it is repainted.\"",
+   "o": [
+    "was closed",
+    "has been closed",
+    "closed",
+    "will be closed"
+   ],
+   "a": 3,
+   "why": "memo ลงวันที่ 3 พ.ค. เหตุการณ์เกิด 20–22 พ.ค. ซึ่งยังไม่ถึง → อนาคต will be closed (W19)"
+  },
+  {
+   "q": "Two minutes are left in Reading, and five questions are still unanswered. You should:",
+   "o": [
+    "leave them blank",
+    "read the last passage carefully",
+    "guess an answer for each",
+    "go back and check Part 5"
+   ],
+   "a": 2,
+   "why": "TOEIC ไม่หักคะแนนข้อผิด เดาให้ครบทุกข้อ ห้ามเว้นว่าง (W9, W14)"
+  },
+  {
+   "q": "\"We will honor the price in your original quote.\" Here, \"honor\" is closest in meaning to:",
+   "o": [
+    "keep",
+    "respect",
+    "praise",
+    "award"
+   ],
+   "a": 0,
+   "why": "honor a price = ยืนราคาตามที่ตกลงไว้ → keep · respect คือความหมายที่คุ้นที่สุด จึงเป็นกับดัก (W20)"
+  },
+  {
+   "q": "Web page: \"The workshop is in Room 5.\" Later email: \"Room 5 is no longer available, so we'll meet in the lobby instead.\" Where is the workshop?",
+   "o": [
+    "in Room 5",
+    "in the lobby",
+    "in Room 5, then the lobby",
+    "online"
+   ],
+   "a": 1,
+   "why": "no longer และ instead เป็นคำบอกการเปลี่ยนแปลง ข้อความที่มาทีหลังชนะ (W24)"
+  },
+  {
+   "q": "Practice test: Part 2, 9 wrong out of 25. Part 7, 12 wrong out of 54. Which is the bigger leak?",
+   "o": [
+    "Part 7, because 12 is more than 9",
+    "both lose the same share",
+    "you can't compare them",
+    "Part 2, with over a third wrong"
+   ],
+   "a": 3,
+   "why": "เทียบเป็นสัดส่วน ไม่ใช่จำนวนข้อ 9/25 ≈ 36% · 12/54 ≈ 22% → แก้ Part 2 ก่อน ทบทวนกับดัก Part 2 (W22)"
+  }
+ ],
+ "notes": [
+  {
+   "h": "กฎเจ็ด Part และสัปดาห์ที่ต้องทบทวน",
+   "items": [
+    "Part 1: คนกำลังทำ → is being + V3 / -ing · ไม่มีคน → has been + V3 · wearing ≠ putting on (W9, W23)",
+    "Part 2: คำแรกบอกชนิดคำตอบ · ตัดคำสะท้อน · A or B และ Wh- ห้ามตอบ yes / no (W9, W22)",
+    "Part 3–4: พรีวิวตอนคำสั่งเล่น · กราฟิก = ฟังอีกคอลัมน์ · เจตนา = ฟังประโยคก่อนหน้า (W10, W18)",
+    "Part 5: ยี่สิบวินาที · ตำแหน่ง → ชนิดคำ · ขวาของช่องเป็นคำนาม → บุพบท (W9, W16, W23)",
+    "Part 6: วันที่ → tense · ประโยคแทรกทำท้ายสุด: back, link, ahead, logic (W11, W19)",
+    "Part 7: purpose ดูบรรทัดแรก · แทนคำทดสอบ · ข้อความลงวันที่ทีหลังชนะ (W17, W20, W24)"
+   ]
+  },
+  {
+   "h": "วันสอบ",
+   "items": [
+    "คืนก่อน: บัตรตามที่ผู้จัดสอบกำหนด (เช็กประกาศจริง) ดินสอ ยางลบ นอนให้พอ ไม่เรียนบทใหม่",
+    "เช้า: ฟังภาษาอังกฤษสิบห้านาที ไปถึงก่อนเวลา",
+    "การอ่าน: Part 5 ≈ 10 นาที · Part 6 ≈ 8 นาที · Part 7 เวลาที่เหลือ",
+    "สองนาทีสุดท้าย: ตอบให้ครบทุกข้อ ข้อผิดไม่ถูกหักคะแนน"
+   ]
+  },
+  {
+   "h": "แผนคะแนน",
+   "items": [
+    "ทำข้อสอบเต็มชุดจับเวลา 200 ข้อ 2 ชั่วโมง",
+    "บันทึกข้อผิด: Part + สาเหตุ (ศัพท์ · กับดัก · เวลา · สะเพร่า)",
+    "เทียบข้อผิดกับจำนวนข้อของแต่ละ Part แก้สัดส่วนที่แย่ที่สุดสองอันดับแรก",
+    "รูรั่วจากความรู้ → ดูคลิปซ้ำ + ฝึกวันละสิบข้อ · รูรั่วจากเวลา → เร่ง Part 5 และทำข้อง่ายก่อน"
+   ]
+  }
+ ]
+}

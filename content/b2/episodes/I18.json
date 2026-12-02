@@ -1,0 +1,425 @@
+{
+ "id": "I18",
+ "week": 25,
+ "level": "B2",
+ "track": "ielts",
+ "title_th": "IELTS Writing Task 1 แบบสองกราฟ (mixed charts): หาจุดเด่นของแต่ละกราฟ และเขียน overview ให้คม",
+ "title_en": "IELTS Writing Task 1: mixed charts and a strong overview",
+ "goal_th": "เขียนบทนำที่ paraphrase ทั้งสองกราฟในประโยคเดียว หาจุดเด่นของแต่ละกราฟด้วยคำถามสี่ข้อ (ทิศทางรวม มากสุดและน้อยสุด การเปลี่ยนแปลงใหญ่สุดหรือจุดตัด ข้อยกเว้น) เขียน overview สองประโยคที่ครอบคลุมทั้งสองกราฟโดยไม่มีตัวเลข แยก body ย่อหน้าละกราฟ สลับภาษาแนวโน้ม (rose, overtook) กับภาษาสัดส่วน (accounted for, made up, just over a fifth) ให้ตรงชนิดกราฟ และเชื่อมสองกราฟเฉพาะเมื่อข้อมูลเกี่ยวข้องจริง โดยไม่เดาสาเหตุ",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Two charts, one overview",
+   "sub": "Mixed charts: the big picture of both",
+   "say": [
+    "Two charts, twenty minutes, one overview. Skip the overview, and you can't get past a five. Let's build one.",
+    "The key skill is the overview: the big picture of both charts, in two sentences."
+   ],
+   "th": [
+    "สองกราฟ ยี่สิบนาที ภาพรวมหนึ่งย่อหน้า ถ้าไม่เขียนภาพรวม ได้ไม่เกินห้า มาสร้างกัน",
+    "ทักษะสำคัญคือ overview ภาพรวมของทั้งสองกราฟในสองประโยค"
+   ]
+  },
+  {
+   "k": "chart",
+   "head": "Chart 1 (made-up data): museum visits, thousands per year",
+   "kind": "line",
+   "labels": [
+    "2014",
+    "2016",
+    "2018",
+    "2020",
+    "2022",
+    "2024"
+   ],
+   "series": [
+    {
+     "name": "In person",
+     "data": [
+      150,
+      160,
+      165,
+      155,
+      140,
+      130
+     ]
+    },
+    {
+     "name": "Online",
+     "data": [
+      20,
+      40,
+      70,
+      110,
+      150,
+      190
+     ]
+    }
+   ],
+   "unit": "thousand visits",
+   "say": [
+    "Chart one, made-up data. In-person visits peak early, then slowly decline. Online visits climb fast.",
+    "Between twenty twenty and twenty twenty-two, online overtakes in-person. That crossover is key."
+   ],
+   "th": [
+    "กราฟที่หนึ่ง ข้อมูลสมมุติ การเข้าชมแบบมาด้วยตัวเองขึ้นถึงจุดสูงสุดช่วงต้น แล้วค่อย ๆ ลดลง ส่วนการเข้าชมออนไลน์พุ่งขึ้นเร็ว",
+    "ระหว่างปี 2020 ถึง 2022 ออนไลน์แซงการมาด้วยตัวเอง จุดตัดนี้คือจุดเด่นสำคัญ"
+   ]
+  },
+  {
+   "k": "chart",
+   "head": "Chart 2 (made-up data): visitors by age group, 2024",
+   "kind": "bar",
+   "labels": [
+    "Under 18",
+    "18 to 30",
+    "31 to 60",
+    "Over 60"
+   ],
+   "series": [
+    {
+     "name": "Share of all visitors",
+     "data": [
+      22,
+      38,
+      28,
+      12
+     ]
+    }
+   ],
+   "unit": "%",
+   "say": [
+    "Chart two is a pie chart, shown here as bars. It covers one year, so nothing rises or falls.",
+    "Eighteen to thirty is the largest group, and over sixty the smallest."
+   ],
+   "th": [
+    "กราฟที่สองเป็นแผนภูมิวงกลม แสดงเป็นแท่งตรงนี้ มีข้อมูลปีเดียว จึงไม่มีอะไรเพิ่มขึ้นหรือลดลง",
+    "กลุ่มอายุสิบแปดถึงสามสิบมากที่สุด และกลุ่มอายุเกินหกสิบน้อยที่สุด"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Four questions for key features",
+   "rows": [
+    [
+     "direction",
+     "Overall up, down or stable?"
+    ],
+    [
+     "extremes",
+     "What is the largest and the smallest?"
+    ],
+    [
+     "change",
+     "Where is the biggest change, or a crossover?"
+    ],
+    [
+     "exception",
+     "Does anything break the pattern?"
+    ],
+    [
+     "choose",
+     "one or two features per chart, no numbers"
+    ]
+   ],
+   "say": [
+    "Ask each chart four questions: direction, largest and smallest, biggest change, and any exception.",
+    "Then pick one or two features per chart: the big picture, never the numbers."
+   ],
+   "th": [
+    "ถามกราฟแต่ละอันสี่ข้อ ทิศทางโดยรวม ค่ามากสุดและน้อยสุด การเปลี่ยนแปลงที่ใหญ่ที่สุด และข้อยกเว้น",
+    "แล้วเลือกจุดเด่นกราฟละหนึ่งถึงสองอย่าง เป็นภาพรวม ไม่ใช่ตัวเลข"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Model answer: intro, overview, body",
+   "v": "eric",
+   "items": [
+    [
+     "The line graph **shows** museum visits in person and online over ten years, **while** the pie chart **breaks down** visitors **by age** in the final year.",
+     "Intro: สองกราฟในประโยคเดียว"
+    ],
+    [
+     "**Overall**, online visits **rose dramatically** and **overtook** in-person visits, which **declined gradually** after an early peak.",
+     "Overview ประโยคที่ 1: กราฟเส้น"
+    ],
+    [
+     "**As for age**, young adults **made up the largest group**, **whereas** the over-sixties **formed the smallest**.",
+     "Overview ประโยคที่ 2: กราฟวงกลม"
+    ],
+    [
+     "In-person visits **peaked at** a hundred and sixty-five thousand, **before falling to** a hundred and thirty thousand.",
+     "Body 1: ตัวเลข + แนวโน้ม"
+    ],
+    [
+     "Visitors aged eighteen to thirty **accounted for just under two-fifths** of the total.",
+     "Body 2: ภาษาสัดส่วน"
+    ]
+   ],
+   "say": [
+    "One intro, a two-sentence overview, and one body line for each chart. Listen, then repeat."
+   ],
+   "th": [
+    "บทนำหนึ่งประโยค overview สองประโยค และประโยค body กราฟละหนึ่ง ฟังแล้วพูดตาม"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Change language vs share language",
+   "a": {
+    "title": "Line graph: change over time",
+    "items": [
+     "rose · fell · peaked at · overtook",
+     "**a dramatic rise in** online visits",
+     "**from** … **to** … · **between** … **and** …"
+    ]
+   },
+   "b": {
+    "title": "Pie chart: shares of one total",
+    "items": [
+     "**accounted for** · **made up** · **formed**",
+     "**the largest share** · **the smallest proportion**",
+     "**just over a fifth** · **almost two-fifths** · **one in eight**"
+    ]
+   },
+   "say": [
+    "Switch your language with the chart. A line graph moves, so use rose, fell and overtook.",
+    "A pie chart shows shares of one total: accounted for, made up, and fractions like just over a fifth."
+   ],
+   "th": [
+    "เปลี่ยนภาษาตามชนิดกราฟ กราฟเส้นมีการเคลื่อนไหว จึงใช้ rose, fell และ overtook",
+    "แผนภูมิวงกลมแสดงสัดส่วนของทั้งหมด ใช้ accounted for, made up และเศษส่วน เช่น just over a fifth"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Traps",
+   "items": [
+    [
+     "Overall, online visits rose from 20,000 to 190,000.",
+     "Overall, online visits **rose dramatically**.",
+     "overview ไม่ใส่ตัวเลข เก็บตัวเลขไว้ใน body"
+    ],
+    [
+     "Overall, online visits rose dramatically. (nothing about chart 2)",
+     "…, **while young adults made up the largest group**.",
+     "overview ต้องครอบคลุมทั้งสองกราฟ"
+    ],
+    [
+     "In 2024, the 18–30 group rose to 38%.",
+     "In 2024, the 18–30 group **accounted for** 38%.",
+     "แผนภูมิวงกลมปีเดียวไม่มีการเปลี่ยนแปลง ใช้ภาษาสัดส่วน"
+    ],
+    [
+     "Online visits rose because people are lazier now.",
+     "(delete the reason)",
+     "ห้ามเดาสาเหตุ บรรยายเฉพาะสิ่งที่ข้อมูลแสดง"
+    ]
+   ],
+   "say": [
+    "Keep numbers out of the overview, and never leave one chart out of it.",
+    "A one-year pie chart can't rise. And never explain why: describe only what the data shows."
+   ],
+   "th": [
+    "อย่าใส่ตัวเลขใน overview และอย่าทิ้งกราฟใดกราฟหนึ่งไว้นอก overview",
+    "แผนภูมิวงกลมที่มีปีเดียวไม่มีการเพิ่มขึ้น และอย่าอธิบายสาเหตุ บรรยายเฉพาะสิ่งที่ข้อมูลแสดง"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Which overview is best?",
+   "q": "Which is the strongest overview for the two charts?",
+   "o": [
+    "Overall, online visits overtook in-person ones, and young adults made up the largest age group.",
+    "Overall, online visits rose from 20,000 to 190,000, while in-person visits fell to 130,000.",
+    "Overall, online visits grew dramatically because people now prefer to stay at home.",
+    "Overall, the museum is very popular, and I think it should offer more online tours."
+   ],
+   "a": 0,
+   "why": "ตัวเลือกแรกครอบคลุมทั้งสองกราฟ ไม่มีตัวเลข และบอกจุดเด่นจริงของแต่ละกราฟ · ตัวเลือกที่สองมีตัวเลขและพูดถึงกราฟเดียว · ตัวเลือกที่สามเดาสาเหตุ · ตัวเลือกสุดท้ายแสดงความเห็น",
+   "say": [
+    "The second gives numbers for one chart. The third guesses a cause. The fourth gives an opinion.",
+    "The first covers both charts with no numbers, and names a real key feature of each."
+   ],
+   "th": [
+    "ตัวเลือกที่สองให้ตัวเลขของกราฟเดียว ตัวเลือกที่สามเดาสาเหตุ ตัวเลือกที่สี่แสดงความเห็น",
+    "ตัวเลือกแรกครอบคลุมทั้งสองกราฟโดยไม่มีตัวเลข และบอกจุดเด่นจริงของแต่ละกราฟ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Mixed-chart plan (about 20 minutes): **3 min** find one or two key features per chart → **intro** (both charts, one sentence) → **overview** (two sentences, no numbers) → **body 1** chart one → **body 2** chart two → **2 min** check. Link the charts only when the data really connects.",
+   "say": [
+    "Plan first: key features per chart. Then intro, overview, and one body paragraph per chart.",
+    "Link the two charts only when the data really connects, and never invent a reason."
+   ],
+   "th": [
+    "วางแผนก่อน หาจุดเด่นของแต่ละกราฟ แล้วเขียนบทนำ overview และ body กราฟละหนึ่งย่อหน้า",
+    "เชื่อมสองกราฟเฉพาะเมื่อข้อมูลเกี่ยวข้องกันจริง และอย่าแต่งเหตุผลขึ้นมาเอง"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "In a mixed-chart task, the introduction should:",
+   "o": [
+    "paraphrase only the first chart",
+    "copy the task question word for word",
+    "say what both charts show, in your own words",
+    "give your opinion about the topic"
+   ],
+   "a": 2,
+   "why": "บทนำ paraphrase ทั้งสองกราฟในประโยคเดียว ไม่ลอกโจทย์ และไม่แสดงความเห็น"
+  },
+  {
+   "q": "How many numbers should the overview contain?",
+   "o": [
+    "none",
+    "one from each chart",
+    "all the highest figures",
+    "at least three"
+   ],
+   "a": 0,
+   "why": "overview บอกภาพรวมเท่านั้น ตัวเลขเก็บไว้ใน body"
+  },
+  {
+   "q": "Which sentence states a key feature rather than a detail?",
+   "o": [
+    "Online visits reached 70,000 in 2018.",
+    "Online visits overtook in-person visits.",
+    "In-person visits were 155,000 in 2020.",
+    "Over-60s made up 12% of visitors in 2024."
+   ],
+   "a": 1,
+   "why": "จุดตัด (overtook) คือภาพรวมสำคัญ ส่วนตัวเลือกอื่นเป็นตัวเลขรายละเอียดสำหรับ body"
+  },
+  {
+   "q": "A pie chart shows one year only. Which verb fits it?",
+   "o": [
+    "rose",
+    "declined",
+    "remained stable",
+    "accounted for"
+   ],
+   "a": 3,
+   "why": "ข้อมูลปีเดียวไม่มีการเปลี่ยนแปลง → ใช้ภาษาสัดส่วน accounted for"
+  },
+  {
+   "q": "In 2024, young adults ___ the largest share of visitors.",
+   "o": [
+    "made up",
+    "rose to",
+    "increased by",
+    "peaked at"
+   ],
+   "a": 0,
+   "why": "made up the largest share = เป็นสัดส่วนที่มากที่สุด · rose / increased / peaked ใช้กับการเปลี่ยนแปลงตามเวลา"
+  },
+  {
+   "q": "Which phrase best describes 22%?",
+   "o": [
+    "almost half",
+    "just over a fifth",
+    "nearly a third",
+    "exactly a quarter"
+   ],
+   "a": 1,
+   "why": "หนึ่งในห้า = 20% → 22% = just over a fifth"
+  },
+  {
+   "q": "One line rises above another line on a graph. The first line ___ the second.",
+   "o": [
+    "overtakes",
+    "accounts for",
+    "levels off",
+    "makes up"
+   ],
+   "a": 0,
+   "why": "overtake = แซงขึ้นไป · level off = ทรงตัว · accounts for / makes up ใช้กับสัดส่วน"
+  },
+  {
+   "q": "Where does the overview usually go?",
+   "o": [
+    "inside the second body paragraph",
+    "at the end, with your own opinion",
+    "right after the introduction",
+    "nowhere, because it is optional"
+   ],
+   "a": 2,
+   "why": "ปกติวาง overview ต่อจากบทนำ และ Task 1 ไม่มีความเห็นส่วนตัว"
+  },
+  {
+   "q": "Which sentence should NOT appear in a Task 1 answer?",
+   "o": [
+    "Online visits grew dramatically over the period.",
+    "This is probably because young people love their phones.",
+    "Visitors over sixty formed the smallest group.",
+    "In-person visits peaked early in the period."
+   ],
+   "a": 1,
+   "why": "Task 1 บรรยายข้อมูลเท่านั้น ห้ามเดาสาเหตุหรือแสดงความเห็น"
+  },
+  {
+   "q": "Body paragraphs for two different charts are usually organized:",
+   "o": [
+    "one paragraph per year",
+    "all numbers in one long paragraph",
+    "largest numbers first, from both charts",
+    "one paragraph per chart"
+   ],
+   "a": 3,
+   "why": "สองกราฟต่างชนิด → body 1 กราฟที่หนึ่ง · body 2 กราฟที่สอง"
+  },
+  {
+   "q": "In 2024, visitors aged 18–30 ___ 38% of the total.",
+   "o": [
+    "rose to",
+    "increased steadily to",
+    "accounted for",
+    "peaked"
+   ],
+   "a": 2,
+   "why": "สัดส่วนในปีเดียว → accounted for 38%"
+  },
+  {
+   "q": "You should link the two charts in your answer when:",
+   "o": [
+    "always, by guessing a reason",
+    "never, because they are separate",
+    "only at the end, with an opinion",
+    "the data clearly connects them"
+   ],
+   "a": 3,
+   "why": "เชื่อมสองกราฟได้เมื่อข้อมูลเกี่ยวข้องกันจริง แต่ห้ามแต่งเหตุผลหรือแสดงความเห็น"
+  }
+ ],
+ "notes": [
+  {
+   "h": "โครงสร้างสองกราฟ",
+   "items": [
+    "Intro: ประโยคเดียว paraphrase ทั้งสองกราฟ (The line graph shows …, while the pie chart breaks down …)",
+    "Overview: สองประโยค ไม่มีตัวเลข จุดเด่นกราฟละหนึ่งถึงสองอย่าง",
+    "Body 1 = กราฟที่หนึ่ง · Body 2 = กราฟที่สอง",
+    "เชื่อมสองกราฟเฉพาะเมื่อข้อมูลเกี่ยวข้องจริง ห้ามเดาสาเหตุ"
+   ]
+  },
+  {
+   "h": "สี่คำถามหาจุดเด่น",
+   "items": [
+    "ทิศทางรวม: ขึ้น ลง หรือคงที่",
+    "มากสุดและน้อยสุด",
+    "การเปลี่ยนแปลงใหญ่สุด หรือจุดตัด (overtook)",
+    "ข้อยกเว้นที่ไม่เป็นไปตามแนวโน้ม"
+   ]
+  },
+  {
+   "h": "ภาษาแนวโน้ม vs ภาษาสัดส่วน",
+   "items": [
+    "กราฟตามเวลา: rose, fell, peaked at, overtook, a dramatic rise in",
+    "กราฟวงกลมหรือปีเดียว: accounted for, made up, formed, the largest share",
+    "เศษส่วน: just over a fifth (22%) · more than a quarter (28%) · almost two-fifths (38%) · roughly one in eight (12%)"
+   ]
+  }
+ ]
+}

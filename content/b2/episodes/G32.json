@@ -1,0 +1,407 @@
+{
+ "id": "G32",
+ "week": 23,
+ "level": "B2",
+ "track": "grammar",
+ "title_th": "Articles และ quantifiers ระดับ B2: พูดถึงสิ่งทั่วไป นามสองความหมาย most of the, each และ the number of",
+ "title_en": "Articles and quantifiers at B2: general statements, two-meaning nouns, most of, each, the number of",
+ "goal_th": "พูดถึงสิ่งทั่วไปได้สามแบบ (พหูพจน์ไม่มี article, the + เอกพจน์, a + เอกพจน์) ใช้ the + adjective แทนกลุ่มคน แยกนามที่ความหมายเปลี่ยนเมื่อนับได้ (paper / a paper, experience / an experience, work / a work) ใช้ most กับ most of the ให้ถูก และผันกริยาให้ตรงกับ each, every, neither, none of, a number of และ the number of",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "The number of students is…",
+   "sub": "Articles and quantifiers at B2: the small words examiners count",
+   "say": [
+    "The number of students is rising. A number of students are late. One word changes the verb. Can you hear why?",
+    "Today: general statements, nouns with two meanings, most of the, each, and the number of."
+   ],
+   "th": [
+    "The number of students is rising กับ A number of students are late คำเดียวเปลี่ยนกริยา ได้ยินไหมว่าทำไม",
+    "วันนี้ การพูดถึงสิ่งทั่วไป คำนามสองความหมาย most of the, each และ the number of"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Three ways to talk in general",
+   "rows": [
+    [
+     "plural, no article",
+     "Smartphones have changed how we study."
+    ],
+    [
+     "the + singular (formal)",
+     "The smartphone has changed how we study."
+    ],
+    [
+     "a + singular (any one)",
+     "A smartphone is a phone that can run apps."
+    ],
+    [
+     "the + adjective = a group",
+     "the elderly · the unemployed · the young + plural verb"
+    ]
+   ],
+   "say": [
+    "Plural with no article is the safe choice: smartphones have changed how we study.",
+    "The plus singular sounds academic. The elderly means elderly people, so the verb is plural."
+   ],
+   "th": [
+    "พหูพจน์ไม่มี article เป็นตัวเลือกที่ปลอดภัย smartphones have changed how we study",
+    "the + นามเอกพจน์ฟังเป็นวิชาการ ส่วน the elderly แปลว่าผู้สูงอายุทั้งกลุ่ม กริยาจึงเป็นพหูพจน์"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Same noun, two meanings",
+   "a": {
+    "title": "Uncountable: material or amount",
+    "items": [
+     "**paper**: printed on recycled paper",
+     "**experience**: three years of experience",
+     "**time**: I don't have time today",
+     "**work**: I have a lot of work"
+    ]
+   },
+   "b": {
+    "title": "Countable: one thing or event",
+    "items": [
+     "**a paper**: an essay, or a newspaper",
+     "**an experience**: one event you remember",
+     "**a time**: an occasion (we had a great time)",
+     "**a work**: a book, a painting, a piece of music"
+    ]
+   },
+   "say": [
+    "Some nouns change meaning when countable. Experience is skill: she has a lot of experience.",
+    "An experience is one event: living abroad was an amazing experience. And a paper is an essay."
+   ],
+   "th": [
+    "คำนามบางตัวเปลี่ยนความหมายเมื่อนับได้ experience คือความชำนาญ she has a lot of experience",
+    "an experience คือเหตุการณ์หนึ่งครั้ง living abroad was an amazing experience และ a paper คือรายงาน"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Quantifier + of: when you need the",
+   "rows": [
+    [
+     "in general",
+     "most students · some people · all children"
+    ],
+    [
+     "a specific group",
+     "most of the students · some of my friends · all (of) these books"
+    ],
+    [
+     "wrong",
+     "most of students ✗ · the most people ✗"
+    ],
+    [
+     "none of",
+     "None of the answers was / were correct. (was = more formal)"
+    ]
+   ],
+   "say": [
+    "Most students means students in general. Most of the students is a group you can point to.",
+    "After of, you need the, my or these. And none of plus a singular verb sounds more formal."
+   ],
+   "th": [
+    "most students หมายถึงนักศึกษาทั่วไป most of the students คือกลุ่มที่ชี้ได้",
+    "หลัง of ต้องมี the, my หรือ these และ none of + กริยาเอกพจน์ฟังเป็นทางการกว่า"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Singular verb or plural verb?",
+   "a": {
+    "title": "Singular verb",
+    "items": [
+     "**Each** of the rooms **has** a projector.",
+     "**Every** student **needs** an ID card.",
+     "**Neither** option **is** cheap.",
+     "**The number of** applicants **has** doubled."
+    ]
+   },
+   "b": {
+    "title": "Plural verb",
+    "items": [
+     "**Both** rooms **have** a projector.",
+     "**All** students **need** an ID card.",
+     "**A number of** applicants **have** withdrawn.",
+     "**The elderly need** better public transport."
+    ]
+   },
+   "say": [
+    "Each, every and neither take a singular verb: each of the rooms has a projector.",
+    "The number of is singular, since the subject is number. A number of means several: plural."
+   ],
+   "th": [
+    "each, every และ neither ใช้กริยาเอกพจน์ each of the rooms has a projector",
+    "the number of เป็นเอกพจน์ เพราะประธานคือ number ส่วน a number of แปลว่าหลาย ๆ จึงเป็นพหูพจน์"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "**The number of** international students **has** risen every year.",
+     "the number of + กริยาเอกพจน์"
+    ],
+    [
+     "**Most of the** people in my class commute by train.",
+     "most of the = กลุ่มที่เจาะจง"
+    ],
+    [
+     "**Each of the** candidates **was** given ten minutes to speak.",
+     "each of the + นามพหูพจน์ + กริยาเอกพจน์"
+    ],
+    [
+     "Governments should do more to support **the unemployed**.",
+     "the + adjective = กลุ่มคน (คนว่างงาน)"
+    ],
+    [
+     "She has **plenty of experience**, but the interview was **a stressful experience**.",
+     "experience นับไม่ได้ (ความชำนาญ) vs นับได้ (เหตุการณ์)"
+    ]
+   ],
+   "say": [
+    "Listen for the verb after each quantifier, then repeat."
+   ],
+   "th": [
+    "ฟังกริยาที่ตามหลัง quantifier แต่ละตัว แล้วพูดตาม"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Traps",
+   "items": [
+    [
+     "Most of students live on campus.",
+     "**Most students** live on campus. / **Most of the students** in my dorm…",
+     "most of ต้องตามด้วย the / my / these"
+    ],
+    [
+     "The most people prefer online shopping.",
+     "**Most people** prefer online shopping.",
+     "the most = มากที่สุด ไม่ใช่ ส่วนใหญ่"
+    ],
+    [
+     "The number of cars are increasing.",
+     "The number of cars **is** increasing.",
+     "ประธานคือ number → กริยาเอกพจน์"
+    ],
+    [
+     "Each of the student has a locker.",
+     "Each of the **students** has a locker.",
+     "each of the + นามพหูพจน์ + กริยาเอกพจน์"
+    ]
+   ],
+   "say": [
+    "Write most students or most of the students, never most of students. And the most means more than any other.",
+    "The number of cars is increasing, not are. Each of the takes a plural noun but a singular verb."
+   ],
+   "th": [
+    "เขียน most students หรือ most of the students ห้ามเขียน most of students และ the most แปลว่ามากที่สุด",
+    "the number of cars is increasing ไม่ใช่ are ส่วน each of the ตามด้วยนามพหูพจน์ แต่กริยาเป็นเอกพจน์"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "TOEIC Part 5",
+   "q": "___ of the applicants had the required experience, so the company advertised the position again.",
+   "o": [
+    "Every",
+    "Most",
+    "Each",
+    "None"
+   ],
+   "a": 3,
+   "why": "Every ตามด้วย of ไม่ได้ · Most และ Each แปลว่าผู้สมัครมีประสบการณ์ ซึ่งขัดกับการประกาศรับสมัครใหม่ · ไม่มีใครเหมาะเลย → None of the applicants",
+   "say": [
+    "Every can't take of, so cross it out. Most and each mean the applicants had the experience.",
+    "Then why advertise again? Nobody was suitable. None of the applicants had the required experience."
+   ],
+   "th": [
+    "every ตามด้วย of ไม่ได้ ตัดทิ้ง ส่วน most กับ each แปลว่าผู้สมัครมีประสบการณ์ตามที่ต้องการ",
+    "แล้วจะประกาศรับใหม่ทำไม ไม่มีใครเหมาะเลย จึงตอบ none of the applicants had the required experience"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Essay final check: circle every **quantifier** and look at its verb. **each / every / neither / the number of** → singular verb · **both / a number of / the + adjective** → plural verb. Then hunt for **most of** with no **the** after it, and **the most** that should be **most**.",
+   "say": [
+    "Before you hand in an essay, circle every quantifier and check its verb.",
+    "Then look for most of with no the, and the most that should just be most."
+   ],
+   "th": [
+    "ก่อนส่งเรียงความ วงกลม quantifier ทุกตัว แล้วตรวจกริยาของมัน",
+    "แล้วหา most of ที่ไม่มี the ตามหลัง และ the most ที่ควรเป็นแค่ most"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "In formal writing, which sentence talks about the invention in general?",
+   "o": [
+    "The smartphone has changed how we live.",
+    "A smartphone has changed how we live.",
+    "The smartphones have changed how we live.",
+    "Smartphone has changed how we live."
+   ],
+   "a": 0,
+   "why": "the + นามเอกพจน์ = สิ่งประดิษฐ์ทั้งประเภท (ทางการ) · a smartphone = เครื่องใดเครื่องหนึ่ง · the smartphones = กลุ่มที่เจาะจง · smartphone เปลือย ๆ ผิด"
+  },
+  {
+   "q": "The city should provide more support for ___.",
+   "o": [
+    "elderly",
+    "the elderlies",
+    "an elderly",
+    "the elderly"
+   ],
+   "a": 3,
+   "why": "the + adjective = กลุ่มคน (ผู้สูงอายุ) ไม่เติม s และไม่ใช้ a"
+  },
+  {
+   "q": "She has a lot of ___ in marketing, so she got the job.",
+   "o": [
+    "experiences",
+    "an experience",
+    "experience",
+    "the experiences"
+   ],
+   "a": 2,
+   "why": "experience ที่แปลว่าความชำนาญ นับไม่ได้ → a lot of experience"
+  },
+  {
+   "q": "Spending a semester in Japan was ___ I will never forget.",
+   "o": [
+    "an experience",
+    "experience",
+    "the experiences",
+    "some experience"
+   ],
+   "a": 0,
+   "why": "เหตุการณ์หนึ่งครั้ง นับได้ → an experience"
+  },
+  {
+   "q": "For my politics class, I have to write ___ on climate policy.",
+   "o": [
+    "paper",
+    "a paper",
+    "papers",
+    "the papers"
+   ],
+   "a": 1,
+   "why": "a paper = รายงานหนึ่งชิ้น (นับได้) · paper ที่นับไม่ได้ = กระดาษ"
+  },
+  {
+   "q": "___ students need a part-time job to pay their rent.",
+   "o": [
+    "The most",
+    "Most of",
+    "Most the",
+    "Most"
+   ],
+   "a": 3,
+   "why": "พูดถึงนักศึกษาทั่วไป → Most students · Most of ต้องมี the / my ตามหลัง · The most = มากที่สุด"
+  },
+  {
+   "q": "___ my friends live in the same dorm.",
+   "o": [
+    "Most of",
+    "Most",
+    "The most",
+    "Most the"
+   ],
+   "a": 0,
+   "why": "หน้า my / the / these ต้องมี of → Most of my friends"
+  },
+  {
+   "q": "The number of online courses ___ grown quickly in recent years.",
+   "o": [
+    "have",
+    "are",
+    "has",
+    "were"
+   ],
+   "a": 2,
+   "why": "The number of → ประธานคือ number (เอกพจน์) → has"
+  },
+  {
+   "q": "A number of students ___ complained about the new timetable.",
+   "o": [
+    "has",
+    "have",
+    "is",
+    "was"
+   ],
+   "a": 1,
+   "why": "a number of = หลาย ๆ (พหูพจน์) → have"
+  },
+  {
+   "q": "Each of the ___ a different topic to present.",
+   "o": [
+    "groups have",
+    "group have",
+    "group has",
+    "groups has"
+   ],
+   "a": 3,
+   "why": "each of the + นามพหูพจน์ (groups) + กริยาเอกพจน์ (has)"
+  },
+  {
+   "q": "___ student must show an ID card to enter the library.",
+   "o": [
+    "All",
+    "Both",
+    "Every",
+    "Most of"
+   ],
+   "a": 2,
+   "why": "every + นามเอกพจน์ (student) · All / Both / Most of ต้องตามด้วยนามพหูพจน์"
+  },
+  {
+   "q": "Sorry, I can't come out tonight. I have ___ to do.",
+   "o": [
+    "many works",
+    "a lot of work",
+    "a work",
+    "much works"
+   ],
+   "a": 1,
+   "why": "work ที่แปลว่างาน นับไม่ได้ → a lot of work · a work = ผลงาน เช่น หนังสือหรือภาพวาด"
+  }
+ ],
+ "notes": [
+  {
+   "h": "พูดถึงสิ่งทั่วไป",
+   "items": [
+    "พหูพจน์ ไม่มี article: Smartphones have changed… (ใช้บ่อยที่สุด)",
+    "the + เอกพจน์: The smartphone has changed… (ทางการ ใช้กับสิ่งประดิษฐ์ สัตว์)",
+    "a + เอกพจน์: A smartphone is… (นิยาม ชิ้นใดชิ้นหนึ่ง)",
+    "the + adjective = กลุ่มคน + กริยาพหูพจน์: the elderly, the unemployed, the young"
+   ]
+  },
+  {
+   "h": "นามสองความหมาย",
+   "items": [
+    "paper = กระดาษ · a paper = รายงาน / หนังสือพิมพ์",
+    "experience = ความชำนาญ · an experience = เหตุการณ์หนึ่งครั้ง",
+    "time = เวลา · a time = ครั้ง / ช่วงเวลา (a great time)",
+    "work = งาน · a work = ผลงาน (a work of art)"
+   ]
+  },
+  {
+   "h": "quantifier กับกริยา",
+   "items": [
+    "most / some / all + นามทั่วไป · most of / some of + the / my / these + นาม",
+    "each / every / neither + กริยาเอกพจน์ (each of the + นามพหูพจน์)",
+    "the number of + กริยาเอกพจน์ · a number of + กริยาพหูพจน์",
+    "none of the + นามพหูพจน์: กริยาเอกพจน์ (ทางการ) หรือพหูพจน์ก็ได้"
+   ]
+  }
+ ]
+}

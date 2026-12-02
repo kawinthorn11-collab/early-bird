@@ -1,0 +1,437 @@
+{
+ "id": "T15",
+ "week": 26,
+ "level": "B2",
+ "track": "talk",
+ "title_th": "คุยกับอาจารย์: เรียกให้ถูก เข้า office hours แบบเตรียมตัว ขอ feedback แบบเจาะจุด ขอเลื่อนส่งงาน และอีเมลที่อาจารย์อยากตอบ",
+ "title_en": "Talking to professors: office hours, feedback and emails",
+ "goal_th": "เรียกอาจารย์ให้ถูก (Professor / Dr. + นามสกุล ใช้ชื่อต้นเมื่ออาจารย์ชวนเท่านั้น เลิกใช้ Teacher เป็นคำนำหน้า) เข้า office hours ด้วยห้าขั้น (เปิด บอกบริบท บอกจุดที่ติดและสิ่งที่ลองแล้ว ทวนความเข้าใจ ปิดพร้อมขั้นต่อไป) ขอ feedback แบบเจาะจุดแทนการขอให้ตรวจทั้งหมด ขอเลื่อนส่งงานล่วงหน้าพร้อมเหตุผลสั้น ๆ และวันที่ใหม่ และเขียนอีเมลที่มีรหัสวิชาในหัวเรื่อง บอกว่าเราเป็นใคร ถามเรื่องเดียว และลงชื่อเต็ม",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Do you have a few minutes?",
+   "sub": "Office hours, feedback and emails professors answer",
+   "say": [
+    "Your professor's door is open, and you have one question. What do you call them, and what do you say first?",
+    "What to call professors, how to use office hours, and emails that get replies."
+   ],
+   "th": [
+    "ประตูห้องอาจารย์เปิดอยู่ และคุณมีคำถามหนึ่งข้อ จะเรียกอาจารย์ว่าอะไร และพูดอะไรก่อน",
+    "เรียกอาจารย์อย่างไร ใช้ office hours อย่างไร และอีเมลแบบไหนที่ได้คำตอบ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "What to call them",
+   "rows": [
+    [
+     "in person",
+     "Professor Hall · Dr. Hall (family name)"
+    ],
+    [
+     "email greeting",
+     "Dear Professor Hall, (always safe)"
+    ],
+    [
+     "first name",
+     "only after an invitation: Please, call me Sam."
+    ],
+    [
+     "not a title in English",
+     "Teacher · Teacher Hall · Professor Sam"
+    ]
+   ],
+   "say": [
+    "Use Professor or Doctor with the family name. In email, dear Professor Hall is always safe.",
+    "First names only when they invite you. And teacher isn't a title in English, so never Teacher Hall."
+   ],
+   "th": [
+    "ใช้ Professor หรือ Dr. คู่กับนามสกุล ในอีเมล Dear Professor Hall ปลอดภัยเสมอ",
+    "เรียกชื่อต้นได้เมื่ออาจารย์ชวนเท่านั้น และ teacher ไม่ใช่คำนำหน้าชื่อในภาษาอังกฤษ จึงไม่พูดว่า Teacher Hall"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Office hours: vague or prepared?",
+   "a": {
+    "title": "Vague: hard to help",
+    "items": [
+     "I don't understand anything.",
+     "Can you explain the whole chapter again?",
+     "Is my essay good?"
+    ]
+   },
+   "b": {
+    "title": "Prepared: easy to help",
+    "items": [
+     "I've read chapter three twice, but I'm **stuck on** opportunity cost.",
+     "Could you **walk me through** this one example?",
+     "**Is my thesis specific enough**, or is it too broad?"
+    ]
+   },
+   "say": [
+    "A vague question gets a vague answer. Where would a professor even start?",
+    "Show what you tried, then point: I've read it twice, but I'm stuck here. Could you walk me through it?"
+   ],
+   "th": [
+    "คำถามกว้าง ๆ ได้คำตอบกว้าง ๆ อาจารย์จะเริ่มตรงไหนดี",
+    "บอกสิ่งที่ลองแล้ว แล้วชี้จุด อ่านมาสองรอบแล้วแต่ติดตรงนี้ ช่วยอธิบายทีละขั้นได้ไหม"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "An office-hours visit in five moves",
+   "rows": [
+    [
+     "open",
+     "Hi Professor Hall, do you have a few minutes?"
+    ],
+    [
+     "context",
+     "I'm in your Thursday seminar. It's about Essay 2."
+    ],
+    [
+     "the point",
+     "I tried …, but I'm stuck on …"
+    ],
+    [
+     "check",
+     "So, if I understand correctly, I should …?"
+    ],
+    [
+     "close",
+     "That really helps, thank you. I'll revise it this week."
+    ]
+   ],
+   "say": [
+    "Five moves. Open politely, give context, then the point: what you tried, and where you're stuck.",
+    "Before you leave, check: so, if I understand correctly. Then thank them and say your next step."
+   ],
+   "th": [
+    "ห้าขั้น เปิดอย่างสุภาพ บอกบริบท แล้วเข้าประเด็น ลองอะไรมาแล้ว และติดตรงไหน",
+    "ก่อนกลับ ทวนความเข้าใจด้วย so, if I understand correctly แล้วขอบคุณและบอกขั้นต่อไปของเรา"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "Office hours: one clear question",
+   "cast": [
+    {
+     "name": "Professor Hall",
+     "v": "brian"
+    },
+    {
+     "name": "Krit",
+     "v": "will"
+    }
+   ],
+   "turns": [
+    [
+     1,
+     "Hi Professor Hall, do you have a few minutes? I'm in your Thursday economics seminar.",
+     "สวัสดีครับอาจารย์ฮอลล์ พอมีเวลาสักครู่ไหมครับ ผมเรียนสัมมนาเศรษฐศาสตร์วันพฤหัสของอาจารย์ครับ"
+    ],
+    [
+     0,
+     "Sure, come in. What can I help you with?",
+     "ได้สิ เข้ามาเลย มีอะไรให้ช่วย"
+    ],
+    [
+     1,
+     "It's about my essay draft. I've rewritten the introduction twice, but I'm not sure my thesis is specific enough. Could you take a quick look?",
+     "เรื่องร่างเรียงความครับ ผมเขียนบทนำใหม่มาสองรอบแล้ว แต่ไม่แน่ใจว่า thesis เจาะจงพอหรือยัง อาจารย์ช่วยดูสักนิดได้ไหมครับ"
+    ],
+    [
+     0,
+     "Let's see. It's clear, but it's broad. You cover the whole region. Could you narrow it to one country?",
+     "ขอดูหน่อย ชัดเจนดี แต่กว้างไป ครอบคลุมทั้งภูมิภาค ลองแคบลงเหลือประเทศเดียวได้ไหม"
+    ],
+    [
+     1,
+     "So, if I understand correctly, I should focus on Thailand and cut the other examples?",
+     "ถ้าผมเข้าใจถูก ผมควรเน้นที่ไทย แล้วตัดตัวอย่างอื่นออกใช่ไหมครับ"
+    ],
+    [
+     0,
+     "Exactly. Keep one other country only if you compare it directly.",
+     "ใช่เลย เก็บประเทศอื่นไว้แค่ประเทศเดียว ถ้าจะเอามาเทียบกันตรง ๆ"
+    ],
+    [
+     1,
+     "That really helps, thank you. I'll revise it this week and bring the new version next Thursday.",
+     "ช่วยได้มากเลยครับ ขอบคุณครับ ผมจะแก้ในสัปดาห์นี้ แล้วเอาฉบับใหม่มาให้ดูวันพฤหัสหน้าครับ"
+    ]
+   ],
+   "say": [
+    "A student brings one clear question. Listen for the context, the stuck point, the check, and the close."
+   ],
+   "th": [
+    "นักศึกษามาพร้อมคำถามชัด ๆ ข้อเดียว ฟังหาการบอกบริบท จุดที่ติด การทวนความเข้าใจ และการปิด"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "An email asking for an extension",
+   "v": "george",
+   "items": [
+    [
+     "Subject: Economics seminar, request for a short extension on the second essay",
+     "หัวเรื่อง: ชื่อวิชา/รหัสวิชา + เรื่องที่ขอ"
+    ],
+    [
+     "Dear Professor Hall, I'm Krit, from your Thursday seminar.",
+     "เรียกให้ถูก + บอกว่าเราเป็นใคร เรียนกลุ่มไหน"
+    ],
+    [
+     "I've been ill since Monday, and I'm writing early because I may not finish the essay by Friday.",
+     "เหตุผลสั้น ๆ + ขอล่วงหน้า ก่อนถึงกำหนด"
+    ],
+    [
+     "Would it be possible to submit it by Tuesday instead? I can send what I have so far.",
+     "เสนอวันใหม่ที่ชัด + แสดงความรับผิดชอบ"
+    ],
+    [
+     "Thank you for considering this. Best regards, Krit Wongchai",
+     "ขอบคุณ + ลงชื่อเต็ม"
+    ]
+   ],
+   "say": [
+    "An extension email: ask early, give a short reason, and suggest a new date. Listen and repeat."
+   ],
+   "th": [
+    "อีเมลขอเลื่อนส่งงาน ขอล่วงหน้า ให้เหตุผลสั้น ๆ และเสนอวันใหม่ ฟังแล้วพูดตาม"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Traps",
+   "items": [
+    [
+     "Dear Teacher,",
+     "**Dear Professor Hall,**",
+     "teacher ไม่ใช่คำนำหน้าชื่อ · ใช้ Professor / Dr. + นามสกุล"
+    ],
+    [
+     "I was absent. Did I miss anything important?",
+     "I missed Tuesday's class. **I've gone through the slides**, but could you explain the second graph?",
+     "ถามแบบนี้ฟังเหมือนบางคาบไม่สำคัญ · อ่านเองก่อนแล้วถามจุดเดียว"
+    ],
+    [
+     "Please check my essay and correct all my grammar.",
+     "**Could you tell me whether my argument is clear** in the second paragraph?",
+     "อาจารย์ไม่ใช่คนพิสูจน์อักษร · ขอ feedback แบบเจาะจุด"
+    ],
+    [
+     "Sorry for my bad English. Sorry to bother you again.",
+     "**Thanks for making time to see me.**",
+     "ไม่ต้องขอโทษเรื่องภาษาหรือขอโทษซ้ำ ๆ · ขอบคุณแทน ฟังมั่นใจกว่า"
+    ]
+   ],
+   "say": [
+    "Never ask, did I miss anything important? Read the slides first, then ask about one point.",
+    "Professors aren't proofreaders: ask about your argument. And swap sorry for thanks for making time."
+   ],
+   "th": [
+    "อย่าถามว่า did I miss anything important? อ่านสไลด์เองก่อน แล้วถามจุดเดียว",
+    "อาจารย์ไม่ใช่คนพิสูจน์อักษร ให้ถามเรื่องเหตุผลในงาน และเปลี่ยนคำขอโทษเป็น thanks for making time"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Which email gets a reply?",
+   "q": "You need to ask Professor Hall one question about the essay word limit. Which opening is best?",
+   "o": [
+    "Hey prof, quick q about the essay, what's the word limit??",
+    "Dear Teacher, I am very sorry to disturb you again, but I have a lot of questions about many different things in your course.",
+    "Hi, it's me. You know the essay? How long does it have to be?",
+    "Dear Professor Hall, I'm in your Thursday seminar. Does the word limit for the second essay include references?"
+   ],
+   "a": 3,
+   "why": "ตัวเลือกสุดท้ายเรียกถูก บอกว่าเป็นใคร และถามเรื่องเดียวแบบเจาะจง · ตัวเลือกแรกเป็นภาษาแชต · ตัวเลือกที่สองใช้ Teacher ขอโทษเกิน และถามกว้าง · ตัวเลือกที่สามไม่บอกว่าเป็นใคร",
+   "say": [
+    "The first is a text. The second says teacher and asks about everything. The third hides who you are.",
+    "The last has the right title, context, and one clear question. That's the one that gets a reply."
+   ],
+   "th": [
+    "ตัวเลือกแรกเป็นภาษาแชต ตัวเลือกที่สองเรียก teacher และถามทุกเรื่อง ตัวเลือกที่สามไม่บอกว่าเป็นใคร",
+    "ตัวเลือกสุดท้ายเรียกถูก มีบริบท และถามคำถามชัด ๆ ข้อเดียว นี่คืออีเมลที่ได้คำตอบ"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Before office hours: write down **one question**, what you've **already tried**, and bring the **page or draft**. Before you hit send: **course name or code** in the subject, **who you are** in line one, **one question**, your **full name** at the end. Ask for an extension **before** the deadline, never after.",
+   "say": [
+    "Before office hours, write down one question and what you've already tried. Bring the page.",
+    "Before you send, check four things: the course, who you are, one question, your full name."
+   ],
+   "th": [
+    "ก่อนไป office hours จดคำถามหนึ่งข้อ และสิ่งที่ลองทำมาแล้ว เอาหน้าที่ติดไปด้วย",
+    "ก่อนส่งอีเมล เช็กสี่อย่าง ชื่อวิชา เราเป็นใคร คำถามหนึ่งข้อ และชื่อเต็มของเรา"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Your professor is Dr. Maria Santos. In an email, a safe greeting is:",
+   "o": [
+    "Dear Dr. Santos,",
+    "Dear Teacher Maria,",
+    "Hey Maria!!",
+    "Dear Mrs. Maria Santos teacher,"
+   ],
+   "a": 0,
+   "why": "Dr. / Professor + นามสกุล ปลอดภัยที่สุด · teacher ไม่ใช่คำนำหน้า · ชื่อต้นใช้เมื่ออาจารย์ชวนเท่านั้น"
+  },
+  {
+   "q": "When can you call a professor by their first name?",
+   "o": [
+    "never, in any situation",
+    "when they invite you to",
+    "after the first week of class",
+    "whenever you send an email"
+   ],
+   "a": 1,
+   "why": "ใช้ชื่อต้นเมื่ออาจารย์ชวนเท่านั้น เช่น Please, call me Sam."
+  },
+  {
+   "q": "Which office-hours question is easiest for a professor to help with?",
+   "o": [
+    "I don't understand anything.",
+    "Could you go over everything from the first three weeks?",
+    "I'm stuck on the second graph in chapter four.",
+    "Is everything in my essay okay?"
+   ],
+   "a": 2,
+   "why": "คำถามเจาะจุดเดียว อาจารย์ช่วยได้ทันที · คำถามกว้าง ๆ ไม่รู้จะเริ่มตรงไหน"
+  },
+  {
+   "q": "\"So, if I understand correctly, I should cut the second example?\" The student is:",
+   "o": [
+    "checking what the professor meant",
+    "complaining about the grade",
+    "asking the professor to rewrite the essay",
+    "ending the meeting early"
+   ],
+   "a": 0,
+   "why": "so, if I understand correctly = ทวนความเข้าใจก่อนกลับไปแก้งาน"
+  },
+  {
+   "q": "Which is the best subject line for an email to a professor?",
+   "o": [
+    "Question",
+    "Hello Professor, I am a student and I have a question for you",
+    "Help!!!",
+    "Economics seminar: question about the essay word limit"
+   ],
+   "a": 3,
+   "why": "หัวเรื่องที่ดีบอกวิชาและเรื่องที่ถาม อาจารย์รู้ทันทีว่าเป็นเรื่องอะไร"
+  },
+  {
+   "q": "When should you ask for an extension?",
+   "o": [
+    "after the deadline, with a long explanation",
+    "the night before, by text message",
+    "as soon as you know, before the deadline",
+    "only if the professor offers one first"
+   ],
+   "a": 2,
+   "why": "ขอล่วงหน้าทันทีที่รู้ว่าทำไม่ทัน พร้อมเหตุผลสั้น ๆ และวันใหม่"
+  },
+  {
+   "q": "Which sentence suggests a new date politely?",
+   "o": [
+    "I will send it next week.",
+    "Would it be possible to submit it by Tuesday instead?",
+    "I can't do it on time, so I'm going to send it whenever I finish.",
+    "Give me until Tuesday."
+   ],
+   "a": 1,
+   "why": "Would it be possible to… + วันที่ชัดเจน = ขออย่างสุภาพและเจาะจง"
+  },
+  {
+   "q": "Why is \"Did I miss anything important?\" a weak question after you miss a class?",
+   "o": [
+    "It is far too formal for an email to a university professor.",
+    "It suggests some classes aren't important.",
+    "It is grammatically wrong.",
+    "Professors never answer emails."
+   ],
+   "a": 1,
+   "why": "ฟังเหมือนบางคาบไม่สำคัญ · ควรอ่านสไลด์เองก่อน แล้วถามจุดที่ไม่เข้าใจ"
+  },
+  {
+   "q": "\"Could you walk me through this example?\" means:",
+   "o": [
+    "Could you walk with me to the classroom now?",
+    "Could you give me the answer only?",
+    "Could you mark my homework?",
+    "Could you explain it step by step?"
+   ],
+   "a": 3,
+   "why": "walk someone through something = อธิบายทีละขั้น"
+  },
+  {
+   "q": "Instead of \"Sorry for my bad English\", it's better to say:",
+   "o": [
+    "Thanks for making time to see me.",
+    "I'm so sorry, my English is really very bad today.",
+    "Sorry, sorry, sorry.",
+    "I am stupid at English."
+   ],
+   "a": 0,
+   "why": "ขอบคุณแทนการขอโทษเรื่องภาษา ฟังมั่นใจและสุภาพกว่า"
+  },
+  {
+   "q": "Instead of \"Please correct all my grammar\", a better request is:",
+   "o": [
+    "Can you fix everything in it for me before Friday?",
+    "Is it good?",
+    "Could you tell me whether my argument is clear?",
+    "Why is my grade so low?"
+   ],
+   "a": 2,
+   "why": "อาจารย์ไม่ใช่คนพิสูจน์อักษร ขอ feedback แบบเจาะจุด เช่นเรื่องเหตุผลหรือ thesis"
+  },
+  {
+   "q": "In the first line of an email to a professor, you should:",
+   "o": [
+    "apologize for writing",
+    "explain your whole week in detail before the question",
+    "ask for a higher grade",
+    "say who you are and which class you're in"
+   ],
+   "a": 3,
+   "why": "อาจารย์สอนหลายกลุ่ม บรรทัดแรกบอกว่าเราเป็นใครและเรียนกลุ่มไหน"
+  }
+ ],
+ "notes": [
+  {
+   "h": "เรียกอาจารย์",
+   "items": [
+    "Professor / Dr. + นามสกุล: Professor Hall · Dr. Hall",
+    "อีเมล: Dear Professor Hall, (ปลอดภัยเสมอ)",
+    "ชื่อต้น: เมื่ออาจารย์ชวนเท่านั้น (Please, call me Sam.)",
+    "ไม่ใช้: Teacher / Teacher Hall / Professor + ชื่อต้น"
+   ]
+  },
+  {
+   "h": "office hours ห้าขั้น",
+   "items": [
+    "เปิด: Do you have a few minutes?",
+    "บริบท: I'm in your Thursday seminar. It's about Essay 2.",
+    "ประเด็น: I tried …, but I'm stuck on … · Could you walk me through …?",
+    "ทวน: So, if I understand correctly, I should …?",
+    "ปิด: That really helps, thank you. I'll …"
+   ]
+  },
+  {
+   "h": "อีเมลถึงอาจารย์",
+   "items": [
+    "หัวเรื่อง: ชื่อ/รหัสวิชา + เรื่อง",
+    "บรรทัดแรก: เราเป็นใคร เรียนกลุ่มไหน",
+    "ถามเรื่องเดียว บอกสิ่งที่ลองแล้ว · ลงชื่อเต็ม",
+    "ขอเลื่อนส่ง: ขอก่อนกำหนด + เหตุผลสั้น ๆ + วันใหม่ (Would it be possible to submit it by …?)"
+   ]
+  }
+ ]
+}

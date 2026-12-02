@@ -1,0 +1,451 @@
+{
+ "id": "C14",
+ "week": 26,
+ "level": "B2",
+ "track": "slang",
+ "title_th": "มุก ประชด และพูดน้อยแต่หมายมาก: อ่านความหมายที่คำพูดไม่ได้บอกตรง ๆ",
+ "title_en": "Humor, sarcasm and understatement",
+ "goal_th": "จับประชดได้จากสูตร คำบวก + สถานการณ์แย่ (Oh, great. / Thanks a lot. / Nice going. / That went well.) ถอดรหัส understatement (not bad = ค่อนข้างดี, a bit of a problem = ปัญหาจริงจัง, not exactly cheap = แพง, I've had better days = แย่มาก) ฟังมุกพูดเกินจริงและมุกแซวตัวเองออก ตอบรับมุกแบบเบา ๆ (Ha, fair enough. / Okay, I deserved that.) ถามกลับอย่างปลอดภัยเมื่อไม่แน่ใจ และรู้ว่าไม่ควรประชดในอีเมล กับอาจารย์ หรือกับคนที่เพิ่งรู้จัก",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Oh, great. Just what I needed.",
+   "sub": "When the words say one thing and mean another",
+   "say": [
+    "The bus pulls away just as you arrive. Oh, great, says your friend. Is that good news? Not even close.",
+    "Sarcasm, understatement and jokes. Americans use them daily, and they're easy to take literally."
+   ],
+   "th": [
+    "รถเมล์ออกไปพอดีตอนคุณมาถึง เพื่อนพูดว่า Oh, great นี่ข่าวดีไหม ไม่ใกล้เลย",
+    "ประชด พูดน้อยแต่หมายมาก และมุกตลก คนอเมริกันใช้ทุกวัน และเราตีความตามตัวอักษรผิดได้ง่ายมาก"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Sincere or sarcastic?",
+   "a": {
+    "title": "Sincere: the situation is good",
+    "items": [
+     "You got the internship? **Great!**",
+     "**Thanks a lot!** That really helped.",
+     "The talk **went well**. Everyone clapped."
+    ]
+   },
+   "b": {
+    "title": "Sarcastic: the situation is bad",
+    "items": [
+     "The bus just left. **Oh, great.**",
+     "You told the whole class? **Thanks a lot.**",
+     "I tripped on stage. **That went well.**"
+    ]
+   },
+   "say": [
+    "Same words, opposite meaning. Great after good news is sincere. Oh, great as the bus leaves is sarcasm.",
+    "The test: positive words plus a bad situation means sarcasm. Oh at the start is a strong clue."
+   ],
+   "th": [
+    "คำเดียวกัน ความหมายตรงข้าม great หลังข่าวดีคือพูดจริง แต่ oh, great ตอนรถเมล์ออกไปต่อหน้าคือประชด",
+    "วิธีเช็ก คำบวก + สถานการณ์แย่ = ประชด และ oh ที่ขึ้นต้นเป็นเบาะแสสำคัญ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Sarcasm you'll hear every week",
+   "rows": [
+    [
+     "Oh, great. · Oh, perfect.",
+     "this is bad news"
+    ],
+    [
+     "Thanks a lot. (flat voice)",
+     "you made it worse"
+    ],
+    [
+     "Nice going. · Smooth.",
+     "you just made a mistake"
+    ],
+    [
+     "That went well.",
+     "that was a disaster"
+    ],
+    [
+     "Wow, you're early. (to someone late)",
+     "you're very late (teasing)"
+    ]
+   ],
+   "say": [
+    "Oh, perfect means bad news. Thanks a lot, said flat, means you made it worse. Nice going: a mistake.",
+    "That went well, after a disaster, means it didn't. Wow, you're early, to someone late, is a tease."
+   ],
+   "th": [
+    "oh, perfect แปลว่าข่าวร้าย thanks a lot เสียงแบน ๆ แปลว่าทำให้แย่ลง nice going คือเพิ่งทำพลาด",
+    "that went well หลังเรื่องพัง แปลว่าไม่ดีเลย และ wow, you're early กับคนที่มาสาย คือการแซว"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Understatement: say less, mean more",
+   "rows": [
+    [
+     "Not bad.",
+     "pretty good"
+    ],
+    [
+     "a bit of a problem",
+     "a real problem"
+    ],
+    [
+     "not ideal",
+     "bad"
+    ],
+    [
+     "not exactly cheap",
+     "expensive"
+    ],
+    [
+     "I've had better days.",
+     "today was awful"
+    ],
+    [
+     "It could have gone better.",
+     "it went badly"
+    ]
+   ],
+   "say": [
+    "Understatement says less than the truth. Not bad means pretty good. A bit of a problem is a real problem.",
+    "Not exactly cheap means expensive. I've had better days means awful. Turn these up a level."
+   ],
+   "th": [
+    "understatement คือพูดเบากว่าความจริง not bad แปลว่าค่อนข้างดี a bit of a problem คือปัญหาจริงจัง",
+    "not exactly cheap แปลว่าแพง I've had better days แปลว่าแย่มาก ให้ตีความแรงขึ้นอีกระดับ"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "After a rough exam",
+   "cast": [
+    {
+     "name": "Leo",
+     "v": "chris"
+    },
+    {
+     "name": "Ben",
+     "v": "eric"
+    },
+    {
+     "name": "Sam",
+     "v": "brian"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "So, how was the statistics exam?",
+     "สอบสถิติเป็นไงบ้าง"
+    ],
+    [
+     1,
+     "Oh, it went great. I forgot my calculator, and the first question was all calculations.",
+     "โอ้ ดีมากเลย ลืมเครื่องคิดเลข แล้วข้อแรกต้องคำนวณล้วน ๆ"
+    ],
+    [
+     0,
+     "Wait, are you serious, or is that sarcasm?",
+     "เดี๋ยวนะ พูดจริงหรือประชด"
+    ],
+    [
+     1,
+     "Sarcasm. Let's just say it was a bit of a problem. I've had better days.",
+     "ประชดน่ะ สรุปว่ามีปัญหานิดหน่อย วันนี้ไม่ใช่วันของฉันเลย"
+    ],
+    [
+     2,
+     "I lent you a calculator last week. You said you'd never forget it again.",
+     "ฉันให้ยืมเครื่องคิดเลขไปเมื่ออาทิตย์ก่อน แล้วนายบอกว่าจะไม่ลืมอีกแล้ว"
+    ],
+    [
+     1,
+     "Thanks for the reminder. Very helpful.",
+     "ขอบใจที่เตือนนะ ช่วยได้เยอะเลย"
+    ],
+    [
+     2,
+     "Ha, okay, I deserved that. Want to get food? I'm starving.",
+     "ฮ่า โอเค สมควรโดน ไปหาอะไรกินไหม หิวจะตายแล้ว"
+    ],
+    [
+     1,
+     "Sure, but you're paying. Math isn't exactly my strong suit, and neither is saving money.",
+     "ได้ แต่นายเลี้ยงนะ เลขไม่ใช่จุดแข็งของฉันเท่าไหร่ เรื่องเก็บเงินก็เหมือนกัน"
+    ]
+   ],
+   "say": [
+    "Three friends after a hard exam. Count the sarcasm, the understatement, and one honest check."
+   ],
+   "th": [
+    "เพื่อนสามคนหลังสอบยาก นับดูว่ามีประชดกี่ครั้ง พูดน้อยแต่หมายมากกี่ครั้ง และการถามเช็กตรง ๆ หนึ่งครั้ง"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "How to reply to a joke or a tease",
+   "v": "will",
+   "items": [
+    [
+     "**Ha, fair enough.**",
+     "ยอมรับมุกแบบสบาย ๆ"
+    ],
+    [
+     "**Okay, I deserved that.**",
+     "ยอมรับว่าโดนแซวสมควร"
+    ],
+    [
+     "**Very funny.**",
+     "รู้นะว่าแซว (ตอบขำ ๆ ไม่ได้โกรธ)"
+    ],
+    [
+     "**Wait, are you being serious?**",
+     "ไม่แน่ใจ ถามกลับได้เสมอ"
+    ],
+    [
+     "**Sorry, I can't tell if you're joking.**",
+     "บอกตรง ๆ ว่าอ่านน้ำเสียงไม่ออก"
+    ]
+   ],
+   "say": [
+    "When someone teases you, reply lightly. Can't tell? Just ask. Native speakers ask too."
+   ],
+   "th": [
+    "เวลาโดนแซว ตอบเบา ๆ แยกไม่ออกก็ถามไปเลย เจ้าของภาษาเองก็ถาม"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Traps",
+   "items": [
+    [
+     "I'm joking you.",
+     "**I'm kidding.** / **I'm just joking.** / **I'm messing with you.**",
+     "joke ไม่ตามด้วยคนแบบนี้ · ใช้ I'm kidding หรือ I'm messing with you"
+    ],
+    [
+     "Not bad. (hearing it as criticism)",
+     "Not bad! = **pretty good**",
+     "not bad มักเป็นคำชม ไม่ใช่คำติ"
+    ],
+    [
+     "Email to a professor: Oh great, another essay.",
+     "**Could you clarify the requirements for the second essay?**",
+     "ประชดในอีเมลหรือกับอาจารย์ = เสี่ยง อ่านแล้วเหมือนไม่สุภาพ"
+    ],
+    [
+     "(after a hurtful joke) Just kidding!",
+     "**Sorry, that came out wrong.**",
+     "just kidding ไม่ได้ลบคำที่ทำร้ายคนอื่น · ขอโทษตรง ๆ"
+    ]
+   ],
+   "say": [
+    "Don't say I'm joking you. Say I'm kidding, or I'm messing with you. And not bad is usually praise.",
+    "Keep sarcasm out of emails. If a joke hurts, say: sorry, that came out wrong."
+   ],
+   "th": [
+    "อย่าพูดว่า I'm joking you ให้พูด I'm kidding หรือ I'm messing with you และ not bad มักเป็นคำชม",
+    "อย่าประชดในอีเมล ถ้ามุกทำร้ายใคร ให้พูดว่า sorry, that came out wrong"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "What does she mean?",
+   "q": "Your friend waited forty minutes for a food delivery, and it arrived cold. She says, \"Well, that was worth the wait.\" What does she mean?",
+   "o": [
+    "The wait was not worth it at all.",
+    "She is happy the food finally came.",
+    "She wants to order from there again.",
+    "The food was better than she expected."
+   ],
+   "a": 0,
+   "why": "รอนาน + อาหารเย็นชืด = สถานการณ์แย่ + คำพูดเชิงบวก → ประชด หมายความว่าไม่คุ้มเลย",
+   "say": [
+    "Positive words: worth the wait. The situation: forty minutes and cold food. That mismatch is the clue.",
+    "It's sarcasm. She means the wait was not worth it at all."
+   ],
+   "th": [
+    "คำบวก worth the wait แต่สถานการณ์คือรอสี่สิบนาทีและอาหารเย็นชืด ความไม่เข้ากันนี้คือเบาะแส",
+    "นี่คือประชด เธอหมายความว่าการรอไม่คุ้มเลย"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Decoder: **positive words + bad situation = sarcasm**. **Small words + big problem = understatement**. Not sure? Ask: **Wait, are you serious?** Use sarcasm only **face to face, with friends who know you**. In emails, with professors and with people you've just met, say exactly what you mean.",
+   "say": [
+    "Positive words plus a bad situation is sarcasm. Small words plus a big problem is understatement.",
+    "Use sarcasm face to face, with friends who know you. In emails and with professors, say what you mean."
+   ],
+   "th": [
+    "คำบวก + สถานการณ์แย่ = ประชด คำเบา ๆ + ปัญหาใหญ่ = พูดน้อยแต่หมายมาก",
+    "ประชดเฉพาะต่อหน้า กับเพื่อนที่รู้จักเราดี ในอีเมลและกับอาจารย์ ให้พูดตรงตามที่หมายถึง"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "You miss the last train. Your friend says, \"Oh, perfect.\" He means:",
+   "o": [
+    "This is bad news.",
+    "This is the perfect train.",
+    "He is happy about the time.",
+    "He wants to walk home."
+   ],
+   "a": 0,
+   "why": "คำบวก (perfect) + สถานการณ์แย่ (ตกรถไฟเที่ยวสุดท้าย) = ประชด → ข่าวร้าย"
+  },
+  {
+   "q": "\"The food was not bad.\" This usually means the food was:",
+   "o": [
+    "terrible",
+    "pretty good",
+    "too spicy",
+    "not cooked"
+   ],
+   "a": 1,
+   "why": "not bad = understatement มักแปลว่าค่อนข้างดี"
+  },
+  {
+   "q": "\"We have a bit of a problem: the projector is broken and the client is already here.\" The problem is:",
+   "o": [
+    "very small",
+    "not real",
+    "serious",
+    "already solved"
+   ],
+   "a": 2,
+   "why": "a bit of a problem เป็นการพูดเบา ๆ แต่สถานการณ์จริงคือปัญหาจริงจัง"
+  },
+  {
+   "q": "\"This laptop isn't exactly cheap.\" The laptop is:",
+   "o": [
+    "free",
+    "cheap",
+    "on sale",
+    "expensive"
+   ],
+   "a": 3,
+   "why": "not exactly + คำบวก = ไม่เลย → not exactly cheap = แพง"
+  },
+  {
+   "q": "Your friend spills coffee on your notes. You say \"Thanks a lot\" in a flat voice. You mean:",
+   "o": [
+    "I'm really grateful.",
+    "You made things worse.",
+    "I want more coffee.",
+    "The notes were useless."
+   ],
+   "a": 1,
+   "why": "thanks a lot เสียงแบนหลังเรื่องแย่ = ประชด แปลว่าทำให้แย่ลง"
+  },
+  {
+   "q": "Which sentence is correct?",
+   "o": [
+    "I'm joking you.",
+    "I joke you.",
+    "I'm just kidding.",
+    "I'm kidding at you."
+   ],
+   "a": 2,
+   "why": "I'm just kidding. / I'm joking. / I'm messing with you. · joke ไม่ตามด้วยคนเป็นกรรมแบบนี้"
+  },
+  {
+   "q": "\"I've had better days.\" The speaker's day was:",
+   "o": [
+    "great",
+    "normal",
+    "quite good",
+    "bad"
+   ],
+   "a": 3,
+   "why": "I've had better days = understatement แปลว่าวันนี้แย่มาก"
+  },
+  {
+   "q": "You can't tell if someone is joking. The best reply is:",
+   "o": [
+    "Stop lying.",
+    "That's not funny, and you are a liar.",
+    "Say nothing and leave.",
+    "Wait, are you being serious?"
+   ],
+   "a": 3,
+   "why": "ไม่แน่ใจก็ถามกลับตรง ๆ ได้ เจ้าของภาษาเองก็ถาม"
+  },
+  {
+   "q": "Where is sarcasm most risky?",
+   "o": [
+    "in an email to a professor",
+    "with close friends in person",
+    "in a comedy show",
+    "with a roommate who loves jokes"
+   ],
+   "a": 0,
+   "why": "ในอีเมลไม่มีน้ำเสียงและสีหน้า และกับอาจารย์อาจฟังไม่สุภาพ"
+  },
+  {
+   "q": "\"Math isn't exactly my strong suit.\" The speaker:",
+   "o": [
+    "is very good at math, and proud of it",
+    "is joking that he's bad at math",
+    "teaches math at a local school",
+    "wants to study math"
+   ],
+   "a": 1,
+   "why": "แซวตัวเองแบบ understatement → ไม่ค่อยเก่งเลข"
+  },
+  {
+   "q": "A joke you made hurt your friend's feelings. The best thing to say is:",
+   "o": [
+    "Just kidding!",
+    "Relax, it's a joke.",
+    "Sorry, that came out wrong.",
+    "You're too sensitive."
+   ],
+   "a": 2,
+   "why": "just kidding ไม่ได้ลบคำที่ทำร้าย ขอโทษตรง ๆ ดีกว่า"
+  },
+  {
+   "q": "You trip in front of your friends. One says, \"Nice going.\" A good light reply is:",
+   "o": [
+    "Ha, okay, I deserved that.",
+    "Why are you so rude to me?",
+    "I will report you.",
+    "Thank you for the compliment."
+   ],
+   "a": 0,
+   "why": "nice going = แซวว่าเพิ่งพลาด ตอบรับแบบขำ ๆ ได้เลย"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ประชด: คำบวก + สถานการณ์แย่",
+   "items": [
+    "Oh, great. / Oh, perfect. = ข่าวร้าย",
+    "Thanks a lot. (เสียงแบน) = ทำให้แย่ลง · Nice going. = เพิ่งทำพลาด",
+    "That went well. (หลังเรื่องพัง) = ไม่ดีเลย · Wow, you're early. (กับคนมาสาย) = แซว"
+   ]
+  },
+  {
+   "h": "Understatement: พูดเบา หมายแรง",
+   "items": [
+    "not bad = ค่อนข้างดี · a bit of a problem = ปัญหาจริงจัง · not ideal = แย่",
+    "not exactly cheap = แพง · I've had better days = วันนี้แย่มาก · It could have gone better. = แย่",
+    "แซวตัวเอง: … isn't exactly my strong suit · พูดเกินจริง: I'm starving."
+   ]
+  },
+  {
+   "h": "ตอบและใช้อย่างปลอดภัย",
+   "items": [
+    "ตอบมุก: Ha, fair enough. · Okay, I deserved that. · Very funny.",
+    "ไม่แน่ใจ: Wait, are you being serious?",
+    "I'm kidding / I'm messing with you (ไม่ใช่ I'm joking you)",
+    "ไม่ประชดในอีเมล กับอาจารย์ หรือคนที่เพิ่งรู้จัก"
+   ]
+  }
+ ]
+}

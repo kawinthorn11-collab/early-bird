@@ -1,0 +1,421 @@
+{
+ "id": "I16",
+ "week": 23,
+ "level": "B2",
+ "track": "ielts",
+ "title_th": "IELTS Listening Part 1–2 เจาะลึก: ทำนายคำตอบในแบบฟอร์ม ตัวเลข -teen / -ty ตัวเลขสองตัวในช่องเดียว และภาษาบอกทางบนแผนที่",
+ "title_en": "IELTS Listening Parts 1 and 2: forms and maps in depth",
+ "goal_th": "อ่านหัวข้อในแบบฟอร์มแล้วทำนายรูปแบบคำตอบ (วันที่ ราคา รหัสไปรษณีย์ อีเมล เวลา) ฟัง thirteen กับ thirty ออกจากตำแหน่งเสียงหนัก เลือกตัวเลขที่ถูกเมื่อได้ยินสองตัวโดยดูหัวข้อ และตามเส้นทางบนแผนที่ด้วยวลีขั้นสูงอย่าง go past, take the second turning, diagonally opposite, at the far end, just beyond",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Diagonally opposite",
+   "sub": "Listening Parts 1 and 2: forms that trap, maps that move",
+   "say": [
+    "The café is diagonally opposite the bank. If that sentence made you freeze, this lesson is your map.",
+    "Today: form answers, thirteen or thirty, two numbers for one gap, and harder map language."
+   ],
+   "th": [
+    "The café is diagonally opposite the bank ถ้าประโยคนี้ทำให้คุณนิ่งไป บทนี้คือแผนที่ของคุณ",
+    "วันนี้ คำตอบในแบบฟอร์ม thirteen หรือ thirty ตัวเลขสองตัวสำหรับช่องเดียว และภาษาแผนที่ที่ยากขึ้น"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Read the label, predict the shape",
+   "rows": [
+    [
+     "Date",
+     "15 March · March 15 (both are fine)"
+    ],
+    [
+     "Cost",
+     "£4.50 = four pounds fifty"
+    ],
+    [
+     "Postcode",
+     "letters and numbers mixed: BT7 2QL"
+    ],
+    [
+     "Email",
+     "at = @ · dot = . · underscore = _ · hyphen = -"
+    ],
+    [
+     "Time",
+     "quarter to eight = 7.45 · half past six = 6.30"
+    ]
+   ],
+   "say": [
+    "Before the audio, read every label and predict the shape: a date, a price, a postcode or a time.",
+    "Listen for at, dot and underscore in emails. Quarter to eight is seven forty-five."
+   ],
+   "th": [
+    "ก่อนเสียงเริ่ม อ่านหัวข้อทุกช่องแล้วทำนายรูปแบบคำตอบ วันที่ ราคา รหัสไปรษณีย์ หรือเวลา",
+    "ในอีเมล ฟังคำว่า at, dot และ underscore ส่วน quarter to eight คือเจ็ดโมงสี่สิบห้า"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Thirteen or thirty?",
+   "a": {
+    "title": "-teen: stress at the end",
+    "items": [
+     "thir**TEEN** · four**TEEN** · fif**TEEN**",
+     "a long, clear **teen**",
+     "Room **fifteen** is on the left."
+    ]
+   },
+   "b": {
+    "title": "-ty: stress at the start",
+    "items": [
+     "**THIR**ty · **FOR**ty · **FIF**ty",
+     "a short **ty**, often like a soft **dee** in American English",
+     "**Fifty** people signed up."
+    ]
+   },
+   "say": [
+    "Teen numbers are stressed at the end: thirteen. T. Y. numbers are stressed at the start.",
+    "Many Americans make the T in thirty sound like a soft D. Listen for the stress, not the T."
+   ],
+   "th": [
+    "เลขลงท้าย -teen เน้นเสียงท้าย thirteen ส่วนเลขลงท้าย -ty เน้นเสียงต้น",
+    "คนอเมริกันหลายคนออกเสียง t ใน thirty คล้าย d เบา ๆ ให้ฟังตำแหน่งเสียงหนัก ไม่ใช่เสียง t"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "Part 1: joining a gym",
+   "cast": [
+    {
+     "name": "Sam",
+     "v": "brian"
+    },
+    {
+     "name": "Owen",
+     "v": "chris"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Riverside Sports Centre, Sam speaking. How can I help?",
+     "ริเวอร์ไซด์สปอร์ตเซ็นเตอร์ แซมพูดครับ มีอะไรให้ช่วยครับ"
+    ],
+    [
+     1,
+     "Hi, I'd like to join the gym. I'm a student, if that makes a difference.",
+     "สวัสดีครับ ผมอยากสมัครฟิตเนส ผมเป็นนักศึกษา ไม่ทราบว่ามีผลไหมครับ"
+    ],
+    [
+     0,
+     "It does. Standard membership is thirty pounds a month, but students pay nineteen.",
+     "มีผลครับ สมาชิกแบบปกติเดือนละสามสิบปอนด์ แต่นักศึกษาจ่ายสิบเก้าปอนด์"
+    ],
+    [
+     1,
+     "Great. Can I sign up over the phone?",
+     "เยี่ยมเลย สมัครทางโทรศัพท์ได้ไหมครับ"
+    ],
+    [
+     0,
+     "Sure. What's your email address?",
+     "ได้ครับ อีเมลของคุณคืออะไรครับ"
+    ],
+    [
+     1,
+     "It's owen underscore marsh, that's M. A. R. S. H., at example dot com.",
+     "owen ขีดล่าง marsh สะกด M-A-R-S-H แอต example ดอต com ครับ"
+    ],
+    [
+     0,
+     "Thanks. Your free session with a trainer is on the fifteenth, at quarter to seven.",
+     "ขอบคุณครับ คลาสฟรีกับเทรนเนอร์ของคุณคือวันที่สิบห้า เวลาหกโมงสี่สิบห้าครับ"
+    ]
+   ],
+   "say": [
+    "A student calls to join a gym. Listen for the fee, the email and the session time. You'll hear two prices."
+   ],
+   "th": [
+    "นักศึกษาโทรไปสมัครฟิตเนส ฟังค่าสมาชิก อีเมล และเวลาคลาส จะได้ยินราคาสองตัว"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Form completion",
+   "q": "Complete the form. ONE WORD AND/OR A NUMBER. Monthly fee (student): £___",
+   "o": [
+    "30",
+    "19",
+    "90",
+    "13"
+   ],
+   "a": 1,
+   "why": "หัวข้อเขียนว่า student → นักศึกษาจ่าย nineteen = 19 · 30 คือราคาปกติที่ได้ยินก่อน · 90 และ 13 เป็นตัวหลอกเรื่องเสียง -ty / -teen",
+   "say": [
+    "Thirty is the standard fee, and you hear it first. Ninety and thirteen are sound traps.",
+    "The label says student, so nineteen. The pound sign is printed, so write only the number."
+   ],
+   "th": [
+    "สามสิบคือราคาปกติ และได้ยินก่อน ส่วนเก้าสิบกับสิบสามเป็นกับดักเรื่องเสียง",
+    "หัวข้อเขียนว่านักศึกษา จึงเป็นสิบเก้า เครื่องหมายปอนด์พิมพ์ไว้แล้ว จึงเขียนแค่ตัวเลข"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Map language beyond next to",
+   "rows": [
+    [
+     "moving",
+     "go past the café · take the second turning on the left"
+    ],
+    [
+     "far and near",
+     "at the far end of · just beyond · just before"
+    ],
+    [
+     "corners",
+     "on the corner of · diagonally opposite"
+    ],
+    [
+     "middle",
+     "halfway along · in the middle of"
+    ],
+    [
+     "turning",
+     "the path bends to the right · bear left"
+    ]
+   ],
+   "say": [
+    "Week twelve gave you opposite and next to. Diagonally opposite means across the corner.",
+    "Just beyond means a little past it. Halfway along means in the middle of a path or a corridor."
+   ],
+   "th": [
+    "สัปดาห์ที่สิบสองเราได้ opposite กับ next to แล้ว diagonally opposite แปลว่าตรงข้ามแบบทแยงมุม",
+    "just beyond แปลว่าเลยไปนิดเดียว halfway along แปลว่าตรงกลางของทางเดิน ทั้งในสวนหรือในอาคาร"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "A Part 2 guide speaks",
+   "v": "george",
+   "items": [
+    [
+     "As you come through the main gate, the ticket office is **immediately on your right**.",
+     "ทันทีทางขวามือ"
+    ],
+    [
+     "**Go past** the fountain and **take the second path on the left**.",
+     "เดินผ่าน + ทางที่สองทางซ้าย"
+    ],
+    [
+     "The café is **diagonally opposite** the gift shop.",
+     "ตรงข้ามแบบทแยงมุม"
+    ],
+    [
+     "The picnic area is **at the far end** of the lake, **just beyond** the boathouse.",
+     "สุดทาง + เลยไปนิดเดียว"
+    ]
+   ],
+   "say": [
+    "A guide describes a park map. Picture each place, then repeat the place phrases."
+   ],
+   "th": [
+    "ไกด์อธิบายแผนที่สวนสาธารณะ นึกภาพแต่ละจุด แล้วพูดวลีบอกตำแหน่งตาม"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Map labelling",
+   "q": "Guide: \"The toilets aren't by the entrance, as many people expect. Walk to the far end of the main hall, and you'll find them just beyond the lifts.\" Where are the toilets?",
+   "o": [
+    "next to the entrance",
+    "halfway along the main hall",
+    "at the far end, just before the lifts",
+    "at the far end, just past the lifts"
+   ],
+   "a": 3,
+   "why": "just beyond = เลยไปนิดเดียว = just past · next to the entrance คือที่คนส่วนใหญ่คาดไว้ (ตัวหลอก) · halfway along ผิดตำแหน่ง · just before = ก่อนถึง ตรงข้ามกับ beyond",
+   "say": [
+    "Next to the entrance is where people expect them: the trap. Halfway along is too early.",
+    "Just beyond means just past, not just before. At the far end, just past the lifts."
+   ],
+   "th": [
+    "ข้างทางเข้าคือที่ที่คนคาดไว้ จึงเป็นกับดัก ส่วน halfway along ยังไม่ถึง",
+    "just beyond แปลว่าเลยไปนิดเดียว ไม่ใช่ก่อนถึง จึงตอบ at the far end, just past the lifts"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Part 1: next to each gap, write the **shape** (date, £, postcode, @). When you hear **two numbers**, the **label** decides. Part 2: before the audio, **name the landmarks** and find **You are here**, then move your pen with the speaker.",
+   "say": [
+    "Part one: write the shape of each answer next to the gap. When you hear two numbers, the label decides.",
+    "Part two: name the landmarks before the audio starts, then move your pen with the speaker."
+   ],
+   "th": [
+    "Part 1 เขียนรูปแบบคำตอบไว้ข้างช่องว่างทุกช่อง เมื่อได้ยินตัวเลขสองตัว หัวข้อเป็นตัวตัดสิน",
+    "Part 2 อ่านชื่อสถานที่บนแผนที่ก่อนเสียงเริ่ม แล้วเลื่อนปากกาตามผู้พูด"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Form label: \"Date of arrival\". The answer will most likely be:",
+   "o": [
+    "a person's name",
+    "a price with a currency sign",
+    "a number and a month",
+    "a street name"
+   ],
+   "a": 2,
+   "why": "Date = วันที่ → ตัวเลข + เดือน เช่น 15 March"
+  },
+  {
+   "q": "You hear: \"k dot ross underscore uni at example dot com\". You write:",
+   "o": [
+    "k.ross_uni@example.com",
+    "k.ross-uni@example.com",
+    "kross_uni@example.com",
+    "k.ross_uni.example@com"
+   ],
+   "a": 0,
+   "why": "dot = จุด · underscore = ขีดล่าง (_) · at = @ · hyphen ต่างหากที่เป็น -"
+  },
+  {
+   "q": "\"Quarter to eight\" is written:",
+   "o": [
+    "8.15",
+    "8.45",
+    "7.15",
+    "7.45"
+   ],
+   "a": 3,
+   "why": "quarter to eight = อีกสิบห้านาทีแปดโมง = 7.45 · quarter past eight = 8.15"
+  },
+  {
+   "q": "Which number is stressed on the LAST part?",
+   "o": [
+    "forty",
+    "fourteen",
+    "fifty",
+    "sixty"
+   ],
+   "a": 1,
+   "why": "เลข -teen เน้นเสียงท้าย (fourTEEN) · เลข -ty เน้นเสียงต้น (FORty)"
+  },
+  {
+   "q": "A speaker says \"FIF-ty\", with the stress at the start. The number is:",
+   "o": [
+    "15",
+    "5",
+    "50",
+    "500"
+   ],
+   "a": 2,
+   "why": "เน้นเสียงต้น + -ty → fifty = 50"
+  },
+  {
+   "q": "Label: \"Student fee\". You hear: \"It's forty pounds, or thirty-two if you're a student.\" You write:",
+   "o": [
+    "40",
+    "72",
+    "8",
+    "32"
+   ],
+   "a": 3,
+   "why": "หัวข้อถามราคานักศึกษา → 32 · 40 คือราคาปกติ (ได้ยินก่อนแต่ไม่ใช่คำตอบ)"
+  },
+  {
+   "q": "Label: \"Current price\". You hear: \"It used to cost eighteen pounds, but now it's fifteen.\"",
+   "o": [
+    "15",
+    "18",
+    "3",
+    "33"
+   ],
+   "a": 0,
+   "why": "used to … but now … → ราคาปัจจุบันคือตัวหลัง = 15"
+  },
+  {
+   "q": "\"Diagonally opposite\" means:",
+   "o": [
+    "directly across the road",
+    "right next to it",
+    "across the corner",
+    "behind it"
+   ],
+   "a": 2,
+   "why": "diagonally opposite = ตรงข้ามแบบทแยงมุม"
+  },
+  {
+   "q": "\"The café is just beyond the bridge.\" The café is:",
+   "o": [
+    "a little before the bridge",
+    "a little after the bridge",
+    "under the bridge",
+    "far from the bridge"
+   ],
+   "a": 1,
+   "why": "just beyond = เลยไปนิดเดียว (ผ่านสะพานไปแล้ว)"
+  },
+  {
+   "q": "\"Halfway along the corridor\" means:",
+   "o": [
+    "in the middle of the corridor",
+    "at the end of the corridor",
+    "at the start of the corridor",
+    "outside the corridor"
+   ],
+   "a": 0,
+   "why": "halfway along = กึ่งกลางของทางเดิน"
+  },
+  {
+   "q": "Before a Part 2 map recording starts, the best thing to do is:",
+   "o": [
+    "write a guess in every gap",
+    "read the next part's questions",
+    "close your eyes and listen",
+    "name the landmarks and find the starting point"
+   ],
+   "a": 3,
+   "why": "อ่านชื่อสถานที่และหาจุดเริ่มต้น (You are here) ก่อน จะตามเส้นทางได้ทัน"
+  },
+  {
+   "q": "\"Take the second turning on the left.\" You:",
+   "o": [
+    "turn left at the very first path you reach",
+    "go past one path, then turn left",
+    "turn right twice",
+    "turn left, then left again"
+   ],
+   "a": 1,
+   "why": "the second turning = ทางแยกที่สอง → ผ่านทางแรกไปก่อน แล้วเลี้ยวซ้ายที่ทางที่สอง"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ทำนายรูปแบบคำตอบในแบบฟอร์ม",
+   "items": [
+    "Date → 15 March / March 15 (ถูกทั้งคู่)",
+    "Cost → £4.50 (ถ้า £ พิมพ์ไว้แล้ว ไม่ต้องเขียนซ้ำ)",
+    "Email → at = @ · dot = . · underscore = _ · hyphen / dash = -",
+    "Time → quarter to eight = 7.45 · half past six = 6.30"
+   ]
+  },
+  {
+   "h": "ตัวเลขที่หลอกบ่อย",
+   "items": [
+    "-teen เสียงหนักท้าย (thirTEEN) · -ty เสียงหนักต้น (THIRty)",
+    "ได้ยินตัวเลขสองตัว → หัวข้อในแบบฟอร์มเป็นตัวตัดสิน (student fee, current price, price per ticket)",
+    "used to … but now … → คำตอบคือตัวหลัง"
+   ]
+  },
+  {
+   "h": "ภาษาบอกทางบนแผนที่",
+   "items": [
+    "go past · take the second turning on the left · bear left / right",
+    "at the far end of · just beyond (เลยไปนิด) · just before (ก่อนถึงนิด)",
+    "diagonally opposite (ทแยงมุม) · halfway along (กึ่งกลาง) · immediately on your right"
+   ]
+  }
+ ]
+}

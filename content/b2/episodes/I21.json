@@ -1,0 +1,469 @@
+{
+ "id": "I21",
+ "week": 27,
+ "level": "B2",
+ "track": "ielts",
+ "title_th": "IELTS Speaking สอบจำลองเต็มชุด: เดินทีละ Part ตั้งแต่ Part 1 ถึง Part 3 พร้อมคำตอบตัวอย่างและจุดที่ได้คะแนน",
+ "title_en": "IELTS Speaking full mock walkthrough: Parts 1 to 3",
+ "goal_th": "เห็นภาพการสอบพูดทั้งชุดราว 11–14 นาที ฟังคำตอบตัวอย่างที่ใช้ A-R-E ใน Part 1 การวางแผนหนึ่งนาทีด้วยโน้ตแบบตารางและการพูดยาวใน Part 2 และบันไดเหตุผลชั้นลึก การยอมรับแล้วแย้ง และการขอให้ผู้สอบขยายคำถามใน Part 3 รู้ว่าเกณฑ์สี่ข้อให้คะแนนอะไร เลี่ยงกับดักที่ทำให้เสียแบนด์ และฝึกสอบจำลองเองด้วยการอัดเสียงแล้วตรวจตามเกณฑ์",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Let's begin.",
+   "sub": "One full Speaking test, from hello to goodbye",
+   "say": [
+    "Good afternoon. Can you tell me your full name? The speaking test starts now, and you get to watch someone ace it.",
+    "You learned each part in weeks fourteen, nineteen and twenty-four. Now hear them joined up, and notice what scores."
+   ],
+   "th": [
+    "สวัสดีตอนบ่าย บอกชื่อเต็มได้ไหม ข้อสอบพูดเริ่มแล้ว และคุณจะได้ดูคนที่ทำได้ดีมาก",
+    "เราเรียนแต่ละ Part ไปแล้วในสัปดาห์ที่สิบสี่ สิบเก้า และยี่สิบสี่ ตอนนี้ฟังแบบต่อเนื่องกัน แล้วสังเกตว่าอะไรได้คะแนน"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "The test at a glance",
+   "rows": [
+    [
+     "Part 1 · 4–5 min",
+     "questions about you: home, study, routines · A + R + E (W14)"
+    ],
+    [
+     "Part 2 · 3–4 min",
+     "a task card · 1 minute to make notes · speak for 1–2 minutes (W19)"
+    ],
+    [
+     "Part 3 · 4–5 min",
+     "bigger questions linked to the Part 2 topic (W14, W24)"
+    ],
+    [
+     "the marks",
+     "fluency · vocabulary · grammar · pronunciation, equal weight (W11)"
+    ]
+   ],
+   "say": [
+    "Eleven to fourteen minutes, face to face. Part one, questions about you. Part two, one minute to plan, then up to two minutes alone.",
+    "Part three, bigger questions linked to the part two topic. Four criteria share the marks equally."
+   ],
+   "th": [
+    "สิบเอ็ดถึงสิบสี่นาที ต่อหน้าผู้สอบ Part 1 คำถามเกี่ยวกับตัวเรา Part 2 วางแผนหนึ่งนาที แล้วพูดคนเดียวได้ถึงสองนาที",
+    "Part 3 คำถามที่กว้างขึ้นและเชื่อมกับหัวข้อ Part 2 เกณฑ์สี่ข้อมีน้ำหนักเท่ากัน"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "Part 1: short, real answers",
+   "cast": [
+    {
+     "name": "Examiner",
+     "v": "brian"
+    },
+    {
+     "name": "Candidate",
+     "v": "will"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Let's talk about your daily routine. Are you a morning person?",
+     "มาคุยเรื่องกิจวัตรประจำวันกัน คุณเป็นคนชอบตื่นเช้าไหม"
+    ],
+    [
+     1,
+     "Not really, to be honest. I'm much sharper at night, so I usually save my hardest work for after dinner.",
+     "ไม่ค่อยครับ บอกตรง ๆ ผมหัวแล่นตอนกลางคืนมากกว่า เลยมักเก็บงานที่ยากที่สุดไว้ทำหลังมื้อเย็น"
+    ],
+    [
+     0,
+     "Has your routine changed since you were a child?",
+     "กิจวัตรของคุณเปลี่ยนไปไหมตั้งแต่ตอนเด็ก"
+    ],
+    [
+     1,
+     "Quite a lot. As a kid, I had to catch the school bus at six, whereas these days my classes start later, so I've got used to slower mornings.",
+     "เปลี่ยนเยอะครับ ตอนเด็กผมต้องขึ้นรถโรงเรียนตอนหกโมง แต่ทุกวันนี้เรียนสายกว่า ผมเลยชินกับเช้าที่ช้าลง"
+    ],
+    [
+     0,
+     "Let's move on to music. How often do you listen to music?",
+     "ไปที่เรื่องดนตรีกัน คุณฟังเพลงบ่อยแค่ไหน"
+    ],
+    [
+     1,
+     "Pretty much every day. I put something on whenever I'm commuting, mainly because it makes the journey feel shorter.",
+     "แทบทุกวันครับ ผมเปิดเพลงทุกครั้งที่เดินทาง หลัก ๆ เพราะมันทำให้รู้สึกว่าทางสั้นลง"
+    ],
+    [
+     0,
+     "Is there a kind of music you didn't like before but enjoy now?",
+     "มีแนวเพลงที่เมื่อก่อนไม่ชอบแต่ตอนนี้ชอบไหม"
+    ],
+    [
+     1,
+     "Yes, actually. I used to find jazz a bit slow, but a friend dragged me to a live show last year, and it completely changed my mind.",
+     "มีครับ เมื่อก่อนผมรู้สึกว่าแจ๊สช้าไปหน่อย แต่ปีที่แล้วเพื่อนลากไปดูการแสดงสด แล้วมันเปลี่ยนความคิดผมไปเลย"
+    ]
+   ],
+   "say": [
+    "Part one. Each answer is direct, gives a reason, and adds one detail. Then it stops."
+   ],
+   "th": [
+    "Part 1 ทุกคำตอบตอบตรง ให้เหตุผล และเพิ่มรายละเอียดหนึ่งอย่าง แล้วก็หยุด"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Part 2: the card and one minute of notes",
+   "items": [
+    "**Card:** Describe a time when you helped someone.",
+    "**You should say:** who it was · what the problem was · what you did",
+    "**And explain:** how you felt about it afterwards",
+    "**Grid notes:** neighbor · laptop froze · draft saved · relief",
+    "**Stretchers:** a flashback · a regret · a strong last line (W12, W19, W20)"
+   ],
+   "say": [
+    "Part two. The examiner hands over a card, paper and a pencil. You get one minute to plan.",
+    "The model candidate writes grid notes: one key word per prompt, plus a flashback, a regret and a last line to stretch with."
+   ],
+   "th": [
+    "Part 2 ผู้สอบยื่นบัตรหัวข้อ กระดาษ และดินสอให้ เรามีเวลาวางแผนหนึ่งนาที",
+    "ผู้เข้าสอบตัวอย่างจดโน้ตแบบตาราง คำสำคัญหนึ่งคำต่อหนึ่งหัวข้อ บวกเรื่องย้อนอดีต ความเสียดาย และประโยคปิดไว้ยืดคำตอบ"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Part 2: the long turn (shortened)",
+   "v": "eric",
+   "items": [
+    [
+     "**I'd like to talk about** the time I helped my neighbor, a retired teacher who lives across the hall.",
+     "เปิดด้วยประโยคเดียว บอกเรื่องให้ชัด"
+    ],
+    [
+     "He **was filling in** an online form when his laptop suddenly froze, and he **hadn't saved** a thing.",
+     "เล่าเรื่อง: past continuous + past perfect (W12)"
+    ],
+    [
+     "**Having checked** the settings, I found that the site **had kept** a draft, so nothing was lost.",
+     "Having + V3 (W19)"
+    ],
+    [
+     "**Looking back**, I **should have shown** him how to save his work, but I didn't think of it then.",
+     "ความเสียดาย: should have + V3 (W20)"
+    ],
+    [
+     "**What I remember most is** the relief on his face, and that's why the day still makes me smile.",
+     "cleft ปิดท้าย (W13)"
+    ]
+   ],
+   "say": [
+    "Listen for a clear opening, a flashback, a regret, and a strong last line."
+   ],
+   "th": [
+    "ฟังหาประโยคเปิดที่ชัด การย้อนอดีต ความเสียดาย และประโยคปิดที่หนักแน่น"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "Part 3: the discussion",
+   "cast": [
+    {
+     "name": "Examiner",
+     "v": "brian"
+    },
+    {
+     "name": "Candidate",
+     "v": "will"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "We've been talking about helping someone. Why do you think some people are reluctant to help strangers?",
+     "เราคุยเรื่องการช่วยเหลือคนอื่นมาแล้ว คุณคิดว่าทำไมบางคนลังเลที่จะช่วยคนแปลกหน้า"
+    ],
+    [
+     1,
+     "On the surface, people say they're too busy. But I'd say the underlying reason is a fear of getting involved, especially in big cities where hardly anyone knows their neighbors.",
+     "ภายนอกคนมักบอกว่ายุ่งเกินไป แต่ผมว่าเหตุผลลึก ๆ คือความกลัวที่จะเข้าไปพัวพัน โดยเฉพาะในเมืองใหญ่ที่แทบไม่มีใครรู้จักเพื่อนบ้าน"
+    ],
+    [
+     0,
+     "Should schools make volunteering compulsory?",
+     "โรงเรียนควรบังคับให้นักเรียนทำงานอาสาไหม"
+    ],
+    [
+     1,
+     "Admittedly, a compulsory program might feel like a chore. That said, if every student tried it once, I think many would discover they actually enjoy it.",
+     "ยอมรับว่าโครงการภาคบังคับอาจรู้สึกเหมือนงานน่าเบื่อ แต่ถึงอย่างนั้น ถ้านักเรียนทุกคนได้ลองสักครั้ง ผมคิดว่าหลายคนจะพบว่าตัวเองชอบจริง ๆ"
+    ],
+    [
+     0,
+     "Is helping others a duty or a choice?",
+     "การช่วยเหลือผู้อื่นเป็นหน้าที่หรือเป็นทางเลือก"
+    ],
+    [
+     1,
+     "Sorry, do you mean for individuals or for governments?",
+     "ขอโทษครับ หมายถึงสำหรับตัวบุคคล หรือสำหรับรัฐบาลครับ"
+    ],
+    [
+     0,
+     "For individuals.",
+     "สำหรับตัวบุคคล"
+    ],
+    [
+     1,
+     "Then I'd say it depends on the situation. Helping in an emergency feels like a duty, whereas giving up your weekend is more of a personal choice.",
+     "ถ้าอย่างนั้นผมว่าขึ้นอยู่กับสถานการณ์ การช่วยในเหตุฉุกเฉินรู้สึกเหมือนหน้าที่ ส่วนการสละวันหยุดเป็นทางเลือกส่วนตัวมากกว่า"
+    ],
+    [
+     0,
+     "How might technology change the way people help each other?",
+     "เทคโนโลยีอาจเปลี่ยนวิธีที่ผู้คนช่วยเหลือกันอย่างไร"
+    ],
+    [
+     1,
+     "I'd imagine apps will match volunteers with people nearby. By the time today's children grow up, giving an hour a week will probably have become completely normal.",
+     "ผมคิดว่าแอปจะจับคู่อาสาสมัครกับคนที่อยู่ใกล้ ๆ พอเด็กรุ่นนี้โตขึ้น การสละเวลาสัปดาห์ละชั่วโมงคงกลายเป็นเรื่องปกติไปแล้ว"
+    ]
+   ],
+   "say": [
+    "Part three. Listen for the underlying reason, admittedly and that said, a clarifying question, and a future perfect at the end."
+   ],
+   "th": [
+    "Part 3 ฟังหา underlying reason, admittedly กับ that said คำถามขอความชัดเจน และ future perfect ตอนท้าย"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Traps that cost a band",
+   "items": [
+    [
+     "Part 1: \"Yes.\" (silence)",
+     "Yes, **mainly because** … **For example**, …",
+     "ตอบตรง + เหตุผล + รายละเอียด (A-R-E) (W14)"
+    ],
+    [
+     "Part 2: \"That's all.\" (stops at 1:10)",
+     "**Looking back**, … · **Another reason** …",
+     "ยืดคำตอบต่อ พูดจนผู้สอบเป็นคนหยุด (W19)"
+    ],
+    [
+     "Part 3 (What would happen if…?): If people help more, cities will be friendlier.",
+     "If people **helped** more, cities **would be** friendlier.",
+     "คำถามสมมติ → past + would ตลอดคำตอบ (W16, W24)"
+    ],
+    [
+     "Part 3: \"I don't know.\"",
+     "**I've never really thought about it, but I'd guess** …",
+     "เดาอย่างมีเหตุผล ผู้สอบให้คะแนนภาษา ไม่ใช่ความรู้ (W14)"
+    ]
+   ],
+   "say": [
+    "Part one: never stop at yes. Part two: don't stop early. Stretch with looking back, or another reason.",
+    "Part three: answer a would question with would, and turn I don't know into a reasoned guess."
+   ],
+   "th": [
+    "Part 1 อย่าตอบแค่ yes แล้วหยุด Part 2 อย่าหยุดก่อนเวลา ยืดด้วย looking back หรือ another reason",
+    "Part 3 ตอบคำถาม would ด้วย would และเปลี่ยน I don't know เป็นการเดาอย่างมีเหตุผล"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "What does it mean?",
+   "q": "Part 2: at two minutes, the examiner says \"Thank you\" and stops the candidate mid-sentence. What does this mean?",
+   "o": [
+    "Time is up. This is normal.",
+    "The answer was off topic.",
+    "The candidate spoke too slowly.",
+    "Part 2 must start again."
+   ],
+   "a": 0,
+   "why": "Part 2 ผู้สอบจะหยุดเราเมื่อครบสองนาที เป็นเรื่องปกติ ไม่ใช่สัญญาณว่าตอบผิด แล้วอาจถามคำถามสั้น ๆ ปิดท้ายหนึ่งถึงสองข้อ (W19)",
+   "say": [
+    "Being stopped feels bad, but it doesn't mean off topic or too slow, and nobody starts again.",
+    "It means time is up, which is normal. Keep talking until you hear thank you."
+   ],
+   "th": [
+    "การถูกหยุดอาจรู้สึกไม่ดี แต่ไม่ได้แปลว่าหลุดประเด็นหรือพูดช้า และไม่มีใครต้องเริ่มใหม่",
+    "มันแปลว่าหมดเวลาแล้ว ซึ่งเป็นเรื่องปกติ พูดต่อไปจนกว่าจะได้ยิน thank you"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Self-mock once a week until test day: ask a friend to read the questions, **record all three parts in one go** (about 14 minutes), then mark yourself on the four criteria. Listen for **pauses over three seconds**, **repeated words**, **will in a would question** and a **flat voice** (W17, W24).",
+   "say": [
+    "Once a week, record a full mock in one go, about fourteen minutes. Then mark yourself on the four criteria.",
+    "Listen for long pauses, repeated words, will in a would question, and a flat voice."
+   ],
+   "th": [
+    "สัปดาห์ละครั้ง อัดเสียงสอบจำลองเต็มชุดรวดเดียว ประมาณสิบสี่นาที แล้วให้คะแนนตัวเองตามเกณฑ์สี่ข้อ",
+    "ฟังหาการหยุดนาน คำที่ซ้ำ will ในคำถาม would และเสียงที่แบน"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "How long is the whole IELTS Speaking test?",
+   "o": [
+    "11–14 minutes",
+    "about 30 minutes",
+    "exactly 5 minutes",
+    "about 1 hour"
+   ],
+   "a": 0,
+   "why": "สามส่วนรวมราว 11–14 นาที ต่อหน้าผู้สอบ (W11, W14)"
+  },
+  {
+   "q": "In Part 2, how long do you get to prepare?",
+   "o": [
+    "two minutes",
+    "no time at all",
+    "one minute",
+    "five minutes"
+   ],
+   "a": 2,
+   "why": "เตรียมหนึ่งนาที มีกระดาษและดินสอให้จดโน้ต (W14)"
+  },
+  {
+   "q": "In Part 2, you should aim to keep talking:",
+   "o": [
+    "for about thirty seconds",
+    "until the examiner stops you",
+    "for exactly one minute, then stop",
+    "only as long as your notes last"
+   ],
+   "a": 1,
+   "why": "Part 2 พูดได้หนึ่งถึงสองนาที ใช้ตัวยืดให้พูดต่อจนผู้สอบเป็นคนหยุด (W19)"
+  },
+  {
+   "q": "Which notes work best in the one-minute plan?",
+   "o": [
+    "full sentences for the whole answer",
+    "a memorized answer from a website",
+    "a key word for each prompt, plus a story",
+    "no notes at all, to save time"
+   ],
+   "a": 2,
+   "why": "โน้ตแบบตาราง: คำสำคัญหนึ่งคำต่อหัวข้อ + เรื่องเล่าหรือไอเดียยืด (W19)"
+  },
+  {
+   "q": "Examiner: \"Do you like walking?\" Which is the best Part 1 answer?",
+   "o": [
+    "Yes.",
+    "Yes, I like walking. I like walking very much.",
+    "Walking is a very popular activity all around the world, and in my country…",
+    "Yes, mainly because it clears my head. I often walk after class."
+   ],
+   "a": 3,
+   "why": "A-R-E: ตอบตรง เหตุผล รายละเอียด · ตอบคำเดียวสั้นเกิน · ตัวเลือกยาวพูดเรื่องคนทั่วไปแบบ Part 3 · อีกตัวเลือกซ้ำคำ (W14)"
+  },
+  {
+   "q": "In Part 3, the questions are usually:",
+   "o": [
+    "linked to the Part 2 topic, but wider",
+    "about your family and your daily routine",
+    "read from a card that you hold",
+    "the same as the Part 1 questions"
+   ],
+   "a": 0,
+   "why": "Part 3 ต่อยอดจากหัวข้อ Part 2 แต่เป็นเรื่องสังคมและเรื่องนามธรรม (W14, W24)"
+  },
+  {
+   "q": "Examiner: \"What would happen if cities banned private cars?\" Which start fits best?",
+   "o": [
+    "I'd imagine traffic would fall, but…",
+    "Traffic will fall, I'm sure, because…",
+    "Traffic fell a lot, because…",
+    "Traffic falls when…"
+   ],
+   "a": 0,
+   "why": "คำถามสมมติ (what would happen if) → ตอบด้วย would (W24)"
+  },
+  {
+   "q": "You don't understand a Part 3 question. What's the best move?",
+   "o": [
+    "Stay silent until the next question.",
+    "\"Sorry, do you mean at work or at school?\"",
+    "Answer a different question that you prepared earlier.",
+    "Say \"I don't know\" and stop."
+   ],
+   "a": 1,
+   "why": "Part 3 ผู้สอบอธิบายคำถามใหม่ได้ ถามแบบ Do you mean … or …? (W24)"
+  },
+  {
+   "q": "Which phrase concedes a point before you disagree?",
+   "o": [
+    "For example, …",
+    "As a result, …",
+    "In my case, …",
+    "Admittedly, …"
+   ],
+   "a": 3,
+   "why": "Admittedly = ยอมรับอีกฝั่งก่อน แล้วค่อย That said, … ตามด้วยความเห็นเรา (W16)"
+  },
+  {
+   "q": "Looking back, I ___ him how to save his work.",
+   "o": [
+    "should show",
+    "should have shown",
+    "could have been shown",
+    "should have show"
+   ],
+   "a": 1,
+   "why": "เสียดายเรื่องในอดีต → should have + V3 (shown) (W20)"
+  },
+  {
+   "q": "Which is NOT one of the four Speaking criteria?",
+   "o": [
+    "Fluency and Coherence",
+    "Pronunciation",
+    "Knowledge of the topic",
+    "Lexical Resource"
+   ],
+   "a": 2,
+   "why": "เกณฑ์สี่ข้อ: Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, Pronunciation ผู้สอบไม่ได้ให้คะแนนความรู้ (W11)"
+  },
+  {
+   "q": "Speaking in short thought groups, with stress on key words, mainly helps your:",
+   "o": [
+    "grammatical range and accuracy",
+    "lexical resource",
+    "Part 2 notes",
+    "fluency and pronunciation"
+   ],
+   "a": 3,
+   "why": "แบ่งกลุ่มคำและเน้นคำสำคัญ ช่วยเกณฑ์ความคล่องและการออกเสียง (W17, W24)"
+  }
+ ],
+ "notes": [
+  {
+   "h": "รูปแบบการสอบพูด",
+   "items": [
+    "Part 1 (4–5 นาที): คำถามเรื่องตัวเรา ตอบ A-R-E สองถึงสามประโยค",
+    "Part 2 (3–4 นาที): บัตรหัวข้อ เตรียมหนึ่งนาที พูดหนึ่งถึงสองนาที ผู้สอบหยุดเมื่อครบเวลา",
+    "Part 3 (4–5 นาที): คำถามกว้างขึ้นที่ต่อจากหัวข้อ Part 2",
+    "เกณฑ์สี่ข้อน้ำหนักเท่ากัน: Fluency and Coherence · Lexical Resource · Grammatical Range and Accuracy · Pronunciation"
+   ]
+  },
+  {
+   "h": "ภาษาที่ผู้เข้าสอบตัวอย่างใช้",
+   "items": [
+    "Part 1: whereas · I've got used to … · I used to …, but …",
+    "Part 2: was + V-ing / hadn't + V3 · Having + V3 · should have + V3 · What I remember most is …",
+    "Part 3: On the surface …, but the underlying reason is … · Admittedly, … That said, …",
+    "Part 3: Sorry, do you mean … or …? · It depends on … · will have + V3"
+   ]
+  },
+  {
+   "h": "สอบจำลองด้วยตัวเอง",
+   "items": [
+    "ให้เพื่อนอ่านคำถาม อัดเสียงสามส่วนรวดเดียว ราว 14 นาที",
+    "ฟังซ้ำแล้วจดตามเกณฑ์สี่ข้อ: หยุดนานเกินสามวินาที คำซ้ำ will ในคำถาม would เสียงแบน",
+    "เลือกจุดอ่อนหนึ่งจุด ฝึกทั้งสัปดาห์ แล้วอัดใหม่"
+   ]
+  }
+ ]
+}

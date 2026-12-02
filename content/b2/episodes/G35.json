@@ -1,0 +1,397 @@
+{
+ "id": "G35",
+ "week": 26,
+ "level": "B2",
+ "track": "grammar",
+ "title_th": "คลินิกแก้ข้อผิดพลาด: แกรมมาร์ B2 ที่คนไทยพลาดซ้ำบ่อยที่สุด จัดเป็นหกตระกูลตามสาเหตุ",
+ "title_en": "Error clinic: the B2 grammar errors Thai learners repeat most",
+ "goal_th": "ทบทวนข้อผิดพลาดระดับ B2 ที่วนกลับมาบ่อยตั้งแต่สัปดาห์ที่ 9 ถึง 24 โดยไม่เรียนกฎใหม่ จัดเป็นหกตระกูลตามสาเหตุจากภาษาไทย ได้แก่ have / had / having ที่ลืม V3, คำเชื่อมซ้อนคู่ (although…but, because…so, who + she, if + would), ลำดับคำแบบคำถามที่หลุดเข้าประโยคบอกเล่า, คำเชื่อมที่ต้องตามด้วยคำนามหรือประโยค, คำบอกเวลาที่ไม่ตรงกับกริยา และประธานตัวจริงที่กำหนดรูปกริยา ฝึกขั้นตอน spot → name → fix และตรวจงานทีละตระกูล",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Spot it. Name it. Fix it.",
+   "sub": "The B2 errors that keep coming back",
+   "say": [
+    "Have always taken, a noun or a clause, question order. You know the rules, and the mistakes still come back. Not after today.",
+    "Spot each one, name its family, and fix it fast."
+   ],
+   "th": [
+    "Have always taken, คำนามหรืออนุประโยค, ลำดับคำถาม คุณรู้กฎ แต่ข้อผิดพลาดก็ยังวนกลับมา หลังวันนี้จะไม่แล้ว",
+    "หาให้เจอ บอกว่าอยู่ตระกูลไหน แล้วแก้ให้ไว"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Why these errors stick",
+   "items": [
+    "**Thai verbs never change form** → the V3 after have goes missing (must have forget)",
+    "**Thai pairs its linkers** (ถึงแม้… แต่…, เพราะ… จึง…) → although + but, because + so",
+    "**Thai shows time with small words** (แล้ว, จะ) → the verb tense slips",
+    "**Question order is drilled so often** that it leaks into statements"
+   ],
+   "say": [
+    "Why? Thai verbs never change, so verb three after have goes missing. And Thai pairs linkers: thueng mae, tae.",
+    "Time comes from words like laew and ja, so tenses slip. And question order leaks into statements."
+   ],
+   "th": [
+    "ทำไมถึงติดตัว กริยาไทยไม่เคยเปลี่ยนรูป V3 หลัง have เลยหายไป และภาษาไทยใช้คำเชื่อมเป็นคู่ ถึงแม้ คู่กับ แต่",
+    "เวลาบอกด้วยคำอย่าง แล้ว กับ จะ กาลของกริยาเลยหลุด และลำดับคำแบบคำถามก็หลุดเข้ามาในประโยคบอกเล่า"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Family one: have always takes V3",
+   "rows": [
+    [
+     "must / might / can't have",
+     "must have forgotten · not must have forget"
+    ],
+    [
+     "should / could / needn't have",
+     "should have told · not should had told"
+    ],
+    [
+     "will have (future perfect)",
+     "will have finished · not will have finish"
+    ],
+    [
+     "had (past perfect)",
+     "had gone · not had went"
+    ],
+    [
+     "having (participle clause)",
+     "Having finished, … · not Having finish, …"
+    ]
+   ],
+   "say": [
+    "Family one. After have, had or having, use verb three: must have forgotten, should have told.",
+    "Will have finished. Had gone, never had went. Having finished, she slept."
+   ],
+   "th": [
+    "ตระกูลที่หนึ่ง หลัง have, had หรือ having ใช้ V3 เสมอ must have forgotten, should have told",
+    "will have finished, had gone ไม่ใช่ had went และ having finished, she slept"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Family two: one job, one word",
+   "items": [
+    [
+     "Although it was expensive, but I bought it.",
+     "**Although** it was expensive, I bought it.",
+     "ถึงแม้…แต่… ในภาษาไทย → ภาษาอังกฤษใช้คำเชื่อมตัวเดียว"
+    ],
+    [
+     "Because it rained, so we stayed home.",
+     "**Because** it rained, we stayed home. / It rained, **so** we stayed home.",
+     "เพราะ…จึง… → เลือก because หรือ so อย่างใดอย่างหนึ่ง"
+    ],
+    [
+     "The girl who she sits next to me is from Laos.",
+     "The girl **who sits** next to me is from Laos.",
+     "who เป็นประธานแล้ว ไม่ต้องมี she ซ้ำ"
+    ],
+    [
+     "If I would have known, I would have helped.",
+     "If I **had known**, I would have helped.",
+     "would อยู่ฝั่งผลเท่านั้น ไม่อยู่หลัง if"
+    ]
+   ],
+   "say": [
+    "Family two: one job, one word. Although already means but; because already means so.",
+    "Who is the subject, so drop she. Would goes in the result, never after if."
+   ],
+   "th": [
+    "ตระกูลที่สอง งานเดียวใช้คำเดียว although มีความหมายของ แต่ อยู่แล้ว because ก็มีความหมายของ จึง อยู่แล้ว",
+    "who เป็นประธานแล้ว ตัด she ทิ้ง และ would อยู่ฝั่งผลลัพธ์ ห้ามอยู่หลัง if"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Family three: question order or statement order?",
+   "a": {
+    "title": "A real question: the verb jumps forward",
+    "items": [
+     "What time **does the exam start**?",
+     "Where **did you** live?",
+     "What **should I** do?"
+    ]
+   },
+   "b": {
+    "title": "Inside a longer sentence: normal order",
+    "items": [
+     "Could you tell me what time **the exam starts**?",
+     "She asked me where **I lived**.",
+     "I'm not sure **what to do**. / what **I should** do."
+    ]
+   },
+   "say": [
+    "Family three. A real question flips: what time does the exam start? Inside a sentence, it doesn't.",
+    "Could you tell me what time the exam starts? She asked where I lived. I'm not sure what to do."
+   ],
+   "th": [
+    "ตระกูลที่สาม คำถามจริงจะสลับคำ what time does the exam start? แต่ถ้าอยู่ในประโยค จะไม่สลับ",
+    "could you tell me what time the exam starts? she asked where I lived และ I'm not sure what to do"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Family four: a noun or a clause next?",
+   "rows": [
+    [
+     "+ clause (subject + verb)",
+     "although · even though · because · whereas"
+    ],
+    [
+     "+ noun or V-ing",
+     "despite · in spite of · because of · due to"
+    ],
+    [
+     "need a clause after despite?",
+     "despite the fact that + clause"
+    ],
+    [
+     "depends on + a clause",
+     "It depends on whether … (not on if)"
+    ]
+   ],
+   "say": [
+    "Family four: what comes next? Although and because take a clause. Despite and because of take a noun.",
+    "Despite it was late is wrong. Say although it was late, or despite the fact that it was late."
+   ],
+   "th": [
+    "ตระกูลที่สี่ อะไรตามมา although กับ because ตามด้วยประโยค ส่วน despite กับ because of ตามด้วยคำนาม",
+    "despite it was late ผิด ให้พูด although it was late หรือ despite the fact that it was late"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Families five and six: time words and the real subject",
+   "v": "eric",
+   "items": [
+    [
+     "By the time you **arrive**, I'll have left.",
+     "ตระกูลห้า: by the time + present simple แม้พูดถึงอนาคต"
+    ],
+    [
+     "I've **been waiting** for an hour.",
+     "ตระกูลห้า: for + ช่วงเวลาจนถึงตอนนี้ → present perfect continuous"
+    ],
+    [
+     "If it **rains** tomorrow, we'll study at home.",
+     "ตระกูลห้า: if + present แม้พูดถึงอนาคต (ไม่ใช่ if it will rain)"
+    ],
+    [
+     "One of my classmates **lives** near campus.",
+     "ตระกูลหก: one of + นามพหูพจน์ + กริยาเอกพจน์"
+    ],
+    [
+     "Each of the **students has** a locker.",
+     "ตระกูลหก: each of + นามพหูพจน์ + กริยาเอกพจน์"
+    ]
+   ],
+   "say": [
+    "Families five and six: time words choose the tense, and the real subject chooses the verb ending."
+   ],
+   "th": [
+    "ตระกูลที่ห้าและหก คำบอกเวลาเป็นตัวเลือกกาล และประธานตัวจริงเป็นตัวเลือกรูปกริยา"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "TOEIC and IELTS: find the clean sentence",
+   "q": "Which sentence has no errors?",
+   "o": [
+    "Despite the train was late, we arrived on time.",
+    "She asked me what time did the lecture start.",
+    "Having finished the report, he sent it to his manager.",
+    "Although the course was hard, but most of us passed."
+   ],
+   "a": 2,
+   "why": "despite ตามด้วยประโยคไม่ได้ (ต้องเป็น although) · คำถามที่อยู่ในประโยคใช้ลำดับบอกเล่า (what time the lecture started) · although คู่กับ but คือคำเชื่อมซ้อน · Having + V3 ถูกต้อง",
+   "say": [
+    "Despite needs a noun. What time did is question order. Although plus but is a double.",
+    "Only one is clean: having finished the report, he sent it to his manager."
+   ],
+   "th": [
+    "despite ต้องตามด้วยคำนาม what time did เป็นลำดับแบบคำถาม และ although คู่กับ but คือคำเชื่อมซ้อน",
+    "มีแค่ข้อเดียวที่ไม่ผิดเลย having finished the report, he sent it to his manager"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Proofread **by family**, not line by line: one fast read for **have + V3**, one for **double linkers**, one for **question order**, one for **what follows the linker**, one for **time words**, one for the **real subject**. Tag every mistake in your error log with its family. The family you tag most is **next week's focus**.",
+   "say": [
+    "Proofread by family: one fast read for have plus verb three, one for double linkers, and so on.",
+    "Tag each mistake in your error log with its family. The biggest family is next week's focus."
+   ],
+   "th": [
+    "ตรวจงานทีละตระกูล อ่านเร็ว ๆ รอบหนึ่งหา have + V3 อีกรอบหาคำเชื่อมซ้อน แล้วไล่ไปเรื่อย ๆ",
+    "ติดป้ายตระกูลให้ทุกข้อผิดพลาดในสมุดบันทึกที่ผิด ตระกูลที่ใหญ่ที่สุดคือเป้าหมายของสัปดาห์หน้า"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "You should have ___ me you were coming!",
+   "o": [
+    "told",
+    "tell",
+    "telling",
+    "to tell"
+   ],
+   "a": 0,
+   "why": "should have + V3 → told (ตระกูลที่หนึ่ง have ตามด้วย V3 เสมอ)"
+  },
+  {
+   "q": "Which sentence is correct?",
+   "o": [
+    "Because the bus was late, so we missed the start.",
+    "Despite the bus was late, we missed the start.",
+    "Because of the bus was late, we missed the start.",
+    "The bus was late, so we missed the start."
+   ],
+   "a": 3,
+   "why": "because กับ so ห้ามใช้คู่กัน (เพราะ…จึง…) · despite / because of ตามด้วยประโยคไม่ได้"
+  },
+  {
+   "q": "I'm not sure ___.",
+   "o": [
+    "what should I do",
+    "what to do",
+    "what do I do",
+    "to do what"
+   ],
+   "a": 1,
+   "why": "ในประโยคบอกเล่าไม่สลับแบบคำถาม → what to do หรือ what I should do"
+  },
+  {
+   "q": "This is the town ___ I grew up.",
+   "o": [
+    "which",
+    "that",
+    "where",
+    "what"
+   ],
+   "a": 2,
+   "why": "where = in which ทำหน้าที่ครบแล้ว (ไม่ต้องเติม in ซ้ำ) · which / that ต้องมี in ท้ายประโยค: the town that I grew up in"
+  },
+  {
+   "q": "___ the heavy rain, the match continued.",
+   "o": [
+    "Despite",
+    "Although",
+    "Even though",
+    "Because"
+   ],
+   "a": 0,
+   "why": "the heavy rain เป็นคำนาม + ผลที่ไม่คาดคิด → Despite · although / even though ต้องตามด้วยประโยค"
+  },
+  {
+   "q": "By the time the guests ___, we will have cooked everything.",
+   "o": [
+    "will arrive",
+    "will have arrived",
+    "are going to arrive",
+    "arrive"
+   ],
+   "a": 3,
+   "why": "by the time ใช้ present simple แม้พูดถึงอนาคต → arrive"
+  },
+  {
+   "q": "Which sentence is correct?",
+   "o": [
+    "Each of the student has a laptop.",
+    "Each of the students have a laptop.",
+    "Each of the students has a laptop.",
+    "Each student have laptops."
+   ],
+   "a": 2,
+   "why": "each of + นามพหูพจน์ (students) + กริยาเอกพจน์ (has)"
+  },
+  {
+   "q": "\"She asked me where did I live.\" Which family is this error from?",
+   "o": [
+    "have + V3",
+    "question order in a statement",
+    "double linkers",
+    "a noun or a clause after a linker"
+   ],
+   "a": 1,
+   "why": "คำถามซ้อนในประโยคบอกเล่าใช้ลำดับปกติ → She asked me where I lived."
+  },
+  {
+   "q": "The professor ___ teaches my seminar is from Canada.",
+   "o": [
+    "who",
+    "who she",
+    "which she",
+    "whose"
+   ],
+   "a": 0,
+   "why": "who เป็นประธานของ teaches อยู่แล้ว ไม่ต้องเติม she · which ใช้กับสิ่งของ"
+  },
+  {
+   "q": "I ___ for the bus since nine o'clock, and it still hasn't come.",
+   "o": [
+    "am waiting",
+    "was waiting",
+    "wait",
+    "have been waiting"
+   ],
+   "a": 3,
+   "why": "since + จุดเวลา และยังรออยู่จนถึงตอนนี้ → present perfect continuous (have been waiting)"
+  },
+  {
+   "q": "Although the test was long, ___",
+   "o": [
+    "but I finished it on time.",
+    "so I finished it on time.",
+    "I finished it on time.",
+    "and then I finished it on time."
+   ],
+   "a": 2,
+   "why": "although ทำหน้าที่ 'ถึงแม้' แล้ว ห้ามเติม but / so / and (คำเชื่อมซ้อน)"
+  },
+  {
+   "q": "It depends ___ the library is open on Sunday.",
+   "o": [
+    "on if",
+    "on whether",
+    "whether on",
+    "on that"
+   ],
+   "a": 1,
+   "why": "depends on + ประโยค → on whether · หลังคำบุพบทใช้ if ไม่ได้"
+  }
+ ],
+ "notes": [
+  {
+   "h": "หกตระกูลข้อผิดพลาด",
+   "items": [
+    "have / had / having + V3: must have forgotten · should have told · had gone · Having finished, …",
+    "งานเดียวคำเดียว: although (ไม่มี but) · because (ไม่มี so) · who sits (ไม่มี she) · if + had V3 (ไม่มี would)",
+    "ลำดับบอกเล่าในประโยคซ้อน: Could you tell me what time the exam starts? · She asked where I lived.",
+    "ตามด้วยอะไร: although / because + ประโยค · despite / because of + คำนาม · despite the fact that + ประโยค · depends on whether",
+    "คำบอกเวลาเลือกกาล: by the time / if + present แม้พูดถึงอนาคต · since / for → have been V-ing · ก่อนอีกเหตุการณ์ในอดีต → had V3",
+    "ประธานตัวจริง: one of my classmates lives · each of the students has · the number of … is"
+   ]
+  },
+  {
+   "h": "สาเหตุจากภาษาไทย",
+   "items": [
+    "กริยาไทยไม่เปลี่ยนรูป → ลืม V3 และ -s",
+    "ภาษาไทยใช้คำเชื่อมเป็นคู่ (ถึงแม้…แต่…, เพราะ…จึง…) → คำเชื่อมซ้อน",
+    "ภาษาไทยบอกเวลาด้วยคำ (แล้ว, จะ, กำลัง) → กาลของกริยาหลุด"
+   ]
+  },
+  {
+   "h": "วิธีตรวจ: spot → name → fix",
+   "items": [
+    "อ่านงานหกรอบเร็ว ๆ รอบละหนึ่งตระกูล",
+    "จดทุกข้อผิดพลาดพร้อมป้ายตระกูลในสมุดบันทึกที่ผิด",
+    "ตระกูลที่เจอบ่อยที่สุด = เป้าหมายของสัปดาห์หน้า"
+   ]
+  }
+ ]
+}

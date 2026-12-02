@@ -1,0 +1,435 @@
+{
+ "id": "T13",
+ "week": 23,
+ "level": "B2",
+ "track": "talk",
+ "title_th": "Small talk และ networking ในมหาวิทยาลัย: เข้าวงคุย แนะนำตัวสามส่วน ถามให้ลึก และขอตัวอย่างสุภาพ",
+ "title_en": "Small talk and networking at university",
+ "goal_th": "เข้าไปร่วมวงคุยในงานชมรม งานคณะ หรืองานพบศิษย์เก่าได้อย่างเป็นธรรมชาติ แนะนำตัวแบบสามส่วน (ชื่อ ชั้นปีและสาขา และเรื่องที่สนใจ) ใช้คำถามปลายเปิดและการทวนคำเพื่อคุยให้ลึก เปลี่ยนหัวข้อด้วย Speaking of… และขอตัวออกจากวงพร้อมขอช่องทางติดต่ออย่างสุภาพ",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Mind if I join you?",
+   "sub": "Networking at university: get in, go deeper, get out",
+   "say": [
+    "A room full of strangers, a drink in your hand, and nobody to talk to. Ten minutes from now, you'll know what to say.",
+    "Picture a club fair at BU. You'll join a group, go deeper, and leave politely."
+   ],
+   "th": [
+    "ห้องที่มีแต่คนแปลกหน้า เครื่องดื่มในมือ และไม่มีใครให้คุยด้วย อีกสิบนาทีคุณจะรู้ว่าต้องพูดอะไร",
+    "นึกภาพงานชมรมที่ BU คุณจะเข้ากลุ่ม คุยให้ลึกขึ้น และขอตัวออกอย่างสุภาพ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Getting in",
+   "rows": [
+    [
+     "join a group",
+     "Mind if I join you? · Is this the line for …?"
+    ],
+    [
+     "wait for a gap",
+     "smile, listen, then add one comment"
+    ],
+    [
+     "three-part intro",
+     "name + year and major + one hook"
+    ],
+    [
+     "example",
+     "I'm Nat. I'm a first-year in business, and I'm really into digital marketing."
+    ]
+   ],
+   "say": [
+    "Walk up, wait for a pause, then ask: mind if I join you? Most groups will make space.",
+    "Then a three-part intro: your name, your year and major, and one hook people can ask about."
+   ],
+   "th": [
+    "เดินเข้าไป รอจังหวะเงียบ แล้วถาม mind if I join you? คนส่วนใหญ่จะขยับเปิดที่ให้",
+    "แล้วแนะนำตัวสามส่วน ชื่อ ชั้นปีและสาขา และ hook หนึ่งอย่างที่คนอื่นถามต่อได้"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Closed vs open questions",
+   "a": {
+    "title": "Closed: a dead end",
+    "items": [
+     "Do you like your major?",
+     "Is it hard?",
+     "Are you busy this semester?"
+    ]
+   },
+   "b": {
+    "title": "Open: a story",
+    "items": [
+     "**What got you interested in** marine biology?",
+     "**What's been the most challenging part** so far?",
+     "**What are you working on** this semester?"
+    ]
+   },
+   "say": [
+    "Closed questions get a yes or a no, and then silence. Open questions start with what or how.",
+    "What got you interested in that? What's been the hardest part? Now they tell you a story."
+   ],
+   "th": [
+    "คำถามปลายปิดได้คำตอบแค่ใช่หรือไม่ แล้วก็เงียบ คำถามปลายเปิดขึ้นต้นด้วย what หรือ how",
+    "what got you interested in that? what's been the hardest part? คราวนี้เขาจะเล่าเรื่องให้ฟัง"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Going deeper, moving on",
+   "rows": [
+    [
+     "echo + ask",
+     "Marine biology? What got you into that?"
+    ],
+    [
+     "common ground",
+     "No way, I'm in the photography club too!"
+    ],
+    [
+     "react",
+     "That makes sense. · Oh, that sounds intense."
+    ],
+    [
+     "shift topic",
+     "Speaking of internships, … · That reminds me, …"
+    ]
+   ],
+   "say": [
+    "Echo a key word, then ask: marine biology? What got you into that? It shows you're listening.",
+    "To change the topic smoothly, link it to what they said: speaking of internships."
+   ],
+   "th": [
+    "ทวนคำสำคัญแล้วถามต่อ marine biology? what got you into that? แสดงว่าเราตั้งใจฟัง",
+    "จะเปลี่ยนหัวข้อให้ลื่น ให้โยงกับสิ่งที่เขาพูด speaking of internships"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "An alumni evening",
+   "cast": [
+    {
+     "name": "Nat",
+     "v": "will"
+    },
+    {
+     "name": "Ryan",
+     "v": "brian"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Hi, mind if I join you? I'm Nat. I'm a first-year in business, and I'm really into digital marketing.",
+     "สวัสดีครับ ขอร่วมวงด้วยได้ไหมครับ ผมชื่อแนท เรียนบริหารธุรกิจปีหนึ่ง และสนใจการตลาดดิจิทัลมากครับ"
+    ],
+    [
+     1,
+     "Of course! I'm Ryan. I graduated a few years ago, and now I work at a marketing agency downtown.",
+     "ได้เลย ผมชื่อไรอัน จบไปได้ไม่กี่ปี ตอนนี้ทำงานที่เอเจนซีการตลาดในเมือง"
+    ],
+    [
+     0,
+     "An agency? What got you interested in that side of marketing?",
+     "เอเจนซีเหรอครับ อะไรทำให้สนใจการตลาดด้านนั้นครับ"
+    ],
+    [
+     1,
+     "Honestly, an internship in my third year. I loved working with lots of different clients.",
+     "จริง ๆ คือการฝึกงานตอนปีสาม ชอบที่ได้ทำงานกับลูกค้าหลากหลายมาก"
+    ],
+    [
+     0,
+     "That makes sense. Speaking of internships, what do you look for in a first-year applicant?",
+     "เข้าใจเลยครับ พูดถึงการฝึกงาน คุณมองหาอะไรในผู้สมัครปีหนึ่งครับ"
+    ],
+    [
+     1,
+     "Curiosity, mostly. And people who ask good questions, like you just did.",
+     "ส่วนใหญ่คือความอยากรู้ และคนที่ถามคำถามดี ๆ แบบที่คุณเพิ่งถามนี่แหละ"
+    ],
+    [
+     0,
+     "Thanks! Well, I don't want to keep you. Would it be okay if I followed up by email?",
+     "ขอบคุณครับ ไม่อยากรบกวนเวลานาน ขอติดต่อทางอีเมลต่อได้ไหมครับ"
+    ],
+    [
+     1,
+     "Sure. Here's my card. It was great meeting you, Nat.",
+     "ได้สิ นี่นามบัตรผม ยินดีที่ได้รู้จักนะแนท"
+    ]
+   ],
+   "say": [
+    "A first-year meets a graduate at an alumni evening. Listen for the intro, the echo, the shift and the exit."
+   ],
+   "th": [
+    "นักศึกษาปีหนึ่งพบรุ่นพี่ที่จบแล้วในงานพบศิษย์เก่า ฟังการแนะนำตัว การทวนคำ การเปลี่ยนหัวข้อ และการขอตัว"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Exit lines that don't sound rude",
+   "v": "eric",
+   "items": [
+    [
+     "**Well, I don't want to keep you.** It was great talking to you.",
+     "ขอตัวแบบเกรงใจเวลาอีกฝ่าย"
+    ],
+    [
+     "**I'm going to grab a drink**, but let's catch up later.",
+     "บอกเหตุผลสั้น ๆ + นัดคุยต่อ"
+    ],
+    [
+     "**I should go and say hi to** my professor before she leaves.",
+     "ขอตัวไปทักคนอื่น"
+    ],
+    [
+     "**Would it be okay if I** followed up by email?",
+     "ขอช่องทางติดต่อแบบสุภาพ"
+    ],
+    [
+     "**It was really nice meeting you.** Good luck with the project!",
+     "ปิดท้ายด้วยคำอวยพร"
+    ]
+   ],
+   "say": [
+    "Leaving is a skill too. Each line is warm, gives a reason, or plans the next step."
+   ],
+   "th": [
+    "การขอตัวก็เป็นทักษะ แต่ละประโยคอบอุ่น บอกเหตุผล หรือวางแผนขั้นต่อไป"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Traps",
+   "items": [
+    [
+     "How much do you earn?",
+     "**What's a typical day like** in your job?",
+     "ไม่ถามเงินเดือนคนเพิ่งรู้จัก"
+    ],
+    [
+     "Can you give me an internship?",
+     "**What do you look for** in an intern?",
+     "อย่าขอตรง ๆ ตั้งแต่ครั้งแรกที่เจอ"
+    ],
+    [
+     "Me too.",
+     "**Me too! I** joined the film club last week.",
+     "ตอบสั้นแล้วเงียบ ต้องเพิ่มรายละเอียด"
+    ],
+    [
+     "OK, bye. (walks away)",
+     "**Well, it was great talking to you.** See you around!",
+     "ขอตัวด้วยประโยคปิดเสมอ"
+    ]
+   ],
+   "say": [
+    "Don't ask a new contact about salary, or for a job. Ask about their day instead.",
+    "Me too needs a detail after it. And never just walk away: close with it was great talking to you."
+   ],
+   "th": [
+    "อย่าถามเงินเดือนคนที่เพิ่งรู้จัก หรือขอให้เขาหางานให้ ให้ถามเรื่องงานในแต่ละวันของเขาแทน",
+    "me too ต้องมีรายละเอียดตามมา และอย่าเดินหนีไปเฉย ๆ ปิดด้วย it was great talking to you"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Best move",
+   "q": "At a club fair, you've talked to a senior student for ten minutes. You want to visit other booths. What's the best thing to say?",
+   "o": [
+    "Okay, I have to go now. Bye.",
+    "Well, I don't want to keep you. Great talking to you, and see you at the first meeting!",
+    "Sorry, but this is getting a bit boring, so I think I'll go and look around now.",
+    "Can you tell me which other clubs here are more fun than this one?"
+   ],
+   "a": 1,
+   "why": "ข้อ 2 อบอุ่น เกรงใจ และนัดเจอครั้งหน้า · ข้อ 1 ห้วนเกินไป · ข้อ 3 บอกว่าน่าเบื่อ เสียมารยาท · ข้อ 4 ถามหาชมรมที่สนุกกว่า ทำให้อีกฝ่ายเสียความรู้สึก",
+   "say": [
+    "Okay, bye sounds abrupt, calling it boring is rude, and asking about more fun clubs insults the booth.",
+    "The best exit is warm and plans the next step: I don't want to keep you. See you at the first meeting!"
+   ],
+   "th": [
+    "okay, bye ฟังห้วน บอกว่าน่าเบื่อก็เสียมารยาท และถามหาชมรมที่สนุกกว่าก็ทำให้บูธนั้นเสียความรู้สึก",
+    "การขอตัวที่ดีที่สุดต้องอบอุ่นและวางแผนครั้งต่อไป I don't want to keep you. See you at the first meeting!"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Networking routine: **join** (Mind if I join you?) → **three-part intro** → **open question + echo** → **link** (Speaking of…) → **exit** (I don't want to keep you…) → **follow up** within two days.",
+   "say": [
+    "Your routine: join, give a three-part intro, ask open questions, link topics, then exit warmly.",
+    "And follow up within two days, while they still remember your face."
+   ],
+   "th": [
+    "ขั้นตอน เข้าวง แนะนำตัวสามส่วน ถามคำถามปลายเปิด โยงหัวข้อ แล้วขอตัวอย่างอบอุ่น",
+    "และติดต่อกลับภายในสองวัน ขณะที่เขายังจำหน้าเราได้"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "The best way to join a group that is already talking at an event:",
+   "o": [
+    "Can I talk now?",
+    "Mind if I join you?",
+    "What's going on over here?",
+    "You all look bored. Can I help?"
+   ],
+   "a": 1,
+   "why": "Mind if I join you? = ขอร่วมวงแบบสุภาพและเป็นธรรมชาติ"
+  },
+  {
+   "q": "A good three-part intro includes:",
+   "o": [
+    "your name, your age, your hometown and your exam scores",
+    "your name and your phone number",
+    "your life story, from childhood to now",
+    "your name, your year and major, and one hook"
+   ],
+   "a": 3,
+   "why": "ชื่อ + ชั้นปีและสาขา + เรื่องที่สนใจหนึ่งอย่าง (hook) ให้อีกฝ่ายถามต่อได้"
+  },
+  {
+   "q": "Which question is OPEN?",
+   "o": [
+    "Do you like your major?",
+    "What got you interested in your major?",
+    "Is your course hard?",
+    "Are you enjoying your classes this semester so far?"
+   ],
+   "a": 1,
+   "why": "คำถามปลายเปิดขึ้นต้นด้วย what / how และตอบแค่ yes / no ไม่ได้"
+  },
+  {
+   "q": "\"Marine biology? What got you into that?\" This is an example of:",
+   "o": [
+    "changing the topic",
+    "giving a compliment",
+    "echoing a key word and asking",
+    "ending the conversation politely"
+   ],
+   "a": 2,
+   "why": "ทวนคำสำคัญ (echo) แล้วถามต่อ แสดงว่าตั้งใจฟัง"
+  },
+  {
+   "q": "\"___ internships, do you know any companies that take first-years?\"",
+   "o": [
+    "Speaking of",
+    "According to",
+    "Because of",
+    "Thanks to"
+   ],
+   "a": 0,
+   "why": "Speaking of… = พูดถึงเรื่อง… ใช้เปลี่ยนหัวข้อโดยโยงกับสิ่งที่เพิ่งพูด"
+  },
+  {
+   "q": "A: \"I play in a band on weekends.\" Which reply finds common ground?",
+   "o": [
+    "Really? I've never been very interested in music, to be honest.",
+    "Okay. Anyway, what's your major?",
+    "No way, I play guitar too! What kind of music?",
+    "Bands are usually very noisy, aren't they?"
+   ],
+   "a": 2,
+   "why": "หาจุดร่วม (I play guitar too!) แล้วถามต่อ"
+  },
+  {
+   "q": "Which question is NOT a good idea with a new contact?",
+   "o": [
+    "What's a typical day like for you?",
+    "How did you get into this field?",
+    "What are you working on now?",
+    "How much do you earn?"
+   ],
+   "a": 3,
+   "why": "ไม่ถามเงินเดือนคนที่เพิ่งรู้จัก"
+  },
+  {
+   "q": "\"Well, I don't want to ___ you.\" (a polite exit)",
+   "o": [
+    "stop",
+    "keep",
+    "hold",
+    "take"
+   ],
+   "a": 1,
+   "why": "I don't want to keep you = ไม่อยากรบกวนเวลาคุณนาน (ขอตัวแบบสุภาพ)"
+  },
+  {
+   "q": "The most polite way to ask for contact details:",
+   "o": [
+    "Give me your email.",
+    "I need your email right now.",
+    "Would it be okay if I followed up by email?",
+    "What's your email? I'll message you every day."
+   ],
+   "a": 2,
+   "why": "Would it be okay if I… = ขออนุญาตแบบสุภาพ"
+  },
+  {
+   "q": "A: \"I just joined the film club.\" B: \"Me too.\" How can B make this better?",
+   "o": [
+    "add a detail, like a favorite kind of film",
+    "say nothing more and smile",
+    "change the topic to exam results from last semester",
+    "repeat it more loudly"
+   ],
+   "a": 0,
+   "why": "me too ต้องตามด้วยรายละเอียด เช่น Me too! I love old horror films."
+  },
+  {
+   "q": "\"That makes sense.\" is used to:",
+   "o": [
+    "end the conversation",
+    "disagree strongly",
+    "ask for a favor",
+    "show you understand"
+   ],
+   "a": 3,
+   "why": "That makes sense = เข้าใจเลย (แสดงว่าฟังอยู่และเข้าใจ)"
+  },
+  {
+   "q": "When is the best time to follow up with a new contact?",
+   "o": [
+    "within a day or two",
+    "after six months",
+    "only if they contact you first",
+    "never, it seems too pushy"
+   ],
+   "a": 0,
+   "why": "ติดต่อกลับภายในหนึ่งถึงสองวัน ขณะที่อีกฝ่ายยังจำเราได้"
+  }
+ ],
+ "notes": [
+  {
+   "h": "เข้าวงและแนะนำตัว",
+   "items": [
+    "Mind if I join you? · Is this the line for…?",
+    "รอจังหวะเงียบ แล้วเสริมหนึ่งความเห็น",
+    "intro สามส่วน: ชื่อ + ชั้นปีและสาขา + เรื่องที่สนใจ (hook)"
+   ]
+  },
+  {
+   "h": "คุยให้ลึก",
+   "items": [
+    "คำถามปลายเปิด: What got you interested in…? · What's been the most challenging part?",
+    "echo: ทวนคำสำคัญ + ถามต่อ",
+    "หาจุดร่วม: No way, I'm … too!",
+    "เปลี่ยนหัวข้อ: Speaking of… · That reminds me…"
+   ]
+  },
+  {
+   "h": "ขอตัวและติดตามผล",
+   "items": [
+    "Well, I don't want to keep you. · I'm going to grab a drink.",
+    "Would it be okay if I followed up by email?",
+    "It was great talking to you. · ส่งข้อความติดตามภายในหนึ่งถึงสองวัน"
+   ]
+  }
+ ]
+}

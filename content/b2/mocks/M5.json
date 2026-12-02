@@ -1,0 +1,834 @@
+{
+ "id": "M5",
+ "week": 21,
+ "exam": "toeic",
+ "title_th": "ด่านวัดผล 5: TOEIC จำลองครบโครงสร้าง (ฉบับย่อ)",
+ "minutes": 60,
+ "intro_th": "ข้อสอบจำลองสไตล์ TOEIC Listening & Reading ครบโครงสร้างแต่ย่อลง 56 ข้อ (ของจริง 200 ข้อ 2 ชั่วโมง): Part 3–4 ฟังบทสนทนาและประกาศ มีข้อกราฟิกและข้อเจตนาผู้พูด, Part 5 เติมประโยค, Part 6 เติมข้อความ, Part 7 อ่านแชต ประกาศ และสองข้อความ แต่งขึ้นใหม่ทั้งหมดเพื่อฝึก ไม่ใช่ข้อสอบจริงของ ETS เนื้อหาเน้น B2 Bootcamp สัปดาห์ 16–20 และพื้นฐานสัปดาห์ 8–15 ทำรวดเดียวจับเวลา 60 นาที เป้าหมาย 75% ขึ้นไป ข้อไหนผิด ดูเลขสัปดาห์ในเฉลยแล้วกลับไปทบทวนตอนนั้น",
+ "sections": [
+  {
+   "title": "Part 3 · Conversation 1 · ขอส่งงานเร็วขึ้น",
+   "how_th": "อ่านคำถาม 3 ข้อก่อนกดฟัง (ของจริงมีเวลาอ่านราว 30 วินาที) ข้อถามเจตนาผู้พูด ให้ดูประโยคก่อนหน้าและสิ่งที่พูดต่อทันที",
+   "audio": [
+    [
+     "liam",
+     "Questions one to three refer to the following conversation."
+    ],
+    [
+     "brian",
+     "Hi, Owen. It's Marcus from Fairfield Kitchens. I'm calling about the brochures you're printing for us. Is there any chance you could deliver them by Thursday instead of next Monday?"
+    ],
+    [
+     "chris",
+     "Thursday? Our presses are running around the clock this week. We've got three large orders ahead of yours."
+    ],
+    [
+     "brian",
+     "I understand. The thing is, our stand at the home show opens on Friday morning, and we were hoping to hand out the brochures on the first day."
+    ],
+    [
+     "chris",
+     "Well, what I can do is print half of your order by Thursday and send the rest on Monday as planned. Would that work for you?"
+    ],
+    [
+     "brian",
+     "That would be great. Five hundred copies should be enough for the first two days of the show."
+    ],
+    [
+     "chris",
+     "All right. There'll be a small rush fee of forty dollars for the early half, though. I'll email you a revised quote this afternoon."
+    ]
+   ],
+   "qs": [
+    {
+     "q": "Why is Marcus calling?",
+     "o": [
+      "To complain about poor print quality",
+      "To ask for an earlier delivery",
+      "To cancel part of an order",
+      "To book a stand at a home show"
+     ],
+     "a": 1,
+     "why": "Is there any chance you could deliver them by Thursday instead of next Monday? = ขอให้ส่งเร็วขึ้น (คำขอแบบนุ่ม W20, ข้อถามจุดประสงค์ Part 3 W10)"
+    },
+    {
+     "q": "What does Owen mean when he says, \"Our presses are running around the clock this week\"?",
+     "o": [
+      "His machines need repairs.",
+      "He works only at night.",
+      "His company is very busy.",
+      "The order has already been printed."
+     ],
+     "a": 2,
+     "why": "ประโยคถัดมา We've got three large orders ahead of yours = งานล้นมือ ข้อเจตนาต้องดูประโยครอบ ๆ ไม่ใช่แปลตรงตัว (W18)"
+    },
+    {
+     "q": "What will Owen most likely do this afternoon?",
+     "o": [
+      "Send an updated price",
+      "Deliver five hundred brochures",
+      "Visit the home show",
+      "Call another printing company"
+     ],
+     "a": 0,
+     "why": "I'll email you a revised quote this afternoon: revised quote = updated price (paraphrase W15, ข้อ do next W10)"
+    }
+   ]
+  },
+  {
+   "title": "Part 3 · Conversation 2 · ข้อกราฟิก",
+   "how_th": "ดูตารางราคาก่อนฟัง ข้อ Look at the graphic คำตอบในตัวเลือกจะเป็นคอลัมน์หนึ่ง แต่คนพูดจะพูดถึงอีกคอลัมน์ (จำนวนคน) ให้โยงสองอย่างเข้าหากัน",
+   "passage": "**Lakeview Conference Center · Room Rates (per day)**\nCedar Room · up to 12 people · $180\nMaple Room · up to 25 people · $320\nWillow Room · up to 40 people · $450\nOak Hall · up to 80 people · $700",
+   "audio": [
+    [
+     "liam",
+     "Questions four to six refer to the following conversation and price list."
+    ],
+    [
+     "george",
+     "Daniel, did you get a chance to look at the room rates from the Lakeview Conference Center?"
+    ],
+    [
+     "eric",
+     "I did, George. We'd planned on thirty people for the sales workshop, but eight of them now have to attend the product launch that week."
+    ],
+    [
+     "george",
+     "So that leaves twenty-two. Then we definitely don't need the room for forty."
+    ],
+    [
+     "eric",
+     "Exactly. The next size down will be fine, and it'll save us more than a hundred dollars."
+    ],
+    [
+     "george",
+     "Great. Could you also find out whether lunch is included? Last time we had to order sandwiches ourselves."
+    ],
+    [
+     "eric",
+     "Sure. I'll call them as soon as I've finished this report."
+    ]
+   ],
+   "qs": [
+    {
+     "q": "What are the speakers mainly discussing?",
+     "o": [
+      "Planning a product launch",
+      "Ordering sandwiches for a staff meeting",
+      "Hiring new sales staff",
+      "Choosing a room for a workshop"
+     ],
+     "a": 3,
+     "why": "room rates, sales workshop, the room for forty = เลือกห้องจัดเวิร์กช็อป ส่วน product launch และ sandwiches เป็นรายละเอียดกับดัก (W10)"
+    },
+    {
+     "q": "Look at the graphic. How much will the room most likely cost per day?",
+     "o": [
+      "$180",
+      "$320",
+      "$450",
+      "$700"
+     ],
+     "a": 1,
+     "why": "30 − 8 = 22 คน ไม่ต้องใช้ห้อง 40 คน → ขนาดถัดลงมาคือ Maple (ไม่เกิน 25 คน) $320 ถูกกว่า Willow 130 ดอลลาร์ ตรงกับ save more than a hundred dollars (ข้อกราฟิก W18)"
+    },
+    {
+     "q": "What does George ask Daniel to find out?",
+     "o": [
+      "Whether a meal is provided",
+      "How many people will attend",
+      "When the report is due",
+      "Where the product launch is"
+     ],
+     "a": 0,
+     "why": "whether lunch is included = whether a meal is provided (paraphrase W15)"
+    }
+   ]
+  },
+  {
+   "title": "Part 3 · Conversation 3 · สามคนคุยกัน",
+   "how_th": "บทสนทนาสามคน ฟังชื่อที่เรียกกันเพื่อรู้ว่าใครพูด ระวังคำตอบแรกที่ได้ยินซึ่งถูกแก้ทีหลัง",
+   "audio": [
+    [
+     "liam",
+     "Questions seven to nine refer to the following conversation with three speakers."
+    ],
+    [
+     "will",
+     "Kenji, Tom, have either of you seen the box of training manuals? The supplier says it was delivered yesterday."
+    ],
+    [
+     "brian",
+     "It must have been left at the front desk. Reception usually keeps parcels there until someone signs for them."
+    ],
+    [
+     "eric",
+     "Actually, I picked it up this morning. It's in the storage room next to the kitchen. Sorry, I didn't realize it was urgent."
+    ],
+    [
+     "will",
+     "No problem. The new booking software goes live next Monday, and everyone's supposed to read the manual before the training session on Friday."
+    ],
+    [
+     "brian",
+     "Friday is going to be difficult for my team. Half of them are visiting clients that day."
+    ],
+    [
+     "will",
+     "In that case, let's run a second session on Thursday afternoon. Tom, could you send everyone a short survey so they can choose a time?"
+    ],
+    [
+     "eric",
+     "Sure. I'll do it right after lunch."
+    ]
+   ],
+   "qs": [
+    {
+     "q": "What are the speakers mainly discussing?",
+     "o": [
+      "Preparing staff to use new software",
+      "Repairing a storage room",
+      "Visiting a client's office",
+      "Hiring a new receptionist for the front desk"
+     ],
+     "a": 0,
+     "why": "training manuals, new booking software goes live, training session = เตรียมพนักงานให้ใช้ซอฟต์แวร์ใหม่ (W10)"
+    },
+    {
+     "q": "Where is the box now?",
+     "o": [
+      "At the front desk",
+      "In the supplier's van",
+      "In Kenji's office",
+      "In a storage room"
+     ],
+     "a": 3,
+     "why": "Kenji เดาว่า must have been left at the front desk (เดาจากหลักฐาน W20) แต่ Tom แก้ว่า It's in the storage room คำตอบแรกที่ได้ยินจึงเป็นกับดัก (W17)"
+    },
+    {
+     "q": "What will Tom most likely do after lunch?",
+     "o": [
+      "Lead a training session for his team",
+      "Contact the supplier",
+      "Read the manual",
+      "Ask staff to choose a time"
+     ],
+     "a": 3,
+     "why": "send everyone a short survey so they can choose a time → I'll do it right after lunch (paraphrase W15, ข้อ do next W10)"
+    }
+   ]
+  },
+  {
+   "title": "Part 4 · Talk 1 · ข่าวธุรกิจ",
+   "how_th": "ฟังข่าวสั้นคนเดียวพูด อ่านคำถาม 3 ข้อก่อน มีข้อ Why does the speaker say… ให้ฟังประโยคที่ตามมาทันที",
+   "audio": [
+    [
+     "liam",
+     "Questions ten to twelve refer to the following broadcast."
+    ],
+    [
+     "george",
+     "Good evening, and welcome to Business Tonight. Our top story: Harbor Lane Foods, the regional supermarket chain, is reported to be planning a major expansion into the north of the country."
+    ],
+    [
+     "george",
+     "According to a company spokesperson, twelve new stores will open over the next two years, creating around nine hundred jobs."
+    ],
+    [
+     "george",
+     "The chain has also had its delivery service redesigned, after customers complained that online orders often arrived late. Since the changes, complaints are said to have fallen sharply."
+    ],
+    [
+     "george",
+     "Not everyone is pleased, however. Owners of small grocery shops worry that they won't be able to compete on price. Well, we've heard that before. When the chain opened in the south, local shops actually saw more visitors."
+    ],
+    [
+     "george",
+     "After the break, we'll talk to the mayor of Riverton about what the new stores could mean for her town."
+    ]
+   ],
+   "qs": [
+    {
+     "q": "What is the broadcast mainly about?",
+     "o": [
+      "A supermarket chain's growth plans",
+      "The election of a new mayor",
+      "Rising food prices in the north of the country",
+      "A survey of online shoppers"
+     ],
+     "a": 0,
+     "why": "is reported to be planning a major expansion = แผนขยายสาขา (reporting passive W17, ข้อใจความหลัก Part 4 W10)"
+    },
+    {
+     "q": "What does the speaker say about the delivery service?",
+     "o": [
+      "It has been closed down.",
+      "It is now free for all customers.",
+      "It was changed after complaints.",
+      "It will start operating next year."
+     ],
+     "a": 2,
+     "why": "had its delivery service redesigned, after customers complained = ถูกปรับใหม่หลังลูกค้าบ่น (have something done W17)"
+    },
+    {
+     "q": "Why does the speaker say, \"Well, we've heard that before\"?",
+     "o": [
+      "To agree with the shop owners",
+      "To suggest the worry may not be justified",
+      "To introduce a new topic",
+      "To apologize for repeating an earlier news story"
+     ],
+     "a": 1,
+     "why": "ประโยคถัดไป local shops actually saw more visitors = ความกังวลนี้อาจไม่จริง (ข้อเจตนา ดูประโยคที่ตามมา W18)"
+    }
+   ]
+  },
+  {
+   "title": "Part 4 · Talk 2 · ประกาศ + ตารางงาน",
+   "how_th": "ดูตารางก่อนฟัง ข้อกราฟิกถามเวลา แต่คนพูดจะพูดถึงชื่อหัวข้อหรือห้อง",
+   "passage": "**Green Office Conference · Saturday Program**\n9:00 · Opening talk · Main Hall\n10:30 · Cutting energy costs · Room 2\n1:00 · Paperless offices · Room 5\n2:30 · Recycling at work · Room 3",
+   "audio": [
+    [
+     "liam",
+     "Questions thirteen to fifteen refer to the following announcement and program."
+    ],
+    [
+     "eric",
+     "Good morning, everyone, and welcome to the Green Office Conference. Before we begin, I have a few quick updates to the program in your welcome pack."
+    ],
+    [
+     "eric",
+     "First, the session on paperless offices will now take place in the Main Hall instead of Room five. So many of you signed up for it that the smaller room simply wouldn't be big enough."
+    ],
+    [
+     "eric",
+     "Second, lunch will be served on the terrace rather than in the dining room, as long as the weather stays dry."
+    ],
+    [
+     "eric",
+     "And finally, please remember to collect your certificate of attendance from the registration desk before you leave this afternoon. We're unable to post certificates afterwards."
+    ]
+   ],
+   "qs": [
+    {
+     "q": "Look at the graphic. What time does the session that has been moved start?",
+     "o": [
+      "9:00",
+      "10:30",
+      "1:00",
+      "2:30"
+     ],
+     "a": 2,
+     "why": "session on paperless offices ย้ายไป Main Hall → ในตาราง Paperless offices เริ่ม 1:00 (ข้อกราฟิก W18)"
+    },
+    {
+     "q": "Why has the session been moved?",
+     "o": [
+      "Room 5 is being repaired.",
+      "More people signed up than expected.",
+      "The speaker arrived late.",
+      "The Main Hall was free in the afternoon."
+     ],
+     "a": 1,
+     "why": "So many of you signed up … the smaller room wouldn't be big enough = คนสมัครเยอะเกินคาด (W10)"
+    },
+    {
+     "q": "What are listeners reminded to do?",
+     "o": [
+      "Register for the afternoon sessions",
+      "Post their certificates",
+      "Bring lunch to the terrace",
+      "Pick up a document before leaving"
+     ],
+     "a": 3,
+     "why": "collect your certificate … before you leave = รับเอกสารก่อนกลับ; post เป็นคำซ้ำกับดัก (paraphrase W15)"
+    }
+   ]
+  },
+  {
+   "title": "Part 5 · Incomplete Sentences",
+   "how_th": "20 ข้อ เป้าหมายข้อละ 20 วินาที (รวมไม่เกิน 7 นาที) ดูตัวเลือกก่อนว่าเป็นโจทย์ชนิดคำ แกรมมาร์ หรือคำศัพท์ ถ้าเกิน 20 วินาทีให้เดาแล้วไปต่อ (W16)",
+   "qs": [
+    {
+     "q": "Since the website was redesigned, online orders have increased ___.",
+     "o": [
+      "significant",
+      "significance",
+      "significantly",
+      "signify"
+     ],
+     "a": 2,
+     "why": "ขยายกริยา have increased → ต้องเป็น adverb (-ly) ดูตำแหน่งก่อนแปล (W16)"
+    },
+    {
+     "q": "The new procedure has made the approval process far more ___.",
+     "o": [
+      "efficiency",
+      "efficient",
+      "efficiently",
+      "efficiencies"
+     ],
+     "a": 1,
+     "why": "make + กรรม + adjective และหลัง far more ต้องเป็น adjective (ชนิดคำ W16)"
+    },
+    {
+     "q": "If the supplier had confirmed the order last week, we ___ for the parts now.",
+     "o": [
+      "would not be waiting",
+      "will not wait",
+      "would not have been waiting",
+      "are not waiting"
+     ],
+     "a": 0,
+     "why": "เหตุในอดีต (had confirmed … last week) → ผลตอนนี้ (now) = mixed conditional: would be + V-ing (W16)"
+    },
+    {
+     "q": "Many employees wish the cafeteria ___ open after six o'clock.",
+     "o": [
+      "stays",
+      "will stay",
+      "has stayed",
+      "stayed"
+     ],
+     "a": 3,
+     "why": "wish + past simple = อยากให้ตอนนี้ต่างจากความจริง (W16)"
+    },
+    {
+     "q": "The company's founder is believed ___ the first shop in a rented garage.",
+     "o": [
+      "to open",
+      "that he opened",
+      "to be opened",
+      "to have opened"
+     ],
+     "a": 3,
+     "why": "เรื่องในอดีต + is believed → to have + V3 (reporting passive W17)"
+    },
+    {
+     "q": "Before the safety inspection, the manager had all the fire alarms ___.",
+     "o": [
+      "test",
+      "testing",
+      "tested",
+      "to test"
+     ],
+     "a": 2,
+     "why": "have + สิ่งของ + V3 = ให้คนอื่นทำให้ สัญญาณไฟไหม้ถูกทดสอบ (W17)"
+    },
+    {
+     "q": "The client, ___ order was delayed twice, has asked for a partial refund.",
+     "o": [
+      "who",
+      "whose",
+      "which",
+      "whom"
+     ],
+     "a": 1,
+     "why": "ตามด้วยคำนาม order (ออเดอร์ของลูกค้า) → whose (W18)"
+    },
+    {
+     "q": "The budget ___ the project depends has not been approved yet.",
+     "o": [
+      "which",
+      "on that",
+      "on which",
+      "that on"
+     ],
+     "a": 2,
+     "why": "depend on → ย้ายบุพบทมาไว้หน้า which ส่วน that ตามหลังบุพบทไม่ได้ (W18)"
+    },
+    {
+     "q": "Applications ___ after May 31 will not be considered.",
+     "o": [
+      "receiving",
+      "are received",
+      "receive",
+      "received"
+     ],
+     "a": 3,
+     "why": "ลดรูปจาก which are received → received ใบสมัครถูกรับ จึงใช้ V3 (reduced relative W18)"
+    },
+    {
+     "q": "___ the contract carefully, the lawyer advised her client to sign it.",
+     "o": [
+      "Having been reviewed",
+      "Having reviewed",
+      "To be reviewed",
+      "Reviewed"
+     ],
+     "a": 1,
+     "why": "ทนายตรวจสัญญาเสร็จก่อนแล้วค่อยแนะนำ → Having + V3; แบบ been/V3 จะแปลว่าทนายถูกตรวจ (W19)"
+    },
+    {
+     "q": "The storm closed the airport for six hours, ___ hundreds of passengers to wait overnight.",
+     "o": [
+      "forced",
+      "to force",
+      "was forcing",
+      "forcing"
+     ],
+     "a": 3,
+     "why": "participle clause บอกผลลัพธ์หลังลูกน้ำ → V-ing (W19)"
+    },
+    {
+     "q": "The package ___ to the wrong address; the tracking record shows that someone in another city signed for it.",
+     "o": [
+      "can't have been delivered",
+      "needn't have delivered",
+      "must have been delivered",
+      "should have delivered"
+     ],
+     "a": 2,
+     "why": "หลักฐานชัดว่ามีคนเมืองอื่นเซ็นรับ → มั่นใจว่าถูกส่งผิดที่ = must have been + V3 (W20)"
+    },
+    {
+     "q": "We ___ extra staff for the launch; in the end, only half the expected visitors came.",
+     "o": [
+      "needn't have hired",
+      "mustn't have hired",
+      "can't have hired",
+      "wouldn't hire"
+     ],
+     "a": 0,
+     "why": "จ้างไปแล้วแต่สุดท้ายไม่จำเป็น → needn't have + V3 (W20)"
+    },
+    {
+     "q": "The new policy aims to ___ the growing demand for flexible working hours.",
+     "o": [
+      "make",
+      "do",
+      "take",
+      "meet"
+     ],
+     "a": 3,
+     "why": "meet the demand = ตอบสนองความต้องการ (collocation W16)"
+    },
+    {
+     "q": "___ the delay in shipping, most customers renewed their contracts.",
+     "o": [
+      "Despite",
+      "Although",
+      "Because",
+      "However"
+     ],
+     "a": 0,
+     "why": "ตามด้วยนามวลี the delay และความหมายขัดแย้ง → Despite; Although ต้องตามด้วยประโยค (W11)"
+    },
+    {
+     "q": "After rising steadily for three quarters, sales ___ at around 4,000 units a month.",
+     "o": [
+      "leveled off",
+      "increased by",
+      "dropped to",
+      "rose from"
+     ],
+     "a": 0,
+     "why": "level off at = ทรงตัวที่ระดับหนึ่ง ตัวเลือกอื่นมีบุพบทติดมาแล้ว จึงต่อด้วย at ไม่ได้ (กริยาบอกแนวโน้ม W18)"
+    },
+    {
+     "q": "The consultant ___ that the company open a second warehouse near the port.",
+     "o": [
+      "told",
+      "explained",
+      "recommended",
+      "persuaded"
+     ],
+     "a": 2,
+     "why": "recommend that + ประธาน + V1 (open ไม่เติม s); told และ persuaded ต้องมีกรรมเป็นคน (reporting verbs W18)"
+    },
+    {
+     "q": "The new software is ___ with our older computers, so twenty machines will have to be replaced.",
+     "o": [
+      "compatible",
+      "incompatible",
+      "compatibility",
+      "incompatibility"
+     ],
+     "a": 1,
+     "why": "หลัง is ต้องเป็น adjective และความหมายต้องเป็นลบ (เลยต้องเปลี่ยนเครื่อง) → in- + compatible (W19)"
+    },
+    {
+     "q": "The board decided to ___ the vote until every member had read the full report.",
+     "o": [
+      "postpone",
+      "propose",
+      "prevent",
+      "proceed with"
+     ],
+     "a": 0,
+     "why": "put off = postpone เลื่อนออกไป เข้ากับ until… (phrasal verb → คำทางการ W17)"
+    },
+    {
+     "q": "Not until the final figures arrived ___ how serious the loss was.",
+     "o": [
+      "the directors realized",
+      "did the directors realize",
+      "the directors did realize",
+      "realized the directors"
+     ],
+     "a": 1,
+     "why": "ขึ้นต้นด้วย Not until … → สลับเป็น did + ประธาน + V1 (inversion W13)"
+    }
+   ]
+  },
+  {
+   "title": "Part 6 · Text Completion",
+   "how_th": "อ่าน 2 ข้อความ เติม 8 ช่อง (ข้อความละราว 2 นาที) ช่องที่เป็นประโยคทั้งประโยคให้ทำท้ายสุด ดูวันที่ คำเชื่อม และคำอ้างอิงจากทั้งเรื่อง (W19)",
+   "passage": "**Text 1 · Email**\nTo: All tenants, Pearson Building\nFrom: Grace Lin, Building Manager\nDate: April 3\nSubject: Elevator upgrade\nDear Tenants,\nWork to replace the two main elevators ___(1)___ on Monday, April 15, and is expected to last three weeks. During this period, the service elevator at the back of the building will be the only one in operation. ___(2)___, tenants with heavy items to move are asked to book a time slot with the front desk.\nWe realize that this may be ___(3)___ for some of you, especially those on the upper floors. ___(4)___\nThank you for your patience.\nGrace Lin\n\n**Text 2 · Staff Newsletter: Flexible Hours Trial**\nFrom next month, staff at our head office will be able to start work at any time between 7:00 and 10:00 a.m. The change ___(5)___ to reduce the stress caused by long commutes, which was the most common complaint in last year's staff survey. ___(6)___ the three-month trial is successful, the policy will be extended to all branches next year.\nManagers will continue to hold weekly team meetings. ___(7)___, these must now take place between 10:00 a.m. and 4:00 p.m. so that everyone can attend. ___(8)___\nQuestions about the trial should be sent to the Human Resources team.",
+   "qs": [
+    {
+     "q": "(1) Work to replace the two main elevators ___ on Monday, April 15.",
+     "o": [
+      "began",
+      "has begun",
+      "will begin",
+      "had begun"
+     ],
+     "a": 2,
+     "why": "อีเมลลงวันที่ April 3 งานเริ่ม April 15 = อนาคต → will begin ต้องดูวันที่หัวอีเมล (W19)"
+    },
+    {
+     "q": "(2) ___, tenants with heavy items to move are asked to book a time slot.",
+     "o": [
+      "In contrast",
+      "As a result",
+      "For instance",
+      "Even so"
+     ],
+     "a": 1,
+     "why": "ลิฟต์ใช้ได้ตัวเดียว → ผลคือ ต้องจองเวลา = As a result (คำเชื่อมดูจากความหมายสองประโยค W19)"
+    },
+    {
+     "q": "(3) We realize that this may be ___ for some of you.",
+     "o": [
+      "inconvenience",
+      "inconveniently",
+      "convenient",
+      "inconvenient"
+     ],
+     "a": 3,
+     "why": "หลัง may be ต้องเป็น adjective และบริบทคือ \"ไม่สะดวก\" → inconvenient (ชนิดคำ W16, คำนำหน้า in- W19)"
+    },
+    {
+     "q": "(4) เลือกประโยคที่เหมาะกับช่อง (4) ที่สุด",
+     "o": [
+      "To help, building staff will be available to carry heavy bags for anyone who needs assistance.",
+      "The work was completed ahead of schedule last week, so the elevators are already running again.",
+      "Tenants on the ground floor have asked for a new coffee machine in the lobby.",
+      "Please note that the front entrance will be closed on Saturdays during the summer."
+     ],
+     "a": 0,
+     "why": "ประโยคก่อนหน้ายอมรับว่าไม่สะดวก → ประโยคที่เสนอความช่วยเหลือต่อได้พอดี; completed last week ขัดกับวันที่ = กับดักขัดแย้ง (sentence insertion W19)"
+    },
+    {
+     "q": "(5) The change ___ to reduce the stress caused by long commutes.",
+     "o": [
+      "expects",
+      "has expected",
+      "is expected",
+      "expecting"
+     ],
+     "a": 2,
+     "why": "The change เป็นสิ่งที่ถูกคาดหวัง → passive: is expected to (W17)"
+    },
+    {
+     "q": "(6) ___ the three-month trial is successful, the policy will be extended to all branches.",
+     "o": [
+      "Unless",
+      "If",
+      "Although",
+      "Despite"
+     ],
+     "a": 1,
+     "why": "ถ้าทดลองสำเร็จ จะขยายไปทุกสาขา → If + present, will (first conditional W8); Unless = ถ้าไม่ ความหมายกลับ"
+    },
+    {
+     "q": "(7) ___, these must now take place between 10:00 a.m. and 4:00 p.m.",
+     "o": [
+      "Because of",
+      "Despite",
+      "Although",
+      "However"
+     ],
+     "a": 3,
+     "why": "ช่องอยู่ต้นประโยคตามด้วยลูกน้ำ และเนื้อหาขัดกับประโยคก่อน (ยังประชุมได้ แต่มีเงื่อนไข) → However, (คำเชื่อม W11, Part 6 W19)"
+    },
+    {
+     "q": "(8) เลือกประโยคที่เหมาะกับช่อง (8) ที่สุด",
+     "o": [
+      "At the end of the trial, all staff will be asked to complete a short survey about the new hours.",
+      "The survey was cancelled last year because very few employees across the company took part in it.",
+      "Those meetings were usually held in the old building across the street.",
+      "As a result, managers will no longer be required to attend any meetings."
+     ],
+     "a": 0,
+     "why": "ปิดเรื่องการทดลองแล้วต่อด้วย Questions about the trial… ได้ลื่น; survey was cancelled ขัดกับย่อหน้าแรก และ no longer … any meetings ขัดกับประโยคก่อนหน้า (sentence insertion W19)"
+    }
+   ]
+  },
+  {
+   "title": "Part 7 · Single Passage · แชตข้อความ",
+   "how_th": "อ่านคำถามก่อน แล้วอ่านแชต ข้อที่ถามว่า \"at 9:20 … mean\" ให้ดูข้อความก่อนหน้าและสิ่งที่เกิดขึ้นหลังจากนั้น (W18, W20)",
+   "passage": "**Lena Ortiz (9:12 a.m.)** Hi Raj, the projector in Room 4 won't turn on, and my client presentation starts at 10:00.\n**Raj Mehta (9:14 a.m.)** Have you tried the power switch on the wall? It's behind the bookshelf.\n**Lena Ortiz (9:15 a.m.)** Yes, it's on. I think a cable must have come loose when the cleaners moved the tables last night.\n**Raj Mehta (9:17 a.m.)** I'm with a customer until 9:40. Could you use Room 6 instead? Its projector was replaced last week.\n**Lena Ortiz (9:18 a.m.)** Room 6 is booked by the sales team all morning.\n**Raj Mehta (9:20 a.m.)** Leave it with me.\n**Raj Mehta (9:41 a.m.)** Kevin from IT is bringing a portable projector to Room 4. He'll be there by 9:50.\n**Lena Ortiz (9:42 a.m.)** Perfect, that gives me time to test it. Thanks!",
+   "qs": [
+    {
+     "q": "Why did Ms. Ortiz contact Mr. Mehta?",
+     "o": [
+      "To book Room 6 for the sales team",
+      "To report a problem with equipment",
+      "To ask him to meet a client",
+      "To complain about the cleaners"
+     ],
+     "a": 1,
+     "why": "the projector … won't turn on = แจ้งปัญหาอุปกรณ์ คำตอบข้อจุดประสงค์อยู่ต้นข้อความ (W20)"
+    },
+    {
+     "q": "At 9:20 a.m., what does Mr. Mehta most likely mean when he writes, \"Leave it with me\"?",
+     "o": [
+      "He will find a solution.",
+      "He wants Ms. Ortiz to leave the room.",
+      "He will keep the projector.",
+      "He cannot help until tomorrow."
+     ],
+     "a": 0,
+     "why": "หลังรู้ว่า Room 6 ไม่ว่าง เขาบอกให้ฝากเรื่องไว้ แล้วตอน 9:41 ก็หาโปรเจกเตอร์สำรองมาให้ = จะจัดการเอง (ข้อเจตนา W18)"
+    },
+    {
+     "q": "What is suggested about Room 6?",
+     "o": [
+      "Its projector is broken.",
+      "It is usually larger and quieter than Room 4.",
+      "It is not available this morning.",
+      "It will be cleaned at 9:50."
+     ],
+     "a": 2,
+     "why": "booked by the sales team all morning = ไม่ว่างช่วงเช้า (ข้ออนุมาน W17)"
+    }
+   ]
+  },
+  {
+   "title": "Part 7 · Single Passage · ประกาศ",
+   "how_th": "อ่านประกาศแล้วตอบ 5 ข้อ มีข้อคำศัพท์ตามบริบท (closest in meaning) ข้อ NOT และข้อวางประโยคลงตำแหน่ง [1]–[4] (W17, W19, W20)",
+   "passage": "**Notice to Members: Westbrook Community Pool**\nThe Westbrook Community Pool will close for maintenance from June 3 to June 16. During this time, the main pool will be drained and its tiles replaced, and new changing rooms will be installed. These will feature larger lockers and private showers. — [1] —\nMembers whose monthly passes cover any part of the closure will have their passes extended by two weeks at no extra charge. — [2] — Members who would prefer a partial refund should speak to the front desk before May 31.\nWhile the pool is closed, the gym and the sauna on the first floor will remain open. — [3] — Children's swimming classes will move to the Lakeside Pool, which has kindly agreed to share its facilities.\n— [4] — We apologize for any inconvenience and look forward to welcoming you back to a brighter, more comfortable pool.",
+   "qs": [
+    {
+     "q": "What is the purpose of the notice?",
+     "o": [
+      "To advertise new swimming classes",
+      "To announce a temporary closure",
+      "To introduce new membership prices",
+      "To thank members for their feedback"
+     ],
+     "a": 1,
+     "why": "will close for maintenance from June 3 to June 16 = ปิดชั่วคราว (ข้อจุดประสงค์ดูประโยคแรก W20)"
+    },
+    {
+     "q": "What will happen to members' monthly passes?",
+     "o": [
+      "They will be cancelled.",
+      "They will be moved to the Lakeside Pool.",
+      "They will be refunded automatically.",
+      "They will be extended free of charge."
+     ],
+     "a": 3,
+     "why": "will have their passes extended … at no extra charge (have + สิ่งของ + V3 W17); เงินคืนต้องไปติดต่อเอง จึงไม่ใช่ automatically"
+    },
+    {
+     "q": "In paragraph 1, the word \"feature\" is closest in meaning to",
+     "o": [
+      "advertise",
+      "describe",
+      "include",
+      "star in"
+     ],
+     "a": 2,
+     "why": "These will feature larger lockers = จะมีตู้ล็อกเกอร์ใหญ่ขึ้น feature ในบริบทนี้ = include (ความหมายที่สองของคำ W20)"
+    },
+    {
+     "q": "In which of the positions marked [1], [2], [3] and [4] does the following sentence best belong? \"Both will keep their normal opening hours.\"",
+     "o": [
+      "[1]",
+      "[2]",
+      "[3]",
+      "[4]"
+     ],
+     "a": 2,
+     "why": "Both ต้องชี้กลับไปหาของสองอย่างที่เพิ่งพูดถึง = the gym and the sauna ซึ่งอยู่ก่อน [3] (คำอ้างอิงในข้อวางประโยค W19)"
+    },
+    {
+     "q": "What is NOT mentioned as part of the maintenance work?",
+     "o": [
+      "Heating the water",
+      "Draining the main pool",
+      "Replacing the tiles",
+      "Installing new changing rooms"
+     ],
+     "a": 0,
+     "why": "ข้อ NOT: หาเจอสามข้อในย่อหน้าแรก (drained, tiles replaced, changing rooms installed) ข้อที่เหลือคือคำตอบ (W17)"
+    }
+   ]
+  },
+  {
+   "title": "Part 7 · Double Passage · ตารางคอร์ส + อีเมล",
+   "how_th": "อ่านตารางคอร์สและอีเมล แล้วตอบ 5 ข้อ บางข้อต้องโยงข้อมูลสองข้อความ (จำนวนคน × ราคา − ส่วนลด) (W17)",
+   "passage": "**Brightwater Language Institute · Business English Short Courses (Fall)**\nPresentation Skills · Tuesdays, 6–8 p.m. · 6 weeks · $240\nEmail Writing for Work · Wednesdays, 6–8 p.m. · 4 weeks · $160\nNegotiating with Confidence · Saturdays, 9 a.m.–12 p.m. · 5 weeks · $300\nCompanies that register three or more employees for the same course receive 15% off the total fee. Registration closes one week before each course begins.\n\n**Email**\nTo: Brightwater Language Institute, Registration Office\nFrom: Nina Park, Training Coordinator, Orchid Freight\nDate: September 2\nSubject: Group registration\nDear Registration Office,\nI would like to register four members of our logistics team for Email Writing for Work. Most of them deal with overseas clients every day, and their managers have noticed that their messages are often too informal. I understand from your website that a group discount applies.\nI would also like to ask whether Negotiating with Confidence could be offered on a weekday evening. Two of our supervisors are interested, but they work on Saturday mornings.\nCould you send me an invoice for the first course by the end of this week? Our finance department processes payments on Fridays.\nKind regards,\nNina Park",
+   "qs": [
+    {
+     "q": "What is the main purpose of the email?",
+     "o": [
+      "To complain that a course was cancelled without any warning",
+      "To apply for a teaching job",
+      "To request a refund",
+      "To register staff and ask about a schedule"
+     ],
+     "a": 3,
+     "why": "I would like to register four members… และ I would also like to ask whether… = สมัครให้พนักงาน + ถามเรื่องเวลาเรียน (ข้อจุดประสงค์ W20)"
+    },
+    {
+     "q": "How much will Orchid Freight most likely pay for the four employees?",
+     "o": [
+      "$136",
+      "$544",
+      "$600",
+      "$640"
+     ],
+     "a": 1,
+     "why": "โยงสองข้อความ: 4 คน × $160 = $640 สมัคร 3 คนขึ้นไปลด 15% → $544; $640 คือกับดักลืมส่วนลด (W17)"
+    },
+    {
+     "q": "What problem has been noticed with the team's emails?",
+     "o": [
+      "They are sent too late.",
+      "They contain too many errors in numbers.",
+      "They are not formal enough.",
+      "They are too long for clients."
+     ],
+     "a": 2,
+     "why": "messages are often too informal = not formal enough (paraphrase W15)"
+    },
+    {
+     "q": "Why can't the supervisors take Negotiating with Confidence?",
+     "o": [
+      "The course is already full.",
+      "The fee is too high for them.",
+      "They are too busy on weekday evenings.",
+      "They are working when it is held."
+     ],
+     "a": 3,
+     "why": "คอร์สเรียนวันเสาร์ 9–12 แต่ they work on Saturday mornings = ทำงานตรงเวลาเรียน (โยงสองข้อความ W17)"
+    },
+    {
+     "q": "In paragraph 3 of the email, the word \"processes\" is closest in meaning to",
+     "o": [
+      "handles",
+      "produces",
+      "changes",
+      "delays"
+     ],
+     "a": 0,
+     "why": "processes payments = ดำเนินการ/จัดการการจ่ายเงิน → handles (คำศัพท์ตามบริบท W20)"
+    }
+   ]
+  }
+ ]
+}

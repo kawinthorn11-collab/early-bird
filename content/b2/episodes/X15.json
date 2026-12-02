@@ -1,0 +1,405 @@
+{
+ "id": "X15",
+ "week": 25,
+ "level": "B2",
+ "track": "toeic",
+ "title_th": "TOEIC Part 3 ฝึกแบบจับเวลา: รักษาจังหวะอ่าน ฟัง ตอบ ตลอดสิบสามชุด",
+ "title_en": "TOEIC Part 3 timed drill: keep the rhythm for thirteen sets",
+ "goal_th": "ทำ Part 3 ตามจังหวะเดียวทุกชุด (อ่านสามคำถาม เลือกคำตอบระหว่างฟัง แล้วใช้ช่วงที่ผู้บรรยายอ่านคำถามไปอ่านชุดถัดไป) ย่อคำถามเหลือสองสามคำสำคัญ ตามบทสนทนาสามคนจากชื่อและตำแหน่งงาน จับกับดักใหม่สองแบบ (พูดถึงแล้วถูกปฏิเสธ และตัวเลือกที่จริงแต่เป็นของอีกคน) ฟื้นตัวทันทีเมื่อหลุดจังหวะ และฝึกจับเวลาสามรอบ",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Read, listen, jump",
+   "sub": "Part three against the clock",
+   "say": [
+    "Thirteen conversations, thirty-nine questions, no pause button. Lose one set, and you can lose three. Not today.",
+    "Thirty-nine questions in thirteen sets. The real skill is keeping the rhythm to the last set."
+   ],
+   "th": [
+    "สิบสามบทสนทนา สามสิบเก้าคำถาม ไม่มีปุ่มหยุด พลาดชุดเดียวอาจพลาดไปสามชุด แต่ไม่ใช่วันนี้",
+    "สามสิบเก้าข้อ สิบสามชุด ทักษะจริงคือรักษาจังหวะไปจนถึงชุดสุดท้าย"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "One set, one rhythm",
+   "rows": [
+    [
+     "before the audio",
+     "read the 3 questions → 2–3 keywords each"
+    ],
+    [
+     "during the audio",
+     "mark each answer the moment you hear it"
+    ],
+    [
+     "questions read aloud",
+     "you're already done → read the next set"
+    ]
+   ],
+   "say": [
+    "Same rhythm every set: read the three questions, then mark each answer the moment you hear it.",
+    "When the voice reads the questions, you're already done. Use that time to read the next set."
+   ],
+   "th": [
+    "ทุกชุดใช้จังหวะเดียวกัน อ่านสามคำถาม แล้วเลือกคำตอบทันทีที่ได้ยิน",
+    "พอเสียงผู้บรรยายเริ่มอ่านคำถาม เราตอบเสร็จแล้ว ใช้เวลานั้นอ่านชุดถัดไป"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "The fast preview",
+   "items": [
+    "Shrink each question to **two or three keywords**: problem? · woman suggest? · man next?",
+    "Mark **who** it's about: the man, the woman, **the men**, or a name",
+    "Short options (times, places, prices): **read them too**",
+    "**Most likely / probably** = an inference: the words won't match"
+   ],
+   "say": [
+    "In the preview, shrink each question to a few keywords: problem, woman suggests, man next.",
+    "Note who it's about. Most likely means the words won't match exactly."
+   ],
+   "th": [
+    "ตอนอ่านล่วงหน้า ย่อแต่ละคำถามเหลือไม่กี่คำ เช่น problem, woman suggests, man next",
+    "จดว่าถามถึงใคร ส่วน most likely แปลว่าคำในตัวเลือกจะไม่ตรงกับที่ได้ยิน"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Three speakers, two new traps",
+   "a": {
+    "title": "Track people by role",
+    "items": [
+     "Two men's voices can sound alike",
+     "Listen for **names and jobs**: Raj from IT",
+     "Questions say **the men**, **Raj**, **the manager**"
+    ]
+   },
+   "b": {
+    "title": "Two traps",
+    "items": [
+     "**Said, then rejected:** Could we use Room B? … It's booked.",
+     "**Wrong person:** true, but it's what the **other** speaker will do",
+     "Who **agrees** at the end? That works. · Sounds good."
+    ]
+   },
+   "say": [
+    "In three-speaker sets, two voices may sound alike, so track names and jobs, not voices.",
+    "Watch two traps: an idea that's said, then rejected, and an option that's true for the wrong person."
+   ],
+   "th": [
+    "ในชุดที่มีผู้พูดสามคน เสียงสองคนอาจคล้ายกัน ให้ตามชื่อและตำแหน่งงาน ไม่ใช่ตามเสียง",
+    "ระวังกับดักสองแบบ ไอเดียที่ถูกพูดถึงแล้วถูกปฏิเสธ และตัวเลือกที่จริงแต่เป็นของอีกคน"
+   ]
+  },
+  {
+   "k": "dialogue",
+   "head": "Three-speaker set: a meeting room problem",
+   "cast": [
+    {
+     "name": "Dan",
+     "v": "brian"
+    },
+    {
+     "name": "Raj",
+     "v": "chris"
+    },
+    {
+     "name": "Tom",
+     "v": "eric"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Raj, Tom, have you got a minute? The projector in Meeting Room A won't turn on, and our clients arrive at ten tomorrow.",
+     "ราชกับทอม ว่างสักครู่ไหม โปรเจกเตอร์ห้องประชุม A เปิดไม่ติด และลูกค้าจะมาสิบโมงพรุ่งนี้"
+    ],
+    [
+     1,
+     "I checked it this morning. It needs a new part, and that won't arrive until next week.",
+     "ผมดูไปเมื่อเช้า ต้องเปลี่ยนอะไหล่ และอะไหล่จะมาสัปดาห์หน้า"
+    ],
+    [
+     2,
+     "Could we just move to Room B instead?",
+     "ย้ายไปห้อง B แทนได้ไหม"
+    ],
+    [
+     0,
+     "I thought of that, but the training team has booked it all day.",
+     "ผมก็คิดไว้แล้ว แต่ทีมฝึกอบรมจองไว้ทั้งวัน"
+    ],
+    [
+     1,
+     "Then why not use the big TV screen in Room A? I can connect my laptop to it.",
+     "งั้นใช้จอทีวีใหญ่ในห้อง A ไหม ผมต่อแล็ปท็อปเข้ากับจอได้"
+    ],
+    [
+     0,
+     "That works. Tom, could you let the clients know we're still in Room A?",
+     "ได้เลย ทอม ช่วยบอกลูกค้าหน่อยว่าเรายังใช้ห้อง A"
+    ],
+    [
+     2,
+     "Sure, I'll email them this afternoon.",
+     "ได้ครับ เดี๋ยวบ่ายนี้ผมอีเมลไป"
+    ],
+    [
+     1,
+     "And I'll go and find a longer cable right now, so we can test it today.",
+     "ส่วนผมจะไปหาสายที่ยาวกว่านี้เดี๋ยวนี้เลย จะได้ทดสอบวันนี้"
+    ]
+   ],
+   "say": [
+    "Preview first: the problem, what they'll use, and what Raj does next. Then answer as you listen."
+   ],
+   "th": [
+    "อ่านล่วงหน้าก่อน ปัญหาคืออะไร จะใช้อะไร และราชจะทำอะไรต่อ แล้วตอบระหว่างฟัง"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Said, then rejected",
+   "q": "What will the speakers most likely use for the meeting?",
+   "o": [
+    "Room B",
+    "A large TV screen",
+    "A new projector part",
+    "A laptop from the training team"
+   ],
+   "a": 1,
+   "why": "Room B ถูกเสนอแล้วถูกปฏิเสธ (ทีมฝึกอบรมจองทั้งวัน) · อะไหล่ใหม่มาสัปดาห์หน้า · ราชเสนอจอทีวีใหญ่ แล้วแดนตอบว่า That works → A large TV screen",
+   "say": [
+    "Room B was said, then rejected: it's booked. And the new part won't come until next week.",
+    "Raj suggests the big T. V. screen, and Dan agrees: that works. So, a large T. V. screen."
+   ],
+   "th": [
+    "ห้อง B ถูกพูดถึงแล้วถูกปฏิเสธ เพราะถูกจองแล้ว และอะไหล่ใหม่จะมาสัปดาห์หน้า",
+    "ราชเสนอจอทีวีใหญ่ และแดนตกลงว่า that works คำตอบคือ a large TV screen"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Wrong person",
+   "q": "What will Raj most likely do next?",
+   "o": [
+    "Email the clients",
+    "Book Room B",
+    "Order a new projector",
+    "Look for a cable"
+   ],
+   "a": 3,
+   "why": "Email the clients เป็นสิ่งที่ทอมจะทำ (กับดักคนผิด) · ห้อง B ถูกจองแล้ว · ราชพูดว่า I'll go and find a longer cable right now → Look for a cable",
+   "say": [
+    "Emailing the clients is true, but it's Tom's job. That's the wrong-person trap.",
+    "Raj says he'll go and find a longer cable. So, look for a cable."
+   ],
+   "th": [
+    "การอีเมลหาลูกค้าเป็นเรื่องจริง แต่เป็นงานของทอม นี่คือกับดักคนผิด",
+    "ราชบอกว่าจะไปหาสายที่ยาวกว่า คำตอบคือ look for a cable"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Lost a set? Recover fast",
+   "a": {
+    "title": "What sinks your score",
+    "items": [
+     "Replaying the last set in your head",
+     "Waiting for the questions to be read aloud",
+     "Leaving a blank to come back to later"
+    ]
+   },
+   "b": {
+    "title": "Recover in five seconds",
+    "items": [
+     "Mark your **best guess** now",
+     "**Jump** to the next three questions",
+     "One lost question is fine. **A chain of lost sets** is not."
+    ]
+   },
+   "say": [
+    "Lost a set? Don't replay it, and don't wait for the voice to read the questions.",
+    "Mark your best guess and jump to the next set. One lost question is fine. A chain of lost sets is not."
+   ],
+   "th": [
+    "หลุดชุดหนึ่งไป อย่ามัวคิดวนซ้ำ และอย่ารอให้เสียงอ่านคำถาม",
+    "เลือกคำตอบที่น่าจะถูกที่สุด แล้วกระโดดไปชุดถัดไป พลาดข้อเดียวไม่เป็นไร แต่พลาดต่อกันหลายชุดเสียหายมาก"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Timed drill in three rounds: **round 1** three sets with pauses (check every paraphrase) → **round 2** three new sets, no pause, always read ahead → **round 3** six sets in a row. Then log **which set** you lost and **why**: slow preview, three speakers, or a trap.",
+   "say": [
+    "Drill in three rounds: three sets with pauses, three without, then six in a row.",
+    "Then log which set you lost, and why: a slow preview, three speakers, or a trap."
+   ],
+   "th": [
+    "ฝึกสามรอบ สามชุดแบบหยุดได้ สามชุดแบบไม่หยุด แล้วหกชุดติดกัน",
+    "แล้วจดว่าหลุดชุดไหน และเพราะอะไร อ่านล่วงหน้าช้า ผู้พูดสามคน หรือติดกับดัก"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What problem are the speakers discussing?",
+   "o": [
+    "A client canceled a meeting.",
+    "Some equipment is not working.",
+    "A meeting room is too small.",
+    "A cable has been lost."
+   ],
+   "a": 1,
+   "why": "โปรเจกเตอร์เปิดไม่ติด → paraphrase เป็น Some equipment is not working."
+  },
+  {
+   "q": "When will the clients arrive?",
+   "o": [
+    "At ten tomorrow",
+    "Tomorrow afternoon",
+    "Next week",
+    "At ten today"
+   ],
+   "a": 0,
+   "why": "แดนพูดว่า our clients arrive at ten tomorrow · next week คือวันที่อะไหล่มา"
+  },
+  {
+   "q": "Why can't the speakers use Room B?",
+   "o": [
+    "It has no TV screen.",
+    "It is too far away.",
+    "Another team has reserved it.",
+    "Its projector needs a new part."
+   ],
+   "a": 2,
+   "why": "the training team has booked it all day → ทีมอื่นจองไว้ (booked = reserved) · อะไหล่เป็นปัญหาของห้อง A"
+  },
+  {
+   "q": "What does Dan ask Tom to do?",
+   "o": [
+    "Fix the projector",
+    "Find a longer cable",
+    "Book another room",
+    "Contact the clients"
+   ],
+   "a": 3,
+   "why": "Tom, could you let the clients know … → ติดต่อลูกค้า · หาสายเป็นงานของราช"
+  },
+  {
+   "q": "\"The training team has booked it all day\" means the room is:",
+   "o": [
+    "reserved",
+    "being cleaned",
+    "too noisy",
+    "full of books"
+   ],
+   "a": 0,
+   "why": "book a room = จองห้อง → reserved · full of books เป็นกับดักคำเดียวกันคนละความหมาย"
+  },
+  {
+   "q": "The best time to read the next set of questions is:",
+   "o": [
+    "after the next conversation has already started",
+    "while the current questions are read aloud",
+    "at the end of Part 3",
+    "during the directions for Part 4"
+   ],
+   "a": 1,
+   "why": "ตอนผู้บรรยายอ่านคำถาม เราตอบเสร็จแล้ว ใช้เวลานั้นอ่านชุดถัดไป"
+  },
+  {
+   "q": "Which is the best preview of \"What will the man most likely do next?\"",
+   "o": [
+    "will most likely",
+    "man next?",
+    "what do",
+    "likely will next"
+   ],
+   "a": 1,
+   "why": "ย่อเหลือคำสำคัญ: ใคร (man) + อะไร (next) → man next?"
+  },
+  {
+   "q": "A question says \"most likely\". This usually means:",
+   "o": [
+    "the answer repeats the exact words",
+    "the answer is always the first option",
+    "you must infer it from clues",
+    "the question is about a number"
+   ],
+   "a": 2,
+   "why": "most likely / probably = ต้องอนุมานจากเบาะแส คำในตัวเลือกมักไม่ตรงกับที่ได้ยิน"
+  },
+  {
+   "q": "In a three-speaker set, two men sound alike. You should:",
+   "o": [
+    "guess randomly",
+    "listen only to the woman",
+    "skip the whole set",
+    "follow names and jobs"
+   ],
+   "a": 3,
+   "why": "เสียงคล้ายกัน → ตามชื่อและตำแหน่งงานที่ได้ยิน"
+  },
+  {
+   "q": "You missed the answer to a question. What should you do?",
+   "o": [
+    "Replay the conversation in your head",
+    "Leave it blank and come back later",
+    "Wait for the questions to be read aloud",
+    "Mark your best guess and read ahead"
+   ],
+   "a": 3,
+   "why": "เดาคำตอบที่ดีที่สุดทันที แล้วอ่านชุดถัดไป อย่าให้พลาดต่อเป็นลูกโซ่"
+  },
+  {
+   "q": "An option is true, but it describes what a different speaker will do. This is the ___ trap.",
+   "o": [
+    "wrong-person",
+    "sound-alike",
+    "said-but-rejected",
+    "same-word"
+   ],
+   "a": 0,
+   "why": "ตัวเลือกจริงแต่เป็นของอีกคน = กับดักคนผิด (wrong person) เช็กให้ดีว่าคำถามถามถึงใคร"
+  },
+  {
+   "q": "How many questions are in TOEIC Part 3?",
+   "o": [
+    "25",
+    "30",
+    "39",
+    "54"
+   ],
+   "a": 2,
+   "why": "Part 3 มี 39 ข้อ (13 บทสนทนา บทละ 3 ข้อ) · 25 คือ Part 2 · 30 คือ Part 4 · 54 คือ Part 7"
+  }
+ ],
+ "notes": [
+  {
+   "h": "จังหวะหนึ่งชุด",
+   "items": [
+    "อ่านสามคำถาม → ย่อเป็นคำสำคัญ (problem? · woman suggest? · man next?)",
+    "เลือกคำตอบทันทีที่ได้ยิน ไม่รอให้บทสนทนาจบ",
+    "ผู้บรรยายเริ่มอ่านคำถาม = เวลาอ่านชุดถัดไป"
+   ]
+  },
+  {
+   "h": "บทสนทนาสามคนและกับดักใหม่",
+   "items": [
+    "ตามชื่อและตำแหน่งงาน ไม่ใช่ตามเสียง",
+    "พูดถึงแล้วถูกปฏิเสธ: I thought of that, but … · It's booked.",
+    "คนผิด: ตัวเลือกจริง แต่เป็นสิ่งที่อีกคนจะทำ",
+    "ดูว่าใครตกลงตอนท้าย: That works. · Sounds good."
+   ]
+  },
+  {
+   "h": "ฝึกจับเวลาสามรอบ",
+   "items": [
+    "รอบ 1: สามชุด หยุดได้ เช็ก paraphrase ทุกข้อ",
+    "รอบ 2: สามชุดใหม่ ไม่หยุด อ่านล่วงหน้าทุกครั้ง",
+    "รอบ 3: หกชุดติดกัน แล้วจดว่าหลุดชุดไหน เพราะอะไร"
+   ]
+  }
+ ]
+}

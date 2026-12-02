@@ -1,0 +1,391 @@
+{
+ "id": "X13",
+ "week": 23,
+ "level": "B2",
+ "track": "toeic",
+ "title_th": "TOEIC Part 1 ขั้นสูง (สภาพ vs การกระทำ คำนามกว้าง ๆ คำบอกตำแหน่ง) และ Part 5 บุพบท vs คำเชื่อม",
+ "title_en": "TOEIC Part 1 photos and Part 5 prepositions vs conjunctions",
+ "goal_th": "ในข้อรูปภาพ แยก wearing (ใส่อยู่) จาก putting on (กำลังสวม) และ holding จาก picking up รู้คำนามกว้าง ๆ ที่ข้อสอบใช้แทนของในรูป (merchandise, vehicles, pedestrians) และคำบอกตำแหน่ง (propped against, lined up, unoccupied) ส่วน Part 5 ดูทางขวาของช่องว่างว่าเป็นคำนามหรือประโยค แล้วเลือก during / while, owing to / because, in order to / so that, in case of / in case ให้ถูก และรู้ว่า to ใน in addition to, prior to, look forward to ตามด้วย V-ing",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Wearing or putting on?",
+   "sub": "Part 1 verbs that trick you, Part 5 words that join",
+   "say": [
+    "She's wearing a jacket, or she's putting on a jacket? One word, and half the class loses the point.",
+    "Today: two deeper photo traps, then Part five prepositions and conjunctions."
+   ],
+   "th": [
+    "เธอใส่แจ็กเก็ตอยู่ หรือกำลังสวมแจ็กเก็ต คำเดียว แต่ครึ่งห้องเสียคะแนนข้อนี้",
+    "วันนี้ กับดักข้อรูปภาพที่ลึกขึ้นสองแบบ แล้วต่อด้วยบุพบทกับคำเชื่อมใน Part 5"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Part 1: state or action?",
+   "a": {
+    "title": "State: you see the result",
+    "items": [
+     "She **is wearing** a helmet.",
+     "He **is holding** a box.",
+     "They **are seated** at a table."
+    ]
+   },
+   "b": {
+    "title": "Action: you must see it happening",
+    "items": [
+     "She **is putting on** a helmet.",
+     "He **is picking up** a box.",
+     "They **are taking** their seats."
+    ]
+   },
+   "say": [
+    "Wearing is a state: the helmet is already on. Putting on is an action: her hands are moving it.",
+    "If the photo shows a finished state, the action verb is the trap: holding, not picking up."
+   ],
+   "th": [
+    "wearing คือสภาพ หมวกสวมอยู่แล้ว ส่วน putting on คือการกระทำ มือของเธอกำลังสวมมัน",
+    "ถ้ารูปแสดงสภาพที่เสร็จแล้ว กริยาการกระทำคือกับดัก ต้องเป็น holding ไม่ใช่ picking up"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Words the photo won't say for you",
+   "rows": [
+    [
+     "general nouns",
+     "merchandise (goods for sale) · vehicles (cars, buses) · pedestrians (people walking)"
+    ],
+    [
+     "positions",
+     "propped against · lined up · stacked · hanging from"
+    ],
+    [
+     "empty",
+     "unoccupied · vacant · deserted"
+    ],
+    [
+     "direction",
+     "facing each other · overlooking the water"
+    ]
+   ],
+   "say": [
+    "TOEIC rarely says cars or shoes. It says vehicles, or merchandise.",
+    "Learn the position words too. A ladder is propped against a wall. Empty chairs are unoccupied."
+   ],
+   "th": [
+    "TOEIC ไม่ค่อยพูดว่า cars หรือ shoes แต่ใช้ vehicles หรือ merchandise",
+    "จำคำบอกตำแหน่งด้วย บันไดพิงกำแพงคือ propped against a wall เก้าอี้ว่างคือ unoccupied"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Part 1 photo",
+   "q": "Photo: a cyclist sits on a bench with her helmet already on. Her bike rests against the wall beside her. Which statement is correct?",
+   "o": [
+    "A bicycle is propped against a wall.",
+    "She's putting on a helmet.",
+    "A bicycle is being repaired.",
+    "She's riding along a path."
+   ],
+   "a": 0,
+   "why": "จักรยานพิงกำแพงอยู่ → propped against a wall ✓ · putting on เป็นการกระทำ แต่หมวกสวมอยู่แล้ว · being repaired ต้องเห็นคนกำลังซ่อม · เธอนั่งอยู่ ไม่ได้ปั่น",
+   "say": [
+    "Her helmet is already on, so not putting on. Nobody is fixing the bike, and she isn't riding.",
+    "The bike is resting on the wall: a bicycle is propped against a wall."
+   ],
+   "th": [
+    "หมวกสวมอยู่แล้ว จึงไม่ใช่ putting on ไม่มีใครกำลังซ่อมจักรยาน และเธอก็ไม่ได้ปั่น",
+    "จักรยานพิงกำแพงอยู่ จึงตอบ a bicycle is propped against a wall"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Part 5: noun or clause after the blank?",
+   "rows": [
+    [
+     "+ noun / V-ing (preposition)",
+     "during · prior to · following · owing to · in addition to"
+    ],
+    [
+     "+ subject + verb (conjunction)",
+     "while · once · as soon as · so that · in case"
+    ],
+    [
+     "purpose",
+     "in order to + V1 · so that + subject + can / will"
+    ],
+    [
+     "both kinds",
+     "before / after / since: before the meeting · before we meet"
+    ]
+   ],
+   "say": [
+    "Look right of the blank. A noun or I. N. G. form needs a preposition: during the meeting.",
+    "A subject and verb need a conjunction: while we were waiting."
+   ],
+   "th": [
+    "ดูทางขวาของช่องว่าง ถ้าเป็นคำนามหรือ -ing ต้องใช้บุพบท during the meeting",
+    "ถ้าเป็นประธานกับกริยา ต้องใช้คำเชื่อม while we were waiting"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Same idea, two structures",
+   "a": {
+    "title": "Preposition + noun",
+    "items": [
+     "**during** the training session",
+     "**owing to** the heavy rain",
+     "**in order to** cut costs (+ V1)",
+     "**in case of** fire"
+    ]
+   },
+   "b": {
+    "title": "Conjunction + clause",
+    "items": [
+     "**while** the trainer was speaking",
+     "**because** it rained heavily",
+     "**so that** we can cut costs",
+     "**in case** it rains"
+    ]
+   },
+   "say": [
+    "During the session, but while the trainer was speaking.",
+    "In order to takes a verb, but so that takes a full clause. In case of fire, but in case it rains."
+   ],
+   "th": [
+    "during the session แต่ while the trainer was speaking",
+    "in order to ตามด้วยกริยา แต่ so that ตามด้วยประโยคเต็ม in case of fire แต่ in case it rains"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "The to trap",
+   "items": [
+    [
+     "In addition to provide training, we offer free parking.",
+     "In addition to **providing** training, we offer free parking.",
+     "to ใน in addition to เป็นบุพบท → V-ing"
+    ],
+    [
+     "Please read the terms prior to sign.",
+     "Please read the terms prior to **signing**.",
+     "prior to + คำนาม / V-ing"
+    ],
+    [
+     "We look forward to meet you.",
+     "We look forward to **meeting** you.",
+     "look forward to + V-ing"
+    ],
+    [
+     "During we were waiting, the power went out.",
+     "**While** we were waiting, the power went out.",
+     "during + คำนามเท่านั้น"
+    ]
+   ],
+   "say": [
+    "Sometimes to is a preposition, so the verb takes I. N. G.: in addition to providing, prior to signing.",
+    "Test it: if a noun can follow to, use I. N. G.: look forward to meeting you."
+   ],
+   "th": [
+    "บางครั้ง to เป็นบุพบท กริยาจึงต้องเติม -ing in addition to providing, prior to signing",
+    "วิธีทดสอบ ถ้าใส่คำนามหลัง to ได้ ให้ใช้ -ing เช่น look forward to meeting you"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "TOEIC Part 5",
+   "q": "___ the system upgrade, employees will not be able to access their email accounts.",
+   "o": [
+    "While",
+    "Because",
+    "During",
+    "So that"
+   ],
+   "a": 2,
+   "why": "หลังช่องว่างเป็นคำนาม (the system upgrade) → ต้องใช้บุพบท · While / Because / So that ต้องตามด้วยประโยค · ความหมายเรื่องเวลา ระหว่างอัปเกรด → During",
+   "say": [
+    "After the blank comes a noun, so while, because and so that are out. They need a clause.",
+    "The meaning is time, in the middle of the upgrade. During the system upgrade."
+   ],
+   "th": [
+    "หลังช่องว่างเป็นคำนาม จึงตัด while, because และ so that ทิ้ง เพราะต้องตามด้วยประโยค",
+    "ความหมายเรื่องเวลา ระหว่างที่อัปเกรดอยู่ จึงตอบ during the system upgrade"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Part 1: ask **state or action?** before you accept an -ing verb, and learn the **general nouns** (merchandise, vehicles, pedestrians). Part 5: look **right of the blank** first. Noun or V-ing → preposition · subject + verb → conjunction. Then check the **to trap**.",
+   "say": [
+    "In Part one, ask: state or action? Expect general nouns like merchandise.",
+    "In Part five, look right of the blank: noun, preposition; clause, conjunction."
+   ],
+   "th": [
+    "ใน Part 1 ถามตัวเองว่า สภาพหรือการกระทำ และเตรียมฟังคำนามกว้าง ๆ อย่าง merchandise",
+    "ใน Part 5 ดูทางขวาของช่องว่าง คำนามใช้บุพบท ประโยคใช้คำเชื่อม"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Photo: a man at a bus stop. His jacket is zipped up. Which statement is correct?",
+   "o": [
+    "He's putting on a jacket.",
+    "He's wearing a jacket.",
+    "He's taking off a jacket.",
+    "He's hanging up a jacket."
+   ],
+   "a": 1,
+   "why": "เสื้อแจ็กเก็ตใส่อยู่แล้ว (สภาพ) → wearing · putting on / taking off / hanging up เป็นการกระทำที่ไม่เห็นในรูป"
+  },
+  {
+   "q": "Photo: shoes and bags on shelves in a store, no people. Which word would TOEIC most likely use?",
+   "o": [
+    "pedestrians",
+    "vehicles",
+    "passengers",
+    "merchandise"
+   ],
+   "a": 3,
+   "why": "สินค้าที่วางขาย → merchandise · pedestrians = คนเดินถนน · vehicles = ยานพาหนะ · passengers = ผู้โดยสาร"
+  },
+  {
+   "q": "\"Pedestrians\" are:",
+   "o": [
+    "people waiting to board a plane",
+    "people driving buses",
+    "people walking in the street",
+    "people working in shops"
+   ],
+   "a": 2,
+   "why": "pedestrians = คนเดินถนน"
+  },
+  {
+   "q": "Photo: an empty waiting room. Which statement is correct?",
+   "o": [
+    "The seats are unoccupied.",
+    "The seats are being cleaned.",
+    "People are taking their seats.",
+    "The seats are being stacked."
+   ],
+   "a": 0,
+   "why": "ไม่มีคนนั่ง → unoccupied · being cleaned / being stacked ต้องเห็นคนกำลังทำ · taking their seats ต้องมีคน"
+  },
+  {
+   "q": "Photo: a ladder leans against a wall. Nobody is around. Which statement is correct?",
+   "o": [
+    "A ladder is being climbed.",
+    "A man is carrying a ladder.",
+    "A ladder is being painted.",
+    "A ladder is propped against a wall."
+   ],
+   "a": 3,
+   "why": "ไม่มีคน + บันไดพิงอยู่ → propped against a wall · is being + V3 ต้องเห็นคนกำลังทำ"
+  },
+  {
+   "q": "___ the training session, phones must be switched off.",
+   "o": [
+    "While",
+    "Although",
+    "During",
+    "So that"
+   ],
+   "a": 2,
+   "why": "ตามด้วยคำนาม (the training session) → บุพบท During · While / Although / So that ต้องตามด้วยประโยค"
+  },
+  {
+   "q": "The office will close early today ___ the heavy snow.",
+   "o": [
+    "owing to",
+    "even though",
+    "so that",
+    "while"
+   ],
+   "a": 0,
+   "why": "ตามด้วยคำนาม + บอกสาเหตุ → owing to (= because of)"
+  },
+  {
+   "q": "Ms. Reyes left work early ___ she could catch the last train.",
+   "o": [
+    "in order to",
+    "because of",
+    "so that",
+    "during"
+   ],
+   "a": 2,
+   "why": "ตามด้วยประโยค (she could catch) + บอกจุดประสงค์ → so that · in order to ต้องตามด้วย V1"
+  },
+  {
+   "q": "In addition to ___ discounts, the store offers free delivery.",
+   "o": [
+    "provide",
+    "providing",
+    "provides",
+    "provided"
+   ],
+   "a": 1,
+   "why": "to ใน in addition to เป็นบุพบท → V-ing: providing"
+  },
+  {
+   "q": "All visitors must sign in ___ entering the laboratory.",
+   "o": [
+    "so that",
+    "prior to",
+    "in order to",
+    "because"
+   ],
+   "a": 1,
+   "why": "ตามด้วย V-ing (entering) → บุพบท prior to (= before)"
+  },
+  {
+   "q": "Take an umbrella ___ it rains this afternoon.",
+   "o": [
+    "in case of",
+    "during",
+    "owing to",
+    "in case"
+   ],
+   "a": 3,
+   "why": "ตามด้วยประโยค (it rains) → in case · in case of ตามด้วยคำนาม (in case of rain)"
+  },
+  {
+   "q": "We look forward to ___ you at the conference.",
+   "o": [
+    "seeing",
+    "see",
+    "be seen",
+    "saw"
+   ],
+   "a": 0,
+   "why": "look forward to (ตั้งตารอ) + V-ing → seeing"
+  }
+ ],
+ "notes": [
+  {
+   "h": "Part 1: สภาพ vs การกระทำ",
+   "items": [
+    "wearing (ใส่อยู่) vs putting on (กำลังสวม) · holding (ถืออยู่) vs picking up (กำลังหยิบ)",
+    "seated (นั่งอยู่) vs taking their seats (กำลังนั่งลง)",
+    "รูปเป็นสภาพที่เสร็จแล้ว → กริยาการกระทำมักเป็นตัวหลอก"
+   ]
+  },
+  {
+   "h": "คำศัพท์ Part 1",
+   "items": [
+    "merchandise = สินค้า · vehicles = ยานพาหนะ · pedestrians = คนเดินถนน",
+    "propped against = พิงไว้ · lined up = เรียงแถว · stacked = ซ้อนกัน · hanging from = แขวนจาก",
+    "unoccupied / vacant = ว่าง ไม่มีคน · overlooking = มองเห็นวิว หันหน้าไปทาง"
+   ]
+  },
+  {
+   "h": "Part 5: บุพบท vs คำเชื่อม",
+   "items": [
+    "บุพบท + คำนาม / V-ing: during, prior to, following, owing to, in addition to, in case of",
+    "คำเชื่อม + ประธาน + กริยา: while, once, as soon as, so that, in case",
+    "in order to + V1 · so that + ประโยค",
+    "to ที่เป็นบุพบท + V-ing: in addition to, prior to, look forward to, be committed to"
+   ]
+  }
+ ]
+}

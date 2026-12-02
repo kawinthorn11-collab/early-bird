@@ -1,0 +1,376 @@
+{
+ "id": "I19",
+ "week": 26,
+ "level": "B2",
+ "track": "ielts",
+ "title_th": "IELTS Reading: บริหารเวลาและลำดับคำถาม รู้ว่าโจทย์แบบไหนเรียงตามบทความ แบบไหนกระโดด และควรทำชุดไหนก่อน",
+ "title_en": "IELTS Reading: timing and question order",
+ "goal_th": "แยกได้ว่าคำถามแบบไหนมักเรียงตามลำดับบทความ (True/False/Not Given, Yes/No/Not Given, เติมประโยค, ตอบสั้น, ปรนัย) และแบบไหนกระโดดไปมา (matching information, matching features) ใช้คำตอบที่หาเจอแล้วเป็นหมุดจำกัดช่วงค้นหา จัดลำดับทำชุดคำถามในบทความเดียว (ชุดเรียงลำดับก่อน Which paragraph contains…? ท้ายสุด) เปลี่ยนแผนเวลาของสัปดาห์ที่ 12 เป็นจุดเช็กนาทีที่ 17, 37 และ 57 และตัดใจข้ามข้อที่ติดเกินสองนาที",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Where is question nine?",
+   "sub": "Reading: timing and question order",
+   "say": [
+    "Twenty minutes gone, and you're still hunting for question nine. Here's how you stop that from happening.",
+    "The secret is question order: some sets follow the passage, some jump around."
+   ],
+   "th": [
+    "ผ่านไปยี่สิบนาที คุณยังหาข้อเก้าไม่เจอ นี่คือวิธีไม่ให้มันเกิดขึ้น",
+    "เคล็ดลับคือลำดับคำถาม บางชุดเรียงตามบทความ บางชุดกระโดดไปมา"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "In order, or jumping around?",
+   "a": {
+    "title": "Usually in passage order",
+    "items": [
+     "True / False / Not Given · Yes / No / Not Given",
+     "Sentence completion · short answers",
+     "Multiple choice",
+     "Summary completion (inside its own section)"
+    ]
+   },
+   "b": {
+    "title": "Can jump around",
+    "items": [
+     "Matching information: **Which paragraph contains…?**",
+     "Matching features: match each idea to a **person** or **group**",
+     "Matching headings: questions go A, B, C, but the **heading list is mixed**"
+    ]
+   },
+   "say": [
+    "True, false, not given, completion and multiple choice usually come in passage order.",
+    "Matching information and matching features can jump anywhere."
+   ],
+   "th": [
+    "True/False/Not Given ข้อเติมคำ และข้อปรนัย มักเรียงตามลำดับบทความ",
+    "matching information กับ matching features กระโดดไปตรงไหนก็ได้"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Anchors: let found answers guide you",
+   "items": [
+    "Found **Q8** in paragraph B and **Q10** in paragraph D? **Q9** sits **between** them",
+    "Mark each answer's spot with its **question number**",
+    "In an ordered set, the next search starts **at your last mark**, not at the top",
+    "Can't find one? Skip it. The **next anchor** still tells you where it was"
+   ],
+   "say": [
+    "Found answers are anchors. Eight in paragraph B, ten in D? Then nine is between them.",
+    "Mark each answer with its number. The next search starts there, not at the top."
+   ],
+   "th": [
+    "คำตอบที่หาเจอแล้วคือหมุด ข้อแปดอยู่ย่อหน้า B ข้อสิบอยู่ D ข้อเก้าก็ต้องอยู่ระหว่างนั้น",
+    "ทำเครื่องหมายคำตอบพร้อมเลขข้อ การค้นหาข้อต่อไปเริ่มจากตรงนั้น ไม่ใช่ต้นบทความ"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Use the anchors",
+   "q": "A True / False / Not Given set. You found Question 15 in paragraph C and Question 17 in paragraph E. Where should you look for Question 16?",
+   "o": [
+    "From paragraph C to paragraph E",
+    "Back at paragraph A, the start",
+    "Anywhere, because these questions jump around",
+    "Only in the last paragraph"
+   ],
+   "a": 0,
+   "why": "True/False/Not Given เรียงตามบทความ ข้อสิบหกจึงอยู่ระหว่างคำตอบข้อสิบห้า (C) กับข้อสิบเจ็ด (E) · ย้อนไปย่อหน้า A เสียเวลา · ชุดนี้ไม่กระโดด",
+   "say": [
+    "This set doesn't jump, so paragraph A wastes time, and the last paragraph is too far.",
+    "Fifteen is in C, seventeen in E. Sixteen is between: paragraph C to E."
+   ],
+   "th": [
+    "ชุดนี้ไม่กระโดด การย้อนไปย่อหน้า A จึงเสียเวลา และย่อหน้าสุดท้ายก็ไกลเกินไป",
+    "ข้อสิบห้าอยู่ C ข้อสิบเจ็ดอยู่ E ข้อสิบหกจึงอยู่ระหว่างนั้น ตั้งแต่ย่อหน้า C ถึง E"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Which set first, inside one passage?",
+   "rows": [
+    [
+     "first",
+     "an in-order set: TFNG, completion, multiple choice"
+    ],
+    [
+     "as you go",
+     "write each paragraph's topic in two or three words"
+    ],
+    [
+     "last",
+     "Which paragraph contains…? (use your topic notes)"
+    ],
+    [
+     "if you're stuck",
+     "grab the easy answers, then fill the gaps between anchors"
+    ]
+   ],
+   "say": [
+    "In one passage, start with an in-order set, and note each paragraph's topic in a few words.",
+    "Save which paragraph contains for last. Your notes make it fast."
+   ],
+   "th": [
+    "ในบทความเดียว เริ่มจากชุดที่เรียงลำดับ และจดหัวข้อแต่ละย่อหน้าสั้น ๆ ไม่กี่คำ",
+    "เก็บ which paragraph contains ไว้ท้ายสุด โน้ตของเราจะทำให้ทำได้เร็ว"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Three clock checkpoints",
+   "rows": [
+    [
+     "minute 17",
+     "start passage two, even with blanks"
+    ],
+    [
+     "minute 37",
+     "start passage three"
+    ],
+    [
+     "minute 57",
+     "stop and fill every blank with your best guess"
+    ],
+    [
+     "one question",
+     "about 90 seconds on average (60 minutes ÷ 40)"
+    ],
+    [
+     "paper test",
+     "no extra time to copy answers: write them on the sheet as you go"
+    ]
+   ],
+   "say": [
+    "Now, checkpoints. Minute seventeen: passage two. Minute thirty-seven: passage three.",
+    "Minute fifty-seven: fill every blank. On paper, there's no extra time to copy answers."
+   ],
+   "th": [
+    "ต่อไปคือจุดเช็กเวลา นาทีที่สิบเจ็ด บทความที่สอง นาทีที่สามสิบเจ็ด บทความที่สาม",
+    "นาทีที่ห้าสิบเจ็ด เติมทุกช่องที่ว่าง ข้อสอบกระดาษไม่มีเวลาเพิ่มให้ลอกคำตอบ"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Stuck: sink or skip?",
+   "a": {
+    "title": "Sinking time",
+    "items": [
+     "Reading one paragraph five times",
+     "Arguing with yourself about one word",
+     "Reaching passage three with ten minutes left"
+    ]
+   },
+   "b": {
+    "title": "Skipping smart",
+    "items": [
+     "Two minutes, no answer → **guess and mark it**",
+     "Move on to the **next anchor**",
+     "Come back **only if the clock allows**"
+    ]
+   },
+   "say": [
+    "One hard question can steal the time of three easy ones, and each is worth one mark.",
+    "After two minutes, guess, mark it, and move on. Return only if there's time."
+   ],
+   "th": [
+    "ข้อยากข้อเดียวขโมยเวลาของข้อง่ายสามข้อได้ และทุกข้อได้แค่หนึ่งคะแนนเท่ากัน",
+    "เกินสองนาที ให้เดา ทำเครื่องหมาย แล้วไปต่อ กลับมาเมื่อมีเวลาเหลือเท่านั้น"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Plan the passage",
+   "q": "Passage two has three sets: Questions 14–19 Yes / No / Not Given, Questions 20–23 Which paragraph contains…?, and Questions 24–26 summary completion. What is the best order?",
+   "o": [
+    "Which paragraph contains first, to see the whole passage",
+    "The summary first, then which paragraph, then Yes / No",
+    "The order on the page, with no changes at all",
+    "Yes / No and the summary, then which paragraph last"
+   ],
+   "a": 3,
+   "why": "Yes/No/Not Given และ summary เรียงตามบทความ ทำก่อนพร้อมจดหัวข้อย่อหน้า · Which paragraph contains…? กระโดดไปมา ทำท้ายสุดเมื่อรู้จักบทความแล้ว",
+   "say": [
+    "Which paragraph contains jumps around, so doing it first means hunting through an unread passage.",
+    "Do in-order sets first and note topics. So: yes, no and the summary, then which paragraph."
+   ],
+   "th": [
+    "Which paragraph contains กระโดดไปมา ถ้าทำก่อนก็ต้องไล่หาในบทความที่ยังไม่ได้อ่าน",
+    "ทำชุดที่เรียงลำดับก่อนพร้อมจดหัวข้อ จึงตอบ Yes/No กับ summary ก่อน แล้ว which paragraph ท้ายสุด"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Drill: before reading, label each question set **in order** or **jumps**. Mark every answer's spot with its **number**. Time one passage at **20 minutes**. When you check, sort your lost points: lost to **reading**, or lost to **the clock**? Fix the clock first. It's the faster fix.",
+   "say": [
+    "Drill: label each question set, in order or jumps, and mark every answer with its number.",
+    "Then ask where each lost point went: reading, or the clock. Fix the clock first."
+   ],
+   "th": [
+    "แบบฝึก ติดป้ายแต่ละชุดคำถามว่า เรียงลำดับ หรือ กระโดด และทำเครื่องหมายทุกคำตอบด้วยเลขข้อ",
+    "แล้วดูว่าคะแนนที่หายไปเพราะการอ่าน หรือเพราะเวลา แก้เรื่องเวลาก่อน"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which question type usually follows the order of the passage?",
+   "o": [
+    "Matching features",
+    "Sentence completion",
+    "Matching information",
+    "Matching ideas to a list of people"
+   ],
+   "a": 1,
+   "why": "ข้อเติมประโยคเรียงตามบทความ · matching information และ matching features (จับคู่กับคน) กระโดดไปมา"
+  },
+  {
+   "q": "\"Which paragraph contains the following information?\" The answers:",
+   "o": [
+    "can be in any order",
+    "always start in paragraph A",
+    "follow the passage exactly",
+    "are always in the last two paragraphs"
+   ],
+   "a": 0,
+   "why": "matching information ไม่เรียงตามบทความ คำตอบอาจอยู่ย่อหน้าไหนก็ได้ และย่อหน้าเดียวอาจถูกใช้มากกว่าหนึ่งครั้ง"
+  },
+  {
+   "q": "A sentence completion set: you found Question 3 in paragraph B and Question 5 in paragraph C. Question 4 is most likely:",
+   "o": [
+    "in paragraph A",
+    "in paragraph E",
+    "in the title of the passage",
+    "between those two answers"
+   ],
+   "a": 3,
+   "why": "ชุดเติมประโยคเรียงตามบทความ คำตอบข้อสามกับข้อห้าคือหมุด ข้อสี่จึงอยู่ระหว่างนั้น"
+  },
+  {
+   "q": "On average, how much time can you spend on one Reading question?",
+   "o": [
+    "about thirty seconds",
+    "about ninety seconds",
+    "about three minutes",
+    "about five minutes"
+   ],
+   "a": 1,
+   "why": "หกสิบนาที หารสี่สิบข้อ = ประมาณข้อละหนึ่งนาทีครึ่ง (เก้าสิบวินาที)"
+  },
+  {
+   "q": "In matching headings, the questions go paragraph by paragraph, but the list of headings is:",
+   "o": [
+    "in passage order",
+    "in alphabetical order",
+    "mixed",
+    "always shorter than the passage"
+   ],
+   "a": 2,
+   "why": "คำถามเรียงตามย่อหน้า A, B, C แต่รายการหัวข้อสลับไปมา และมักมีหัวข้อเกินมาให้เป็นตัวหลอก"
+  },
+  {
+   "q": "You have spent two minutes on one question and still have no answer. The best move is to:",
+   "o": [
+    "keep reading until you find it",
+    "leave it blank and never return",
+    "guess, mark it and move on",
+    "start the whole passage again"
+   ],
+   "a": 2,
+   "why": "ทุกข้อได้หนึ่งคะแนนเท่ากัน เดาไว้ ทำเครื่องหมาย แล้วไปต่อ กลับมาถ้ามีเวลา (ไม่หักคะแนนเมื่อตอบผิด)"
+  },
+  {
+   "q": "On the paper test, when should you write your answers on the answer sheet?",
+   "o": [
+    "after the test ends, in extra time",
+    "only after passage three",
+    "only on the computer test",
+    "as you go, inside the sixty minutes"
+   ],
+   "a": 3,
+   "why": "Reading แบบกระดาษไม่มีเวลาเพิ่มสำหรับลอกคำตอบ ต้องเขียนลงกระดาษคำตอบภายในหกสิบนาที"
+  },
+  {
+   "q": "It's minute seventeen. You are still on passage one, with three blanks. You should:",
+   "o": [
+    "move to passage two now",
+    "finish all three blanks first",
+    "skip straight to passage three",
+    "reread passage one from the top"
+   ],
+   "a": 0,
+   "why": "จุดเช็กนาทีที่สิบเจ็ด → ไปบทความที่สองทันที เดาช่องว่างไว้ก่อน กลับมาถ้ามีเวลา"
+  },
+  {
+   "q": "A Yes / No / Not Given set: you can't find Question 22, but Question 23 is in paragraph F. So Question 22 is:",
+   "o": [
+    "after paragraph F",
+    "before or in paragraph F",
+    "in paragraph A only",
+    "not in the passage"
+   ],
+   "a": 1,
+   "why": "ชุด Yes/No/Not Given เรียงตามบทความ ข้อยี่สิบสองต้องอยู่ก่อน (หรือในย่อหน้าเดียวกับ) ข้อยี่สิบสาม"
+  },
+  {
+   "q": "How many marks is each IELTS Reading question worth?",
+   "o": [
+    "one mark",
+    "two marks",
+    "more if it is in passage three",
+    "more if it is a matching question"
+   ],
+   "a": 0,
+   "why": "ทุกข้อได้หนึ่งคะแนนเท่ากัน ข้อยากข้อเดียวจึงไม่คุ้มที่จะเสียเวลาของข้อง่ายหลายข้อ"
+  },
+  {
+   "q": "What should you do at minute fifty-seven?",
+   "o": [
+    "start passage three",
+    "read the instructions again",
+    "fill every blank with your best guess",
+    "check the spelling of the title"
+   ],
+   "a": 2,
+   "why": "ไม่หักคะแนนเมื่อตอบผิด จึงต้องเติมทุกช่องก่อนหมดเวลา"
+  },
+  {
+   "q": "In a practice test you lost six points because you never reached the last questions. Your main problem is:",
+   "o": [
+    "vocabulary",
+    "grammar",
+    "spelling",
+    "time management"
+   ],
+   "a": 3,
+   "why": "คะแนนหายเพราะทำไม่ทัน = ปัญหาเวลา แก้ด้วยจุดเช็กเวลาและการข้ามข้อที่ติด"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ลำดับคำถาม",
+   "items": [
+    "มักเรียงตามบทความ: True/False/Not Given · Yes/No/Not Given · เติมประโยค · ตอบสั้น · ปรนัย · summary (ในช่วงของมัน)",
+    "กระโดดไปมา: matching information (Which paragraph contains…?) · matching features (จับคู่กับคน/กลุ่ม)",
+    "matching headings: คำถามเรียง A, B, C แต่รายการหัวข้อสลับ"
+   ]
+  },
+  {
+   "h": "หมุดและลำดับการทำ",
+   "items": [
+    "เจอข้อ 8 ที่ B และข้อ 10 ที่ D → ข้อ 9 อยู่ระหว่างนั้น",
+    "ทำชุดเรียงลำดับก่อน + จดหัวข้อย่อหน้าสองสามคำ → Which paragraph contains…? ท้ายสุด"
+   ]
+  },
+  {
+   "h": "จุดเช็กเวลา",
+   "items": [
+    "นาทีที่ 17 → บทความที่สอง · นาทีที่ 37 → บทความที่สาม · นาทีที่ 57 → เติมทุกช่อง",
+    "เฉลี่ยข้อละ ~90 วินาที · ติดเกิน 2 นาที → เดา ทำเครื่องหมาย ไปต่อ",
+    "แบบกระดาษ: เขียนคำตอบลงกระดาษคำตอบระหว่างทำ ไม่มีเวลาเพิ่มให้ลอก"
+   ]
+  }
+ ]
+}

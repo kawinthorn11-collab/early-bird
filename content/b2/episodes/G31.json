@@ -1,0 +1,382 @@
+{
+ "id": "G31",
+ "week": 22,
+ "level": "B2",
+ "track": "grammar",
+ "title_th": "อนาคตขั้นสูง: future continuous, future perfect, be about to และ be due to",
+ "title_en": "Advanced future forms: future perfect, future continuous, be about to, be due to",
+ "goal_th": "ใช้ will be + V-ing บอกสิ่งที่กำลังเกิดอยู่ ณ เวลาหนึ่งในอนาคต และถามแผนของคนอื่นอย่างสุภาพ (Will you be using…?) ใช้ will have + V3 กับ by / by the time บอกสิ่งที่จะเสร็จก่อนเส้นตาย ใช้ will have been + V-ing นับระยะเวลาถึงจุดหนึ่งในอนาคต ใช้ be about to กับเรื่องที่จะเกิดในอีกไม่กี่วินาที และ be due to + V1 กับตารางเวลา แยกออกจาก due to + คำนาม (เพราะ) รวมถึง be set to และ be to ในภาษาข่าว",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "By Friday, I'll have finished",
+   "sub": "Future forms at B2: in progress, done by, about to, due to",
+   "say": [
+    "This time next year, you'll be sitting in a BU lecture. See that? That's a future form most learners never use.",
+    "In progress then, done by then, about to happen, and due to happen."
+   ],
+   "th": [
+    "ปีหน้าเวลานี้ คุณจะนั่งอยู่ในห้องเลกเชอร์ที่ BU เห็นไหม นี่คือรูปอนาคตที่คนเรียนส่วนใหญ่ไม่เคยใช้",
+    "กำลังเกิดอยู่ตอนนั้น เสร็จก่อนตอนนั้น กำลังจะเกิด และมีกำหนดจะเกิด"
+   ]
+  },
+  {
+   "k": "timeline",
+   "head": "Two future pictures",
+   "marks": [
+    {
+     "label": "studying at 9 p.m.",
+     "at": 66,
+     "to": 80
+    },
+    {
+     "label": "done by Friday",
+     "at": 88
+    }
+   ],
+   "say": [
+    "Tomorrow at nine in the evening, you're in the middle of studying: I'll be studying. Future continuous.",
+    "By Friday, the essay is already done: I'll have finished it by Friday. Future perfect."
+   ],
+   "th": [
+    "พรุ่งนี้สามทุ่ม เรากำลังอ่านหนังสืออยู่ I'll be studying นี่คือ future continuous",
+    "พอถึงวันศุกร์ เรียงความเสร็จไปแล้ว I'll have finished it by Friday นี่คือ future perfect"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Four forms",
+   "rows": [
+    [
+     "in progress then",
+     "will be + V-ing → This time tomorrow, I'll be flying."
+    ],
+    [
+     "done before then",
+     "will have + V3 → By June, I'll have graduated."
+    ],
+    [
+     "length of time up to then",
+     "will have been + V-ing → In May, I'll have been working here for two years."
+    ],
+    [
+     "polite question about plans",
+     "Will you be + V-ing? → Will you be using the car tonight?"
+    ]
+   ],
+   "say": [
+    "Will be plus I. N. G.: in progress then. Will have plus verb three: done before then.",
+    "Will have been plus I. N. G. counts time up to then. Will you be using the car asks about plans softly."
+   ],
+   "th": [
+    "will be + -ing คือกำลังทำอยู่ตอนนั้น will have + V3 คือเสร็จก่อนตอนนั้น",
+    "will have been + -ing นับระยะเวลาจนถึงตอนนั้น ส่วน will you be using the car เป็นการถามแผนแบบนุ่มนวล"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "This time next week, I'll **be lying** on a beach in Krabi.",
+     "will be + V-ing: กำลังนอนอยู่ ณ เวลานั้น"
+    ],
+    [
+     "By the time you get here, we'll **have eaten** everything.",
+     "by the time + present · will have + V3"
+    ],
+    [
+     "Next month, she'll **have been teaching** for ten years.",
+     "will have been + V-ing: นับระยะเวลาถึงจุดนั้น"
+    ],
+    [
+     "**Will** you **be going** past the post office later?",
+     "ถามแผนอย่างสุภาพ (ก่อนขอให้ช่วย)"
+    ]
+   ],
+   "say": [
+    "Four sentences. Spot the time phrase in each one first: this time next week, by the time, next month."
+   ],
+   "th": [
+    "สี่ประโยค มองหาคำบอกเวลาในแต่ละประโยคก่อน this time next week, by the time, next month"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "be about to vs be due to",
+   "a": {
+    "title": "be about to + V1",
+    "items": [
+     "= any second now",
+     "Hurry! The train **is about to leave**.",
+     "I **was about to call** you. (then you called)",
+     "✗ about to + in two hours"
+    ]
+   },
+   "b": {
+    "title": "be due to + V1",
+    "items": [
+     "= on the schedule",
+     "The train **is due to arrive** at 6:40.",
+     "The report **is due** on Friday.",
+     "✓ due to + a clock time or a date"
+    ]
+   },
+   "say": [
+    "Be about to means any second now: the train is about to leave. Was about to means it nearly happened.",
+    "Be due to means it's on the schedule. Never use about to with a far time like in two hours."
+   ],
+   "th": [
+    "be about to แปลว่าอีกไม่กี่วินาที รถไฟกำลังจะออก ส่วน was about to แปลว่าเกือบได้ทำแล้ว",
+    "be due to แปลว่ามีกำหนดตามตาราง และห้ามใช้ about to กับเวลาไกล ๆ อย่าง in two hours"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "News and notice future (TOEIC, IELTS Reading)",
+   "items": [
+    "**be due to** + V1 = scheduled: The new branch **is due to open** in May.",
+    "**due to** + noun = because of: The match was postponed **due to** heavy rain.",
+    "**be set to** + V1 = very likely: Bus fares **are set to rise** next year.",
+    "**be to** + V1 = official plan: The mayor **is to open** the bridge on Monday."
+   ],
+   "say": [
+    "In notices, due to plus a noun means because of: postponed due to heavy rain.",
+    "Be set to means very likely: fares are set to rise. Be to is an official plan."
+   ],
+   "th": [
+    "ในประกาศ due to + คำนาม แปลว่าเพราะ เช่น postponed due to heavy rain",
+    "be set to แปลว่ามีแนวโน้มสูง fares are set to rise ส่วน be to คือแผนทางการ"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Traps",
+   "items": [
+    [
+     "By the time you will arrive, I'll have left.",
+     "By the time you **arrive**, I'll have left.",
+     "หลัง by the time / when / once ใช้ present แม้หมายถึงอนาคต"
+    ],
+    [
+     "I will have finish the report by noon.",
+     "I **will have finished** the report by noon.",
+     "will have + V3 เสมอ"
+    ],
+    [
+     "The plane is about to land in two hours.",
+     "The plane **is due to land** in two hours.",
+     "about to = อีกเดี๋ยวเดียว ใช้กับเวลาที่ระบุไกล ๆ ไม่ได้"
+    ],
+    [
+     "This time tomorrow I will sit in the exam hall.",
+     "This time tomorrow I **will be sitting** in the exam hall.",
+     "กำลังทำอยู่ ณ เวลานั้น → will be + V-ing"
+    ]
+   ],
+   "say": [
+    "After by the time, when and once, use the present: by the time you arrive. Not will arrive.",
+    "And will have always takes verb three: will have finished."
+   ],
+   "th": [
+    "หลัง by the time, when และ once ใช้ present เช่น by the time you arrive ไม่ใช่ will arrive",
+    "และ will have ต้องตามด้วย V3 เสมอ will have finished"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "TOEIC Part 5",
+   "q": "By the time the new CEO takes over in March, Mr. Hale ___ the company for twenty years.",
+   "o": [
+    "will lead",
+    "has been leading",
+    "will have been leading",
+    "is leading"
+   ],
+   "a": 2,
+   "why": "นับระยะเวลายี่สิบปีจนถึงจุดในอนาคต (March) → will have been leading · has been leading นับถึงแค่ปัจจุบัน · will lead / is leading ไม่ได้บอกระยะเวลาสะสม",
+   "say": [
+    "Has been leading stops at now, but March is in the future. Will lead and is leading don't count the years.",
+    "Twenty years, measured up to a future moment: will have been leading."
+   ],
+   "th": [
+    "has been leading นับถึงแค่ตอนนี้ แต่มีนาคมยังอยู่ในอนาคต will lead และ is leading ไม่ได้นับจำนวนปีสะสม",
+    "ยี่สิบปี นับถึงจุดหนึ่งในอนาคต จึงตอบ will have been leading"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "IELTS Speaking: upgrade **one** future answer. Where will you be in five years? → **I'll have graduated, and I'll probably be working** abroad. TOEIC Part 5: **by / by the time + a future time** → look for **will have + V3**.",
+   "say": [
+    "In speaking, upgrade one future answer: in five years, I'll have graduated, and I'll probably be working abroad.",
+    "In TOEIC, by the time often points to will have plus verb three."
+   ],
+   "th": [
+    "ในการสอบพูด อัปเกรดคำตอบเรื่องอนาคตสักข้อ อีกห้าปี ฉันจะเรียนจบแล้ว และน่าจะกำลังทำงานอยู่ต่างประเทศ",
+    "ใน TOEIC คำว่า by the time มักชี้ไปที่ will have + V3"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "This time tomorrow, I ___ to Chiang Mai, so I can't take your call.",
+   "o": [
+    "will fly",
+    "will be flying",
+    "will have flown",
+    "am about to fly"
+   ],
+   "a": 1,
+   "why": "กำลังบินอยู่ ณ เวลานั้นในอนาคต → will be flying · am about to ใช้กับอีกไม่กี่วินาที ไม่ใช่พรุ่งนี้"
+  },
+  {
+   "q": "By the end of the year, we ___ more than two hundred new customers.",
+   "o": [
+    "will have gained",
+    "are gaining",
+    "will be gain",
+    "gained"
+   ],
+   "a": 0,
+   "why": "by + เวลาในอนาคต = สำเร็จก่อนจุดนั้น → will have + V3"
+  },
+  {
+   "q": "By the time you ___ this email, I will have left the office.",
+   "o": [
+    "will read",
+    "will have read",
+    "are reading",
+    "read"
+   ],
+   "a": 3,
+   "why": "หลัง by the time ใช้ present simple แม้จะหมายถึงอนาคต → read"
+  },
+  {
+   "q": "Next July, Mr. Park ___ at this hotel for fifteen years.",
+   "o": [
+    "will work",
+    "will have been working",
+    "is working",
+    "has worked"
+   ],
+   "a": 1,
+   "why": "นับระยะเวลาสะสมจนถึง next July → will have been working · has worked นับถึงแค่ปัจจุบัน"
+  },
+  {
+   "q": "___ the meeting room this afternoon? I'd like to book it for an interview.",
+   "o": [
+    "Will you be using",
+    "Will you have used",
+    "Are you about to use",
+    "Do you use"
+   ],
+   "a": 0,
+   "why": "ถามแผนของอีกฝ่ายอย่างสุภาพก่อนขอใช้ → Will you be + V-ing"
+  },
+  {
+   "q": "Quick, grab your bag! The taxi ___ leave.",
+   "o": [
+    "is due to",
+    "is set to",
+    "is about to",
+    "will have been"
+   ],
+   "a": 2,
+   "why": "รีบ + อีกไม่กี่วินาที → is about to · is due to / is set to ใช้กับตารางหรือการคาดการณ์ ไม่ได้บอกความเร่งด่วน"
+  },
+  {
+   "q": "According to the timetable, the new train line ___ open in October.",
+   "o": [
+    "is about to",
+    "will have",
+    "is due to",
+    "is due"
+   ],
+   "a": 2,
+   "why": "ตามตารางที่กำหนดไว้ → is due to + V1 · about to ใช้กับเวลาไกล ๆ อย่าง October ไม่ได้ · is due ต้องมี to ก่อนกริยา"
+  },
+  {
+   "q": "The outdoor concert was cancelled ___ the storm.",
+   "o": [
+    "due to",
+    "is due to",
+    "about to",
+    "by the time"
+   ],
+   "a": 0,
+   "why": "due to + คำนาม = เพราะ (ไม่มี be) · be due to + V1 = มีกำหนด"
+  },
+  {
+   "q": "I ___ call you when your message arrived. What a coincidence!",
+   "o": [
+    "was going",
+    "am about to",
+    "will be about to",
+    "was about to"
+   ],
+   "a": 3,
+   "why": "was about to = กำลังจะทำอยู่แล้ว แต่มีอะไรเกิดขึ้นก่อน · was going ต้องมี to"
+  },
+  {
+   "q": "Which sentence is correct?",
+   "o": [
+    "By noon, I will have finish the report.",
+    "By noon, I will finished the report.",
+    "By noon, I will have finished the report.",
+    "By noon, I have will finished the report."
+   ],
+   "a": 2,
+   "why": "will + have + V3 (finished) ตามลำดับนี้เท่านั้น"
+  },
+  {
+   "q": "Fuel prices ___ rise again next month, experts say.",
+   "o": [
+    "are about",
+    "are set to",
+    "will have",
+    "are expecting"
+   ],
+   "a": 1,
+   "why": "be set to + V1 = มีแนวโน้มสูงว่าจะ (ภาษาข่าว) · are about ขาด to · are expecting rise ผิดไวยากรณ์"
+  },
+  {
+   "q": "\"By Friday, I'll have finished the essay.\" When will the essay be done?",
+   "o": [
+    "some time after Friday",
+    "starting on Friday",
+    "every Friday",
+    "no later than Friday"
+   ],
+   "a": 3,
+   "why": "by Friday = ภายในวันศุกร์ (วันศุกร์หรือก่อนนั้น)"
+  }
+ ],
+ "notes": [
+  {
+   "h": "สี่รูปอนาคตขั้นสูง",
+   "items": [
+    "will be + V-ing = กำลังทำอยู่ ณ เวลาหนึ่งในอนาคต (this time tomorrow, at nine tonight)",
+    "will have + V3 = เสร็จก่อนเส้นตาย (by Friday, by the time…)",
+    "will have been + V-ing = นับระยะเวลาจนถึงจุดในอนาคต (for ten years by next May)",
+    "Will you be + V-ing? = ถามแผนของคนอื่นอย่างสุภาพ"
+   ]
+  },
+  {
+   "h": "about to · due to · set to · be to",
+   "items": [
+    "be about to + V1 = อีกเดี๋ยวเดียว (ห้ามใช้กับ in two hours, tomorrow) · was about to = เกือบทำแล้ว",
+    "be due to + V1 = มีกำหนดตามตาราง · due to + คำนาม = เพราะ",
+    "be set to + V1 = มีแนวโน้มสูงว่าจะ (ข่าว) · be to + V1 = แผนทางการ"
+   ]
+  },
+  {
+   "h": "กฎ time clause",
+   "items": [
+    "by the time / when / once / as soon as + present simple หรือ present perfect",
+    "By the time you arrive, I'll have left. (ไม่ใช่ will arrive)",
+    "Once I have finished, I'll call you."
+   ]
+  }
+ ]
+}
