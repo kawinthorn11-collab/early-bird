@@ -1,0 +1,397 @@
+{
+ "id": "P12",
+ "week": 19,
+ "level": "B2",
+ "track": "sound",
+ "title_th": "ฟังให้ทันคนพูดเร็ว: เสียงที่หายไป (elision) เสียงที่เปลี่ยน (assimilation) และพยางค์ที่หดหาย",
+ "title_en": "Connected speech at speed: elision and assimilation for listening",
+ "goal_th": "รู้ว่า t และ d หายเมื่ออยู่ระหว่างพยัญชนะ (next week, last night, -ed) เสียง n เปลี่ยนเป็น m หรือ ng ตามเสียงถัดไป พยางค์เบาหดหาย (family, comfortable) และ h หายใน him / her ใช้ไวยากรณ์และคำบอกเวลาเติมเสียงที่ไม่ได้ยินกลับ และเขียนคำที่ผู้พูดตั้งใจ ไม่ใช่เสียงที่ได้ยิน",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "Las' night, tem people",
+   "sub": "Hear the sounds that disappear",
+   "say": [
+    "Week nineteen. You know gonna, linking and the flap T. Today: sounds that disappear, and sounds that change.",
+    "This is why fast English sounds like missing words. The words are there; some sounds are not."
+   ],
+   "th": [
+    "สัปดาห์ที่สิบเก้า เรารู้จัก gonna การเชื่อมเสียง และ flap T แล้ว วันนี้ เสียงที่หายไป และเสียงที่เปลี่ยนไป",
+    "นี่คือเหตุผลที่ภาษาอังกฤษเร็ว ๆ ฟังเหมือนคำหาย คำยังอยู่ครบ แต่บางเสียงไม่อยู่"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Elision: T and D disappear",
+   "rows": [
+    [
+     "consonant + t/d + consonant",
+     "next week → nex week · last night → las night"
+    ],
+    [
+     "must / just + consonant",
+     "must be → mus be · just now → jus now"
+    ],
+    [
+     "-ed before a consonant",
+     "missed the bus → miss the bus"
+    ],
+    [
+     "-nd / -ld + consonant",
+     "old friend → ol friend · and then → an then"
+    ]
+   ],
+   "say": [
+    "Elision: a sound disappears. T and D vanish between consonants. Next week, nex week. Last night, las night.",
+    "The big trap is past tense E. D.: missed the bus sounds like miss the bus."
+   ],
+   "th": [
+    "elision คือเสียงหาย t กับ d หายเมื่ออยู่ระหว่างพยัญชนะ next week เป็น nex week / last night เป็น las night",
+    "กับดักใหญ่คือ -ed ของอดีต missed the bus ฟังเหมือน miss the bus"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Hear the missing T and D",
+   "v": "will",
+   "items": [
+    [
+     "We **missed the** last train, so we took a taxi.",
+     "missed the → miss the (-ed หาย)"
+    ],
+    [
+     "I'll see you **next week**, probably on Tuesday.",
+     "next week → nex week"
+    ],
+    [
+     "She **must be** tired after that long flight.",
+     "must be → mus be"
+    ],
+    [
+     "I ran into an **old friend** at the station.",
+     "old friend → ol friend"
+    ],
+    [
+     "They **asked for** a refund **last month**.",
+     "asked → ast · last month → las month"
+    ]
+   ],
+   "say": [
+    "Full speed. The T and D are almost gone, but you still write them."
+   ],
+   "th": [
+    "ความเร็วปกติ t กับ d แทบหาย แต่เวลาเขียนยังต้องเขียนครบ"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Assimilation: sounds change",
+   "rows": [
+    [
+     "n → m before p, b, m",
+     "ten people → tem people · Green Park → Greem Park"
+    ],
+    [
+     "n → ng before k, g",
+     "in case → ing case · ten girls → teng girls"
+    ],
+    [
+     "t → p before p, b, m",
+     "that bag → thap bag · not bad → nop bad"
+    ],
+    [
+     "d → g before k, g",
+     "good game → goog game · bad cold → bag cold"
+    ]
+   ],
+   "say": [
+    "Assimilation: a sound changes for the next one. N becomes M before P, B or M: tem people.",
+    "N becomes N. G. before K or G: ing case. T becomes P before B: thap bag."
+   ],
+   "th": [
+    "assimilation คือเสียงเปลี่ยนรับเสียงถัดไป n เป็น m หน้า p, b, m เช่น tem people",
+    "n เป็น ng หน้า k หรือ g เช่น ing case และ t เป็น p หน้า b เช่น thap bag"
+   ]
+  },
+  {
+   "k": "examples",
+   "head": "Hear the changed sounds",
+   "v": "eric",
+   "items": [
+    [
+     "There were about **ten people** in the waiting room.",
+     "ten people → tem people"
+    ],
+    [
+     "Take an umbrella **in case** it rains.",
+     "in case → ing case"
+    ],
+    [
+     "The bus stops at **Green Park** and then the museum.",
+     "Green Park → Greem Park"
+    ],
+    [
+     "Can you pass me **that bag** by the door?",
+     "that bag → thap bag"
+    ]
+   ],
+   "say": [
+    "Your ear hears M or N. G., but the word is still ten, in, green or that."
+   ],
+   "th": [
+    "หูได้ยิน m หรือ ng แต่คำยังเป็น ten, in, green หรือ that"
+   ]
+  },
+  {
+   "k": "compare",
+   "head": "Lost syllables and a silent H",
+   "a": {
+    "title": "Weak syllables vanish",
+    "items": [
+     "family → FAM-ly",
+     "comfortable → COMF-ta-ble",
+     "different → DIFF-rent",
+     "probably → PROB-ly"
+    ]
+   },
+   "b": {
+    "title": "H vanishes in him, her, his",
+    "items": [
+     "tell him → TELL-im",
+     "ask her → ASK-er",
+     "did he → DID-ee",
+     "What's his name? → WHAT-sis name"
+    ]
+   },
+   "say": [
+    "Weak syllables vanish too. Family becomes fam-ly. Comfortable becomes comf-ta-ble.",
+    "And H drops in unstressed him and her. Tell him, tellim. Ask her, asker."
+   ],
+   "th": [
+    "พยางค์เบาก็หายได้ family เป็น fam-ly และ comfortable เป็น comf-ta-ble",
+    "และ h หายใน him กับ her ที่ไม่เน้น tell him เป็น tellim / ask her เป็น asker"
+   ]
+  },
+  {
+   "k": "fix",
+   "head": "Your ear vs your answer sheet",
+   "items": [
+    [
+     "We miss the bus yesterday.",
+     "We **missed** the bus yesterday.",
+     "-ed หายก่อน the · yesterday บอกว่าเป็นอดีต"
+    ],
+    [
+     "Meet at Greem Park.",
+     "Meet at **Green** Park.",
+     "n → m หน้า p · เขียนคำที่ผู้พูดตั้งใจ"
+    ],
+    [
+     "Please call me nex Monday.",
+     "Please call me **next** Monday.",
+     "t หายระหว่างพยัญชนะ"
+    ],
+    [
+     "I'll tellim tonight.",
+     "I'll **tell him** tonight.",
+     "h หายใน him"
+    ]
+   ],
+   "say": [
+    "Your ear writes sounds. Your answer sheet needs words. Yesterday means missed, not miss.",
+    "Greem Park? N before P becomes M, so write Green Park. Wrong spelling loses the point."
+   ],
+   "th": [
+    "หูเขียนเสียง แต่กระดาษคำตอบต้องการคำ yesterday แปลว่า missed ไม่ใช่ miss",
+    "ได้ยิน Greem Park ให้เช็กว่า n หน้า p กลายเป็น m จึงเขียน Green Park สะกดผิดคือเสียคะแนน"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Restore the missing sounds",
+   "q": "At full speed you hear: \"we fix the printer las week\". Which sentence did the speaker actually say?",
+   "o": [
+    "We fix the printer last week.",
+    "We'll fix the printer next week.",
+    "We fixed the printer last week.",
+    "We fix the printer each week."
+   ],
+   "a": 2,
+   "why": "-ed ของ fixed หายก่อน the และ t ของ last หายก่อน w · last week บอกว่าเป็นอดีต → We fixed the printer last week · We fix + last week ผิดไวยากรณ์ · next week / each week ไม่ใช่เสียงที่ได้ยิน",
+   "say": [
+    "Fixed loses its E. D. before the, and last loses its T before week. Your ear gets fix and las.",
+    "Last week is past, so the verb is past: we fixed the printer last week."
+   ],
+   "th": [
+    "fixed เสียง -ed หายก่อน the และ last เสียง t หายก่อน week หูเลยได้ยินแค่ fix กับ las",
+    "last week เป็นอดีต กริยาจึงเป็นอดีต we fixed the printer last week"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Gap-dictation drill: play **10 seconds** of an IELTS or TOEIC recording, write **every word**, then check the transcript. Circle each missed word and label it: **lost T/D**, **changed sound**, **lost syllable** or **silent H**. Five clips a day.",
+   "say": [
+    "Drill: write every word of a ten-second recording, then check the script.",
+    "Label each miss: lost T or D, changed sound, lost syllable, or silent H."
+   ],
+   "th": [
+    "แบบฝึก เขียนทุกคำจากเสียงสิบวินาที แล้วเช็กกับสคริปต์",
+    "ระบุสาเหตุคำที่พลาด t หรือ d หาย เสียงเปลี่ยน พยางค์หาย หรือ h เงียบ"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "In fast speech, \"next week\" usually sounds like:",
+   "o": [
+    "nex week",
+    "nexty week",
+    "neck sweek",
+    "next-a week"
+   ],
+   "a": 0,
+   "why": "t อยู่ระหว่างเสียง ks กับ w (พยัญชนะ) → หาย"
+  },
+  {
+   "q": "You hear \"tem people\". The speaker said:",
+   "o": [
+    "temp people",
+    "them people",
+    "ten people",
+    "team people"
+   ],
+   "a": 2,
+   "why": "n → m หน้า p → ten people"
+  },
+  {
+   "q": "At full speed you hear: \"She walk to work yesterday.\" The speaker said:",
+   "o": [
+    "She walks to work yesterday.",
+    "She walked to work yesterday.",
+    "She'll walk to work yesterday.",
+    "She works yesterday."
+   ],
+   "a": 1,
+   "why": "-ed หายก่อน t ของ to · yesterday = อดีต → walked"
+  },
+  {
+   "q": "Which word often loses a syllable in fast speech?",
+   "o": [
+    "table",
+    "window",
+    "happy",
+    "family"
+   ],
+   "a": 3,
+   "why": "family → fam-ly (พยางค์กลางหาย)"
+  },
+  {
+   "q": "\"in case\" in fast speech often sounds like:",
+   "o": [
+    "im case",
+    "in-a case",
+    "inch case",
+    "ing case"
+   ],
+   "a": 3,
+   "why": "n → ng หน้า k"
+  },
+  {
+   "q": "\"Did you tell him?\" At speed, \"tell him\" sounds like:",
+   "o": [
+    "tell hem",
+    "tellim",
+    "tell-a-him",
+    "tea limb"
+   ],
+   "a": 1,
+   "why": "h ของ him หายเมื่อไม่เน้น → tellim"
+  },
+  {
+   "q": "Why do T and D disappear in \"last night\" and \"old friend\"?",
+   "o": [
+    "They are at the start of a word.",
+    "They come after a vowel.",
+    "They sit between two consonants.",
+    "They are always silent in English."
+   ],
+   "a": 2,
+   "why": "s-t-n และ l-d-f: t / d อยู่ระหว่างพยัญชนะสองตัว จึงหาย"
+  },
+  {
+   "q": "IELTS form: you hear \"the office is on Greem Park Road\". You should write:",
+   "o": [
+    "Green Park Road",
+    "Greem Park Road",
+    "Greenpark Rd",
+    "Grim Park Road"
+   ],
+   "a": 0,
+   "why": "n → m หน้า p เป็นเสียงที่เปลี่ยน ชื่อจริงคือ Green · เขียนคำที่ผู้พูดตั้งใจ"
+  },
+  {
+   "q": "\"that bag\" in fast speech may sound like:",
+   "o": [
+    "that-a bag",
+    "thap bag",
+    "thad bag",
+    "than bag"
+   ],
+   "a": 1,
+   "why": "t → p หน้า b"
+  },
+  {
+   "q": "Elision means:",
+   "o": [
+    "a sound disappears",
+    "a sound changes to match the next one",
+    "two words are linked by a vowel",
+    "a word is stressed"
+   ],
+   "a": 0,
+   "why": "elision = เสียงหายไป (assimilation = เสียงเปลี่ยน)"
+  },
+  {
+   "q": "Assimilation means:",
+   "o": [
+    "a vowel is added between words",
+    "a word is said more slowly",
+    "a whole word disappears",
+    "a sound changes to suit the next sound"
+   ],
+   "a": 3,
+   "why": "assimilation = เสียงเปลี่ยนเพื่อเตรียมรับเสียงถัดไป เช่น ten people → tem people"
+  },
+  {
+   "q": "You can't hear the -ed in \"We cook dinner last night\". What helps you most?",
+   "o": [
+    "the speaker's accent",
+    "the stress on dinner",
+    "time words like last night",
+    "the number of words"
+   ],
+   "a": 2,
+   "why": "ใช้คำบอกเวลาและไวยากรณ์เติมเสียงที่หายกลับ → cooked"
+  }
+ ],
+ "notes": [
+  {
+   "h": "Elision: เสียงที่หาย",
+   "items": [
+    "t / d ระหว่างพยัญชนะ: next week, last night, must be, old friend",
+    "-ed หน้าพยัญชนะ: missed the bus, walked to work → ใช้คำบอกเวลาช่วย",
+    "พยางค์เบา: family, different, probably, comfortable, interesting",
+    "h ใน him / her / his เมื่อไม่เน้น: tell him, ask her"
+   ]
+  },
+  {
+   "h": "Assimilation: เสียงที่เปลี่ยน",
+   "items": [
+    "n → m หน้า p / b / m: ten people, Green Park, in Bangkok",
+    "n → ng หน้า k / g: in case, ten girls",
+    "t → p หน้า p / b / m: that bag, not bad · d → g หน้า k / g: good game",
+    "เขียนคำที่ผู้พูดตั้งใจ ไม่ใช่เสียงที่ได้ยิน"
+   ]
+  }
+ ]
+}

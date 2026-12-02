@@ -9,7 +9,15 @@ NUM = set('zero one two three four five six seven eight nine ten eleven twelve t
 def words(t):
     t = t.lower().replace('**', '')
     t = re.sub(r"[^a-z0-9' ]+", ' ', t)
-    return [w for w in t.split() if not w[0].isdigit() and w not in NUM and w not in ('st', 'nd', 'rd', 'th')]
+    ws = [w for w in t.split() if not w[0].isdigit() and w not in NUM and w not in ('st', 'nd', 'rd', 'th')]
+    # spelled letters ("I. N. G.") are heard as one word ("ing"), so a run of two or more single letters is joined
+    out, k = [], 0
+    while k < len(ws):
+        n = k
+        while n < len(ws) and len(ws[n]) == 1: n += 1
+        if n - k >= 2: out.append(''.join(ws[k:n])); k = n
+        else: out.append(ws[k]); k += 1
+    return out
 
 def wer(ref, hyp):
     d = list(range(len(hyp) + 1))

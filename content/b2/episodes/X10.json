@@ -1,0 +1,350 @@
+{
+ "id": "X10",
+ "week": 19,
+ "level": "B2",
+ "track": "toeic",
+ "title_th": "TOEIC Part 6 เชิงลึก: ช่องที่ต้องดูบริบททั้งเรื่อง และข้อเลือกประโยคใส่ช่อง",
+ "title_en": "TOEIC Part 6: context gaps and sentence insertion",
+ "goal_th": "รู้ว่าข้อ Part 6 หลายข้อตอบจากประโยคเดียวไม่ได้ เลือก tense จากวันที่ในเอกสาร เลือกคำเชื่อมจากประโยคก่อนหน้า และทำข้อเลือกประโยคด้วยการเช็กสี่ขั้น (back · link · ahead · logic) พร้อมตัดตัวหลอกสี่แบบ: ผิดเวลา ไม่มีคู่ให้ชี้ ขัดแย้ง และหัวข้อใหม่",
+ "scenes": [
+  {
+   "k": "title",
+   "big": "The sentence isn't enough",
+   "sub": "Part 6: read the text, not just the gap",
+   "say": [
+    "Week nineteen. Part six: four short texts, four gaps each, and one gap per text is a whole sentence.",
+    "In week eleven you read before and after the gap. Today: why one sentence can lie."
+   ],
+   "th": [
+    "สัปดาห์ที่สิบเก้า Part 6 มีข้อความสั้นสี่ชิ้น ชิ้นละสี่ช่อง และแต่ละชิ้นมีหนึ่งช่องที่เป็นทั้งประโยค",
+    "สัปดาห์ที่สิบเอ็ดเราอ่านก่อนและหลังช่อง วันนี้ดูว่าทำไมประโยคเดียวหลอกเราได้"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Four context gaps",
+   "rows": [
+    [
+     "tense",
+     "the date of the text vs the date of the event"
+    ],
+    [
+     "vocabulary",
+     "all four words fit the sentence; one fits the story"
+    ],
+    [
+     "linker",
+     "However, As a result, In addition: check the sentence before"
+    ],
+    [
+     "sentence",
+     "one per text: check the pointer words around it"
+    ]
+   ],
+   "say": [
+    "In part five, the words next to the blank decide. In part six, many gaps have two grammatical answers.",
+    "Tense needs the dates. Linkers need the sentence before. So skim the whole text first."
+   ],
+   "th": [
+    "ใน Part 5 คำข้างช่องเป็นตัวตัดสิน แต่ใน Part 6 หลายช่องมีคำตอบที่ถูกไวยากรณ์สองตัว",
+    "tense ต้องดูวันที่ คำเชื่อมต้องดูประโยคก่อนหน้า จึงต้องอ่านผ่านทั้งเรื่องก่อน"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Text: a memo",
+   "items": [
+    "**To:** All staff · **From:** Facilities · **Date:** 3 March",
+    "The fourth-floor kitchen ___(A)___ from 10 to 14 March.",
+    "A new sink and two dishwashers will be fitted. ___(B)___, the old fridge will be replaced with a larger one.",
+    "___(C)___ It is smaller, so please keep lunch breaks short.",
+    "We apologize for any inconvenience."
+   ],
+   "say": [
+    "The memo is dated the third of March. Circle that date, and the dates of the work.",
+    "Gap A is a verb, B a linker, C a whole sentence."
+   ],
+   "th": [
+    "บันทึกลงวันที่สามมีนาคม วงวันที่นี้และวันที่ของงานไว้",
+    "ช่อง A เป็นกริยา B เป็นคำเชื่อม C เป็นทั้งประโยค"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Gap A: tense from the dates",
+   "q": "(A) The fourth-floor kitchen ___ from 10 to 14 March.",
+   "o": [
+    "was closed",
+    "has been closed",
+    "will be closed",
+    "closed"
+   ],
+   "a": 2,
+   "why": "บันทึกลงวันที่ 3 มี.ค. แต่ช่วงปิดคือ 10–14 มี.ค. = อนาคต และประโยคถัดไปใช้ will be fitted → will be closed · was / has been closed ถูกไวยากรณ์แต่ผิดเส้นเวลา",
+   "say": [
+    "Alone, was closed and has been closed both look fine. That's the part five trap.",
+    "Dated the third, closed from the tenth, and the next line says will be fitted. So: will be closed."
+   ],
+   "th": [
+    "ถ้าดูประโยคเดียว was closed กับ has been closed ก็ดูถูก นั่นคือกับดักจาก Part 5",
+    "บันทึกลงวันที่สาม ปิดตั้งแต่วันที่สิบ และประโยคถัดไปบอก will be fitted จึงตอบ will be closed"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Gap B: the linker",
+   "q": "(B) ___, the old fridge will be replaced with a larger one.",
+   "o": [
+    "However",
+    "As a result",
+    "In addition",
+    "For example"
+   ],
+   "a": 2,
+   "why": "ประโยคก่อนหน้าบอกงานติดตั้งชุดหนึ่ง ประโยคนี้เพิ่มงานอีกอย่าง → In addition · However ต้องมีความขัดแย้ง · As a result ต้องเป็นผลของประโยคก่อน · For example ต้องเป็นตัวอย่างของสิ่งที่พูดไปแล้ว",
+   "say": [
+    "All four linkers are grammatical. A sink and dishwashers, then a fridge: contrast, result, or one more thing?",
+    "One more job. In addition."
+   ],
+   "th": [
+    "คำเชื่อมทั้งสี่ถูกไวยากรณ์ อ่างล้างจานกับเครื่องล้างจาน แล้วตามด้วยตู้เย็น เป็นการขัดแย้ง ผลลัพธ์ หรือเพิ่มอีกอย่าง",
+    "งานเพิ่มอีกอย่าง จึงตอบ in addition"
+   ]
+  },
+  {
+   "k": "formula",
+   "head": "Sentence insertion: four checks",
+   "rows": [
+    [
+     "back",
+     "a pointer (it, this, these, the change) needs a partner before the gap"
+    ],
+    [
+     "link",
+     "a linker at the start must match the sentence before"
+    ],
+    [
+     "ahead",
+     "the next sentence must still make sense"
+    ],
+    [
+     "logic",
+     "same time, same facts, same topic"
+    ]
+   ],
+   "say": [
+    "Sentence gaps: four checks. Back: does every pointer have a partner? Link: does the linker fit?",
+    "Ahead: does the next line still work? Logic: same time, facts and topic."
+   ],
+   "th": [
+    "ช่องประโยค เช็กสี่อย่าง back คำชี้มีคู่ไหม link คำเชื่อมเข้ากันไหม",
+    "ahead ประโยคถัดไปยังเข้ากันไหม logic เวลา ข้อเท็จจริง และหัวข้อตรงกันไหม"
+   ]
+  },
+  {
+   "k": "points",
+   "head": "Four insertion traps",
+   "items": [
+    "**Wrong time:** says it is done, but the event is still in the future",
+    "**No partner:** these, this option, the second one, but nothing came before",
+    "**Contradiction:** right topic, but the facts disagree with the text",
+    "**New topic:** polite and general, but the text never goes there"
+   ],
+   "say": [
+    "Four trap patterns: wrong time, a pointer with no partner, and a contradiction.",
+    "And a new topic: polite, general, and true of any email. Name it, cross it out."
+   ],
+   "th": [
+    "กับดักสี่แบบ ผิดเวลา คำชี้ที่ไม่มีคู่ และข้อความที่ขัดแย้ง",
+    "และหัวข้อใหม่ สุภาพ กว้าง ๆ ใส่อีเมลไหนก็ได้ ระบุชื่อกับดักแล้วขีดทิ้ง"
+   ]
+  },
+  {
+   "k": "exam",
+   "head": "Gap C: sentence insertion",
+   "q": "Choose the sentence that best fits gap C. The next sentence is: \"It is smaller, so please keep lunch breaks short.\"",
+   "o": [
+    "The work was finished ahead of schedule.",
+    "Meanwhile, the second-floor kitchen will stay open.",
+    "These rooms will also be repainted next month.",
+    "The fourth-floor kitchen will remain open as usual."
+   ],
+   "a": 1,
+   "why": "ประโยคถัดไปมี It is smaller → ต้องมีห้องครัวอีกห้องให้ชี้กลับ = second-floor kitchen · finished ผิดเวลา (งานยังไม่เริ่ม) · these rooms ไม่มีคู่ให้ชี้ · remain open ขัดกับข้อความว่าครัวปิด",
+   "say": [
+    "Was finished: wrong time. These rooms: no partner. Will remain open: a contradiction.",
+    "It is smaller needs a kitchen before it. Meanwhile, the second-floor kitchen will stay open."
+   ],
+   "th": [
+    "was finished ผิดเวลา these rooms ไม่มีคู่ will remain open ขัดแย้งกับบันทึก",
+    "it is smaller ต้องมีห้องครัวอยู่ก่อน จึงตอบ meanwhile, the second-floor kitchen will stay open"
+   ]
+  },
+  {
+   "k": "tip",
+   "text": "Part 6 routine, about **2 minutes per text**: skim the **whole text** first (20 seconds), circle **dates and pointer words**, answer the word gaps, then do the **sentence gap last** with the four checks: back · link · ahead · logic.",
+   "say": [
+    "Routine: skim the whole text in twenty seconds. Circle dates and pointers.",
+    "Do the word gaps, then the sentence gap last."
+   ],
+   "th": [
+    "ขั้นตอน อ่านผ่านทั้งเรื่องในยี่สิบวินาที วงวันที่และคำชี้",
+    "ทำช่องคำก่อน แล้วทำช่องประโยคเป็นข้อสุดท้าย"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "How many gaps in each Part 6 text are whole sentences?",
+   "o": [
+    "none",
+    "two",
+    "one",
+    "all four"
+   ],
+   "a": 2,
+   "why": "Part 6 มีสี่ข้อความ ข้อความละสี่ช่อง และมีช่องประโยคหนึ่งช่องต่อข้อความ"
+  },
+  {
+   "q": "An email dated 2 May says: \"The training session ___ on 20 May.\"",
+   "o": [
+    "will take place",
+    "took place",
+    "has taken place",
+    "was taking place"
+   ],
+   "a": 0,
+   "why": "อีเมลลงวันที่ 2 พ.ค. งานวันที่ 20 พ.ค. = อนาคต → will take place"
+  },
+  {
+   "q": "All four options are grammatical in the sentence. What decides the answer?",
+   "o": [
+    "the longest option",
+    "the first word of the text",
+    "the word right after the blank",
+    "the meaning of the text around it"
+   ],
+   "a": 3,
+   "why": "ถ้าถูกไวยากรณ์ทั้งสี่ตัว ต้องใช้ความหมายจากบริบทรอบ ๆ ช่อง"
+  },
+  {
+   "q": "\"We have received many complaints about the noise. ___, the work will now start at 9 a.m. instead of 7 a.m.\"",
+   "o": [
+    "In addition",
+    "As a result",
+    "For example",
+    "However"
+   ],
+   "a": 1,
+   "why": "มีคำร้องเรียน → ผลคือเปลี่ยนเวลาเริ่มงาน → As a result"
+  },
+  {
+   "q": "\"Please bring your ID card. ___ will be checked at the entrance.\"",
+   "o": [
+    "They",
+    "It",
+    "These",
+    "Those"
+   ],
+   "a": 1,
+   "why": "ID card เป็นเอกพจน์ → It"
+  },
+  {
+   "q": "The sentence after the gap begins \"This option…\". The missing sentence must:",
+   "o": [
+    "thank the reader for their time",
+    "be the shortest choice",
+    "contain a date",
+    "describe a possible choice"
+   ],
+   "a": 3,
+   "why": "This option ต้องชี้กลับไปหาตัวเลือกที่ถูกพูดถึงในประโยคก่อนหน้า (เช็ก back)"
+  },
+  {
+   "q": "A notice dated 1 June says the office move is planned for July. Which option is a wrong-time trap?",
+   "o": [
+    "The move was completed last week.",
+    "The move will take two days.",
+    "Staff will receive new desks.",
+    "Boxes will be delivered in late June."
+   ],
+   "a": 0,
+   "why": "ประกาศลงวันที่ 1 มิ.ย. การย้ายคือเดือน ก.ค. → ยังไม่เกิด การบอกว่าเสร็จแล้วจึงผิดเวลา"
+  },
+  {
+   "q": "An option says, \"The second one is cheaper.\" Where can it fit?",
+   "o": [
+    "at the very start of the text",
+    "after any polite sentence that thanks the reader",
+    "only after two items have been mentioned",
+    "after the signature"
+   ],
+   "a": 2,
+   "why": "the second one ต้องมีของสองอย่างถูกพูดถึงมาก่อน (เช็ก back)"
+  },
+  {
+   "q": "\"Our new branch opens on Friday. ___ celebrate, all drinks will be half price.\"",
+   "o": [
+    "For",
+    "Because",
+    "So that",
+    "To"
+   ],
+   "a": 3,
+   "why": "เพื่อฉลอง → To + V"
+  },
+  {
+   "q": "The text says delivery is free for orders over $50. An option says, \"All deliveries cost $5.\" This option is a:",
+   "o": [
+    "wrong-time trap",
+    "new-topic trap",
+    "contradiction trap",
+    "correct answer"
+   ],
+   "a": 2,
+   "why": "หัวข้อถูก (ค่าส่ง) แต่ข้อเท็จจริงขัดกับเอกสาร → contradiction"
+  },
+  {
+   "q": "In Part 6, when should you usually answer the sentence gap?",
+   "o": [
+    "before reading the text",
+    "after the other gaps in that text",
+    "first, to save time",
+    "only if you have extra time at the very end"
+   ],
+   "a": 1,
+   "why": "ทำช่องคำก่อน จะเข้าใจเรื่องมากขึ้น แล้วค่อยทำช่องประโยค"
+  },
+  {
+   "q": "About how long should you spend on each Part 6 text?",
+   "o": [
+    "2 minutes",
+    "30 seconds",
+    "5 minutes",
+    "10 minutes"
+   ],
+   "a": 0,
+   "why": "Part 6 ใช้ราว 8 นาที ÷ 4 ข้อความ = ข้อความละประมาณ 2 นาที"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ช่อง Part 6 ที่ต้องดูบริบท",
+   "items": [
+    "tense: เทียบวันที่ของเอกสารกับวันที่ของเหตุการณ์",
+    "คำศัพท์: ถูกไวยากรณ์ทุกตัว เลือกตัวที่เข้ากับเรื่อง",
+    "คำเชื่อม: However (ขัดแย้ง) · As a result (ผล) · In addition (เพิ่ม) · For example (ตัวอย่าง) · Meanwhile (ระหว่างนั้น)",
+    "คำชี้: it / they / this / these / the second one ต้องมีคู่ก่อนหน้า"
+   ]
+  },
+  {
+   "h": "ตัวหลอกในข้อเลือกประโยค",
+   "items": [
+    "ผิดเวลา: บอกว่าเสร็จแล้ว ทั้งที่ยังไม่เกิด",
+    "ไม่มีคู่: these / this option แต่ไม่มีอะไรให้ชี้",
+    "ขัดแย้ง: หัวข้อถูก แต่ข้อเท็จจริงไม่ตรง",
+    "หัวข้อใหม่: ประโยคสุภาพกว้าง ๆ ที่ไม่เกี่ยวกับเรื่อง"
+   ]
+  }
+ ]
+}
