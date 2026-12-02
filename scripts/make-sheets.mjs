@@ -91,7 +91,7 @@ function episodePage(e) {
   const body = e.scenes.filter((s) => s.k !== 'title').map(sceneHtml).join('');
   const notes = (e.notes ?? []).map((n) => `<section><h2>${esc(n.h)}</h2><ul>${n.items.map((t) => `<li>${rich(t)}</li>`).join('')}</ul></section>`).join('');
   return `<div class="page" style="--c:${c}">
-<header><div><div class="k">EARLY BIRD · A2→B2 · ${tname} · ระดับ ${e.level}</div><h1>${esc(e.title_th)}</h1><div class="en">${esc(e.title_en)}</div></div><div class="wk">สัปดาห์<b>${e.week}</b></div></header>
+<header><div><div class="k">EARLY BIRD · A2→C1 · ${tname} · ระดับ ${e.level}</div><h1>${esc(e.title_th)}</h1><div class="en">${esc(e.title_en)}</div></div><div class="wk">สัปดาห์<b>${e.week}</b></div></header>
 <p class="goal"><b>เป้าหมาย:</b> ${esc(e.goal_th)}</p>
 <div class="cols">${body}${notes}</div>
 ${quizHtml(e.quiz)}
@@ -118,7 +118,7 @@ ${s.passage ? `<div class="passage">${s.passage.split('\n').map((p) => `<p>${ric
 ${s.qs.length ? `<ol>${s.qs.map((q) => `<li>${rich(q.q.replace(/___/g, '______'))} <span class="muted">${q.o.map((o, k) => `${L[k]}. ${esc(o)}`).join(' / ')}</span><br><b>ตอบ ${L[q.a]}</b> <span class="muted">${esc(q.why)}</span></li>`).join('')}</ol>` : ''}
 ${s.task ? `<p><b>โจทย์:</b></p>${promptHtml(s.task.prompt)}<div class="model"><b>คำตอบตัวอย่าง</b>${s.task.model.split('\n').map((p) => `<p>${esc(p)}</p>`).join('')}</div><p><b>เช็กลิสต์:</b></p><ul>${s.task.check_th.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</section>`).join('');
   return `<div class="page" style="--c:#1c1a20">
-<header><div><div class="k">EARLY BIRD · A2→B2 · ข้อสอบจำลอง · ชีทเฉลย</div><h1>${esc(m.title_th)}</h1><div class="en">${all.length} ข้อ · เวลาแนะนำ ${m.minutes} นาที</div></div><div class="wk">สัปดาห์<b>${m.week}</b></div></header>
+<header><div><div class="k">EARLY BIRD · A2→C1 · ข้อสอบจำลอง · ชีทเฉลย</div><h1>${esc(m.title_th)}</h1><div class="en">${all.length} ข้อ · เวลาแนะนำ ${m.minutes} นาที</div></div><div class="wk">สัปดาห์<b>${m.week}</b></div></header>
 ${secs}<footer>Early Bird · ข้อสอบจำลองแต่งขึ้นเองเพื่อฝึก ไม่ใช่ข้อสอบจริงของ ETS หรือ IELTS</footer></div>`;
 }
 

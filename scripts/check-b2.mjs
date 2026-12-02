@@ -40,7 +40,7 @@ const add = (w, n) => { chars[w] = (chars[w] ?? 0) + n; };
 for (const { f, j } of eps) {
   if (`${j.id}.json` !== f) err(f, 'id must match the file name');
   if (!TRACKS.includes(j.track)) err(f, `unknown track ${j.track}`);
-  if (!['A2', 'B1', 'B2'].includes(j.level)) err(f, `unknown level ${j.level}`);
+  if (!['A2', 'B1', 'B2', 'C1'].includes(j.level)) err(f, `unknown level ${j.level}`);
   for (const k of ['title_th', 'title_en', 'goal_th']) if (!j[k]) err(f, `missing ${k}`);
   if (!(j.week >= 1 && j.week <= 52)) err(f, `week ${j.week} out of 1-52`); weeks.set(j.week, j.id);
   j.scenes.forEach((s, i) => {

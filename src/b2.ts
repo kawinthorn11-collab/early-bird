@@ -14,7 +14,7 @@ export const TRACKS: Record<Track, { th: string; en: string }> = {
   sound: { th: 'ออกเสียงแบบอเมริกัน', en: 'American Pronunciation' },
   slang: { th: 'ภาษาวัยรุ่นอเมริกัน', en: 'Casual American English' },
 };
-export type Level = 'A2' | 'B1' | 'B2';
+export type Level = 'A2' | 'B1' | 'B2' | 'C1';
 
 /** One question with its answer key. `a` is the index of the right option. */
 export type Q = { q: string; o: string[]; a: number; why: string };
