@@ -3,10 +3,13 @@
 import json, re, sys
 import mlx_whisper
 
+# Whisper writes numbers as digits and scripts spell them out; both are dropped so only real voice errors count.
+NUM = set('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand and first second third'.split())
+
 def words(t):
     t = t.lower().replace('**', '')
     t = re.sub(r"[^a-z0-9' ]+", ' ', t)
-    return t.split()
+    return [w for w in t.split() if not w[0].isdigit() and w not in NUM and w not in ('st', 'nd', 'rd', 'th')]
 
 def wer(ref, hyp):
     d = list(range(len(hyp) + 1))
@@ -20,7 +23,6 @@ jobs = json.load(sys.stdin)
 bad = 0
 for j in jobs:
     hyp = mlx_whisper.transcribe(j['file'], path_or_hf_repo='mlx-community/whisper-large-v3-turbo', language='en')['text']
-    # digits vs spelled numbers and hyphens make small differences that are not voice errors
     score = wer(words(j['text']), words(hyp))
     if score > 0.2:
         bad += 1
