@@ -45,8 +45,9 @@ export function launch(to: string, e: Tap, { color = 'var(--pink)', label = '', 
 
 /** Render **bold** and __blank__ markers in content strings. */
 export function rich(text: string): ReactNode {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-    part.startsWith('**') ? <b key={i} className="hl">{part.slice(2, -2)}</b> : <Fragment key={i}>{part}</Fragment>);
+  return text.split(/(\*\*[^*]+\*\*|~~[^~]+~~)/g).map((part, i) =>
+    part.startsWith('**') ? <b key={i} className="hl">{part.slice(2, -2)}</b>
+      : part.startsWith('~~') ? <s key={i}>{part.slice(2, -2)}</s> : <Fragment key={i}>{part}</Fragment>);
 }
 
 /** A clickable card bursts paper on tap unless `onClick` takes over the effect itself (it receives the event). */

@@ -22,7 +22,7 @@ const mocks = await load('mocks');
 
 const TRACK = { sound: ['ออกเสียงแบบอเมริกัน', '#7a3fd0'], slang: ['ภาษาวัยรุ่นอเมริกัน', '#e0337f'], grammar: ['แกรมมาร์', '#2747d6'], talk: ['พูดคุย', '#e0337f'], toeic: ['TOEIC', '#d07c00'], ielts: ['IELTS', '#d8372b'], vocab: ['คำศัพท์', '#00915a'] };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const rich = (s) => esc(s).replace(/\*\*([^*]+)\*\*/g, '<b class="hl">$1</b>');
+const rich = (s) => esc(s).replace(/\*\*([^*]+)\*\*/g, '<b class="hl">$1</b>').replace(/~~([^~]+)~~/g, '<s>$1</s>');
 const font = (fam, file, w) => `@font-face{font-family:${fam};font-weight:${w};src:url("file://${ROOT}/node_modules/@fontsource/${fam.toLowerCase()}/files/${file}") format("woff2");}`;
 const FONTS = [
   ...['400', '600', '700'].flatMap((w) => [font('Sarabun', `sarabun-thai-${w}-normal.woff2`, w), font('Sarabun', `sarabun-latin-${w}-normal.woff2`, w)]),

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { episodeById, stepsOf, exampleVoice, asMCQ, TRACKS, type Episode, type Scene, type Step } from './b2';
 import { speak, stopAll, sfx, asset, type Voice } from './audio';
 import { Quiz } from './Quiz';
@@ -39,9 +39,10 @@ function Caption({ step, dur, paused }: { step: Step; dur: number; paused: boole
   );
 }
 
-function SceneView({ s, reveal, step }: { s: Scene; reveal: number; step?: Step }) {
+type Ask = { pick: number | null; onPick?: (i: number) => void };
+function SceneView({ s, reveal, step, ask }: { s: Scene; reveal: number; step?: Step; ask?: Ask }) {
   const st = (i: number) => ({ '--i': i } as CSSProperties);
-  const on = (i: number) => (i < reveal ? 'on' : '');
+  const on = (i: number) => (i < reveal ? `on${i === reveal - 1 ? ' now' : ''}` : '');
   let body: ReactNode = null;
   switch (s.k) {
     case 'title':
@@ -101,7 +102,10 @@ function SceneView({ s, reveal, step }: { s: Scene; reveal: number; step?: Step 
     }
     case 'exam':
       body = <div className="sv-exam"><p lang="en">{rich(s.q.replace(/___/g, '_____'))}</p>
-        <ol>{s.o.map((o, i) => <li key={i} className={reveal ? (i === s.a ? 'right' : 'dim') : ''} style={st(i)} lang="en">{o}</li>)}</ol>
+        <ol>{s.o.map((o, i) => <li key={i} className={reveal ? (i === s.a ? 'right' : i === ask?.pick ? 'miss' : 'dim') : i === ask?.pick ? 'picked' : ''} style={st(i)} lang="en">
+          {ask?.onPick ? <button className="exam-opt" onClick={() => ask.onPick!(i)}>{o}</button> : o}</li>)}</ol>
+        {ask?.onPick && <p className="exam-ask">ตาคุณแล้ว · แตะคำตอบ</p>}
+        {reveal > 0 && ask?.pick != null && <b className={`exam-verdict ${ask.pick === s.a ? 'ok' : 'no'}`}>{ask.pick === s.a ? 'ถูกต้อง!' : 'เกือบแล้ว'}</b>}
         {reveal > 0 && <small className="why">{s.why}</small>}</div>; break;
     case 'tip':
       body = <div className="sv-tip"><span aria-hidden="true">!</span><p>{rich(s.text)}</p></div>; break;
@@ -122,6 +126,11 @@ export function EpisodePlayer({ ep, onEnd }: { ep: Episode; onEnd?: () => void }
   const [cc, setCc] = useState(true);
   const [focus, setFocus] = useState(false);
   const [dur, setDur] = useState(4);
+  // in-clip exam: the clip stops before the answer so the learner commits to one first (retrieval beats re-reading)
+  const [picks, setPicks] = useState<Record<number, number>>({});
+  const [asking, setAsking] = useState(false);
+  const answer = useRef<(i: number) => void>(() => {});
+  const picked = useRef<Record<number, number>>({});
   const run = useRef(0);
   const stage = useRef<HTMLDivElement>(null);
   useEffect(() => () => { run.current++; stopAll(); }, []);
@@ -133,6 +142,15 @@ export function EpisodePlayer({ ep, onEnd }: { ep: Episode; onEnd?: () => void }
       if (run.current !== id) return;
       const { steps: st, rate: r } = live.current;
       const s = st[i];
+      const sc = ep.scenes[s.scene];
+      // ask as soon as the question shows, before Liam's explanation narrows the options
+      if (sc.k === 'exam' && st[i - 1]?.scene !== s.scene && picked.current[s.scene] == null) {
+        setK(i); setAsking(true);
+        const pick = await new Promise<number>((ok) => { answer.current = ok; });
+        if (run.current !== id) return;
+        picked.current[s.scene] = pick; setAsking(false); setPicks({ ...picked.current }); sfx('tap');
+      }
+      if (sc.k === 'exam' && s.reveal === 1 && picked.current[s.scene] != null) sfx(picked.current[s.scene] === sc.a ? 'ok' : 'no');
       setK(i); setDur(Math.max(1.5, s.t.length / (s.lang === 'th' ? 13 : 14) / r));
       await speak(s.t, s.v, { lang: s.lang, rate: r, alt: s.alt, onStart: (d) => run.current === id && isFinite(d) && setDur(d) });
       if (run.current !== id) return;
@@ -141,13 +159,23 @@ export function EpisodePlayer({ ep, onEnd }: { ep: Episode; onEnd?: () => void }
     if (run.current !== id) return;
     setPlaying(false); setK(steps.length - 1); sfx('win'); onEnd?.();
   }
-  const pause = () => { run.current++; stopAll(); setPlaying(false); };
+  const pause = () => { run.current++; stopAll(); setPlaying(false); setAsking(false); };
   const jumpScene = (scene: number) => { const i = steps.findIndex((s) => s.scene === scene); if (i >= 0) { pause(); setK(i); setStarted(true); playFrom(i); } };
   const step = steps[k];
   const scene = ep.scenes[step.scene];
   const pics = useMemo(() => picsOf(ep.id), [ep.id]);
   const pic = pics.length ? pics[step.scene % pics.length] : undefined;
   const chapters = ep.scenes.map((s, i) => ({ i, name: s.head ?? (s.k === 'title' ? 'เริ่ม' : `ฉาก ${i + 1}`), at: steps.findIndex((x) => x.scene === i) / steps.length }));
+
+  // keep the scene and Marco above the caption, and shrink a scene that is taller than the room left
+  useLayoutEffect(() => {
+    const st = stage.current; const sv = st?.querySelector<HTMLElement>('.ep-scene .sv');
+    if (!st || !sv) return;
+    st.style.setProperty('--cap', `${st.querySelector<HTMLElement>('.ep-cap')?.offsetHeight ?? 0}px`);
+    sv.style.zoom = '1';
+    const fit = sv.clientHeight / sv.scrollHeight;
+    if (fit < 1) sv.style.zoom = String(Math.max(0.55, fit - 0.02));
+  }, [k, cc, started, asking, step.scene]);
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -166,11 +194,12 @@ export function EpisodePlayer({ ep, onEnd }: { ep: Episode; onEnd?: () => void }
         <div className="ep-badge">{TRACKS[ep.track].en} · {ep.level} · Week {ep.week}</div>
         <div className={`ep-scene ${pic ? 'has-pic' : ''} ${scene.k === 'title' ? 'is-title' : ''}`} key={`s${step.scene}`} style={{ '--tilt': `${TILT[step.scene % TILT.length]}deg` } as CSSProperties}>
           {pic && <figure className="ep-photo"><span className="tape t1" /><span className="tape t2" /><img src={asset(pic.file)} alt="" loading="lazy" /></figure>}
-          <SceneView s={scene} reveal={started ? step.reveal : 0} step={step} /></div>
+          <SceneView s={scene} reveal={started ? step.reveal : 0} step={step}
+            ask={scene.k === 'exam' ? { pick: picks[step.scene] ?? null, onPick: asking ? (i) => answer.current(i) : undefined } : undefined} /></div>
         <div className={`ep-host ${playing && step.v === 'liam' ? 'talk' : ''}`} key={`h${k}`}>
           <img src={marco(!started ? 'calm' : scene.k === 'exam' ? 'think' : scene.k === 'tip' || scene.k === 'fix' || scene.k === 'title' ? 'wow' : 'talk')} alt="Marco" width={110} />
         </div>
-        {cc && started && <Caption key={`c${k}`} step={step} dur={dur} paused={!playing} />}
+        {cc && started && !asking && <Caption key={`c${k}`} step={step} dur={dur} paused={!playing} />}
         {!playing && <button className="ep-big" onClick={() => playFrom(started && k < steps.length - 1 ? k : 0)} aria-label={started ? 'เล่นต่อ' : 'เล่น'}>
           <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor" /></svg>
           <span>{!started ? 'เล่นตอนนี้' : k >= steps.length - 1 ? 'ดูอีกรอบ' : 'เล่นต่อ'}</span></button>}

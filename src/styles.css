@@ -1367,3 +1367,23 @@ a.button { text-decoration: none; }
 /* the bulbs hang about 17px and Thai upper marks reach above the line, so phones need more room under the header */
 @media (max-width: 480px) { :root[data-season="christmas"] main.wrap { padding-top: 28px; } }
 @media (prefers-reduced-motion: reduce) { .snow { display: none; } .xmas-hint { animation: none; } }
+
+/* stage keeps clear of the caption; --cap is measured each line in EpisodePlayer */
+.ep-stage .ep-scene { bottom: max(84px, calc(var(--cap, 0px) + 12px)); transition: bottom .3s var(--ease); }
+.ep-stage .ep-host { bottom: calc(var(--cap, 64px) + 6px); transition: bottom .3s var(--ease); z-index: 3; }
+.ep-host.talk img { animation: talk .38s var(--ease-io) infinite alternate; }
+/* spotlight the line being spoken; earlier ones step back */
+.sv-points li.on:not(.now), .frow.on:not(.now), .sv-fix li.on:not(.now) { opacity: .55; }
+.sv-points li.now, .sv-fix li.now { scale: 1.03; background: #fff6c9; }
+.frow.now .flabel { color: var(--tk); font-weight: 800; }
+/* in-clip exam: tap to answer */
+.sv-exam li .exam-opt { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 4px 10px; border: 2.5px solid var(--ink-on); border-radius: 10px; background: #fff; cursor: pointer; font-weight: 600; animation: pulse-ring 1.6s ease-in-out infinite; }
+.sv-exam li .exam-opt:hover, .sv-exam li .exam-opt:focus-visible { background: #fff6c9; outline: 3px solid var(--tk); }
+.sv-exam li.miss { color: #b3261e; text-decoration: line-through; opacity: .8; }
+.exam-ask { margin: 8px 0 0 !important; font: 700 clamp(14px, 2.3cqi, 18px)/1.3 var(--font-head) !important; color: var(--tk); animation: rise .4s var(--ease) both; }
+.exam-verdict { display: inline-block; margin-top: 6px; padding: 2px 12px; border-radius: 999px; color: #fff; font-family: var(--font-head); animation: stamp .5s var(--ease) both; }
+.exam-verdict.ok { background: #0a6b42; } .exam-verdict.no { background: #b3261e; }
+@keyframes pulse-ring { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--tk) 35%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .sv-exam li .exam-opt, .ep-host.talk img { animation: none; } }
+.sv-exam li.picked { font-weight: 700; color: var(--tk); } .sv-exam li.picked::marker { content: "➜ "; }
+@media (max-width: 560px) { .ep-stage { height: clamp(520px, 76svh, 660px); } .ep-photo { width: 40%; } }
