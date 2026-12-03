@@ -8,7 +8,7 @@ import { picsOf, marco } from './pics';
 import { asset } from './audio';
 import { addDays, thaiDate, todayISO } from './dates';
 import { go } from './ui';
-import { FREE_DAYS, useSignedIn } from './membership';
+import { FREE_DAYS, useAccountEmail, useSignedIn } from './membership';
 import { WelcomePage } from './Account';
 import { KINDS, clipDone, clipsForDay } from './clips';
 import { PetCard } from './Pet';
@@ -22,6 +22,7 @@ export function TodayPage() {
   const t = todayOf(p);
   const { current } = useMemo(() => streaks(studyDays(p)), [p.days]);
   const signed = useSignedIn();
+  const email = useAccountEmail();
   useEffect(() => { if (signed && !s.welcomed) setSettings({ welcomed: true }); }, [signed]);
   if (!s.welcomed && signed === false && t.doneCount === 0) return <WelcomePage />;
   const needSignIn = t.now.day > FREE_DAYS && signed !== true;
@@ -32,6 +33,7 @@ export function TodayPage() {
   return (
     <div className="sb">
       <p className="sb-hello">{s.name ? `สวัสดี ${s.name}` : 'สวัสดี'} <span>· {thaiDate(todayISO())}</span></p>
+      {email && <button className="sb-cloud" onClick={() => go('/account')} title="ความคืบหน้าซิงก์กับบัญชีนี้ทุกเครื่อง">☁️ ซิงก์กับ {email}</button>}
 
       {!p.placement?.length && <button className="sb-test" onClick={() => go('/placement')}><span aria-hidden="true">🏅</span><span><b>ยังไม่ได้วัดระดับภาษา</b><small>ทำแบบทดสอบ 40 ข้อ รู้เลยว่าตอนนี้อยู่ระดับไหน</small></span><span aria-hidden="true">→</span></button>}
       <div className="sb-grid">

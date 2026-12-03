@@ -1,6 +1,6 @@
-// Offline support: the page shell is network-first so a new deploy shows up on the next visit;
+// Offline support: the page shell is network-first and skips the HTTP cache, so a new deploy shows up on the very next visit;
 // built assets, voice files and fonts are cache-first because their names never change.
-const CACHE = 'early-bird-v1';
+const CACHE = 'early-bird-v2';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './manifest.webmanifest', './audio/manifest.json'])).then(() => self.skipWaiting()));
@@ -16,7 +16,8 @@ self.addEventListener('fetch', (e) => {
 });
 async function networkFirst(req) {
   const c = await caches.open(CACHE);
-  try { const r = await fetch(req); if (r.ok) c.put(req, r.clone()); return r; }
+  // GitHub Pages lets browsers keep the page for 10 minutes; no-cache asks the server every time so old code never lingers
+  try { const r = await fetch(req, { cache: 'no-cache' }); if (r.ok) c.put(req, r.clone()); return r; }
   catch { return (await c.match(req)) || (await c.match('./')) || Response.error(); }
 }
 async function cacheFirst(req) {

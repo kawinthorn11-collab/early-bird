@@ -1910,3 +1910,4 @@ div.plan-row { grid-template-columns: 34px 1fr; }
 .fr-x { padding: 4px 8px; color: var(--muted); }
 @media (min-width: 1024px) { .fr-layout { grid-template-columns: 360px 1fr; align-items: start; } }
 @media (max-width: 480px) { .fr-board li { grid-template-columns: 1.8em auto 1fr auto; } .fr-nums { grid-column: 3; flex-direction: row; } .fr-x { grid-row: 1; grid-column: 4; } }
+.sb-cloud { display: inline-flex; margin: -6px 0 14px; padding: 2px 12px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--muted); font: 600 13px var(--font-body); box-shadow: none; }

@@ -77,7 +77,8 @@ function useAccountSync(ready: boolean, p: Progress, s: Settings, setP: (p: Prog
     const { p: lp, s: ls } = latest.current;
     let merged: { p: Progress; s: Settings } | null = null;
     running.current = import('./sync')
-      .then(({ syncNow }) => syncNow({ p: lp, s: ls, sAt: Number(localStorage.getItem(S_AT) ?? 0) }))
+      .then(({ syncNow }) => syncNow({ p: lp, s: ls, sAt: Number(localStorage.getItem(S_AT) ?? 0) },
+        () => confirm('เครื่องนี้มีความคืบหน้าที่เรียนไว้ตอนล็อกอินอีกบัญชี\nรวมเข้ากับบัญชีที่เพิ่งล็อกอินไหม?\n\nตกลง = รวม · ยกเลิก = ใช้ข้อมูลของบัญชีนี้อย่างเดียว')))
       .then((r) => {
         if (!r) return;
         merged = r;

@@ -101,6 +101,14 @@ export function useSignedIn(): boolean | null {
   return state;
 }
 
+/** The signed-in email, so the learner can see which account a device syncs with. */
+export function useAccountEmail(): string | null {
+  const signed = useSignedIn();
+  const [email, setEmail] = useState<string | null>(null);
+  useEffect(() => (signed ? watchUser((u) => setEmail(u?.email ?? null)) : (setEmail(null), undefined)), [signed]);
+  return email;
+}
+
 /** Every member record, for the admin page. Firestore rules refuse this unless the signed-in email is on the admin list. */
 export async function loadMembers(): Promise<MemberRow[] | 'signedout' | 'denied'> {
   if (!accountReady) return 'signedout';
