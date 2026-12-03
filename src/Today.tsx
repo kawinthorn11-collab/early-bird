@@ -10,6 +10,7 @@ import { addDays, thaiDate, todayISO } from './dates';
 import { go } from './ui';
 import { FREE_DAYS, useSignedIn } from './membership';
 import { WelcomePage } from './Account';
+import { KINDS, clipDone, clipsForDay } from './clips';
 
 const picOf = (st: Stop) => { const f = picsOf(st.id)[0]?.file; return f ? asset(f) : null; };
 const toneOf = (st: Stop) => (st.kind === 'mock' ? 'mock' : episodeById(st.id)?.track ?? 'grammar');
@@ -55,6 +56,8 @@ export function TodayPage() {
       </div>
 
 
+      <DayPlan day={t.now.day} lessonDone={t.doneToday} />
+
       <section className="sb-progress" aria-label={`เรียนแล้ว ${pct} เปอร์เซ็นต์`}>
         <p className="sb-label">ทางที่เดินมา <span>{t.doneCount} / {PATH.length} วัน</span></p>
         <div className="sb-bar"><i style={{ width: `${Math.max(2, pct)}%` }} /></div>
@@ -90,12 +93,39 @@ export function TodayPage() {
   );
 }
 
+/** Today's list: the path lesson plus one shadowing clip, one teaching clip and one song. */
+function DayPlan({ day, lessonDone }: { day: number; lessonDone: boolean }) {
+  const { p } = useStore();
+  const today = todayISO();
+  const clips = clipsForDay(day);
+  if (!clips.length) return null;
+  const done = [lessonDone, ...clips.map((c) => clipDone(p, c.id, today))];
+  return (
+    <section className="sb-plan" aria-labelledby="plan-h">
+      <h2 id="plan-h">แผนวันนี้ <span>{done.filter(Boolean).length}/{done.length}</span></h2>
+      <ol>
+        <li className={lessonDone ? 'done' : ''}><div className="plan-row"><span className="plan-tick" aria-hidden="true">{lessonDone ? '✓' : '1'}</span><span><b>บทเรียนหลัก</b><small>ตามเส้นทาง วันที่ {day}</small></span></div></li>
+        {clips.map((c, i) => (
+          <li key={c.id} className={done[i + 1] ? 'done' : ''}>
+            <button className="plan-row" onClick={() => go(`/clip/${c.id}`)}>
+              <span className="plan-tick" aria-hidden="true">{done[i + 1] ? '✓' : i + 2}</span>
+              <img src={`https://i.ytimg.com/vi/${c.id}/mqdefault.jpg`} alt="" loading="lazy" width={96} height={54} />
+              <span><b>{KINDS[c.kind].icon} {c.title_th}</b><small>{KINDS[c.kind].th} · {c.minutes} นาที · {c.level}</small></span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <button className="link" onClick={() => go('/clips')}>ดูคลิปทั้งหมด →</button>
+    </section>
+  );
+}
+
 const WEEKDAYS = ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'];
 const TOOLS = [
+  { to: '/clips', icon: '🎬', label: 'คลิปฝึก YouTube' },
   { to: '/run', icon: '⏱️', label: 'ฝึกเร็ว 2 นาที' },
   { to: '/speak', icon: '🎤', label: 'ฝึกพูด' },
   { to: '/portfolio', icon: '📄', label: 'แฟ้มผลงาน' },
-  { to: '/path', icon: '🗺️', label: 'เส้นทางทั้งหมด' },
 ];
 
 /** The wide-screen side column: this week at a glance, what comes next, and the tools that would otherwise hide under "more". */
@@ -133,7 +163,7 @@ export function PathPage() {
   return (
     <div className="trail">
       <h1 className="sb-page-h">เส้นทางของฉัน</h1>
-      <p className="sb-page-sub">เดินทีละวัน วันละ 1 บท · บทที่ผ่านแล้วกลับมาดูซ้ำได้</p>
+      <p className="sb-page-sub">เดินทีละวัน วันละ 1 บท · บทที่ผ่านแล้วกลับมาดูซ้ำได้ · <button className="link" onClick={() => go('/clips')}>🎬 คลิปฝึกจาก YouTube</button></p>
       <ol className="trail-list">
         {list.map((st, i) => {
           const isNow = st.id === t.now.id && !t.doneToday;
@@ -163,6 +193,7 @@ export function PathPage() {
 
 const MORE: { to: string; icon: string; label: string; note: string }[] = [
   { to: '/account', icon: '👤', label: 'บัญชีและข้อมูลส่วนตัว', note: 'เข้าสู่ระบบ ส่งออกไฟล์สำรอง' },
+  { to: '/clips', icon: '🎬', label: 'คลิปฝึกจาก YouTube', note: 'shadowing คลิปสอน เพลงคริสต์มาส' },
   { to: '/portfolio', icon: '📄', label: 'แฟ้มผลงานยื่นทุน', note: 'วันที่เรียน คะแนน พิมพ์เป็น PDF' },
   { to: '/run', icon: '⏱️', label: 'ฝึกเร็ว 2 นาที', note: 'โจทย์ไว ๆ กับพูด 1 ประโยค' },
   { to: '/speak', icon: '🎤', label: 'ฝึกพูด', note: 'ซ้อมสำหรับคลาส EN101 · ENL111' },

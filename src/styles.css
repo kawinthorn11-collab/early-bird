@@ -1662,7 +1662,7 @@ button, .button { min-height: 48px; }
 /* Home: one column on phones (hero, stickers, trail, tomorrow); two columns with a side summary on wide screens. */
 .sb-grid { display: flex; flex-direction: column; }
 .sb-col { display: contents; }
-.sb-grid .sb-stickers { order: 1; } .sb-grid .sb-progress { order: 2; } .sb-grid .sb-postcard { order: 3; } .sb-grid .sb-hint { order: 4; }
+.sb-grid .sb-stickers { order: 1; } .sb-grid .sb-plan { order: 2; } .sb-grid .sb-progress { order: 3; } .sb-grid .sb-postcard { order: 4; } .sb-grid .sb-hint { order: 5; }
 .sb-side { display: none; }
 .side-card { padding: 16px 18px 18px; background: var(--surface); box-shadow: var(--shadow-soft); }
 .side-card h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 0 12px; font: 700 20px/1.3 var(--font-display); }
@@ -1707,3 +1707,62 @@ button, .button { min-height: 48px; }
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .side-card { animation: sb-drop .7s cubic-bezier(.2, .9, .25, 1.15) .15s both; }
 }
+
+/* Today's plan: the path lesson plus one clip of each kind. */
+.sb-plan { margin: 26px 0 0; padding: 16px 16px 12px; background: var(--surface); box-shadow: var(--shadow-soft); transform: rotate(-.4deg); }
+.sb-plan h2 { display: flex; justify-content: space-between; margin: 0 0 10px; font: 700 22px/1.3 var(--font-display); }
+.sb-plan h2 span { padding: 0 12px; border-radius: 999px; background: var(--sage); color: var(--sage-ink); font-size: 18px; }
+.sb-plan ol { display: grid; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.plan-row { display: grid; grid-template-columns: 34px auto 1fr; align-items: center; gap: 10px; width: 100%; padding: 8px; border: 2px dashed var(--line-strong); border-radius: 12px; background: none; text-align: left; box-shadow: none; }
+div.plan-row { grid-template-columns: 34px 1fr; }
+.sb-plan li.done .plan-row { border-style: solid; border-color: var(--green); background: color-mix(in srgb, var(--green) 10%, var(--surface)); }
+.sb-plan img { width: 96px; height: 54px; object-fit: cover; border-radius: 6px; }
+.sb-plan b { display: block; font: 600 16px/1.35 var(--font-body); }
+.sb-plan small { color: var(--muted); font-size: 14px; }
+.plan-tick { display: grid; place-items: center; width: 30px; height: 30px; border: 2.5px solid var(--ink); border-radius: 50%; font: 700 16px var(--font-display); }
+.done .plan-tick { border-color: var(--green); background: var(--green); color: var(--on-accent); }
+
+/* Clip page and library */
+.clip-chip { display: inline-flex; gap: 6px; margin: 10px 0 4px; padding: 3px 12px; border-radius: 999px; background: var(--butter); font: 700 15px/1.5 var(--font-display); }
+.clip-h { margin: 0; font: 700 clamp(26px, 5vw, 38px)/1.25 var(--font-display); }
+.clip-src { margin: 4px 0 14px; color: var(--muted); font-size: 14px; }
+.clip-layout { display: grid; gap: 22px; }
+.clip-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 6px solid #fff; background: #000; box-shadow: var(--shadow-soft); }
+.clip-frame > div, .clip-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+.clip-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; }
+.clip-ctrl > button { min-height: 44px; }
+.clip-rate { display: inline-flex; gap: 4px; }
+.clip-rate button.on { background: var(--ink); color: var(--surface); }
+.clip-shadow { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.clip-wait { min-height: 44px; margin: 10px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--sunk); font: 600 16px/1.5 var(--font-body); }
+.clip-wait.on { background: var(--butter); font: 700 19px/1.5 var(--font-display); animation: sb-pop .4s both; }
+.clip-about { margin: 14px 0 6px; }
+.clip-tips { margin: 6px 0 12px; padding-left: 20px; }
+.clip-tips li { margin: 4px 0; }
+.clip-done { width: 100%; min-height: 56px; justify-content: center; border-radius: 999px; background: var(--green); color: var(--on-accent); font: 700 19px var(--font-display); box-shadow: 3px 3px 0 var(--ink); }
+.clip-done.is-done { background: var(--sage); color: var(--sage-ink); box-shadow: none; }
+.clip-notes h2 { margin: 18px 0 8px; font: 700 21px/1.3 var(--font-display); }
+.clip-notes h2:first-child { margin-top: 0; }
+.clip-secs, .clip-phrases { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.clip-secs li, .clip-phrases li { padding: 10px 12px; border-radius: 10px; background: var(--surface); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+.clip-secs li.now { outline: 3px solid var(--xred); }
+.clip-secs button, .clip-phrases button { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; width: 100%; padding: 0; border: 0; background: none; box-shadow: none; text-align: left; }
+.clip-secs p, .clip-phrases p { margin: 4px 0 0; font-size: 15px; line-height: 1.55; }
+.clip-at { padding: 0 8px; border-radius: 6px; background: var(--sky); color: var(--sky-ink); font: 700 13px/1.6 ui-monospace, Menlo, monospace; }
+.clip-phrases b { font: 600 17px/1.4 var(--font-body); }
+.clip-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.clip-tabs button.on { background: var(--ink); color: var(--surface); }
+.clip-tabs small { opacity: .7; }
+.clip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.clip-card { position: relative; display: grid; gap: 8px; width: 100%; padding: 8px 8px 12px; border: 0; background: var(--surface); text-align: left; box-shadow: var(--shadow-soft); }
+.clip-grid li:nth-child(odd) .clip-card { transform: rotate(-.8deg); } .clip-grid li:nth-child(even) .clip-card { transform: rotate(.7deg); }
+.clip-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.clip-card-text { display: grid; gap: 2px; padding: 0 4px; }
+.clip-card-text small { color: var(--muted); font-size: 13px; }
+.clip-card-text b { font: 700 17px/1.35 var(--font-display); }
+.clip-card-done { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700; }
+@media (min-width: 1024px) {
+  .clip-layout { grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr); align-items: start; }
+  .clip-notes { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; padding-right: 4px; }
+}
+@media (max-width: 480px) { .sb-plan img { width: 64px; height: 36px; } .plan-row { gap: 8px; } }

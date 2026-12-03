@@ -13,6 +13,8 @@ const AccountPage = lazy(() => import('./Account').then((m) => ({ default: m.Acc
 const NotionDonePage = lazy(() => import('./Account').then((m) => ({ default: m.NotionDonePage })));
 const AdminPage = lazy(() => import('./Account').then((m) => ({ default: m.AdminPage })));
 const PrivacyPage = lazy(() => import('./Account').then((m) => ({ default: m.PrivacyPage })));
+const ClipPage = lazy(() => import('./Clip').then((m) => ({ default: m.ClipPage })));
+const ClipsPage = lazy(() => import('./Clip').then((m) => ({ default: m.ClipsPage })));
 const EpisodePage = lazy(() => import('./Episode').then((m) => ({ default: m.EpisodePage })));
 import { CoursePage, UnitPlayer } from './Course';
 import { LessonPlayer } from './Lesson';
@@ -69,8 +71,8 @@ function XpChip({ xp }: { xp: number }) {
 }
 
 const TABS: { path: string; icon: string; label: string; match: string[] }[] = [
-  { path: '', icon: '☀️', label: 'วันนี้', match: ['', 'ep', 'mock'] },
-  { path: 'path', icon: '📚', label: 'บทเรียน', match: ['path', 'b2'] },
+  { path: '', icon: '☀️', label: 'วันนี้', match: ['', 'ep', 'mock', 'clip'] },
+  { path: 'path', icon: '📚', label: 'บทเรียน', match: ['path', 'b2', 'clips'] },
   { path: 'more', icon: '☰', label: 'เพิ่มเติม', match: [] },
 ];
 
@@ -98,6 +100,8 @@ export default function App() {
     case 'b2': page = <B2Page />; break;
     case 'portfolio': page = <PortfolioPage />; break;
     case 'ep': page = <EpisodePage key={b} id={b} />; break;
+    case 'clip': page = <ClipPage key={b} id={b} />; break;
+    case 'clips': page = <ClipsPage />; break;
     case 'mock': page = <MockPage key={b} id={b} />; break;
     case 'plan': page = <PlanPage />; break;
     case 'advisor': page = <AdvisorPage />; break;
