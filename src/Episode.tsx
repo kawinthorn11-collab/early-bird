@@ -337,7 +337,7 @@ export function EpisodePage({ id }: { id: string }) {
   const [score, setScore] = useState<[number, number]>([0, 0]);
   const [key, setKey] = useState(false);
   const items = useMemo(() => ep?.quiz.map((q, i) => asMCQ(q, `${ep.id}-${i}`, ep.title_en)) ?? [], [ep]);
-  if (!ep) return <div className="card">ไม่พบตอนนี้ <Back to="/b2" /></div>;
+  if (!ep) return <div className="card">ไม่พบตอนนี้ <Back to="/" /></div>;
   const prev = p.b2?.eps[ep.id];
   const finish = (ok: number, n: number) => {
     setScore([ok, n]); setPhase('done'); celebrate(ok / Math.max(1, n) >= 0.8);
@@ -354,7 +354,7 @@ export function EpisodePage({ id }: { id: string }) {
   };
   return (
     <div className="ep-page">
-      <Back to="/b2" />
+      <Back to="/" />
       <p className="eyebrow">สัปดาห์ที่ {ep.week} · {TRACKS[ep.track].th} · ระดับ {ep.level}{prev && <span className="done-tag">ผ่านแล้ว {prev.best}%</span>}</p>
       <h1 className="ep-h1">{ep.title_th}</h1>
       <p className="muted" lang="en">{ep.title_en}</p>
@@ -372,7 +372,7 @@ export function EpisodePage({ id }: { id: string }) {
         <ScoreReveal ok={score[0]} n={score[1]} />
         <p>{score[0] / Math.max(1, score[1]) >= 0.8 ? 'แน่นมาก ไปตอนถัดไปได้เลย' : 'ดูวิดีโอซ้ำอีกรอบตรงบทที่พลาด แล้วลองทำใหม่ จะจำได้ดีกว่าเดิม'}</p>
         <TeachBack ep={ep} />
-        <div className="row center"><SheetLink id={ep.id} label="เก็บชีทสรุป A4" /><button onClick={() => { setPhase('quiz'); }}>ทำอีกรอบ</button><button className="primary" onClick={() => go('/b2')}>กลับแผนที่ →</button></div>
+        <div className="row center"><SheetLink id={ep.id} label="เก็บชีทสรุป A4" /><button onClick={() => { setPhase('quiz'); }}>ทำอีกรอบ</button><button className="primary" onClick={() => go('/')}>กลับหน้าวันนี้ →</button></div>
       </Card>}
     </div>
   );

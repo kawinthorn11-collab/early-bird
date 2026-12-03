@@ -206,7 +206,7 @@ export function MockPage({ id }: { id: string }) {
     const t = setInterval(() => setLeft((x) => Math.max(0, x - 1)), 1000);
     return () => clearInterval(t);
   }, [sec >= 0 && m && sec < m.sections.length]);
-  if (!m) return <div className="card">ไม่พบข้อสอบนี้ <Back to="/b2" /></div>;
+  if (!m) return <div className="card">ไม่พบข้อสอบนี้ <Back to="/" /></div>;
   const s = m.sections[sec];
   const finishAll = (ok: number, n: number) => {
     celebrate();
@@ -226,7 +226,7 @@ export function MockPage({ id }: { id: string }) {
   const mm = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
   return (
     <div className="mock">
-      <Back to="/b2" />
+      <Back to="/" />
       <p className="eyebrow">ข้อสอบจำลอง · สัปดาห์ที่ {m.week}</p>
       <h1 className="ep-h1">{m.title_th}</h1>
       {sec < 0 && <Card>
@@ -240,7 +240,7 @@ export function MockPage({ id }: { id: string }) {
         <Pip size={84} mood="wow" />
         <h2>ได้ {total[0]}/{total[1]} ข้อ ({Math.round((100 * total[0]) / Math.max(1, total[1]))}%)</h2>
         <p className="muted">{m.exam === 'toeic' ? 'ข้อสอบจำลองนี้สั้นกว่าของจริง ใช้ดูทิศทาง ไม่ใช่คะแนนจริง' : m.exam === 'ielts' ? 'งานเขียนและพูดให้เทียบกับคำตอบตัวอย่างและเช็กลิสต์ ข้อสอบนี้สั้นกว่าของจริง' : 'ข้อไหนผิด ให้กลับไปดูตอนของกฎนั้นอีกรอบ'}</p>
-        <div className="row center"><SheetLink id={m.id} label="ชีทเฉลย (PDF)" /><button className="primary" onClick={() => go('/b2')}>กลับแผนที่ →</button></div>
+        <div className="row center"><SheetLink id={m.id} label="ชีทเฉลย (PDF)" /><button className="primary" onClick={() => go('/')}>กลับหน้าวันนี้ →</button></div>
       </Card>}
     </div>
   );

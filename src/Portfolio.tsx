@@ -42,7 +42,7 @@ export function PortfolioPage() {
 
   return (
     <div className="portfolio">
-      <div className="no-print"><Back to="/b2" /></div>
+      <div className="no-print"><Back to="/more" /></div>
       <header className="pf-head">
         <div>
           <p className="eyebrow">English Learning Portfolio · Early Bird A2→B2→C1</p>

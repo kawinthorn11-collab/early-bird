@@ -1,11 +1,14 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useStore, level } from './store';
-import { Home, DailyPage, PlanPage, CalendarPage, SettingsPage, useTheme } from './pages';
+import { DailyPage, PlanPage, CalendarPage, SettingsPage, useTheme } from './pages';
 import { AdvisorPage } from './AdvisorPage';
 // the A2→B2 course (~0.6 MB of lessons) loads only when one of its pages is opened
 const B2Page = lazy(() => import('./B2Page').then((m) => ({ default: m.B2Page })));
 const MockPage = lazy(() => import('./B2Page').then((m) => ({ default: m.MockPage })));
 const PortfolioPage = lazy(() => import('./Portfolio').then((m) => ({ default: m.PortfolioPage })));
+const TodayPage = lazy(() => import('./Today').then((m) => ({ default: m.TodayPage })));
+const PathPage = lazy(() => import('./Today').then((m) => ({ default: m.PathPage })));
+const MorePage = lazy(() => import('./Today').then((m) => ({ default: m.MorePage })));
 const EpisodePage = lazy(() => import('./Episode').then((m) => ({ default: m.EpisodePage })));
 import { CoursePage, UnitPlayer } from './Course';
 import { LessonPlayer } from './Lesson';
@@ -60,13 +63,10 @@ function XpChip({ xp }: { xp: number }) {
   );
 }
 
-const TABS: { path: string; label: string; match: string[] }[] = [
-  { path: '', label: 'วันนี้', match: ['', 'run', 'daily'] },
-  { path: 'b2', label: 'A2→C1', match: ['b2', 'ep', 'mock', 'portfolio'] },
-  { path: 'plan', label: 'แผน 4 ปี', match: ['plan', 'course', 'lesson', 'advisor'] },
-  { path: 'calendar', label: 'ปฏิทิน', match: ['calendar'] },
-  { path: 'speak', label: 'ฝึกพูด', match: ['speak', 'interview', 'builder', 'survival', 'calm', 'voice-progress', 'videos', 'video', 'vocab'] },
-  { path: 'settings', label: 'ตั้งค่า', match: ['settings', 'learn'] },
+const TABS: { path: string; icon: string; label: string; match: string[] }[] = [
+  { path: '', icon: '☀️', label: 'วันนี้', match: ['', 'ep', 'mock'] },
+  { path: 'path', icon: '📚', label: 'บทเรียน', match: ['path', 'b2'] },
+  { path: 'more', icon: '☰', label: 'เพิ่มเติม', match: [] },
 ];
 
 export default function App() {
@@ -80,7 +80,9 @@ export default function App() {
   if (!ready) return <div className="center pad">กำลังโหลด…</div>;
   let page;
   switch (a) {
-    case '': page = <Home />; break;
+    case '': page = <TodayPage />; break;
+    case 'path': page = <PathPage />; break;
+    case 'more': page = <MorePage />; break;
     case 'run': page = <QuickRun />; break;
     case 'daily': page = <DailyPage />; break;
     case 'b2': page = <B2Page />; break;
@@ -103,15 +105,15 @@ export default function App() {
     case 'vocab': page = <VocabPage />; break;
     case 'settings': page = <SettingsPage />; break;
     case 'learn': page = <LearnPage />; break;
-    default: page = <Home />;
+    default: page = <TodayPage />;
   }
-  const tab = TABS.find((t) => t.match.includes(a));
+  const tab = TABS.find((t) => t.match.includes(a)) ?? TABS[2];
   return (
     <>
       <header className="top">
         <button className="brand" onClick={() => go('/')}><span className="brand-mark" aria-hidden="true" />{APP_NAME}<small className="brand-sub">เรียนล่วงหน้า เอกอังกฤษ</small></button>
         <nav className="tabs-nav" aria-label="เมนูหลัก">
-          {TABS.map((t) => <button key={t.path} className={tab === t ? 'on' : ''} aria-current={tab === t ? 'page' : undefined} onClick={() => go(`/${t.path}`)}>{t.label}</button>)}
+          {TABS.map((t) => <button key={t.path} className={tab === t ? 'on' : ''} aria-current={tab === t ? 'page' : undefined} onClick={() => go(`/${t.path}`)}><span aria-hidden="true">{t.icon}</span>{t.label}</button>)}
         </nav>
         <div className="top-tools">
           <span className="sound-spot">
