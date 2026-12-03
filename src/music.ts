@@ -1,7 +1,7 @@
 // Focus sound, synthesized in the browser so it works offline and costs nothing.
 // Every track is wordless on purpose: lyrics are what interferes with reading (Vasilev et al. 2018 meta-regression).
 
-export type TrackId = 'xmas' | 'snow' | 'fireside' | 'hearth';
+export type TrackId = 'xmas' | 'snow' | 'fireside' | 'hearth' | 'silent' | 'green' | 'candle' | 'star' | 'flakes' | 'alpha' | 'theta' | 'breathe';
 type Stop = () => void;
 /** `bpm`: quarter notes per minute for the composed pieces. */
 type Track = { name_th: string; note_th: string; start: (c: AudioContext, out: AudioNode) => Stop; bpm?: number };
@@ -119,13 +119,13 @@ function waltz(c: AudioContext, out: AudioNode): Stop {
 
 /* ---------- two more original pieces, 4/4, slow, with fireplace and snow ambience ---------- */
 
-/** Bars of [chords, melody]; each bar must add up to 8 eighths. */
-function score(voicing: Record<string, string>, bars: string[][]) {
+/** Bars of [chords, melody]; each bar must add up to `len` eighths (8 for 4/4, 6 for 3/4 and 6/8). */
+function score(voicing: Record<string, string>, bars: string[][], len = 8) {
   return bars.map(([chords, tune]) => {
     let pos = 0;
     const melody = tune.split(' ').map((t) => { const [p, n] = t.split(':'); pos += +n; return { at: pos - +n, n: +n, f: p === '-' ? 0 : hz(p) }; });
-    if (pos !== 8) throw new Error(`bar "${tune}" lasts ${pos} eighths, not 8`);
-    return { chords: chords.split(' ').map((c) => voicing[c].split(' ').map(hz)), melody: melody.filter((m) => m.f) };
+    if (pos !== len) throw new Error(`bar "${tune}" lasts ${pos} eighths, not ${len}`);
+    return { len, chords: chords.split(' ').map((c) => voicing[c].split(' ').map(hz)), melody: melody.filter((m) => m.f) };
   });
 }
 
@@ -200,21 +200,114 @@ function piece(bars: ReturnType<typeof score>, bpm: number, voice: 'box' | 'pian
     const play = voice === 'box' ? boxNote : pianoNote;
     let n = 0;
     const stopLoop = loop(c, (at) => {
-      const { chords, melody } = bars[n % bars.length]; n++;
+      const { len: barLen, chords, melody } = bars[n % bars.length]; n++;
       chords.forEach(([bass, ...rest], k) => {
-        const from = (8 / chords.length) * k, len = (8 / chords.length) * eighth, t = at + from * eighth;
+        const from = (barLen / chords.length) * k, len = (barLen / chords.length) * eighth, t = at + from * eighth;
         note(c, warm, bass, t, len + 0.8, 'triangle', 0.13);
         if (voice === 'piano') rest.forEach((f, j) => pianoNote(c, warm, f, t + j * eighth, 0.05));
         else rest.forEach((f) => note(c, warm, f, t, len + 1, 'sine', 0.035, 0.4, len));
       });
       melody.forEach((m) => play(c, mix, m.f, at + m.at * eighth, voice === 'box' ? 0.1 : 0.12));
-      return 8 * eighth;
+      return barLen * eighth;
     });
     return () => { stopLoop(); stopBed(); fade.gain.setTargetAtTime(0, c.currentTime, 0.08); setTimeout(() => fade.disconnect(), 1000); };
   };
 }
 
 
+/* ---------- carols old enough to be public domain, and more original pieces ---------- */
+
+// "Silent Night" (Franz Gruber, 1818), C major 6/8, arranged for music box.
+const SILENT_VOICING: Record<string, string> = { C: 'C3 G3 C4 E4', G7: 'G2 F3 B3 D4', F: 'F2 A3 C4 F4' };
+export const SILENT_BPM = 64;
+const SILENT = score(SILENT_VOICING, [
+  ['C', 'G5:1.5 A5:0.5 G5:1 E5:3'], ['C', 'G5:1.5 A5:0.5 G5:1 E5:3'], ['G7', 'D6:2 D6:1 B5:3'], ['C', 'C6:2 C6:1 G5:3'],
+  ['F', 'A5:2 A5:1 C6:1.5 B5:0.5 A5:1'], ['C', 'G5:1.5 A5:0.5 G5:1 E5:3'], ['F', 'A5:2 A5:1 C6:1.5 B5:0.5 A5:1'], ['C', 'G5:1.5 A5:0.5 G5:1 E5:3'],
+  ['G7', 'D6:2 D6:1 F6:1.5 D6:0.5 B5:1'], ['C', 'C6:3 E6:3'], ['C G7', 'C6:1.5 G5:0.5 E5:1 G5:1.5 F5:0.5 D5:1'], ['C', 'C5:6'],
+], 6);
+
+// "Greensleeves" (English folk tune, 16th century), A minor 6/8. The last eighth of a phrase is the next phrase's pickup.
+const GREEN_VOICING: Record<string, string> = { Am: 'A2 E3 A3 C4', G: 'G2 D3 G3 B3', E: 'E2 B2 E3 G#3', C: 'C3 G3 C4 E4' };
+export const GREEN_BPM = 60;
+const GREEN_A = [['Am', 'C6:2 D6:1 E6:1.5 F6:0.5 E6:1'], ['G', 'D6:2 B5:1 G5:1.5 A5:0.5 B5:1']];
+const GREEN = score(GREEN_VOICING, [
+  ...GREEN_A, ['Am', 'C6:2 A5:1 A5:1.5 G#5:0.5 A5:1'], ['E', 'B5:2 G#5:1 E5:2 A5:1'],
+  ...GREEN_A, ['Am E', 'C6:1.5 B5:0.5 A5:1 G#5:1.5 F#5:0.5 G#5:1'], ['Am', 'A5:5 -:1'],
+  ['C', 'G6:3 G6:1.5 F#6:0.5 E6:1'], ['G', 'D6:2 B5:1 G5:1.5 A5:0.5 B5:1'], ['Am', 'C6:2 A5:1 A5:1.5 G#5:0.5 A5:1'], ['E', 'B5:2 G#5:1 E5:3'],
+  ['C', 'G6:3 G6:1.5 F#6:0.5 E6:1'], ['G', 'D6:2 B5:1 G5:1.5 A5:0.5 B5:1'], ['Am E', 'C6:1.5 B5:0.5 A5:1 G#5:1.5 F#5:0.5 G#5:1'], ['Am', 'A5:5 A5:1'],
+], 6);
+
+// "Candlelight", G major 3/4, original: a rocking lullaby for the music box.
+const CANDLE_VOICING: Record<string, string> = { G: 'G2 D3 G3 B3', Em: 'E2 B2 E3 G3', C: 'C3 G3 C4 E4', D: 'D2 A2 D3 F#3', Am: 'A2 E3 A3 C4', D7: 'D2 C3 F#3 A3' };
+export const CANDLE_BPM = 60;
+const CANDLE = score(CANDLE_VOICING, [
+  ['G', 'B5:2 D6:2 B5:2'], ['Em', 'G5:4 B5:2'], ['C', 'E6:2 D6:2 C6:2'], ['D', 'A5:6'],
+  ['G', 'B5:2 D6:2 G6:2'], ['Em', 'F#6:2 E6:2 B5:2'], ['Am D7', 'C6:2 B5:1 A5:1 F#5:2'], ['G', 'G5:6'],
+  ['C', 'E6:3 D6:1 C6:2'], ['G', 'D6:3 B5:1 G5:2'], ['Am', 'C6:2 E6:2 C6:2'], ['D', 'A5:4 -:2'],
+  ['C', 'G6:3 E6:1 C6:2'], ['G', 'B5:3 D6:1 G5:2'], ['Am D7', 'A5:2 C6:2 F#5:2'], ['G', 'G5:6'],
+], 6);
+
+// "North Star", E-flat major 4/4, original: long notes high on the music box over winter wind.
+const STAR_VOICING: Record<string, string> = { Eb: 'Eb2 Bb2 Eb3 G3', Cm: 'C2 G2 C3 Eb3', Ab: 'Ab1 Eb2 Ab2 C3', Bb: 'Bb1 F2 Bb2 D3', Fm7: 'F2 C3 Eb3 Ab3', Bbsus: 'Bb1 F2 Bb2 Eb3' };
+export const STAR_BPM = 56;
+const STAR = score(STAR_VOICING, [
+  ['Eb', 'G5:2 Bb5:2 Eb6:4'], ['Cm', 'D6:2 C6:2 G5:4'], ['Ab', 'Ab5:2 C6:2 Eb6:3 D6:1'], ['Bbsus Bb', 'D6:6 -:2'],
+  ['Eb', 'Eb6:2 G6:2 F6:2 Eb6:2'], ['Cm', 'D6:3 C6:1 G5:4'], ['Fm7', 'Ab5:2 C6:2 Bb5:2 Ab5:2'], ['Bb', 'F5:6 -:2'],
+  ['Ab', 'C6:4 Eb6:4'], ['Eb', 'Bb5:4 G5:4'], ['Fm7 Bb', 'Ab5:2 G5:2 F5:4'], ['Eb', 'Eb5:8'],
+]);
+
+/** Music-box notes picked at random from a pentatonic scale over slowly changing chords, so it never repeats. */
+function flakes(c: AudioContext, out: AudioNode): Stop {
+  const fade = c.createGain(); fade.connect(out);
+  const room = c.createConvolver(); room.buffer = roomTail(c);
+  const wet = c.createGain(); wet.gain.value = 0.45; room.connect(wet).connect(fade);
+  const mix = c.createGain(); mix.connect(fade); mix.connect(room);
+  const warm = c.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 900; warm.connect(mix);
+  const scale = ['D5', 'E5', 'F#5', 'A5', 'B5', 'D6', 'E6', 'F#6'].map(hz);
+  const pads = ['D3 A3 F#4', 'B2 F#3 D4', 'G2 D3 B3', 'A2 E3 C#4'].map((v) => v.split(' ').map(hz));
+  const stopBed = snowWind(c, fade, 0.35);
+  let k = 0;
+  const stopPad = loop(c, (at) => { pads[k++ % pads.length].forEach((f) => note(c, warm, f, at, 14, 'sine', 0.04, 3, 9)); return 12; });
+  const stopNotes = loop(c, (at) => {
+    boxNote(c, mix, scale[Math.floor(Math.random() * scale.length)], at, 0.1 + Math.random() * 0.06);
+    if (Math.random() < 0.25) boxNote(c, mix, scale[Math.floor(Math.random() * 4)], at + 0.18, 0.05);
+    return 0.9 + Math.random() * 2.2;
+  });
+  return () => { stopPad(); stopNotes(); stopBed(); fade.gain.setTargetAtTime(0, c.currentTime, 0.08); setTimeout(() => fade.disconnect(), 1000); };
+}
+
+/** A binaural beat: one tone in each ear, `beat` Hz apart, under a soft drone and rain. Needs headphones. */
+function binaural(beat: number, carrier: number) {
+  return (c: AudioContext, out: AudioNode): Stop => {
+    const fade = c.createGain(); fade.connect(out);
+    const merge = c.createChannelMerger(2); const tg = c.createGain(); tg.gain.value = 0.09; merge.connect(tg).connect(fade);
+    const tones = [carrier, carrier + beat].map((f, ch) => { const o = c.createOscillator(); o.frequency.value = f; o.connect(merge, 0, ch); o.start(); return o; });
+    const rain = noise(c, 'pink'); const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 900;
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5000; const rg = c.createGain(); rg.gain.value = 0.12;
+    rain.connect(hp).connect(lp).connect(rg).connect(fade); rain.start();
+    const warm = c.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 700; warm.connect(fade);
+    const pads = ['A2 E3 C#4', 'F#2 C#3 A3', 'D3 A3 F#4', 'E2 B2 G#3'].map((v) => v.split(' ').map(hz));
+    let k = 0;
+    const stopPad = loop(c, (at) => { pads[k++ % pads.length].forEach((f) => note(c, warm, f, at, 18, 'sine', 0.035, 5, 11)); return 16; });
+    return () => { stopPad(); tones.forEach((o) => o.stop()); rain.stop(); fade.gain.setTargetAtTime(0, c.currentTime, 0.08); setTimeout(() => fade.disconnect(), 1000); };
+  };
+}
+
+/** A pad that swells for 5 seconds and settles for 5, with a soft bell at each in-breath: six breaths a minute. */
+function breathe(c: AudioContext, out: AudioNode): Stop {
+  const fade = c.createGain(); fade.connect(out);
+  const room = c.createConvolver(); room.buffer = roomTail(c); const wet = c.createGain(); wet.gain.value = 0.4; room.connect(wet).connect(fade);
+  const swell = c.createGain(); swell.gain.value = 0.0001; swell.connect(fade); swell.connect(room);
+  const warm = c.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 800; warm.connect(swell);
+  const drone = ['F2', 'C3', 'A3', 'E4'].map((n) => { const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = hz(n); const g = c.createGain(); g.gain.value = 0.085; o.connect(g).connect(warm); o.start(); return o; });
+  const stopBed = fireplace(c, fade, 0.25);
+  const stop = loop(c, (at) => {
+    swell.gain.setValueAtTime(0.25, at); swell.gain.linearRampToValueAtTime(1, at + 5); swell.gain.linearRampToValueAtTime(0.25, at + 10);
+    boxNote(c, room, hz('C6'), at, 0.05);
+    return 10;
+  });
+  return () => { stop(); stopBed(); drone.forEach((o) => o.stop()); fade.gain.setTargetAtTime(0, c.currentTime, 0.08); setTimeout(() => fade.disconnect(), 1000); };
+}
 
 export const TRACKS: Record<TrackId, Track> = {
   xmas: {
@@ -236,6 +329,46 @@ export const TRACKS: Record<TrackId, Track> = {
     name_th: '🪵 เตาผิงกับลมหิมะ',
     note_th: 'เสียงไฟในเตากับลมหนาว ไม่มีดนตรี ช่วยกลบเสียงรอบตัว',
     start: (c, out) => { const a = fireplace(c, out, 0.9), b = snowWind(c, out, 0.7); return () => { a(); b(); }; },
+  },
+  silent: {
+    name_th: '🕯️ Silent Night กล่องดนตรี',
+    note_th: 'เพลงคริสต์มาสปี 1818 ที่เป็นสาธารณสมบัติแล้ว เรียบเรียงใหม่เป็นกล่องดนตรีกับลมหิมะ ช่วยให้ผ่อนคลาย',
+    start: piece(SILENT, SILENT_BPM, 'box', snowWind), bpm: SILENT_BPM,
+  },
+  green: {
+    name_th: '🌲 Greensleeves กล่องดนตรี',
+    note_th: 'ทำนองพื้นบ้านอังกฤษเก่าที่ใช้ในเพลงคริสต์มาส เรียบเรียงใหม่ช้า ๆ ข้างเตาผิง ช่วยให้ใจสงบ',
+    start: piece(GREEN, GREEN_BPM, 'box', fireplace), bpm: GREEN_BPM,
+  },
+  candle: {
+    name_th: '🕯️ แสงเทียน',
+    note_th: 'เพลงกล่อมจังหวะโยกเบา ๆ แต่งใหม่สำหรับแอปนี้ ช่วยให้ผ่อนคลาย',
+    start: piece(CANDLE, CANDLE_BPM, 'box', fireplace), bpm: CANDLE_BPM,
+  },
+  star: {
+    name_th: '⭐ ดาวเหนือ',
+    note_th: 'กล่องดนตรีเสียงสูงโน้ตยาวกับลมหนาว แต่งใหม่สำหรับแอปนี้ ช่วยให้ใจสงบ',
+    start: piece(STAR, STAR_BPM, 'box', snowWind), bpm: STAR_BPM,
+  },
+  flakes: {
+    name_th: '❄️ เกล็ดหิมะ (ไม่ซ้ำ)',
+    note_th: 'กล่องดนตรีสุ่มโน้ตทีละตัวจากบันไดเสียงห้าโน้ต ฟังได้ยาวไม่วนซ้ำ ช่วยให้โฟกัส',
+    start: flakes,
+  },
+  alpha: {
+    name_th: '🎧 คลื่น 10 Hz (alpha)',
+    note_th: 'เสียงหูซ้ายกับหูขวาต่างกัน 10 Hz ต้องใส่หูฟัง มีเสียงฝนเบา ๆ ข้างใต้ ใช้ตอนอ่านให้ผ่อนคลาย',
+    start: binaural(10, 200),
+  },
+  theta: {
+    name_th: '🎧 คลื่น 6 Hz (theta)',
+    note_th: 'เสียงหูซ้ายกับหูขวาต่างกัน 6 Hz ต้องใส่หูฟัง ช้ากว่าแบบ alpha เหมาะตอนพักระหว่างบท ช่วยให้ผ่อนคลาย',
+    start: binaural(6, 180),
+  },
+  breathe: {
+    name_th: '🌬️ หายใจช้า นาทีละ 6 ครั้ง',
+    note_th: 'เสียงค่อย ๆ ดังขึ้น 5 วินาทีให้หายใจเข้า แล้วเบาลง 5 วินาทีให้หายใจออก กระดิ่งบอกจังหวะ ช่วยให้ใจสงบก่อนสอบ',
+    start: breathe,
   },
 };
 
