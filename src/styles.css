@@ -1889,8 +1889,8 @@ div.plan-row { grid-template-columns: 34px 1fr; }
 .fr-shares li { display: flex; align-items: center; gap: 8px; } .fr-shares img { border-radius: 50%; }
 .fr-msg { margin: 10px 0 0; font-weight: 600; }
 .fr-code { text-align: center; background: var(--butter); }
-.fr-code p { margin: 0; font-weight: 700; }
-.fr-code-big { margin: 8px auto; padding: 6px 22px; border: 3px dashed var(--ink); border-radius: 14px; background: var(--surface); font: 700 40px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .18em; }
+.fr-code p { margin: 0; font-weight: 700; } .fr-code small { display: block; }
+.fr-code-big { display: block; margin: 8px auto; padding: 6px 22px; border: 3px dashed var(--ink); border-radius: 14px; background: var(--surface); font: 700 40px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .18em; }
 .fr-add form { display: flex; gap: 8px; } .fr-add input { flex: 1; min-width: 0; font: 700 22px ui-monospace, Menlo, monospace; letter-spacing: .15em; text-transform: uppercase; }
 .fr-req ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .fr-req li { display: flex; align-items: center; gap: 10px; } .fr-req-btns { display: flex; gap: 6px; margin-left: auto; }
