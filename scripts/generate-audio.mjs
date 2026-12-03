@@ -59,6 +59,8 @@ for (const e of await readDir('episodes')) {
     if (s.k === 'dialogue') s.turns.forEach(([who, en]) => add(0, s.cast[who].v, en, true, MODEL_B2, e.week));
   }
 }
+// placement test listening items
+if (!onlyEps || onlyEps.includes('PLACEMENT')) for (const it of JSON.parse(await readFile(path.join(b2dir, 'placement/listening.json'), 'utf8').catch(() => '[]'))) it.audio.forEach(([v, x]) => add(0, v, x, false, MODEL_B2, 0));
 if (!onlyEps || onlyEps.includes('MOCKS')) for (const m of await readDir('mocks')) for (const s of m.sections) (s.audio ?? []).forEach(([v, x]) => add(0, v, x, false, MODEL_B2, m.week));
 // 1. interview questions (+ follow-ups) in the interviewer's own voice
 add(1, 'kind', "Good morning. Please have a seat. Let's begin.");

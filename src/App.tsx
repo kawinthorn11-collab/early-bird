@@ -13,6 +13,8 @@ const AccountPage = lazy(() => import('./Account').then((m) => ({ default: m.Acc
 const NotionDonePage = lazy(() => import('./Account').then((m) => ({ default: m.NotionDonePage })));
 const AdminPage = lazy(() => import('./Account').then((m) => ({ default: m.AdminPage })));
 const PrivacyPage = lazy(() => import('./Account').then((m) => ({ default: m.PrivacyPage })));
+import { MeBadge } from './MeBadge';
+const PlacementPage = lazy(() => import('./Placement').then((m) => ({ default: m.PlacementPage })));
 const ClipPage = lazy(() => import('./Clip').then((m) => ({ default: m.ClipPage })));
 const ClipsPage = lazy(() => import('./Clip').then((m) => ({ default: m.ClipsPage })));
 const EpisodePage = lazy(() => import('./Episode').then((m) => ({ default: m.EpisodePage })));
@@ -102,6 +104,7 @@ export default function App() {
     case 'ep': page = <EpisodePage key={b} id={b} />; break;
     case 'clip': page = <ClipPage key={b} id={b} />; break;
     case 'clips': page = <ClipsPage />; break;
+    case 'placement': page = <PlacementPage />; break;
     case 'mock': page = <MockPage key={b} id={b} />; break;
     case 'plan': page = <PlanPage />; break;
     case 'advisor': page = <AdvisorPage />; break;
@@ -137,6 +140,7 @@ export default function App() {
             </button>
             {xmas && route === 'home' && <SoundHint />}
           </span>
+          <MeBadge />
           <XpChip xp={p.xp} />
         </div>
         {xmas && <Season />}

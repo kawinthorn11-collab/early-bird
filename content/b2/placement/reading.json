@@ -1,0 +1,194 @@
+[
+  {
+    "id": "r-a1-01", "level": "A1", "skill": "reading",
+    "passage": "Hello Tom. I am at the shop now. The bus is late, so I am not at home. Your dinner is in the kitchen. It is rice and chicken. Please feed the cat at six o'clock. The cat food is under the sink. See you at eight. Love, Mum",
+    "q": "Where is the cat food?",
+    "options": ["under the sink", "in the fridge", "at the shop with Mum", "next to the rice"],
+    "answer": 0,
+    "why_th": "ข้อความเขียนไว้ว่า The cat food is under the sink อาหารแมวจึงอยู่ใต้อ่างล้างจาน"
+  },
+  {
+    "id": "r-a1-02", "level": "A1", "skill": "reading",
+    "passage": "Lakeview Pool. Open every day from 7 a.m. to 8 p.m. Children under ten must swim with an adult. No food or drinks by the water. Towels are 20 baht at the front desk. On Mondays, the pool closes at 5 p.m. for cleaning. Thank you!",
+    "q": "What time does the pool close on Monday?",
+    "options": ["8 p.m.", "5 p.m.", "7 a.m.", "10 a.m."],
+    "answer": 1,
+    "why_th": "ป้ายบอกว่าวันจันทร์สระปิดตอนห้าโมงเย็นเพื่อทำความสะอาด ส่วนวันอื่นปิดสองทุ่ม"
+  },
+  {
+    "id": "r-a1-03", "level": "A1", "skill": "reading",
+    "passage": "Hi Anna, my name is Lena. I am your new classmate. I am from a small town by the sea. I am eighteen years old. I have two brothers and one sister. I like music and cooking. My favourite food is fish soup. Can we sit together in class tomorrow? Lena",
+    "q": "How many brothers and sisters does Lena have in total?",
+    "options": ["2", "1", "3", "4"],
+    "answer": 2,
+    "why_th": "ลีน่ามีพี่น้องชายสองคนและพี่น้องหญิงหนึ่งคน รวมเป็นสามคน"
+  },
+  {
+    "id": "r-a1-04", "level": "A1", "skill": "reading",
+    "passage": "Notice for students. The library is closed on Saturday, 12 May, because we are painting the walls. You can study in Room 4 on the first floor. It is open from 9 a.m. to 4 p.m. Please bring your student card. Books are due back on Monday, 14 May.",
+    "q": "Why is the library closed on Saturday?",
+    "options": ["It is a holiday.", "The staff are on a trip together.", "There are no books.", "Workers are painting it."],
+    "answer": 3,
+    "why_th": "ประกาศบอกว่าห้องสมุดปิดเพราะกำลังทาสีผนัง"
+  },
+  {
+    "id": "r-a2-01", "level": "A2", "skill": "reading",
+    "passage": "Hi Maya, sorry, I can't meet you at the café on Friday after all. My aunt is visiting, and I have to pick her up from the train station at four. Could we meet on Saturday morning instead? I'll be free from ten. If that's OK, let's go to the new bakery on Park Road, because it opens earlier. Text me back! Jun",
+    "q": "Why does Jun want to change the plan?",
+    "options": ["The café is closed every Friday now.", "He has to meet a family member.", "He has to work at the bakery.", "The train is late on Fridays."],
+    "answer": 1,
+    "why_th": "จุนต้องไปรับป้าที่สถานีรถไฟ ซึ่งป้าคือสมาชิกในครอบครัว"
+  },
+  {
+    "id": "r-a2-02", "level": "A2", "skill": "reading",
+    "passage": "For sale: a blue bicycle, three years old, in good condition. The front light does not work, but the brakes are new. I am selling it because I am moving to a flat with no space for it. Price: 1,500 baht, or 1,200 baht if you collect it before Sunday. Please call Ploy after 6 p.m.",
+    "q": "How can a buyer pay less?",
+    "options": ["by paying in cash", "by fixing the front light themselves", "by collecting it before Sunday", "by calling before 6 p.m."],
+    "answer": 2,
+    "why_th": "ราคาลดเหลือ 1,200 บาทถ้ามารับจักรยานก่อนวันอาทิตย์"
+  },
+  {
+    "id": "r-a2-03", "level": "A2", "skill": "reading",
+    "passage": "Cooking class update: last week we made noodle soup. This Thursday we will make fruit cake, so the class will be thirty minutes longer than usual. Please bring an apron and a plastic box to take your cake home. Eggs and flour are provided. If you are allergic to nuts, tell Chef Daniel before the class.",
+    "q": "What should students bring on Thursday?",
+    "options": ["eggs and flour from home", "noodles for soup", "a nut-free cake", "an apron and a box"],
+    "answer": 3,
+    "why_th": "ประกาศให้นำผ้ากันเปื้อนและกล่องพลาสติกมา ส่วนไข่และแป้งทางชั้นเรียนเตรียมให้แล้ว"
+  },
+  {
+    "id": "r-a2-04", "level": "A2", "skill": "reading",
+    "passage": "Dear neighbours, my name is Sam and I live at number 12. On Saturday evening I am having a small birthday party in my garden. There may be some music until about ten o'clock. I am sorry if it is noisy. You are very welcome to come and have some cake! Best wishes, Sam",
+    "q": "Why did Sam write this note?",
+    "options": ["to warn and invite his neighbours", "to complain about loud music", "to ask for help with a party", "to sell some birthday cake to neighbours"],
+    "answer": 0,
+    "why_th": "แซมเขียนเพื่อบอกล่วงหน้าว่าอาจมีเสียงดังและชวนเพื่อนบ้านมากินเค้ก"
+  },
+  {
+    "id": "r-b1-01", "level": "B1", "skill": "reading",
+    "passage": "Dear Ms Carter, I am writing about the Saturday photography course that I booked last month. Unfortunately, I have just started a part-time job at a bookshop, and I now work every Saturday morning. I really enjoyed the first two lessons, so I do not want to stop completely. Is it possible to move to the Wednesday evening group instead? I understand that the Wednesday group has already covered some different topics, and I am happy to catch up by reading the notes. Please let me know if there is any extra cost. Kind regards, Noah Bell",
+    "q": "What does Noah want to do?",
+    "options": ["leave the course and get his money back", "change jobs so he can keep studying", "join a different group on the same course", "start the photography course from the beginning"],
+    "answer": 2,
+    "why_th": "โนอาห์ขอย้ายไปเรียนกลุ่มเย็นวันพุธของคอร์สเดิม เพราะติดงานวันเสาร์"
+  },
+  {
+    "id": "r-b1-02", "level": "B1", "skill": "reading",
+    "passage": "Every spring, the small town of Harlow Bay holds a clean-up day on its beach. This year, more than three hundred people took part, which is double the number from last year. Volunteers collected over two tonnes of rubbish, mostly plastic bottles and fishing nets. The organiser, Ruth Ames, said the increase was mainly thanks to the local school, which made the event part of its science programme. Students counted and sorted every piece of rubbish, and their results will be sent to the town council. Ms Ames hopes the data will help the council decide where to put new recycling bins.",
+    "q": "According to the article, why did more people join this year?",
+    "options": ["The beach was dirtier than before.", "The council paid volunteers to help.", "Fishing companies asked their workers to come along.", "A school included the event in its lessons."],
+    "answer": 3,
+    "why_th": "ผู้จัดบอกว่าคนเพิ่มขึ้นเพราะโรงเรียนในท้องถิ่นนำกิจกรรมนี้ไปเป็นส่วนหนึ่งของวิชาวิทยาศาสตร์"
+  },
+  {
+    "id": "r-b1-03", "level": "B1", "skill": "reading",
+    "passage": "I visited Green Leaf, the new vegetarian restaurant on Mill Street, last weekend. The menu is short but interesting, and my mushroom curry was full of flavour. However, the service was very slow. We waited almost forty minutes for our main dishes, and the waiter forgot our drinks twice. The prices are reasonable for the area, and the dining room is bright and comfortable. If the restaurant can solve its staff problems, it could become one of the best places to eat in town. For now, I would only go there if you are not in a hurry.",
+    "q": "What is the writer's overall opinion of Green Leaf?",
+    "options": ["The food is good, but the service needs to improve.", "It is too expensive for the quality of the food.", "The menu is far too short to attract many customers.", "It is already the best restaurant in the town."],
+    "answer": 0,
+    "why_th": "ผู้เขียนชมรสชาติอาหารแต่ติว่าบริการช้ามาก จึงเห็นว่าอาหารดีแต่บริการต้องปรับปรุง"
+  },
+  {
+    "id": "r-b1-04", "level": "B1", "skill": "reading",
+    "passage": "Many students believe they study better late at night, when the house is quiet. A recent survey at Westfield College asked 500 students about their sleep and their exam results. Students who went to bed before midnight and slept at least seven hours scored, on average, eight percent higher than those who regularly stayed up past 2 a.m. Interestingly, the late-night group said they felt just as prepared for their exams. The researchers suggest that tired students may not notice how much their memory is affected. They recommend that students plan their study time earlier in the day.",
+    "q": "What was interesting about the students who stayed up late?",
+    "options": ["They studied more hours than the others.", "They did not realise they were less prepared.", "They preferred to study in the library.", "They usually slept more than seven hours each night."],
+    "answer": 1,
+    "why_th": "กลุ่มที่นอนดึกได้คะแนนต่ำกว่าแต่รู้สึกว่าเตรียมตัวพร้อมพอ ๆ กัน แสดงว่าพวกเขาไม่รู้ตัวว่าเตรียมตัวได้น้อยกว่า"
+  },
+  {
+    "id": "r-b2-01", "level": "B2", "skill": "reading",
+    "passage": "When the regional transport office allowed staff to work from home two days a week, managers expected productivity to fall. Six months later, the opposite seems to be true: reports are being completed faster, and sick days have dropped by almost a quarter. Not everyone is convinced, however. Some team leaders complain that new employees are learning more slowly, since they have fewer chances to watch experienced colleagues at work. The office has responded by asking each team to choose one 'together day' every week, when everyone must be present. Whether this compromise will satisfy both sides remains to be seen.",
+    "q": "What is the writer's attitude towards the 'together day' solution?",
+    "options": ["strongly in favour of it", "critical of how much it costs the office", "convinced it will fail", "uncertain about its success"],
+    "answer": 3,
+    "why_th": "ประโยคสุดท้าย remains to be seen แสดงว่าผู้เขียนยังไม่แน่ใจว่าวิธีนี้จะได้ผลหรือไม่"
+  },
+  {
+    "id": "r-b2-02", "level": "B2", "skill": "reading",
+    "passage": "Hi Priya, thanks for sending the draft of the club newsletter. Overall it reads well, and the interview with the new coach is excellent. I do have one concern, though. The article about the tournament says we finished second, but the final results were changed after the appeal last Friday, so we were actually third. I know it's disappointing, but it would be worse if a parent pointed it out after we'd printed two hundred copies. Could you fix that and send me the final version by Wednesday? I'll take it to the printer on Thursday morning. Cheers, Marcus",
+    "q": "What can be inferred about the newsletter?",
+    "options": ["It has not been printed yet.", "It was written by the new coach.", "It will be sent only to parents.", "It reports that the team won the tournament."],
+    "answer": 0,
+    "why_th": "มาร์คัสจะนำไปโรงพิมพ์วันพฤหัสบดี จึงอนุมานได้ว่าจดหมายข่าวยังไม่ได้พิมพ์"
+  },
+  {
+    "id": "r-b2-03", "level": "B2", "skill": "reading",
+    "passage": "For decades, city planners measured the success of a new road by how quickly cars could travel along it. Recently, however, a growing number of cities have begun to judge streets differently. In Norrfield, planners now count how many people walk, cycle or stop to sit on a street, not just how many vehicles pass through. After one shopping street was narrowed to a single lane and lined with trees and benches, car traffic fell by a third, but the number of pedestrians doubled and shop takings rose. Critics argue that drivers have simply moved to nearby roads, though the city insists overall congestion has not increased.",
+    "q": "What is the main idea of the passage?",
+    "options": ["Narrow roads always lead to worse traffic jams in nearby areas.", "Some cities now measure a street's success by how people use it.", "Shop owners in Norrfield have asked for more parking spaces.", "Planners have finally agreed that cars should be banned from cities."],
+    "answer": 1,
+    "why_th": "ใจความหลักคือบางเมืองเปลี่ยนเกณฑ์วัดความสำเร็จของถนนจากความเร็วรถมาเป็นการใช้งานของผู้คน"
+  },
+  {
+    "id": "r-b2-04", "level": "B2", "skill": "reading",
+    "passage": "Dear residents, as many of you know, the lift in Block C will be replaced next month. Work begins on 3 June and should take about three weeks. During this time, residents on the upper floors who have difficulty with stairs may request a temporary room in Block A, which has two working lifts. Please note that rooms are limited and will be given first to elderly residents and families with very young children. Deliveries for Block C will be left at the main reception, where they can be collected between 8 a.m. and 8 p.m. We apologise for the inconvenience. Building Management",
+    "q": "Who will be given priority for temporary rooms?",
+    "options": ["residents who live on the top floor of Block C", "anyone who books first", "older people and parents of small children", "people who work night shifts"],
+    "answer": 2,
+    "why_th": "ประกาศระบุว่าห้องชั่วคราวจะให้ผู้สูงอายุและครอบครัวที่มีเด็กเล็กก่อน"
+  },
+  {
+    "id": "r-c1-01", "level": "C1", "skill": "reading",
+    "passage": "It has become fashionable to claim that handwriting is obsolete. Why, the argument goes, should schools spend hours teaching joined-up letters when almost every adult now types? The case sounds sensible until one looks at the evidence. Several studies have found that students who take notes by hand remember lectures better than those who type, apparently because writing slowly forces them to summarise rather than transcribe. None of this means that keyboards should be banished from classrooms; they are indispensable for drafting and editing longer work. But to abandon handwriting entirely would be to discard a tool whose value we have only recently begun to understand. The sensible course, surely, is not to choose between the two but to teach children when each is most useful.",
+    "q": "Which statement best reflects the writer's position?",
+    "options": ["Handwriting and typing each have a place in education.", "Typing should replace handwriting as soon as possible.", "Handwriting is more valuable than any digital skill.", "Schools should ban laptops from all lectures and seminars."],
+    "answer": 0,
+    "why_th": "ผู้เขียนสรุปว่าไม่ควรเลือกอย่างใดอย่างหนึ่ง แต่ควรสอนว่าเมื่อใดควรเขียนมือและเมื่อใดควรพิมพ์"
+  },
+  {
+    "id": "r-c1-02", "level": "C1", "skill": "reading",
+    "passage": "Urban heat islands, areas where cities are noticeably warmer than the surrounding countryside, are usually blamed on dark surfaces such as asphalt and roofing, which absorb sunlight during the day and release it at night. A study of twelve mid-sized cities, however, suggests that the picture is more complicated. Researchers found that neighbourhoods with similar amounts of paving differed in temperature by up to four degrees, depending largely on the number of mature trees. Newly planted trees, by contrast, had almost no measurable effect for the first decade. The authors caution that programmes promising rapid cooling through mass tree planting may therefore disappoint residents, at least in the short term, and recommend that existing trees be protected during development rather than replaced later.",
+    "q": "What can be inferred from the study?",
+    "options": ["Dark surfaces have no real effect on urban temperatures.", "Mid-sized cities are generally cooler than large ones.", "Replacing old trees with young ones loses cooling for years.", "Tree-planting programmes should be abandoned in most cities now."],
+    "answer": 2,
+    "why_th": "ต้นไม้ใหม่แทบไม่ช่วยลดอุณหภูมิในสิบปีแรก จึงอนุมานได้ว่าการตัดต้นไม้ใหญ่แล้วปลูกใหม่ทำให้เสียความเย็นไปหลายปี"
+  },
+  {
+    "id": "r-c1-03", "level": "C1", "skill": "reading",
+    "passage": "The recent enthusiasm for 'gamifying' university courses, awarding points, badges and leaderboard positions for completed tasks, deserves a cooler reception than it has received. Its advocates point, reasonably enough, to higher completion rates for online modules. Yet completion is not the same as understanding. In one pilot at Ashcombe University, students on a gamified statistics course submitted more exercises than a comparison group but performed no better on the final exam; several admitted to rushing through easy tasks to collect rewards while avoiding harder ones. This is not to say that game elements have no place in teaching. Used sparingly, they may help reluctant learners get started. The danger lies in mistaking activity for learning, and in designing courses around what is easy to count.",
+    "q": "The writer mentions the Ashcombe pilot mainly to",
+    "options": ["prove that gamified courses lower exam results", "show that more activity did not mean more learning", "explain why students prefer statistics to other subjects", "argue that online modules should replace lectures"],
+    "answer": 1,
+    "why_th": "นักศึกษาส่งแบบฝึกหัดมากขึ้นแต่คะแนนสอบไม่ดีขึ้น ผู้เขียนจึงยกตัวอย่างนี้เพื่อแสดงว่ากิจกรรมที่มากขึ้นไม่ได้แปลว่าเรียนรู้มากขึ้น"
+  },
+  {
+    "id": "r-c1-04", "level": "C1", "skill": "reading",
+    "passage": "When the last fluent speakers of a language die, it is often described as extinct. Linguists increasingly prefer the term 'dormant', reflecting a number of cases in which communities have revived a language using recordings, dictionaries and letters. The process is rarely straightforward. Revived languages tend to change rapidly, borrowing grammar and sounds from the dominant language that the new speakers grew up with, and older community members sometimes object that the result is not 'real'. Supporters reply that every living language changes, and that a slightly altered language spoken daily by children is preferable to a perfectly preserved one that exists only in archives. The debate, in other words, is less about grammar than about what a community wants its language to be for.",
+    "q": "Why do linguists increasingly prefer the word 'dormant'?",
+    "options": ["It sounds less negative to older speakers.", "It describes languages that are changing rapidly.", "It refers only to languages that still have written records.", "Such languages can sometimes be brought back into use."],
+    "answer": 3,
+    "why_th": "นักภาษาศาสตร์ใช้คำว่า dormant เพราะมีหลายกรณีที่ชุมชนฟื้นฟูภาษากลับมาใช้ได้อีก"
+  },
+  {
+    "id": "r-c2-01", "level": "C2", "skill": "reading",
+    "passage": "There is a particular kind of report that every large organisation produces sooner or later: the review of a failed project, commissioned at great expense, which concludes that communication could have been better. Such documents are rarely wrong; it is hard to imagine a project whose communication could not have been better. Their weakness lies elsewhere. By attributing failure to a quality so diffuse that everyone shares responsibility for it, they ensure that no one in particular need change anything. The recommendations that follow, more regular meetings, clearer reporting lines, a new shared platform, have the comfortable air of reform without its discomfort. A genuinely useful review would name decisions, not atmospheres, and would accept that some of those decisions were made by the people who commissioned it.",
+    "q": "The writer's attitude towards typical failure reviews is best described as",
+    "options": ["admiring of their honesty", "neutral and purely descriptive", "angry at the staff who write them", "sceptical of their usefulness"],
+    "answer": 3,
+    "why_th": "ผู้เขียนชี้ว่ารายงานแบบนี้ไม่ผิดแต่ไม่ทำให้ใครต้องเปลี่ยนอะไร จึงมีท่าทีกังขาต่อประโยชน์ของมัน"
+  },
+  {
+    "id": "r-c2-02", "level": "C2", "skill": "reading",
+    "passage": "Museums have long presented their collections as if objects spoke for themselves: a vase, a label giving its date and origin, and little else. The assumption behind this restraint was that interpretation belonged to the visitor, and that any curatorial commentary risked imposing a single reading. Critics have since observed that the restraint was itself an interpretation. To display a ceremonial mask as an example of carving technique, isolated in a glass case under a spotlight, is already to make a claim about what kind of thing it is, and to silence the community for whom it was never primarily an artwork. Some institutions now invite such communities to co-write labels, a practice that is slower and occasionally contentious, but which at least makes visible the choices that were previously concealed.",
+    "q": "What does the writer imply about the traditional minimal label?",
+    "options": ["It allowed visitors complete freedom of interpretation.", "It concealed a point of view rather than avoiding one.", "It was introduced mainly to reduce museum costs.", "It was preferred by the communities who made the objects."],
+    "answer": 1,
+    "why_th": "ผู้เขียนบอกว่าการไม่อธิบายก็เป็นการตีความแบบหนึ่ง ป้ายแบบสั้นจึงซ่อนมุมมองไว้ ไม่ได้ปราศจากมุมมอง"
+  },
+  {
+    "id": "r-c2-03", "level": "C2", "skill": "reading",
+    "passage": "Economists sometimes speak of 'the tyranny of the average', and the phrase is apt. A town in which half the households earn very little and half earn a great deal may report the same mean income as one in which almost everyone earns a moderate amount, yet the two places could hardly be more different to live in. The median offers some protection against this distortion, but it, too, conceals the shape of a distribution: whether incomes cluster tightly or sprawl across a wide range. Policy debates that turn on a single figure therefore tend to be conducted at cross purposes, each side citing a number that is accurate but incomplete. The remedy is not a better average but the habit of asking what any summary statistic leaves out.",
+    "q": "What is the writer's main argument?",
+    "options": ["Single summary figures can hide important differences.", "The median should always replace the mean in policy debates.", "Towns with unequal incomes are harder to govern well.", "Economists deliberately mislead the public with statistics."],
+    "answer": 0,
+    "why_th": "ผู้เขียนเสนอว่าตัวเลขสรุปตัวเดียวอาจถูกต้องแต่ซ่อนความแตกต่างสำคัญไว้ จึงต้องถามเสมอว่ามันละอะไรไป"
+  },
+  {
+    "id": "r-c2-04", "level": "C2", "skill": "reading",
+    "passage": "Translators of poetry are regularly told that they face an impossible choice between fidelity and beauty, as though a translation could only be either accurate and dull or graceful and untrue. The dichotomy flatters no one, least of all the original poet, whose work presumably managed to be both. A more productive question is what, in a given poem, carries the weight. In some lyrics it is the sound, the way vowels lengthen at the end of a line; in others, an image so precise that any paraphrase would blunt it; in still others, a tone of voice that hovers between irony and grief. A translator who identifies the load-bearing element can afford to sacrifice much else, and the resulting poem, while different, may be more faithful in the sense that matters.",
+    "q": "When the writer says the dichotomy 'flatters no one', the point is that",
+    "options": ["translators are usually less skilled than poets", "readers will always prefer beautiful translations to accurate ones", "the choice it describes misrepresents what good poems achieve", "poets dislike seeing their work translated at all"],
+    "answer": 2,
+    "why_th": "ผู้เขียนชี้ว่ากวีต้นฉบับทำได้ทั้งถูกต้องและงดงามพร้อมกัน การแบ่งขั้วนี้จึงบิดเบือนสิ่งที่บทกวีที่ดีทำได้"
+  }
+]

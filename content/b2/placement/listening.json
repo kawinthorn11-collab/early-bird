@@ -1,0 +1,194 @@
+[
+  {
+    "id": "l-a1-01", "level": "A1", "skill": "listening",
+    "audio": [["will", "Hi, I'm Daniel. I'm a student, and I'm nineteen years old."]],
+    "q": "How old is Daniel?",
+    "options": ["9", "19", "90", "17"],
+    "answer": 1,
+    "why_th": "แดเนียลพูดว่า I'm nineteen years old แปลว่าเขาอายุสิบเก้าปี"
+  },
+  {
+    "id": "l-a1-02", "level": "A1", "skill": "listening",
+    "audio": [["brian", "Where is my phone?"], ["chris", "It's on the chair, next to your bag."]],
+    "q": "Where is the phone?",
+    "options": ["in the bag", "under the chair", "on the chair", "on the table"],
+    "answer": 2,
+    "why_th": "ผู้พูดคนที่สองบอกว่าโทรศัพท์อยู่บนเก้าอี้ข้างกระเป๋า ไม่ได้อยู่ในกระเป๋า"
+  },
+  {
+    "id": "l-a1-03", "level": "A1", "skill": "listening",
+    "audio": [["eric", "Excuse me, how much is this sandwich?"], ["george", "It's three dollars fifty."]],
+    "q": "How much is the sandwich?",
+    "options": ["$3.15", "$13.50", "$30.50", "$3.50"],
+    "answer": 3,
+    "why_th": "คนขายบอกว่า three dollars fifty คือสามดอลลาร์ห้าสิบเซนต์"
+  },
+  {
+    "id": "l-a1-04", "level": "A1", "skill": "listening",
+    "audio": [["will", "Good morning, class. Today our English lesson is in room twelve, not room ten."]],
+    "q": "Which room is the lesson in today?",
+    "options": ["Room 12", "Room 10", "Room 2", "Room 20"],
+    "answer": 0,
+    "why_th": "ครูบอกว่าวันนี้เรียนห้องสิบสอง ไม่ใช่ห้องสิบ"
+  },
+  {
+    "id": "l-a2-01", "level": "A2", "skill": "listening",
+    "audio": [["chris", "Did you go to the cinema last night?"], ["eric", "No, I stayed at home. I was too tired, so I watched TV and went to bed early."]],
+    "q": "What did the second speaker do last night?",
+    "options": ["He went to the cinema.", "He went out with friends.", "He stayed in and watched TV.", "He worked late at the office."],
+    "answer": 2,
+    "why_th": "ผู้พูดคนที่สองบอกว่าอยู่บ้านดูทีวีแล้วเข้านอนเร็วเพราะเหนื่อย"
+  },
+  {
+    "id": "l-a2-02", "level": "A2", "skill": "listening",
+    "audio": [["george", "Attention, passengers. The ten fifteen train to Riverside is delayed by twenty minutes. It will now leave from platform four."]],
+    "q": "When will the train now leave?",
+    "options": ["at a quarter past ten", "at ten twenty", "at ten fifty", "at ten thirty-five"],
+    "answer": 3,
+    "why_th": "รถไฟเดิมออกสิบโมงสิบห้านาทีและล่าช้ายี่สิบนาที จึงออกเวลาสิบโมงสามสิบห้านาที"
+  },
+  {
+    "id": "l-a2-03", "level": "A2", "skill": "listening",
+    "audio": [["brian", "Which bag do you want, the black one or the brown one?"], ["will", "The brown one. It's smaller than the black one, but it's much cheaper."]],
+    "q": "Why does the second speaker choose the brown bag?",
+    "options": ["It costs less.", "It is bigger.", "It is black.", "It looks newer than the other one."],
+    "answer": 0,
+    "why_th": "เขาบอกว่ากระเป๋าสีน้ำตาลเล็กกว่าแต่ถูกกว่ามาก จึงเลือกเพราะราคาถูก"
+  },
+  {
+    "id": "l-a2-04", "level": "A2", "skill": "listening",
+    "audio": [["eric", "Hello, this is a message for Mr Harris. Your glasses are ready at Clearview Opticians. You can collect them any day this week before six o'clock."]],
+    "q": "What should Mr Harris do?",
+    "options": ["Call the shop back.", "Collect his glasses.", "Book an eye test.", "Pay before six o'clock."],
+    "answer": 1,
+    "why_th": "ข้อความแจ้งว่าแว่นตาเสร็จแล้ว และให้มารับได้ทุกวันก่อนหกโมงเย็น"
+  },
+  {
+    "id": "l-b1-01", "level": "B1", "skill": "listening",
+    "audio": [["will", "Have you finished the history assignment yet?"], ["chris", "Not yet. I've written the introduction, but I haven't found enough sources for the main part. I'm going to the library tomorrow."]],
+    "q": "What problem does the second speaker have?",
+    "options": ["He has lost his notes.", "He hasn't started writing the assignment.", "He doesn't like the topic.", "He needs more sources for his work."],
+    "answer": 3,
+    "why_th": "เขาเขียนบทนำแล้วแต่ยังหาแหล่งข้อมูลไม่พอสำหรับส่วนหลัก"
+  },
+  {
+    "id": "l-b1-02", "level": "B1", "skill": "listening",
+    "audio": [["brian", "Good afternoon, shoppers. Our café on the second floor will close early today, at four o'clock, because of a staff training session. The restaurant on the ground floor will stay open until eight as usual."]],
+    "q": "Why will the café close early?",
+    "options": ["Staff are being trained.", "It is being cleaned.", "It has run out of food.", "The ground floor is being repaired."],
+    "answer": 0,
+    "why_th": "ประกาศบอกว่าคาเฟ่ปิดเร็วเพราะมีการอบรมพนักงาน"
+  },
+  {
+    "id": "l-b1-03", "level": "B1", "skill": "listening",
+    "audio": [["george", "If you could live anywhere, where would you choose?"], ["eric", "Probably somewhere by the sea. I grew up in a big city, and I'd love to wake up to quiet mornings for a change."]],
+    "q": "What can we learn about the second speaker?",
+    "options": ["He lives by the sea now.", "He wants a calmer place to live.", "He would like to move to a big city.", "He dislikes getting up early."],
+    "answer": 1,
+    "why_th": "เขาโตในเมืองใหญ่และอยากตื่นมาพบเช้าที่เงียบสงบ แสดงว่าอยากอยู่ที่ที่สงบกว่า"
+  },
+  {
+    "id": "l-b1-04", "level": "B1", "skill": "listening",
+    "audio": [["chris", "Before we start the tour, a quick reminder. Photos are allowed everywhere in the museum, but please turn off your flash in the painting rooms. The tour lasts about an hour, and we'll finish in the gift shop."]],
+    "q": "What are visitors asked to do in the painting rooms?",
+    "options": ["stop taking photos", "stay with the guide", "not use a flash", "speak quietly"],
+    "answer": 2,
+    "why_th": "ไกด์บอกว่าถ่ายรูปได้ทุกที่ แต่ต้องปิดแฟลชในห้องภาพวาด"
+  },
+  {
+    "id": "l-b2-01", "level": "B2", "skill": "listening",
+    "audio": [["eric", "I thought you'd applied for that marketing job."], ["will", "I did, and they actually offered it to me. But when I found out I'd have to commute two hours each way, I decided to turn it down."]],
+    "q": "Why is the second speaker not starting the job?",
+    "options": ["The journey would be too long.", "He wasn't offered the position.", "The salary was lower than expected.", "He preferred a different marketing job."],
+    "answer": 0,
+    "why_th": "เขาได้รับข้อเสนอแต่ปฏิเสธเพราะต้องเดินทางไปกลับเที่ยวละสองชั่วโมง"
+  },
+  {
+    "id": "l-b2-02", "level": "B2", "skill": "listening",
+    "audio": [["brian", "She told me she'd send the report by Friday, but there's still nothing in my inbox."], ["george", "To be fair, she did mention yesterday that the figures from the sales team hadn't arrived yet."]],
+    "q": "What does the second speaker suggest?",
+    "options": ["The report was sent to the wrong person.", "The delay may not be her fault.", "The sales team has finished the figures.", "The first speaker should complain to her."],
+    "answer": 1,
+    "why_th": "คำว่า to be fair และข้อมูลว่าตัวเลขจากฝ่ายขายยังไม่มา แสดงว่าความล่าช้าอาจไม่ใช่ความผิดของเธอ"
+  },
+  {
+    "id": "l-b2-03", "level": "B2", "skill": "listening",
+    "audio": [["chris", "Due to essential maintenance, the east entrance of the sports centre will be closed from Monday. Members should use the main entrance on Fletcher Street, where the reception desk has temporarily moved. Lockers in the east wing will remain available."]],
+    "q": "What will change for members from Monday?",
+    "options": ["The lockers in the east wing will close.", "The sports centre will be shut for maintenance.", "They must use a different entrance.", "They need to register again at reception."],
+    "answer": 2,
+    "why_th": "ทางเข้าฝั่งตะวันออกปิด สมาชิกต้องใช้ทางเข้าหลักแทน ส่วนล็อกเกอร์ยังใช้ได้ตามปกติ"
+  },
+  {
+    "id": "l-b2-04", "level": "B2", "skill": "listening",
+    "audio": [["will", "Most people think the hardest part of learning to drive is the controls, but in my experience as an instructor, it's actually judging other drivers. You can master the pedals in a week. Predicting what the car in front is going to do takes months."]],
+    "q": "What does the speaker say is most difficult for learners?",
+    "options": ["using the pedals smoothly", "remembering all the different road signs", "driving in bad weather", "anticipating other drivers' actions"],
+    "answer": 3,
+    "why_th": "ครูสอนขับรถบอกว่าส่วนที่ยากที่สุดคือการคาดเดาว่าผู้ขับคนอื่นจะทำอะไร"
+  },
+  {
+    "id": "l-c1-01", "level": "C1", "skill": "listening",
+    "audio": [["george", "So, are you going to accept the promotion?"], ["brian", "Honestly, I'm torn. The money would make a real difference, but I'd be managing people who were my teammates until last week, and I'm not sure that's a position I want to put myself in."]],
+    "q": "What is the second speaker's main concern?",
+    "options": ["The salary would not be high enough.", "Supervising his former colleagues.", "He lacks the experience for the role.", "His teammates have asked him to refuse."],
+    "answer": 1,
+    "why_th": "เขากังวลว่าจะต้องเป็นหัวหน้าของคนที่เคยเป็นเพื่อนร่วมทีม ส่วนเรื่องเงินเขามองว่าดี"
+  },
+  {
+    "id": "l-c1-02", "level": "C1", "skill": "listening",
+    "audio": [["eric", "When we surveyed commuters, we expected cost to be the main reason they avoided public transport. In fact, price came fourth. Far more people mentioned unreliability. They weren't saying buses were too slow; they were saying they couldn't predict when one would arrive, and that made planning their day impossible."]],
+    "q": "According to the speaker, what discouraged commuters most?",
+    "options": ["high ticket prices", "slow journey times", "a lack of routes to where they worked", "not knowing when buses would come"],
+    "answer": 3,
+    "why_th": "ผู้พูดบอกว่าเหตุผลหลักคือความไม่แน่นอน ผู้โดยสารคาดไม่ได้ว่ารถเมล์จะมาเมื่อไร ส่วนราคาอยู่อันดับสี่"
+  },
+  {
+    "id": "l-c1-03", "level": "C1", "skill": "listening",
+    "audio": [["chris", "I read your proposal. The idea's strong, but the budget section feels a bit thin."], ["will", "Thin as in too little detail, or as in not enough money?"], ["chris", "The former. Reviewers will want to see where every cost comes from, not just the totals."]],
+    "q": "What does the first speaker want changed?",
+    "options": ["a fuller breakdown of the costs", "a larger overall budget", "a stronger central idea", "a shorter list of expenses overall"],
+    "answer": 0,
+    "why_th": "The former หมายถึงรายละเอียดน้อยเกินไป เขาจึงต้องการให้แจกแจงที่มาของค่าใช้จ่ายแต่ละรายการ"
+  },
+  {
+    "id": "l-c1-04", "level": "C1", "skill": "listening",
+    "audio": [["brian", "This is a reminder that the deadline for module registration is this Friday at noon. Students who miss it won't be removed from their programmes, but they will be placed on whichever modules still have spaces, which may not be their first choice."]],
+    "q": "What happens to students who register late?",
+    "options": ["They are removed from their programme.", "They must pay an additional late fee to the university.", "They may not get the modules they want.", "They have to wait until next term."],
+    "answer": 2,
+    "why_th": "ผู้ที่ลงทะเบียนช้าจะถูกจัดเข้ารายวิชาที่ยังมีที่ว่าง ซึ่งอาจไม่ใช่วิชาที่ต้องการ"
+  },
+  {
+    "id": "l-c2-01", "level": "C2", "skill": "listening",
+    "audio": [["will", "You said the launch went well."], ["eric", "Well, it went. Whether it went well depends on whether you count the forty minutes the website was down, or the fact that half the press seemed to have read last year's announcement."]],
+    "q": "How does the second speaker feel about the launch?",
+    "options": ["delighted that it attracted so much press", "relieved that the website worked", "wryly unimpressed with how it went", "angry with the journalists who attended"],
+    "answer": 2,
+    "why_th": "ประโยค it went และการยกปัญหาเว็บล่มกับนักข่าวที่อ่านข่าวเก่า แสดงการประชดว่าไม่ประทับใจ"
+  },
+  {
+    "id": "l-c2-02", "level": "C2", "skill": "listening",
+    "audio": [["george", "It's tempting to read the drop in reported complaints as a sign that customers are happier. I'd be cautious. The drop coincides almost exactly with our switch to an online form that takes about ten minutes to complete. It may simply be that fewer unhappy customers can be bothered."]],
+    "q": "What does the speaker suggest about the fall in complaints?",
+    "options": ["It may reflect a harder complaints process.", "It proves that customers are more satisfied.", "It was caused by better staff training.", "It began long before the new online form."],
+    "answer": 0,
+    "why_th": "ผู้พูดชี้ว่าการร้องเรียนลดลงพร้อมกับการใช้แบบฟอร์มที่กรอกนาน จึงอาจเป็นเพราะร้องเรียนยากขึ้น"
+  },
+  {
+    "id": "l-c2-03", "level": "C2", "skill": "listening",
+    "audio": [["chris", "Have you seen the revised timetable? They've moved the seminar to Thursday afternoon."], ["brian", "That suits me, actually. I'm usually free after lunch on Thursdays."], ["chris", "Lucky you. That's exactly when my tutorial is, so I'll have to rearrange it."], ["brian", "Couldn't you ask to swap into the Friday group instead?"]],
+    "q": "What is the result of the timetable change?",
+    "options": ["Both speakers now have a clash.", "Neither speaker is affected by it.", "The second speaker must change his tutorial.", "Only the first speaker has a clash."],
+    "answer": 3,
+    "why_th": "ผู้พูดคนแรกมีติวตรงกับเวลาใหม่ ส่วนคนที่สองว่างช่วงนั้น จึงมีเพียงคนแรกที่เวลาชนกัน"
+  },
+  {
+    "id": "l-c2-04", "level": "C2", "skill": "listening",
+    "audio": [["eric", "Let me pre-empt a question I get every year. No, the reading list isn't exhaustive, and no, you won't be penalised for citing work that isn't on it. Quite the opposite: the strongest essays I've marked have tended to be the ones that went beyond it, provided the sources were credible."]],
+    "q": "What is the lecturer's view on using sources beyond the set list?",
+    "options": ["It is discouraged in most cases.", "It is welcomed if the sources are reliable.", "It is allowed only with permission.", "It is required for a high mark in every essay."],
+    "answer": 1,
+    "why_th": "อาจารย์บอกว่าเรียงความที่ดีที่สุดมักใช้แหล่งนอกรายการ โดยมีเงื่อนไขว่าแหล่งต้องน่าเชื่อถือ"
+  }
+]

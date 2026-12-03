@@ -12,6 +12,7 @@ import { marco } from './pics';
 import { PATH } from './path';
 import { connectNotion, disconnectNotion, finishNotion, FEELINGS, logToNotion, noteToNotion, notionReady, useNotion, type LogEntry } from './notion';
 import type { Me } from './types';
+import { AvatarPicker, ResultCard } from './Placement';
 
 const EMPTY_ME: Me = { university: '', major: '', year: '', goal: '' };
 
@@ -60,7 +61,7 @@ function SignIn() {
 }
 
 export function AccountPage() {
-  const { s, setSettings } = useStore();
+  const { s, p, setSettings } = useStore();
   const me = { ...EMPTY_ME, ...s.me };
   const set = (patch: Partial<Me>) => setSettings({ me: { ...me, ...patch } });
   const [saved, setSaved] = useState(false);
@@ -68,6 +69,18 @@ export function AccountPage() {
     <div className="acc">
       <Back to="/more" />
       <h1 className="sb-page-h">บัญชีของฉัน</h1>
+
+      <section className="acc-card acc-me">
+        <h2>🐾 อวาตาร์ประจำตัว</h2>
+        <AvatarPicker />
+      </section>
+
+      <section className="acc-card">
+        <h2>🏅 ระดับภาษาอังกฤษ</h2>
+        {p.placement?.length
+          ? <><ResultCard r={p.placement.at(-1)!} title="ผลวัดระดับล่าสุด" />{p.placement.length > 1 && <p className="acc-note">ทำไปแล้ว {p.placement.length} ครั้ง · ครั้งแรก {p.placement[0].level} ({p.placement[0].score}) → ล่าสุด {p.placement.at(-1)!.level} ({p.placement.at(-1)!.score})</p>}<button onClick={() => go('/placement')}>วัดระดับอีกครั้ง</button></>
+          : <><p className="acc-note">ยังไม่ได้วัดระดับ ใช้เวลาราว 30 นาที ผลจะเก็บไว้เป็นผลงานในบัญชีนี้</p><button className="primary" onClick={() => go('/placement')}>เริ่มวัดระดับ</button></>}
+      </section>
 
       <section className="acc-card acc-login">
         <h2>👤 เข้าสู่ระบบ</h2>
@@ -143,8 +156,13 @@ export function WelcomePage() {
           {accountReady ? <GoogleButton after={done} /> : <p className="acc-note">🔧 ระบบล็อกอินยังไม่เปิด</p>}
           <button className="link wel-mail" onClick={() => { done(); go('/account'); }}>ใช้อีเมลแทน →</button>
         </li>
+        <li className="wel-step">
+          <p className="wel-step-h"><span className="wel-num">2</span>วัดระดับภาษาก่อนเริ่ม</p>
+          <p className="wel-step-p">🏅 40 ข้อ ปรับความยากตามคำตอบ ได้ระดับ A1–C2 เก็บเป็นผลงานในบัญชี</p>
+          <button onClick={() => { done(); go('/placement'); }}>เริ่มวัดระดับ →</button>
+        </li>
         <li className="wel-step wel-notion">
-          <p className="wel-step-h"><span className="wel-num">2</span>เชื่อม Notion <small>ไม่บังคับ</small></p>
+          <p className="wel-step-h"><span className="wel-num">3</span>เชื่อม Notion <small>ไม่บังคับ</small></p>
           <p className="wel-step-p">📒 เก็บบันทึกว่าเรียนวันไหน ได้กี่คะแนน ไว้แนบตอนยื่นทุน</p>
           <NotionCard onSkip={done} />
         </li>

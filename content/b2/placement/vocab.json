@@ -1,0 +1,31 @@
+[
+  { "id": "v-a1-01", "level": "A1", "skill": "vocab", "q": "I'm hungry. Can I have a ____ of bread?", "options": ["cup", "slice", "glass", "bottle"], "answer": 1, "why_th": "ขนมปังนับเป็นแผ่นจึงใช้ slice ส่วนตัวเลือกอื่นใช้กับเครื่องดื่ม" },
+  { "id": "v-a1-02", "level": "A1", "skill": "vocab", "q": "My brother is not short. He is very ____.", "options": ["tall", "small", "young", "thin"], "answer": 0, "why_th": "คำตรงข้ามของ short เมื่อพูดถึงความสูงคือ tall" },
+  { "id": "v-a1-03", "level": "A1", "skill": "vocab", "q": "It's very cold today. Wear your ____.", "options": ["sandals", "shorts", "sunglasses", "coat"], "answer": 3, "why_th": "อากาศหนาวควรใส่เสื้อโค้ต ส่วนตัวเลือกอื่นใช้ตอนอากาศร้อน" },
+  { "id": "v-a1-04", "level": "A1", "skill": "vocab", "q": "Saturday comes after ____.", "options": ["Monday", "Sunday", "Friday", "Thursday"], "answer": 2, "why_th": "วันเสาร์มาถัดจากวันศุกร์ คือ Friday" },
+
+  { "id": "v-a2-01", "level": "A2", "skill": "vocab", "q": "Please ____ your shoes before you come into the house.", "options": ["put on", "take care", "take off", "turn off"], "answer": 2, "why_th": "take off หมายถึงถอดเสื้อผ้าหรือรองเท้าออก" },
+  { "id": "v-a2-02", "level": "A2", "skill": "vocab", "q": "The train was ____, so we waited on the platform for forty minutes.", "options": ["early", "empty", "quick", "late"], "answer": 3, "why_th": "รถไฟมาช้า (late) จึงต้องรอบนชานชาลานาน" },
+  { "id": "v-a2-03", "level": "A2", "skill": "vocab", "q": "Can you ____ me your pen? I left mine at home.", "options": ["lend", "borrow", "give back", "keep"], "answer": 0, "why_th": "lend หมายถึงให้ยืม ส่วน borrow หมายถึงขอยืมจากคนอื่น" },
+  { "id": "v-a2-04", "level": "A2", "skill": "vocab", "q": "Which word is closest in meaning to 'quickly'?", "options": ["slowly", "fast", "carefully", "early"], "answer": 1, "why_th": "fast ที่ใช้เป็นกริยาวิเศษณ์มีความหมายว่าเร็วเหมือน quickly" },
+
+  { "id": "v-b1-01", "level": "B1", "skill": "vocab", "q": "After the long hike, the students were completely ____ and went straight to bed.", "options": ["interested", "bored", "tiring", "exhausted"], "answer": 3, "why_th": "exhausted หมายถึงเหนื่อยมาก ส่วน tiring ใช้บรรยายสิ่งที่ทำให้เหนื่อย" },
+  { "id": "v-b1-02", "level": "B1", "skill": "vocab", "q": "Our flight was ____ because of the storm, so we left the next morning.", "options": ["prevented", "cancelled", "refused", "avoided"], "answer": 1, "why_th": "cancelled หมายถึงถูกยกเลิก ซึ่งใช้กับเที่ยวบินได้" },
+  { "id": "v-b1-03", "level": "B1", "skill": "vocab", "q": "Which word is closest in meaning to 'reliable'?", "options": ["comfortable", "famous", "dependable", "expensive"], "answer": 2, "why_th": "reliable และ dependable ต่างหมายถึงไว้ใจได้" },
+  { "id": "v-b1-04", "level": "B1", "skill": "vocab", "q": "I didn't ____ that she had cut her hair until someone told me.", "options": ["notice", "watch", "look", "see at"], "answer": 0, "why_th": "notice หมายถึงสังเกตเห็น และตามด้วย that-clause ได้" },
+
+  { "id": "v-b2-01", "level": "B2", "skill": "vocab", "q": "The company plans to ____ a survey of customer satisfaction next month.", "options": ["conduct", "make", "raise", "practise"], "answer": 0, "why_th": "conduct a survey เป็นคำปรากฏร่วมที่ถูกต้อง หมายถึงทำการสำรวจ" },
+  { "id": "v-b2-02", "level": "B2", "skill": "vocab", "q": "Learning to drive was hard at first, but now I've ____ the hang of it.", "options": ["taken", "made", "got", "had"], "answer": 2, "why_th": "get the hang of something เป็นสำนวน หมายถึงเริ่มทำได้คล่อง" },
+  { "id": "v-b2-03", "level": "B2", "skill": "vocab", "q": "Which word is closest in meaning to 'called off' in 'They called off the meeting'?", "options": ["postponed", "cancelled", "started", "phoned"], "answer": 1, "why_th": "call off หมายถึงยกเลิก ไม่ใช่เลื่อนออกไป" },
+  { "id": "v-b2-04", "level": "B2", "skill": "vocab", "q": "Her argument was so ____ that nobody in the seminar could find a weakness in it.", "options": ["heavy", "strong-willed", "loud", "convincing"], "answer": 3, "why_th": "convincing หมายถึงน่าเชื่อถือและใช้กับข้อโต้แย้งได้ ส่วน strong-willed ใช้บรรยายคน" },
+
+  { "id": "v-c1-01", "level": "C1", "skill": "vocab", "q": "The new findings ____ doubt on the earlier theory.", "options": ["put", "cast", "threw", "made"], "answer": 1, "why_th": "cast doubt on เป็นคำปรากฏร่วม หมายถึงทำให้เกิดข้อสงสัย" },
+  { "id": "v-c1-02", "level": "C1", "skill": "vocab", "q": "Which word is closest in meaning to 'meticulous'?", "options": ["generous", "anxious", "ambitious", "thorough"], "answer": 3, "why_th": "meticulous หมายถึงพิถีพิถันละเอียดรอบคอบ ใกล้เคียงกับ thorough" },
+  { "id": "v-c1-03", "level": "C1", "skill": "vocab", "q": "The repeated delays have steadily ____ public trust in the town council.", "options": ["eroded", "enhanced", "restored", "boosted"], "answer": 0, "why_th": "erode trust หมายถึงค่อย ๆ บั่นทอนความไว้วางใจ ซึ่งเป็นผลของความล่าช้าซ้ำ ๆ" },
+  { "id": "v-c1-04", "level": "C1", "skill": "vocab", "q": "Her proposal was rejected, but she took it in her ____ and started on a new draft.", "options": ["step", "footsteps", "stride", "walk"], "answer": 2, "why_th": "take something in one's stride เป็นสำนวน หมายถึงรับมือกับปัญหาได้อย่างใจเย็น" },
+
+  { "id": "v-c2-01", "level": "C2", "skill": "vocab", "q": "Which word is closest in meaning to 'obfuscate'?", "options": ["clarify", "exaggerate", "obscure", "postpone"], "answer": 2, "why_th": "obfuscate หมายถึงทำให้คลุมเครือเข้าใจยาก ใกล้เคียงกับ obscure" },
+  { "id": "v-c2-02", "level": "C2", "skill": "vocab", "q": "His apology sounded ____; nobody believed he regretted anything.", "options": ["perfunctory", "heartfelt", "wholehearted", "penitent"], "answer": 0, "why_th": "perfunctory หมายถึงทำพอเป็นพิธีโดยไม่จริงใจ จึงไม่มีใครเชื่อคำขอโทษนั้น" },
+  { "id": "v-c2-03", "level": "C2", "skill": "vocab", "q": "The author's latest novel is a ____ of earlier ideas rather than anything genuinely new.", "options": ["harbinger", "paradigm", "catalyst", "rehash"], "answer": 3, "why_th": "rehash หมายถึงการนำของเดิมมาเรียบเรียงใหม่โดยไม่มีอะไรใหม่" },
+  { "id": "v-c2-04", "level": "C2", "skill": "vocab", "q": "After months of negotiation, the two sides finally buried the ____.", "options": ["sword", "hatchet", "tomahawk", "knife"], "answer": 1, "why_th": "bury the hatchet เป็นสำนวนตายตัว หมายถึงยุติความขัดแย้งและคืนดีกัน" }
+]

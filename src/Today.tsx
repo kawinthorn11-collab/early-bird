@@ -32,6 +32,7 @@ export function TodayPage() {
     <div className="sb">
       <p className="sb-hello">{s.name ? `สวัสดี ${s.name}` : 'สวัสดี'} <span>· {thaiDate(todayISO())}</span></p>
 
+      {!p.placement?.length && <button className="sb-test" onClick={() => go('/placement')}><span aria-hidden="true">🏅</span><span><b>ยังไม่ได้วัดระดับภาษา</b><small>ทำแบบทดสอบ 40 ข้อ รู้เลยว่าตอนนี้อยู่ระดับไหน</small></span><span aria-hidden="true">→</span></button>}
       <div className="sb-grid">
       <div className="sb-col">
       <div className={`sb-hero-wrap tone-${toneOf(t.now)}`}>

@@ -59,6 +59,8 @@ export type Settings = {
   me?: Me;
   /** The first-visit welcome page has been answered (signed in or chose to try first). */
   welcomed?: boolean;
+  /** Animal avatar id, a file in public/avatars. */
+  avatar?: string;
 };
 export type Me = { university: string; major: string; year: string; goal: string };
 
@@ -82,6 +84,8 @@ export type Progress = {
   runs?: { t: number; xp: number; best: number; ok: number; n: number }[];
   /** Road to B2: the day the 52-week course started, and finished episodes / mock tests with their best score (%). */
   b2?: { start: ISODate; eps: Record<string, { done: ISODate; best: number }> };
+  /** Placement test results, oldest first. */
+  placement?: import('./placementTest').PlacementResult[];
 };
 
 export type RecordingMeta = {
