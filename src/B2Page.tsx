@@ -7,6 +7,8 @@ import { studyDays, streaks } from './Portfolio';
 import { Quiz } from './Quiz';
 import { SheetLink } from './Episode';
 import { PATH } from './path';
+import { FREE_DAYS, useSignedIn } from './membership';
+import { LoginGate } from './Account';
 import { Back, Card, Icon, burst, celebrate, go, launch, rich } from './ui';
 import { CountUp } from './motion';
 import { thaiDate, todayISO } from './dates';
@@ -200,6 +202,7 @@ export function MockPage({ id }: { id: string }) {
   const m = mockById(id);
   const { p, update } = useStore();
   const stop = PATH.find((x) => x.id === id);
+  const signed = useSignedIn();
   const [sec, setSec] = useState(-1);
   const [total, setTotal] = useState<[number, number]>([0, 0]);
   const [left, setLeft] = useState((m?.minutes ?? 0) * 60);
@@ -209,6 +212,7 @@ export function MockPage({ id }: { id: string }) {
     return () => clearInterval(t);
   }, [sec >= 0 && m && sec < m.sections.length]);
   if (!m) return <div className="card">ไม่พบข้อสอบนี้ <Back to="/" /></div>;
+  if (stop && stop.day > FREE_DAYS && signed !== true) return <LoginGate day={stop.day} checking={signed === null} />;
   const s = m.sections[sec];
   const finishAll = (ok: number, n: number) => {
     celebrate();

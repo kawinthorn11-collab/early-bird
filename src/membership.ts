@@ -1,5 +1,6 @@
 // Sign-in through Firebase Auth (Google or an emailed link), so this app never sees a password.
 // The server keeps one small record per member: when they joined and how many days they studied. Nothing personal.
+import { useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { todayISO, type ISODate } from './dates';
 
@@ -15,7 +16,7 @@ export const accountReady = Object.values(config).every(Boolean);
 /** The only server-side record: members/{uid}. Firestore rules (firestore.rules) allow nothing else. */
 export type Member = { createdAt: unknown; activeDays: number; lastActive: ISODate };
 
-const SIGNED_IN = 'eb-signed-in', LINK_EMAIL = 'eb-link-email';
+const SIGNED_IN = 'eb-signed-in', LINK_EMAIL = 'eb-link-email', AUTH_EVENT = 'eb-auth';
 
 let loaded: ReturnType<typeof load> | null = null;
 async function load() {
@@ -28,7 +29,7 @@ const fb = () => (loaded ??= load());
 export async function signInWithGoogle() {
   const { auth, a } = await fb();
   await auth.signInWithPopup(a, new auth.GoogleAuthProvider());
-  localStorage.setItem(SIGNED_IN, '1');
+  localStorage.setItem(SIGNED_IN, '1'); dispatchEvent(new Event(AUTH_EVENT));
 }
 
 /** Emails a one-time sign-in link that opens this page again. */
@@ -46,7 +47,7 @@ export async function finishSignInLink(askEmail: () => string | null) {
   const email = localStorage.getItem(LINK_EMAIL) ?? askEmail();
   if (!email) return false;
   await auth.signInWithEmailLink(a, email, location.href);
-  localStorage.removeItem(LINK_EMAIL); localStorage.setItem(SIGNED_IN, '1');
+  localStorage.removeItem(LINK_EMAIL); localStorage.setItem(SIGNED_IN, '1'); dispatchEvent(new Event(AUTH_EVENT));
   history.replaceState(null, '', `${location.pathname}#/account`);
   return true;
 }
@@ -54,7 +55,7 @@ export async function finishSignInLink(askEmail: () => string | null) {
 export async function signOutNow() {
   const { auth, a } = await fb();
   await auth.signOut(a);
-  localStorage.removeItem(SIGNED_IN);
+  localStorage.removeItem(SIGNED_IN); dispatchEvent(new Event(AUTH_EVENT));
 }
 
 export function watchUser(cb: (u: User | null) => void) {
@@ -77,4 +78,24 @@ export async function touchMember(uid: string, today: ISODate = todayISO()) {
 export function startMemberSync() {
   if (!accountReady || !localStorage.getItem(SIGNED_IN)) return;
   watchUser((u) => { if (u) touchMember(u.uid).catch(() => {}); });
+}
+
+/** Days 1-3 are open to everyone; from day 4 on, the path asks you to sign in. */
+export const FREE_DAYS = 3;
+
+/** true / false once known; null while a returning member's session is still being checked. */
+export function useSignedIn(): boolean | null {
+  const [state, setState] = useState<boolean | null>(() => (accountReady && localStorage.getItem(SIGNED_IN) ? null : false));
+  useEffect(() => {
+    let off = () => {};
+    const sync = () => {
+      off();
+      if (!accountReady || !localStorage.getItem(SIGNED_IN)) { setState(false); return; }
+      off = watchUser((u) => { if (!u) localStorage.removeItem(SIGNED_IN); setState(!!u); });
+    };
+    sync();
+    addEventListener(AUTH_EVENT, sync);
+    return () => { off(); removeEventListener(AUTH_EVENT, sync); };
+  }, []);
+  return state;
 }

@@ -1,5 +1,5 @@
 // Home, the full path and the "more" page, laid out like a scrapbook: open the app and see one thing to do today.
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useStore } from './store';
 import { PATH, todayOf, type Stop } from './path';
 import { episodeById, mockById } from './b2';
@@ -8,15 +8,21 @@ import { picsOf, marco } from './pics';
 import { asset } from './audio';
 import { thaiDate, todayISO } from './dates';
 import { go } from './ui';
+import { FREE_DAYS, useSignedIn } from './membership';
+import { WelcomePage } from './Account';
 
 const picOf = (st: Stop) => { const f = picsOf(st.id)[0]?.file; return f ? asset(f) : null; };
 const toneOf = (st: Stop) => (st.kind === 'mock' ? 'mock' : episodeById(st.id)?.track ?? 'grammar');
 const aboutOf = (st: Stop) => (st.kind === 'mock' ? mockById(st.id)?.intro_th : episodeById(st.id)?.goal_th) ?? '';
 
 export function TodayPage() {
-  const { p, s } = useStore();
+  const { p, s, setSettings } = useStore();
   const t = todayOf(p);
   const { current } = useMemo(() => streaks(studyDays(p)), [p.days]);
+  const signed = useSignedIn();
+  useEffect(() => { if (signed && !s.welcomed) setSettings({ welcomed: true }); }, [signed]);
+  if (!s.welcomed && signed === false && t.doneCount === 0) return <WelcomePage />;
+  const needSignIn = t.now.day > FREE_DAYS && signed !== true;
   const best = p.b2?.eps[t.now.id]?.best;
   const pic = picOf(t.now);
   const pct = Math.round((100 * t.doneCount) / PATH.length);
@@ -39,7 +45,9 @@ export function TodayPage() {
           <p className="sb-about">{aboutOf(t.now)}</p>
           {t.doneToday
             ? <p className="sb-done"><span aria-hidden="true">✅</span>วันนี้เรียนครบแล้ว{best != null && ` · ได้ ${best}%`}</p>
-            : <button className="sb-go" onClick={() => go(t.now.to)}><span>เริ่มวันนี้</span><span className="sb-go-play" aria-hidden="true">▶</span></button>}
+            : needSignIn
+              ? <button className="sb-go" onClick={() => go(t.now.to)}><span>เข้าสู่ระบบเพื่อเรียนต่อ</span><span className="sb-go-play" aria-hidden="true">🔑</span></button>
+              : <button className="sb-go" onClick={() => go(t.now.to)}><span>เริ่มวันนี้</span><span className="sb-go-play" aria-hidden="true">▶</span></button>}
         </div>
       </section>
       </div>
@@ -77,6 +85,7 @@ export function TodayPage() {
 
 export function PathPage() {
   const { p } = useStore();
+  const signed = useSignedIn();
   const t = todayOf(p);
   const done = p.b2?.eps ?? {};
   const [shown, setShown] = useState(Math.max(30, t.now.day + 10));
@@ -95,7 +104,7 @@ export function PathPage() {
             <li key={st.id} className={`trail-stop ${i % 2 ? 'r' : 'l'} ${ok ? 'done' : ''} ${isNow ? 'now' : ''} ${open ? '' : 'locked'} tone-${toneOf(st)}`}>
               {(i === 0 || list[i - 1].week !== st.week) && <p className="trail-week"><span>สัปดาห์ {st.week}</span></p>}
               <button disabled={!open} onClick={() => go(st.to)} aria-current={isNow ? 'step' : undefined} aria-label={`วันที่ ${st.day} ${st.title}${ok ? ' ผ่านแล้ว' : isNow ? ' วันนี้' : ' ยังล็อกอยู่'}`}>
-                <span className="trail-dot" aria-hidden="true">{ok ? '✓' : isNow ? '▶' : st.day}</span>
+                <span className="trail-dot" aria-hidden="true">{ok ? '✓' : isNow ? (st.day > FREE_DAYS && signed !== true ? '🔑' : '▶') : st.day}</span>
                 <span className="trail-card">
                   {pic && <img src={pic} alt="" loading="lazy" />}
                   <span className="trail-text"><small>{st.icon} วันที่ {st.day} · {st.note}</small><b>{st.title}</b></span>

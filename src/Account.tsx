@@ -5,8 +5,10 @@ import type { User } from 'firebase/auth';
 import { useStore } from './store';
 import { exportAll } from './db';
 import { todayISO } from './dates';
-import { accountReady, finishSignInLink, sendSignInLink, signInWithGoogle, signOutNow, watchUser } from './membership';
-import { Back } from './ui';
+import { accountReady, FREE_DAYS, finishSignInLink, sendSignInLink, signInWithGoogle, signOutNow, watchUser } from './membership';
+import { Back, go } from './ui';
+import { marco } from './pics';
+import { PATH } from './path';
 import type { Me } from './types';
 
 const EMPTY_ME: Me = { university: '', major: '', year: '', goal: '' };
@@ -93,6 +95,74 @@ export function AccountPage() {
         <p>ถ้าล้างข้อมูลเบราว์เซอร์ เปลี่ยนเครื่อง หรือใช้โหมดไม่ระบุตัวตน ข้อมูลส่วนตัวและความคืบหน้าจะหายหมด ล็อกอินก็กู้คืนให้ไม่ได้ เพราะเราไม่ได้เก็บไว้</p>
         <button className="acc-backup" onClick={downloadBackup}>💾 ส่งออกไฟล์สำรอง</button>
         <p className="acc-note">ได้ไฟล์ .json เก็บไว้ในไดรฟ์ นำกลับเข้ามาได้ที่ เพิ่มเติม → ตั้งค่า → สำรองข้อมูล → Import</p>
+      </section>
+    </div>
+  );
+}
+
+function GoogleButton({ after }: { after?: () => void }) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  return (
+    <>
+      <button className="acc-google" disabled={busy} onClick={async () => {
+        setBusy(true); setErr('');
+        try { await signInWithGoogle(); after?.(); } catch { setErr('ยังเข้าสู่ระบบไม่สำเร็จ ลองอีกครั้ง'); } finally { setBusy(false); }
+      }}><span aria-hidden="true">🔑</span>{busy ? 'กำลังเปิดหน้าต่าง Google…' : 'เข้าสู่ระบบด้วย Google'}</button>
+      {err && <p role="status" className="acc-err">{err}</p>}
+    </>
+  );
+}
+
+/** First visit: invite sign-in and Notion before the first lesson; trying the free days first stays one tap away. */
+export function WelcomePage() {
+  const { setSettings } = useStore();
+  const done = () => setSettings({ welcomed: true });
+  return (
+    <div className="welcome">
+      <section className="wel-hero">
+        <span className="sb-tape sb-tape-l" aria-hidden="true" /><span className="sb-tape sb-tape-r" aria-hidden="true" />
+        <img className="wel-marco" src={marco('wow')} alt="" width={120} height={120} />
+        <p className="wel-kicker">ยินดีต้อนรับ 👋</p>
+        <h1 className="wel-title">เรียนอังกฤษ<br />วันละ 1 บท</h1>
+        <p className="wel-sub">{PATH.length} วัน ไล่จาก A2 ถึง C1 · ไม่ต้องเลือกเอง เปิดมาแล้วรู้เลยว่าวันนี้เรียนอะไร</p>
+      </section>
+
+      <ol className="wel-steps">
+        <li className="wel-step wel-google">
+          <p className="wel-step-h"><span className="wel-num">1</span>เข้าสู่ระบบด้วย Google</p>
+          <p className="wel-step-p">เรียนครบทุกบท นับวันติดกันให้ ไม่ต้องตั้งรหัสผ่าน</p>
+          {accountReady ? <GoogleButton after={done} /> : <p className="acc-note">🔧 ระบบล็อกอินยังไม่เปิด</p>}
+          <button className="link wel-mail" onClick={() => { done(); go('/account'); }}>ใช้อีเมลแทน →</button>
+        </li>
+        <li className="wel-step wel-notion">
+          <p className="wel-step-h"><span className="wel-num">2</span>เชื่อม Notion <small>ไม่บังคับ</small></p>
+          <p className="wel-step-p">📒 เก็บบันทึกว่าเรียนวันไหน ได้กี่คะแนน ไว้แนบตอนยื่นทุน</p>
+          <button className="wel-soon" disabled>🛠️ กำลังทำ เปิดเร็ว ๆ นี้</button>
+        </li>
+      </ol>
+
+      <button className="sb-all wel-try" onClick={done}>ลองเรียนก่อน {FREE_DAYS} วันแรก →</button>
+      <p className="wel-fine">🔒 เราไม่เห็นและไม่เก็บรหัสผ่าน · ข้อมูลส่วนตัวเก็บในเครื่องคุณเท่านั้น</p>
+    </div>
+  );
+}
+
+/** Shown in place of a lesson past the free days until the learner signs in. */
+export function LoginGate({ day, checking }: { day: number; checking: boolean }) {
+  return (
+    <div className="gate">
+      <Back to="/" />
+      <section className="gate-card">
+        <span className="sb-tape sb-tape-l" aria-hidden="true" />
+        <img className="gate-marco" src={marco('calm')} alt="" width={96} height={96} />
+        {checking ? <p className="gate-h">กำลังตรวจสอบการเข้าสู่ระบบ…</p> : <>
+          <p className="gate-badge">🎉 เรียนฟรีครบ {FREE_DAYS} วันแล้ว</p>
+          <h1 className="gate-h">วันที่ {day} ต้องเข้าสู่ระบบก่อน</h1>
+          <p className="gate-p">เข้าสู่ระบบครั้งเดียว แล้วเรียนต่อได้ครบ {PATH.length} วัน ความคืบหน้าเดิมยังอยู่ครบ</p>
+          {accountReady ? <GoogleButton /> : <p className="acc-note">🔧 ระบบล็อกอินยังไม่เปิด</p>}
+          <button className="link wel-mail" onClick={() => go('/account')}>ใช้อีเมลแทน →</button>
+        </>}
       </section>
     </div>
   );

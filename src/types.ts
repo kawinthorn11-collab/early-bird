@@ -57,6 +57,8 @@ export type Settings = {
   stt: 'auto' | 'local' | 'eleven' | 'webspeech'; aiModel: string;
   /** Personal details: kept in this browser only, never sent to a server. */
   me?: Me;
+  /** The first-visit welcome page has been answered (signed in or chose to try first). */
+  welcomed?: boolean;
 };
 export type Me = { university: string; major: string; year: string; goal: string };
 

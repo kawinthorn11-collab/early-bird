@@ -7,6 +7,8 @@ import { Back, Card, Icon, celebrate, go, rich } from './ui';
 import { CountUp, reducedMotion } from './motion';
 import { picsOf, marco, type Pic } from './pics';
 import { PATH, ICON } from './path';
+import { FREE_DAYS, useSignedIn } from './membership';
+import { LoginGate } from './Account';
 const TILT = [-4, 3, -2.5, 5, -3.5, 2];
 import { todayISO } from './dates';
 
@@ -324,12 +326,14 @@ export function EpisodePage({ id }: { id: string }) {
   const ep = episodeById(id);
   const { p, update } = useStore();
   const [phase, setPhase] = useState<'watch' | 'quiz' | 'done'>('watch');
+  const signed = useSignedIn();
   const [score, setScore] = useState<[number, number]>([0, 0]);
   const [key, setKey] = useState(false);
   const items = useMemo(() => ep?.quiz.map((q, i) => asMCQ(q, `${ep.id}-${i}`, ep.title_en)) ?? [], [ep]);
   if (!ep) return <div className="card">ไม่พบตอนนี้ <Back to="/" /></div>;
   const prev = p.b2?.eps[ep.id];
   const stop = PATH.find((x) => x.id === ep.id);
+  if (stop && stop.day > FREE_DAYS && signed !== true) return <LoginGate day={stop.day} checking={signed === null} />;
   const finish = (ok: number, n: number) => {
     setScore([ok, n]); setPhase('done'); celebrate(ok / Math.max(1, n) >= 0.8);
     update((pp) => {
