@@ -1,0 +1,604 @@
+[
+ {
+  "part": 5,
+  "n": 101,
+  "q": "Ms. Abara prefers to format the quarterly sales charts -------, rather than asking the design team for help.",
+  "options": [
+   "she",
+   "her",
+   "hers",
+   "herself"
+  ],
+  "answer": 3,
+  "why_th": "ทำเองโดยไม่ให้คนอื่นช่วย ใช้สรรพนามสะท้อน \"herself\" (ด้วยตัวเอง) ส่วน she, her, hers วางท้ายประโยคหลังกรรมแบบนี้ไม่ได้"
+ },
+ {
+  "part": 5,
+  "n": 102,
+  "q": "Travelers should arrive at the terminal at least two hours before their scheduled -------.",
+  "options": [
+   "deposit",
+   "departure",
+   "dispatch",
+   "distribution"
+  ],
+  "answer": 1,
+  "why_th": "ผู้โดยสารต้องมาถึงก่อนเวลา \"departure\" (ออกเดินทาง) ตัวเลือกอื่นขึ้นต้นด้วย d เหมือนกันแต่แปลว่าเงินมัดจำ การส่งของ และการกระจายสินค้า"
+ },
+ {
+  "part": 5,
+  "n": 103,
+  "q": "Each of the new delivery vans ------- equipped with a satellite navigation system.",
+  "options": [
+   "are",
+   "have been",
+   "is",
+   "being"
+  ],
+  "answer": 2,
+  "why_th": "ประธานจริงคือ \"Each\" ซึ่งเป็นเอกพจน์ จึงใช้ \"is\" กับดักคือคำว่า vans ที่เป็นพหูพจน์ซึ่งอยู่ใกล้ช่องว่าง"
+ },
+ {
+  "part": 5,
+  "n": 104,
+  "q": "The marketing team will ------- a survey to find out how customers feel about the new packaging.",
+  "options": [
+   "conduct",
+   "perform",
+   "behave",
+   "direct"
+  ],
+  "answer": 0,
+  "why_th": "\"conduct a survey\" แปลว่าทำแบบสำรวจ เป็นคู่คำตายตัว ส่วน perform ใช้กับงานหรือการแสดง และ behave ไม่มีกรรม"
+ },
+ {
+  "part": 5,
+  "n": 105,
+  "q": "The new assembly line has allowed Tremont Motors to increase ------- by nearly twenty percent.",
+  "options": [
+   "produce",
+   "productive",
+   "productively",
+   "production"
+  ],
+  "answer": 3,
+  "why_th": "หลังกริยา increase ต้องเป็นคำนามที่เป็นกรรม \"production\" (การผลิต) ส่วน produce ในรูปคำนามแปลว่าผักผลไม้ ไม่เข้ากับโรงงานรถยนต์"
+ },
+ {
+  "part": 5,
+  "n": 106,
+  "q": "Ms. Villanueva will ------- the opening speech at this year's logistics conference in Busan.",
+  "options": [
+   "talk",
+   "deliver",
+   "announce",
+   "express"
+  ],
+  "answer": 1,
+  "why_th": "\"deliver a speech\" แปลว่ากล่าวสุนทรพจน์ ส่วน talk ต้องมี about หรือ to และ announce หรือ express ไม่ใช้กับ speech"
+ },
+ {
+  "part": 5,
+  "n": 107,
+  "q": "We look forward to ------- with your team on the redesign of the hotel lobby.",
+  "options": [
+   "work",
+   "worked",
+   "working",
+   "be worked"
+  ],
+  "answer": 2,
+  "why_th": "\"look forward to\" ตัว to เป็นบุพบท จึงตามด้วยกริยาเติม -ing คือ \"working\" กับดักคือคิดว่า to ต้องตามด้วยกริยาช่องหนึ่ง"
+ },
+ {
+  "part": 5,
+  "n": 108,
+  "q": "Due to a scheduling -------, the interview with the job candidate has been moved to Wednesday.",
+  "options": [
+   "contrast",
+   "contest",
+   "context",
+   "conflict"
+  ],
+  "answer": 3,
+  "why_th": "\"scheduling conflict\" แปลว่าตารางเวลาชนกัน จึงต้องเลื่อนนัด ตัวเลือกอื่นหน้าตาคล้ายกันแต่แปลว่าความแตกต่าง การแข่งขัน และบริบท"
+ },
+ {
+  "part": 5,
+  "n": 109,
+  "q": "Applicants must submit ------- a cover letter and a copy of their professional certificate.",
+  "options": [
+   "both",
+   "either",
+   "neither",
+   "whether"
+  ],
+  "answer": 0,
+  "why_th": "คำเชื่อมคู่ \"both ... and\" แปลว่าทั้งสองอย่าง ส่วน either ต้องคู่กับ or และ neither ต้องคู่กับ nor"
+ },
+ {
+  "part": 5,
+  "n": 110,
+  "q": "All laboratory staff are required to wear protective ------- while handling chemicals.",
+  "options": [
+   "wardrobe",
+   "outfit",
+   "gear",
+   "costume"
+  ],
+  "answer": 2,
+  "why_th": "\"protective gear\" แปลว่าอุปกรณ์ป้องกัน เป็นคู่คำที่ใช้บ่อย ส่วน wardrobe, outfit, costume หมายถึงเสื้อผ้าทั่วไปหรือชุดแต่งกาย"
+ },
+ {
+  "part": 5,
+  "n": 111,
+  "q": "------- the shipment clears customs by Tuesday, the store will not be able to open on schedule.",
+  "options": [
+   "Because",
+   "Unless",
+   "Although",
+   "Despite"
+  ],
+  "answer": 1,
+  "why_th": "\"Unless\" แปลว่าถ้าไม่ คือถ้าของไม่ผ่านศุลกากรก็เปิดร้านไม่ได้ ส่วน Because กับ Although ทำให้ความหมายขัดกัน และ Despite ต้องตามด้วยคำนาม"
+ },
+ {
+  "part": 5,
+  "n": 112,
+  "q": "Gorsky Interiors offers a two-year ------- on all of its custom-made furniture.",
+  "options": [
+   "license",
+   "permit",
+   "warranty",
+   "certificate"
+  ],
+  "answer": 2,
+  "why_th": "ร้านเฟอร์นิเจอร์ให้ \"warranty\" (การรับประกันสินค้า) สองปี ส่วน license และ permit คือใบอนุญาต ไม่เกี่ยวกับการรับประกัน"
+ },
+ {
+  "part": 5,
+  "n": 113,
+  "q": "The second-floor meeting room is nearly ------- as the main conference hall.",
+  "options": [
+   "larger",
+   "as large",
+   "large",
+   "largest"
+  ],
+  "answer": 1,
+  "why_th": "มี as ตามหลังช่องว่าง จึงเป็นโครงสร้าง \"as ... as\" (เท่ากับ) คือ \"as large\" ส่วน larger ต้องใช้กับ than"
+ },
+ {
+  "part": 5,
+  "n": 114,
+  "q": "Hotel guests may store their luggage at the front desk ------- of charge.",
+  "options": [
+   "clear",
+   "empty",
+   "out",
+   "free"
+  ],
+  "answer": 3,
+  "why_th": "\"free of charge\" แปลว่าไม่เสียค่าใช้จ่าย เป็นสำนวนตายตัว ตัวเลือกอื่นแปลว่าว่างหรือโล่งได้เหมือนกันแต่ไม่ใช้กับ of charge"
+ },
+ {
+  "part": 5,
+  "n": 115,
+  "q": "The quarterly report shows a ------- increase in online orders compared with last spring.",
+  "options": [
+   "significance",
+   "significant",
+   "signify",
+   "significantly"
+  ],
+  "answer": 1,
+  "why_th": "ระหว่าง a กับคำนาม increase ต้องเป็นคุณศัพท์ \"significant\" (อย่างมีนัยสำคัญ) ส่วน significantly เป็นกริยาวิเศษณ์ ขยายคำนามไม่ได้"
+ },
+ {
+  "part": 5,
+  "n": 116,
+  "q": "Please ------- from using mobile phones during the safety training session.",
+  "options": [
+   "avoid",
+   "prevent",
+   "refrain",
+   "resist"
+  ],
+  "answer": 2,
+  "why_th": "\"refrain from + -ing\" แปลว่างดเว้น ส่วน avoid ตามด้วย -ing ได้ทันทีโดยไม่มี from และ prevent ต้องมีกรรมก่อน from"
+ },
+ {
+  "part": 5,
+  "n": 117,
+  "q": "------- the heavy rain, the outdoor product launch drew more than five hundred visitors.",
+  "options": [
+   "Although",
+   "Despite",
+   "However",
+   "Even"
+  ],
+  "answer": 1,
+  "why_th": "หลังช่องว่างเป็นคำนาม the heavy rain ไม่ใช่ประโยค จึงใช้บุพบท \"Despite\" ส่วน Although เป็นคำเชื่อมที่ต้องตามด้วยประโยคเต็ม"
+ },
+ {
+  "part": 5,
+  "n": 118,
+  "q": "Ms. Oyelaran has asked her assistant to ------- a meeting room for Thursday's client visit.",
+  "options": [
+   "preserve",
+   "conserve",
+   "observe",
+   "reserve"
+  ],
+  "answer": 3,
+  "why_th": "\"reserve a room\" แปลว่าจองห้อง ตัวเลือกอื่นลงท้ายด้วย -serve เหมือนกันแต่แปลว่าถนอม ประหยัด และสังเกต"
+ },
+ {
+  "part": 5,
+  "n": 119,
+  "q": "Mr. Whitcombe had the carpets in the reception area ------- over the holiday weekend.",
+  "options": [
+   "clean",
+   "cleaning",
+   "cleaned",
+   "to clean"
+  ],
+  "answer": 2,
+  "why_th": "โครงสร้าง causative \"have + สิ่งของ + V3\" หมายถึงให้คนอื่นทำให้ พรมถูกทำความสะอาด จึงใช้ \"cleaned\""
+ },
+ {
+  "part": 5,
+  "n": 120,
+  "q": "The company's new parental leave policy has been well ------- by employees.",
+  "options": [
+   "received",
+   "obtained",
+   "collected",
+   "gained"
+  ],
+  "answer": 0,
+  "why_th": "\"be well received\" แปลว่าได้รับการตอบรับดี ส่วน obtained, collected, gained แปลว่าได้มาหรือเก็บสะสม ไม่ใช้กับ well ในความหมายนี้"
+ },
+ {
+  "part": 5,
+  "n": 121,
+  "q": "Our proposal was submitted on time, but the consultants from Halvorsen Group did not send ------- until the following week.",
+  "options": [
+   "they",
+   "them",
+   "their",
+   "theirs"
+  ],
+  "answer": 3,
+  "why_th": "ต้องการสรรพนามที่แทน their proposal ทั้งก้อนเป็นกรรม จึงใช้ \"theirs\" ส่วน their ต้องมีคำนามตามหลัง"
+ },
+ {
+  "part": 5,
+  "n": 122,
+  "q": "Travel expenses will be ------- once the employee submits all original invoices.",
+  "options": [
+   "rewarded",
+   "reimbursed",
+   "recovered",
+   "resumed"
+  ],
+  "answer": 1,
+  "why_th": "ค่าเดินทางจะ \"reimbursed\" (เบิกคืนให้) เมื่อส่งใบแจ้งหนี้ ส่วน rewarded แปลว่าให้รางวัล และ resumed แปลว่าเริ่มใหม่"
+ },
+ {
+  "part": 5,
+  "n": 123,
+  "q": "Tickets for the factory tour are limited, so visitors are ------- advised to book in advance.",
+  "options": [
+   "heavily",
+   "deeply",
+   "strongly",
+   "widely"
+  ],
+  "answer": 2,
+  "why_th": "\"strongly advised\" แปลว่าแนะนำอย่างยิ่ง เป็นคู่คำตายตัว ส่วน heavily และ deeply ไม่ใช้กับ advise"
+ },
+ {
+  "part": 5,
+  "n": 124,
+  "q": "The conference will be held at the Wexford Center, ------- more than two thousand people can be seated.",
+  "options": [
+   "which",
+   "when",
+   "what",
+   "where"
+  ],
+  "answer": 3,
+  "why_th": "อ้างถึงสถานที่และหลังช่องว่างมีประโยคครบแล้ว จึงใช้ \"where\" ส่วน which ต้องใช้ในกรณีที่ประโยคหลังขาดประธานหรือกรรม"
+ },
+ {
+  "part": 5,
+  "n": 125,
+  "q": "Fairmont Grocers will ------- a loyalty program that rewards customers with discounts on fresh produce.",
+  "options": [
+   "introduce",
+   "induce",
+   "reproduce",
+   "reduce"
+  ],
+  "answer": 0,
+  "why_th": "\"introduce a program\" แปลว่าเปิดตัวโครงการใหม่ ตัวเลือกอื่นลงท้ายด้วย -duce เหมือนกันแต่แปลว่าชักนำ ผลิตซ้ำ และลด"
+ },
+ {
+  "part": 5,
+  "n": 126,
+  "q": "Due to its ------- location near the train station, the hotel is popular with business travelers.",
+  "options": [
+   "middle",
+   "central",
+   "interior",
+   "core"
+  ],
+  "answer": 1,
+  "why_th": "\"central location\" แปลว่าทำเลใจกลาง เดินทางสะดวก ส่วน middle ใช้กับตำแหน่งตรงกลางของสิ่งของ ไม่ใช้กับทำเลแบบนี้"
+ },
+ {
+  "part": 5,
+  "n": 127,
+  "q": "Mr. Takahara ------- in the accounting department since he joined the firm in 2019.",
+  "options": [
+   "works",
+   "worked",
+   "has worked",
+   "is working"
+  ],
+  "answer": 2,
+  "why_th": "มี since บอกจุดเริ่มต้นในอดีตที่ต่อเนื่องถึงปัจจุบัน จึงใช้ present perfect \"has worked\""
+ },
+ {
+  "part": 5,
+  "n": 128,
+  "q": "The ------- for submitting proposals for the city's new library project is March 31st.",
+  "options": [
+   "timeline",
+   "headline",
+   "outline",
+   "deadline"
+  ],
+  "answer": 3,
+  "why_th": "วันสุดท้ายที่ต้องส่งคือ \"deadline\" (กำหนดส่ง) ตัวเลือกอื่นลงท้ายด้วย -line เหมือนกันแต่แปลว่าลำดับเวลา พาดหัวข่าว และโครงร่าง"
+ },
+ {
+  "part": 5,
+  "n": 129,
+  "q": "Ms. Pradhan was ------- for her outstanding contribution to the company's recycling program.",
+  "options": [
+   "commanded",
+   "commended",
+   "commented",
+   "commenced"
+  ],
+  "answer": 1,
+  "why_th": "\"commended for\" แปลว่าได้รับคำชมเชยเพราะ ส่วน commanded แปลว่าสั่งการ commented แปลว่าแสดงความเห็น และ commenced แปลว่าเริ่ม"
+ },
+ {
+  "part": 5,
+  "n": 130,
+  "q": "Before signing the lease, tenants should read the terms and ------- carefully.",
+  "options": [
+   "conditions",
+   "situations",
+   "positions",
+   "circumstances"
+  ],
+  "answer": 0,
+  "why_th": "\"terms and conditions\" แปลว่าข้อกำหนดและเงื่อนไข เป็นคู่คำตายตัวในสัญญา ส่วน circumstances แปลว่าสถานการณ์แวดล้อม"
+ },
+ {
+  "part": 6,
+  "set": 1,
+  "kind": "email",
+  "title": "Email: Your upcoming stay",
+  "text": "To: Daniel Ferro\nFrom: Guest Services, Bayshore Grand Hotel\nSubject: Your upcoming stay\n\nDear Mr. Ferro,\n\nThank you for choosing the Bayshore Grand Hotel. We are pleased to confirm your reservation for a deluxe room from October 8th to October 11th. -131-\n\nAs you requested, your room is on a high floor with a view of the harbor. Check-in begins at 2:00 P.M. If you arrive earlier, our staff will be happy to -132- your bags until your room is ready.\n\nYou mentioned that you will be attending the Coastal Trade Expo during your stay. -133-, we have arranged a free shuttle to the exhibition hall each morning. Simply sign up at the front desk the evening before.\n\nShould you need anything before your arrival, please do not -134- to contact us.\n\nSincerely,\nAmira Haddad\nGuest Services",
+  "questions": [
+   {
+    "n": 131,
+    "options": [
+     "Your confirmation number has also been sent to your mobile phone.",
+     "Unfortunately, no deluxe rooms are available on any of those dates at the moment.",
+     "The hotel first opened its doors to guests in 1962.",
+     "The harbor area is well known for its seafood restaurants."
+    ],
+    "answer": 0,
+    "why_th": "ประโยคก่อนหน้ายืนยันการจองห้อง จึงต่อด้วยเรื่องหมายเลขยืนยันได้ลื่นที่สุด ส่วนข้อที่บอกว่าไม่มีห้องว่างขัดกับการยืนยันการจอง"
+   },
+   {
+    "n": 132,
+    "options": [
+     "look after",
+     "look into",
+     "look up",
+     "look over"
+    ],
+    "answer": 0,
+    "why_th": "\"look after\" แปลว่าดูแลหรือฝากไว้ให้ เหมาะกับการเก็บกระเป๋าระหว่างรอห้อง ส่วน look into แปลว่าตรวจสอบ และ look over แปลว่าตรวจดูคร่าว ๆ"
+   },
+   {
+    "n": 133,
+    "options": [
+     "In contrast",
+     "For this reason",
+     "Even so",
+     "On the other hand"
+    ],
+    "answer": 1,
+    "why_th": "ประโยคก่อนหน้าบอกว่าแขกจะไปงานแสดงสินค้า โรงแรมจึงจัดรถรับส่งให้ ใช้ \"For this reason\" (ด้วยเหตุนี้) ต้องอ่านประโยคก่อนหน้าจึงจะตอบได้"
+   },
+   {
+    "n": 134,
+    "options": [
+     "delay",
+     "pause",
+     "hesitate",
+     "wait"
+    ],
+    "answer": 2,
+    "why_th": "\"do not hesitate to contact us\" แปลว่าติดต่อเราได้เลยไม่ต้องลังเล เป็นสำนวนในอีเมลธุรกิจ ส่วน delay และ wait ไม่ใช้ในสำนวนนี้"
+   }
+  ]
+ },
+ {
+  "part": 6,
+  "set": 2,
+  "kind": "article",
+  "title": "Article: Textile maker turns to solar power",
+  "text": "Riverton (April 9) — Calloway Textiles, one of the region's oldest clothing manufacturers, finished installing more than 3,000 solar panels on the roof of its main factory last month. The company says the panels will -135- about forty percent of the building's electricity needs.\n\nThe project cost nearly $2 million, but company president Lena Sorvik expects it to pay for itself within eight years. -136- \"Energy is one of our largest expenses,\" she noted. \"Every dollar we save can be -137- in our workers and our equipment.\"\n\nCalloway is not the only local business going green. Several firms in the Riverton Industrial Park have announced plans to follow -138- example.",
+  "questions": [
+   {
+    "n": 135,
+    "options": [
+     "cover",
+     "reach",
+     "spend",
+     "achieve"
+    ],
+    "answer": 0,
+    "why_th": "\"cover ... needs\" แปลว่ารองรับหรือครอบคลุมความต้องการ (ไฟฟ้าราวสี่สิบเปอร์เซ็นต์) ส่วน reach และ achieve ใช้กับเป้าหมาย ไม่ใช้กับ needs"
+   },
+   {
+    "n": 136,
+    "options": [
+     "Solar panels are usually installed by specialized contractors.",
+     "The factory employs workers from three neighboring towns.",
+     "Ms. Sorvik joined the company as a fabric designer in 2004 after finishing college.",
+     "Electricity prices in the region have risen steadily for a decade."
+    ],
+    "answer": 3,
+    "why_th": "ประโยคนี้อธิบายว่าทำไมโครงการจะคืนทุนได้ และเชื่อมกับคำพูดถัดไปที่ว่าค่าพลังงานเป็นค่าใช้จ่ายใหญ่ ส่วนตัวเลือกอื่นไม่เกี่ยวกับเรื่องค่าไฟ"
+   },
+   {
+    "n": 137,
+    "options": [
+     "invested",
+     "invests",
+     "investing",
+     "investment"
+    ],
+    "answer": 0,
+    "why_th": "หลัง can be ต้องเป็น passive คือ \"can be invested\" (ถูกนำไปลงทุน) ส่วน investment เป็นคำนาม และ investing ไม่ใช่รูป passive"
+   },
+   {
+    "n": 138,
+    "options": [
+     "their",
+     "its",
+     "his",
+     "her"
+    ],
+    "answer": 1,
+    "why_th": "ต้องอ่านประโยคก่อนหน้า example ที่พูดถึงเป็นของ Calloway ซึ่งเป็นบริษัทเอกพจน์ จึงใช้ \"its\" กับดักคือ their ที่ดูเหมือนอ้างถึง firms"
+   }
+  ]
+ },
+ {
+  "part": 6,
+  "set": 3,
+  "kind": "notice",
+  "title": "Notice: Changes at Westbrook Family Clinic",
+  "text": "Notice to Patients\n\nBeginning Monday, March 3rd, Westbrook Family Clinic will open at 7:30 A.M. instead of 9:00 A.M. on weekdays. This change is intended to serve patients who need to see a doctor -139- going to work.\n\nThe clinic will also begin sending appointment reminders by text message. -140- If you would prefer to receive reminders by email, please let the reception staff know at your next visit.\n\nPatients who are unable to keep an appointment are asked to call at least 24 hours in advance. Last-minute cancellations make it difficult for us to offer the time to -141- patients. -142-, a fee of $25 may be charged for appointments missed without notice.\n\nThank you for your understanding.",
+  "questions": [
+   {
+    "n": 139,
+    "options": [
+     "before",
+     "during",
+     "until",
+     "while"
+    ],
+    "answer": 0,
+    "why_th": "คลินิกเปิดเช้าขึ้นเพื่อให้คนไปหาหมอได้ \"before going to work\" (ก่อนไปทำงาน) ส่วน during ต้องตามด้วยคำนาม ไม่ใช่ -ing"
+   },
+   {
+    "n": 140,
+    "options": [
+     "Flu vaccines are now available at the pharmacy downstairs.",
+     "The clinic's parking lot will be repaved this summer.",
+     "Each reminder will be sent two days before your scheduled visit.",
+     "Dr. Ahn has worked at the clinic for fifteen years."
+    ],
+    "answer": 2,
+    "why_th": "ประโยคก่อนหน้าพูดถึงการส่งข้อความเตือนนัด จึงต่อด้วยรายละเอียดว่าจะส่งเมื่อไร และประโยคถัดไปก็ยังพูดเรื่องการเตือนนัดต่อ"
+   },
+   {
+    "n": 141,
+    "options": [
+     "another",
+     "each other",
+     "others",
+     "other"
+    ],
+    "answer": 3,
+    "why_th": "หน้าคำนามพหูพจน์ patients ต้องใช้ \"other\" ส่วน another ใช้กับคำนามเอกพจน์ และ others ใช้แทนคำนามโดยไม่มีคำนามตามหลัง"
+   },
+   {
+    "n": 142,
+    "options": [
+     "For this reason",
+     "Even so",
+     "By contrast",
+     "In the meantime"
+    ],
+    "answer": 0,
+    "why_th": "การยกเลิกกะทันหันสร้างปัญหาให้คลินิก ประโยคนี้จึงเป็นผลที่ตามมาคือเก็บค่าปรับ ใช้ \"For this reason\" ต้องดูเหตุจากประโยคก่อนหน้า"
+   }
+  ]
+ },
+ {
+  "part": 6,
+  "set": 4,
+  "kind": "memo",
+  "title": "Memo: New scanning devices",
+  "text": "To: All Warehouse Staff\nFrom: Tomasz Wilk, Operations Manager\nDate: September 15th\nRe: New scanning devices\n\nNext week, the warehouse will begin using new handheld scanners to track incoming and outgoing shipments. The devices are lighter than the ones we use now, and their batteries last twice as long. -143-, they will connect directly to our inventory database, so stock levels will be updated -144-.\n\nTraining sessions will run on Monday and Tuesday mornings, and each one lasts about an hour. -145- Supervisors will post the schedule in the break room by Friday.\n\nThe old scanners should be returned to the equipment room once you have received your new device. Please make sure they are -146- charged before you hand them in.",
+  "questions": [
+   {
+    "n": 143,
+    "options": [
+     "Moreover",
+     "However",
+     "Otherwise",
+     "Instead"
+    ],
+    "answer": 0,
+    "why_th": "ประโยคก่อนหน้าบอกข้อดีของเครื่องใหม่ ประโยคนี้เพิ่มข้อดีอีกข้อ จึงใช้ \"Moreover\" (ยิ่งไปกว่านั้น) ไม่ใช่การขัดแย้งแบบ However"
+   },
+   {
+    "n": 144,
+    "options": [
+     "instant",
+     "instantly",
+     "instance",
+     "instants"
+    ],
+    "answer": 1,
+    "why_th": "ช่องว่างขยายกริยา will be updated จึงต้องเป็นกริยาวิเศษณ์ \"instantly\" (ทันที) ส่วน instance แปลว่าตัวอย่าง"
+   },
+   {
+    "n": 145,
+    "options": [
+     "The warehouse was expanded last year to hold more stock.",
+     "Batteries for the old scanners are no longer manufactured.",
+     "All staff who handle shipments must attend one of them.",
+     "Several customers have praised our fast delivery times."
+    ],
+    "answer": 2,
+    "why_th": "ประโยคก่อนหน้าพูดถึงการอบรม \"one of them\" จึงอ้างถึง training sessions และประโยคถัดไปพูดถึงตารางอบรม ตัวเลือกอื่นไม่เกี่ยวกับการอบรม"
+   },
+   {
+    "n": 146,
+    "options": [
+     "full",
+     "fullness",
+     "filled",
+     "fully"
+    ],
+    "answer": 3,
+    "why_th": "ช่องว่างขยายคุณศัพท์ charged จึงต้องเป็นกริยาวิเศษณ์ \"fully\" (ชาร์จจนเต็ม) ส่วน full เป็นคุณศัพท์"
+   }
+  ]
+ }
+]

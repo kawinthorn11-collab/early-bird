@@ -1,0 +1,752 @@
+[
+  {
+    "part": 1,
+    "n": 1,
+    "photo": "A realistic candid photograph of an open-plan office corridor in daylight: a maintenance worker stands on the top step of a free-standing aluminum stepladder and reaches up with both hands toward a round ceiling light fixture, its cover removed. The ladder stands in the middle of the floor, away from the walls. No text or logos anywhere.",
+    "statements": [
+      [
+        "george",
+        "He's leaning a ladder against a wall."
+      ],
+      [
+        "george",
+        "He's reaching toward a light fixture."
+      ],
+      [
+        "george",
+        "He's installing a ceiling fan."
+      ],
+      [
+        "george",
+        "He's climbing down some stairs."
+      ]
+    ],
+    "answer": 1,
+    "why_th": "ช่างกำลังยื่นมือขึ้นไปที่โคมไฟบนเพดาน จึงตรงกับ \"reaching toward a light fixture\" ส่วน \"leaning a ladder against a wall\" ผิดอย่างแนบเนียนเพราะบันไดตั้งอยู่กลางห้อง ไม่ได้พิงผนัง และ \"climbing down some stairs\" ใช้คำใกล้เคียงกับ ladder"
+  },
+  {
+    "part": 1,
+    "n": 2,
+    "photo": "A realistic candid photograph in a clothing store with soft daylight: a woman stands near a clothing rack and holds a dark green jacket up in front of her with both arms, looking at it. She is not wearing it. Folded sweaters lie on a nearby table. No text or logos anywhere.",
+    "statements": [
+      [
+        "will",
+        "She's trying on a jacket."
+      ],
+      [
+        "will",
+        "She's folding some sweaters on a table."
+      ],
+      [
+        "will",
+        "Some jackets are being hung on a rack."
+      ],
+      [
+        "will",
+        "She's holding up a garment."
+      ]
+    ],
+    "answer": 3,
+    "why_th": "ผู้หญิงถือเสื้อแจ็กเก็ตยกขึ้นดู จึงตรงกับ \"holding up a garment\" ส่วน \"trying on a jacket\" เป็นกับดักที่แนบเนียน เพราะเธอยังไม่ได้สวม และ \"folding some sweaters\" ใช้คำนามที่เห็นในภาพแต่กริยาผิด"
+  },
+  {
+    "part": 1,
+    "n": 3,
+    "photo": "A realistic candid photograph in a clean medical laboratory lit by daylight: two technicians in white coats and gloves work at a long bench; one looks into a microscope while the other, standing beside her, writes on a clipboard. Racks of small test tubes are on the bench. No text or logos anywhere.",
+    "statements": [
+      [
+        "chris",
+        "One of the women is looking into a microscope."
+      ],
+      [
+        "chris",
+        "They're both writing notes on their clipboards."
+      ],
+      [
+        "chris",
+        "Some equipment is being unpacked."
+      ],
+      [
+        "chris",
+        "One of the women is taking off her gloves."
+      ]
+    ],
+    "answer": 0,
+    "why_th": "คนหนึ่งกำลังส่องกล้องจุลทรรศน์อยู่ จึงตรงกับประโยคแรก ส่วน \"both writing on clipboards\" ผิดเพราะมีเพียงคนเดียวที่เขียน และ \"taking off her gloves\" ใช้คำนามที่เห็นแต่กริยาผิด"
+  },
+  {
+    "part": 1,
+    "n": 4,
+    "photo": "A realistic candid photograph at an outdoor morning market under a canvas awning: a vendor places a bunch of bananas on a hanging scale while two customers stand at the stall and watch. Baskets of fruit and vegetables are displayed on wooden crates. No text or logos anywhere.",
+    "statements": [
+      [
+        "eric",
+        "Some customers are paying at a register."
+      ],
+      [
+        "eric",
+        "Some fruit is being picked from a tree."
+      ],
+      [
+        "eric",
+        "Some baskets are being stacked on a cart."
+      ],
+      [
+        "eric",
+        "A vendor is weighing some produce."
+      ]
+    ],
+    "answer": 3,
+    "why_th": "คนขายกำลังชั่งกล้วยบนตาชั่ง จึงตรงกับ \"weighing some produce\" ซึ่งใช้คำกว้าง produce แทน bananas ตามแบบ TOEIC ส่วนตัวลวงมีคำที่เกี่ยวกับตลาด (fruit, baskets, customers) แต่การกระทำไม่ตรงกับภาพ"
+  },
+  {
+    "part": 1,
+    "n": 5,
+    "photo": "A realistic photograph of an empty lecture hall in soft daylight: several curved rows of upholstered seats rise gently toward the back and all face a small wooden stage with a podium and a microphone stand. All seats are empty. No people, no text or logos.",
+    "statements": [
+      [
+        "brian",
+        "Some seats are occupied by an audience."
+      ],
+      [
+        "brian",
+        "A stage is being set up for a show."
+      ],
+      [
+        "brian",
+        "A podium has been moved off the stage."
+      ],
+      [
+        "brian",
+        "Rows of seats are facing a stage."
+      ]
+    ],
+    "answer": 3,
+    "why_th": "แถวที่นั่งหันหน้าไปทางเวที จึงตรงกับ \"Rows of seats are facing a stage\" ส่วน \"occupied by an audience\" ผิดเพราะที่นั่งว่างทั้งหมด และ \"being set up\" ผิดเพราะไม่มีคนกำลังจัดเวที ส่วนแท่นพูดยังอยู่บนเวที"
+  },
+  {
+    "part": 1,
+    "n": 6,
+    "photo": "A realistic photograph of a riverside promenade on a calm sunny afternoon: a wide paved walkway runs along a river, with a row of benches and young trees on one side and a low metal railing along the water. A stone bridge crosses the river in the distance. No people, no text or logos.",
+    "statements": [
+      [
+        "will",
+        "A bridge is being repaired."
+      ],
+      [
+        "will",
+        "Some leaves are being swept from a path."
+      ],
+      [
+        "will",
+        "Some benches have been stacked by a tree."
+      ],
+      [
+        "will",
+        "A walkway runs alongside the water."
+      ]
+    ],
+    "answer": 3,
+    "why_th": "ทางเดินทอดยาวเลียบแม่น้ำ จึงตรงกับ \"A walkway runs alongside the water\" ส่วน \"being repaired\" และ \"being swept\" ผิดเพราะไม่มีคนทำ และ \"benches have been stacked\" ใช้คำนามที่เห็นแต่สภาพผิด เพราะม้านั่งตั้งเรียงเป็นแถว"
+  },
+  {
+    "part": 2,
+    "n": 7,
+    "q": [
+      "chris",
+      "When are we supposed to submit the grant proposal?"
+    ],
+    "responses": [
+      [
+        "george",
+        "To the city's arts council."
+      ],
+      [
+        "george",
+        "It was a very generous grant from the city."
+      ],
+      [
+        "george",
+        "Didn't you see Ms. Abara's memo?"
+      ]
+    ],
+    "answer": 2,
+    "why_th": "ตอบด้วยคำถามกลับว่าเห็นบันทึกของคุณ Abara หรือยัง ซึ่งบอกโดยอ้อมว่ากำหนดส่งอยู่ในบันทึกนั้น ส่วน \"To the city's arts council\" ตอบว่าส่งให้ใคร และ \"generous grant\" ซ้ำคำว่า grant"
+  },
+  {
+    "part": 2,
+    "n": 8,
+    "q": [
+      "eric",
+      "Who's taking over the Fairfield account while Martin's away?"
+    ],
+    "responses": [
+      [
+        "will",
+        "That's still being discussed."
+      ],
+      [
+        "will",
+        "He's away until the 20th."
+      ],
+      [
+        "will",
+        "The account number is on the form."
+      ]
+    ],
+    "answer": 0,
+    "why_th": "ตอบว่ายังตกลงกันไม่ได้ ซึ่งเป็นคำตอบอ้อมที่พบบ่อยใน TOEIC ส่วน \"away until the 20th\" ซ้ำคำว่า away และตอบเรื่องเวลา และ \"account number\" ซ้ำคำว่า account"
+  },
+  {
+    "part": 2,
+    "n": 9,
+    "q": [
+      "george",
+      "The projector in Room B keeps shutting off."
+    ],
+    "responses": [
+      [
+        "brian",
+        "Please shut the door behind you when you leave."
+      ],
+      [
+        "brian",
+        "Let's use Room D then; it's free."
+      ],
+      [
+        "brian",
+        "The project is nearly complete."
+      ]
+    ],
+    "answer": 1,
+    "why_th": "เสนอทางแก้คือย้ายไปใช้ห้อง D ซึ่งว่างอยู่ ส่วน \"shut the door\" ซ้ำคำว่า shut และ \"project\" เสียงคล้าย projector"
+  },
+  {
+    "part": 2,
+    "n": 10,
+    "q": [
+      "will",
+      "Would you rather meet the vendor this week or next?"
+    ],
+    "responses": [
+      [
+        "chris",
+        "My calendar's fairly open either way."
+      ],
+      [
+        "chris",
+        "He sold us the vending machines in the lobby."
+      ],
+      [
+        "chris",
+        "Yes, we met him last month."
+      ]
+    ],
+    "answer": 0,
+    "why_th": "ตอบว่าว่างทั้งสองสัปดาห์ ให้เลือกได้ตามสะดวก ส่วน \"vending\" เสียงคล้าย vendor และ \"Yes\" ใช้ตอบคำถามแบบให้เลือกไม่ได้"
+  },
+  {
+    "part": 2,
+    "n": 11,
+    "q": [
+      "brian",
+      "Why is the loading dock so crowded this morning?"
+    ],
+    "responses": [
+      [
+        "eric",
+        "Loading usually starts at eight."
+      ],
+      [
+        "eric",
+        "The dock workers' union met with management last week."
+      ],
+      [
+        "eric",
+        "Two deliveries were booked for the same time."
+      ]
+    ],
+    "answer": 2,
+    "why_th": "ให้เหตุผลว่ามีการนัดส่งของสองเจ้าพร้อมกัน ส่วน \"Loading usually starts at eight\" ซ้ำคำว่า loading และตอบเรื่องเวลา และอีกข้อซ้ำคำว่า dock"
+  },
+  {
+    "part": 2,
+    "n": 12,
+    "q": [
+      "eric",
+      "Has the new receptionist finished her training?"
+    ],
+    "responses": [
+      [
+        "george",
+        "The train was right on time."
+      ],
+      [
+        "george",
+        "At the reception desk on the ground floor downstairs."
+      ],
+      [
+        "george",
+        "She's shadowing Gabriel until Friday."
+      ]
+    ],
+    "answer": 2,
+    "why_th": "บอกโดยอ้อมว่ายังไม่จบ เพราะยังเรียนงานตามคุณ Gabriel ถึงวันศุกร์ ส่วน \"train\" เสียงคล้าย training และ \"reception desk\" ซ้ำรากคำ receptionist"
+  },
+  {
+    "part": 2,
+    "n": 13,
+    "q": [
+      "will",
+      "Shouldn't we confirm the catering order by now?"
+    ],
+    "responses": [
+      [
+        "chris",
+        "Please order the vegetarian option for everyone."
+      ],
+      [
+        "chris",
+        "Ms. Ferreira took care of that yesterday."
+      ],
+      [
+        "chris",
+        "I'm sure the firm will agree."
+      ]
+    ],
+    "answer": 1,
+    "why_th": "ตอบว่าคุณ Ferreira จัดการยืนยันไปแล้วเมื่อวาน ส่วน \"Order\" ซ้ำคำ และ \"firm\" เสียงคล้าย confirm"
+  },
+  {
+    "part": 2,
+    "n": 14,
+    "q": [
+      "chris",
+      "How did the focus group react to the new packaging?"
+    ],
+    "responses": [
+      [
+        "brian",
+        "Most of them preferred the old design."
+      ],
+      [
+        "brian",
+        "We'll package them by hand at the main warehouse."
+      ],
+      [
+        "brian",
+        "In a conference room downtown."
+      ]
+    ],
+    "answer": 0,
+    "why_th": "How ในที่นี้ถามปฏิกิริยา การตอบว่าส่วนใหญ่ชอบแบบเก่ามากกว่าจึงถูก ส่วน \"package\" ซ้ำรากคำ และ \"In a conference room\" ตอบ Where"
+  },
+  {
+    "part": 2,
+    "n": 15,
+    "q": [
+      "george",
+      "Could you forward me the minutes from yesterday's meeting?"
+    ],
+    "responses": [
+      [
+        "will",
+        "It lasted about ninety minutes."
+      ],
+      [
+        "will",
+        "Jonas is still typing them up."
+      ],
+      [
+        "will",
+        "I'll forward your calls to my desk."
+      ]
+    ],
+    "answer": 1,
+    "why_th": "ตอบโดยอ้อมว่ายังส่งให้ไม่ได้ เพราะ Jonas ยังพิมพ์บันทึกการประชุมไม่เสร็จ ส่วน \"ninety minutes\" ใช้ minutes ที่แปลว่านาที เป็นกับดักคำพ้อง และ \"forward\" ซ้ำคำ"
+  },
+  {
+    "part": 2,
+    "n": 16,
+    "q": [
+      "brian",
+      "Where's the best place to advertise the open positions?"
+    ],
+    "responses": [
+      [
+        "eric",
+        "Positions one and two are filled."
+      ],
+      [
+        "eric",
+        "It was a very memorable ad on the local radio station."
+      ],
+      [
+        "eric",
+        "Our last hires came through referrals."
+      ]
+    ],
+    "answer": 2,
+    "why_th": "ตอบโดยอ้อมว่าพนักงานรอบที่แล้วมาจากการแนะนำต่อ จึงอาจไม่ต้องลงโฆษณา ส่วน \"Positions one and two\" ซ้ำคำว่า positions และ \"ad\" เกี่ยวกับ advertise แต่ไม่ตอบคำถาม"
+  },
+  {
+    "part": 2,
+    "n": 17,
+    "q": [
+      "eric",
+      "We should replace the lobby carpet before the inspection."
+    ],
+    "responses": [
+      [
+        "chris",
+        "When exactly is the inspector coming?"
+      ],
+      [
+        "chris",
+        "It was placed there last week."
+      ],
+      [
+        "chris",
+        "The lobby is on the ground floor near the elevators."
+      ]
+    ],
+    "answer": 0,
+    "why_th": "ถามกลับเพื่อดูว่ามีเวลาพอหรือไม่ ซึ่งเป็นปฏิกิริยาที่เป็นธรรมชาติ ส่วน \"placed\" เสียงคล้าย replace และ \"lobby\" ซ้ำคำ"
+  },
+  {
+    "part": 2,
+    "n": 18,
+    "q": [
+      "will",
+      "What did the landlord say about renewing the lease?"
+    ],
+    "responses": [
+      [
+        "george",
+        "We renewed our passports in May."
+      ],
+      [
+        "george",
+        "He hasn't returned my calls."
+      ],
+      [
+        "george",
+        "It's a much newer building."
+      ]
+    ],
+    "answer": 1,
+    "why_th": "ตอบว่าเจ้าของยังไม่โทรกลับ จึงยังไม่รู้คำตอบ ส่วน \"renewed\" ซ้ำรากคำ และ \"newer\" เสียงคล้าย renewing"
+  },
+  {
+    "part": 2,
+    "n": 19,
+    "q": [
+      "chris",
+      "This printer's still under warranty, isn't it?"
+    ],
+    "responses": [
+      [
+        "eric",
+        "Print it on both sides, please."
+      ],
+      [
+        "eric",
+        "I'd warn them before you go."
+      ],
+      [
+        "eric",
+        "Only until the end of the month."
+      ]
+    ],
+    "answer": 2,
+    "why_th": "ตอบว่ายังอยู่ในประกัน แต่ถึงสิ้นเดือนนี้เท่านั้น ส่วน \"Print\" ซ้ำรากคำ และ \"warn\" เสียงคล้าย warranty"
+  },
+  {
+    "part": 2,
+    "n": 20,
+    "q": [
+      "george",
+      "Which of the two proposals did the board go with?"
+    ],
+    "responses": [
+      [
+        "will",
+        "Neither; they've asked for a third one."
+      ],
+      [
+        "will",
+        "The board meets every quarter in the main office."
+      ],
+      [
+        "will",
+        "Two copies for each member."
+      ]
+    ],
+    "answer": 0,
+    "why_th": "ตอบว่าไม่เลือกทั้งคู่ แต่ขอแบบที่สาม ซึ่งเป็นคำตอบอ้อมแบบ TOEIC ส่วน \"board meets\" ซ้ำคำว่า board และ \"Two copies\" ซ้ำคำว่า two"
+  },
+  {
+    "part": 2,
+    "n": 21,
+    "q": [
+      "brian",
+      "Are the quarterly tax forms ready to file?"
+    ],
+    "responses": [
+      [
+        "chris",
+        "The file cabinet is completely full."
+      ],
+      [
+        "chris",
+        "Four times a year, I think, like the sales reports."
+      ],
+      [
+        "chris",
+        "I'm still waiting on two receipts."
+      ]
+    ],
+    "answer": 2,
+    "why_th": "ตอบโดยอ้อมว่ายังไม่พร้อม เพราะยังรอใบเสร็จอีกสองใบ ส่วน \"file cabinet\" ใช้ file คนละความหมาย และ \"Four times a year\" เล่นกับคำว่า quarterly"
+  },
+  {
+    "part": 2,
+    "n": 22,
+    "q": [
+      "will",
+      "Who should I ask about reimbursement for my travel costs?"
+    ],
+    "responses": [
+      [
+        "brian",
+        "It was a costly trip, wasn't it?"
+      ],
+      [
+        "brian",
+        "There's a form on the intranet."
+      ],
+      [
+        "brian",
+        "I usually travel by train."
+      ]
+    ],
+    "answer": 1,
+    "why_th": "ตอบโดยอ้อมว่าไม่ต้องถามใคร ให้กรอกแบบฟอร์มบนอินทราเน็ตได้เลย ส่วน \"costly\" และ \"travel\" ซ้ำคำจากคำถาม"
+  },
+  {
+    "part": 2,
+    "n": 23,
+    "q": [
+      "eric",
+      "I can't find the manual for the new scanner."
+    ],
+    "responses": [
+      [
+        "george",
+        "I'll scan them for you later."
+      ],
+      [
+        "george",
+        "Most of it is online now."
+      ],
+      [
+        "george",
+        "It's mostly manual labor."
+      ]
+    ],
+    "answer": 1,
+    "why_th": "บอกว่าคู่มือส่วนใหญ่อยู่ออนไลน์ เป็นทางออกโดยอ้อม ส่วน \"scan\" ซ้ำรากคำ และ \"manual labor\" ใช้ manual คนละความหมาย"
+  },
+  {
+    "part": 2,
+    "n": 24,
+    "q": [
+      "chris",
+      "How long has Mr. Achebe been with the firm?"
+    ],
+    "responses": [
+      [
+        "eric",
+        "Longer than anyone in our department."
+      ],
+      [
+        "eric",
+        "At the firm's Toronto office."
+      ],
+      [
+        "eric",
+        "For a two-week stay at the company apartment, I think."
+      ]
+    ],
+    "answer": 0,
+    "why_th": "ตอบโดยอ้อมว่าอยู่นานกว่าทุกคนในแผนก ส่วน \"Toronto office\" ตอบ Where และ \"two-week stay\" เป็นช่วงเวลาแต่พูดถึงการพัก ไม่ใช่อายุงาน"
+  },
+  {
+    "part": 2,
+    "n": 25,
+    "q": [
+      "george",
+      "Let's move the staff picnic indoors in case it rains."
+    ],
+    "responses": [
+      [
+        "will",
+        "We moved offices back in May."
+      ],
+      [
+        "will",
+        "It rained a lot last spring."
+      ],
+      [
+        "will",
+        "The forecast says it'll be sunny."
+      ]
+    ],
+    "answer": 2,
+    "why_th": "ตอบโดยอ้อมว่าไม่จำเป็น เพราะพยากรณ์อากาศบอกว่าแดดดี ส่วน \"moved\" และ \"rained\" ซ้ำคำจากคำถาม"
+  },
+  {
+    "part": 2,
+    "n": 26,
+    "q": [
+      "brian",
+      "Why don't you take the express train instead?"
+    ],
+    "responses": [
+      [
+        "chris",
+        "It doesn't stop at my station."
+      ],
+      [
+        "chris",
+        "Because the train was delayed."
+      ],
+      [
+        "chris",
+        "Yes, by express mail."
+      ]
+    ],
+    "answer": 0,
+    "why_th": "\"Why don't you...?\" เป็นคำแนะนำ การตอบว่ารถด่วนไม่จอดที่สถานีของตนจึงเป็นการปฏิเสธที่มีเหตุผล ส่วน \"Because\" เป็นกับดักของคนที่คิดว่าถามเหตุผล"
+  },
+  {
+    "part": 2,
+    "n": 27,
+    "q": [
+      "will",
+      "Is the seminar free, or do participants have to pay?"
+    ],
+    "responses": [
+      [
+        "george",
+        "We paid the bill yesterday."
+      ],
+      [
+        "george",
+        "Members get in at no charge."
+      ],
+      [
+        "george",
+        "Yes, it's an annual seminar."
+      ]
+    ],
+    "answer": 1,
+    "why_th": "ตอบว่าสมาชิกเข้าฟรี ซึ่งบอกโดยนัยว่าคนอื่นต้องจ่าย ส่วน \"paid\" ซ้ำรากคำ และ \"Yes\" ใช้ไม่ได้กับคำถามแบบให้เลือก"
+  },
+  {
+    "part": 2,
+    "n": 28,
+    "q": [
+      "eric",
+      "When did you last update the inventory records?"
+    ],
+    "responses": [
+      [
+        "brian",
+        "The records are in the archive."
+      ],
+      [
+        "brian",
+        "Fifty units of each item, including the spare parts."
+      ],
+      [
+        "brian",
+        "That's Akira's job, actually."
+      ]
+    ],
+    "answer": 2,
+    "why_th": "ตอบโดยอ้อมว่าไม่ใช่หน้าที่ตน แต่เป็นงานของ Akira ส่วน \"records\" ซ้ำคำ และ \"Fifty units\" เกี่ยวกับสินค้าคงคลังแต่ไม่ตอบ When"
+  },
+  {
+    "part": 2,
+    "n": 29,
+    "q": [
+      "george",
+      "Didn't the hotel include breakfast in the rate?"
+    ],
+    "responses": [
+      [
+        "chris",
+        "Only for stays of three nights or more."
+      ],
+      [
+        "chris",
+        "We had a lovely room with a view of the harbor."
+      ],
+      [
+        "chris",
+        "It's the most important meal."
+      ]
+    ],
+    "answer": 0,
+    "why_th": "ตอบว่ารวมเฉพาะการพักตั้งแต่สามคืนขึ้นไป ส่วนอีกสองข้อพูดถึงห้องพักและอาหารเช้าแต่ไม่ตอบคำถาม"
+  },
+  {
+    "part": 2,
+    "n": 30,
+    "q": [
+      "chris",
+      "Where are we holding Mr. Duval's retirement party?"
+    ],
+    "responses": [
+      [
+        "eric",
+        "He's retiring at the end of June."
+      ],
+      [
+        "eric",
+        "The last party was a big success."
+      ],
+      [
+        "eric",
+        "Didn't you get the invitation?"
+      ]
+    ],
+    "answer": 2,
+    "why_th": "ถามกลับว่าไม่ได้รับบัตรเชิญหรือ ซึ่งบอกโดยอ้อมว่าสถานที่อยู่ในบัตรเชิญ ส่วน \"retiring\" และ \"party\" ซ้ำคำจากคำถาม"
+  },
+  {
+    "part": 2,
+    "n": 31,
+    "q": [
+      "brian",
+      "What time does the factory switch to the night shift?"
+    ],
+    "responses": [
+      [
+        "will",
+        "We switched suppliers this year."
+      ],
+      [
+        "will",
+        "There's a schedule by the time clock."
+      ],
+      [
+        "will",
+        "Eight hours per shift."
+      ]
+    ],
+    "answer": 1,
+    "why_th": "ตอบโดยอ้อมว่าดูได้จากตารางที่ติดไว้ข้างเครื่องตอกบัตร ส่วน \"switched\" ซ้ำคำ และ \"Eight hours per shift\" ตอบระยะเวลา ไม่ใช่เวลาเริ่ม"
+  }
+]

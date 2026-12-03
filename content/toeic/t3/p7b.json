@@ -1,0 +1,407 @@
+[
+  {
+    "part": 7,
+    "set": 11,
+    "texts": [
+      {
+        "kind": "warranty information",
+        "title": "Torvane Commercial Appliances: Limited Warranty",
+        "body": "Torvane Commercial Appliances: Limited Warranty\n\nAll Torvane espresso machines sold for business use are covered against defects in materials and workmanship for 24 months from the date of purchase. Grinders and water filters carry a 12-month warranty.\n\nDuring the warranty period, Torvane will repair or, at its discretion, replace any faulty part free of charge. Where a technician visit is needed, labor is also covered, provided the machine is located within 50 kilometers of an authorized service center. Beyond that distance, customers will be billed for the technician's travel time.\n\nThis warranty does not apply to damage caused by:\n- the use of water without a Torvane-approved filter\n- repairs carried out by anyone other than an authorized Torvane technician\n- failure to descale the machine at least once every three months\n\nTo make a claim, contact the dealer from whom the product was purchased, providing the serial number and proof of purchase. Claims are normally processed within ten business days. If a machine remains out of service for more than five business days while awaiting parts, Torvane will lend the customer a replacement unit until the repair is complete."
+      },
+      {
+        "kind": "letter",
+        "title": "Letter to Halcyon Kitchen Supply",
+        "body": "Wrenfield Cafe\n42 Quarry Lane, Ashby Vale\n\nMay 19\n\nMr. Anders Ibsen\nHalcyon Kitchen Supply\n\nDear Mr. Ibsen,\n\nI am writing about the Torvane Avanti espresso machine that my cafe purchased from your store on February 10 of last year (serial number TV-88213). On May 12, the machine stopped heating water. Since we serve more than 300 coffees a day, this has caused us serious difficulties.\n\nYour technician, Mr. Laszlo Brandt, visited on May 14. He found that the heating element had failed and that a new one would have to be ordered from the manufacturer. He also confirmed from our records that the machine has been descaled every eight weeks and that we have always used the filter supplied with it.\n\nMr. Brandt said the part should arrive within two weeks. In the meantime, we have been borrowing an old machine from a friend who owns a restaurant, but it is slow, and our customers have noticed.\n\nGiven the circumstances, I would like to know when Torvane will provide the temporary machine I am entitled to. I would also like confirmation that we will not be charged for Mr. Brandt's visit, since your service center is only 20 kilometers from the cafe.\n\nYours sincerely,\nOttilie Grayson\nOwner, Wrenfield Cafe"
+      }
+    ],
+    "questions": [
+      {
+        "n": 176,
+        "q": "Why did Ms. Grayson write the letter?",
+        "options": [
+          "To complain about the quality of a technician's repair work",
+          "To order a replacement heating element directly from the dealer",
+          "To request a service that she believes the warranty guarantees",
+          "To find out whether her machine is still covered by a warranty"
+        ],
+        "answer": 2,
+        "why_th": "เธอขอเครื่องสำรองที่ตนมีสิทธิ์ได้ (I am entitled to) และขอยืนยันว่าไม่เสียค่าช่าง ตัวลวงข้อสุดท้ายผิดเพราะเธอไม่ได้ถามว่ายังอยู่ในประกันหรือไม่ แต่ถือว่าอยู่แล้ว"
+      },
+      {
+        "n": 177,
+        "q": "Why most likely will Wrenfield Cafe not be billed for the technician's travel time?",
+        "options": [
+          "The cafe is within the distance covered by the warranty.",
+          "The technician's visit lasted less than one hour.",
+          "The dealer has agreed to cover all of the labor costs itself.",
+          "The machine was bought less than twelve months ago."
+        ],
+        "answer": 0,
+        "why_th": "เงื่อนไขประกันคุ้มครองค่าแรงถ้าเครื่องอยู่ภายใน 50 กิโลเมตรจากศูนย์บริการ และจดหมายบอกว่าศูนย์อยู่ห่างเพียง 20 กิโลเมตร ส่วนเครื่องซื้อมาประมาณ 15 เดือนแล้ว ไม่ใช่ไม่ถึง 12 เดือน"
+      },
+      {
+        "n": 178,
+        "q": "What is indicated about the way Wrenfield Cafe has maintained its machine?",
+        "options": [
+          "It has registered the machine's serial number with Torvane online.",
+          "It has used a water filter bought separately from another company.",
+          "It has had the machine checked by Mr. Brandt every three months.",
+          "It has descaled the machine more often than the warranty requires."
+        ],
+        "answer": 3,
+        "why_th": "จดหมายบอกว่าล้างตะกรันทุกแปดสัปดาห์ ซึ่งบ่อยกว่าที่ประกันกำหนดคืออย่างน้อยทุกสามเดือน ส่วนฟิลเตอร์ที่ใช้คือตัวที่มากับเครื่อง ไม่ได้ซื้อแยก"
+      },
+      {
+        "n": 179,
+        "q": "Why does Ms. Grayson believe she should receive a temporary machine?",
+        "options": [
+          "Her claim was not processed within ten business days.",
+          "Her machine has been unusable for over five business days.",
+          "Her technician recommended upgrading to a newer model.",
+          "Her machine broke down within its first year of use."
+        ],
+        "answer": 1,
+        "why_th": "ประกันระบุว่าถ้าเครื่องใช้ไม่ได้เกินห้าวันทำการระหว่างรออะไหล่ จะมีเครื่องให้ยืม เครื่องเสียตั้งแต่ May 12 และจดหมายลงวันที่ May 19 ส่วนเรื่องสิบวันทำการเป็นเวลาพิจารณาคำร้อง ไม่ใช่เงื่อนไขการให้ยืมเครื่อง"
+      },
+      {
+        "n": 180,
+        "q": "In the warranty, the phrase \"at its discretion\" in paragraph 2, line 1, is closest in meaning to",
+        "options": [
+          "without informing the customer",
+          "at a reduced cost to the buyer",
+          "according to its own judgment",
+          "within a fixed period of time"
+        ],
+        "answer": 2,
+        "why_th": "at its discretion หมายถึงตามดุลยพินิจของบริษัทเอง คือ Torvane เลือกได้ว่าจะซ่อมหรือเปลี่ยน ตัวลวงอื่นไม่เกี่ยวกับการตัดสินใจ"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 12,
+    "texts": [
+      {
+        "kind": "meeting minutes",
+        "title": "Halbrook & Sons Furniture: Budget Review Meeting",
+        "body": "Halbrook & Sons Furniture: Budget Review Meeting Minutes\nDate: September 9\nPresent: Agnes Holloway (Finance Director), Thabo Nkosi (Sales), Ruth Ellery (Marketing), Ivan Petrov (Production)\n\n1. Third-quarter results: Sales of office chairs were 12 percent below forecast, while sales of standing desks exceeded the forecast by 20 percent. Overall revenue was roughly on target.\n\n2. Travel budget: Ms. Holloway proposed reducing travel spending by 25 percent for the fourth quarter. Mr. Nkosi objected, noting that two major client visits in Singapore are planned for November. It was agreed that the reduction would apply to all departments except Sales.\n\n3. Marketing: Ms. Ellery requested an additional $18,000 for a campaign promoting standing desks. Approval was postponed until updated cost estimates are received from the advertising agency.\n\n4. Equipment: Mr. Petrov reported that one of the two cutting machines at the Kendal plant needs a replacement motor ($9,500). Approved.\n\nAction: Ms. Ellery to circulate revised campaign estimates by September 30.\nNext meeting: October 7."
+      },
+      {
+        "kind": "email",
+        "title": "Revised campaign estimate",
+        "body": "From: Ruth Ellery\nTo: Agnes Holloway\nDate: September 26\nSubject: Revised campaign estimate\n\nHi Agnes,\n\nAs promised, I'm attaching the agency's updated figures. By dropping the radio advertisements and focusing on online video and trade magazines, they have brought the total down to $14,200.\n\nI'd also like to raise one more point before our next meeting. Our team had planned to attend the Workspace Design Expo in Rotterdam in November to display the new desk range. Under the decision we made on travel, our budget for the trip would drop from $8,000 to $6,000. That would cover two people instead of the three we had planned. Since the expo is essentially a sales event, with many of our largest customers attending, I wonder whether it might be treated in the same way as Thabo's client visits.\n\nIf you are able to approve the campaign before October 7, the agency can begin production immediately, which would let us launch in time for the end-of-year buying season. Otherwise, we would probably have to wait until January.\n\nBest,\nRuth"
+      }
+    ],
+    "questions": [
+      {
+        "n": 181,
+        "q": "What is indicated about the company's third-quarter performance?",
+        "options": [
+          "Overall revenue fell well below what had been forecast.",
+          "One product sold better than expected while another sold worse.",
+          "Standing desk sales were 12 percent lower than planned.",
+          "Office chairs were the company's best-selling product line."
+        ],
+        "answer": 1,
+        "why_th": "รายงานบอกว่าเก้าอี้ขายต่ำกว่าเป้า 12 percent แต่โต๊ะยืนขายเกินเป้า 20 percent ตัวลวงสลับตัวเลขกับสินค้า และรายได้รวมใกล้เคียงเป้า ไม่ได้ต่ำกว่ามาก"
+      },
+      {
+        "n": 182,
+        "q": "By how much is the revised estimate lower than Ms. Ellery's original request?",
+        "options": [
+          "$3,800",
+          "$4,000",
+          "$9,500",
+          "$14,200"
+        ],
+        "answer": 0,
+        "why_th": "รายงานบอกว่าคำขอเดิมคือ $18,000 และอีเมลบอกว่ายอดใหม่ $14,200 จึงต่างกัน $3,800 ตัวลวง $14,200 คือยอดใหม่ ส่วน $9,500 คือค่ามอเตอร์"
+      },
+      {
+        "n": 183,
+        "q": "What is suggested about the budget for the Rotterdam expo trip?",
+        "options": [
+          "It was originally proposed by the Sales department.",
+          "It was canceled during the September 9 meeting.",
+          "It will be covered by the advertising agency instead.",
+          "It was reduced because Marketing was not exempted from the cut."
+        ],
+        "answer": 3,
+        "why_th": "ที่ประชุมตกลงลดงบเดินทาง 25 percent ทุกแผนกยกเว้น Sales งบไปงานของฝ่ายการตลาดจึงลดจาก $8,000 เป็น $6,000 ซึ่งเท่ากับ 25 percent พอดี ต้องเชื่อมสองเอกสาร"
+      },
+      {
+        "n": 184,
+        "q": "What does Ms. Ellery ask Ms. Holloway to consider?",
+        "options": [
+          "Treating the expo trip as an exception to the travel reduction",
+          "Postponing the desk campaign until the following January",
+          "Sending Mr. Nkosi to Rotterdam in place of her own marketing team",
+          "Adding radio advertisements back into the campaign"
+        ],
+        "answer": 0,
+        "why_th": "เธอถามว่าการไปงาน Expo ซึ่งเป็นงานขายควรได้รับการยกเว้นเหมือนการเดินทางของ Thabo (ฝ่ายขาย) หรือไม่ ส่วนการเลื่อนไปมกราคมเป็นผลที่เธออยากหลีกเลี่ยง ไม่ใช่สิ่งที่ขอ"
+      },
+      {
+        "n": 185,
+        "q": "What is true about Ms. Ellery's e-mail?",
+        "options": [
+          "It was copied to everyone who attended the September 9 meeting.",
+          "It replies to a question raised by Mr. Petrov.",
+          "It was sent before the date set in the meeting's action item.",
+          "It includes a revised quote for a new motor."
+        ],
+        "answer": 2,
+        "why_th": "รายงานกำหนดให้ Ms. Ellery ส่งตัวเลขใหม่ภายใน September 30 และอีเมลส่งวันที่ September 26 จึงส่งก่อนกำหนด อีเมลส่งถึง Agnes คนเดียว ไม่ได้ส่งถึงทุกคน"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 13,
+    "texts": [
+      {
+        "kind": "announcement",
+        "title": "Call for Proposals: Pacific Rim Food Safety Summit",
+        "body": "Call for Proposals: Pacific Rim Food Safety Summit\nLindenport Convention Center, March 11-13\n\nThe organizing committee invites proposals for 30-minute presentations and 90-minute hands-on workshops. This year's themes are traceability in supply chains, allergen management in commercial kitchens, and new labeling regulations.\n\nProposals of no more than 300 words must be submitted online by November 30. Applicants will be notified of the committee's decision by January 10. Each accepted presenter receives free registration for all three days, a value of $480. Workshop leaders also receive two nights' accommodation at the Harbourline Hotel.\n\nPresenters who wish to attend the summit's Industry Dinner on March 12 must purchase a ticket ($75) separately.\n\nPresenters are expected to upload their final slides by February 20 so that they can be translated into Japanese and Korean for our international guests. Proposals focused mainly on promoting a specific commercial product will not be considered.\n\nEarly registration for general attendees ($390) is available until January 31."
+      },
+      {
+        "kind": "web form",
+        "title": "Proposal Submission Form",
+        "body": "Pacific Rim Food Safety Summit: Proposal Submission Form\n\nName: Dr. Hana Kowalczyk\nOrganization: Orchard Valley Foods\nPosition: Quality Assurance Manager\nSession type: [ ] Presentation (30 minutes) [X] Workshop (90 minutes)\nTitle: From Farm to Fork in Five Minutes: Rapid Traceability Drills\nTheme: [X] Traceability in supply chains [ ] Allergen management [ ] Labeling regulations\n\nSummary: Participants will work in small teams to trace a sample batch of contaminated lettuce back to its source using only the records that a typical mid-sized producer keeps. The exercise reveals common gaps in record-keeping and shows simple ways to close them. No specific software is required or promoted.\n\nEquipment needed: projector, flip charts, Internet connection for 20 laptops\nExpected number of participants: 20\nWill you attend the Industry Dinner? [X] Yes [ ] No\n\nSubmitted: December 2"
+      },
+      {
+        "kind": "email",
+        "title": "Your workshop proposal",
+        "body": "From: Lucia Bertolini, Program Coordinator\nTo: Dr. Hana Kowalczyk\nDate: December 3\nSubject: Your workshop proposal\n\nDear Dr. Kowalczyk,\n\nThank you for your proposal. Our system closed to new submissions at midnight on the deadline, and your form arrived after that. However, the committee has decided to reopen submissions until December 5 for one theme only, as we received far fewer proposals on that subject than on the other two. Your proposal will therefore be reviewed together with all the others, and you will hear from us on the same date as every other applicant.\n\nI should mention one practical issue. Our workshop rooms can hold up to 24 participants, and we can provide Wi-Fi, but not the computers themselves. Workshop participants are normally asked to bring their own devices. If your session requires every participant to use a computer, please let me know, and we will add a note to the program so that people come prepared.\n\nWith kind regards,\nLucia Bertolini"
+      }
+    ],
+    "questions": [
+      {
+        "n": 186,
+        "q": "What is NOT mentioned in the call for proposals?",
+        "options": [
+          "When presenters must upload their final slides",
+          "How much a ticket for the Industry Dinner costs",
+          "How many people each workshop room can hold",
+          "Which languages the slides will be translated into"
+        ],
+        "answer": 2,
+        "why_th": "ประกาศพูดถึงกำหนดส่งสไลด์ ราคาตั๋วงานเลี้ยง และภาษาที่จะแปล แต่จำนวนคนที่ห้องรับได้ (24 คน) ปรากฏในอีเมลเท่านั้น"
+      },
+      {
+        "n": 187,
+        "q": "Why most likely was Dr. Kowalczyk's proposal accepted for review?",
+        "options": [
+          "She submitted it during a grace period that applied to all themes.",
+          "She chose a theme that had attracted relatively few proposals.",
+          "She had presented at the summit in previous years.",
+          "She agreed to pay the full registration fee herself."
+        ],
+        "answer": 1,
+        "why_th": "เธอส่งหลัง November 30 แต่อีเมลบอกว่าเปิดรับเพิ่มเฉพาะหัวข้อเดียวที่มีคนส่งน้อย และแบบฟอร์มแสดงว่าเธอเลือกหัวข้อ Traceability จึงได้รับการพิจารณา ตัวลวงบอกว่าเปิดทุกหัวข้อซึ่งผิด"
+      },
+      {
+        "n": 188,
+        "q": "If her proposal is accepted, what will Dr. Kowalczyk most likely have to pay for?",
+        "options": [
+          "A ticket for the Industry Dinner",
+          "Her registration for all three days",
+          "Two nights at the Harbourline Hotel",
+          "The translation of her workshop slides"
+        ],
+        "answer": 0,
+        "why_th": "ประกาศบอกว่าผู้นำเวิร์กช็อปได้ลงทะเบียนและที่พักฟรี แต่ตั๋วงานเลี้ยง $75 ต้องซื้อแยก และแบบฟอร์มระบุว่าเธอจะไปงานเลี้ยง (Yes) ต้องเชื่อมสองเอกสาร"
+      },
+      {
+        "n": 189,
+        "q": "By what date should Dr. Kowalczyk expect to learn the committee's decision?",
+        "options": [
+          "December 5",
+          "January 10",
+          "January 31",
+          "February 20"
+        ],
+        "answer": 1,
+        "why_th": "อีเมลบอกว่าจะแจ้งผลวันเดียวกับผู้สมัครคนอื่น และประกาศระบุว่าแจ้งผลภายใน January 10 ตัวลวง December 5 คือวันปิดรับรอบเพิ่ม"
+      },
+      {
+        "n": 190,
+        "q": "What does Ms. Bertolini suggest may be a problem with the planned workshop?",
+        "options": [
+          "The room may be too small for the expected number of participants.",
+          "The session may be too short for the drill described in the form.",
+          "The committee may regard the topic as promoting a product.",
+          "Participants might not arrive with the laptops the activity needs."
+        ],
+        "answer": 3,
+        "why_th": "แบบฟอร์มขออินเทอร์เน็ตสำหรับแล็ปท็อป 20 เครื่อง แต่อีเมลบอกว่าจัดหาให้แค่ Wi-Fi ไม่มีเครื่อง ผู้เข้าร่วมต้องนำมาเอง ส่วนห้องจุได้ 24 คน มากกว่า 20 คนที่คาดไว้"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 14,
+    "texts": [
+      {
+        "kind": "memo",
+        "title": "Frame tubing suppliers",
+        "body": "To: Production Planning Team, Stellmark Bicycles\nFrom: Nadia Ferhat, Purchasing Manager\nDate: June 2\nRe: Frame tubing suppliers\n\nAs you know, our contract with Dunmore Metals for aluminum frame tubing ends on August 31, and Dunmore has told us it will raise its prices by 9 percent if we renew. I have therefore requested quotes from four other suppliers; a summary is attached.\n\nIn choosing a supplier, we must keep three points in mind. First, because the new Trailblazer model goes into production on September 15, tubing must reach our Harlow plant no later than September 8. Second, the board has asked us to reduce our dependence on overseas suppliers, so a domestic company is preferred where prices are similar. Third, any supplier must already hold ISO 9001 quality certification.\n\nPlease review the summary and send me your comments by June 9. I plan to present a recommendation to the board on June 12."
+      },
+      {
+        "kind": "table",
+        "title": "Supplier Quotation Summary",
+        "body": "Supplier Quotation Summary: Aluminum Frame Tubing\nPrices per 1,000 meters, including delivery to the Harlow plant\n\nSupplier | Location | Price | First delivery | ISO 9001\nKestrel Alloys | Domestic | $4,620 | September 1 | Yes\nOrvik Metalworks | Overseas | $4,400 | August 25 | Yes\nPembury Tube Co. | Domestic | $4,180 | September 12 | Yes\nValtera Industries | Overseas | $4,350 | September 3 | Application pending\nDunmore Metals (after increase) | Domestic | $4,905 | Immediate | Yes\n\nNotes:\n- Orvik requires a minimum order of 50,000 meters per year.\n- Pembury can deliver up to half of the first order by September 5 if we accept a price of $4,390 for that shipment only.\n- Kestrel's price is fixed for two years; all other quotes are valid for one year.\n- Valtera expects a decision on its certification application by the end of the year.\n\nPrepared by N. Ferhat, Purchasing Department"
+      },
+      {
+        "kind": "email",
+        "title": "RE: Frame tubing suppliers",
+        "body": "From: Tobias Erikson\nTo: Nadia Ferhat\nDate: June 6\nSubject: RE: Frame tubing suppliers\n\nHi Nadia,\n\nThanks for the summary. I've gone through it with the production team, and we have a suggestion.\n\nAt first we ruled out Pembury because of its delivery date. However, the Trailblazer line will build only about 400 frames in its first two weeks, which uses less than half of a normal first order. If we accept Pembury's offer of a partial early shipment, we would have enough tubing to start on schedule, and the rest would arrive well before we run short. The higher price would apply to that one shipment only, so over a full year Pembury would still be our least expensive option.\n\nI would also drop Orvik from the list. Its minimum order is about 20 percent more than we expect to use next year, so we would end up storing tubing we don't need.\n\nOne more point: Pembury's plant is less than an hour's drive from Harlow, which could be useful if we ever need an urgent delivery.\n\nTobias"
+      }
+    ],
+    "questions": [
+      {
+        "n": 191,
+        "q": "Why is Stellmark Bicycles looking for a new supplier?",
+        "options": [
+          "Its current supplier plans to charge more for tubing.",
+          "Its current supplier has lost its quality certification.",
+          "Its current supplier cannot deliver before September 8.",
+          "Its board has told it to buy only from overseas companies."
+        ],
+        "answer": 0,
+        "why_th": "บันทึกบอกว่า Dunmore จะขึ้นราคา 9 percent ถ้าต่อสัญญา ตารางแสดงว่า Dunmore มีใบรับรองและส่งได้ทันที ส่วนบอร์ดต้องการลดการพึ่งพาผู้ผลิตต่างประเทศ ไม่ใช่เพิ่ม"
+      },
+      {
+        "n": 192,
+        "q": "Which supplier cannot be chosen at present, regardless of its price or delivery date?",
+        "options": [
+          "Kestrel Alloys",
+          "Orvik Metalworks",
+          "Pembury Tube Co.",
+          "Valtera Industries"
+        ],
+        "answer": 3,
+        "why_th": "บันทึกกำหนดว่าผู้ขายต้องมี ISO 9001 อยู่แล้ว แต่ตารางแสดงว่า Valtera ยัง Application pending จึงเลือกไม่ได้ แม้ราคาและวันส่งจะเข้าเงื่อนไข"
+      },
+      {
+        "n": 193,
+        "q": "What is suggested about Pembury Tube Co.'s regular price?",
+        "options": [
+          "It is guaranteed not to change for two years.",
+          "It is the lowest of all the quotes received.",
+          "It is the only price that excludes delivery costs.",
+          "It is slightly higher than Kestrel Alloys' price."
+        ],
+        "answer": 1,
+        "why_th": "ตารางแสดงว่า Pembury ราคา $4,180 ต่ำที่สุด และอีเมลยืนยันว่าเป็น least expensive option ส่วนราคาคงที่สองปีเป็นของ Kestrel และทุกราคารวมค่าส่งแล้ว"
+      },
+      {
+        "n": 194,
+        "q": "Based on Mr. Erikson's e-mail, approximately how much tubing does Stellmark expect to use next year?",
+        "options": [
+          "About 30,000 meters",
+          "About 42,000 meters",
+          "About 50,000 meters",
+          "About 60,000 meters"
+        ],
+        "answer": 1,
+        "why_th": "ตารางบอกว่า Orvik มียอดสั่งขั้นต่ำ 50,000 เมตร และอีเมลบอกว่ามากกว่าที่ต้องใช้ประมาณ 20 percent จึงคาดว่าใช้ประมาณ 50,000 / 1.2 ≈ 42,000 เมตร ตัวลวง 60,000 คือการบวก 20 percent ผิดทิศทาง"
+      },
+      {
+        "n": 195,
+        "q": "In the e-mail, the phrase \"ruled out\" in paragraph 2, line 1, is closest in meaning to",
+        "options": [
+          "measured",
+          "approved",
+          "excluded",
+          "governed"
+        ],
+        "answer": 2,
+        "why_th": "we ruled out Pembury หมายถึงตัด Pembury ออกจากการพิจารณาในตอนแรก จึงตรงกับ excluded ส่วน governed และ measured มาจากความหมายอื่นของ rule"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 15,
+    "texts": [
+      {
+        "kind": "property listing",
+        "title": "For Lease: Unit 7, Brackwater Business Park",
+        "body": "For Lease: Unit 7, Brackwater Business Park\n\nSize: 2,400 square meters of warehouse space, plus a 150-square-meter office on a raised mezzanine level\nRent: $11,500 per month; minimum lease term of three years\n\nFeatures:\n- Four loading docks, two of which can be raised and lowered for trucks of different heights\n- Ceiling height of 9 meters, suitable for high storage racks\n- Fenced yard with parking for 20 vehicles\n- Direct access to the Route 14 highway, 6 kilometers from the Port Elsworth container terminal\n\nThe unit was occupied until March by a furniture distributor and has since been repainted throughout. A new roof was installed two years ago. Tenants are responsible for their own utilities, while the landlord covers building insurance and maintenance of the exterior.\n\nAvailable from: August 1\nContact: Marguerite Szabo, Halden Commercial Property, 555-0176"
+      },
+      {
+        "kind": "email",
+        "title": "Unit 7, Brackwater Business Park",
+        "body": "From: Desmond Achebe, Operations Director, Corlis Freight\nTo: Marguerite Szabo\nDate: June 18\nSubject: Unit 7, Brackwater Business Park\n\nDear Ms. Szabo,\n\nThank you for showing my colleague and me around Unit 7 last week. The location is ideal for us, since most of our containers come through Port Elsworth, and the yard would hold our whole delivery fleet of fourteen vans.\n\nBefore making an offer, we arranged for an independent inspection, and I have attached the report. Most of the findings are minor, but two concern us. Our business depends on loading and unloading trucks of many sizes quickly, so we need every dock in full working order from the first day. We would also need to replace the warehouse lighting, which would cost us around $20,000.\n\nGiven these issues, we would be willing to sign a three-year lease at $10,500 per month if the landlord repairs the faulty dock before we move in. Alternatively, we would accept the listed rent if the landlord also pays for the new lighting.\n\nWe hope to move in by mid-August, when our current lease ends. I look forward to your reply.\n\nBest regards,\nDesmond Achebe"
+      },
+      {
+        "kind": "report",
+        "title": "Inspection Report: Unit 7",
+        "body": "Inspection Report: Unit 7, Brackwater Business Park\nPrepared by: Ingram Building Surveys\nClient: Corlis Freight\nDate of inspection: June 16\n\nRoof: Good condition. No leaks found. Materials are consistent with a recent replacement.\n\nLoading docks: Docks 1 and 2 operate normally. Docks 3 and 4 have adjustable lifts. The lift on Dock 3 does not work and requires a new hydraulic pump (estimated cost: $6,800). Dock 4 functions normally, although its door seal is worn.\n\nLighting: The existing lights are old and too dim for safe work at high-rack storage levels. Replacement with LED fittings is recommended.\n\nOffice area: Two windows do not close fully. Minor repairs needed.\n\nYard: Surface in good condition; drainage adequate.\n\nFire safety: Sprinkler system tested and working. Two fire extinguishers are past their service date.\n\nOverall assessment: The building is structurally sound. Repairs to Dock 3 should be completed before the unit is used for heavy loading."
+      }
+    ],
+    "questions": [
+      {
+        "n": 196,
+        "q": "What is NOT listed as a feature of Unit 7?",
+        "options": [
+          "A rail connection to the container terminal",
+          "An office area above the warehouse floor",
+          "A fenced space for parking vehicles",
+          "High ceilings for tall storage racks"
+        ],
+        "answer": 0,
+        "why_th": "ประกาศให้เช่าพูดถึงสำนักงานชั้นลอย ลานจอดรถมีรั้ว และเพดานสูง ส่วนท่าเรือระบุแค่ระยะทางทางหลวง ไม่มีทางรถไฟเชื่อม"
+      },
+      {
+        "n": 197,
+        "q": "What information in the listing does the inspection report support?",
+        "options": [
+          "That the unit was repainted after March",
+          "That all four loading docks are adjustable",
+          "That the yard can hold twenty vehicles",
+          "That the roof was replaced fairly recently"
+        ],
+        "answer": 3,
+        "why_th": "รายงานระบุว่าหลังคาอยู่ในสภาพดีและ consistent with a recent replacement ตรงกับประกาศที่บอกว่าเปลี่ยนหลังคาเมื่อสองปีก่อน ส่วนท่าที่ปรับระดับได้มีแค่สองท่า และรายงานไม่ได้พูดถึงการทาสีหรือจำนวนที่จอด"
+      },
+      {
+        "n": 198,
+        "q": "What repair does Mr. Achebe most likely want the landlord to make before the move?",
+        "options": [
+          "Replacing two fire extinguishers",
+          "Installing a new hydraulic pump",
+          "Fixing the office windows that do not close",
+          "Replacing the worn seal on a dock door"
+        ],
+        "answer": 1,
+        "why_th": "อีเมลบอกว่าต้องการให้ทุกท่าใช้งานได้และให้ซ่อม the faulty dock ซึ่งรายงานระบุว่า Dock 3 เสียและต้องใช้ hydraulic pump ใหม่ ส่วน Dock 4 แค่ซีลประตูสึกแต่ยังใช้งานได้"
+      },
+      {
+        "n": 199,
+        "q": "Under Mr. Achebe's second proposal, which recommendation in the report would the landlord pay to carry out?",
+        "options": [
+          "Servicing the expired fire extinguishers",
+          "Improving the drainage across the yard",
+          "Fitting new LED lights",
+          "Repairing the leaks in the roof"
+        ],
+        "answer": 2,
+        "why_th": "ข้อเสนอที่สองคือยอมจ่ายค่าเช่าเต็มถ้าเจ้าของจ่ายค่าไฟใหม่ และรายงานแนะนำให้เปลี่ยนเป็น LED fittings ส่วนหลังคาไม่มีรอยรั่วและระบายน้ำก็ปกติ"
+      },
+      {
+        "n": 200,
+        "q": "What is indicated about Corlis Freight?",
+        "options": [
+          "It requires a lease shorter than the minimum term.",
+          "It needs more parking spaces than the yard at Unit 7 can provide.",
+          "It receives most of its containers at another port.",
+          "It will not need Unit 7 until after the unit is available."
+        ],
+        "answer": 3,
+        "why_th": "อีเมลบอกว่าสัญญาเช่าปัจจุบันหมด mid-August ส่วนประกาศบอกว่า Unit 7 ว่างตั้งแต่ August 1 จึงไม่มีช่วงขาดที่อยู่ ส่วนรถ 14 คันน้อยกว่าที่จอด 20 คัน และตู้คอนเทนเนอร์มาทาง Port Elsworth"
+      }
+    ]
+  }
+]

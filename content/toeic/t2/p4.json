@@ -1,0 +1,102 @@
+[
+  {
+    "part": 4, "set": 1, "talk": "voicemail", "n": [71, 72, 73],
+    "lines": [["eric", "Hi, Mr. Haddad. This is Tom calling from Greenfield Dental Clinic about your cleaning appointment on Monday the 3rd at 10 o'clock. I'm afraid Dr. Mendez will be attending a training course that morning, so we need to move your appointment. We have openings on Wednesday at 2:15 or Thursday at 9:00. If neither of those works for you, we can also put you on our waiting list for Monday afternoon. Also, our records show that your insurance information was last updated two years ago. Please bring your current insurance card with you, and plan to arrive about ten minutes early so our receptionist can make a copy. You can call us back at 555-0163, or you can choose a new time yourself in the patient section of our website. Have a good day."]],
+    "graphic": null,
+    "questions": [
+      { "q": "Where does the speaker most likely work?", "options": ["At a pharmacy", "At a dental clinic", "At an insurance company", "At a training center"], "answer": 1, "why_th": "ผู้พูดแนะนำตัวว่าโทรจาก Greenfield Dental Clinic เรื่องนัดขูดหินปูน จึงทำงานที่คลินิกทันตกรรม ตัวลวงคือ insurance และ training ที่ได้ยินในสาย" },
+      { "q": "Why does the appointment need to be changed?", "options": ["The dentist will be away at a course.", "The clinic is being renovated.", "Some equipment needs to be repaired.", "The listener's insurance has expired."], "answer": 0, "why_th": "Dr. Mendez จะไปเข้าคอร์สอบรมเช้าวันนั้น จึงต้องเลื่อนนัด ส่วนเรื่องประกันเป็นแค่การขอให้อัปเดตข้อมูล ไม่ได้บอกว่าหมดอายุ" },
+      { "q": "What is the listener asked to bring?", "options": ["A list of medications", "A completed form", "An insurance card", "A payment receipt"], "answer": 2, "why_th": "ผู้พูดขอให้นำบัตรประกันฉบับปัจจุบันมา (bring your current insurance card) เพื่อให้พนักงานถ่ายสำเนา" }
+    ]
+  },
+  {
+    "part": 4, "set": 2, "talk": "announcement", "n": [74, 75, 76],
+    "lines": [["will", "Good evening, shoppers, and thank you for choosing Freshway Market. We'd like to remind you that the store will close at 8:00 tonight, two hours earlier than usual, so that our staff can carry out our yearly inventory count. Our pharmacy counter has already closed for the day, but it will reopen at its normal time tomorrow morning. While you finish your shopping, please stop by aisle 7, where we're offering free samples of our new store-brand soups. And if you haven't tried our self-checkout lanes yet, now's a great time. They're located next to the customer service desk, and a staff member is standing by to show you how they work. Shoppers who scan their Freshway rewards card at any register tonight will earn double points on every purchase. Once again, the store closes at 8:00 this evening. Thank you for shopping with us."]],
+    "graphic": null,
+    "questions": [
+      { "q": "Why will the store close early tonight?", "options": ["To prepare for a holiday sale", "To count its stock", "To repair some equipment", "To train new employees"], "answer": 1, "why_th": "ร้านปิดเร็วเพื่อให้พนักงานนับสินค้าคงคลังประจำปี (inventory count) ซึ่งตรงกับ count its stock" },
+      { "q": "What is available in aisle 7?", "options": ["Discounted bread", "Reusable shopping bags", "Seasonal flowers", "Free food samples"], "answer": 3, "why_th": "ทางเดินที่ 7 มีซุปตัวอย่างให้ชิมฟรี (free samples of our new store-brand soups)" },
+      { "q": "How can shoppers earn extra points?", "options": ["By using a self-checkout lane", "By shopping before 8:00", "By scanning a rewards card", "By downloading a mobile app"], "answer": 2, "why_th": "ลูกค้าที่สแกนบัตรสะสมแต้ม Freshway คืนนี้จะได้แต้มสองเท่า ตัวลวงคือ self-checkout ที่ถูกพูดถึงก่อนหน้า แต่ไม่เกี่ยวกับแต้ม" }
+    ]
+  },
+  {
+    "part": 4, "set": 3, "talk": "advertisement", "n": [77, 78, 79],
+    "lines": [["chris", "Tired of working from your kitchen table? Hive Commons is a shared workspace in the heart of Milbrook, just two minutes from the central bus terminal. Members get a desk, high-speed Internet, printing, and unlimited coffee, along with access to three private meeting rooms that can be booked online. And unlike most workspaces in town, we're open 24 hours a day, so you can work whenever inspiration strikes. Our members include graphic designers, accountants, and software developers, and we host a networking breakfast on the first Monday of every month. Now, you might be thinking a membership is out of your budget. Well, our basic plan costs less than a daily cup of coffee from a café. To see for yourself, sign up on our website this month and enjoy your first week completely free. Come and find out why so many local professionals call Hive Commons their office."]],
+    "graphic": null,
+    "questions": [
+      { "q": "What is being advertised?", "options": ["A shared office space", "A neighborhood café", "An Internet provider", "A graphic design agency"], "answer": 0, "why_th": "Hive Commons คือ shared workspace ที่ให้เช่าโต๊ะทำงาน จึงเป็นพื้นที่สำนักงานร่วม ตัวลวงคือ coffee และ graphic designers ที่ได้ยินในโฆษณา" },
+      { "q": "What does the speaker say is special about Hive Commons?", "options": ["It offers free parking.", "It provides lunch every day.", "It has newly designed furniture.", "It never closes."], "answer": 3, "why_th": "ผู้พูดเน้นว่าต่างจากที่อื่นตรงที่เปิด 24 ชั่วโมง (open 24 hours a day) ซึ่งตรงกับ It never closes" },
+      { "q": "Why does the man say, \"our basic plan costs less than a daily cup of coffee from a café\"?", "options": ["To promote a café in the building", "To stress that the price is low", "To explain why coffee is not included", "To announce a coming price change"], "answer": 1, "why_th": "เขาพูดต่อจากประโยคที่ว่าลูกค้าอาจคิดว่าแพงเกินงบ จึงเปรียบกับกาแฟหนึ่งแก้วเพื่อเน้นว่าราคาถูก ไม่ได้โฆษณาร้านกาแฟ" }
+    ]
+  },
+  {
+    "part": 4, "set": 4, "talk": "news report", "n": [80, 81, 82],
+    "lines": [["george", "And now for local news. Starting next month, the Corrington bike-share programme will expand from 25 stations to 60, with new stations planned near the university, the hospital and the main railway station. City officials say the number of daily rides has doubled since the programme began two years ago, and many stations in the city centre are empty by nine in the morning. To pay for the expansion, the city has partnered with Vantor Insurance, whose logo will appear on all the new bicycles. Riders will also notice a change in how they pay. From the 1st of next month, the coin machines at each station will be removed, and bikes can only be unlocked using the Corrington Ride app. Officials say a small number of staffed help points will remain for residents without smartphones. A full map of the new stations is available on the city council's website."]],
+    "graphic": null,
+    "questions": [
+      { "q": "What is the news report mainly about?", "options": ["The opening of a railway station", "A new hospital car park", "The growth of a bicycle programme", "An increase in bus fares"], "answer": 2, "why_th": "ข่าวพูดถึงการขยายโครงการจักรยานให้เช่าจาก 25 เป็น 60 สถานี ส่วนสถานีรถไฟและโรงพยาบาลเป็นแค่ที่ตั้งสถานีใหม่" },
+      { "q": "How is the expansion being paid for?", "options": ["Through higher rental fees", "Through a partnership with a company", "Through a national government grant", "Through donations from residents"], "answer": 1, "why_th": "เมืองร่วมมือกับบริษัท Vantor Insurance เพื่อหาเงินมาขยายโครงการ จึงเป็นความร่วมมือกับบริษัท" },
+      { "q": "What change will riders notice?", "options": ["They will need an app to unlock bikes.", "Rides will be limited to one hour.", "Stations will be closed at night.", "Helmets will be required on all routes."], "answer": 0, "why_th": "ตู้หยอดเหรียญจะถูกถอดออก และต้องปลดล็อกจักรยานผ่านแอป Corrington Ride เท่านั้น" }
+    ]
+  },
+  {
+    "part": 4, "set": 5, "talk": "tour", "n": [83, 84, 85],
+    "lines": [["will", "Good morning, and welcome to the Ashbury Botanical Gardens. I'm Kevin, and I'll be your guide for the next 90 minutes. We'll start here in the rose garden, which has more than 200 varieties, and then walk down to the lake to see our Japanese garden. After that, we'll finish inside the tropical greenhouse. A quick note about the greenhouse: it's kept very warm and humid, so you might want to leave your jackets on the coat rack by the entrance before we go in. Also, please stay on the marked paths throughout the gardens. Many of our plants are rare, and some of the younger ones are easily damaged. If you'd like to learn more after the tour, our gardeners hold a free planting workshop every Saturday at 11 in the education center. Space is limited, so sign up at the visitor desk. All right, follow me, please."]],
+    "graphic": null,
+    "questions": [
+      { "q": "Where will the tour end?", "options": ["At the lake", "In the rose garden", "At the visitor desk", "In a greenhouse"], "answer": 3, "why_th": "ไกด์บอกว่าจะจบทัวร์ในเรือนกระจกเขตร้อน (finish inside the tropical greenhouse) ส่วนสวนกุหลาบคือจุดเริ่มต้น" },
+      { "q": "Why are listeners asked to stay on the paths?", "options": ["Some paths are being repaired.", "Some plants could be harmed.", "The grass has just been watered.", "Visitors might get lost."], "answer": 1, "why_th": "ต้นไม้หลายต้นหายากและต้นอ่อนเสียหายง่าย (easily damaged) จึงขอให้เดินบนทางที่กำหนด" },
+      { "q": "What does the speaker recommend doing?", "options": ["Signing up for a workshop", "Buying a garden guidebook", "Visiting the gift shop", "Coming back in the spring"], "answer": 0, "why_th": "ไกด์แนะนำเวิร์กช็อปปลูกต้นไม้ฟรีทุกวันเสาร์ และให้ลงชื่อที่ visitor desk เพราะที่นั่งจำกัด" }
+    ]
+  },
+  {
+    "part": 4, "set": 6, "talk": "meeting excerpt", "n": [86, 87, 88],
+    "lines": [["brian", "OK, everyone, one last item before we finish. As some of you know, a company in our industry had its customer database stolen last month. To protect our own systems, our tech support department is introducing two-step sign-in for all staff accounts, starting on the 15th. After you enter your password, you'll be asked to confirm your identity with a code sent to your phone. I know what you're thinking: another step every time you log in. But it takes about five seconds. The tech support team will visit each department next week to help you install the app, so please have your work phone with you that day. If you don't have a work phone, let your supervisor know by Friday, and tech support will lend you a small security key instead. Any questions about the setup should go to the help desk at extension 400."]],
+    "graphic": null,
+    "questions": [
+      { "q": "What is the purpose of the change?", "options": ["To make computers run faster", "To lower the cost of phone bills", "To protect company accounts", "To meet a client's request"], "answer": 2, "why_th": "บริษัทอื่นในวงการถูกขโมยข้อมูล ฝ่ายไอที จึงเพิ่มการยืนยันตัวตนสองขั้นเพื่อป้องกันระบบ" },
+      { "q": "What does the man mean when he says, \"But it takes about five seconds\"?", "options": ["The new step will not slow staff down much.", "The system has not been fully tested.", "Staff should log in more often.", "The help desk answers calls quickly."], "answer": 0, "why_th": "เขาพูดหลังยอมรับว่าพนักงานอาจรำคาญที่ต้องเพิ่มขั้นตอน จึงหมายความว่าใช้เวลาน้อยมาก ไม่ทำให้ช้า" },
+      { "q": "What should employees without a work phone do?", "options": ["Buy a new phone", "Visit the help desk", "Use a personal computer", "Contact their supervisor"], "answer": 3, "why_th": "ผู้ที่ไม่มีโทรศัพท์ที่ทำงานต้องแจ้งหัวหน้าภายในวันศุกร์ (let your supervisor know) ตัวลวงคือ help desk ที่ใช้ถามเรื่องการตั้งค่า" }
+    ]
+  },
+  {
+    "part": 4, "set": 7, "talk": "introduction", "n": [89, 90, 91],
+    "lines": [["chris", "Good evening, and thank you all for coming to the Ridgeline Bank annual awards dinner. Our next award is Branch Manager of the Year, and this year it goes to Anthony Brandt from our Eastgate branch. When Anthony took over Eastgate two years ago, it had one of the lowest customer satisfaction scores in the region. Since then, he's introduced evening opening hours twice a week, trained every teller to help customers with our mobile banking app, and started free financial planning seminars for local small businesses. Last quarter, Eastgate's satisfaction score was the highest of all our 40 branches. In a moment, Anthony will come up to accept his award and say a few words. After that, dessert will be served, and our photographer will be taking group pictures by the stage. So please, join me in welcoming Anthony Brandt."]],
+    "graphic": null,
+    "questions": [
+      { "q": "Who most likely are the listeners?", "options": ["Customers of a new branch", "Employees of a bank", "Owners of small businesses", "Students of photography"], "answer": 1, "why_th": "เป็นงานเลี้ยงมอบรางวัลประจำปีของธนาคาร Ridgeline และพูดถึง our 40 branches ผู้ฟังจึงเป็นพนักงานธนาคาร" },
+      { "q": "What is one thing Anthony Brandt did at his branch?", "options": ["He reduced the number of staff.", "He moved it to a new building.", "He made its opening hours longer.", "He designed a mobile banking app."], "answer": 2, "why_th": "เขาเพิ่มเวลาเปิดทำการช่วงเย็นสัปดาห์ละสองครั้ง ตัวลวงคือแอป เพราะเขาแค่ฝึกพนักงานให้ช่วยลูกค้าใช้แอป ไม่ได้สร้างแอปเอง" },
+      { "q": "What will happen after Anthony Brandt speaks?", "options": ["A video will be shown.", "Another award will be given.", "Guests will vote for a winner.", "Dessert will be served."], "answer": 3, "why_th": "ผู้พูดบอกว่าหลังจาก Anthony พูดเสร็จ จะเสิร์ฟของหวาน (dessert will be served)" }
+    ]
+  },
+  {
+    "part": 4, "set": 8, "talk": "broadcast", "n": [92, 93, 94],
+    "lines": [["eric", "This is Kale Valley Radio with your community calendar. The Fenwick Public Library's spring author series starts next Thursday, and all of the talks are free. However, there's been one change to the schedule. The chef who was going to talk about his new cookbook has had to cancel, because he's opening a restaurant that same week. The library is working to find a replacement speaker, and the new name will be announced on its website. All talks begin at 7 in the library's main hall, and seating is first-come, first-served, so organizers suggest arriving at least 20 minutes early. Each speaker will also be signing books afterward, and copies can be bought at the event from Tolbert Books, the independent bookstore on Mill Street. Finally, the library is still looking for volunteers to help set up chairs before each talk. If you're interested, stop by the front desk."]],
+    "graphic": { "title": "Fenwick Public Library Spring Author Series", "kind": "table", "rows": [["Date", "Speaker", "Topic"], ["April 3", "Peter Osei", "Writing your first novel"], ["April 10", "Daniel Ruiz", "Travels in South America"], ["April 17", "Marco Bellini", "Simple home cooking"], ["April 24", "Hugo Lindahl", "Our town's history"]] },
+    "questions": [
+      { "q": "Look at the graphic. Whose talk has been canceled?", "options": ["Peter Osei's", "Daniel Ruiz's", "Marco Bellini's", "Hugo Lindahl's"], "answer": 2, "why_th": "ผู้ที่ยกเลิกคือเชฟที่จะพูดเรื่องตำราอาหาร ในตารางหัวข้อทำอาหาร (Simple home cooking) คือ Marco Bellini" },
+      { "q": "What are listeners advised to do?", "options": ["Arrive early", "Reserve seats online", "Bring their own books", "Park on Mill Street"], "answer": 0, "why_th": "ที่นั่งเป็นแบบมาก่อนได้ก่อน ผู้จัดจึงแนะนำให้มาก่อนอย่างน้อย 20 นาที ส่วน Mill Street เป็นที่ตั้งร้านหนังสือ" },
+      { "q": "What is the library looking for?", "options": ["A larger location", "Donations of books", "Local sponsors", "People to help set up"], "answer": 3, "why_th": "ห้องสมุดยังหาอาสาสมัครช่วยจัดเก้าอี้ก่อนแต่ละรอบ (volunteers to help set up chairs)" }
+    ]
+  },
+  {
+    "part": 4, "set": 9, "talk": "announcement", "n": [95, 96, 97],
+    "lines": [["george", "Good morning, and welcome to day two of the Northern Retail Technology Conference. Before you head off to this morning's workshops, I have a quick update. The air conditioning in the Willow Room isn't working properly, and it's getting rather warm in there, so the workshop scheduled for that room will be moved to the Cedar Room on the ground floor. Everything else on your programme stays the same. Please note, however, that the Cedar Room only seats about 50 people, so if you'd planned to attend that session, you may want to head down a few minutes early. Lunch will be served at half past twelve in the main exhibition hall. And a reminder: if you'd like a certificate of attendance for today's sessions, please scan your badge at the registration desk before you leave this afternoon."]],
+    "graphic": { "title": "Morning Workshops", "kind": "table", "rows": [["Room", "Workshop"], ["Oak Room", "Inventory Tracking Tools"], ["Willow Room", "Mobile Payment Trends"], ["Maple Room", "Customer Data and Privacy"], ["Birch Room", "Designing Store Layouts"]] },
+    "questions": [
+      { "q": "Why is a workshop being moved?", "options": ["A presenter has arrived late.", "Some equipment is not working.", "A room was booked twice.", "More people registered than expected."], "answer": 1, "why_th": "แอร์ในห้อง Willow ใช้งานไม่ได้ จึงย้ายเวิร์กช็อป ตัวลวงคือเรื่องจำนวนคน ซึ่งพูดถึงห้อง Cedar ที่จุได้ 50 คน" },
+      { "q": "Look at the graphic. Which workshop will be held in the Cedar Room?", "options": ["Inventory Tracking Tools", "Mobile Payment Trends", "Customer Data and Privacy", "Designing Store Layouts"], "answer": 1, "why_th": "เวิร์กช็อปของห้อง Willow ถูกย้ายไปห้อง Cedar และในตารางห้อง Willow คือ Mobile Payment Trends" },
+      { "q": "How can listeners get a certificate?", "options": ["By completing a survey", "By attending every workshop", "By scanning their badges", "By e-mailing the organizers"], "answer": 2, "why_th": "ผู้ที่ต้องการใบรับรองต้องสแกนบัตรที่โต๊ะลงทะเบียนก่อนกลับ (scan your badge)" }
+    ]
+  },
+  {
+    "part": 4, "set": 10, "talk": "voicemail", "n": [98, 99, 100],
+    "lines": [["brian", "Hi, this is Raymond Kerr from the purchasing department at Dalton Engineering. I'm calling about order number 4471, which arrived from your warehouse this morning. Most of it looks fine, but we only received half the number of ink cartridges we ordered. The other items all match our order form. We really need the rest of the cartridges by Friday, because we're printing materials for a client presentation early next week. If you can't send them by then, please let me know as soon as possible, and we'll buy some from a local store instead. Also, I noticed the invoice still shows our old address on Forbes Road. We moved to 18 Harlow Street in January, so could you please update that in your system? You can reach me at 555-0129. Thanks."]],
+    "graphic": { "title": "Order 4471", "kind": "table", "rows": [["Item", "Quantity"], ["Printer paper (box)", "10"], ["Ink cartridges", "6"], ["Desk organizers", "4"], ["Whiteboard markers", "12"]] },
+    "questions": [
+      { "q": "Look at the graphic. How many ink cartridges did the speaker receive?", "options": ["3", "4", "6", "12"], "answer": 0, "why_th": "ในใบสั่งซื้อสั่งตลับหมึก 6 ตลับ แต่ได้รับแค่ครึ่งเดียว จึงได้ 3 ตลับ ตัวลวงคือ 6 ซึ่งเป็นจำนวนที่สั่ง" },
+      { "q": "Why does the speaker need the items by Friday?", "options": ["A new office is opening.", "An inspection is scheduled.", "New staff are starting work.", "A presentation is coming up."], "answer": 3, "why_th": "ต้องใช้พิมพ์เอกสารสำหรับการนำเสนอให้ลูกค้าต้นสัปดาห์หน้า (client presentation)" },
+      { "q": "What does the speaker ask the listener to do?", "options": ["Update an address", "Issue a refund", "Cancel the order", "Send a new catalog"], "answer": 0, "why_th": "ผู้พูดขอให้แก้ที่อยู่ในระบบ เพราะบริษัทย้ายไป 18 Harlow Street แล้ว แต่ใบแจ้งหนี้ยังเป็นที่อยู่เก่า" }
+    ]
+  }
+]

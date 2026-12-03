@@ -95,6 +95,8 @@ export type Progress = {
   toeic?: import('./toeicTest').ToeicResult[];
   /** Activity keys already written to the learner's Notion log (see notionActivity.ts). */
   notionLogged?: string[];
+  /** Mini-game best score and number of plays. */
+  games?: Partial<Record<import('./gamePool').GameId, { best: number; plays: number }>>;
 };
 
 export type RecordingMeta = {

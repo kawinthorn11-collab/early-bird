@@ -1,0 +1,480 @@
+[
+  {
+    "part": 7,
+    "set": 1,
+    "texts": [
+      {
+        "kind": "text message chain",
+        "title": "Text messages",
+        "body": "[7:41 AM] Priya Venkataraman: Tomás, my flight to Dallmoor was canceled because of fog. The next one doesn't leave until 3:00.\n[7:43 AM] Tomás Herrera: That's bad timing. Aren't you meeting the buyers from Coastline Outfitters at 1:00?\n[7:44 AM] Priya Venkataraman: Exactly. Could you take my place? The sample catalog is on the shared drive.\n[7:46 AM] Tomás Herrera: I'm free after 11:30, so I can. I'll print the price sheets too.\n[7:47 AM] Priya Venkataraman: You're a lifesaver. I'll call them to explain."
+      }
+    ],
+    "questions": [
+      {
+        "n": 147,
+        "q": "Why is Ms. Venkataraman unable to attend the meeting?",
+        "options": [
+          "Her flight was called off due to weather.",
+          "She is scheduled to meet another client at 11:30.",
+          "The buyers asked to change the time.",
+          "She could not find the sample catalog."
+        ],
+        "answer": 0,
+        "why_th": "เธอบอกว่าเที่ยวบินถูกยกเลิกเพราะหมอก (canceled because of fog) จึงไปประชุมไม่ทัน ส่วน 11:30 เป็นเวลาที่คุณ Herrera ว่าง ไม่ใช่นัดของเธอ"
+      },
+      {
+        "n": 148,
+        "q": "At 7:47 AM, what does Ms. Venkataraman most likely mean when she writes, “You're a lifesaver”?",
+        "options": [
+          "She would like Mr. Herrera to lead future meetings.",
+          "She is relieved that a later flight is available.",
+          "She appreciates Mr. Herrera's willingness to help.",
+          "She needs Mr. Herrera to contact the buyers."
+        ],
+        "answer": 2,
+        "why_th": "You're a lifesaver เป็นสำนวนขอบคุณคนที่ช่วยเราไว้ทัน เธอพูดหลังคุณ Herrera รับไปประชุมแทน ส่วนการโทรหาผู้ซื้อ เธอบอกว่าจะทำเอง ข้อ D จึงผิด"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 2,
+    "texts": [
+      {
+        "kind": "advertisement",
+        "title": "Junction Desk Coworking",
+        "body": "Tired of working from your kitchen table?\n\nJunction Desk Coworking has opened on the second floor of the former Millbrook Post Office building at 310 Grange Street. Members enjoy high-speed internet, free coffee and tea, printing, and access to four bookable meeting rooms. Flexible desks start at $180 per month, and private offices for teams of up to six are also available.\n\nDuring our opening month, anyone who signs up for a three-month membership will receive a fourth month free. Tours are offered every weekday at 10:00 A.M. and 4:00 P.M. Visit junctiondesk.example to reserve a spot."
+      }
+    ],
+    "questions": [
+      {
+        "n": 149,
+        "q": "What is NOT mentioned as being available to members?",
+        "options": [
+          "Internet access",
+          "Parking spaces",
+          "Meeting rooms",
+          "Free beverages"
+        ],
+        "answer": 1,
+        "why_th": "โฆษณาพูดถึงอินเทอร์เน็ต กาแฟและชาฟรี และห้องประชุม แต่ไม่ได้พูดถึงที่จอดรถเลย คำถาม NOT จึงตอบ Parking spaces"
+      },
+      {
+        "n": 150,
+        "q": "How can a customer receive a free month?",
+        "options": [
+          "By touring the facility before the end of the month",
+          "By renting a private office for a team",
+          "By referring a friend who becomes a member",
+          "By committing to a membership for three months"
+        ],
+        "answer": 3,
+        "why_th": "ช่วงเดือนแรกที่เปิด ใครสมัครสมาชิกสามเดือนจะได้เดือนที่สี่ฟรี ส่วนการเยี่ยมชม (tour) เป็นกับดัก เพราะไม่ได้ทำให้ได้ส่วนลด"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 3,
+    "texts": [
+      {
+        "kind": "online chat discussion",
+        "title": "Online chat",
+        "body": "[11:20 AM] Ingrid Solberg: Bad news. The publisher can only send 80 copies of Ruth Calloway's new novel before Saturday's signing, and we've already sold 110 tickets.\n[11:22 AM] Kwame Mensah: Our Eastfield store has about 40 copies on the shelf. I could drive them over on Friday.\n[11:23 AM] Rosa Delgado: That would cover it. Ticket holders were promised a copy at the door.\n[11:24 AM] Ingrid Solberg: Kwame, are you sure Eastfield can spare them?\n[11:26 AM] Kwame Mensah: Our own reading group meets next month, so we'll reorder well before then.\n[11:27 AM] Ingrid Solberg: Perfect. Rosa, please update the event checklist."
+      }
+    ],
+    "questions": [
+      {
+        "n": 151,
+        "q": "What problem does Ms. Solberg mention?",
+        "options": [
+          "A book signing has been postponed.",
+          "An author has canceled an appearance.",
+          "Some tickets were sold at the wrong price.",
+          "A shipment will not include enough books."
+        ],
+        "answer": 3,
+        "why_th": "สำนักพิมพ์ส่งหนังสือได้แค่ 80 เล่ม แต่ขายบัตรไปแล้ว 110 ใบ หนังสือจึงไม่พอ ส่วนงานแจกลายเซ็นยังจัดวันเสาร์ตามเดิม ไม่ได้เลื่อน"
+      },
+      {
+        "n": 152,
+        "q": "At 11:26 AM, what does Mr. Mensah most likely mean when he writes, “Our own reading group meets next month”?",
+        "options": [
+          "His store will not need the books right away.",
+          "He will be unable to attend Saturday's signing.",
+          "He wants Ms. Delgado to organize an event.",
+          "His store has already sold out of the novel."
+        ],
+        "answer": 0,
+        "why_th": "เขาตอบคำถามว่าสาขา Eastfield ให้หนังสือไปได้จริงไหม โดยบอกว่าชมรมอ่านหนังสือของสาขาจะเจอกันเดือนหน้า แปลว่ายังไม่ต้องใช้หนังสือตอนนี้และสั่งเพิ่มทัน"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 4,
+    "texts": [
+      {
+        "kind": "form",
+        "title": "Summit Tool Rental: Rental Agreement",
+        "body": "Summit Tool Rental\n1450 Quarry Road, Ashby · 555-0172\n\nRental Agreement No. 20418\nCustomer: Mr. Dmitri Volkov, Volkov Landscaping\nPickup: Thursday, May 8, 7:30 A.M.\nReturn due: Monday, May 12, 5:00 P.M.\n\nItem | Days | Daily rate | Total\nGas-powered pressure washer | 4 | $65.00 | $260.00\nExtension ladder, 8 meters | 4 | $22.00 | $88.00\nSafety harness | 4 | $9.00 | $36.00\n\nRental total: $384.00\nRefundable security deposit: $150.00\n\nNotes: Items returned after the due time will be charged one full extra day. The deposit will be returned once all equipment has been inspected for damage. Fuel is not included; the pressure washer must be returned with a full tank, or a $25 refueling fee will apply."
+      }
+    ],
+    "questions": [
+      {
+        "n": 153,
+        "q": "What is indicated about the rental?",
+        "options": [
+          "It was booked over the phone.",
+          "It includes a weekend discount.",
+          "It lasts for four days.",
+          "It requires a deposit of $260."
+        ],
+        "answer": 2,
+        "why_th": "ทุกรายการคิด 4 วัน (Days = 4) ส่วน $260 เป็นค่าเช่าเครื่องฉีดน้ำ ไม่ใช่เงินมัดจำ ซึ่งคือ $150"
+      },
+      {
+        "n": 154,
+        "q": "According to the form, what will happen if the equipment is returned after 5:00 P.M. on May 12?",
+        "options": [
+          "The deposit will not be refunded.",
+          "An additional day will be charged.",
+          "A $25 fee will be added to the bill.",
+          "The equipment will be inspected again."
+        ],
+        "answer": 1,
+        "why_th": "หมายเหตุบอกว่าคืนเกินเวลาจะคิดเพิ่มหนึ่งวันเต็ม (one full extra day) ส่วน $25 คือค่าเติมน้ำมัน ไม่เกี่ยวกับการคืนช้า"
+      },
+      {
+        "n": 155,
+        "q": "What must Mr. Volkov do before returning the pressure washer?",
+        "options": [
+          "Fill it with fuel",
+          "Clean it thoroughly",
+          "Have it inspected",
+          "Call the rental office"
+        ],
+        "answer": 0,
+        "why_th": "ต้องคืนเครื่องพร้อมน้ำมันเต็มถัง (with a full tank) ไม่อย่างนั้นเสียค่าธรรมเนียม $25 ส่วนการตรวจสภาพเป็นหน้าที่ของร้านหลังรับคืน"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 5,
+    "texts": [
+      {
+        "kind": "notice",
+        "title": "Notice to Members",
+        "body": "Cedar Point Fitness Club\n\nBeginning Monday, October 6, plastic membership cards will no longer be accepted at the front entrance. Instead, members will check in by scanning a code in the new Cedar Point mobile app, which can be downloaded free of charge. Members who do not use a smartphone may request a key tag with a printed code at the front desk.\n\nThe app will also allow members to book spots in group classes up to seven days ahead. Until now, class spaces have been given out on a first-come, first-served basis, which often left latecomers without a place in our most popular sessions, such as indoor cycling and morning yoga.\n\nStaff will be available in the lobby from September 29 to October 3 to help members install and set up the app. Old cards may be left in the box at the front desk for recycling.\n\nThank you,\nCedar Point Management"
+      }
+    ],
+    "questions": [
+      {
+        "n": 156,
+        "q": "What is the main purpose of the notice?",
+        "options": [
+          "To announce new opening hours for the club",
+          "To advertise a new yoga class",
+          "To request feedback on an app",
+          "To explain a change in procedure"
+        ],
+        "answer": 3,
+        "why_th": "ประกาศแจ้งว่าจะเลิกใช้บัตรพลาสติกและเปลี่ยนไปเช็กอินด้วยแอป จึงเป็นการอธิบายขั้นตอนที่เปลี่ยนไป ส่วนโยคะเป็นแค่ตัวอย่างคลาสยอดนิยม"
+      },
+      {
+        "n": 157,
+        "q": "What is mentioned about members without smartphones?",
+        "options": [
+          "They must pay a small fee for a new card.",
+          "They can receive an alternative item to check in.",
+          "They will be helped by staff on October 6.",
+          "They will not be able to book group classes ahead of time."
+        ],
+        "answer": 1,
+        "why_th": "คนที่ไม่ใช้สมาร์ตโฟนขอ key tag ที่มีรหัสพิมพ์ไว้ได้ที่เคาน์เตอร์ ซึ่งก็คือของอีกแบบที่ใช้เช็กอินแทน ประกาศไม่ได้พูดถึงค่าธรรมเนียม"
+      },
+      {
+        "n": 158,
+        "q": "What is suggested about some group classes?",
+        "options": [
+          "They will be moved to a different room.",
+          "They will be offered seven days a week.",
+          "They have often been full.",
+          "They require an extra payment."
+        ],
+        "answer": 2,
+        "why_th": "ประกาศบอกว่าคนมาสายมักไม่ได้ที่ในคลาสยอดนิยม แปลว่าคลาสเหล่านี้เต็มบ่อย ส่วน seven days เป็นระยะจองล่วงหน้า ไม่ใช่จำนวนวันที่เปิดสอน"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 6,
+    "texts": [
+      {
+        "kind": "email",
+        "title": "Email",
+        "body": "From: Customer Care <care@hollisfurnishings.example>\nTo: Adaeze Okonkwo <a.okonkwo@mailbox.example>\nDate: February 11\nSubject: Your order #HF-55821\n\nDear Ms. Okonkwo,\n\nThank you for ordering the Brevard oak dining table and six matching chairs from Hollis Furnishings. We are writing to let you know that the chairs are on schedule for delivery on February 20, as planned. Unfortunately, the table has been delayed because our workshop is waiting for a shipment of oak boards, and it is now expected to be ready around March 14.\n\nWe understand this may be inconvenient, so we would like to offer you two options. You may receive the chairs on February 20 and the table separately in March, in which case we will waive the delivery charge for the second trip. Alternatively, you may switch to the Brevard walnut table, which is in stock and can be delivered with the chairs. The walnut model normally costs $150 more, but we will provide it at the same price as your original order.\n\nPlease reply to this email by February 15 to let us know which option you prefer. If we do not hear from you, we will follow the first option.\n\nSincerely,\nMartin Aalto\nHollis Furnishings Customer Care"
+      }
+    ],
+    "questions": [
+      {
+        "n": 159,
+        "q": "Why was the email sent?",
+        "options": [
+          "To confirm that a payment was received",
+          "To ask a customer to review furniture she recently bought",
+          "To report a delay affecting part of an order",
+          "To announce a sale on dining furniture"
+        ],
+        "answer": 2,
+        "why_th": "เก้าอี้ส่งตามกำหนด แต่โต๊ะล่าช้า อีเมลจึงแจ้งว่าคำสั่งซื้อบางส่วนล่าช้า ไม่ได้เป็นการลดราคาทั่วไป"
+      },
+      {
+        "n": 160,
+        "q": "What is the cause of the delay?",
+        "options": [
+          "A material has not yet arrived.",
+          "A worker at the workshop is ill.",
+          "The delivery truck is being repaired.",
+          "The order form was incomplete."
+        ],
+        "answer": 0,
+        "why_th": "โรงงานกำลังรอไม้โอ๊ก (waiting for a shipment of oak boards) คือวัตถุดิบยังมาไม่ถึง ข้อ A ใช้คำว่า material แทน oak boards"
+      },
+      {
+        "n": 161,
+        "q": "What is indicated about the walnut table?",
+        "options": [
+          "It will arrive on March 14.",
+          "It requires an additional delivery fee.",
+          "It is made in a different workshop.",
+          "It is usually more expensive."
+        ],
+        "answer": 3,
+        "why_th": "อีเมลบอกว่าโต๊ะวอลนัทปกติแพงกว่า $150 (normally costs $150 more) ส่วน March 14 เป็นวันที่โต๊ะโอ๊กจะเสร็จ"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 7,
+    "texts": [
+      {
+        "kind": "letter",
+        "title": "Letter",
+        "body": "Maple Ridge Family Health\n208 Orchard Way, Linford\n\nJune 3\n\nMr. Hamid Sadeghi\n54 Wrenfield Close\nLinford\n\nDear Mr. Sadeghi,\n\nWe are writing to inform our patients that Maple Ridge Family Health will move to a larger facility at 15 Station Road on Monday, July 7. The new building, located across from the Linford train station, will allow us to add two doctors and a physical therapy room, and it offers a free parking area for 60 vehicles.\n\nOur current office will close at noon on Friday, July 4, so that equipment and records can be transferred. Appointments already booked for July 7 or later will automatically take place at the new address; you do not need to contact us. Please note that our telephone number will stay the same.\n\nWith the move, we will also extend our hours. The clinic will be open until 8:00 P.M. on Tuesdays and Thursdays, making it easier for working patients to visit after their workday ends.\n\nWe look forward to welcoming you to our new home.\n\nSincerely,\nDr. Elena Marchetti\nClinic Director"
+      }
+    ],
+    "questions": [
+      {
+        "n": 162,
+        "q": "What is the purpose of the letter?",
+        "options": [
+          "To remind a patient about an appointment",
+          "To announce that a medical office is relocating",
+          "To introduce two new doctors",
+          "To ask patients to provide updated contact information"
+        ],
+        "answer": 1,
+        "why_th": "จดหมายแจ้งว่าคลินิกจะย้ายไปอาคารใหม่ที่ 15 Station Road ส่วนหมอสองคนเป็นรายละเอียดย่อย และเบอร์โทรยังเหมือนเดิม"
+      },
+      {
+        "n": 163,
+        "q": "What is NOT mentioned as an advantage of the new building?",
+        "options": [
+          "It has additional space for doctors.",
+          "It has a waiting area for children.",
+          "It is near public transportation.",
+          "It provides free parking."
+        ],
+        "answer": 1,
+        "why_th": "จดหมายพูดถึงการเพิ่มหมอ อยู่ตรงข้ามสถานีรถไฟ และที่จอดรถฟรี แต่ไม่ได้พูดถึงที่นั่งรอสำหรับเด็ก"
+      },
+      {
+        "n": 164,
+        "q": "What is suggested about the new hours?",
+        "options": [
+          "They begin on July 4.",
+          "They apply only to physical therapy appointments.",
+          "They require patients to book online.",
+          "They are designed for people with jobs."
+        ],
+        "answer": 3,
+        "why_th": "คลินิกเปิดถึงสองทุ่มเพื่อให้คนทำงานมาได้หลังเลิกงาน (working patients) ส่วน July 4 เป็นวันที่สำนักงานเดิมปิด"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 8,
+    "texts": [
+      {
+        "kind": "article",
+        "title": "Harlan Bay Ferries to Add Weekday Route",
+        "body": "Port Avery (September 9) — Harlan Bay Ferries announced on Tuesday that it will begin a new weekday service between Port Avery and Selwick Island on November 3. The route will be the company's fifth and the first to serve Selwick, which until now has been reachable only by a privately operated water taxi. [1]\n\nThe crossing will take about 35 minutes, and boats will depart every 90 minutes between 6:00 A.M. and 8:00 P.M. Company spokesperson Daniel Osei said the schedule was designed mainly with commuters in mind. “More than 1,200 Selwick residents travel to the mainland for work every day,” he said. “Many of them have told us the water taxi is too expensive and too infrequent to rely on.” [2]\n\nSingle tickets will cost $7, while a monthly pass will be sold for $150. To operate the route, Harlan Bay has purchased two used passenger vessels, which are currently being refitted at the Port Avery shipyard. [3]\n\nNot everyone welcomes the news. Water taxi owner Greta Sorensen said she expects to lose most of her weekday customers. However, she added that she plans to concentrate on evening and weekend trips for tourists, which she described as “the more profitable side of the business anyway.” [4]\n\nHarlan Bay has said that weekend service to Selwick may be added next summer, depending on demand."
+      }
+    ],
+    "questions": [
+      {
+        "n": 165,
+        "q": "What is the article mainly about?",
+        "options": [
+          "A new transportation service",
+          "The sale of a ferry company",
+          "A tourism campaign for an island",
+          "The opening of a shipyard"
+        ],
+        "answer": 0,
+        "why_th": "บทความรายงานว่าบริษัทเรือเฟอร์รีจะเปิดเส้นทางใหม่ไปเกาะ Selwick ส่วน shipyard เป็นแค่ที่ซ่อมเรือ ไม่ใช่ประเด็นหลัก"
+      },
+      {
+        "n": 166,
+        "q": "According to the article, who is the route mainly intended for?",
+        "options": [
+          "Tourists visiting Selwick Island",
+          "Shipyard employees",
+          "People who commute to jobs",
+          "Students attending schools on the mainland"
+        ],
+        "answer": 2,
+        "why_th": "โฆษกบอกว่าตารางเดินเรือออกแบบมาเพื่อ commuters คือคนที่เดินทางไปทำงานทุกวัน ส่วนนักท่องเที่ยวเป็นลูกค้าที่คุณ Sorensen จะหันไปจับ"
+      },
+      {
+        "n": 167,
+        "q": "What is indicated about Ms. Sorensen?",
+        "options": [
+          "She intends to change her business focus.",
+          "She plans to sell her boat to Harlan Bay Ferries.",
+          "She works for Harlan Bay Ferries.",
+          "She has lowered her ticket prices."
+        ],
+        "answer": 0,
+        "why_th": "เธอบอกว่าจะหันไปเน้นเที่ยวเย็นและวันหยุดสำหรับนักท่องเที่ยว (concentrate on ...) คือเปลี่ยนจุดเน้นของธุรกิจ ไม่ได้บอกว่าจะขายเรือ"
+      },
+      {
+        "n": 168,
+        "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “One of them, a nurse named Paul Brenner, said he currently spends over $20 a day on the trip.”",
+        "options": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ],
+        "answer": 1,
+        "why_th": "One of them หมายถึงชาวเกาะที่บอกว่า water taxi แพงเกินไป ซึ่งอยู่ก่อนตำแหน่ง [2] พอดี และค่าเดินทาง $20 ต่อวันก็ขยายความคำว่า too expensive"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 9,
+    "texts": [
+      {
+        "kind": "memo",
+        "title": "Memo",
+        "body": "To: All employees\nFrom: Lorraine Whitfield, Finance Department\nDate: January 8\nSubject: New expense reporting process\n\nStarting February 1, all travel and business expenses at Tamsin Biotech must be submitted through ExpensePoint, a mobile application that replaces our current paper forms. Employees will simply photograph each receipt with their phone, and the app will read the amount, date, and vendor automatically.\n\nReports submitted through ExpensePoint will be reviewed within five business days, and approved amounts will be added to the employee's next paycheck. Under the paper system, reimbursement often took up to a month, mainly because forms had to be passed between several offices for signatures.\n\nPlease keep the following in mind:\n- Receipts must be uploaded within 30 days of the purchase date.\n- Meals during business travel remain limited to $60 per day.\n- Original paper receipts should be kept until your report has been approved.\n\nTraining sessions on the app will be held in Conference Room B on January 20 and 22 at 2:00 P.M. Employees who cannot attend may watch a recorded version on the company intranet. Questions about the new process can be directed to Mr. Felipe Arroyo in the Finance Department at extension 418."
+      }
+    ],
+    "questions": [
+      {
+        "n": 169,
+        "q": "What is the purpose of the memo?",
+        "options": [
+          "To announce an increase in the meal allowance",
+          "To ask employees to reduce travel costs",
+          "To request feedback on a mobile app",
+          "To introduce a new way of claiming expenses"
+        ],
+        "answer": 3,
+        "why_th": "บันทึกแจ้งว่าต่อไปต้องเบิกค่าใช้จ่ายผ่านแอป ExpensePoint แทนแบบฟอร์มกระดาษ ส่วนค่าอาหาร $60 ยังเท่าเดิม (remain limited) ไม่ได้เพิ่ม"
+      },
+      {
+        "n": 170,
+        "q": "According to the memo, why were reimbursements slow in the past?",
+        "options": [
+          "Receipts were frequently lost.",
+          "Employees submitted reports late.",
+          "Forms required approval from multiple offices.",
+          "The finance department did not have enough staff to process them."
+        ],
+        "answer": 2,
+        "why_th": "แบบฟอร์มต้องส่งต่อหลายสำนักงานเพื่อเซ็นอนุมัติ (passed between several offices for signatures) จึงช้า ข้อความไม่ได้พูดถึงพนักงานไม่พอ"
+      },
+      {
+        "n": 171,
+        "q": "The word “read” in paragraph 1, line 3, is closest in meaning to",
+        "options": [
+          "study",
+          "identify",
+          "announce",
+          "understand"
+        ],
+        "answer": 1,
+        "why_th": "แอปจะ read จำนวนเงิน วันที่ และชื่อร้านจากรูปใบเสร็จ หมายถึงดึงหรือระบุข้อมูลออกมา จึงใกล้กับ identify ส่วน study และ understand เป็นความหมายของการอ่านแบบคน"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 10,
+    "texts": [
+      {
+        "kind": "web page",
+        "title": "Willowmere Commons: Office Suites",
+        "body": "Willowmere Commons\nOffice Suites for Lease | 400 Fairbanks Boulevard, Northgate\n\nWillowmere Commons is a four-story office building completed in 2019 and located just two blocks from the Northgate light-rail station. Following the departure of a long-term tenant, three suites on the third floor are now available. [1]\n\nAvailable suites\n- Suite 301: 85 square meters, four private offices and a kitchenette. $2,100 per month.\n- Suite 304: 140 square meters, open-plan layout with one meeting room. $3,300 per month.\n- Suite 310: 210 square meters, six private offices, a reception area, and a large conference room. $4,800 per month.\n\nAll rents include heating, cooling, water, and nightly cleaning of shared areas. Tenants are responsible for their own electricity and internet service. [2]\n\nBuilding features include a staffed reception desk in the main lobby, secure bicycle storage, and an underground garage. Each suite comes with two reserved parking spaces; additional spaces may be rented for $90 per month, subject to availability. [3]\n\nLeases are offered for terms of three or five years. Businesses that sign a five-year lease will receive two months of rent free, applied during the first year of the term. [4]\n\nTo arrange a viewing, contact leasing agent Siobhan Garvey of Pellham Realty at 555-0193 or sgarvey@pellhamrealty.example. Viewings are available Monday through Saturday."
+      }
+    ],
+    "questions": [
+      {
+        "n": 172,
+        "q": "For whom is the web page most likely intended?",
+        "options": [
+          "Business owners looking for workspace",
+          "People wishing to buy a home",
+          "Construction companies seeking contracts",
+          "Employees of a light-rail company"
+        ],
+        "answer": 0,
+        "why_th": "หน้าเว็บประกาศให้เช่าห้องสำนักงาน (office suites for lease) จึงเหมาะกับเจ้าของธุรกิจที่หาที่ทำงาน ไม่ใช่คนซื้อบ้าน"
+      },
+      {
+        "n": 173,
+        "q": "What is NOT included in the monthly rent?",
+        "options": [
+          "Heating",
+          "Water",
+          "Cleaning of shared areas",
+          "Electricity"
+        ],
+        "answer": 3,
+        "why_th": "ค่าเช่ารวมความร้อน ความเย็น น้ำ และการทำความสะอาดพื้นที่ส่วนกลาง แต่ผู้เช่าต้องจ่ายค่าไฟและอินเทอร์เน็ตเอง"
+      },
+      {
+        "n": 174,
+        "q": "What is suggested about Suite 310?",
+        "options": [
+          "It is on a different floor from the other suites.",
+          "It has its own entrance from the street.",
+          "It is suitable for meeting with visitors.",
+          "It comes with no reserved parking."
+        ],
+        "answer": 2,
+        "why_th": "Suite 310 มีพื้นที่ต้อนรับ (reception area) และห้องประชุมใหญ่ จึงเหมาะกับการพบแขก ส่วนทั้งสามห้องอยู่ชั้นสามเหมือนกันและทุกห้องได้ที่จอดสองคัน"
+      },
+      {
+        "n": 175,
+        "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “Tenants may choose their own providers for these services.”",
+        "options": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ],
+        "answer": 1,
+        "why_th": "these services หมายถึงค่าไฟและอินเทอร์เน็ตที่ผู้เช่าต้องจัดการเอง ซึ่งพูดถึงก่อนตำแหน่ง [2] พอดี"
+      }
+    ]
+  }
+]

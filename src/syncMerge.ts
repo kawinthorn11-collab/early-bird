@@ -61,6 +61,8 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
   if (toeic.length) out.toeic = toeic; else delete out.toeic;
   const logged = [...new Set([...(a.notionLogged ?? []), ...(b.notionLogged ?? [])])].sort();
   if (logged.length) out.notionLogged = logged; else delete out.notionLogged;
+  const games = byKey(a.games as Record<string, { best: number; plays: number }>, b.games as Record<string, { best: number; plays: number }>, (x, y) => (!x ? y : !y ? x : { best: Math.max(x.best, y.best), plays: Math.max(x.plays, y.plays) }));
+  if (Object.keys(games).length) out.games = games; else delete out.games;
   return out;
 }
 

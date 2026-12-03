@@ -15,6 +15,8 @@ const AdminPage = lazy(() => import('./Account').then((m) => ({ default: m.Admin
 const PrivacyPage = lazy(() => import('./Account').then((m) => ({ default: m.PrivacyPage })));
 import { MeBadge } from './MeBadge';
 import { NotionAutoLog } from './NotionAutoLog';
+const GamesHub = lazy(() => import('./Games').then((m) => ({ default: m.GamesHub })));
+const GamePage = lazy(() => import('./Games').then((m) => ({ default: m.GamePage })));
 const ToeicHome = lazy(() => import('./ToeicMock').then((m) => ({ default: m.ToeicHome })));
 const ToeicExam = lazy(() => import('./ToeicMock').then((m) => ({ default: m.ToeicExam })));
 const FriendsPage = lazy(() => import('./Friends').then((m) => ({ default: m.FriendsPage })));
@@ -79,7 +81,7 @@ function XpChip({ xp }: { xp: number }) {
 
 const TABS: { path: string; icon: string; label: string; match: string[] }[] = [
   { path: '', icon: '☀️', label: 'วันนี้', match: ['', 'ep', 'mock', 'clip'] },
-  { path: 'path', icon: '📚', label: 'บทเรียน', match: ['path', 'b2', 'clips', 'toeic'] },
+  { path: 'path', icon: '📚', label: 'บทเรียน', match: ['path', 'b2', 'clips', 'toeic', 'games'] },
   { path: 'more', icon: '☰', label: 'เพิ่มเติม', match: [] },
 ];
 
@@ -112,6 +114,7 @@ export default function App() {
     case 'placement': page = <PlacementPage />; break;
     case 'pet': page = <PetPage />; break;
     case 'friends': page = <FriendsPage />; break;
+    case 'games': page = b ? <GamePage key={b} id={b} /> : <GamesHub />; break;
     case 'toeic': page = b ? <ToeicExam key={`${b}/${c}`} id={b} mode={(c?.split('?')[0] ?? 'full') as never} /> : <ToeicHome />; break;
     case 'mock': page = <MockPage key={b} id={b} />; break;
     case 'plan': page = <PlanPage />; break;

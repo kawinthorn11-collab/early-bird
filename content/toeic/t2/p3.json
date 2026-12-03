@@ -1,0 +1,1037 @@
+[
+  {
+    "part": 3,
+    "set": 1,
+    "n": [
+      32,
+      33,
+      34
+    ],
+    "lines": [
+      [
+        "eric",
+        "Lakeview Dental Clinic, this is Jordan speaking. How can I help you?"
+      ],
+      [
+        "will",
+        "Hi, I have a cleaning appointment on Thursday at 2:00, but my manager just scheduled a client visit for that afternoon. Could I come in on a different day?"
+      ],
+      [
+        "eric",
+        "Let me check. Dr. Patel has an opening on Friday at 8:30 in the morning, or next Monday at 4:15."
+      ],
+      [
+        "will",
+        "Friday morning works better. My office is only a few blocks from here, so I can stop by before work."
+      ],
+      [
+        "eric",
+        "All right, you're booked for Friday at 8:30. Since it's been over a year since your last visit, please arrive ten minutes early to fill out an updated health form."
+      ],
+      [
+        "will",
+        "No problem. See you then."
+      ]
+    ],
+    "graphic": null,
+    "questions": [
+      {
+        "q": "Why is the man calling the clinic?",
+        "options": [
+          "To change the time of an appointment",
+          "To ask about the cost of a treatment",
+          "To request a copy of his records",
+          "To complain about a long wait"
+        ],
+        "answer": 0,
+        "why_th": "ผู้ชายบอกว่ามีนัดวันพฤหัสแต่ไปไม่ได้ และถามว่า 'Could I come in on a different day?' จึงเป็นการเลื่อนนัด ตัวลวงเรื่องค่ารักษาไม่ได้พูดถึงเลย"
+      },
+      {
+        "q": "Why is the man unable to come on Thursday?",
+        "options": [
+          "He will be traveling for work.",
+          "His car is being repaired.",
+          "He has to attend a client visit.",
+          "He has to train a new employee."
+        ],
+        "answer": 2,
+        "why_th": "เขาบอกว่า 'my manager just scheduled a client visit' ตรงกับการต้องอยู่รับลูกค้า ตัวลวงเรื่องเดินทางไปทำงานฟังดูคล้ายแต่ไม่มีในบทสนทนา"
+      },
+      {
+        "q": "What is the man asked to do?",
+        "options": [
+          "Bring his insurance card",
+          "Pay a deposit in advance",
+          "Call back to confirm the time",
+          "Arrive early to complete a form"
+        ],
+        "answer": 3,
+        "why_th": "พนักงานขอให้ 'arrive ten minutes early to fill out an updated health form' คือมาก่อนเวลาเพื่อกรอกแบบฟอร์ม ส่วนการโทรยืนยันไม่ได้ถูกขอ"
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "set": 2,
+    "n": [
+      35,
+      36,
+      37
+    ],
+    "lines": [
+      [
+        "chris",
+        "Hi, this is Nathan Brooks from Sterling Analytics. We placed an order with you for Wednesday's staff lunch, forty boxed meals."
+      ],
+      [
+        "george",
+        "Yes, Mr. Brooks, I have it here. Twenty-five chicken and fifteen vegetarian, delivered at noon."
+      ],
+      [
+        "chris",
+        "That's right. The thing is, a team from our Singapore office will be joining us, so we need eight more meals, all vegetarian."
+      ],
+      [
+        "george",
+        "That's no problem. But our delivery van is already full that day, so the extra meals would arrive separately, around 12:30."
+      ],
+      [
+        "chris",
+        "Hmm, we start eating at noon. Could I pick them up myself instead?"
+      ],
+      [
+        "george",
+        "Of course. Our kitchen is on Bay Road. I'll have them ready by 11:30."
+      ]
+    ],
+    "graphic": null,
+    "questions": [
+      {
+        "q": "What event is Mr. Brooks ordering food for?",
+        "options": [
+          "A staff lunch",
+          "A client dinner",
+          "A product launch",
+          "A training workshop"
+        ],
+        "answer": 0,
+        "why_th": "เขาพูดถึง 'Wednesday's staff lunch' โดยตรง ส่วนอาหารเย็นกับลูกค้าหรือการอบรมไม่ได้ถูกกล่าวถึง"
+      },
+      {
+        "q": "Why does Mr. Brooks want to change the order?",
+        "options": [
+          "The event has been moved to another day.",
+          "Some visitors will be joining the meal.",
+          "Some meals were not satisfactory last time.",
+          "His department's budget has been reduced."
+        ],
+        "answer": 1,
+        "why_th": "มีทีมจากสำนักงานสิงคโปร์มาร่วมด้วย จึงต้องสั่งเพิ่มอีกแปดชุด ตัวลวงเรื่องเลื่อนวันไม่จริงเพราะยังเป็นวันพุธเหมือนเดิม"
+      },
+      {
+        "q": "What does Mr. Brooks decide to do?",
+        "options": [
+          "Delay the lunch by thirty minutes",
+          "Order from a different company",
+          "Collect part of the order himself",
+          "Cancel the vegetarian meals"
+        ],
+        "answer": 2,
+        "why_th": "เมื่อรู้ว่าอาหารส่วนเพิ่มจะมาช้า เขาถามว่า 'Could I pick them up myself instead?' คือไปรับเอง ไม่ได้เลื่อนเวลากินข้าว"
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "set": 3,
+    "n": [
+      38,
+      39,
+      40
+    ],
+    "lines": [
+      [
+        "brian",
+        "Welcome to Swift Car Rental. Do you have a reservation?"
+      ],
+      [
+        "george",
+        "Yes, under Alan Whitford. I booked a compact car for five days."
+      ],
+      [
+        "brian",
+        "Thank you, Mr. Whitford. Unfortunately, our last compact car came back with a flat tire this morning, so it isn't ready. But I can give you a midsize car at the same price."
+      ],
+      [
+        "george",
+        "That's fine, as long as it doesn't cost more. Does it use more fuel, though? I'm driving up to the mountains."
+      ],
+      [
+        "brian",
+        "Slightly, but it handles mountain roads much better. You can also add a navigation device for $8 a day."
+      ],
+      [
+        "george",
+        "No thanks, I'll just use my phone for directions. Where do I collect the car?"
+      ],
+      [
+        "brian",
+        "Take the shuttle outside to Lot C and show this receipt to the attendant."
+      ]
+    ],
+    "graphic": null,
+    "questions": [
+      {
+        "q": "Where does the conversation most likely take place?",
+        "options": [
+          "At a car repair shop",
+          "At a hotel reception desk",
+          "At a parking garage",
+          "At a car rental counter"
+        ],
+        "answer": 3,
+        "why_th": "มีคำว่า 'Swift Car Rental', 'reservation' และการจองรถ จึงเป็นเคาน์เตอร์เช่ารถ คำว่า 'flat tire' ทำให้นึกถึงอู่ซ่อมรถแต่เป็นตัวลวง"
+      },
+      {
+        "q": "Why is Mr. Whitford offered a different car?",
+        "options": [
+          "The car he reserved is not ready.",
+          "He wants to pay a lower rate.",
+          "He needs more room for luggage.",
+          "His original booking was canceled."
+        ],
+        "answer": 0,
+        "why_th": "รถเล็กคันสุดท้ายยางแบน 'so it isn't ready' จึงเสนอรถขนาดกลางให้ในราคาเดิม ไม่ใช่เพราะต้องการที่วางกระเป๋า"
+      },
+      {
+        "q": "What does Mr. Whitford say he will use for directions?",
+        "options": [
+          "A paper map",
+          "His phone",
+          "A tour booklet",
+          "A navigation device"
+        ],
+        "answer": 1,
+        "why_th": "เขาปฏิเสธอุปกรณ์นำทางและบอกว่า 'I'll just use my phone for directions' ตัวลวงคืออุปกรณ์นำทางที่พนักงานเสนอ"
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "set": 4,
+    "n": [
+      41,
+      42,
+      43
+    ],
+    "lines": [
+      [
+        "eric",
+        "Hi, Tom. The labeling machine on line two keeps shutting down every twenty minutes or so. The screen says it's overheating."
+      ],
+      [
+        "will",
+        "I looked at it yesterday. The cooling fan is wearing out. I've ordered a new one, but it won't arrive until Monday."
+      ],
+      [
+        "eric",
+        "Monday? We've got a large shipment of juice bottles going out on Saturday. We can't have the line stopping all weekend."
+      ],
+      [
+        "will",
+        "Well, I could set up a portable fan next to the machine to keep the temperature down. It's not a perfect fix, but it should keep things running."
+      ],
+      [
+        "eric",
+        "Let's try that. And could you check on it every couple of hours during the weekend shift?"
+      ],
+      [
+        "will",
+        "Sure. I'll be here on Saturday anyway."
+      ]
+    ],
+    "graphic": null,
+    "questions": [
+      {
+        "q": "What problem does the first man mention?",
+        "options": [
+          "Some labels contain errors.",
+          "A shipment arrived damaged.",
+          "A machine keeps shutting down.",
+          "A shift is short of workers."
+        ],
+        "answer": 2,
+        "why_th": "เขาบอกว่าเครื่องติดฉลาก 'keeps shutting down' เพราะร้อนเกิน ส่วนคำว่า label ในตัวลวงเป็นการเอาคำจากบทสนทนามาหลอก"
+      },
+      {
+        "q": "Why is the first man concerned about the repair date?",
+        "options": [
+          "The replacement part is very expensive.",
+          "A client has complained about quality.",
+          "An inspection is scheduled for Monday.",
+          "An order has to be shipped before then."
+        ],
+        "answer": 3,
+        "why_th": "ชิ้นส่วนใหม่มาวันจันทร์ แต่มีสินค้าขวดน้ำผลไม้ต้องส่งออกวันเสาร์ จึงกังวลว่าจะไม่ทัน ไม่ได้พูดเรื่องราคาอะไหล่"
+      },
+      {
+        "q": "What does Tom suggest?",
+        "options": [
+          "Using a temporary cooling device",
+          "Hiring an outside technician",
+          "Moving production to another line",
+          "Postponing the weekend shift"
+        ],
+        "answer": 0,
+        "why_th": "ทอมเสนอ 'set up a portable fan' เป็นการแก้ชั่วคราว คำว่า 'not a perfect fix' ช่วยยืนยันว่าเป็นวิธีชั่วคราว"
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "set": 5,
+    "n": [
+      44,
+      45,
+      46
+    ],
+    "lines": [
+      [
+        "will",
+        "Before we finish, let's talk about the project tracking software. Our free trial ends on Friday. Chris, what did your team think?"
+      ],
+      [
+        "chris",
+        "They liked it a lot. Seeing everyone's deadlines in one place has really cut down on e-mails."
+      ],
+      [
+        "brian",
+        "The only issue is the price. For forty users, the annual plan is about twice what we budgeted."
+      ],
+      [
+        "will",
+        "Is there a cheaper option?"
+      ],
+      [
+        "brian",
+        "There's a basic plan, but it doesn't include the reporting feature, and that's what the managers use most."
+      ],
+      [
+        "chris",
+        "What if we bought the full plan just for the managers and gave everyone else the basic one?"
+      ],
+      [
+        "will",
+        "That could work. Brian, can you ask the sales representative whether they allow mixed plans?"
+      ],
+      [
+        "brian",
+        "Sure. I'll call them this afternoon."
+      ]
+    ],
+    "graphic": null,
+    "questions": [
+      {
+        "q": "What are the speakers mainly discussing?",
+        "options": [
+          "Organizing a staff training course",
+          "Purchasing a software subscription",
+          "Reducing the number of e-mails",
+          "Hiring additional project managers"
+        ],
+        "answer": 1,
+        "why_th": "ทั้งสามคุยเรื่องซอฟต์แวร์ติดตามโปรเจกต์ที่ทดลองใช้ฟรีกำลังจะหมด และจะซื้อแพ็กเกจแบบไหน เรื่องอีเมลเป็นแค่รายละเอียดย่อย"
+      },
+      {
+        "q": "What concern does Brian raise?",
+        "options": [
+          "The software is difficult to learn.",
+          "The free trial ended too early.",
+          "The cost is higher than planned.",
+          "The reports take too long to create."
+        ],
+        "answer": 2,
+        "why_th": "ไบรอันบอกว่าแพ็กเกจรายปี 'about twice what we budgeted' คือแพงเกินงบ ตัวลวงเรื่องรายงานใช้คำว่า report จากบทสนทนามาหลอก"
+      },
+      {
+        "q": "What will Brian do this afternoon?",
+        "options": [
+          "Cancel the free trial",
+          "Prepare a new budget",
+          "Survey the managers",
+          "Contact a sales representative"
+        ],
+        "answer": 3,
+        "why_th": "ผู้ชายคนแรกขอให้ไบรอันถาม 'the sales representative' และเขาตอบว่า 'I'll call them this afternoon'"
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "set": 6,
+    "n": [
+      47,
+      48,
+      49
+    ],
+    "lines": [
+      [
+        "chris",
+        "Good morning. I've just started a small landscaping business, and I'd like to open a business account."
+      ],
+      [
+        "george",
+        "Congratulations. Did you bring your business registration certificate and a photo ID?"
+      ],
+      [
+        "chris",
+        "I have my ID, but the certificate is still being processed. The city office said it could take another two weeks."
+      ],
+      [
+        "george",
+        "Then I'm afraid I can't open the account today. The certificate is required by law."
+      ],
+      [
+        "chris",
+        "But my first clients want to pay me next week."
+      ],
+      [
+        "george",
+        "In that case, you could receive those payments in a personal account for now. Once you have the certificate, just book an appointment online, and we'll set up the business account in about twenty minutes."
+      ],
+      [
+        "chris",
+        "OK. I'll do that, then."
+      ]
+    ],
+    "graphic": null,
+    "questions": [
+      {
+        "q": "What type of business has the man started?",
+        "options": [
+          "A landscaping company",
+          "A cleaning service",
+          "A moving company",
+          "A small bakery"
+        ],
+        "answer": 0,
+        "why_th": "เขาพูดว่า 'I've just started a small landscaping business' คือธุรกิจจัดสวน"
+      },
+      {
+        "q": "Why does the man say, 'But my first clients want to pay me next week'?",
+        "options": [
+          "To ask the bank for a small business loan",
+          "To explain why he needs an account soon",
+          "To complain about a processing fee",
+          "To suggest meeting again next week"
+        ],
+        "answer": 1,
+        "why_th": "เขาพูดเพื่อบอกว่าเรื่องนี้เร่งด่วน เพราะต้องมีบัญชีรับเงินภายในสัปดาห์หน้า ไม่ได้ขอกู้เงินหรือบ่นเรื่องค่าธรรมเนียม"
+      },
+      {
+        "q": "What does the bank employee suggest?",
+        "options": [
+          "Visiting the city office again",
+          "Bringing a business partner",
+          "Making an appointment online later",
+          "Applying for a credit card"
+        ],
+        "answer": 2,
+        "why_th": "พนักงานแนะนำให้ใช้บัญชีส่วนตัวไปก่อน แล้ว 'book an appointment online' เมื่อได้ใบรับรอง ตัวลวงสำนักงานเขตเป็นที่ที่ผู้ชายพูดถึงเอง"
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "set": 7,
+    "n": [
+      50,
+      51,
+      52
+    ],
+    "lines": [
+      [
+        "brian",
+        "Kevin, the author Daniel Moreau is coming on Saturday to sign copies of his new cookbook. How many copies do we have in stock?"
+      ],
+      [
+        "eric",
+        "About sixty. But the last time we hosted a cookbook writer, we sold more than a hundred, so that might not be enough."
+      ],
+      [
+        "brian",
+        "Good point. Call the publisher today and ask for another eighty. They usually deliver within two days."
+      ],
+      [
+        "eric",
+        "Will do. Where should we set up the signing table?"
+      ],
+      [
+        "brian",
+        "Near the café, I think. There's more room for a line there than by the front windows."
+      ],
+      [
+        "eric",
+        "That makes sense. I'll also put a poster by the entrance this week so customers know about the event."
+      ]
+    ],
+    "graphic": null,
+    "questions": [
+      {
+        "q": "Who will visit the store on Saturday?",
+        "options": [
+          "A publisher",
+          "A famous chef",
+          "A store inspector",
+          "A writer"
+        ],
+        "answer": 3,
+        "why_th": "ผู้จัดการบอกว่า 'the author Daniel Moreau is coming on Saturday' เขาเป็นนักเขียนตำราอาหาร ไม่ได้บอกว่าเป็นเชฟ"
+      },
+      {
+        "q": "What does the manager ask Kevin to do?",
+        "options": [
+          "Order more copies of a book",
+          "Rearrange the front windows",
+          "Hire extra staff for the day",
+          "Call the author's assistant"
+        ],
+        "answer": 0,
+        "why_th": "ผู้จัดการให้เควิน 'Call the publisher today and ask for another eighty' คือสั่งหนังสือเพิ่ม"
+      },
+      {
+        "q": "Why does the manager prefer the area near the café?",
+        "options": [
+          "It has better lighting for photographs.",
+          "It has more space for waiting customers.",
+          "It is closer to the main entrance.",
+          "It is quieter than the rest of the store."
+        ],
+        "answer": 1,
+        "why_th": "เขาบอกว่า 'There's more room for a line there' คือมีที่ให้ลูกค้าต่อแถว ตัวลวงเรื่องใกล้ทางเข้ามาจากการที่เควินจะติดโปสเตอร์ที่ทางเข้า"
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "set": 8,
+    "n": [
+      53,
+      54,
+      55
+    ],
+    "lines": [
+      [
+        "will",
+        "Hi, Mr. Hadley. This is Sam Ortiz in apartment 5B. There's water dripping from my bathroom ceiling."
+      ],
+      [
+        "george",
+        "Oh no. It's probably coming from the unit above yours. That tenant is away this week, but I have a spare key, so I'll go up and check right now."
+      ],
+      [
+        "will",
+        "Thanks. I've put a bucket under it, but the paint is starting to bubble."
+      ],
+      [
+        "george",
+        "Don't worry about that. Once the leak is fixed, we'll repaint the ceiling at no cost to you. I'll call a plumber as soon as I see what's going on."
+      ],
+      [
+        "will",
+        "I appreciate it. I have to leave for work at 8:30, though."
+      ],
+      [
+        "george",
+        "That's fine. If the plumber needs to get into your apartment, I can let him in myself, if that's OK with you."
+      ],
+      [
+        "will",
+        "Sure, go ahead."
+      ]
+    ],
+    "graphic": null,
+    "questions": [
+      {
+        "q": "What problem does Mr. Ortiz report?",
+        "options": [
+          "The heating is not working.",
+          "He has lost his apartment key.",
+          "Water is leaking from a ceiling.",
+          "A neighbor has been making noise."
+        ],
+        "answer": 2,
+        "why_th": "เขาบอกว่า 'water dripping from my bathroom ceiling' คือน้ำรั่วจากเพดาน ตัวลวงเรื่องกุญแจมาจากคำว่า spare key"
+      },
+      {
+        "q": "What does Mr. Hadley promise to do?",
+        "options": [
+          "Reduce next month's rent",
+          "Install a new bathroom",
+          "Replace the bucket",
+          "Repaint the ceiling for free"
+        ],
+        "answer": 3,
+        "why_th": "เขาบอกว่า 'we'll repaint the ceiling at no cost to you' คือทาสีให้ฟรี ไม่ได้ลดค่าเช่า"
+      },
+      {
+        "q": "What does Mr. Hadley ask permission to do?",
+        "options": [
+          "Let a plumber into the apartment",
+          "Move Mr. Ortiz to another unit",
+          "Contact Mr. Ortiz's employer",
+          "Come back in the evening"
+        ],
+        "answer": 0,
+        "why_th": "เขาถามว่าถ้าช่างประปาต้องเข้าห้อง 'I can let him in myself, if that's OK with you' จึงเป็นการขออนุญาตให้ช่างเข้าห้อง"
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "set": 9,
+    "n": [
+      56,
+      57,
+      58
+    ],
+    "lines": [
+      [
+        "eric",
+        "So, about the company picnic on the 22nd. I just got an e-mail from Fairmont Park. The lakeside area we reserved will be closed for repairs that week."
+      ],
+      [
+        "george",
+        "That's unfortunate. We've already sent out the invitations."
+      ],
+      [
+        "chris",
+        "What about the garden at the Silver Oak Hotel? I went to a wedding there last spring, and there's plenty of space."
+      ],
+      [
+        "eric",
+        "It's lovely, but have you seen their prices?"
+      ],
+      [
+        "chris",
+        "Actually, my cousin manages their events department. I could ask him about a group rate."
+      ],
+      [
+        "george",
+        "Let's do that. And Eric, can you send a short update to staff so they know the location may change?"
+      ],
+      [
+        "eric",
+        "Sure. I'll do it after lunch."
+      ]
+    ],
+    "graphic": null,
+    "questions": [
+      {
+        "q": "What problem is mentioned?",
+        "options": [
+          "The invitations showed the wrong date.",
+          "A reserved area will be unavailable.",
+          "The weather forecast is poor.",
+          "Too few employees have signed up."
+        ],
+        "answer": 1,
+        "why_th": "อีเมลจากสวนสาธารณะแจ้งว่าพื้นที่ริมทะเลสาบที่จองไว้ 'will be closed for repairs' ตัวลวงเรื่องบัตรเชิญมาจากคำว่า invitations"
+      },
+      {
+        "q": "What does Eric imply when he says, 'have you seen their prices'?",
+        "options": [
+          "The hotel offers good value.",
+          "The prices have recently changed.",
+          "The hotel may be too expensive.",
+          "The prices are listed online."
+        ],
+        "answer": 2,
+        "why_th": "เขาชมว่าสวยแต่ตามด้วยคำถามนี้ แปลว่ากังวลว่าโรงแรมแพงเกินไป ซึ่งคนที่สามตอบโดยเสนอขอราคากลุ่ม"
+      },
+      {
+        "q": "What will Eric do after lunch?",
+        "options": [
+          "Visit the hotel garden",
+          "Call the park office",
+          "Print new invitations",
+          "Send a message to employees"
+        ],
+        "answer": 3,
+        "why_th": "จอร์จขอให้อีริก 'send a short update to staff' และอีริกตอบว่า 'I'll do it after lunch'"
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "set": 10,
+    "n": [
+      59,
+      60,
+      61
+    ],
+    "lines": [
+      [
+        "brian",
+        "Thanks for seeing me. I brought samples of three roasts from our partner farms in Colombia and Kenya."
+      ],
+      [
+        "chris",
+        "Great. Our customers have been asking for something lighter than the dark roast we serve now."
+      ],
+      [
+        "brian",
+        "Then try this one. It's a medium roast with a fruity flavor, and it's one of our best sellers with cafés."
+      ],
+      [
+        "chris",
+        "Mmm, that's very smooth. What's the price per kilo?"
+      ],
+      [
+        "brian",
+        "Eighteen dollars, but if you sign a six-month contract, it drops to fifteen."
+      ],
+      [
+        "chris",
+        "That's tempting, but I'd like to see how customers react first. Could you send ten kilos as a trial order?"
+      ],
+      [
+        "brian",
+        "Of course. I'll have them delivered by Tuesday."
+      ]
+    ],
+    "graphic": null,
+    "questions": [
+      {
+        "q": "Who most likely is the first man?",
+        "options": [
+          "A coffee supplier",
+          "A café owner",
+          "A farm manager",
+          "A delivery driver"
+        ],
+        "answer": 0,
+        "why_th": "เขานำตัวอย่างเมล็ดกาแฟมาเสนอ บอกราคาต่อกิโลและเสนอสัญญา จึงเป็นผู้จำหน่ายกาแฟ ตัวลวงเรื่องฟาร์มมาจากคำว่า partner farms"
+      },
+      {
+        "q": "What does the first man say about a contract?",
+        "options": [
+          "It must last at least one year.",
+          "It would lower the price.",
+          "It includes free coffee machines.",
+          "It requires a large deposit."
+        ],
+        "answer": 1,
+        "why_th": "ราคาปกติ 18 ดอลลาร์ แต่ถ้าเซ็นสัญญาหกเดือน 'it drops to fifteen' คือได้ราคาถูกลง"
+      },
+      {
+        "q": "What does the second man request?",
+        "options": [
+          "A delivery on Monday morning",
+          "A tour of a coffee farm",
+          "A small order to test the product",
+          "A printed list of prices"
+        ],
+        "answer": 2,
+        "why_th": "เขาขอ 'send ten kilos as a trial order' เพื่อดูการตอบรับของลูกค้าก่อน ส่วนวันส่งคือวันอังคาร ไม่ใช่วันจันทร์"
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "set": 11,
+    "n": [
+      62,
+      63,
+      64
+    ],
+    "lines": [
+      [
+        "george",
+        "Good morning. I have a ten o'clock interview at Bluewave Media. Could you tell me which floor they're on?"
+      ],
+      [
+        "will",
+        "Bluewave actually moved last month, so that sign is out of date. They're now one floor up, in the space the medical group used to have."
+      ],
+      [
+        "george",
+        "Oh, I'm glad I asked. Do I need to sign in?"
+      ],
+      [
+        "will",
+        "Yes, please write your name here, and I'll print a visitor badge for you. Just return it when you leave."
+      ],
+      [
+        "george",
+        "Sure. And the elevators are around the corner?"
+      ],
+      [
+        "will",
+        "That's right, but the one on the left is being serviced today, so please use the one on the right."
+      ]
+    ],
+    "graphic": {
+      "title": "Halston Tower Directory",
+      "kind": "table",
+      "rows": [
+        [
+          "Floor",
+          "Company"
+        ],
+        [
+          "2",
+          "Crestview Insurance"
+        ],
+        [
+          "3",
+          "Nolan & Reid Law Offices"
+        ],
+        [
+          "4",
+          "Bluewave Media"
+        ],
+        [
+          "5",
+          "Arden Medical Group"
+        ]
+      ]
+    },
+    "questions": [
+      {
+        "q": "Why is the man visiting the building?",
+        "options": [
+          "To deliver a package",
+          "To see a doctor",
+          "To meet with a lawyer",
+          "To attend a job interview"
+        ],
+        "answer": 3,
+        "why_th": "เขาบอกว่า 'I have a ten o'clock interview at Bluewave Media' ตัวลวงเรื่องแพทย์และทนายมาจากชื่อบริษัทในป้าย"
+      },
+      {
+        "q": "Look at the graphic. Which floor will the man go to?",
+        "options": [
+          "Floor 2",
+          "Floor 3",
+          "Floor 4",
+          "Floor 5"
+        ],
+        "answer": 3,
+        "why_th": "ป้ายเขียนว่า Bluewave อยู่ชั้น 4 แต่ย้ายขึ้นไป 'one floor up' ไปที่เดิมของกลุ่มการแพทย์ คือชั้น 5 ตัวลวงคือชั้น 4 ตามป้ายเก่า"
+      },
+      {
+        "q": "What does the security guard say about the elevators?",
+        "options": [
+          "One of them cannot be used today.",
+          "Visitors need a badge to use them.",
+          "They are near the main entrance.",
+          "They are being replaced this month."
+        ],
+        "answer": 0,
+        "why_th": "เขาบอกว่าลิฟต์ตัวซ้าย 'is being serviced today' ให้ใช้ตัวขวา คำว่า badge เป็นตัวลวงที่มาจากเรื่องบัตรผู้มาติดต่อ"
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "set": 12,
+    "n": [
+      65,
+      66,
+      67
+    ],
+    "lines": [
+      [
+        "eric",
+        "Hi, I need to send these product samples to a client in Portland. How quickly can they get there?"
+      ],
+      [
+        "chris",
+        "That depends on the service. Here's a list of our options. Today's Monday, so when does your client need them?"
+      ],
+      [
+        "eric",
+        "Their buying team meets on Thursday morning, so the samples have to arrive by Wednesday."
+      ],
+      [
+        "chris",
+        "Then you'd need at least two-day delivery. Overnight would also work, but it's quite a bit more."
+      ],
+      [
+        "eric",
+        "I'll go with the cheaper of those two, then. Oh, and some of the samples are glass bottles."
+      ],
+      [
+        "chris",
+        "In that case, I'd recommend our padded boxes. They're two dollars each, and they'll protect the items much better."
+      ]
+    ],
+    "graphic": {
+      "title": "Quickpost Shipping Options",
+      "kind": "table",
+      "rows": [
+        [
+          "Service",
+          "Delivery Time",
+          "Price"
+        ],
+        [
+          "Economy",
+          "5 to 7 days",
+          "$12"
+        ],
+        [
+          "Standard",
+          "3 to 4 days",
+          "$19"
+        ],
+        [
+          "Priority",
+          "2 days",
+          "$27"
+        ],
+        [
+          "Overnight",
+          "Next day",
+          "$45"
+        ]
+      ]
+    },
+    "questions": [
+      {
+        "q": "What is the man sending?",
+        "options": [
+          "Legal documents",
+          "Product samples",
+          "Clothing items",
+          "Computer parts"
+        ],
+        "answer": 1,
+        "why_th": "เขาพูดตั้งแต่ประโยคแรกว่า 'I need to send these product samples' ซึ่งบางชิ้นเป็นขวดแก้ว"
+      },
+      {
+        "q": "Look at the graphic. How much will the man pay for shipping?",
+        "options": [
+          "$12",
+          "$19",
+          "$27",
+          "$45"
+        ],
+        "answer": 2,
+        "why_th": "ต้องถึงภายในวันพุธ จึงต้องใช้ส่งภายในสองวันขึ้นไป และเขาเลือกแบบที่ถูกกว่าระหว่าง Priority กับ Overnight คือ $27 ตัวลวงคือ $45 ที่ก็ทันแต่แพงกว่า"
+      },
+      {
+        "q": "What does the clerk recommend?",
+        "options": [
+          "Insuring the package",
+          "Shipping the bottles separately",
+          "Using protective packaging",
+          "Paying for the service online"
+        ],
+        "answer": 2,
+        "why_th": "พนักงานแนะนำ 'our padded boxes' เพื่อป้องกันขวดแก้ว คือบรรจุภัณฑ์กันกระแทก ไม่ได้พูดถึงประกันพัสดุ"
+      }
+    ]
+  },
+  {
+    "part": 3,
+    "set": 13,
+    "n": [
+      68,
+      69,
+      70
+    ],
+    "lines": [
+      [
+        "will",
+        "Ray, we need the outdoor photos for the new hiking boots catalog by next Monday. When can you shoot them?"
+      ],
+      [
+        "brian",
+        "We need a sunny day for the mountain trail shots. Let me check the forecast."
+      ],
+      [
+        "will",
+        "Remember, the model is only available from Wednesday to Friday this week."
+      ],
+      [
+        "brian",
+        "Right. There are two sunny days in that period, but I'll need a full working day afterward to edit the pictures, and the printer doesn't accept files on weekends."
+      ],
+      [
+        "will",
+        "So it'll have to be the earlier one."
+      ],
+      [
+        "brian",
+        "Exactly. I'll book the model and a van for that day this afternoon, before anyone else books him."
+      ]
+    ],
+    "graphic": {
+      "title": "Five-Day Forecast",
+      "kind": "table",
+      "rows": [
+        [
+          "Day",
+          "Weather"
+        ],
+        [
+          "Monday",
+          "Rain"
+        ],
+        [
+          "Tuesday",
+          "Cloudy"
+        ],
+        [
+          "Wednesday",
+          "Sunny"
+        ],
+        [
+          "Thursday",
+          "Windy"
+        ],
+        [
+          "Friday",
+          "Sunny"
+        ]
+      ]
+    },
+    "questions": [
+      {
+        "q": "What product will be featured in the photos?",
+        "options": [
+          "Camping tents",
+          "Sunglasses",
+          "Bicycles",
+          "Hiking boots"
+        ],
+        "answer": 3,
+        "why_th": "ผู้ชายคนแรกพูดถึง 'the new hiking boots catalog' จึงเป็นรองเท้าเดินป่า"
+      },
+      {
+        "q": "Look at the graphic. On which day will the photos most likely be taken?",
+        "options": [
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "answer": 1,
+        "why_th": "ต้องเป็นวันที่แดดออกในช่วงพุธถึงศุกร์ คือพุธหรือศุกร์ แต่ต้องมีวันทำงานเต็มวันไว้แต่งภาพ จึงต้องเป็น 'the earlier one' คือวันพุธ ตัวลวงคือวันศุกร์ที่แดดออกเหมือนกัน"
+      },
+      {
+        "q": "What will Ray do this afternoon?",
+        "options": [
+          "Book a model and a vehicle",
+          "Call a printing company",
+          "Check a trail map",
+          "Edit some earlier photos"
+        ],
+        "answer": 0,
+        "why_th": "เรย์บอกว่า 'I'll book the model and a van for that day this afternoon' คือจองนายแบบและรถตู้"
+      }
+    ]
+  }
+]

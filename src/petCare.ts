@@ -20,7 +20,11 @@ export function earnedFood(p: Pick<Progress, 'b2' | 'days' | 'placement' | 'toei
     if (ep) { const [emoji, th] = DISH[ep.track]; out.push({ id: `ep:${id}`, emoji, th, pts: r.best >= 80 ? 2 : 1, date: r.done }); }
     else if (mockById(id)) out.push({ id: `mock:${id}`, emoji: '🎂', th: 'เค้กข้อสอบจำลอง', pts: r.best >= 80 ? 6 : 4, date: r.done });
   }
-  for (const [date, d] of Object.entries(p.days)) for (const k of d.done) if (k.startsWith('clip-')) out.push({ id: `clip:${k.slice(5)}`, emoji: '🥛', th: 'นมคลิปฝึก', pts: 1, date });
+  for (const [date, d] of Object.entries(p.days)) for (const k of d.done) {
+    if (k.startsWith('clip-')) out.push({ id: `clip:${k.slice(5)}`, emoji: '🥛', th: 'นมคลิปฝึก', pts: 1, date });
+    // one sweet per game per day, so playing all day does not outgrow real lessons
+    else if (k.startsWith('game-')) out.push({ id: `${k}:${date}`, emoji: '🍬', th: 'ขนมมินิเกม', pts: 1, date });
+  }
   (p.placement ?? []).forEach((r, i) => out.push({ id: `test:${i}`, emoji: '🥧', th: 'พายวัดระดับ', pts: 3, date: r.date }));
   (p.toeic ?? []).forEach((r, i) => out.push({ id: `toeic:${r.test}:${r.date}:${i}`, emoji: '🍱', th: 'ชุดใหญ่ข้อสอบ TOEIC', pts: r.mode === 'full' ? 10 : 5, date: r.date }));
   return [...new Map(out.map((f) => [f.id, f])).values()].sort((a, b) => a.date.localeCompare(b.date));

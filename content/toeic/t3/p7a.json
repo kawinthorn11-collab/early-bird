@@ -1,0 +1,480 @@
+[
+  {
+    "part": 7,
+    "set": 1,
+    "texts": [
+      {
+        "kind": "advertisement",
+        "title": "Corvana Language Services",
+        "body": "Expanding overseas? Let Corvana Language Services help you speak to new markets with confidence.\n\nFor over a decade, our team of certified translators has worked with manufacturers, law firms, and software developers to translate contracts, user manuals, and websites into more than 30 languages. Every document is checked by a second translator who specializes in your industry before it is returned to you.\n\nNeed an interpreter for a negotiation or a trade fair? We can arrange one on as little as 48 hours' notice.\n\nFirst-time clients receive 20 percent off any project under 5,000 words. Request a quote at corvana.example."
+      }
+    ],
+    "questions": [
+      {
+        "n": 147,
+        "q": "What is mentioned about Corvana's translations?",
+        "options": [
+          "They are completed within 48 hours.",
+          "They are limited to legal and technical documents.",
+          "They are reviewed by a second translator.",
+          "They are free for projects under 5,000 words."
+        ],
+        "answer": 2,
+        "why_th": "โฆษณาบอกว่าเอกสารทุกชิ้นจะถูกตรวจโดยนักแปลคนที่สองก่อนส่งคืน ส่วน 48 ชั่วโมงเกี่ยวกับการจัดล่าม และโปรเจกต์ต่ำกว่า 5,000 คำได้ส่วนลด 20% ไม่ใช่ฟรี"
+      },
+      {
+        "n": 148,
+        "q": "What is suggested about the interpreting service?",
+        "options": [
+          "It is offered only at trade fairs.",
+          "It can be booked at short notice.",
+          "It is included in every translation project.",
+          "It is provided free to first-time clients."
+        ],
+        "answer": 1,
+        "why_th": "on as little as 48 hours' notice แปลว่าแจ้งล่วงหน้าแค่ 48 ชั่วโมงก็จัดล่ามได้ คือจองได้กระชั้นชิด ส่วน trade fair เป็นแค่ตัวอย่างหนึ่ง ไม่ใช่ที่เดียว"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 2,
+    "texts": [
+      {
+        "kind": "text message chain",
+        "title": "Text messages",
+        "body": "[8:05 AM] Joaquín Ibarra: Morning, Leena. I'm at the Medexpo hall setting up our booth, but the large banner isn't in any of the crates.\n[8:07 AM] Leena Haapala: Odd. I watched it get packed on Monday. Did you check the long tube behind the display stand?\n[8:09 AM] Joaquín Ibarra: Found it. It was taped to the back of the stand.\n[8:10 AM] Leena Haapala: Phew. Doors open at 9:30, so you've got a little time.\n[8:11 AM] Joaquín Ibarra: I'd better get moving, then. The lights still need to be wired up."
+      }
+    ],
+    "questions": [
+      {
+        "n": 149,
+        "q": "Why did Mr. Ibarra first write to Ms. Haapala?",
+        "options": [
+          "To report that a booth has been assigned to the wrong space",
+          "To ask when the exhibition will open",
+          "To request help with setting up lights",
+          "To say that an item appears to be missing"
+        ],
+        "answer": 3,
+        "why_th": "เขาบอกว่าหาป้ายแบนเนอร์ไม่เจอในลังเลย จึงเป็นการแจ้งว่าของน่าจะหาย ส่วนเวลาเปิดงานเป็นข้อมูลที่ Ms. Haapala บอกทีหลัง เขาไม่ได้ถาม"
+      },
+      {
+        "n": 150,
+        "q": "At 8:11 AM, what does Mr. Ibarra imply when he writes, “I'd better get moving, then”?",
+        "options": [
+          "He still has work to finish before 9:30.",
+          "He plans to leave the exhibition early.",
+          "He wants Ms. Haapala to join him soon.",
+          "He needs to move the booth to another hall."
+        ],
+        "answer": 0,
+        "why_th": "get moving แปลว่ารีบลงมือทำ เพราะงานเปิด 9:30 และยังต้องต่อสายไฟอีก ข้อ D เป็นกับดักคำว่า move ที่ไม่ได้หมายถึงย้ายบูธ"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 3,
+    "texts": [
+      {
+        "kind": "notice",
+        "title": "Brookfield Pharmacy: Notice to Customers",
+        "body": "Effective March 3, prescription refills can no longer be requested by leaving a message on our main phone line. Please use our automated refill line at 555-0126 or the Brookfield Pharmacy app instead. Refills ordered before 2:00 P.M. will normally be ready for pickup after 5:00 P.M. the same day; those ordered later will be ready the next business day.\n\nCustomers who need a refill urgently should speak with a pharmacist in person. Please also note that refill requests sent to the store's general e-mail address can no longer be accepted."
+      }
+    ],
+    "questions": [
+      {
+        "n": 151,
+        "q": "What is the purpose of the notice?",
+        "options": [
+          "To announce new pharmacy opening hours",
+          "To explain a change in how refills are ordered",
+          "To introduce a new pharmacist",
+          "To advertise a home delivery service for prescriptions"
+        ],
+        "answer": 1,
+        "why_th": "ประกาศแจ้งว่าห้ามสั่งยาเติมผ่านข้อความเสียงหรืออีเมลแล้ว ต้องใช้สายอัตโนมัติหรือแอปแทน คือวิธีสั่งเปลี่ยนไป เวลา 2:00 และ 5:00 เป็นเวลารับยา ไม่ใช่เวลาเปิดร้าน"
+      },
+      {
+        "n": 152,
+        "q": "A customer orders a refill through the app at 3:30 P.M. on a Tuesday. When will it most likely be ready?",
+        "options": [
+          "At 5:00 P.M. on Tuesday",
+          "At 2:00 P.M. on Tuesday",
+          "On Wednesday",
+          "On Thursday"
+        ],
+        "answer": 2,
+        "why_th": "สั่งหลังบ่ายสองโมงจะได้ยาในวันทำการถัดไป คือวันพุธ ข้อ A เป็นกับดักสำหรับคนที่สั่งก่อน 2:00 P.M."
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 4,
+    "texts": [
+      {
+        "kind": "online chat discussion",
+        "title": "Online chat",
+        "body": "[3:02 PM] Yusuf Demir: Heads-up: Valdora Dairy is raising its prices by 12 percent next month. That affects nearly half our dessert menu.\n[3:04 PM] Clara Whitcombe: Could we switch suppliers? Meadowgate quoted us lower rates last spring.\n[3:05 PM] Arjun Bhatt: Their cream was fine, but deliveries were unreliable. Twice we ran out on a Saturday.\n[3:07 PM] Noemi Fischer: What if we just trimmed the dessert list? Several items barely sell anyway.\n[3:08 PM] Yusuf Demir: Now you're talking. Arjun, can you pull last quarter's sales for each dessert?\n[3:10 PM] Arjun Bhatt: Sure, I'll have them by tomorrow morning.\n[3:11 PM] Clara Whitcombe: I'll still ask Meadowgate for a new quote, just so we have a comparison."
+      }
+    ],
+    "questions": [
+      {
+        "n": 153,
+        "q": "What is the chat mainly about?",
+        "options": [
+          "How to respond to a supplier's price increase",
+          "Whether to extend the restaurant's opening hours",
+          "Which new desserts to add to the menu",
+          "How to improve deliveries on weekends"
+        ],
+        "answer": 0,
+        "why_th": "ทุกคนคุยกันว่าจะรับมืออย่างไรเมื่อ Valdora Dairy ขึ้นราคา 12% ทั้งเปลี่ยนซัพพลายเออร์และตัดเมนู ไม่ได้คุยเรื่องเพิ่มของหวานใหม่"
+      },
+      {
+        "n": 154,
+        "q": "What is indicated about Meadowgate?",
+        "options": [
+          "It recently raised its prices by 12 percent.",
+          "It no longer supplies cream.",
+          "It offered a discount last week.",
+          "It has failed to deliver on time before."
+        ],
+        "answer": 3,
+        "why_th": "Mr. Bhatt บอกว่าการส่งของของ Meadowgate ไม่น่าเชื่อถือ และของหมดสองครั้งในวันเสาร์ ส่วนการขึ้นราคา 12% เป็นของ Valdora ไม่ใช่ Meadowgate"
+      },
+      {
+        "n": 155,
+        "q": "At 3:08 PM, what does Mr. Demir most likely mean when he writes, “Now you're talking”?",
+        "options": [
+          "He did not hear Ms. Fischer's message clearly.",
+          "He wants to discuss the issue by phone.",
+          "He supports Ms. Fischer's suggestion.",
+          "He disagrees with Mr. Bhatt's opinion."
+        ],
+        "answer": 2,
+        "why_th": "Now you're talking เป็นสำนวนแปลว่า นี่แหละใช่เลย เขาเห็นด้วยกับข้อเสนอให้ตัดเมนูของหวาน แล้วขอยอดขายแต่ละเมนูต่อทันที ข้อ B เป็นกับดักจากคำว่า talking"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 5,
+    "texts": [
+      {
+        "kind": "form",
+        "title": "Service Report",
+        "body": "Ridgeway Climate Systems\nService Report No. 6612\n\nCustomer: Halden & Pryce Accountants, 22 Mercer Street, Suite 500\nContact: Ms. Olivia Ng, Office Manager\nDate of visit: July 17\nTechnician: Rhys Morgan\n\nReason for visit: Customer reported that the conference room and two offices on the east side remained warm in the afternoons.\n\nWork performed:\n- Replaced clogged air filters in units 2 and 3\n- Recharged refrigerant in unit 3 (level found to be low)\n- Tested thermostats in all rooms; east-side thermostat reading 3 degrees above actual temperature\n\nParts and labor: $410.00 (covered under maintenance contract; no charge)\n\nFollow-up required: A replacement thermostat for the east side has been ordered and is expected on July 24. The technician will return to install it; the customer will be contacted to arrange a time. Unit 3 is now 14 years old. We recommend that the customer consider replacing it within the next two years, as repair costs are likely to increase."
+      }
+    ],
+    "questions": [
+      {
+        "n": 156,
+        "q": "What problem did the customer report?",
+        "options": [
+          "Some equipment was making noise.",
+          "Part of the office was too warm.",
+          "A thermostat had stopped working.",
+          "The heating did not turn on in the morning."
+        ],
+        "answer": 1,
+        "why_th": "ลูกค้าแจ้งว่าห้องประชุมและห้องฝั่งตะวันออกยังร้อนในช่วงบ่าย ส่วนเทอร์โมสตัตที่อ่านค่าผิดเป็นสิ่งที่ช่างตรวจเจอ ไม่ใช่สิ่งที่ลูกค้าแจ้ง"
+      },
+      {
+        "n": 157,
+        "q": "What is indicated about the work performed on July 17?",
+        "options": [
+          "The customer did not have to pay for it.",
+          "It took longer than expected.",
+          "It was carried out by two technicians from Ridgeway.",
+          "It included replacing a thermostat."
+        ],
+        "answer": 0,
+        "why_th": "ค่าอะไหล่และค่าแรง $410 อยู่ในสัญญาบำรุงรักษา (no charge) ลูกค้าจึงไม่ต้องจ่าย ส่วนเทอร์โมสตัตใหม่ยังไม่ได้เปลี่ยน ต้องรอของมาวันที่ 24"
+      },
+      {
+        "n": 158,
+        "q": "What does Mr. Morgan suggest about unit 3?",
+        "options": [
+          "It was installed incorrectly.",
+          "It needs new filters every month.",
+          "It should be moved to the east side.",
+          "It may become costly to maintain."
+        ],
+        "answer": 3,
+        "why_th": "ช่างแนะนำให้เปลี่ยนเครื่องที่ 3 ภายในสองปี เพราะค่าซ่อมน่าจะสูงขึ้น (repair costs are likely to increase) คือดูแลรักษาแพงขึ้น"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 6,
+    "texts": [
+      {
+        "kind": "memo",
+        "title": "Memo",
+        "body": "To: All Head Office staff\nFrom: Graham Oduya, Facilities Manager\nDate: May 6\nSubject: Desk reservations from June\n\nAs most of you know, the majority of our staff now work from home two or three days a week. A recent study of desk use found that, on an average day, fewer than 60 percent of desks on floors 4 and 5 are occupied. Meanwhile, the Design team on floor 6 has outgrown its space.\n\nBeginning June 2, desks on floors 4 and 5 will no longer be assigned to individuals. Instead, staff will reserve a desk for each day they plan to come to the office, using the DeskSpot tool on the intranet. Reservations can be made up to two weeks in advance. The space freed up by this change will allow us to move the Design team to floor 5 by July.\n\nEach employee will be given a personal locker on their floor for storing belongings overnight. Please clear your current desk of personal items by May 30. Anything left behind will be boxed and stored in the mailroom.\n\nEmployees who need a permanently assigned desk for medical or other reasons should contact Human Resources by May 16."
+      }
+    ],
+    "questions": [
+      {
+        "n": 159,
+        "q": "Why is the change being made?",
+        "options": [
+          "Many desks are frequently unused.",
+          "The company is hiring more staff.",
+          "Floor 6 is going to be renovated.",
+          "Employees asked to work from home more."
+        ],
+        "answer": 0,
+        "why_th": "การสำรวจพบว่าแต่ละวันมีคนใช้โต๊ะไม่ถึง 60% แปลว่าโต๊ะว่างบ่อย ส่วนชั้น 6 แค่คับแคบ ไม่ได้จะปรับปรุง"
+      },
+      {
+        "n": 160,
+        "q": "What are employees asked to do by May 30?",
+        "options": [
+          "Reserve desks for the first two weeks of June",
+          "Contact Human Resources",
+          "Remove their belongings from their desks",
+          "Choose a locker on floor 6"
+        ],
+        "answer": 2,
+        "why_th": "บันทึกขอให้เก็บของส่วนตัวออกจากโต๊ะภายใน May 30 ส่วนการติดต่อฝ่ายบุคคลมีกำหนด May 16 และเฉพาะคนที่ต้องการโต๊ะประจำ"
+      },
+      {
+        "n": 161,
+        "q": "What is suggested about the Design team?",
+        "options": [
+          "It will begin using DeskSpot in July.",
+          "It will relocate to a different floor.",
+          "It will be reduced in size.",
+          "It carried out the recent study of how desks are used."
+        ],
+        "answer": 1,
+        "why_th": "ทีม Design ที่ชั้น 6 พื้นที่ไม่พอ และจะย้ายไปชั้น 5 ภายในเดือนกรกฎาคม คำว่า outgrown its space บอกว่าทีมโตขึ้น ไม่ได้เล็กลง"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 7,
+    "texts": [
+      {
+        "kind": "letter",
+        "title": "Letter",
+        "body": "City of Carrowmoor\nDepartment of Planning and Licensing\n1 Civic Plaza, Carrowmoor\n\nApril 22\n\nMs. Beatriz Sandoval\nOwner, Café Alcina\n48 Tolland Street\nCarrowmoor\n\nDear Ms. Sandoval,\n\nI am pleased to inform you that your application for a sidewalk seating permit has been approved. The permit allows Café Alcina to place up to six tables and twelve chairs on the sidewalk in front of 48 Tolland Street from May 1 to October 31 of this year.\n\nPlease note that the approval is subject to the following conditions. A clear path at least 1.5 meters wide must be left between your tables and the curb at all times, so that pedestrians and wheelchair users can pass easily. Outdoor service must end by 10:00 P.M. on weekdays and 11:00 P.M. on Fridays and Saturdays. All furniture must be brought indoors at the end of each business day.\n\nInspectors from this department may visit without prior notice to make sure these conditions are being met. Repeated violations may result in the permit being withdrawn.\n\nThe permit fee of $320 has already been received, and your permit certificate is enclosed. It must be displayed in your front window throughout the season.\n\nSincerely,\nAhmad Faruqi\nLicensing Officer"
+      }
+    ],
+    "questions": [
+      {
+        "n": 162,
+        "q": "Why was the letter sent?",
+        "options": [
+          "To request payment of a permit fee",
+          "To announce new rules for all city restaurants",
+          "To invite a business owner to an inspection",
+          "To confirm that an application was accepted"
+        ],
+        "answer": 3,
+        "why_th": "ย่อหน้าแรกบอกว่าคำขอใบอนุญาตตั้งโต๊ะบนทางเท้าได้รับอนุมัติแล้ว ส่วนค่าธรรมเนียม $320 ได้รับแล้ว จึงไม่ได้ขอให้จ่าย"
+      },
+      {
+        "n": 163,
+        "q": "What is NOT a condition of the permit?",
+        "options": [
+          "Leaving enough space between the tables and the curb",
+          "Using tables and chairs approved by the city",
+          "Ending outdoor service at specified times",
+          "Storing furniture indoors after closing"
+        ],
+        "answer": 1,
+        "why_th": "เงื่อนไขมีเรื่องเว้นทางเดิน 1.5 เมตร เวลาเลิกบริการ และเก็บเฟอร์นิเจอร์เข้าร้าน แต่ไม่ได้กำหนดว่าโต๊ะเก้าอี้ต้องผ่านการอนุมัติจากเมือง"
+      },
+      {
+        "n": 164,
+        "q": "The word “withdrawn” in paragraph 3, line 2, is closest in meaning to",
+        "options": [
+          "canceled",
+          "postponed",
+          "reviewed",
+          "reduced"
+        ],
+        "answer": 0,
+        "why_th": "permit being withdrawn คือใบอนุญาตถูกเพิกถอน ใกล้กับ canceled ส่วน postponed แปลว่าเลื่อน ไม่ได้มีความหมายว่ายกเลิกสิทธิ์"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 8,
+    "texts": [
+      {
+        "kind": "email",
+        "title": "Email",
+        "body": "From: Harriet Quayle <hquayle@stellanpackaging.example>\nTo: Viktor Lund <vlund@orrisfoods.example>\nDate: October 14\nSubject: Corrugated cartons for next quarter\n\nDear Mr. Lund,\n\nI am writing about your standing order of corrugated shipping cartons, which Stellan Packaging currently supplies to Orris Foods every two weeks. [1] Because of a sharp rise in the cost of recycled paper fiber, we will need to raise the price of our heavy-duty cartons by 9 percent beginning January 1.\n\nI appreciate that this increase comes at a difficult time, as you mentioned during our last call that your own shipping costs have gone up this year. [2] I would therefore like to suggest two ways to limit the impact on your budget.\n\nFirst, our lab has tested a lighter carton made with a thinner inner wall. In our trials, it protected glass jars just as well as the heavy-duty version, and it costs 6 percent less than your current cartons even after the increase. [3] I would be happy to send 200 samples so that your warehouse team can try them before deciding.\n\nSecond, if you agree to a 12-month contract, we can keep your price for the heavy-duty cartons at the current level until the end of March. [4]\n\nPlease let me know which option, if either, interests you. I will be visiting customers in your area during the week of October 27 and could stop by your plant to discuss the details in person.\n\nBest regards,\nHarriet Quayle\nAccount Manager, Stellan Packaging"
+      }
+    ],
+    "questions": [
+      {
+        "n": 165,
+        "q": "What is the main purpose of the email?",
+        "options": [
+          "To confirm the delivery date of an order",
+          "To apologize for a damaged shipment",
+          "To announce a higher price and propose options",
+          "To ask a customer to evaluate a new type of glass jar"
+        ],
+        "answer": 2,
+        "why_th": "อีเมลแจ้งว่ากล่องจะขึ้นราคา 9% แล้วเสนอทางเลือกสองทาง ข้อ D เป็นกับดัก เพราะของที่ให้ทดลองคือกล่องแบบใหม่ ไม่ใช่ขวดแก้ว"
+      },
+      {
+        "n": 166,
+        "q": "What is suggested about Orris Foods?",
+        "options": [
+          "It recently opened a second warehouse.",
+          "It plans to change its packaging supplier.",
+          "It produces paper fiber.",
+          "It ships products packed in glass."
+        ],
+        "answer": 3,
+        "why_th": "ผู้เขียนบอกว่ากล่องแบบใหม่ปกป้องขวดแก้ว (glass jars) ได้ดีเท่าเดิม แสดงว่า Orris Foods ส่งสินค้าที่บรรจุในขวดแก้ว ส่วนเยื่อกระดาษเป็นวัตถุดิบของ Stellan"
+      },
+      {
+        "n": 167,
+        "q": "What does Ms. Quayle offer to do?",
+        "options": [
+          "Provide some cartons for testing",
+          "Lower the price of the heavy-duty cartons",
+          "Deliver cartons every week instead",
+          "Extend a contract until the end of March"
+        ],
+        "answer": 0,
+        "why_th": "เธอเสนอส่งกล่องตัวอย่าง 200 ใบให้ทีมคลังสินค้าลองใช้ ส่วนข้อ B ผิดเพราะเธอแค่คงราคาเดิมไว้ถึงสิ้นเดือนมีนาคม ไม่ได้ลดราคา"
+      },
+      {
+        "n": 168,
+        "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “Its lighter weight should also bring down the cost of shipping your products.”",
+        "options": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ],
+        "answer": 2,
+        "why_th": "Its lighter weight หมายถึงกล่องแบบเบาที่พูดถึงในย่อหน้าที่สาม จึงควรอยู่ที่ [3] ต่อจากข้อดีด้านราคา และยังโยงกับค่าขนส่งที่ลูกค้าบ่นไว้ด้วย"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 9,
+    "texts": [
+      {
+        "kind": "web page",
+        "title": "Zipwell Fleet: Frequently Asked Questions",
+        "body": "Zipwell Fleet for Business: Frequently Asked Questions\n\nHow does Zipwell Fleet work?\nYour employees book vehicles through the Zipwell app and unlock them with their phones. Cars are parked at more than 300 marked spaces across the city, and trips are billed to your company account rather than to the driver.\n\nWho can drive?\nAny employee you add to your account who has held a full driver's license for at least two years. Each driver must complete a short online safety course before the first trip.\n\nHow are trips charged?\nBusiness accounts pay $11 per hour or $68 per day, with fuel and insurance included. There is no monthly membership fee for companies with ten or more registered drivers; smaller companies pay $25 per month.\n\nWhat happens if a car is returned late?\nA late fee of $15 applies for every 30 minutes past the end of a booking, unless the trip is extended in the app before the booking ends and the car has not been reserved by someone else.\n\nCan we see how vehicles are being used?\nYes. Account administrators can download monthly reports showing each driver's trips, distances, and costs."
+      }
+    ],
+    "questions": [
+      {
+        "n": 169,
+        "q": "What is indicated about Zipwell Fleet?",
+        "options": [
+          "Employees pay for trips and are later reimbursed.",
+          "Companies are charged for employees' trips.",
+          "Vehicles must be returned to the same space.",
+          "Fuel is charged separately from rental time."
+        ],
+        "answer": 1,
+        "why_th": "ค่าเดินทางจะเรียกเก็บจากบัญชีบริษัท ไม่ใช่จากคนขับ (billed to your company account) ส่วนค่าน้ำมันรวมอยู่ในค่าเช่าแล้ว"
+      },
+      {
+        "n": 170,
+        "q": "What is suggested about a company with eight registered drivers?",
+        "options": [
+          "It will be charged $68 per hour.",
+          "It cannot download monthly reports.",
+          "It must add two drivers by next month.",
+          "It must pay a monthly membership fee."
+        ],
+        "answer": 3,
+        "why_th": "บริษัทที่มีคนขับน้อยกว่าสิบคนต้องจ่ายค่าสมาชิก $25 ต่อเดือน บริษัทที่มีแปดคนจึงต้องจ่าย ส่วน $68 เป็นราคาต่อวัน ไม่ใช่ต่อชั่วโมง"
+      },
+      {
+        "n": 171,
+        "q": "According to the web page, how can a driver avoid a late fee?",
+        "options": [
+          "By completing an online safety course",
+          "By returning the car to a marked space",
+          "By extending a booking ahead of time",
+          "By paying for a full day in advance"
+        ],
+        "answer": 2,
+        "why_th": "จะไม่เสียค่าปรับถ้าต่อเวลาในแอปก่อนการจองสิ้นสุด และรถไม่มีคนจองต่อ คอร์สความปลอดภัยเป็นเงื่อนไขก่อนขับครั้งแรก ไม่เกี่ยวกับค่าปรับ"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 10,
+    "texts": [
+      {
+        "kind": "article",
+        "title": "Two Regional Accounting Firms to Combine",
+        "body": "Ellsworth (November 18) — Two of the region's best-known accounting firms, Brannock Tull and Pinecrest Advisory Group, announced yesterday that they will merge on February 1. The combined company, to be called Brannock Pinecrest, will employ about 420 people in nine offices, making it the largest independent accounting firm in the state. [1]\n\nThe two firms have long served different types of clients. Brannock Tull, founded in Ellsworth in 1968, is known primarily for its work with manufacturers and construction companies, while Pinecrest has built its reputation advising hospitals, universities, and other nonprofit organizations. [2] “There is very little overlap between our client lists,” said Pinecrest managing partner Celeste Abernathy, who will become chief executive of the new firm. “Together, we can offer each of our clients a far broader range of expertise.”\n\nBrannock Tull's current head, Walter Brannock, son of the firm's founder, will serve as chairman of the board. He said no layoffs are planned. [3] Instead, the firm expects to hire around 30 additional staff next year, most of them in its growing technology consulting division.\n\nClients are unlikely to notice many immediate changes. Both firms' offices will remain open, and existing contracts will be honored under their original terms. However, Pinecrest's office on Hadley Street, which is located only a few blocks from Brannock Tull's headquarters, is expected to close once its lease expires in 2028. [4]"
+      }
+    ],
+    "questions": [
+      {
+        "n": 172,
+        "q": "What is the article mainly about?",
+        "options": [
+          "The planned joining of two businesses",
+          "The opening of a new technology division",
+          "The retirement of a company founder",
+          "The relocation of a firm's headquarters"
+        ],
+        "answer": 0,
+        "why_th": "บทความรายงานว่าบริษัทบัญชีสองแห่งจะควบรวมกัน (merge) ส่วนแผนกเทคโนโลยีมีอยู่แล้วและกำลังเติบโต ไม่ได้เปิดใหม่"
+      },
+      {
+        "n": 173,
+        "q": "What is indicated about Ms. Abernathy?",
+        "options": [
+          "She founded Brannock Tull.",
+          "She will lead the combined company.",
+          "She advises construction companies.",
+          "She will become chairman of the board."
+        ],
+        "answer": 1,
+        "why_th": "เธอจะเป็น chief executive ของบริษัทใหม่ คือเป็นผู้นำ ส่วนตำแหน่ง chairman เป็นของ Walter Brannock และงานก่อสร้างเป็นลูกค้าของ Brannock Tull"
+      },
+      {
+        "n": 174,
+        "q": "The word “honored” in paragraph 4, line 2, is closest in meaning to",
+        "options": [
+          "praised",
+          "respected",
+          "rewarded",
+          "fulfilled"
+        ],
+        "answer": 3,
+        "why_th": "contracts will be honored หมายถึงสัญญาจะได้รับการปฏิบัติตามเงื่อนไขเดิม จึงใกล้กับ fulfilled ส่วน respected และ praised เป็นความหมายของ honor กับคน ซึ่งเป็นกับดัก"
+      },
+      {
+        "n": 175,
+        "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “Every employee of both firms has been offered a position at the combined company.”",
+        "options": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ],
+        "answer": 2,
+        "why_th": "ประโยคนี้ขยายความคำว่า no layoffs are planned ว่าพนักงานทุกคนได้ตำแหน่งในบริษัทใหม่ จึงอยู่ที่ [3] และต่อด้วย Instead ที่พูดถึงการจ้างเพิ่ม"
+      }
+    ]
+  }
+]

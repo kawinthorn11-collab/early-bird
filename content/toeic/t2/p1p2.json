@@ -1,0 +1,752 @@
+[
+  {
+    "part": 1,
+    "n": 1,
+    "photo": "A realistic candid photograph of a bright office lobby in morning daylight: a woman in business clothes stands beside a row of large potted plants and waters one of them with a small metal watering can. A sofa and a glass door are in the background. No text or logos anywhere.",
+    "statements": [
+      [
+        "brian",
+        "She's arranging flowers in a vase."
+      ],
+      [
+        "brian",
+        "She's sweeping the lobby floor."
+      ],
+      [
+        "brian",
+        "Some plants are being delivered."
+      ],
+      [
+        "brian",
+        "She's watering some plants."
+      ]
+    ],
+    "answer": 3,
+    "why_th": "ผู้หญิงในภาพกำลังรดน้ำต้นไม้ในกระถาง จึงตรงกับ \"watering some plants\" ส่วนตัวลวงใช้สิ่งที่เกี่ยวกับต้นไม้แต่กริยาผิด เช่น arranging flowers หรือ being delivered และ \"sweeping the lobby floor\" ใช้คำนาม lobby ที่เห็นในภาพ"
+  },
+  {
+    "part": 1,
+    "n": 2,
+    "photo": "A realistic candid photograph inside a small car repair garage lit by daylight from an open roll-up door: a mechanic in blue overalls kneels beside a car and examines one of its front tires closely with his hand on the rubber. Tools hang on the back wall. No text or logos anywhere.",
+    "statements": [
+      [
+        "eric",
+        "He's driving a car out of a garage."
+      ],
+      [
+        "eric",
+        "He's examining a tire."
+      ],
+      [
+        "eric",
+        "He's filling up a fuel tank."
+      ],
+      [
+        "eric",
+        "He's hanging some tools on a wall."
+      ]
+    ],
+    "answer": 1,
+    "why_th": "ช่างกำลังก้มดูยางรถอย่างละเอียด จึงตรงกับ \"examining a tire\" ส่วน \"hanging some tools on a wall\" ใช้คำนามที่เห็นในภาพ (tools, wall) แต่ในภาพเครื่องมือแขวนอยู่แล้ว เขาไม่ได้กำลังแขวน"
+  },
+  {
+    "part": 1,
+    "n": 3,
+    "photo": "A realistic candid photograph at a hotel front desk in warm daylight: a male guest with a small rolling suitcase beside him hands a plain card to a smiling clerk behind the counter. A potted orchid sits on the counter. No text or logos anywhere.",
+    "statements": [
+      [
+        "chris",
+        "A clerk is unlocking a door."
+      ],
+      [
+        "chris",
+        "A man is packing a suitcase."
+      ],
+      [
+        "chris",
+        "Some keys are being hung on a hook."
+      ],
+      [
+        "chris",
+        "A man is handing a card to a clerk."
+      ]
+    ],
+    "answer": 3,
+    "why_th": "แขกกำลังยื่นบัตรให้พนักงานต้อนรับ จึงตรงกับ \"handing a card to a clerk\" ส่วน \"packing a suitcase\" ใช้คำนาม suitcase ที่เห็นในภาพแต่กริยาผิด เพราะกระเป๋าตั้งอยู่เฉย ๆ"
+  },
+  {
+    "part": 1,
+    "n": 4,
+    "photo": "A realistic candid photograph at an airport departure gate in daylight from tall windows: eight travelers with carry-on bags stand one behind another in a single line in front of an empty boarding desk. A parked airplane is visible through the windows. No text or logos anywhere.",
+    "statements": [
+      [
+        "george",
+        "Some passengers are getting off a bus."
+      ],
+      [
+        "george",
+        "Some travelers are unpacking their luggage."
+      ],
+      [
+        "george",
+        "A line is being painted on the floor."
+      ],
+      [
+        "george",
+        "Some passengers are waiting in a line."
+      ]
+    ],
+    "answer": 3,
+    "why_th": "ผู้โดยสารยืนต่อแถวรออยู่ จึงตรงกับ \"waiting in a line\" ส่วน \"A line is being painted\" เป็นกับดักคำพ้อง line ที่แปลว่าเส้น และ \"unpacking their luggage\" ใช้คำนามถูกแต่กริยาผิด"
+  },
+  {
+    "part": 1,
+    "n": 5,
+    "photo": "A realistic photograph of an empty office break room after hours in soft evening light from a window: the wooden chairs have been turned upside down and placed on top of the round tables, and the floor is clean and shiny. No people, no text or logos.",
+    "statements": [
+      [
+        "will",
+        "Some chairs have been placed on the tables."
+      ],
+      [
+        "will",
+        "Some chairs are being placed on the tables."
+      ],
+      [
+        "will",
+        "Some tables are being wiped clean."
+      ],
+      [
+        "will",
+        "Some chairs are lined up against a wall."
+      ]
+    ],
+    "answer": 0,
+    "why_th": "เก้าอี้ถูกวางคว่ำอยู่บนโต๊ะเรียบร้อยแล้วและไม่มีคนในภาพ จึงต้องใช้ \"have been placed\" ส่วน \"are being placed\" ผิดเพราะสื่อว่ามีคนกำลังวางอยู่ ซึ่งเป็นกับดักคลาสสิกของ Part 1"
+  },
+  {
+    "part": 1,
+    "n": 6,
+    "photo": "A realistic photograph of a loading dock behind a distribution center on an overcast morning: three white delivery trucks are backed up to the dock doors with their rear doors open. No people, no text or logos.",
+    "statements": [
+      [
+        "brian",
+        "Some trucks are being loaded with crates."
+      ],
+      [
+        "brian",
+        "Some trucks are driving along a highway."
+      ],
+      [
+        "brian",
+        "Some doors are being locked for the night."
+      ],
+      [
+        "brian",
+        "Some trucks are parked at a loading dock."
+      ]
+    ],
+    "answer": 3,
+    "why_th": "รถบรรทุกจอดถอยติดชานขนของอยู่ จึงตรงกับ \"parked at a loading dock\" ส่วน \"being loaded\" ผิดเพราะในภาพไม่มีคนกำลังขนของ และ \"being locked\" ก็ผิดเพราะประตูเปิดอยู่และไม่มีคน"
+  },
+  {
+    "part": 2,
+    "n": 7,
+    "q": [
+      "will",
+      "Who's picking up the clients from the airport?"
+    ],
+    "responses": [
+      [
+        "eric",
+        "Their flight lands at six."
+      ],
+      [
+        "eric",
+        "Rafael volunteered to do it."
+      ],
+      [
+        "eric",
+        "Yes, they'll arrive at Terminal 2."
+      ]
+    ],
+    "answer": 1,
+    "why_th": "คำถาม Who ต้องตอบเป็นคน \"Rafael volunteered\" จึงถูก ส่วน \"lands at six\" ตอบเรื่องเวลา (When) และ \"Yes\" ใช้ตอบคำถาม WH ไม่ได้"
+  },
+  {
+    "part": 2,
+    "n": 8,
+    "q": [
+      "george",
+      "Where can I find the spare keys to the storage room?"
+    ],
+    "responses": [
+      [
+        "chris",
+        "Ms. Novak keeps them in her drawer."
+      ],
+      [
+        "chris",
+        "Mostly old files and boxes."
+      ],
+      [
+        "chris",
+        "It's a key part of the plan."
+      ]
+    ],
+    "answer": 0,
+    "why_th": "ตอบว่าคุณ Novak เก็บกุญแจไว้ในลิ้นชัก บอกที่อยู่ของกุญแจโดยอ้อม ส่วน \"old files and boxes\" ตอบว่าในห้องเก็บของมีอะไร และ \"key part\" ซ้ำคำว่า key แต่คนละความหมาย"
+  },
+  {
+    "part": 2,
+    "n": 9,
+    "q": [
+      "brian",
+      "When does the new cafeteria open?"
+    ],
+    "responses": [
+      [
+        "will",
+        "Mostly sandwiches and salads."
+      ],
+      [
+        "will",
+        "Right next to the new fitness room downstairs."
+      ],
+      [
+        "will",
+        "Not until the inspection is done."
+      ]
+    ],
+    "answer": 2,
+    "why_th": "ตอบโดยอ้อมว่าจะเปิดหลังการตรวจสอบเสร็จ ซึ่งตอบคำถาม When ได้ ส่วน \"sandwiches and salads\" ตอบว่าขายอะไร และ \"next to the fitness room\" ตอบ Where"
+  },
+  {
+    "part": 2,
+    "n": 10,
+    "q": [
+      "chris",
+      "Did anyone reply to the job posting?"
+    ],
+    "responses": [
+      [
+        "george",
+        "Please post it on the notice board in the hall."
+      ],
+      [
+        "george",
+        "Yes, I'll reply to him later."
+      ],
+      [
+        "george",
+        "Three people applied yesterday."
+      ]
+    ],
+    "answer": 2,
+    "why_th": "บอกว่ามีคนสมัครแล้วสามคน จึงตอบว่ามีคนตอบรับประกาศ ส่วน \"Post it\" ใช้คำคล้าย posting และ \"I'll reply\" ซ้ำคำว่า reply แต่ไม่ตรงคำถาม"
+  },
+  {
+    "part": 2,
+    "n": 11,
+    "q": [
+      "eric",
+      "Do you want the report in print or by email?"
+    ],
+    "responses": [
+      [
+        "brian",
+        "Email is fine, thanks."
+      ],
+      [
+        "brian",
+        "Yes, it's a good report."
+      ],
+      [
+        "brian",
+        "At the meeting tomorrow."
+      ]
+    ],
+    "answer": 0,
+    "why_th": "คำถามแบบให้เลือกตอบด้วยการเลือก \"Email\" จึงถูก ส่วน \"Yes\" ไม่เหมาะกับคำถามแบบเลือก และอีกข้อตอบเรื่องเวลา"
+  },
+  {
+    "part": 2,
+    "n": 12,
+    "q": [
+      "george",
+      "The air conditioning in the meeting room isn't working."
+    ],
+    "responses": [
+      [
+        "will",
+        "It's in fair condition for its age."
+      ],
+      [
+        "will",
+        "I'll put in a maintenance request."
+      ],
+      [
+        "will",
+        "Yes, the meeting went well."
+      ]
+    ],
+    "answer": 1,
+    "why_th": "เมื่อมีคนแจ้งปัญหาแอร์เสีย การตอบว่าจะแจ้งฝ่ายซ่อมบำรุงจึงเหมาะสม ส่วน \"condition\" เสียงคล้าย conditioning และ \"meeting went well\" ซ้ำคำว่า meeting"
+  },
+  {
+    "part": 2,
+    "n": 13,
+    "q": [
+      "brian",
+      "Could you help me move these tables after lunch?"
+    ],
+    "responses": [
+      [
+        "eric",
+        "The lunch menu changes daily at the cafeteria."
+      ],
+      [
+        "eric",
+        "They're made of solid oak."
+      ],
+      [
+        "eric",
+        "I have a client visit at one, unfortunately."
+      ]
+    ],
+    "answer": 2,
+    "why_th": "เป็นการปฏิเสธคำขอแบบอ้อม ๆ ว่าบ่ายโมงมีนัดลูกค้า ส่วน \"lunch menu\" ซ้ำคำว่า lunch และ \"made of solid oak\" พูดถึงโต๊ะแต่ไม่ตอบคำขอ"
+  },
+  {
+    "part": 2,
+    "n": 14,
+    "q": [
+      "will",
+      "Why did the bank close the branch on Elm Street?"
+    ],
+    "responses": [
+      [
+        "chris",
+        "It's open until five today."
+      ],
+      [
+        "chris",
+        "They merged it with the one downtown."
+      ],
+      [
+        "chris",
+        "On the corner of Elm Street and Fifth Avenue."
+      ]
+    ],
+    "answer": 1,
+    "why_th": "คำถาม Why ตอบด้วยเหตุผลว่ารวมสาขาเข้ากับสาขาในเมือง ส่วน \"open until five\" เป็นเรื่องเวลา และ \"On the corner of Elm Street...\" ตอบ Where พร้อมซ้ำคำว่า Elm"
+  },
+  {
+    "part": 2,
+    "n": 15,
+    "q": [
+      "eric",
+      "You're attending the trade fair in Singapore, aren't you?"
+    ],
+    "responses": [
+      [
+        "george",
+        "My manager is going instead."
+      ],
+      [
+        "george",
+        "That's a fair price."
+      ],
+      [
+        "george",
+        "The flight takes about two hours."
+      ]
+    ],
+    "answer": 0,
+    "why_th": "ตอบโดยอ้อมว่าไม่ได้ไป เพราะผู้จัดการไปแทน ส่วน \"fair price\" ใช้ fair คนละความหมาย และเรื่องเวลาบินไม่ได้ตอบว่าจะไปหรือไม่"
+  },
+  {
+    "part": 2,
+    "n": 16,
+    "q": [
+      "chris",
+      "How often is the equipment in the lab inspected?"
+    ],
+    "responses": [
+      [
+        "brian",
+        "On the fourth floor."
+      ],
+      [
+        "brian",
+        "It was quite expensive."
+      ],
+      [
+        "brian",
+        "Twice a year."
+      ]
+    ],
+    "answer": 2,
+    "why_th": "How often ถามความถี่ \"Twice a year\" จึงถูก ส่วนอีกสองข้อตอบสถานที่ (Where) และราคา"
+  },
+  {
+    "part": 2,
+    "n": 17,
+    "q": [
+      "george",
+      "Why don't we hire a temporary assistant for the busy season?"
+    ],
+    "responses": [
+      [
+        "will",
+        "Because the season ended."
+      ],
+      [
+        "will",
+        "Is there room in the budget for that?"
+      ],
+      [
+        "will",
+        "She was hired last year as a full-time clerk."
+      ]
+    ],
+    "answer": 1,
+    "why_th": "\"Why don't we...?\" เป็นคำแนะนำ ไม่ใช่การถามเหตุผล การถามกลับเรื่องงบประมาณจึงเป็นคำตอบที่เป็นธรรมชาติ ส่วน \"Because\" เป็นกับดักของคนที่คิดว่าเป็นคำถาม Why"
+  },
+  {
+    "part": 2,
+    "n": 18,
+    "q": [
+      "will",
+      "What's the reference number for this order?"
+    ],
+    "responses": [
+      [
+        "eric",
+        "It should be printed on the invoice."
+      ],
+      [
+        "eric",
+        "About forty units of each item, I think."
+      ],
+      [
+        "eric",
+        "Yes, I ordered it myself."
+      ]
+    ],
+    "answer": 0,
+    "why_th": "ตอบโดยอ้อมว่าเลขอ้างอิงอยู่บนใบแจ้งหนี้ ส่วน \"forty units\" ตอบจำนวนสินค้า และ \"I ordered it\" ซ้ำคำว่า order และใช้ Yes กับคำถาม WH"
+  },
+  {
+    "part": 2,
+    "n": 19,
+    "q": [
+      "brian",
+      "Haven't the new name badges arrived yet?"
+    ],
+    "responses": [
+      [
+        "chris",
+        "Yes, my name is on the list."
+      ],
+      [
+        "chris",
+        "The security office is downstairs."
+      ],
+      [
+        "chris",
+        "The courier's running late today."
+      ]
+    ],
+    "answer": 2,
+    "why_th": "ตอบโดยอ้อมว่ายังไม่มา เพราะพนักงานส่งของมาช้า ส่วน \"my name\" ซ้ำคำว่า name และอีกข้อตอบสถานที่ที่ไม่เกี่ยวข้อง"
+  },
+  {
+    "part": 2,
+    "n": 20,
+    "q": [
+      "eric",
+      "Which hotel did you stay at in Lisbon?"
+    ],
+    "responses": [
+      [
+        "will",
+        "For three nights."
+      ],
+      [
+        "will",
+        "The one the travel agent recommended."
+      ],
+      [
+        "will",
+        "Yes, I'd definitely stay there again next time."
+      ]
+    ],
+    "answer": 1,
+    "why_th": "Which hotel ต้องระบุโรงแรม \"The one the travel agent recommended\" จึงถูก ส่วน \"For three nights\" ตอบ How long และ \"Yes\" ใช้ไม่ได้กับคำถาม WH"
+  },
+  {
+    "part": 2,
+    "n": 21,
+    "q": [
+      "chris",
+      "I heard the quarterly bonus will be paid early this year."
+    ],
+    "responses": [
+      [
+        "george",
+        "Early in the morning."
+      ],
+      [
+        "george",
+        "It was a bonus round."
+      ],
+      [
+        "george",
+        "That's news to me."
+      ]
+    ],
+    "answer": 2,
+    "why_th": "เป็นการตอบรับข่าวว่ายังไม่เคยรู้มาก่อน จึงเป็นธรรมชาติ ส่วน \"Early in the morning\" ซ้ำคำว่า early และ \"bonus round\" ซ้ำคำว่า bonus"
+  },
+  {
+    "part": 2,
+    "n": 22,
+    "q": [
+      "will",
+      "Is the pharmacy on this floor?"
+    ],
+    "responses": [
+      [
+        "brian",
+        "Just follow the signs to the east wing."
+      ],
+      [
+        "brian",
+        "I'm picking up a prescription for my sister."
+      ],
+      [
+        "brian",
+        "Yes, the floor was just cleaned."
+      ]
+    ],
+    "answer": 0,
+    "why_th": "ตอบโดยอ้อมว่าไม่ได้อยู่ชั้นนี้ ให้เดินตามป้ายไปปีกตะวันออก ส่วน \"prescription\" เกี่ยวกับร้านยาแต่ไม่ตอบคำถาม และ \"floor was just cleaned\" ซ้ำคำว่า floor"
+  },
+  {
+    "part": 2,
+    "n": 23,
+    "q": [
+      "george",
+      "Who approved the change to the delivery schedule?"
+    ],
+    "responses": [
+      [
+        "eric",
+        "Every Tuesday and Friday."
+      ],
+      [
+        "eric",
+        "It came from head office."
+      ],
+      [
+        "eric",
+        "I approve of it, too."
+      ]
+    ],
+    "answer": 1,
+    "why_th": "บอกว่าการเปลี่ยนมาจากสำนักงานใหญ่ ซึ่งตอบว่าใครอนุมัติ ส่วน \"Every Tuesday and Friday\" ตอบเรื่องตารางส่งของ และ \"approve\" ซ้ำคำ"
+  },
+  {
+    "part": 2,
+    "n": 24,
+    "q": [
+      "eric",
+      "Would you mind proofreading this brochure before it goes to print?"
+    ],
+    "responses": [
+      [
+        "chris",
+        "Please print three copies."
+      ],
+      [
+        "chris",
+        "It's a waterproof material."
+      ],
+      [
+        "chris",
+        "Sure, leave it on my desk."
+      ]
+    ],
+    "answer": 2,
+    "why_th": "ตอบรับคำขอ \"Sure, leave it on my desk\" จึงถูก ส่วน \"print\" ซ้ำคำ และ \"waterproof\" เสียงคล้าย proofreading"
+  },
+  {
+    "part": 2,
+    "n": 25,
+    "q": [
+      "brian",
+      "Are you taking the bus or driving to the client's office?"
+    ],
+    "responses": [
+      [
+        "george",
+        "Peter is giving me a ride."
+      ],
+      [
+        "george",
+        "The office is on Main Street."
+      ],
+      [
+        "george",
+        "Yes, I'm taking it."
+      ]
+    ],
+    "answer": 0,
+    "why_th": "ตอบว่าไม่ได้เลือกทั้งสองทาง เพราะ Peter จะขับรถไปส่ง ซึ่งเป็นคำตอบอ้อมแบบ TOEIC ส่วน \"Yes\" ใช้กับคำถามแบบเลือกไม่ได้"
+  },
+  {
+    "part": 2,
+    "n": 26,
+    "q": [
+      "chris",
+      "Where are the safety goggles kept?"
+    ],
+    "responses": [
+      [
+        "will",
+        "Yes, keep them safe."
+      ],
+      [
+        "will",
+        "In the cabinet by the exit."
+      ],
+      [
+        "will",
+        "I prefer the blue pair."
+      ]
+    ],
+    "answer": 1,
+    "why_th": "Where ต้องตอบสถานที่ \"In the cabinet by the exit\" จึงถูก ส่วน \"keep them safe\" ซ้ำคำว่า keep และ safe"
+  },
+  {
+    "part": 2,
+    "n": 27,
+    "q": [
+      "will",
+      "When will the patient's test results be ready?"
+    ],
+    "responses": [
+      [
+        "brian",
+        "He's been very patient."
+      ],
+      [
+        "brian",
+        "Room 12, down the hall."
+      ],
+      [
+        "brian",
+        "The lab usually takes two days."
+      ]
+    ],
+    "answer": 2,
+    "why_th": "บอกโดยอ้อมว่าแล็บใช้เวลาประมาณสองวัน ซึ่งตอบคำถาม When ได้ ส่วน \"patient\" ที่แปลว่าอดทนเป็นกับดักคำพ้อง และ \"Room 12\" ตอบ Where"
+  },
+  {
+    "part": 2,
+    "n": 28,
+    "q": [
+      "george",
+      "The client wants to change the color of the logo again."
+    ],
+    "responses": [
+      [
+        "chris",
+        "We'd better tell the design team."
+      ],
+      [
+        "chris",
+        "The colors match the walls."
+      ],
+      [
+        "chris",
+        "Yes, I'll change trains in Madrid."
+      ]
+    ],
+    "answer": 0,
+    "why_th": "เมื่อลูกค้าขอเปลี่ยนสีโลโก้ การตอบว่าควรบอกทีมออกแบบจึงเหมาะ ส่วนอีกสองข้อซ้ำคำว่า color และ change แต่คนละเรื่อง"
+  },
+  {
+    "part": 2,
+    "n": 29,
+    "q": [
+      "eric",
+      "The warehouse is closed on public holidays, isn't it?"
+    ],
+    "responses": [
+      [
+        "will",
+        "It's close to the highway."
+      ],
+      [
+        "will",
+        "Yes, a long holiday."
+      ],
+      [
+        "will",
+        "Except during the holiday rush."
+      ]
+    ],
+    "answer": 2,
+    "why_th": "ตอบว่าปิด ยกเว้นช่วงเทศกาลที่งานยุ่ง ส่วน \"close to the highway\" ใช้ close ที่แปลว่าใกล้ เสียงคล้าย closed"
+  },
+  {
+    "part": 2,
+    "n": 30,
+    "q": [
+      "brian",
+      "How many people are coming to the product demonstration?"
+    ],
+    "responses": [
+      [
+        "george",
+        "In the main hall."
+      ],
+      [
+        "george",
+        "Around sixty have registered."
+      ],
+      [
+        "george",
+        "It shows our new tablet."
+      ]
+    ],
+    "answer": 1,
+    "why_th": "How many ถามจำนวน \"Around sixty\" จึงถูก ส่วน \"In the main hall\" ตอบ Where และอีกข้อพูดถึงสินค้า"
+  },
+  {
+    "part": 2,
+    "n": 31,
+    "q": [
+      "will",
+      "Why hasn't the invoice from Delmar Supply been paid?"
+    ],
+    "responses": [
+      [
+        "eric",
+        "It's still waiting for a signature."
+      ],
+      [
+        "eric",
+        "About $3,000, I believe."
+      ],
+      [
+        "eric",
+        "It's in the supply closet."
+      ]
+    ],
+    "answer": 0,
+    "why_th": "ตอบเหตุผลว่ายังรอลายเซ็นอนุมัติ ส่วน \"$3,000\" ตอบจำนวนเงิน และ \"supply closet\" ซ้ำคำว่า supply"
+  }
+]

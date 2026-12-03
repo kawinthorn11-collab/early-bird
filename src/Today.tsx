@@ -130,6 +130,7 @@ const TOOLS = [
   { to: '/clips', icon: '🎬', label: 'คลิปฝึก YouTube' },
   { to: '/friends', icon: '🤝', label: 'เพื่อนและอันดับ' },
   { to: '/toeic', icon: '📝', label: 'สอบจำลอง TOEIC' },
+  { to: '/games', icon: '🎮', label: 'มินิเกม' },
   { to: '/run', icon: '⏱️', label: 'ฝึกเร็ว 2 นาที' },
   { to: '/speak', icon: '🎤', label: 'ฝึกพูด' },
   { to: '/portfolio', icon: '📄', label: 'แฟ้มผลงาน' },
@@ -199,6 +200,7 @@ export function PathPage() {
 }
 
 const MORE: { to: string; icon: string; label: string; note: string }[] = [
+  { to: '/games', icon: '🎮', label: 'มินิเกม', note: 'จับคู่ เรียงประโยค ฟังแล้วพิมพ์ แข่งเวลา' },
   { to: '/toeic', icon: '📝', label: 'ข้อสอบจำลอง TOEIC', note: 'เต็มชุด 200 ข้อ จับเวลาเหมือนสอบจริง' },
   { to: '/friends', icon: '🤝', label: 'เพื่อน', note: 'แอดเพื่อนด้วยรหัส ดูอันดับสัปดาห์นี้' },
   { to: '/pet', icon: '🐾', label: 'สัตว์เลี้ยงของฉัน', note: 'ป้อนอาหารจากบทเรียน เลเวลและรางวัล' },
