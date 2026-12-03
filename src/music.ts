@@ -1,10 +1,10 @@
 // Focus sound, synthesized in the browser so it works offline and costs nothing.
 // Every track is wordless on purpose: lyrics are what interferes with reading (Vasilev et al. 2018 meta-regression).
 
-export type TrackId = 'xmas' | 'snow' | 'fireside' | 'hearth' | 'calm' | 'piano' | 'rain' | 'pink' | 'brown' | 'alpha' | 'theta';
+export type TrackId = 'xmas' | 'snow' | 'fireside' | 'hearth';
 type Stop = () => void;
-/** `xmas`: part of the Christmas set; `bpm`: quarter notes per minute for the composed pieces; `headphones`: only works through headphones. */
-type Track = { name_th: string; note_th: string; start: (c: AudioContext, out: AudioNode) => Stop; xmas?: boolean; bpm?: number; headphones?: boolean };
+/** `bpm`: quarter notes per minute for the composed pieces. */
+type Track = { name_th: string; note_th: string; start: (c: AudioContext, out: AudioNode) => Stop; bpm?: number };
 
 function note(c: AudioContext, out: AudioNode, freq: number, at: number, dur: number, type: OscillatorType, gain: number, attack = 0.02, hold = 0) {
   const o = c.createOscillator(); const g = c.createGain();
@@ -39,15 +39,6 @@ function noise(c: AudioContext, color: 'pink' | 'brown') {
   }
   const src = c.createBufferSource(); src.buffer = buf; src.loop = true;
   return src;
-}
-
-function noiseTrack(color: 'pink' | 'brown', gain: number, shape?: (c: AudioContext, src: AudioNode) => AudioNode) {
-  return (c: AudioContext, out: AudioNode): Stop => {
-    const src = noise(c, color); const g = c.createGain(); g.gain.value = gain;
-    (shape ? shape(c, src) : src).connect(g).connect(out);
-    src.start();
-    return () => { src.stop(); g.disconnect(); };
-  };
 }
 
 const hz = (name: string) => {
@@ -223,89 +214,28 @@ function piece(bars: ReturnType<typeof score>, bpm: number, voice: 'box' | 'pian
   };
 }
 
-function binaural(beat: number, base = 200) {
-  return (c: AudioContext, out: AudioNode): Stop => {
-    const g = c.createGain(); g.gain.value = 0.12; g.connect(out);
-    const os = ([[base, -1], [base + beat, 1]] as const).map(([f, pan]) => {
-      const o = c.createOscillator(); o.frequency.value = f;
-      const p = c.createStereoPanner(); p.pan.value = pan;
-      o.connect(p).connect(g); o.start(); return o;
-    });
-    return () => { os.forEach((o) => o.stop()); g.disconnect(); };
-  };
-}
 
-const CHORDS = [[130.8, 164.8, 196], [110, 130.8, 164.8], [87.3, 110, 130.8], [98, 123.5, 146.8]];
-const PENTA = [261.6, 293.7, 329.6, 392, 440, 523.3, 587.3, 659.3];
 
 export const TRACKS: Record<TrackId, Track> = {
   xmas: {
     name_th: '🎄 วอลซ์กล่องดนตรี',
     note_th: 'กล่องดนตรีกับกระดิ่งเบา ๆ จังหวะช้า แต่งใหม่สำหรับแอปนี้ ไม่มีเนื้อร้อง ช่วยให้ผ่อนคลาย',
-    start: waltz, xmas: true, bpm: WALTZ_BPM,
+    start: waltz, bpm: WALTZ_BPM,
   },
   snow: {
     name_th: '❄️ คืนหิมะตก',
     note_th: 'กล่องดนตรีช้า ๆ กับเสียงลมหิมะ แต่งใหม่สำหรับแอปนี้ ช่วยให้ใจสงบตอนอ่าน',
-    start: piece(SNOW, SNOW_BPM, 'box', snowWind), xmas: true, bpm: SNOW_BPM,
+    start: piece(SNOW, SNOW_BPM, 'box', snowWind), bpm: SNOW_BPM,
   },
   fireside: {
     name_th: '🔥 เปียโนข้างเตาผิง',
     note_th: 'เปียโนนุ่ม ๆ กับเสียงไฟแตกเปาะแปะ แต่งใหม่สำหรับแอปนี้ ช่วยให้โฟกัส',
-    start: piece(FIRE, FIRE_BPM, 'piano', fireplace), xmas: true, bpm: FIRE_BPM,
+    start: piece(FIRE, FIRE_BPM, 'piano', fireplace), bpm: FIRE_BPM,
   },
   hearth: {
     name_th: '🪵 เตาผิงกับลมหิมะ',
     note_th: 'เสียงไฟในเตากับลมหนาว ไม่มีดนตรี ช่วยกลบเสียงรอบตัว',
-    start: (c, out) => { const a = fireplace(c, out, 0.9), b = snowWind(c, out, 0.7); return () => { a(); b(); }; }, xmas: true,
-  },
-  calm: {
-    name_th: 'คอร์ดช้า ผ่อนคลาย',
-    note_th: 'คอร์ดยาว ๆ จังหวะช้า ไม่มีเนื้อร้อง ช่วยให้ผ่อนคลายตอนอ่านและทำโจทย์',
-    start: (c, out) => { let i = 0; return loop(c, (at) => { CHORDS[i++ % CHORDS.length].forEach((f, k) => note(c, out, f, at + k * 0.03, 4.4, 'sine', 0.16, 0.9)); return 4; }); },
-  },
-  piano: {
-    name_th: 'เปียโนเบา ๆ',
-    note_th: 'โน้ตเปียโนห่าง ๆ ไม่มีทำนองให้ร้องตาม ช่วยให้โฟกัส',
-    start: (c, out) => {
-      let beat = 0;
-      return loop(c, (at) => {
-        if (beat++ % 6 === 0) note(c, out, PENTA[beat % 3] / 4, at, 5, 'sine', 0.22, 0.4);
-        const f = PENTA[Math.floor(Math.random() * PENTA.length)];
-        note(c, out, f, at, 2.6, 'triangle', 0.13);
-        note(c, out, f * 2, at, 1.2, 'sine', 0.03);
-        return 0.7 + Math.random() * 1.1;
-      });
-    },
-  },
-  rain: {
-    name_th: 'เสียงฝน',
-    note_th: 'เสียงฝนสม่ำเสมอ ช่วยกลบเสียงรบกวนรอบตัว',
-    start: noiseTrack('pink', 0.55, (c, src) => {
-      const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 900;
-      const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 7000;
-      return src.connect(hp).connect(lp);
-    }),
-  },
-  pink: {
-    name_th: 'Pink noise',
-    note_th: 'เสียงซ่าสม่ำเสมอ ช่วยกลบเสียงรอบตัวให้โฟกัสง่ายขึ้น ลองแล้วไม่ชอบก็ปิดได้',
-    start: noiseTrack('pink', 0.5),
-  },
-  brown: {
-    name_th: 'Brown noise',
-    note_th: 'เสียงทุ้มคล้ายน้ำตกไกล ๆ ช่วยให้ผ่อนคลาย',
-    start: noiseTrack('brown', 0.5),
-  },
-  alpha: {
-    name_th: '🎧 Binaural 10 Hz',
-    note_th: 'หูซ้ายและขวาได้ยินเสียงต่างกันเล็กน้อย บางคนรู้สึกว่าช่วยโฟกัส ต้องใส่หูฟังเท่านั้น',
-    start: binaural(10), headphones: true,
-  },
-  theta: {
-    name_th: '🎧 Binaural 6 Hz',
-    note_th: 'โทนต่ำและช้ากว่า บางคนใช้ตอนพักสายตา ช่วยให้ผ่อนคลาย ต้องใส่หูฟังเท่านั้น',
-    start: binaural(6), headphones: true,
+    start: (c, out) => { const a = fireplace(c, out, 0.9), b = snowWind(c, out, 0.7); return () => { a(); b(); }; },
   },
 };
 

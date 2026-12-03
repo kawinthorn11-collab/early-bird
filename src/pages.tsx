@@ -459,7 +459,7 @@ export function SettingsPage() {
             {(Object.keys(SOUNDS) as TrackId[]).map((id) => (
               <label key={id} className={`sound ${s.musicTrack === id ? 'on' : ''}`}>
                 <input type="radio" name="track" checked={s.musicTrack === id} onChange={() => setSettings({ musicTrack: id, music: true })} />
-                <span><b>{SOUNDS[id].name_th}</b><span className="small muted">{SOUNDS[id].note_th}</span>{SOUNDS[id].headphones && <span className="small headphone-note">🎧 ใส่หูฟังก่อนเปิด เสียงจากลำโพงจะไม่ได้ผล และควรเปิดเบา ๆ</span>}</span>
+                <span><b>{SOUNDS[id].name_th}</b><span className="small muted">{SOUNDS[id].note_th}</span></span>
               </label>
             ))}
           </div>
@@ -501,11 +501,12 @@ export function useTheme() {
     if (xmas) document.documentElement.dataset.season = 'christmas'; else delete document.documentElement.dataset.season;
     // only after saved settings load, or this write would replace them with defaults
     if (ready && xmas && s.xmasYear !== seasonYear()) setSettings({ musicTrack: 'xmas', xmasYear: seasonYear() });
-    if (ready && !xmas && SOUNDS[s.musicTrack]?.xmas) setSettings({ musicTrack: 'calm' });
+    // a track saved before the list was trimmed to music boxes plays as the waltz
+    if (ready && !SOUNDS[s.musicTrack]) setSettings({ musicTrack: 'xmas' });
   }, [ready, xmas, s.xmasYear, s.musicTrack]);
   // never starts by itself: a saved "on" from last visit is cleared, so music plays only after a tap this visit
   useEffect(() => { if (ready && s.music) setSettings({ music: false }); }, [ready]);
-  useEffect(() => { playMusic(s.music ? (SOUNDS[s.musicTrack] ? s.musicTrack : 'calm') : null, s.musicVol); }, [s.music, s.musicTrack]);
+  useEffect(() => { playMusic(s.music ? (SOUNDS[s.musicTrack] ? s.musicTrack : 'xmas') : null, s.musicVol); }, [s.music, s.musicTrack]);
   // a volume change alone must not restart the piece from bar 1
   useEffect(() => { setMusicVolume(s.musicVol); }, [s.musicVol]);
   return xmas;

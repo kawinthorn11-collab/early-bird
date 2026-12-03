@@ -1578,7 +1578,6 @@ button, .button { min-height: 48px; }
 :is(.ep-page, .mock) :is(.small, .muted small, small, .eyebrow) { font-size: 16px; }
 .ep-page .finish, .mock .finish { background: var(--surface); }
 @media (prefers-reduced-motion: reduce) { .snow-toggle:active:not(:disabled) { transform: none; } }
-.headphone-note { display: block; margin-top: 4px; font-weight: 700; color: var(--sky-ink); }
 
 /* account page */
 .acc-card { position: relative; margin: 20px 0 0; padding: 18px 16px; background: var(--surface); box-shadow: var(--shadow-soft); }

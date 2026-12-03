@@ -10,7 +10,7 @@ export const SRS_DAYS = [1, 3, 7, 16];
 export const dateKey = todayISO;
 
 export const defaultSettings = (): Settings => ({
-  profile: defaultProfile(), name: '', theme: 'auto', music: false, musicTrack: 'calm', musicVol: 0.4, sfx: true, season: 'auto',
+  profile: defaultProfile(), name: '', theme: 'auto', music: false, musicTrack: 'xmas', musicVol: 0.4, sfx: true, season: 'auto',
   stt: 'auto', aiModel: 'cx/gpt-6.1-terra',
 });
 
