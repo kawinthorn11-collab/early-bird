@@ -22,6 +22,30 @@ assert.equal(body.properties['เสร็จ'].checkbox, true, 'done is always 
 assert.equal(body.parent.database_id, 'db1');
 assert.equal(body.properties['คะแนนควิซ (%)'].number, 88);
 
+const yesterday = new Date(Date.now() + 7 * 3600e3 - 86400e3).toISOString().slice(0, 10);
+r = await post('/log', { token: 't', db: 'db1', entry: { lesson: 'แบบทดสอบวัดระดับ', kind: 'วัดระดับ', date: yesterday, detail: 'B1 · 47/100' } });
+let lb = JSON.parse(sent.at(-1).init.body);
+assert.equal(lb.properties['วันที่'].date.start, yesterday, 'activity from the app history keeps its own day');
+assert.match(lb.properties['รายละเอียด'].rich_text[0].text.content, /^📥 บันทึกจากประวัติในแอป · B1/, 'and says it came from history');
+assert.equal(lb.properties['ประเภท'].select.name, 'วัดระดับ'); assert.equal(lb.icon.emoji, '🏅');
+r = await post('/log', { token: 't', db: 'db1', entry: { lesson: 'x', kind: 'hack', date: '2999-01-01' } });
+lb = JSON.parse(sent.at(-1).init.body);
+assert.equal(lb.properties['วันที่'].date.start, today, 'a future day is never written');
+assert.equal(lb.properties['ประเภท'].select.name, 'บทเรียน', 'unknown kinds fall back to a lesson');
+{
+  const calls = [];
+  const prev = globalThis.fetch;
+  let first = true;
+  globalThis.fetch = async (u: unknown, init?: RequestInit) => {
+    calls.push(`${init?.method} ${String(u).replace('https://api.notion.com/v1', '')}`);
+    if (String(u).endsWith('/pages') && first) { first = false; return new Response(JSON.stringify({ message: 'ประเภท is not a property that exists.' }), { status: 400 }); }
+    return new Response(JSON.stringify({ id: 'page-2' }), { status: 200 });
+  };
+  r = await post('/log', { token: 't', db: 'old-db', entry: { lesson: 'x', kind: 'TOEIC' } });
+  assert.equal(r.status, 200, 'an older table is upgraded and the row still lands');
+  assert.deepEqual(calls, ['POST /pages', 'PATCH /databases/old-db', 'POST /pages']);
+  globalThis.fetch = prev;
+}
 r = await post('/log', { token: 't', db: 'db1', entry: {} }, 'https://evil.example');
 assert.equal(r.status, 403, 'other websites refused');
 r = await post('/note', { token: 't', page: 'p1', feeling: 'hack', note: 'สนุกมาก' });

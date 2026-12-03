@@ -1,7 +1,7 @@
 // Early Bird ↔ Notion proxy (Cloudflare Worker). Notion's API cannot be called from a browser, so this does
 // the OAuth exchange and writes log rows. It stores nothing: the learner's Notion token lives in their own browser.
-// The row date is set here from the server clock, and "เสร็จ" is always ticked, so a row can only record a lesson
-// finished just now; nothing can be back-dated or ticked for a day that did not happen.
+// A row is dated today by the server clock. The app may also log activity from its own history (done before Notion was
+// connected or while offline): those rows keep the day the app recorded, never a future day, and say so in their details.
 const NOTION = 'https://api.notion.com/v1';
 const VERSION = '2022-06-28';
 
@@ -15,7 +15,14 @@ const bangkokDay = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0
 const text = (s, n = 1900) => [{ type: 'text', text: { content: String(s ?? '').slice(0, n) } }];
 const num = (v, lo, hi) => (Number.isFinite(+v) ? Math.min(hi, Math.max(lo, Math.round(+v))) : null);
 const FEELINGS = ['😀 สนุก', '🙂 ดี', '😐 เฉย ๆ', '😣 ยาก'];
-const LEVELS = ['A2', 'B1', 'B2', 'C1'];
+const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+const KINDS = { 'บทเรียน': '✅', 'ข้อสอบจำลอง': '🏁', 'คลิปฝึก': '🎬', 'วัดระดับ': '🏅', TOEIC: '📝', 'สัตว์เลี้ยง': '🐾' };
+const isDay = (d) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
+
+/** Tables copied before activity types existed get the two newer columns added once. */
+const ensureColumns = (token, db) => notion(token, `/databases/${db}`, { method: 'PATCH', body: JSON.stringify({ properties: {
+  'ประเภท': { select: { options: Object.keys(KINDS).map((name) => ({ name })) } }, 'รายละเอียด': { rich_text: {} },
+} }) });
 
 /** The daily-log database inside the learner's copy of the template, or one found by title. */
 async function findLog(token, templateId) {
@@ -71,9 +78,15 @@ export default {
     if (url.pathname === '/log') {
       if (!body.db) return json({ error: 'no database' }, 400, h);
       const e = body.entry ?? {};
+      const today = bangkokDay();
+      const date = isDay(e.date) && e.date >= '2026-01-01' && e.date <= today ? e.date : today;
+      const kind = KINDS[e.kind] ? e.kind : 'บทเรียน';
+      const detail = `${date < today ? '📥 บันทึกจากประวัติในแอป · ' : ''}${e.detail ?? ''}`.trim();
       const props = {
         'บทที่เรียน': { title: text(e.lesson, 200) },
-        'วันที่': { date: { start: bangkokDay() } },
+        'วันที่': { date: { start: date } },
+        'ประเภท': { select: { name: kind } },
+        ...(detail ? { 'รายละเอียด': { rich_text: text(detail, 400) } } : {}),
         'เสร็จ': { checkbox: true },
         'เวลาที่ใช้ (นาที)': { number: num(e.minutes, 0, 600) },
         'คะแนนควิซ (%)': { number: num(e.score, 0, 100) },
@@ -81,8 +94,10 @@ export default {
         'วันในเส้นทาง': { number: num(e.day, 1, 1000) },
         ...(LEVELS.includes(e.level) ? { 'ระดับ': { select: { name: e.level } } } : {}),
       };
-      const r = await notion(body.token, '/pages', { method: 'POST', body: JSON.stringify({ parent: { database_id: body.db }, icon: { type: 'emoji', emoji: '✅' }, properties: props }) });
-      const out = await r.json();
+      const page = () => notion(body.token, '/pages', { method: 'POST', body: JSON.stringify({ parent: { database_id: body.db }, icon: { type: 'emoji', emoji: KINDS[kind] }, properties: props }) });
+      let r = await page();
+      let out = await r.json();
+      if (r.status === 400 && /ประเภท|รายละเอียด|property/i.test(out.message ?? '')) { await ensureColumns(body.token, body.db); r = await page(); out = await r.json(); }
       return r.ok ? json({ page: out.id }, 200, h) : json({ error: out.message ?? 'notion error' }, r.status, h);
     }
 

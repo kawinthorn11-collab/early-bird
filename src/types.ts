@@ -93,6 +93,8 @@ export type Progress = {
   pet?: import('./petCare').PetState;
   /** TOEIC mock results, oldest first. */
   toeic?: import('./toeicTest').ToeicResult[];
+  /** Activity keys already written to the learner's Notion log (see notionActivity.ts). */
+  notionLogged?: string[];
 };
 
 export type RecordingMeta = {

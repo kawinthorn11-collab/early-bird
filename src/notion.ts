@@ -50,7 +50,7 @@ export async function findNotionTable(): Promise<boolean> {
   return !!db;
 }
 
-export type LogEntry = { lesson: string; day: number; minutes: number; score: number; streak: number; level?: string };
+export type LogEntry = { lesson: string; day: number; minutes: number; score: number; streak: number; level?: string; kind?: string };
 
 /** One row per lesson actually finished; the Worker stamps today's date and ticks it done. Returns the row id. */
 export async function logToNotion(entry: LogEntry): Promise<string | null> {
@@ -69,4 +69,13 @@ export async function noteToNotion(page: string, feeling: string, note: string) 
   if (!PROXY || !l) return;
   const r = await fetch(`${PROXY}/note`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: l.t, page, feeling, note }) });
   if (!r.ok) throw new Error('notion');
+}
+
+/** Writes one finished activity (notionActivity.ts) as a row; the Worker keeps its day only if it is not in the future. */
+export async function logActivity(a: import('./notionActivity').Activity, streak?: number): Promise<boolean> {
+  if (!(await findNotionTable())) return false;
+  const l = notionLink()!;
+  const r = await fetch(`${PROXY}/log`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: l.t, db: l.db, entry: { lesson: a.title, kind: a.kind, date: a.date, detail: a.detail, score: a.score, level: a.level, day: a.day, streak } }) });
+  if (r.status === 401) setLink(null);
+  return r.ok;
 }

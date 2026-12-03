@@ -59,6 +59,8 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
   if (pet) out.pet = pet; else delete out.pet;
   const toeic = uniq([...(a.toeic ?? []), ...(b.toeic ?? [])], (r) => `${r.test}|${r.date}|${r.mode}|${r.total}|${r.listening}|${r.reading}|${r.minutes}`).sort((x, y) => x.date.localeCompare(y.date));
   if (toeic.length) out.toeic = toeic; else delete out.toeic;
+  const logged = [...new Set([...(a.notionLogged ?? []), ...(b.notionLogged ?? [])])].sort();
+  if (logged.length) out.notionLogged = logged; else delete out.notionLogged;
   return out;
 }
 

@@ -219,7 +219,7 @@ export function MockPage({ id }: { id: string }) {
   const s = m.sections[sec];
   const finishAll = (ok: number, n: number) => {
     celebrate();
-    setLogged({ lesson: m.title_th, day: stop?.day ?? 0, minutes: Math.round((Date.now() - opened.current) / 60000), score: Math.round((100 * ok) / Math.max(1, n)), streak: streaks([...new Set([...studyDays(p), todayISO()])].sort()).current });
+    setLogged({ kind: 'ข้อสอบจำลอง', lesson: m.title_th, day: stop?.day ?? 0, minutes: Math.round((Date.now() - opened.current) / 60000), score: Math.round((100 * ok) / Math.max(1, n)), streak: streaks([...new Set([...studyDays(p), todayISO()])].sort()).current });
     update((pp) => {
       const b = (pp.b2 ??= { start: todayISO(), eps: {} });
       if (!b.eps[m.id]) addXp(pp, 150);
@@ -254,7 +254,7 @@ export function MockPage({ id }: { id: string }) {
       {s && <MockSection key={sec} m={m} i={sec} clock={mm} onDone={next} />}
       {sec >= m.sections.length && <Card className="center finish">
         <Pip size={84} mood="wow" />
-        {logged && <NotionAfterLesson entry={logged} />}
+        {logged && <NotionAfterLesson entry={logged} logKey={`mock:${id}`} />}
         <h2>ได้ {total[0]}/{total[1]} ข้อ ({Math.round((100 * total[0]) / Math.max(1, total[1]))}%)</h2>
         <p className="muted">{m.exam === 'toeic' ? 'ข้อสอบจำลองนี้สั้นกว่าของจริง ใช้ดูทิศทาง ไม่ใช่คะแนนจริง' : m.exam === 'ielts' ? 'งานเขียนและพูดให้เทียบกับคำตอบตัวอย่างและเช็กลิสต์ ข้อสอบนี้สั้นกว่าของจริง' : 'ข้อไหนผิด ให้กลับไปดูตอนของกฎนั้นอีกรอบ'}</p>
         <div className="row center"><SheetLink id={m.id} label="ชีทเฉลย (PDF)" /><button className="primary" onClick={() => go('/')}>กลับหน้าวันนี้ →</button></div>

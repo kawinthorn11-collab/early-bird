@@ -14,6 +14,7 @@ const NotionDonePage = lazy(() => import('./Account').then((m) => ({ default: m.
 const AdminPage = lazy(() => import('./Account').then((m) => ({ default: m.AdminPage })));
 const PrivacyPage = lazy(() => import('./Account').then((m) => ({ default: m.PrivacyPage })));
 import { MeBadge } from './MeBadge';
+import { NotionAutoLog } from './NotionAutoLog';
 const ToeicHome = lazy(() => import('./ToeicMock').then((m) => ({ default: m.ToeicHome })));
 const ToeicExam = lazy(() => import('./ToeicMock').then((m) => ({ default: m.ToeicExam })));
 const FriendsPage = lazy(() => import('./Friends').then((m) => ({ default: m.FriendsPage })));
@@ -152,6 +153,7 @@ export default function App() {
         </div>
         {xmas && <Season />}
       </header>
+      <NotionAutoLog />
       <main className="wrap"><div className="page-in" key={h}><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></div></main>
       <footer className="foot">
         <Disclaimer />

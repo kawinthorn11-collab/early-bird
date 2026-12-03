@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { useStore } from './store';
+import { activitiesOf, unlogged } from './notionActivity';
 import { exportAll } from './db';
 import { todayISO } from './dates';
 import { memberStats, bangkokDay, type MemberRow } from './adminStats';
@@ -200,10 +201,13 @@ export function LoginGate({ day, checking }: { day: number; checking: boolean })
 /** Notion connect / status, used on the welcome page and the account page. */
 export function NotionCard({ onSkip }: { onSkip?: () => void }) {
   const link = useNotion();
+  const { p } = useStore();
+  const total = activitiesOf(p).length, waiting = unlogged(p).length;
   if (!notionReady) return <button className="wel-soon" disabled>🛠️ ยังไม่เปิด เร็ว ๆ นี้</button>;
   if (link) return (
     <div className="notion-on">
       <p>✅ เชื่อม Notion แล้ว{link.ws && <> · <b>{link.ws}</b></>}</p>
+      {link.db && <p className="acc-note">📒 Notion บันทึกให้อัตโนมัติทุกอย่างที่ทำเสร็จ: บทเรียน ข้อสอบจำลอง คลิป วัดระดับ TOEIC และเลเวลสัตว์เลี้ยง · บันทึกแล้ว {total - waiting}/{total}{waiting ? ` · กำลังส่งอีก ${waiting} รายการ` : ' ✅ ครบ'}</p>}
       {!link.db && <p className="acc-note">⏳ กำลังหาตาราง "บันทึกรายวัน" ที่ Notion คัดลอกให้ ถ้าไม่เจอ ลองยกเลิกแล้วเชื่อมใหม่ และเลือกใช้เทมเพลตของ Early Bird</p>}
       <button className="link" onClick={disconnectNotion}>ยกเลิกการเชื่อม</button>
     </div>
@@ -219,7 +223,7 @@ export function NotionCard({ onSkip }: { onSkip?: () => void }) {
 /** Where Notion's consent page sends the learner back. */
 export function NotionDonePage({ payload }: { payload: string }) {
   const [res] = useState(() => finishNotion(payload));
-  const say = { ok: ['🎉', 'เชื่อม Notion แล้ว', 'เรียนจบบทไหน แอปจะเขียนลง "Early Bird Learning Log" ให้เอง'], nodb: ['⚠️', 'เชื่อมแล้ว แต่ไม่พบตารางบันทึก', 'ลองเชื่อมใหม่ และเลือก "ใช้เทมเพลตของ Early Bird" ในหน้าของ Notion'], cancel: ['🙂', 'ยังไม่ได้เชื่อม', 'เชื่อมทีหลังได้ที่ เพิ่มเติม → บัญชีและข้อมูลส่วนตัว'], error: ['😕', 'เชื่อมไม่สำเร็จ', 'ลองอีกครั้งในอีกสักครู่'] }[res];
+  const say = { ok: ['🎉', 'เชื่อม Notion แล้ว', 'ทุกอย่างที่ทำเสร็จในแอป แอปจะเขียนลง "Early Bird Learning Log" ให้เอง รวมถึงที่ทำไปแล้วก่อนเชื่อม'], nodb: ['⚠️', 'เชื่อมแล้ว แต่ไม่พบตารางบันทึก', 'ลองเชื่อมใหม่ และเลือก "ใช้เทมเพลตของ Early Bird" ในหน้าของ Notion'], cancel: ['🙂', 'ยังไม่ได้เชื่อม', 'เชื่อมทีหลังได้ที่ เพิ่มเติม → บัญชีและข้อมูลส่วนตัว'], error: ['😕', 'เชื่อมไม่สำเร็จ', 'ลองอีกครั้งในอีกสักครู่'] }[res];
   return (
     <div className="gate">
       <section className="gate-card">
@@ -233,8 +237,10 @@ export function NotionDonePage({ payload }: { payload: string }) {
 }
 
 /** On a finished lesson: writes the row to Notion once, then lets the learner add how it felt and a note. */
-export function NotionAfterLesson({ entry }: { entry: LogEntry }) {
+/** `logKey`: the activity key (notionActivity.ts) this row records, so the automatic log does not write it again. */
+export function NotionAfterLesson({ entry, logKey }: { entry: LogEntry; logKey?: string }) {
   const link = useNotion();
+  const { update } = useStore();
   const [page, setPage] = useState<string | null>(null);
   const [state, setState] = useState<'saving' | 'saved' | 'failed' | 'noted'>('saving');
   const [feeling, setFeeling] = useState('');
@@ -243,7 +249,10 @@ export function NotionAfterLesson({ entry }: { entry: LogEntry }) {
   useEffect(() => {
     if (!link || once.current) return;
     once.current = true;
-    logToNotion(entry).then((id) => { setPage(id); setState(id ? 'saved' : 'failed'); }).catch(() => setState('failed'));
+    logToNotion(entry).then((id) => {
+      setPage(id); setState(id ? 'saved' : 'failed');
+      if (id && logKey) update((pp) => { const set = new Set(pp.notionLogged); set.add(logKey); pp.notionLogged = [...set].sort(); });
+    }).catch(() => setState('failed'));
   }, [link?.t]);
   if (!notionReady || !link) return null;
   return (

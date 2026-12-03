@@ -383,7 +383,7 @@ export function EpisodePage({ id }: { id: string }) {
         <ScoreReveal ok={score[0]} n={score[1]} />
         <p>{score[0] / Math.max(1, score[1]) >= 0.8 ? 'แน่นมาก ไปตอนถัดไปได้เลย' : 'ดูวิดีโอซ้ำอีกรอบตรงบทที่พลาด แล้วลองทำใหม่ จะจำได้ดีกว่าเดิม'}</p>
         {first && <FoodEarned emoji={DISH[ep.track][0]} th={DISH[ep.track][1]} />}
-        {logged && <NotionAfterLesson entry={logged} />}
+        {logged && <NotionAfterLesson entry={logged} logKey={`ep:${ep.id}`} />}
         <TeachBack ep={ep} />
         <div className="row center"><SheetLink id={ep.id} label="เก็บชีทสรุป A4" /><button onClick={() => { setPhase('quiz'); }}>ทำอีกรอบ</button><button className="primary" onClick={() => go('/')}>กลับหน้าวันนี้ →</button></div>
       </Card>}
