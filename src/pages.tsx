@@ -459,12 +459,12 @@ export function SettingsPage() {
             {(Object.keys(SOUNDS) as TrackId[]).map((id) => (
               <label key={id} className={`sound ${s.musicTrack === id ? 'on' : ''}`}>
                 <input type="radio" name="track" checked={s.musicTrack === id} onChange={() => setSettings({ musicTrack: id, music: true })} />
-                <span><b>{SOUNDS[id].name_th}</b><span className="small muted">{SOUNDS[id].note_th}</span></span>
+                <span><b>{SOUNDS[id].name_th}</b><span className="small muted">{SOUNDS[id].note_th}</span>{SOUNDS[id].headphones && <span className="small headphone-note">🎧 ใส่หูฟังก่อนเปิด เสียงจากลำโพงจะไม่ได้ผล และควรเปิดเบา ๆ</span>}</span>
               </label>
             ))}
           </div>
           <label className="field">ความดัง <input type="range" min="0.05" max="1" step="0.05" value={s.musicVol} onChange={(e) => setSettings({ musicVol: Number(e.target.value) })} /></label>
-          <p className="small muted">ทุกแนวไม่มีเนื้อร้อง เพราะเนื้อร้องรบกวนการอ่าน เสียงจะเงียบเองตอนอัดเสียงพูด อ่านเพิ่มที่ <a href="#/learn">วิธีเรียนให้จำ</a></p>
+          <p className="small muted">ทุกเพลงแต่งใหม่สำหรับแอปนี้ และไม่เล่นเองจนกว่าจะกดเปิด ทุกแนวไม่มีเนื้อร้อง เพราะเนื้อร้องรบกวนการอ่าน เสียงจะเงียบเองตอนอัดเสียงพูด อ่านเพิ่มที่ <a href="#/learn">วิธีเรียนให้จำ</a></p>
         </Card>
         {HAS_SERVER && (
           <Card>
@@ -501,9 +501,11 @@ export function useTheme() {
     if (xmas) document.documentElement.dataset.season = 'christmas'; else delete document.documentElement.dataset.season;
     // only after saved settings load, or this write would replace them with defaults
     if (ready && xmas && s.xmasYear !== seasonYear()) setSettings({ musicTrack: 'xmas', xmasYear: seasonYear() });
-    if (ready && !xmas && s.musicTrack === 'xmas') setSettings({ musicTrack: 'calm' });
+    if (ready && !xmas && SOUNDS[s.musicTrack]?.xmas) setSettings({ musicTrack: 'calm' });
   }, [ready, xmas, s.xmasYear, s.musicTrack]);
-  useEffect(() => { playMusic(s.music ? s.musicTrack : null, s.musicVol); }, [s.music, s.musicTrack]);
+  // never starts by itself: a saved "on" from last visit is cleared, so music plays only after a tap this visit
+  useEffect(() => { if (ready && s.music) setSettings({ music: false }); }, [ready]);
+  useEffect(() => { playMusic(s.music ? (SOUNDS[s.musicTrack] ? s.musicTrack : 'calm') : null, s.musicVol); }, [s.music, s.musicTrack]);
   // a volume change alone must not restart the piece from bar 1
   useEffect(() => { setMusicVolume(s.musicVol); }, [s.musicVol]);
   return xmas;
