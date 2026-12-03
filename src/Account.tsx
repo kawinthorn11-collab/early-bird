@@ -5,7 +5,8 @@ import type { User } from 'firebase/auth';
 import { useStore } from './store';
 import { exportAll } from './db';
 import { todayISO } from './dates';
-import { accountReady, FREE_DAYS, finishSignInLink, sendSignInLink, signInWithGoogle, signOutNow, watchUser } from './membership';
+import { memberStats, bangkokDay, type MemberRow } from './adminStats';
+import { accountReady, FREE_DAYS, loadMembers, finishSignInLink, sendSignInLink, signInWithGoogle, signOutNow, watchUser } from './membership';
 import { Back, go } from './ui';
 import { marco } from './pics';
 import { PATH } from './path';
@@ -262,6 +263,44 @@ export function PrivacyPage() {
           <li>ยกเลิกการเชื่อม Notion ได้ทุกเมื่อในหน้าบัญชี หรือถอนสิทธิ์ได้ใน Notion → Settings → Connections</li>
           <li>ลบข้อมูลในเครื่องได้ที่ ตั้งค่า → สำรองข้อมูล → ล้างข้อมูล</li>
         </ul>
+      </section>
+    </div>
+  );
+}
+
+/** Admin dashboard: counts only. The data access itself is enforced by Firestore rules, not by this page. */
+export function AdminPage() {
+  const [rows, setRows] = useState<MemberRow[] | 'loading' | 'signedout' | 'denied' | 'error'>('loading');
+  useEffect(() => { loadMembers().then(setRows).catch(() => setRows('error')); }, []);
+  if (rows === 'loading') return <div className="center pad">กำลังโหลด…</div>;
+  if (typeof rows === 'string') return (
+    <div className="gate"><section className="gate-card">
+      <p className="gate-badge">🔒 แดชบอร์ดผู้ดูแล</p>
+      <h1 className="gate-h">{rows === 'signedout' ? 'ต้องเข้าสู่ระบบก่อน' : rows === 'denied' ? 'บัญชีนี้ไม่มีสิทธิ์ดู' : 'โหลดข้อมูลไม่สำเร็จ'}</h1>
+      {rows === 'signedout' ? <GoogleButton after={() => location.reload()} /> : <button className="acc-google" onClick={() => go('/')}>กลับหน้าวันนี้</button>}
+    </section></div>
+  );
+  const s = memberStats(rows, bangkokDay(Date.now()));
+  const max = Math.max(1, ...s.byDay.map((d) => d.n));
+  return (
+    <div className="admin">
+      <h1 className="sb-page-h">แดชบอร์ดผู้ดูแล</h1>
+      <p className="sb-page-sub">ตัวเลขรวมเท่านั้น ไม่มีข้อมูลส่วนตัวของสมาชิก</p>
+      <ul className="sb-stickers adm-stats">
+        <li className="sk"><span className="sk-emoji" aria-hidden="true">👥</span><b>{s.total}</b><small>สมาชิกทั้งหมด</small></li>
+        <li className="sk"><span className="sk-emoji" aria-hidden="true">🌱</span><b>{s.newToday}</b><small>สมัครวันนี้</small></li>
+        <li className="sk"><span className="sk-emoji" aria-hidden="true">🔥</span><b>{s.active7}</b><small>active 7 วัน</small></li>
+      </ul>
+      <section className="acc-card adm-chart">
+        <h2>📈 สมัครใหม่รายวัน (30 วัน)</h2>
+        <svg viewBox="0 0 300 120" role="img" aria-label={`สมัครใหม่ 30 วันล่าสุด รวม ${s.byDay.reduce((a, d) => a + d.n, 0)} คน`}>
+          {s.byDay.map((d, i) => {
+            const h = (d.n / max) * 96;
+            return <g key={d.day}><rect x={i * 10 + 1} y={104 - h} width={8} height={Math.max(h, d.n ? 2 : 0.6)} rx={2}><title>{`${d.day}: ${d.n} คน`}</title></rect></g>;
+          })}
+          <line x1="0" y1="104.5" x2="300" y2="104.5" />
+          <text x="0" y="118">{s.byDay[0].day.slice(5)}</text><text x="300" y="118" textAnchor="end">{s.byDay[29].day.slice(5)}</text><text x="300" y="10" textAnchor="end">สูงสุด {max}</text>
+        </svg>
       </section>
     </div>
   );

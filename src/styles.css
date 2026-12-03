@@ -1643,3 +1643,10 @@ button, .button { min-height: 48px; }
 .notion-feel { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
 .notion-feel button { background: var(--surface); font-size: 16px; }
 .notion-feel button.on { background: var(--butter); border-width: 3px; }
+
+/* admin dashboard */
+.adm-stats { margin-top: 20px; }
+.adm-chart svg { display: block; width: 100%; height: auto; }
+.adm-chart rect { fill: var(--sage-ink); }
+.adm-chart line { stroke: var(--ink); stroke-width: 1; }
+.adm-chart text { font: 700 8px var(--font-display); fill: var(--muted); }

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { todayISO, type ISODate } from './dates';
+import { bangkokDay, type MemberRow } from './adminStats';
 
 const env = import.meta.env;
 const config = {
@@ -98,4 +99,23 @@ export function useSignedIn(): boolean | null {
     return () => { off(); removeEventListener(AUTH_EVENT, sync); };
   }, []);
   return state;
+}
+
+/** Every member record, for the admin page. Firestore rules refuse this unless the signed-in email is on the admin list. */
+export async function loadMembers(): Promise<MemberRow[] | 'signedout' | 'denied'> {
+  if (!accountReady) return 'signedout';
+  const { auth, store, a, db } = await fb();
+  await (a as { authStateReady?: () => Promise<void> }).authStateReady?.();
+  if (!auth.getAuth().currentUser && !a.currentUser) return 'signedout';
+  try {
+    const snap = await store.getDocs(store.collection(db, 'members'));
+    return snap.docs.map((d) => {
+      const m = d.data() as Member & { createdAt?: { toMillis?: () => number } };
+      const joined = m.createdAt?.toMillis ? bangkokDay(m.createdAt.toMillis()) : m.lastActive;
+      return { joined, lastActive: m.lastActive, activeDays: m.activeDays };
+    });
+  } catch (e) {
+    if ((e as { code?: string }).code === 'permission-denied') return 'denied';
+    throw e;
+  }
 }

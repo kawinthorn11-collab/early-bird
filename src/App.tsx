@@ -11,6 +11,7 @@ const PathPage = lazy(() => import('./Today').then((m) => ({ default: m.PathPage
 const MorePage = lazy(() => import('./Today').then((m) => ({ default: m.MorePage })));
 const AccountPage = lazy(() => import('./Account').then((m) => ({ default: m.AccountPage })));
 const NotionDonePage = lazy(() => import('./Account').then((m) => ({ default: m.NotionDonePage })));
+const AdminPage = lazy(() => import('./Account').then((m) => ({ default: m.AdminPage })));
 const PrivacyPage = lazy(() => import('./Account').then((m) => ({ default: m.PrivacyPage })));
 const EpisodePage = lazy(() => import('./Episode').then((m) => ({ default: m.EpisodePage })));
 import { CoursePage, UnitPlayer } from './Course';
@@ -91,6 +92,7 @@ export default function App() {
     case 'account': page = <AccountPage />; break;
     case 'notion-done': page = <NotionDonePage payload={h.slice('/notion-done/'.length)} />; break;
     case 'privacy': page = <PrivacyPage />; break;
+    case 'admin': page = <AdminPage />; break;
     case 'run': page = <QuickRun />; break;
     case 'daily': page = <DailyPage />; break;
     case 'b2': page = <B2Page />; break;
