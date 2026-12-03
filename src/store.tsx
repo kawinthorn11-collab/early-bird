@@ -3,6 +3,8 @@ import { idbGet, idbSet } from './db';
 import type { MCQ, Progress, Settings } from './types';
 import { defaultProfile } from './curriculum';
 import { todayISO } from './dates';
+import { useSignedIn } from './membership';
+import { SYNCED_SETTINGS, fingerprint } from './syncMerge';
 
 export const DAY = 86400000;
 export const SRS_DAYS = [1, 3, 7, 16];
@@ -50,10 +52,60 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       return next;
     });
 
-  const setSettings = (patch: Partial<Settings>) =>
+  const setSettings = (patch: Partial<Settings>) => {
+    if (SYNCED_SETTINGS.some((k) => k in patch)) localStorage.setItem(S_AT, String(Date.now()));
     setS((old) => { const next = { ...old, ...patch }; idbSet('settings', next); return next; });
+  };
+
+  useAccountSync(ready, p, s, setP, setS);
 
   return <Ctx.Provider value={{ p, s, ready, update, setSettings }}>{children}</Ctx.Provider>;
+}
+
+const S_AT = 'eb-settings-at';
+
+/** Signed-in learners get the same progress on every device: sync on open, a few seconds after each change, and when the tab is hidden or shown. */
+function useAccountSync(ready: boolean, p: Progress, s: Settings, setP: (p: Progress) => void, setS: (s: Settings) => void) {
+  const signed = useSignedIn();
+  const latest = useRef({ p, s });
+  latest.current = { p, s };
+  const running = useRef<Promise<void> | null>(null);
+  const timer = useRef<number>();
+
+  const run = () => {
+    if (!ready || signed !== true || running.current) return;
+    const { p: lp, s: ls } = latest.current;
+    let merged: { p: Progress; s: Settings } | null = null;
+    running.current = import('./sync')
+      .then(({ syncNow }) => syncNow({ p: lp, s: ls, sAt: Number(localStorage.getItem(S_AT) ?? 0) }))
+      .then((r) => {
+        if (!r) return;
+        merged = r;
+        localStorage.setItem(S_AT, String(r.sAt));
+        if (fingerprint(r.p) !== fingerprint(latest.current.p)) { setP(r.p); idbSet('progress', r.p); }
+        if (fingerprint(r.s) !== fingerprint(latest.current.s)) { setS(r.s); idbSet('settings', r.s); }
+      })
+      .catch(() => {})
+      .finally(() => {
+        running.current = null;
+        // something changed on this device while syncing: sync again so that change is not left behind
+        const now = latest.current;
+        if (merged && (now.p !== lp && fingerprint(now.p) !== fingerprint((merged as { p: Progress }).p))) timer.current = window.setTimeout(run, 1000);
+      });
+  };
+
+  useEffect(run, [ready, signed]);
+  useEffect(() => {
+    if (!ready || signed !== true) return;
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(run, 4000);
+    return () => clearTimeout(timer.current);
+  }, [p, s]);
+  useEffect(() => {
+    const onVis = () => run();
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, [ready, signed]);
 }
 
 /* ---------- pure helpers that mutate a draft Progress ---------- */

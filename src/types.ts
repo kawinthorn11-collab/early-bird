@@ -55,7 +55,7 @@ export type Settings = {
   theme: 'auto' | 'light' | 'dark'; music: boolean; musicTrack: TrackId; musicVol: number; sfx: boolean;
   season: SeasonPref; xmasYear?: number; xmasHintYear?: number;
   stt: 'auto' | 'local' | 'eleven' | 'webspeech'; aiModel: string;
-  /** Personal details: kept in this browser only, never sent to a server. */
+  /** Personal details: kept in this browser only, never synced or sent to a server. */
   me?: Me;
   /** The first-visit welcome page has been answered (signed in or chose to try first). */
   welcomed?: boolean;

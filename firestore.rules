@@ -74,6 +74,15 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['since']) && request.resource.data.since == request.time;
     }
 
+    // One account's progress, so every device it signs in on shows the same thing. Only that account reads or writes it.
+    match /sync/{uid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['data', 'updatedAt'])
+        && request.resource.data.data is string && request.resource.data.data.size() < 1000000
+        && request.resource.data.updatedAt == request.time;
+    }
+
     match /{document=**} { allow read, write: if false; }
   }
 }
