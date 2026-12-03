@@ -61,6 +61,9 @@ export type Settings = {
   welcomed?: boolean;
   /** Animal avatar id, a file in public/avatars. */
   avatar?: string;
+  /** Friends turned on, and this learner's friend code. */
+  friendsOn?: boolean;
+  friendCode?: string;
 };
 export type Me = { university: string; major: string; year: string; goal: string };
 

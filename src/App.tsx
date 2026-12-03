@@ -14,6 +14,7 @@ const NotionDonePage = lazy(() => import('./Account').then((m) => ({ default: m.
 const AdminPage = lazy(() => import('./Account').then((m) => ({ default: m.AdminPage })));
 const PrivacyPage = lazy(() => import('./Account').then((m) => ({ default: m.PrivacyPage })));
 import { MeBadge } from './MeBadge';
+const FriendsPage = lazy(() => import('./Friends').then((m) => ({ default: m.FriendsPage })));
 const PetPage = lazy(() => import('./Pet').then((m) => ({ default: m.PetPage })));
 const PlacementPage = lazy(() => import('./Placement').then((m) => ({ default: m.PlacementPage })));
 const ClipPage = lazy(() => import('./Clip').then((m) => ({ default: m.ClipPage })));
@@ -107,6 +108,7 @@ export default function App() {
     case 'clips': page = <ClipsPage />; break;
     case 'placement': page = <PlacementPage />; break;
     case 'pet': page = <PetPage />; break;
+    case 'friends': page = <FriendsPage />; break;
     case 'mock': page = <MockPage key={b} id={b} />; break;
     case 'plan': page = <PlanPage />; break;
     case 'advisor': page = <AdvisorPage />; break;

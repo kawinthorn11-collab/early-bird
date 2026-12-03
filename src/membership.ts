@@ -25,7 +25,7 @@ async function load() {
   const app = initializeApp(config as Required<typeof config>);
   return { auth, store, a: auth.getAuth(app), db: store.getFirestore(app) };
 }
-const fb = () => (loaded ??= load());
+export const fb = () => (loaded ??= load());
 
 export async function signInWithGoogle() {
   const { auth, a } = await fb();
