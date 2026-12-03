@@ -113,6 +113,7 @@ export function PathPage() {
 }
 
 const MORE: { to: string; icon: string; label: string; note: string }[] = [
+  { to: '/account', icon: '👤', label: 'บัญชีและข้อมูลส่วนตัว', note: 'เข้าสู่ระบบ ส่งออกไฟล์สำรอง' },
   { to: '/portfolio', icon: '📄', label: 'แฟ้มผลงานยื่นทุน', note: 'วันที่เรียน คะแนน พิมพ์เป็น PDF' },
   { to: '/run', icon: '⏱️', label: 'ฝึกเร็ว 2 นาที', note: 'โจทย์ไว ๆ กับพูด 1 ประโยค' },
   { to: '/speak', icon: '🎤', label: 'ฝึกพูด', note: 'ซ้อมสำหรับคลาส EN101 · ENL111' },

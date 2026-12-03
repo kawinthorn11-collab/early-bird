@@ -1,0 +1,80 @@
+// Sign-in through Firebase Auth (Google or an emailed link), so this app never sees a password.
+// The server keeps one small record per member: when they joined and how many days they studied. Nothing personal.
+import type { User } from 'firebase/auth';
+import { todayISO, type ISODate } from './dates';
+
+const env = import.meta.env;
+const config = {
+  apiKey: env.VITE_FIREBASE_API_KEY as string | undefined,
+  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN as string | undefined,
+  projectId: env.VITE_FIREBASE_PROJECT_ID as string | undefined,
+  appId: env.VITE_FIREBASE_APP_ID as string | undefined,
+};
+export const accountReady = Object.values(config).every(Boolean);
+
+/** The only server-side record: members/{uid}. Firestore rules (firestore.rules) allow nothing else. */
+export type Member = { createdAt: unknown; activeDays: number; lastActive: ISODate };
+
+const SIGNED_IN = 'eb-signed-in', LINK_EMAIL = 'eb-link-email';
+
+let loaded: ReturnType<typeof load> | null = null;
+async function load() {
+  const [{ initializeApp }, auth, store] = await Promise.all([import('firebase/app'), import('firebase/auth'), import('firebase/firestore')]);
+  const app = initializeApp(config as Required<typeof config>);
+  return { auth, store, a: auth.getAuth(app), db: store.getFirestore(app) };
+}
+const fb = () => (loaded ??= load());
+
+export async function signInWithGoogle() {
+  const { auth, a } = await fb();
+  await auth.signInWithPopup(a, new auth.GoogleAuthProvider());
+  localStorage.setItem(SIGNED_IN, '1');
+}
+
+/** Emails a one-time sign-in link that opens this page again. */
+export async function sendSignInLink(email: string) {
+  const { auth, a } = await fb();
+  await auth.sendSignInLinkToEmail(a, email, { url: `${location.origin}${location.pathname}#/account`, handleCodeInApp: true });
+  localStorage.setItem(LINK_EMAIL, email);
+}
+
+/** Finishes an emailed-link sign-in when the page was opened from that link. */
+export async function finishSignInLink(askEmail: () => string | null) {
+  if (!accountReady || !location.search.includes('oobCode')) return false;
+  const { auth, a } = await fb();
+  if (!auth.isSignInWithEmailLink(a, location.href)) return false;
+  const email = localStorage.getItem(LINK_EMAIL) ?? askEmail();
+  if (!email) return false;
+  await auth.signInWithEmailLink(a, email, location.href);
+  localStorage.removeItem(LINK_EMAIL); localStorage.setItem(SIGNED_IN, '1');
+  history.replaceState(null, '', `${location.pathname}#/account`);
+  return true;
+}
+
+export async function signOutNow() {
+  const { auth, a } = await fb();
+  await auth.signOut(a);
+  localStorage.removeItem(SIGNED_IN);
+}
+
+export function watchUser(cb: (u: User | null) => void) {
+  if (!accountReady) { cb(null); return () => {}; }
+  let off = () => {};
+  fb().then(({ auth, a }) => { off = auth.onAuthStateChanged(a, cb); });
+  return () => off();
+}
+
+/** Counts today as an active day for this member, once per day; creates the record on the first visit. */
+export async function touchMember(uid: string, today: ISODate = todayISO()) {
+  const { store, db } = await fb();
+  const ref = store.doc(db, 'members', uid);
+  const snap = await store.getDoc(ref);
+  if (!snap.exists()) await store.setDoc(ref, { createdAt: store.serverTimestamp(), activeDays: 1, lastActive: today });
+  else if ((snap.data() as Member).lastActive < today) await store.updateDoc(ref, { activeDays: store.increment(1), lastActive: today });
+}
+
+/** On app start, signed-in members get today counted; nobody else loads Firebase at all. */
+export function startMemberSync() {
+  if (!accountReady || !localStorage.getItem(SIGNED_IN)) return;
+  watchUser((u) => { if (u) touchMember(u.uid).catch(() => {}); });
+}

@@ -9,6 +9,7 @@ const PortfolioPage = lazy(() => import('./Portfolio').then((m) => ({ default: m
 const TodayPage = lazy(() => import('./Today').then((m) => ({ default: m.TodayPage })));
 const PathPage = lazy(() => import('./Today').then((m) => ({ default: m.PathPage })));
 const MorePage = lazy(() => import('./Today').then((m) => ({ default: m.MorePage })));
+const AccountPage = lazy(() => import('./Account').then((m) => ({ default: m.AccountPage })));
 const EpisodePage = lazy(() => import('./Episode').then((m) => ({ default: m.EpisodePage })));
 import { CoursePage, UnitPlayer } from './Course';
 import { LessonPlayer } from './Lesson';
@@ -22,6 +23,7 @@ import { Disclaimer, celebrate, go } from './ui';
 import { reducedMotion } from './motion';
 import { useStudyTimer } from './studyTimer';
 import { Season, SoundHint } from './SeasonDecor';
+import { startMemberSync } from './membership';
 
 export const APP_NAME = 'Early Bird';
 
@@ -74,6 +76,7 @@ export default function App() {
   const h = useHash();
   const xmas = useTheme();
   useStudyTimer();
+  useEffect(startMemberSync, []);
   const [, a = '', b, c] = h.split('/');
   const route = a.replace(/[^a-z-]/g, '') || 'home';
   useEffect(() => { document.documentElement.dataset.route = route; }, [route]);
@@ -83,6 +86,7 @@ export default function App() {
     case '': page = <TodayPage />; break;
     case 'path': page = <PathPage />; break;
     case 'more': page = <MorePage />; break;
+    case 'account': page = <AccountPage />; break;
     case 'run': page = <QuickRun />; break;
     case 'daily': page = <DailyPage />; break;
     case 'b2': page = <B2Page />; break;

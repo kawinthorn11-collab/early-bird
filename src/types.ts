@@ -55,7 +55,10 @@ export type Settings = {
   theme: 'auto' | 'light' | 'dark'; music: boolean; musicTrack: TrackId; musicVol: number; sfx: boolean;
   season: SeasonPref; xmasYear?: number; xmasHintYear?: number;
   stt: 'auto' | 'local' | 'eleven' | 'webspeech'; aiModel: string;
+  /** Personal details: kept in this browser only, never sent to a server. */
+  me?: Me;
 };
+export type Me = { university: string; major: string; year: string; goal: string };
 
 export type Attempt = { q: string; s: string; ok: boolean; t: number };
 export type SrsItem = { skill: string; qid: string; stage: number; due: number };

@@ -1,0 +1,25 @@
+rules_version = '2';
+// Early Bird keeps one record per member and nothing personal: when they joined and how many days they studied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isDay(d) { return d is string && d.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'); }
+
+    match /members/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['createdAt', 'activeDays', 'lastActive'])
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.activeDays == 1
+        && isDay(request.resource.data.lastActive);
+      // one more active day at a time, never back-dated, and the join date never changes
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['activeDays', 'lastActive'])
+        && request.resource.data.activeDays == resource.data.activeDays + 1
+        && isDay(request.resource.data.lastActive)
+        && request.resource.data.lastActive > resource.data.lastActive;
+      allow delete: if false;
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}

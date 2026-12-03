@@ -1579,3 +1579,26 @@ button, .button { min-height: 48px; }
 .ep-page .finish, .mock .finish { background: var(--surface); }
 @media (prefers-reduced-motion: reduce) { .snow-toggle:active:not(:disabled) { transform: none; } }
 .headphone-note { display: block; margin-top: 4px; font-weight: 700; color: var(--sky-ink); }
+
+/* account page */
+.acc-card { position: relative; margin: 20px 0 0; padding: 18px 16px; background: var(--surface); box-shadow: var(--shadow-soft); }
+.acc-card h2 { margin: 0 0 10px; font: 700 22px/1.3 var(--font-display); }
+.acc-login { transform: rotate(-.4deg); }
+.acc-login::before { content: ""; position: absolute; top: -10px; left: 24px; width: 80px; height: 20px; background: var(--tape); transform: rotate(-4deg); }
+.acc-me { background: var(--sky); transform: rotate(.4deg); }
+.acc-warn { background: var(--peach); color: var(--ink); }
+.acc-warn h2 { color: var(--peach-ink); }
+.acc-warn p { font-size: 16px; }
+.acc-note { margin: 0 0 10px; font-size: 16px; color: var(--muted); }
+.acc-warn .acc-note { color: var(--ink); opacity: .85; margin-top: 10px; }
+.acc-facts { display: grid; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 16px; }
+.acc-google { width: 100%; justify-content: center; min-height: 56px; background: var(--surface); font: 700 19px var(--font-display); box-shadow: 0 4px 0 var(--ink); }
+.acc-or { margin: 14px 0 6px; font-size: 16px; color: var(--muted); text-align: center; }
+.acc-mail { display: flex; gap: 8px; }
+.acc-mail input, .acc-field input, .acc-field select, .acc-field textarea { width: 100%; min-height: 48px; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--surface); color: var(--ink); font: 400 17px/1.4 var(--font-body); }
+.acc-mail input { flex: 1; min-width: 0; }
+.acc-mail button { flex: none; }
+.acc-field { display: grid; gap: 4px; margin: 0 0 12px; font: 700 16px/1.3 var(--font-display); }
+.acc-save, .acc-backup { width: 100%; justify-content: center; font: 700 18px var(--font-display); }
+.acc-backup { background: var(--surface); box-shadow: 0 4px 0 var(--ink); }
+.acc-in p { margin: 0 0 10px; font-size: 17px; }
