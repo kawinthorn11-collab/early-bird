@@ -6,7 +6,7 @@ import { episodeById, mockById } from './b2';
 import { studyDays, streaks } from './Portfolio';
 import { picsOf, marco } from './pics';
 import { asset } from './audio';
-import { thaiDate, todayISO } from './dates';
+import { addDays, thaiDate, todayISO } from './dates';
 import { go } from './ui';
 import { FREE_DAYS, useSignedIn } from './membership';
 import { WelcomePage } from './Account';
@@ -31,6 +31,8 @@ export function TodayPage() {
     <div className="sb">
       <p className="sb-hello">{s.name ? `สวัสดี ${s.name}` : 'สวัสดี'} <span>· {thaiDate(todayISO())}</span></p>
 
+      <div className="sb-grid">
+      <div className="sb-col">
       <div className={`sb-hero-wrap tone-${toneOf(t.now)}`}>
       <section className={`sb-hero ${t.doneToday ? 'is-done' : ''}`} aria-labelledby="today-h">
         <span className="sb-tape sb-tape-l" aria-hidden="true" /><span className="sb-tape sb-tape-r" aria-hidden="true" />
@@ -52,11 +54,6 @@ export function TodayPage() {
       </section>
       </div>
 
-      <ul className="sb-stickers">
-        <li className="sk sk-fire"><span className="sk-emoji" aria-hidden="true">🔥</span><b>{current}</b><small>วันติดกัน</small></li>
-        <li className={`sk sk-today ${t.doneToday ? 'on' : ''}`}><span className="sk-emoji" aria-hidden="true">{t.doneToday ? '✅' : '⏳'}</span><b>{t.doneToday ? 'เสร็จ' : 'รอเรียน'}</b><small>วันนี้</small></li>
-        <li className="sk sk-books"><span className="sk-emoji" aria-hidden="true">📚</span><b>{t.doneCount}</b><small>จาก {PATH.length} วัน</small></li>
-      </ul>
 
       <section className="sb-progress" aria-label={`เรียนแล้ว ${pct} เปอร์เซ็นต์`}>
         <p className="sb-label">ทางที่เดินมา <span>{t.doneCount} / {PATH.length} วัน</span></p>
@@ -77,9 +74,52 @@ export function TodayPage() {
         </button>
       )}
       {t.doneToday && t.next && <p className="sb-hint">ยังไหวอยู่? <button className="link" onClick={() => go(t.next!.to)}>เรียนวันที่ {t.next.day} ต่อเลย</button></p>}
+      </div>
+      <div className="sb-col">
+      <ul className="sb-stickers">
+        <li className="sk sk-fire"><span className="sk-emoji" aria-hidden="true">🔥</span><b>{current}</b><small>วันติดกัน</small></li>
+        <li className={`sk sk-today ${t.doneToday ? 'on' : ''}`}><span className="sk-emoji" aria-hidden="true">{t.doneToday ? '✅' : '⏳'}</span><b>{t.doneToday ? 'เสร็จ' : 'รอเรียน'}</b><small>วันนี้</small></li>
+        <li className="sk sk-books"><span className="sk-emoji" aria-hidden="true">📚</span><b>{t.doneCount}</b><small>จาก {PATH.length} วัน</small></li>
+      </ul>
+      <DeskSide now={t.now} />
+      </div>
+      </div>
 
       <button className="sb-all" onClick={() => go('/path')}>📚 ดูทั้งหมด</button>
     </div>
+  );
+}
+
+const WEEKDAYS = ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'];
+const TOOLS = [
+  { to: '/run', icon: '⏱️', label: 'ฝึกเร็ว 2 นาที' },
+  { to: '/speak', icon: '🎤', label: 'ฝึกพูด' },
+  { to: '/portfolio', icon: '📄', label: 'แฟ้มผลงาน' },
+  { to: '/path', icon: '🗺️', label: 'เส้นทางทั้งหมด' },
+];
+
+/** The wide-screen side column: this week at a glance, what comes next, and the tools that would otherwise hide under "more". */
+function DeskSide({ now }: { now: Stop }) {
+  const { p } = useStore();
+  const today = todayISO();
+  const monday = addDays(today, -((new Date(`${today}T00:00:00`).getDay() + 6) % 7));
+  const week = WEEKDAYS.map((label, i) => { const d = addDays(monday, i); const day = p.days[d]; return { label, d, on: !!day && (day.done.length > 0 || (day.min ?? 0) > 0), min: day?.min ?? 0 }; });
+  const minutes = week.reduce((n, w) => n + w.min, 0);
+  const soon = PATH.slice(now.day, now.day + 4);
+  return (
+    <aside className="sb-side" aria-label="สรุปสัปดาห์นี้">
+      <section className="side-card side-week">
+        <h2>สัปดาห์นี้ <span>{week.filter((w) => w.on).length}/7 วัน · {Math.round(minutes)} นาที</span></h2>
+        <ol>{week.map((w) => <li key={w.d} className={`${w.on ? 'on' : ''} ${w.d === today ? 'today' : ''}`}><small>{w.label}</small><span aria-label={w.on ? 'เรียนแล้ว' : 'ยังไม่เรียน'}>{w.on ? '⭐' : w.d > today ? '' : '·'}</span></li>)}</ol>
+      </section>
+      <section className="side-card side-soon">
+        <h2>ต่อจากนี้</h2>
+        <ol>{soon.map((st) => <li key={st.id} className={`tone-${toneOf(st)}`}><span aria-hidden="true">{st.icon}</span><b>{st.title}</b><small>วันที่ {st.day}</small></li>)}</ol>
+      </section>
+      <nav className="side-tools" aria-label="ทางลัด">
+        {TOOLS.map((x) => <button key={x.to} onClick={() => go(x.to)}><span aria-hidden="true">{x.icon}</span>{x.label}</button>)}
+      </nav>
+    </aside>
   );
 }
 
