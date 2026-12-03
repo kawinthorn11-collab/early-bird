@@ -1650,3 +1650,11 @@ button, .button { min-height: 48px; }
 .adm-chart rect { fill: var(--sage-ink); }
 .adm-chart line { stroke: var(--ink); stroke-width: 1; }
 .adm-chart text { font: 700 8px var(--font-display); fill: var(--muted); }
+
+/* scholarship criteria on the portfolio */
+.pf-criteria { background: var(--butter); border: 0; box-shadow: var(--shadow-soft); }
+.pf-crit { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.pf-crit li { display: flex; gap: 10px; align-items: flex-start; padding: 6px 8px; border-radius: 8px; font-size: 16px; }
+.pf-crit li.yes { background: var(--sage); }
+.pf-crit-mark { flex: none; font-size: 18px; }
+.pf-crit small { display: block; margin-top: 2px; font-size: 16px; color: var(--sage-ink); font-weight: 600; }

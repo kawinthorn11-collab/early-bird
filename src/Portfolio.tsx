@@ -19,6 +19,38 @@ export function streaks(days: ISODate[], today: ISODate = todayISO()) {
   return { current: cur, best };
 }
 
+/** BU scholarship, English Language Stream: what to submit, and which part Early Bird can show. */
+const CRITERIA: { no: string; th: string; app?: string }[] = [
+  { no: '1', th: 'ใบแสดงผลการศึกษา (Transcript)' },
+  { no: '2.1', th: 'หลักฐานการเข้าร่วมกิจกรรมของ SALLC' },
+  { no: '2.2', th: 'กิจกรรมที่ใช้ภาษาอังกฤษ ทั้งในและนอกมหาวิทยาลัย' },
+  { no: '2.3', th: 'ใช้แอปพัฒนาทักษะภาษาอังกฤษอย่างต่อเนื่อง', app: 'หน้านี้ (บันทึกเป็น PDF) และหน้า "รายงานความต่อเนื่อง" ใน Notion' },
+  { no: '2.4', th: 'เรียนภาษาอังกฤษเพิ่มนอกหลักสูตร' },
+  { no: '2.5', th: 'การประกวดการใช้ภาษาอังกฤษ (ตั้งแต่มัธยมต้น)' },
+  { no: '2.6', th: 'ใช้สื่อภาษาอังกฤษต่อเนื่อง (หนังสือ เกม ซีรีส์)' },
+  { no: '2.7', th: 'หลักฐานอื่นที่แสดงความมุ่งมั่น', app: 'บทเรียนที่ "อธิบายด้วยคำของตัวเอง" และคะแนนข้อสอบจำลองในหน้านี้' },
+  { no: '3', th: 'บทความไม่เกิน 1 หน้า A4: มหาวิทยาลัยควรส่งเสริมภาษาอังกฤษอย่างไร และคุณมีบทบาทอะไร' },
+  { no: '4', th: 'หนังสือรับรองความประพฤติจากอาจารย์ที่ปรึกษา' },
+  { no: '5', th: 'คะแนนวัดระดับภาษาอังกฤษ (ถ้ามี)' },
+];
+
+function CriteriaCard() {
+  return (
+    <Card className="pf-criteria no-print">
+      <h3>🎓 ใช้กับทุน English Language Stream ข้อไหนได้บ้าง</h3>
+      <p className="small muted">✅ = Early Bird ทำหลักฐานให้ · 📝 = เตรียมเอง · เขียนข้อ 2 และ 3 เป็นไทยหรืออังกฤษก็ได้ ไม่มีผลต่อการพิจารณา</p>
+      <ul className="pf-crit">
+        {CRITERIA.map((c) => (
+          <li key={c.no} className={c.app ? 'yes' : ''}>
+            <span className="pf-crit-mark" aria-hidden="true">{c.app ? '✅' : '📝'}</span>
+            <span><b>ข้อ {c.no}</b> {c.th}{c.app && <small>ใช้: {c.app}</small>}</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
 const LEVEL_BY_SHARE: [number, string][] = [[0.85, 'B2 (ตามแผน)'], [0.6, 'B1+'], [0.35, 'B1'], [0.1, 'A2+'], [0, 'A2']];
 
 export function PortfolioPage() {
@@ -47,10 +79,12 @@ export function PortfolioPage() {
         <div>
           <p className="eyebrow">English Learning Portfolio · Early Bird A2→B2→C1</p>
           <h1>{s.name ? `${s.name} · ` : ''}บันทึกการพัฒนาภาษาอังกฤษ</h1>
-          <p className="muted">นักศึกษาสาขาวิชาภาษาอังกฤษ มหาวิทยาลัยกรุงเทพ (รุ่น 1/1) · ข้อมูล ณ {thaiDate(todayISO())}</p>
+          <p className="muted">{[s.me?.major, s.me?.university].filter(Boolean).join(' ')}{(s.me?.major || s.me?.university) && ' · '}ข้อมูล ณ {thaiDate(todayISO())}</p>
         </div>
         <button className="primary no-print" onClick={() => print()}>บันทึกเป็น PDF / พิมพ์</button>
       </header>
+
+      <CriteriaCard />
 
       <section className="pf-stats">
         <div><b>{days.length}</b><span>วันที่เรียนจริง</span><small>จาก {span} วันตั้งแต่เริ่ม</small></div>
@@ -87,7 +121,7 @@ export function PortfolioPage() {
       </Card>}
 
       <Card className="pf-foot">
-        <p className="small">หลักฐานนี้สร้างจากการใช้งานจริงในแอป Early Bird บนอุปกรณ์ของผู้เรียน ใช้ประกอบพอร์ตโฟลิโอทุน Global Explorer สาย English Language (แสดงความตั้งใจพัฒนาภาษาอังกฤษอย่างต่อเนื่อง) ควรแนบคู่กับผลสอบ TOEIC/IELTS ทางการ</p>
+        <p className="small">หลักฐานนี้สร้างจากการใช้งานจริงในแอป Early Bird บนอุปกรณ์ของผู้เรียน ใช้ประกอบ Portfolio ทุนสาย English Language Stream ข้อ 2.3 (หลักฐานการใช้แอปพลิเคชันพัฒนาทักษะภาษาอังกฤษอย่างต่อเนื่อง) ถ้ามีผลสอบ TOEIC/IELTS ทางการ ให้แนบเพิ่มในข้อ 5</p>
       </Card>
     </div>
   );
