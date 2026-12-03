@@ -1,0 +1,348 @@
+{
+ "id": "V15",
+ "week": 32,
+ "level": "C1",
+ "track": "vocab",
+ "title_th": "ความหมายต่างระดับ: claim, assert, contend, argue, suggest",
+ "title_en": "Shades of meaning: claim, assert, contend, argue, suggest",
+ "goal_th": "เลือกกริยารายงานให้ตรงกับท่าทีของผู้พูด: เป็นกลาง (state, note, report) สนับสนุน (argue, contend, maintain, assert) สงสัย (claim, allege) เสนออย่างระมัดระวัง (suggest, propose) และไม่เห็นด้วย (dispute, reject, challenge) ใช้ในการอ้างอิงงานวิจัยและการเขียนสรุปความเห็นของผู้อื่นอย่างแม่นยำ",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "The author says. The author claims. The author contends. Three verbs, three attitudes. Claims sounds like you don't believe it. Contends sounds like a serious argument.",
+    "Today: the reporting verbs that show what you think of what someone else said."
+   ],
+   "th": [
+    "The author says / claims / contends สามกริยา สามท่าที claims ฟังเหมือนเราไม่เชื่อ contends ฟังเหมือนข้อโต้แย้งจริงจัง",
+    "วันนี้ กริยารายงานที่บอกว่าเราคิดอย่างไรกับสิ่งที่คนอื่นพูด"
+   ],
+   "big": "Says. Claims. Contends.",
+   "sub": "Every verb has an attitude"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Neutral verbs just report. States, notes, reports, observes. Use them when you don't want to judge.",
+    "Strong argument verbs: argues, contends, maintains, asserts. The writer believes it and gives reasons."
+   ],
+   "th": [
+    "กริยาเป็นกลางแค่รายงาน states, notes, reports, observes ใช้เมื่อไม่อยากตัดสิน",
+    "กริยาแสดงการโต้แย้ง argues, contends, maintains, asserts ผู้เขียนเชื่อและให้เหตุผล"
+   ],
+   "head": "Neutral and arguing",
+   "rows": [
+    [
+     "neutral",
+     "states · notes · reports · observes · describes"
+    ],
+    [
+     "arguing",
+     "argues · contends · maintains · asserts"
+    ],
+    [
+     "insists",
+     "insists · stresses · emphasises"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Doubt verbs. Claims and alleges suggest you're not sure it's true. Use alleges for accusations, like crimes.",
+    "Careful verbs: suggests, proposes, implies. Disagreeing verbs: disputes, rejects, challenges, questions."
+   ],
+   "th": [
+    "กริยาแสดงความสงสัย claims และ alleges บอกว่าเราไม่แน่ใจว่าจริง alleges ใช้กับข้อกล่าวหา เช่น อาชญากรรม",
+    "กริยาระมัดระวัง suggests, proposes, implies / กริยาไม่เห็นด้วย disputes, rejects, challenges, questions"
+   ],
+   "head": "Doubt, caution, disagreement",
+   "rows": [
+    [
+     "doubt",
+     "claims · alleges · purports"
+    ],
+    [
+     "careful",
+     "suggests · proposes · implies · speculates"
+    ],
+    [
+     "disagree",
+     "disputes · rejects · challenges · questions"
+    ],
+    [
+     "accept",
+     "acknowledges · concedes · admits"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five sentences about the same made-up study. Listen to how the verb changes the writer's attitude."
+   ],
+   "th": [
+    "ห้าประโยคเกี่ยวกับงานวิจัยสมมติชิ้นเดียว ฟังว่ากริยาเปลี่ยนท่าทีของผู้เขียนอย่างไร"
+   ],
+   "head": "One study, five attitudes",
+   "v": "george",
+   "items": [
+    [
+     "Lee **reports** that 60% of users felt calmer.",
+     "เป็นกลาง"
+    ],
+    [
+     "Lee **argues** that apps can replace therapy.",
+     "โต้แย้งจริงจัง"
+    ],
+    [
+     "Lee **claims** that the app cures anxiety.",
+     "ผู้เขียนสงสัย"
+    ],
+    [
+     "Lee **suggests** that apps may help some users.",
+     "ระมัดระวัง"
+    ],
+    [
+     "Other researchers **dispute** these findings.",
+     "ไม่เห็นด้วย"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Concede and acknowledge are useful in your own essays. They admit a point before you argue back.",
+    "Smith concedes that costs are high, but maintains that the scheme is worthwhile."
+   ],
+   "th": [
+    "concede และ acknowledge มีประโยชน์ในเรียงความของเรา ยอมรับประเด็นก่อนโต้กลับ",
+    "Smith concedes that costs are high, but maintains that the scheme is worthwhile"
+   ],
+   "head": "Admitting, then arguing",
+   "a": {
+    "title": "Admit",
+    "items": [
+     "**acknowledges** that…",
+     "**concedes** that…",
+     "**admits** that…"
+    ]
+   },
+   "b": {
+    "title": "…then hold firm",
+    "items": [
+     "…but **maintains** that…",
+     "…yet **insists** that…",
+     "…while **arguing** that…"
+    ]
+   }
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Three slips: claims when you agree, alleges for ideas, and argue about for a claim."
+   ],
+   "th": [
+    "สามจุดพลาด ใช้ claims ตอนที่เห็นด้วย ใช้ alleges กับความคิด และใช้ argue about กับข้อเสนอ"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "The WHO claims that smoking causes cancer.",
+     "The WHO **states / has shown** that…",
+     "claims แฝงความสงสัย ไม่ใช้กับข้อเท็จจริงที่ยอมรับแล้ว"
+    ],
+    [
+     "The author alleges that cities need more parks.",
+     "The author **argues** that…",
+     "alleges ใช้กับข้อกล่าวหา"
+    ],
+    [
+     "She argues about that the policy failed.",
+     "She **argues that** the policy failed.",
+     "argue that + อนุประโยค"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The writer clearly doubts the company's statement: no independent evidence. Reports and states are neutral, and demonstrates would mean it's proven.",
+    "The answer is claims."
+   ],
+   "th": [
+    "ผู้เขียนสงสัยคำกล่าวของบริษัทชัดเจน: ไม่มีหลักฐานอิสระ reports และ states เป็นกลาง demonstrates แปลว่าพิสูจน์แล้ว",
+    "คำตอบคือ claims"
+   ],
+   "head": "Choose the verb",
+   "q": "The company ___ that its new drink improves memory, but no independent study has confirmed this.",
+   "o": [
+    "demonstrates",
+    "claims",
+    "reports",
+    "states"
+   ],
+   "a": 1,
+   "why": "but no independent study has confirmed = ผู้เขียนสงสัย → claims"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Neutral to report, argue to support, claim to doubt, suggest to be careful, dispute to disagree.",
+    "Your reporting verb is a tiny opinion. Choose it on purpose."
+   ],
+   "th": [
+    "เป็นกลางเพื่อรายงาน argue เพื่อสนับสนุน claim เพื่อสงสัย suggest เพื่อระมัดระวัง dispute เพื่อไม่เห็นด้วย",
+    "กริยารายงานคือความเห็นเล็ก ๆ ของเรา เลือกอย่างตั้งใจ"
+   ],
+   "text": "เป็นกลาง: **states · notes · reports** · โต้แย้ง: **argues · contends · maintains · asserts** · สงสัย: **claims · alleges** · ระวัง: **suggests · proposes** · ไม่เห็นด้วย: **disputes · rejects · challenges** · ยอมรับ: **concedes · acknowledges** · โครง: argue / claim / suggest **that** + อนุประโยค"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which verb is the most neutral?",
+   "o": [
+    "claims",
+    "contends",
+    "alleges",
+    "states"
+   ],
+   "a": 3,
+   "why": "states = รายงานเฉย ๆ"
+  },
+  {
+   "q": "Which verb suggests the writer doubts the statement?",
+   "o": [
+    "claims",
+    "notes",
+    "observes",
+    "reports"
+   ],
+   "a": 0,
+   "why": "claims แฝงความสงสัย"
+  },
+  {
+   "q": "The police ___ that the man stole the car.",
+   "o": [
+    "propose",
+    "allege",
+    "concede",
+    "observe"
+   ],
+   "a": 1,
+   "why": "allege = กล่าวหา (ใช้กับความผิด)"
+  },
+  {
+   "q": "The author ___ that more research is needed. (careful, tentative)",
+   "o": [
+    "insists",
+    "asserts",
+    "suggests",
+    "alleges"
+   ],
+   "a": 2,
+   "why": "suggests = เสนออย่างระมัดระวัง"
+  },
+  {
+   "q": "Several scientists ___ the findings, saying the sample was too small.",
+   "o": [
+    "report",
+    "maintain",
+    "acknowledge",
+    "dispute"
+   ],
+   "a": 3,
+   "why": "dispute = โต้แย้ง ไม่เห็นด้วย"
+  },
+  {
+   "q": "'Smith ___ that the cost is high, but maintains the plan is worthwhile.'",
+   "o": [
+    "concedes",
+    "alleges",
+    "rejects",
+    "claims"
+   ],
+   "a": 0,
+   "why": "concede = ยอมรับ (ก่อนโต้กลับ)"
+  },
+  {
+   "q": "Which is correct?",
+   "o": [
+    "She argues about that taxes should fall.",
+    "She argues that taxes should fall.",
+    "She argues taxes about.",
+    "She argues to that taxes fall."
+   ],
+   "a": 1,
+   "why": "argue that + อนุประโยค"
+  },
+  {
+   "q": "'The author contends that…' means the author:",
+   "o": [
+    "is unsure",
+    "accuses someone",
+    "strongly argues",
+    "is joking"
+   ],
+   "a": 2,
+   "why": "contend = ยืนยันโต้แย้งอย่างจริงจัง"
+  },
+  {
+   "q": "Which verb fits a well-established scientific fact?",
+   "o": [
+    "The study claims",
+    "The author speculates",
+    "Critics allege",
+    "Research has shown"
+   ],
+   "a": 3,
+   "why": "ข้อเท็จจริงที่ยอมรับ → has shown / states"
+  },
+  {
+   "q": "'The report ___ that 40% of staff work overtime.' (neutral)",
+   "o": [
+    "notes",
+    "alleges",
+    "contends",
+    "disputes"
+   ],
+   "a": 0,
+   "why": "notes = ระบุ (เป็นกลาง)"
+  },
+  {
+   "q": "Which verb shows the writer rejects an idea?",
+   "o": [
+    "acknowledges",
+    "challenges",
+    "observes",
+    "describes"
+   ],
+   "a": 1,
+   "why": "challenges = ท้าทาย ไม่เห็นด้วย"
+  },
+  {
+   "q": "'He ___ that he was at home all evening, despite the evidence.'",
+   "o": [
+    "notes",
+    "observes",
+    "insists",
+    "describes"
+   ],
+   "a": 2,
+   "why": "insists = ยืนกราน"
+  }
+ ],
+ "notes": [
+  {
+   "h": "กริยารายงาน",
+   "items": [
+    "เป็นกลาง: states · notes · reports · observes",
+    "โต้แย้ง: argues · contends · maintains · asserts",
+    "สงสัย: claims · alleges",
+    "ระวัง: suggests · proposes · speculates",
+    "ไม่เห็นด้วย: disputes · rejects · challenges",
+    "ยอมรับ: concedes · acknowledges · admits"
+   ]
+  }
+ ]
+}

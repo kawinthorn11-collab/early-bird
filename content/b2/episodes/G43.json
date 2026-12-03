@@ -1,0 +1,362 @@
+{
+ "id": "G43",
+ "week": 34,
+ "level": "C1",
+ "track": "grammar",
+ "title_th": "Modality ขั้นสูง: be bound to, would rather, had better, be supposed to",
+ "title_en": "Advanced modality: be bound to, would rather, had better, be supposed to",
+ "goal_th": "ใช้สำนวนแสดงความแน่นอนและความจำเป็นระดับ C1: be bound to / be sure to (แน่นอนว่าจะ), be likely / unlikely to, be supposed to (ควรจะ ตามกฎหรือความคาดหวัง), had better (เตือน มีผลเสียถ้าไม่ทำ), would rather + V1 / would rather + ประธาน + V2 (อยากให้คนอื่นทำ), needn't have V3 / didn't need to และ may as well (ไม่มีทางเลือกที่ดีกว่า)",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "You'd better leave now. You're bound to hit traffic. I'd rather you drove, though. Three modal phrases, and every one of them carries a feeling: warning, certainty, preference.",
+    "Today: the modal expressions that make your English sound like it has opinions."
+   ],
+   "th": [
+    "You'd better leave now / You're bound to hit traffic / I'd rather you drove สามสำนวน แต่ละอันมีความรู้สึก เตือน แน่นอน และความชอบ",
+    "วันนี้ สำนวน modal ที่ทำให้ภาษาอังกฤษของเรามีความเห็นอยู่ในนั้น"
+   ],
+   "big": "You're bound to…",
+   "sub": "Modals with feelings"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Certainty. Be bound to and be sure to mean definitely will. Be likely to, probably. Be unlikely to, probably not."
+   ],
+   "th": [
+    "ความแน่นอน be bound to และ be sure to แปลว่าแน่นอนว่าจะ / be likely to น่าจะ / be unlikely to ไม่น่าจะ"
+   ],
+   "head": "How sure?",
+   "rows": [
+    [
+     "certain",
+     "She's bound to pass. · It's sure to rain."
+    ],
+    [
+     "probable",
+     "Fees are likely to rise."
+    ],
+    [
+     "improbable",
+     "He's unlikely to agree."
+    ],
+    [
+     "certain not",
+     "There's no way he'll agree. (informal)"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Obligation and advice. Be supposed to means expected by rules or plans, often not happening. Had better is a warning: or something bad happens."
+   ],
+   "th": [
+    "หน้าที่และคำแนะนำ be supposed to = ถูกคาดหวังตามกฎหรือแผน มักไม่ได้เป็นอย่างนั้น / had better = คำเตือน ไม่งั้นจะมีผลเสีย"
+   ],
+   "head": "Supposed to vs had better",
+   "rows": [
+    [
+     "expected (rule)",
+     "We're supposed to submit online. (but the site is down)"
+    ],
+    [
+     "expected (plan)",
+     "The bus was supposed to come at 8."
+    ],
+    [
+     "warning",
+     "You'd better save your file, or you'll lose it."
+    ],
+    [
+     "negative",
+     "You'd better not be late. (not: hadn't better)"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Preference. Would rather plus the base verb for yourself. Would rather plus a subject plus past tense when you want someone else to do it."
+   ],
+   "th": [
+    "ความชอบ would rather + V1 สำหรับตัวเอง / would rather + ประธาน + V2 เมื่ออยากให้คนอื่นทำ"
+   ],
+   "head": "Would rather",
+   "a": {
+    "title": "Me",
+    "items": [
+     "I'd **rather stay** home tonight.",
+     "I'd **rather not say**.",
+     "I'd **rather walk than** take the bus."
+    ]
+   },
+   "b": {
+    "title": "Someone else",
+    "items": [
+     "I'd rather **you stayed** home. (past form, present meaning)",
+     "I'd rather **you didn't tell** anyone.",
+     "I'd rather **he called** me first."
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "May as well and might as well mean there's no better option. The bus has gone, so we may as well walk."
+   ],
+   "th": [
+    "may as well / might as well แปลว่าไม่มีทางเลือกที่ดีกว่า The bus has gone, so we may as well walk"
+   ],
+   "head": "May as well",
+   "rows": [
+    [
+     "no better option",
+     "We've missed the start, so we may as well go home."
+    ],
+    [
+     "needn't have",
+     "You needn't have cooked. (you did, it wasn't necessary)"
+    ],
+    [
+     "didn't need to",
+     "I didn't need to cook. (I didn't, it wasn't necessary)"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five lines. Hear the feeling inside each modal phrase."
+   ],
+   "th": [
+    "ห้าบรรทัด ฟังความรู้สึกในแต่ละสำนวน"
+   ],
+   "head": "Listen and repeat",
+   "v": "will",
+   "items": [
+    [
+     "With all that practice, you're **bound to** do well.",
+     "แน่นอนว่าจะทำได้ดี"
+    ],
+    [
+     "We **were supposed to** meet at six, but she never came.",
+     "ตามแผน แต่ไม่ได้เกิด"
+    ],
+    [
+     "You**'d better** charge your phone before the trip.",
+     "เตือน"
+    ],
+    [
+     "I**'d rather you didn't** post that photo.",
+     "ขอให้อีกฝ่ายไม่ทำ"
+    ],
+    [
+     "The library's closed, so we **may as well** study at home.",
+     "ไม่มีทางเลือกที่ดีกว่า"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Four slips: had better with to, hadn't better, would rather with to, and would rather you plus present."
+   ],
+   "th": [
+    "สี่จุดพลาด had better + to / hadn't better / would rather + to / would rather you + ปัจจุบัน"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "You'd better to leave now.",
+     "You'd better **leave** now.",
+     "had better + V1 ไม่มี to"
+    ],
+    [
+     "You hadn't better be late.",
+     "You'd better **not** be late.",
+     "ปฏิเสธ: had better not"
+    ],
+    [
+     "I'd rather to stay.",
+     "I'd rather **stay**.",
+     "would rather + V1"
+    ],
+    [
+     "I'd rather you don't tell him.",
+     "I'd rather you **didn't** tell him.",
+     "would rather + ประธาน + V2"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Would rather with another subject takes the past form for a present wish. Come and will come are wrong, and to come needs a different verb.",
+    "The answer is came: I'd rather you came tomorrow."
+   ],
+   "th": [
+    "would rather + ประธานอื่น ใช้รูปอดีตกับความต้องการปัจจุบัน",
+    "คำตอบคือ came"
+   ],
+   "head": "TOEIC Part 5",
+   "q": "I'd rather you ___ tomorrow instead of today.",
+   "o": [
+    "come",
+    "came",
+    "will come",
+    "to come"
+   ],
+   "a": 1,
+   "why": "would rather + ประธาน + V2 (ความหมายปัจจุบัน/อนาคต)"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Bound to for certainty, supposed to for broken plans, had better for warnings, would rather for preferences, may as well for no better option.",
+    "Remember the two traps: had better has no to, and would rather you takes the past."
+   ],
+   "th": [
+    "bound to แน่นอน supposed to แผนที่ไม่เป็นไปตามนั้น had better เตือน would rather ความชอบ may as well ไม่มีทางที่ดีกว่า",
+    "จำสองกับดัก had better ไม่มี to และ would rather you ใช้อดีต"
+   ],
+   "text": "**be bound to** (แน่นอน) · **be (un)likely to** · **be supposed to** (ตามกฎ/แผน มักไม่เกิด) · **had better (not) + V1** (เตือน) · **would rather + V1** / **would rather + ประธาน + V2** · **may as well** (ไม่มีทางดีกว่า) · needn't have V3 vs didn't need to"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "You've studied so hard. You're ___ pass.",
+   "o": [
+    "better to",
+    "supposed to",
+    "rather",
+    "bound to"
+   ],
+   "a": 3,
+   "why": "bound to = แน่นอนว่าจะ"
+  },
+  {
+   "q": "You'd better ___ your work before the power goes off.",
+   "o": [
+    "save",
+    "to save",
+    "saving",
+    "saved"
+   ],
+   "a": 0,
+   "why": "had better + V1"
+  },
+  {
+   "q": "I'd rather you ___ my phone without asking.",
+   "o": [
+    "don't use",
+    "didn't use",
+    "won't use",
+    "not use"
+   ],
+   "a": 1,
+   "why": "would rather + ประธาน + V2"
+  },
+  {
+   "q": "The train was ___ arrive at 9, but it came at 10.",
+   "o": [
+    "bound to",
+    "likely to have",
+    "supposed to",
+    "better to"
+   ],
+   "a": 2,
+   "why": "supposed to = ตามแผน (แต่ไม่ได้เป็นอย่างนั้น)"
+  },
+  {
+   "q": "Choose the correct negative.",
+   "o": [
+    "You hadn't better go.",
+    "You better hadn't go.",
+    "You'd not better go.",
+    "You'd better not go."
+   ],
+   "a": 3,
+   "why": "had better not"
+  },
+  {
+   "q": "The last bus has gone, so we ___ walk.",
+   "o": [
+    "may as well",
+    "had better not",
+    "are bound",
+    "would rather to"
+   ],
+   "a": 0,
+   "why": "may as well = ไม่มีทางเลือกที่ดีกว่า"
+  },
+  {
+   "q": "I'd rather ___ at home tonight.",
+   "o": [
+    "to stay",
+    "stay",
+    "staying",
+    "stayed"
+   ],
+   "a": 1,
+   "why": "would rather + V1 (ตัวเอง)"
+  },
+  {
+   "q": "Fees are ___ rise next year, according to most experts.",
+   "o": [
+    "rather",
+    "supposed",
+    "likely to",
+    "better"
+   ],
+   "a": 2,
+   "why": "likely to = น่าจะ"
+  },
+  {
+   "q": "'You needn't have bought flowers.' This means you:",
+   "o": [
+    "didn't buy them",
+    "will buy them",
+    "must buy them",
+    "bought them, but it wasn't necessary"
+   ],
+   "a": 3,
+   "why": "needn't have V3 = ทำไปแล้วแต่ไม่จำเป็น"
+  },
+  {
+   "q": "'We're supposed to wear ID cards.' This expresses:",
+   "o": [
+    "a rule or expectation",
+    "a certainty",
+    "a preference",
+    "a past habit"
+   ],
+   "a": 0,
+   "why": "supposed to = กฎ/ความคาดหวัง"
+  },
+  {
+   "q": "Which sentence is a warning?",
+   "o": [
+    "I'd rather go.",
+    "You'd better leave now, or you'll miss it.",
+    "It's bound to rain.",
+    "We may as well wait."
+   ],
+   "a": 1,
+   "why": "had better = เตือน"
+  },
+  {
+   "q": "He's ___ to agree; he never changes his mind.",
+   "o": [
+    "likely",
+    "bound",
+    "unlikely",
+    "supposed"
+   ],
+   "a": 2,
+   "why": "never changes his mind → unlikely to agree"
+  }
+ ]
+}

@@ -1,0 +1,300 @@
+{
+ "id": "I43",
+ "week": 49,
+ "level": "C1",
+ "track": "ielts",
+ "title_th": "อ่านเร็วระดับ C1: เพิ่มความเร็วโดยไม่เสียความเข้าใจ",
+ "title_en": "Reading speed at C1",
+ "goal_th": "เพิ่มความเร็วอ่านภาษาอังกฤษให้ถึง 200–250 คำต่อนาทีพร้อมความเข้าใจ: อ่านเป็นกลุ่มคำ (chunking) ไม่ย้อนอ่าน (regression) ไม่ออกเสียงในใจทุกคำ ใช้นิ้วหรือปากกานำสายตา ฝึกด้วย timed reading และ extensive reading วัดผลด้วยคำต่อนาทีและคำถามความเข้าใจ และรู้ว่าเมื่อไรควรอ่านช้าลง",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Most learners read English at about a hundred words a minute. University reading lists assume two hundred and fifty. That's not a vocabulary problem. It's a habit problem, and habits can be trained.",
+    "Today: four habits that double your reading speed without losing understanding."
+   ],
+   "th": [
+    "ผู้เรียนส่วนใหญ่อ่านภาษาอังกฤษราวหนึ่งร้อยคำต่อนาที รายการอ่านของมหาวิทยาลัยคาดว่าสองร้อยห้าสิบ นั่นไม่ใช่ปัญหาคำศัพท์ แต่เป็นปัญหานิสัย และนิสัยฝึกได้",
+    "วันนี้ สี่นิสัยที่เพิ่มความเร็วอ่านเป็นสองเท่าโดยไม่เสียความเข้าใจ"
+   ],
+   "big": "100 → 250 wpm",
+   "sub": "Read faster, still understand"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Read in chunks, not single words. Your eyes take in three or four words at once: in the last decade / online learning / has grown rapidly."
+   ],
+   "th": [
+    "อ่านเป็นกลุ่มคำ ไม่ใช่ทีละคำ ตารับได้สามสี่คำพร้อมกัน in the last decade / online learning / has grown rapidly"
+   ],
+   "head": "Habit 1: chunking",
+   "rows": [
+    [
+     "word by word",
+     "In / the / last / decade / online / learning / has / grown"
+    ],
+    [
+     "chunks",
+     "In the last decade / online learning / has grown rapidly"
+    ],
+    [
+     "practice",
+     "draw light lines between chunks, then read across them"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Stop going back. Regression, rereading words you just read, wastes up to a third of your time. Keep moving. Meaning often becomes clear a few words later."
+   ],
+   "th": [
+    "หยุดย้อนกลับ การย้อนอ่านคำที่เพิ่งอ่าน เสียเวลาถึงหนึ่งในสาม อ่านต่อไป ความหมายมักชัดในอีกไม่กี่คำ"
+   ],
+   "head": "Habit 2: no regression",
+   "rows": [
+    [
+     "problem",
+     "eyes jump back to reread"
+    ],
+    [
+     "fix",
+     "use a pen or finger to guide your eyes forward"
+    ],
+    [
+     "trust",
+     "meaning often clears up later in the sentence"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Quiet the inner voice. Saying every word in your head limits you to speaking speed. Hear key words, skip the small ones. And read a lot of easy material: extensive reading builds speed."
+   ],
+   "th": [
+    "ลดเสียงในใจ การออกเสียงทุกคำในหัวจำกัดเราไว้ที่ความเร็วการพูด ได้ยินคำสำคัญ ข้ามคำเล็ก และอ่านของง่ายเยอะ ๆ extensive reading สร้างความเร็ว"
+   ],
+   "head": "Habits 3 and 4",
+   "rows": [
+    [
+     "inner voice",
+     "hear key words only, not every 'the' and 'of'"
+    ],
+    [
+     "extensive reading",
+     "20 minutes a day of easy, interesting texts"
+    ],
+    [
+     "timed reading",
+     "time yourself, count words per minute, answer 5 questions"
+    ],
+    [
+     "slow down for",
+     "dense data, instructions, exam questions"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "A weekly speed routine. Listen, then try week one."
+   ],
+   "th": [
+    "ตารางฝึกความเร็วรายสัปดาห์ ฟังแล้วลองสัปดาห์แรก"
+   ],
+   "head": "A four-week plan",
+   "v": "george",
+   "items": [
+    [
+     "**Week one**: time three short articles, and note your words per minute.",
+     "วัดจุดเริ่มต้น"
+    ],
+    [
+     "**Week two**: read with a pen guide, and never go back.",
+     "ไม่ย้อน"
+    ],
+    [
+     "**Week three**: practise chunking, three or four words at a time.",
+     "กลุ่มคำ"
+    ],
+    [
+     "**Week four**: time yourself again, and check your comprehension.",
+     "วัดผล"
+    ],
+    [
+     "**Every day**: twenty minutes of easy, enjoyable reading.",
+     "extensive reading"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Rereading words you've just read is regression. Chunking, using a guide and extensive reading all increase speed.",
+    "The answer is regression."
+   ],
+   "th": [
+    "การอ่านคำที่เพิ่งอ่านซ้ำคือ regression",
+    "คำตอบคือ regression"
+   ],
+   "head": "Which habit slows you down?",
+   "q": "Which habit slows reading down most?",
+   "o": [
+    "reading in chunks",
+    "going back to reread words",
+    "using a pen as a guide",
+    "reading easy texts daily"
+   ],
+   "a": 1,
+   "why": "regression = ย้อนอ่าน"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Chunk, don't go back, quiet the inner voice, and read lots of easy texts. Measure your words per minute every few weeks.",
+    "And slow down on purpose for exam questions and dense data. Speed is a tool, not a rule."
+   ],
+   "th": [
+    "อ่านเป็นกลุ่ม ไม่ย้อน ลดเสียงในใจ และอ่านของง่ายเยอะ ๆ วัดคำต่อนาทีทุกสองสามสัปดาห์",
+    "และตั้งใจอ่านช้าลงกับคำถามข้อสอบและข้อมูลที่แน่น ความเร็วคือเครื่องมือ ไม่ใช่กฎ"
+   ],
+   "text": "1 **chunking** (3–4 คำ) · 2 **ไม่ย้อนอ่าน** (ใช้ปากกานำ) · 3 **ลดเสียงในใจ** · 4 **extensive reading** 20 นาที/วัน · วัด **คำ/นาที** + คำถามความเข้าใจ · อ่านช้าลงกับ **คำถามข้อสอบ · ข้อมูลแน่น · คำสั่ง**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'Chunking' in reading means:",
+   "o": [
+    "reading aloud",
+    "reading one word at a time",
+    "skipping paragraphs",
+    "reading word groups"
+   ],
+   "a": 3,
+   "why": "อ่านเป็นกลุ่ม"
+  },
+  {
+   "q": "'Regression' means:",
+   "o": [
+    "rereading",
+    "reading faster",
+    "reading easy books",
+    "summarising"
+   ],
+   "a": 0,
+   "why": "ย้อนอ่าน"
+  },
+  {
+   "q": "A pen or finger guide helps you:",
+   "o": [
+    "write notes",
+    "move forward",
+    "read aloud",
+    "skip pages"
+   ],
+   "a": 1,
+   "why": "นำสายตา"
+  },
+  {
+   "q": "'Extensive reading' means:",
+   "o": [
+    "reading only exams",
+    "reading one hard text slowly",
+    "lots of easy reading",
+    "reading dictionaries"
+   ],
+   "a": 2,
+   "why": "อ่านเยอะ ง่าย สนุก"
+  },
+  {
+   "q": "Saying every word in your head limits you to:",
+   "o": [
+    "writing speed",
+    "double speed",
+    "no limit",
+    "talking speed"
+   ],
+   "a": 3,
+   "why": "ความเร็วการพูด"
+  },
+  {
+   "q": "How should you measure progress?",
+   "o": [
+    "wpm plus questions",
+    "pages per day only",
+    "hours spent",
+    "number of books owned"
+   ],
+   "a": 0,
+   "why": "คำ/นาที + ความเข้าใจ"
+  },
+  {
+   "q": "When should you slow down?",
+   "o": [
+    "never",
+    "for dense text",
+    "for easy stories",
+    "always"
+   ],
+   "a": 1,
+   "why": "เมื่อข้อมูลแน่น"
+  },
+  {
+   "q": "A typical target for academic reading speed is about:",
+   "o": [
+    "1,000 wpm",
+    "20 wpm",
+    "about 250 wpm",
+    "50 wpm"
+   ],
+   "a": 2,
+   "why": "200–250"
+  },
+  {
+   "q": "Why trust that meaning will become clear later?",
+   "o": [
+    "it's faster to guess",
+    "you can't understand anyway",
+    "the dictionary says so",
+    "it often clears up"
+   ],
+   "a": 3,
+   "why": "ความหมายชัดภายหลัง"
+  },
+  {
+   "q": "How much daily extensive reading is suggested?",
+   "o": [
+    "20 minutes",
+    "5 hours",
+    "1 minute",
+    "none"
+   ],
+   "a": 0,
+   "why": "ราว 20 นาที"
+  },
+  {
+   "q": "Is reading speed mainly a vocabulary problem?",
+   "o": [
+    "always vocabulary",
+    "mostly habit",
+    "it's genetic",
+    "only grammar"
+   ],
+   "a": 1,
+   "why": "มักเป็นปัญหานิสัย"
+  },
+  {
+   "q": "Which is NOT a speed habit?",
+   "o": [
+    "using a guide",
+    "chunking",
+    "reading twice",
+    "reading easy texts"
+   ],
+   "a": 2,
+   "why": "อ่านซ้ำสองรอบ"
+  }
+ ]
+}

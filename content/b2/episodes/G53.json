@@ -1,0 +1,312 @@
+{
+ "id": "G53",
+ "week": 44,
+ "level": "C1",
+ "track": "grammar",
+ "title_th": "แสดงจุดยืนในงานเขียนวิชาการ: stance adverbs, evaluative adjectives และ it-clauses",
+ "title_en": "Stance and evaluation in academic writing",
+ "goal_th": "แสดงจุดยืนของผู้เขียนอย่างแนบเนียนในงานวิชาการ: stance adverbs (arguably, undoubtedly, admittedly, surprisingly, crucially) คุณศัพท์ประเมินค่า (a compelling argument, a questionable assumption, a robust study) it-clauses (It is striking that…, It is worth noting that…, It is questionable whether…) และการแยกความเห็นตัวเองจากการรายงาน",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "The study found that sleep improves memory. Neutral. Crucially, the study found that sleep improves memory. One word, and the reader knows: the writer thinks this matters a lot.",
+    "Today: the small words that show your stance, without writing I think."
+   ],
+   "th": [
+    "The study found that sleep improves memory เป็นกลาง / Crucially, the study found that sleep improves memory คำเดียว ผู้อ่านรู้ทันทีว่าผู้เขียนคิดว่าเรื่องนี้สำคัญมาก",
+    "วันนี้ คำเล็ก ๆ ที่แสดงจุดยืน โดยไม่ต้องเขียน I think"
+   ],
+   "big": "Crucially, …",
+   "sub": "Stance without 'I think'"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Stance adverbs at the start of a sentence. Arguably for a reasonable claim. Undoubtedly for certainty. Admittedly for a concession. Surprisingly for the unexpected. Crucially for importance."
+   ],
+   "th": [
+    "stance adverb ต้นประโยค arguably = อ้างได้อย่างมีเหตุผล / undoubtedly = แน่นอน / admittedly = ยอมรับ / surprisingly = ไม่คาดคิด / crucially = สำคัญมาก"
+   ],
+   "head": "Stance adverbs",
+   "rows": [
+    [
+     "reasonable",
+     "Arguably, … · Presumably, …"
+    ],
+    [
+     "certain",
+     "Undoubtedly, … · Clearly, …"
+    ],
+    [
+     "concede",
+     "Admittedly, … · Granted, …"
+    ],
+    [
+     "surprise",
+     "Surprisingly, … · Remarkably, …"
+    ],
+    [
+     "importance",
+     "Crucially, … · Significantly, …"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Evaluative adjectives judge evidence and arguments. A compelling argument. A robust study. A questionable assumption. A flawed method. A persuasive case."
+   ],
+   "th": [
+    "คุณศัพท์ประเมินค่าตัดสินหลักฐานและข้อโต้แย้ง a compelling argument / a robust study / a questionable assumption / a flawed method / a persuasive case"
+   ],
+   "head": "Evaluative adjectives",
+   "rows": [
+    [
+     "strong",
+     "compelling · robust · persuasive · convincing"
+    ],
+    [
+     "weak",
+     "questionable · flawed · unconvincing · limited"
+    ],
+    [
+     "new",
+     "innovative · groundbreaking · novel"
+    ],
+    [
+     "balanced",
+     "nuanced · balanced · measured"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "It-clauses distance the writer slightly while still evaluating. It is striking that. It is worth noting that. It is questionable whether. It is hardly surprising that."
+   ],
+   "th": [
+    "it-clauses ทำให้ผู้เขียนห่างออกมานิด แต่ยังประเมินค่าอยู่ It is striking that / It is worth noting that / It is questionable whether / It is hardly surprising that"
+   ],
+   "head": "Evaluative it-clauses",
+   "rows": [
+    [
+     "notice",
+     "It is worth noting that the sample was small."
+    ],
+    [
+     "surprise",
+     "It is striking that no one objected."
+    ],
+    [
+     "doubt",
+     "It is questionable whether the policy will last."
+    ],
+    [
+     "expected",
+     "It is hardly surprising that prices rose."
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five sentences that show stance. Listen for the word doing the work."
+   ],
+   "th": [
+    "ห้าประโยคที่แสดงจุดยืน ฟังคำที่ทำหน้าที่นั้น"
+   ],
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "**Arguably**, online learning works best for adult students.",
+     "อ้างได้อย่างมีเหตุผล"
+    ],
+    [
+     "The study presents a **compelling** case for later school start times.",
+     "หนักแน่น"
+    ],
+    [
+     "**It is worth noting that** the survey relied on self-reports.",
+     "ควรสังเกต"
+    ],
+    [
+     "**Admittedly**, the sample was small, but the results were consistent.",
+     "ยอมรับ"
+    ],
+    [
+     "**It is questionable whether** the scheme will survive budget cuts.",
+     "น่าสงสัย"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The writer accepts a weakness before moving on, which is a concession. Admittedly fits. Undoubtedly is certainty, surprisingly is the unexpected, and crucially is importance.",
+    "The answer is admittedly."
+   ],
+   "th": [
+    "ผู้เขียนยอมรับจุดอ่อนก่อนไปต่อ นั่นคือการยอมรับ admittedly ตรงที่สุด",
+    "คำตอบคือ admittedly"
+   ],
+   "head": "Choose the stance adverb",
+   "q": "___, the study involved only 40 participants; however, its findings match larger surveys.",
+   "o": [
+    "Undoubtedly",
+    "Admittedly",
+    "Surprisingly",
+    "Crucially"
+   ],
+   "a": 1,
+   "why": "ยอมรับจุดอ่อน → Admittedly"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Arguably, undoubtedly, admittedly, surprisingly, crucially. Compelling, robust, questionable, flawed. It is worth noting that, it is questionable whether.",
+    "These let you sound evaluative and academic, without a single I think."
+   ],
+   "th": [
+    "arguably, undoubtedly, admittedly, surprisingly, crucially / compelling, robust, questionable, flawed / it is worth noting that, it is questionable whether",
+    "คำเหล่านี้ทำให้เราประเมินค่าและฟังวิชาการ โดยไม่ต้องใช้ I think เลย"
+   ],
+   "text": "adverb: **Arguably · Undoubtedly · Admittedly · Surprisingly · Crucially** · คุณศัพท์: **compelling · robust · persuasive / questionable · flawed · limited** · it-clause: **It is worth noting that… · It is striking that… · It is questionable whether… · It is hardly surprising that…**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'___, this is the most important finding.' (a reasonable but debatable claim)",
+   "o": [
+    "Surprisingly",
+    "Admittedly",
+    "Hardly",
+    "Arguably"
+   ],
+   "a": 3,
+   "why": "arguably"
+  },
+  {
+   "q": "Which adjective means 'strong and convincing'?",
+   "o": [
+    "compelling",
+    "flawed",
+    "questionable",
+    "limited"
+   ],
+   "a": 0,
+   "why": "compelling"
+  },
+  {
+   "q": "'It is worth noting that…' is used to:",
+   "o": [
+    "end the essay",
+    "point out something important",
+    "ask a question",
+    "apologise"
+   ],
+   "a": 1,
+   "why": "ชี้ให้สังเกต"
+  },
+  {
+   "q": "A 'flawed' method is:",
+   "o": [
+    "new",
+    "excellent",
+    "weak or faulty",
+    "expensive"
+   ],
+   "a": 2,
+   "why": "มีข้อบกพร่อง"
+  },
+  {
+   "q": "'It is questionable whether…' expresses:",
+   "o": [
+    "agreement",
+    "certainty",
+    "surprise",
+    "doubt"
+   ],
+   "a": 3,
+   "why": "ความสงสัย"
+  },
+  {
+   "q": "'Surprisingly, …' shows that the writer:",
+   "o": [
+    "didn't expect it",
+    "agrees completely",
+    "doubts the source",
+    "is unsure of the facts"
+   ],
+   "a": 0,
+   "why": "ไม่คาดคิด"
+  },
+  {
+   "q": "Which is a concession?",
+   "o": [
+    "Clearly, …",
+    "Admittedly, …",
+    "Crucially, …",
+    "Undoubtedly, …"
+   ],
+   "a": 1,
+   "why": "ยอมรับ"
+  },
+  {
+   "q": "A 'robust' study is:",
+   "o": [
+    "short",
+    "small and weak",
+    "strong and reliable",
+    "very old"
+   ],
+   "a": 2,
+   "why": "แข็งแรง น่าเชื่อถือ"
+  },
+  {
+   "q": "'It is hardly surprising that prices rose' means:",
+   "o": [
+    "nobody knows",
+    "it was shocking",
+    "prices fell",
+    "it was expected"
+   ],
+   "a": 3,
+   "why": "คาดไว้อยู่แล้ว"
+  },
+  {
+   "q": "Why use stance words instead of 'I think'?",
+   "o": [
+    "They sound more academic",
+    "'I think' is grammatically wrong",
+    "They're shorter",
+    "Examiners ban 'I'"
+   ],
+   "a": 0,
+   "why": "ฟังวิชาการกว่า"
+  },
+  {
+   "q": "'Crucially, …' signals:",
+   "o": [
+    "a minor detail",
+    "an especially important point",
+    "a joke",
+    "an example"
+   ],
+   "a": 1,
+   "why": "สำคัญมาก"
+  },
+  {
+   "q": "Which is NOT evaluative?",
+   "o": [
+    "a flawed study",
+    "a compelling study",
+    "the study, published in 2024",
+    "a robust study"
+   ],
+   "a": 2,
+   "why": "แค่ข้อมูล ไม่ประเมินค่า"
+  }
+ ]
+}

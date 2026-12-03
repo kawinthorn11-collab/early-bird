@@ -1,0 +1,374 @@
+{
+ "id": "C15",
+ "week": 29,
+ "level": "C1",
+ "track": "slang",
+ "title_th": "Phrasal verb หลายความหมาย: pick up, put off, come up, turn out, take off",
+ "title_en": "Phrasal verbs with several meanings: pick up, put off, come up, turn out, take off",
+ "goal_th": "เข้าใจ phrasal verb ที่ใช้บ่อยซึ่งมีหลายความหมาย (pick up = รับ / เรียนรู้เอง / ดีขึ้น · put off = เลื่อน / ทำให้ไม่อยาก · come up = ถูกพูดถึง / เกิดขึ้นกะทันหัน · turn out = กลายเป็นว่า / มาร่วม · take off = ขึ้นบิน / ดังขึ้นมาก / ถอด) เดาความหมายจากบริบท และใช้แต่ละความหมายในบทสนทนาอเมริกันได้อย่างเป็นธรรมชาติ",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Can you pick me up? I picked up some Spanish. Sales picked up. Three pick ups, three totally different meanings. And Americans use all three every day.",
+    "Today: five phrasal verbs with several jobs each, and how context tells you which one."
+   ],
+   "th": [
+    "Can you pick me up? / I picked up some Spanish. / Sales picked up. pick up สามครั้ง ความหมายต่างกันหมด และคนอเมริกันใช้ทั้งสามแบบทุกวัน",
+    "วันนี้ phrasal verb ห้าตัวที่มีหลายหน้าที่ และวิธีดูบริบทว่าเป็นความหมายไหน"
+   ],
+   "big": "Pick up × 3",
+   "sub": "One verb, many jobs"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Pick up. Collect someone. Learn something without studying. Or get better, like business or the weather."
+   ],
+   "th": [
+    "pick up: ไปรับใคร / เรียนรู้เองแบบไม่ได้ตั้งใจเรียน / หรือดีขึ้น เช่น ธุรกิจหรืออากาศ"
+   ],
+   "head": "pick up",
+   "rows": [
+    [
+     "collect",
+     "I'll pick you up at seven."
+    ],
+    [
+     "learn casually",
+     "She picked up Thai from her coworkers."
+    ],
+    [
+     "improve",
+     "Business usually picks up in December."
+    ],
+    [
+     "answer the phone",
+     "He didn't pick up, so I left a message."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Put off. Delay something. Or make you not want something. The smell put me off the food.",
+    "Come up. Be mentioned. Or happen suddenly: something came up, so I can't make it."
+   ],
+   "th": [
+    "put off: เลื่อนออกไป / ทำให้ไม่อยาก the smell put me off the food",
+    "come up: ถูกพูดถึง / เกิดขึ้นกะทันหัน something came up, so I can't make it"
+   ],
+   "head": "put off · come up",
+   "rows": [
+    [
+     "put off = delay",
+     "They put off the meeting until Friday."
+    ],
+    [
+     "put off = make you dislike",
+     "The long queue put me off."
+    ],
+    [
+     "come up = be mentioned",
+     "Your name came up in the meeting."
+    ],
+    [
+     "come up = happen suddenly",
+     "Sorry, something came up. Rain check?"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Turn out. Prove to be, often a surprise: it turned out he was the boss. Or come to an event: hundreds turned out.",
+    "Take off. A plane leaving. Something becoming popular fast. Or removing clothes."
+   ],
+   "th": [
+    "turn out: กลายเป็นว่า (มักน่าประหลาดใจ) it turned out he was the boss / หรือมาร่วมงาน hundreds turned out",
+    "take off: เครื่องบินขึ้น / บางอย่างดังขึ้นอย่างรวดเร็ว / หรือถอดเสื้อผ้า"
+   ],
+   "head": "turn out · take off",
+   "rows": [
+    [
+     "turn out = prove to be",
+     "The test turned out to be easy."
+    ],
+    [
+     "turn out = attend",
+     "Thousands turned out for the concert."
+    ],
+    [
+     "take off = plane",
+     "Our flight took off an hour late."
+    ],
+    [
+     "take off = become popular",
+     "Her channel really took off last year."
+    ],
+    [
+     "take off = remove",
+     "Take off your shoes, please."
+    ]
+   ]
+  },
+  {
+   "k": "dialogue",
+   "say": [
+    "Two friends catching up. Count how many meanings you hear, and notice how context makes each one clear."
+   ],
+   "th": [
+    "เพื่อนสองคนคุยอัปเดตชีวิต นับว่าได้ยินกี่ความหมาย และสังเกตว่าบริบททำให้แต่ละความหมายชัดอย่างไร"
+   ],
+   "head": "Catching up",
+   "cast": [
+    {
+     "name": "Jay",
+     "v": "chris"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Dude, I thought you were coming to the game Saturday.",
+     "เฮ้ย นึกว่าแกจะมาดูเกมวันเสาร์"
+    ],
+    [
+     1,
+     "Sorry, something came up. My cousin flew in, and I had to pick him up at the airport.",
+     "โทษที มีธุระด่วน ญาติบินมา เลยต้องไปรับที่สนามบิน"
+    ],
+    [
+     0,
+     "No worries. How's your little coffee stand doing?",
+     "ไม่เป็นไร ร้านกาแฟเล็ก ๆ ของแกเป็นไงบ้าง"
+    ],
+    [
+     1,
+     "Slow at first, but it's really picking up. My iced latte video kind of took off online.",
+     "ตอนแรกเงียบ แต่ตอนนี้ดีขึ้นมาก คลิปลาเต้เย็นของฉันดันดังในเน็ต"
+    ],
+    [
+     0,
+     "No way! And you were going to put off opening until next year.",
+     "จริงดิ แล้วแกเคยจะเลื่อนเปิดร้านไปปีหน้าด้วยนะ"
+    ],
+    [
+     1,
+     "I know. It turned out to be the best decision I never made.",
+     "ใช่ กลายเป็นการตัดสินใจที่ดีที่สุดที่ฉันไม่ได้ตัดสินใจเลย"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Three slips. The wrong pronoun position, a formal context, and mixing up put off with put out."
+   ],
+   "th": [
+    "สามจุดพลาด ตำแหน่งสรรพนามผิด ใช้ในบริบททางการ และสับสน put off กับ put out"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "Can you pick up me at six?",
+     "Can you **pick me up** at six?",
+     "สรรพนาม (me, it, him) ต้องอยู่ตรงกลาง"
+    ],
+    [
+     "Dear Professor, can we put off the meeting?",
+     "Dear Professor, **could we postpone** the meeting?",
+     "อีเมลทางการใช้คำทางการแทน phrasal verb"
+    ],
+    [
+     "The bad reviews put me out the movie.",
+     "The bad reviews **put me off** the movie.",
+     "put off = ทำให้ไม่อยาก · put out = ดับไฟ / ทำให้ลำบาก"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Context: the new app went from nothing to millions of users. That's not a plane and not clothes.",
+    "Took off means became popular very quickly."
+   ],
+   "th": [
+    "บริบท: แอปใหม่จากไม่มีใครใช้ไปถึงผู้ใช้หลายล้าน ไม่ใช่เครื่องบินและไม่ใช่เสื้อผ้า",
+    "took off แปลว่า ดังขึ้นอย่างรวดเร็ว"
+   ],
+   "head": "What does it mean here?",
+   "q": "'Nobody used the app at first, but after one viral video it really took off.' Took off means:",
+   "o": [
+    "left the ground",
+    "became popular very fast",
+    "was removed from the store",
+    "was delayed"
+   ],
+   "a": 1,
+   "why": "บริบท (nobody used → viral video) = ดังขึ้นอย่างรวดเร็ว"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "When a phrasal verb has many meanings, the sentence around it decides. Look at who and what.",
+    "Use them with friends. In formal emails, swap in the one-word version."
+   ],
+   "th": [
+    "phrasal verb ที่มีหลายความหมาย ประโยครอบข้างเป็นตัวตัดสิน ดูว่าใคร และอะไร",
+    "ใช้กับเพื่อน แต่อีเมลทางการให้ใช้คำเดี่ยวแทน"
+   ],
+   "text": "**pick up**: รับ / เรียนรู้เอง / ดีขึ้น / รับสาย · **put off**: เลื่อน / ทำให้ไม่อยาก · **come up**: ถูกพูดถึง / มีธุระด่วน · **turn out**: กลายเป็นว่า / มาร่วม · **take off**: ขึ้นบิน / ดังเร็ว / ถอด · สรรพนามอยู่ตรงกลาง: pick **me** up · ทางการ: postpone, attend, improve"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'She picked up Korean from watching dramas.' Picked up means:",
+   "o": [
+    "collected her from a place",
+    "got much better at dramas",
+    "answered a call from a friend",
+    "learned without formal study"
+   ],
+   "a": 3,
+   "why": "pick up a language = เรียนรู้เองแบบไม่ได้ตั้งใจเรียน"
+  },
+  {
+   "q": "'Sorry, I can't come tonight. Something came up.' Came up means:",
+   "o": [
+    "happened unexpectedly",
+    "was mentioned",
+    "went upstairs",
+    "became popular"
+   ],
+   "a": 0,
+   "why": "something came up = มีเรื่องด่วนเกิดขึ้น"
+  },
+  {
+   "q": "'The smell of the fish put me off.' Put off means:",
+   "o": [
+    "delayed me",
+    "made me not want it",
+    "made me hungry",
+    "turned off the light"
+   ],
+   "a": 1,
+   "why": "put someone off = ทำให้ไม่อยาก"
+  },
+  {
+   "q": "'It turned out that the quiet student was a chess champion.' Turned out means:",
+   "o": [
+    "it was turned off at the end",
+    "it was turned around the room",
+    "it was discovered, surprisingly",
+    "it was cancelled before the game"
+   ],
+   "a": 2,
+   "why": "it turned out that = กลายเป็นว่า (มักน่าประหลาดใจ)"
+  },
+  {
+   "q": "Choose the correct word order.",
+   "o": [
+    "Can you pick up me?",
+    "Can you up pick me?",
+    "Can you me pick up?",
+    "Can you pick me up?"
+   ],
+   "a": 3,
+   "why": "สรรพนามอยู่ระหว่างกริยากับคำบุพบท: pick me up"
+  },
+  {
+   "q": "'Thousands turned out for the protest.' Turned out means:",
+   "o": [
+    "came to the event",
+    "left the event",
+    "turned around",
+    "were surprised"
+   ],
+   "a": 0,
+   "why": "turn out = มาร่วม (event)"
+  },
+  {
+   "q": "'The weather should pick up by the weekend.' Pick up means:",
+   "o": [
+    "get worse",
+    "get better",
+    "be collected",
+    "be answered"
+   ],
+   "a": 1,
+   "why": "pick up (weather, business) = ดีขึ้น"
+  },
+  {
+   "q": "In a formal email, which is best instead of 'put off the meeting'?",
+   "o": [
+    "take off the meeting",
+    "pick up the meeting",
+    "postpone the meeting",
+    "turn out the meeting"
+   ],
+   "a": 2,
+   "why": "ทางการ: postpone = เลื่อน"
+  },
+  {
+   "q": "'Your name came up when we were planning the trip.' Came up means:",
+   "o": [
+    "arrived",
+    "was written down",
+    "was forgotten",
+    "was mentioned"
+   ],
+   "a": 3,
+   "why": "come up (in a conversation) = ถูกพูดถึง"
+  },
+  {
+   "q": "'Our plane took off on time.' Took off means:",
+   "o": [
+    "left the ground",
+    "became popular",
+    "was cancelled",
+    "was removed"
+   ],
+   "a": 0,
+   "why": "plane takes off = เครื่องขึ้น"
+  },
+  {
+   "q": "'I called three times, but she didn't pick up.' Pick up means:",
+   "o": [
+    "collect someone from a place",
+    "answer the phone",
+    "learn something by accident",
+    "improve after a slow start"
+   ],
+   "a": 1,
+   "why": "pick up (phone) = รับสาย"
+  },
+  {
+   "q": "Which sentence uses 'put off' to mean 'delay'?",
+   "o": [
+    "The noise from the kitchen put me off my food.",
+    "His rude comment at dinner put me off him.",
+    "We put off the trip because of the storm.",
+    "The smell of the old fish put everyone off."
+   ],
+   "a": 2,
+   "why": "put off + กิจกรรม = เลื่อน · put + คน + off = ทำให้ไม่อยาก"
+  }
+ ],
+ "notes": [
+  {
+   "h": "หลายความหมาย",
+   "items": [
+    "pick up: รับ / เรียนรู้เอง / ดีขึ้น / รับสาย",
+    "put off: เลื่อน / ทำให้ไม่อยาก",
+    "come up: ถูกพูดถึง / มีธุระด่วน",
+    "turn out: กลายเป็นว่า / มาร่วม",
+    "take off: ขึ้นบิน / ดังเร็ว / ถอด"
+   ]
+  }
+ ]
+}

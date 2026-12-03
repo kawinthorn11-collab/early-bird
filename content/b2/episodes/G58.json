@@ -1,0 +1,308 @@
+{
+ "id": "G58",
+ "week": 49,
+ "level": "C1",
+ "track": "grammar",
+ "title_th": "ทบทวน modality และ conditionals ระดับ C1",
+ "title_en": "Modality and conditionals review at C1",
+ "goal_th": "ทบทวนและรวม modality กับ conditionals ทั้งหมด: deduction ในอดีต (must have, can't have, may have) ความจำเป็น (needn't have / didn't need to) สำนวน (be bound to, had better, would rather) conditionals ทุกแบบ รวม mixed (If I had studied, I'd be…) inversion (Had I known, Should you, Were it not for) และเงื่อนไขไม่ใช้ if (unless, provided that, otherwise, but for)",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Had I known, you'd better, she must have, if I'd studied I'd be. Twenty weeks of modal and conditional structures. Today we put them side by side, so you can choose the right one in a second.",
+    "A review built around meaning: certainty, obligation, regret and imagination."
+   ],
+   "th": [
+    "Had I known / you'd better / she must have / if I'd studied I'd be ยี่สิบสัปดาห์ของ modal และ conditional วันนี้วางเรียงกัน เพื่อให้เลือกตัวที่ถูกได้ในหนึ่งวินาที",
+    "การทบทวนที่สร้างจากความหมาย ความแน่นอน หน้าที่ ความเสียดาย และจินตนาการ"
+   ],
+   "big": "Must have. Had I known.",
+   "sub": "The whole toolkit, side by side"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Certainty about the past. Must have: almost sure, yes. May or might have: possibly. Can't have: almost sure, no."
+   ],
+   "th": [
+    "ความแน่นอนเกี่ยวกับอดีต must have = เกือบแน่ใจว่าใช่ / may หรือ might have = อาจจะ / can't have = เกือบแน่ใจว่าไม่"
+   ],
+   "head": "Past deduction",
+   "rows": [
+    [
+     "almost sure: yes",
+     "She must have left early."
+    ],
+    [
+     "possible",
+     "He may / might / could have missed the bus."
+    ],
+    [
+     "almost sure: no",
+     "They can't have finished already."
+    ],
+    [
+     "unnecessary (done)",
+     "You needn't have brought food."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Conditionals by time. Real future. Unreal present. Unreal past. And mixed: an unreal past with a present result."
+   ],
+   "th": [
+    "conditionals ตามเวลา อนาคตที่เป็นจริง ปัจจุบันที่ไม่จริง อดีตที่ไม่จริง และแบบผสม อดีตที่ไม่จริงที่ส่งผลถึงปัจจุบัน"
+   ],
+   "head": "Conditionals map",
+   "rows": [
+    [
+     "real future",
+     "If it rains, we'll stay in."
+    ],
+    [
+     "unreal present",
+     "If I had more time, I'd travel."
+    ],
+    [
+     "unreal past",
+     "If I'd known, I would have helped."
+    ],
+    [
+     "mixed",
+     "If I'd studied harder, I'd be at a better university now."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Formal and alternative forms. Inversion: had I known, should you need, were it not for. Without if: unless, provided that, otherwise, but for."
+   ],
+   "th": [
+    "รูปทางการและทางเลือก inversion: had I known, should you need, were it not for / ไม่ใช้ if: unless, provided that, otherwise, but for"
+   ],
+   "head": "Inversion and if-alternatives",
+   "rows": [
+    [
+     "inversion",
+     "Had I known… · Should you need… · Were it not for…"
+    ],
+    [
+     "unless",
+     "Unless you hurry, you'll miss it."
+    ],
+    [
+     "provided that",
+     "You can join, provided that you register."
+    ],
+    [
+     "otherwise / but for",
+     "Leave now; otherwise, you'll be late. · But for her help, I'd have failed."
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five sentences mixing everything. Name the meaning of each."
+   ],
+   "th": [
+    "ห้าประโยคผสมทุกอย่าง บอกความหมายของแต่ละประโยค"
+   ],
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "The lights are off. They **must have** gone to bed.",
+     "เกือบแน่ใจว่าใช่"
+    ],
+    [
+     "**Had we left** on time, we **wouldn't have** missed the start.",
+     "inversion อดีต"
+    ],
+    [
+     "**If I'd taken** that job, I'**d be living** in Singapore now.",
+     "mixed"
+    ],
+    [
+     "You'**d better** back up your work, **or** you'll lose it.",
+     "เตือน"
+    ],
+    [
+     "**Should you have** any questions, please email me.",
+     "inversion อนาคต"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The result is in the present (now), but the condition is in the past (last year). That's a mixed conditional: would be.",
+    "The answer is would be."
+   ],
+   "th": [
+    "ผลอยู่ในปัจจุบัน (now) แต่เงื่อนไขอยู่ในอดีต (last year) นั่นคือ mixed conditional: would be",
+    "คำตอบคือ would be"
+   ],
+   "head": "Mixed conditional",
+   "q": "If I had accepted the offer last year, I ___ in Tokyo now.",
+   "o": [
+    "would live",
+    "would be living",
+    "would have lived",
+    "will live"
+   ],
+   "a": 1,
+   "why": "mixed: อดีต → ปัจจุบัน (now) → would be living"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Must have, might have, can't have for the past. Real, unreal present, unreal past, mixed. Had I, should you, were it not for. Unless, provided that, otherwise, but for.",
+    "Match the form to the meaning and the time, and you can't go wrong."
+   ],
+   "th": [
+    "must have, might have, can't have สำหรับอดีต จริง ไม่จริงปัจจุบัน ไม่จริงอดีต ผสม Had I, should you, were it not for / unless, provided that, otherwise, but for",
+    "จับคู่รูปกับความหมายและเวลา แล้วจะไม่ผิด"
+   ],
+   "text": "อดีต: **must have** (ใช่) · **might have** (อาจ) · **can't have** (ไม่) · **needn't have** (ทำแล้วไม่จำเป็น) · conditionals: **If + present → will** · **If + V2 → would** · **If + had V3 → would have** · **mixed: If + had V3 → would (now)** · inversion: **Had I… · Should you… · Were it not for…** · **unless · provided that · otherwise · but for**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "The window is broken. Someone ___ it.",
+   "o": [
+    "needn't have broken",
+    "must break",
+    "can't have broken",
+    "must have broken"
+   ],
+   "a": 3,
+   "why": "เกือบแน่ใจว่าใช่"
+  },
+  {
+   "q": "She ___ the message; she never replied. (possible)",
+   "o": [
+    "may not have seen",
+    "must see",
+    "can't see",
+    "needn't see"
+   ],
+   "a": 0,
+   "why": "อาจไม่ได้เห็น"
+  },
+  {
+   "q": "If I ___ more time, I'd learn Japanese.",
+   "o": [
+    "have",
+    "had",
+    "had had",
+    "will have"
+   ],
+   "a": 1,
+   "why": "unreal present"
+  },
+  {
+   "q": "If I had known, I ___ you.",
+   "o": [
+    "would help",
+    "will help",
+    "would have helped",
+    "helped"
+   ],
+   "a": 2,
+   "why": "unreal past"
+  },
+  {
+   "q": "___ I known about the strike, I'd have taken a taxi.",
+   "o": [
+    "Were",
+    "If",
+    "Should",
+    "Had"
+   ],
+   "a": 3,
+   "why": "inversion"
+  },
+  {
+   "q": "___ you need help, call me.",
+   "o": [
+    "Should",
+    "Had",
+    "Were",
+    "Unless"
+   ],
+   "a": 0,
+   "why": "Should = If"
+  },
+  {
+   "q": "You won't pass ___ you study.",
+   "o": [
+    "provided",
+    "unless",
+    "otherwise",
+    "but for"
+   ],
+   "a": 1,
+   "why": "unless"
+  },
+  {
+   "q": "___ the rain, we would have won.",
+   "o": [
+    "Provided",
+    "Unless",
+    "But for",
+    "Otherwise"
+   ],
+   "a": 2,
+   "why": "but for + คำนาม"
+  },
+  {
+   "q": "If she'd taken the job, she ___ rich now.",
+   "o": [
+    "is",
+    "would have been",
+    "will be",
+    "would be"
+   ],
+   "a": 3,
+   "why": "mixed"
+  },
+  {
+   "q": "They ___ have arrived yet; the train is delayed.",
+   "o": [
+    "can't",
+    "must",
+    "should",
+    "had better"
+   ],
+   "a": 0,
+   "why": "can't have"
+  },
+  {
+   "q": "You ___ have cooked. We already ate. (you did cook)",
+   "o": [
+    "mustn't",
+    "needn't",
+    "can't",
+    "won't"
+   ],
+   "a": 1,
+   "why": "needn't have"
+  },
+  {
+   "q": "Leave now; ___, you'll miss the bus.",
+   "o": [
+    "provided",
+    "unless",
+    "otherwise",
+    "but for"
+   ],
+   "a": 2,
+   "why": "otherwise"
+  }
+ ]
+}

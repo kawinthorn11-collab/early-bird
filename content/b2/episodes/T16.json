@@ -1,0 +1,420 @@
+{
+ "id": "T16",
+ "week": 28,
+ "level": "C1",
+ "track": "talk",
+ "title_th": "นำสัมมนาและสรุปความเห็นของคนอื่น",
+ "title_en": "Leading a seminar and summarising others",
+ "goal_th": "เปิดการสัมมนาและตั้งคำถามนำ ชวนคนที่ยังไม่ได้พูดเข้าร่วมอย่างสุภาพ สรุปและเชื่อมความเห็นของเพื่อนสองคน (So, if I've understood correctly…, Building on what Mai said…) ดึงการสนทนากลับเข้าประเด็น จัดการคนที่พูดยาวเกินไปโดยไม่เสียมารยาท และปิดการสัมมนาด้วยข้อสรุปและคำถามที่ยังค้าง",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "The tutor says: Pete, can you lead today's discussion? Eight students look at you. Silence. Ten minutes from now, that silence won't scare you.",
+    "Today: open a seminar, bring people in, summarise them, and close with a clear takeaway."
+   ],
+   "th": [
+    "อาจารย์บอกว่า Pete ช่วยนำการอภิปรายวันนี้หน่อย นักศึกษาแปดคนหันมามอง เงียบกริบ อีกสิบนาที ความเงียบนั้นจะไม่ทำให้คุณกลัวอีก",
+    "วันนี้ เปิดสัมมนา ชวนคนพูด สรุปความเห็น และปิดด้วยข้อสรุปที่ชัด"
+   ],
+   "big": "Over to you",
+   "sub": "Run the room, not just your turn"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "A good opening does three things: sets the topic, gives a time frame, and asks an open question.",
+    "Avoid yes or no questions. They kill a discussion in one word."
+   ],
+   "th": [
+    "การเปิดที่ดีทำสามอย่าง: บอกหัวข้อ บอกเวลา และถามคำถามปลายเปิด",
+    "หลีกเลี่ยงคำถาม yes/no เพราะจะปิดการคุยในคำเดียว"
+   ],
+   "head": "Opening the seminar",
+   "rows": [
+    [
+     "topic",
+     "Today we're looking at whether cities should ban cars from the centre."
+    ],
+    [
+     "time",
+     "We've got about twenty minutes, so let's aim for three main points."
+    ],
+    [
+     "open question",
+     "What do you see as the strongest argument either way?"
+    ],
+    [
+     "first speaker",
+     "Mai, you mentioned this last week. Would you like to start us off?"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Some people talk a lot, some say nothing. Your job is balance. Invite quiet people by name, with an easy way in.",
+    "Interrupt long speakers kindly: thank them, sum up their point, and pass it on."
+   ],
+   "th": [
+    "บางคนพูดเยอะ บางคนไม่พูดเลย หน้าที่เราคือสร้างสมดุล ชวนคนเงียบโดยเรียกชื่อและให้ทางเข้าง่าย ๆ",
+    "ขัดคนพูดยาวอย่างสุภาพ ขอบคุณ สรุปประเด็นของเขา แล้วส่งต่อ"
+   ],
+   "head": "Quiet people, long talkers",
+   "a": {
+    "title": "Bring someone in",
+    "items": [
+     "**Ken, I'd be interested to hear** your view on this.",
+     "**Does anyone who hasn't spoken yet** want to come in?",
+     "**Ploy, you're nodding.** Do you agree?"
+    ]
+   },
+   "b": {
+    "title": "Hold someone back",
+    "items": [
+     "**Sorry to jump in, Tom. That's a great point about cost.**",
+     "**Let me just bring in** a few other voices.",
+     "**Can we park that for now** and come back to it?"
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Summarising is the leader's superpower. Repeat the idea in fewer words, then check.",
+    "Linking connects two people: building on what Mai said, or that's slightly different from Ken's view."
+   ],
+   "th": [
+    "การสรุปคือพลังพิเศษของคนนำ พูดซ้ำความคิดด้วยคำที่น้อยลง แล้วถามเช็ก",
+    "การเชื่อมโยงต่อความเห็นสองคน building on what Mai said หรือ that's slightly different from Ken's view"
+   ],
+   "head": "Summarise and link",
+   "rows": [
+    [
+     "summarise",
+     "So, if I've understood correctly, you're saying that…"
+    ],
+    [
+     "check",
+     "Is that a fair summary?"
+    ],
+    [
+     "link",
+     "Building on what Mai said, … / That ties in with Ken's point."
+    ],
+    [
+     "contrast",
+     "That's slightly different from Ploy's view, isn't it?"
+    ],
+    [
+     "refocus",
+     "Coming back to the main question, …"
+    ]
+   ]
+  },
+  {
+   "k": "dialogue",
+   "say": [
+    "Listen to Pete leading a short seminar. Notice how he opens, invites, summarises and refocuses."
+   ],
+   "th": [
+    "ฟัง Pete นำสัมมนาสั้น ๆ สังเกตวิธีเปิด ชวนพูด สรุป และดึงกลับเข้าประเด็น"
+   ],
+   "head": "A seminar in four minutes",
+   "cast": [
+    {
+     "name": "Pete",
+     "v": "liam"
+    },
+    {
+     "name": "Tom",
+     "v": "chris"
+    },
+    {
+     "name": "Ken",
+     "v": "eric"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Today we're looking at whether cities should ban cars from the centre. We've got twenty minutes. Tom, would you like to start us off?",
+     "วันนี้เราดูว่าเมืองควรห้ามรถเข้าใจกลางเมืองไหม เรามียี่สิบนาที Tom อยากเริ่มก่อนไหม"
+    ],
+    [
+     1,
+     "Sure. I think it's a great idea. The air is cleaner, the streets are safer, and also in my hometown there was this one time when the traffic was so bad that I missed a whole exam, and my friend, she...",
+     "ได้ ผมว่าเป็นไอเดียที่ดี อากาศสะอาดขึ้น ถนนปลอดภัยขึ้น แล้วที่บ้านเกิดผมมีครั้งหนึ่งรถติดหนักมากจนผมพลาดสอบทั้งวิชา แล้วเพื่อนผม เธอ..."
+    ],
+    [
+     0,
+     "Sorry to jump in, Tom. So, if I've understood correctly, you're saying the main benefits are health and safety. Is that fair?",
+     "ขอโทษที่ขัดนะ Tom ถ้าผมเข้าใจถูก คุณกำลังบอกว่าประโยชน์หลักคือสุขภาพและความปลอดภัย สรุปแบบนี้ถูกไหม"
+    ],
+    [
+     1,
+     "Yes, exactly.",
+     "ใช่ ตรงเป๊ะ"
+    ],
+    [
+     0,
+     "Great. Ken, I'd be interested to hear your view. You haven't come in yet.",
+     "ดีครับ Ken อยากฟังความเห็นของคุณบ้าง คุณยังไม่ได้พูดเลย"
+    ],
+    [
+     2,
+     "Well, I'm less sure. Small shops in the centre might lose customers who drive in.",
+     "อืม ผมไม่ค่อยแน่ใจ ร้านเล็ก ๆ ในเมืองอาจเสียลูกค้าที่ขับรถเข้ามา"
+    ],
+    [
+     0,
+     "That's slightly different from Tom's view. So we have health and safety on one side, and local business on the other. Coming back to the main question, is there a middle way?",
+     "นั่นต่างจากมุมของ Tom นิดหน่อย ตอนนี้เรามีสุขภาพและความปลอดภัยฝั่งหนึ่ง และธุรกิจท้องถิ่นอีกฝั่ง กลับมาที่คำถามหลัก มีทางสายกลางไหม"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Close with three things: what you agreed, what's still open, and one question to take away.",
+    "Finish on time. Ending two minutes early feels professional. Running over feels chaotic."
+   ],
+   "th": [
+    "ปิดด้วยสามอย่าง เราเห็นตรงกันเรื่องอะไร อะไรยังค้าง และคำถามหนึ่งข้อให้คิดต่อ",
+    "จบให้ตรงเวลา จบก่อนสองนาทีดูมืออาชีพ เกินเวลาดูวุ่นวาย"
+   ],
+   "head": "Closing",
+   "rows": [
+    [
+     "agreed",
+     "So, to sum up, most of us agree that…"
+    ],
+    [
+     "still open",
+     "Where we didn't quite agree was…"
+    ],
+    [
+     "take away",
+     "Something to think about for next week: …"
+    ],
+    [
+     "thanks",
+     "Thanks, everyone. Really useful discussion."
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Four slips leaders make. Asking yes or no questions, letting one person run the show, summarising with your own opinion, and no clear ending."
+   ],
+   "th": [
+    "สี่ข้อผิดพลาดที่คนนำมักทำ ถามคำถาม yes/no ปล่อยให้คนเดียวพูดทั้งรอบ สรุปปนความเห็นตัวเอง และไม่มีตอนจบที่ชัด"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "Do you agree with car bans?",
+     "**What do you see as** the main arguments for and against?",
+     "คำถามปลายเปิดชวนคุยต่อ yes/no ปิดบทสนทนา"
+    ],
+    [
+     "(Lets Tom speak for eight minutes)",
+     "**Sorry to jump in, Tom.** That's a great point. **Let me bring in** Ken.",
+     "ขัดอย่างสุภาพ: ขอบคุณ + สรุป + ส่งต่อ"
+    ],
+    [
+     "So Tom's point is wrong because…",
+     "**So, if I've understood correctly, Tom's saying…**",
+     "ตอนสรุป เป็นกลาง ไม่ใส่ความเห็นตัวเอง"
+    ],
+    [
+     "OK, time's up, bye.",
+     "**To sum up, … Where we didn't agree was… Thanks, everyone.**",
+     "ปิดด้วยข้อสรุปและสิ่งที่ยังค้าง"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "A summary should be neutral and short, and end with a check. Tom is wrong adds an opinion. Whatever is rude.",
+    "The best is: so, if I've understood correctly, you're saying cost is the main problem. Is that fair?"
+   ],
+   "th": [
+    "การสรุปต้องเป็นกลาง สั้น และจบด้วยการถามเช็ก Tom is wrong ใส่ความเห็น Whatever ไม่สุภาพ",
+    "ที่ดีที่สุดคือ so, if I've understood correctly, you're saying cost is the main problem. Is that fair?"
+   ],
+   "head": "Best leader move",
+   "q": "Ploy has just spoken for two minutes about cost. What should the seminar leader say next?",
+   "o": [
+    "Whatever, next person.",
+    "So, if I've understood correctly, you're saying cost is the main problem. Is that fair?",
+    "I think you're wrong about cost.",
+    "Can you repeat everything again?"
+   ],
+   "a": 1,
+   "why": "สรุปสั้น เป็นกลาง และถามเช็ก (Is that fair?) = ทักษะหลักของคนนำสัมมนา"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Open with a question, bring in the quiet, summarise the loud, link the two, and close on time.",
+    "You don't need the best opinion in the room. You need to make every opinion heard."
+   ],
+   "th": [
+    "เปิดด้วยคำถาม ชวนคนเงียบ สรุปคนพูดเยอะ เชื่อมทั้งสอง และปิดตรงเวลา",
+    "ไม่ต้องมีความเห็นที่ดีที่สุดในห้อง แค่ทำให้ทุกความเห็นได้ถูกฟัง"
+   ],
+   "text": "เปิด: หัวข้อ + เวลา + **คำถามปลายเปิด** · ชวน: **I'd be interested to hear your view** · ขัดสุภาพ: **Sorry to jump in… Let me bring in…** · สรุป: **So, if I've understood correctly… Is that fair?** · เชื่อม: **Building on what X said…** · ปิด: agreed / still open / take away"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which is the best opening question for a seminar?",
+   "o": [
+    "Do you all agree with the reading for today, yes or no?",
+    "Is everyone happy with this topic, or should we change it?",
+    "Did everyone manage to read all of the assigned chapter?",
+    "What do you see as the strongest argument either way?"
+   ],
+   "a": 3,
+   "why": "คำถามปลายเปิดเปิดการอภิปราย · yes/no ปิดการคุยในคำเดียว"
+  },
+  {
+   "q": "Ken hasn't spoken yet. The leader says:",
+   "o": [
+    "Ken, I'd be interested to hear your view on this.",
+    "Ken, why haven't you said anything at all today?",
+    "Ken, you need to say something now, it's your turn.",
+    "Ken, are you sure you understood the question we asked?"
+   ],
+   "a": 0,
+   "why": "ชวนด้วยการเรียกชื่อ + ภาษาสุภาพ ไม่กดดัน"
+  },
+  {
+   "q": "What does 'Can we park that for now?' mean?",
+   "o": [
+    "Let's stop the seminar now and finish a bit early.",
+    "Let's leave that topic and come back to it later.",
+    "Let's go outside and talk about this in the car park.",
+    "Let's vote on that idea right now and then move on."
+   ],
+   "a": 1,
+   "why": "park an idea = พักประเด็นไว้ก่อน แล้วค่อยกลับมา"
+  },
+  {
+   "q": "Which phrase links two speakers' ideas?",
+   "o": [
+    "Anyway, moving on to something else, …",
+    "Whatever you think, I suppose, …",
+    "Building on what Mai said, …",
+    "Let's stop talking about that one, …"
+   ],
+   "a": 2,
+   "why": "Building on what X said = ต่อยอดจากความเห็นของ X"
+  },
+  {
+   "q": "A good summary should be:",
+   "o": [
+    "long, detailed and covering every word the speaker said",
+    "full of the leader's own opinion about the speaker's idea",
+    "a quick joke so the room feels relaxed and friendly",
+    "neutral, short, and checked with the speaker"
+   ],
+   "a": 3,
+   "why": "สรุปสั้น เป็นกลาง และถามเช็ก (Is that a fair summary?)"
+  },
+  {
+   "q": "Tom has been talking for six minutes. Best move?",
+   "o": [
+    "Sorry to jump in, Tom. Great point about cost. Let me bring in a few other voices.",
+    "Let him keep going until he finishes, however long that takes.",
+    "Tom, please be quiet now, other people need to speak too.",
+    "Ask Tom to repeat his whole point from the very beginning."
+   ],
+   "a": 0,
+   "why": "ขอโทษที่ขัด + ชมประเด็น + ส่งต่อ = ขัดอย่างสุภาพ"
+  },
+  {
+   "q": "'Coming back to the main question, …' is used to:",
+   "o": [
+    "to close the seminar and thank everyone",
+    "bring the discussion back on topic",
+    "to introduce yourself to a new member",
+    "to ask the tutor how much time is left"
+   ],
+   "a": 1,
+   "why": "ดึงการสนทนากลับเข้าประเด็นหลัก"
+  },
+  {
+   "q": "Which is NOT part of a good closing?",
+   "o": [
+    "What we agreed on",
+    "What's still open",
+    "Starting a new topic",
+    "A question to take away"
+   ],
+   "a": 2,
+   "why": "ตอนปิดไม่เริ่มหัวข้อใหม่ · สรุปข้อตกลง สิ่งที่ค้าง และคำถามให้คิดต่อ"
+  },
+  {
+   "q": "'That's slightly different from Ploy's view, isn't it?' The leader is:",
+   "o": [
+    "agreeing completely with both of them",
+    "ending the seminar on a friendly note",
+    "asking the group for a five-minute break",
+    "contrasting two views"
+   ],
+   "a": 3,
+   "why": "ชี้ให้เห็นความต่างของสองความเห็น → กระตุ้นให้อภิปรายต่อ"
+  },
+  {
+   "q": "Which question invites quiet members without naming anyone?",
+   "o": [
+    "Does anyone who hasn't spoken yet want to come in?",
+    "Who hasn't done the reading for today, honestly?",
+    "Tom, would you like to add something again?",
+    "Can everyone just answer yes or no to this one?"
+   ],
+   "a": 0,
+   "why": "ชวนแบบกว้าง ๆ เปิดทางให้คนที่ยังไม่ได้พูด"
+  },
+  {
+   "q": "Why give a time frame at the start?",
+   "o": [
+    "To sound strict, so students take the seminar seriously",
+    "So people know how long to speak and how much to cover",
+    "Because the tutor usually wants to leave a bit early",
+    "So that the leader can finish before anyone else talks"
+   ],
+   "a": 1,
+   "why": "บอกเวลาและจำนวนประเด็นช่วยให้ทุกคนจัดการพูดได้พอดี"
+  },
+  {
+   "q": "'Ploy, you're nodding. Do you agree?' This is a way to:",
+   "o": [
+    "criticise Ploy for not speaking up earlier",
+    "end the discussion by asking for a final vote",
+    "bring in someone through their body language",
+    "summarise Ploy's earlier point for the group"
+   ],
+   "a": 2,
+   "why": "ใช้ภาษากายเป็นทางเข้า ชวนคนเงียบพูดอย่างเป็นธรรมชาติ"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ประโยคคนนำสัมมนา",
+   "items": [
+    "Today we're looking at… We've got about X minutes.",
+    "Would you like to start us off?",
+    "I'd be interested to hear your view.",
+    "Sorry to jump in… Let me bring in…",
+    "So, if I've understood correctly… Is that fair?",
+    "Building on what X said… / Coming back to the main question…",
+    "To sum up… Where we didn't agree was…"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,328 @@
+{
+ "id": "I29",
+ "week": 35,
+ "level": "C1",
+ "track": "ielts",
+ "title_th": "IELTS Writing: พัฒนาย่อหน้าและ Coherence & Cohesion แบนด์ 7+",
+ "title_en": "IELTS Writing: paragraph development and coherence",
+ "goal_th": "เขียนย่อหน้าที่ได้ Coherence & Cohesion แบนด์ 7+: หนึ่งย่อหน้าหนึ่งความคิดหลัก ประโยคหัวเรื่องที่ชัด พัฒนาด้วยเหตุผลและตัวอย่างตามลำดับ ใช้คำเชื่อมอย่างพอดี (ไม่ใช้ Firstly, Moreover, Furthermore ทุกประโยค) ใช้คำอ้างอิงแทนการซ้ำคำ และแบ่งย่อหน้าอย่างมีเหตุผล",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Firstly. Moreover. Furthermore. In addition. Additionally. Examiners have a name for this: mechanical linking. It caps your coherence score at six.",
+    "Today: paragraphs that flow because the ideas connect, not because every sentence starts with a linking word."
+   ],
+   "th": [
+    "Firstly / Moreover / Furthermore / In addition / Additionally ผู้ตรวจมีชื่อเรียกว่า mechanical linking และมันจำกัดคะแนน coherence ไว้ที่หก",
+    "วันนี้ ย่อหน้าที่ลื่นเพราะความคิดเชื่อมกัน ไม่ใช่เพราะทุกประโยคขึ้นต้นด้วยคำเชื่อม"
+   ],
+   "big": "Moreover… Furthermore…",
+   "sub": "Less linking, more logic"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "One paragraph, one central idea. The topic sentence states it. Every other sentence explains, supports or develops it."
+   ],
+   "th": [
+    "หนึ่งย่อหน้า หนึ่งความคิดหลัก ประโยคหัวเรื่องบอกความคิดนั้น ทุกประโยคที่เหลืออธิบาย สนับสนุน หรือพัฒนามัน"
+   ],
+   "head": "One paragraph, one idea",
+   "rows": [
+    [
+     "topic sentence",
+     "The main benefit of free public transport is cleaner air."
+    ],
+    [
+     "explain",
+     "If buses are free, fewer people drive into the city centre."
+    ],
+    [
+     "example",
+     "Tallinn, which made buses free, saw car use drop."
+    ],
+    [
+     "link",
+     "Cleaner air, in turn, reduces health costs for everyone."
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Band six uses a linker at the start of almost every sentence. Band seven plus uses fewer, and varies their position, and lets reference words do much of the work."
+   ],
+   "th": [
+    "แบนด์หกใช้คำเชื่อมต้นแทบทุกประโยค แบนด์เจ็ดขึ้นไปใช้น้อยลง วางหลายตำแหน่ง และให้คำอ้างอิงทำงานแทน"
+   ],
+   "head": "Mechanical vs natural",
+   "a": {
+    "title": "Band 6",
+    "items": [
+     "**Firstly**, buses are cheap. **Moreover**, they are green. **Furthermore**, they reduce traffic. **In addition**, they are safe."
+    ]
+   },
+   "b": {
+    "title": "Band 7+",
+    "items": [
+     "Buses are cheap, **and** this low cost brings more riders onto them.",
+     "**More riders** mean fewer cars, which, **in turn**, cuts traffic and pollution."
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Reference words avoid repetition: this, these, it, such, the former, the latter, the problem, this approach.",
+    "Repeating the same noun five times sounds weak. Replacing every noun with it sounds confusing. Mix them."
+   ],
+   "th": [
+    "คำอ้างอิงช่วยไม่ให้ซ้ำ this, these, it, such, the former, the latter, the problem, this approach",
+    "ซ้ำคำนามเดิมห้าครั้งฟังอ่อน ใช้ it แทนทุกคำฟังสับสน ผสมกัน"
+   ],
+   "head": "Reference instead of repetition",
+   "rows": [
+    [
+     "repeat (weak)",
+     "Online learning… Online learning… Online learning…"
+    ],
+    [
+     "vary",
+     "Online learning… This approach… Such courses… They…"
+    ],
+    [
+     "summary noun",
+     "…which raises a concern. This concern is…"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "A band seven paragraph. Notice there are only two linking words, yet it flows."
+   ],
+   "th": [
+    "ย่อหน้าแบนด์เจ็ด สังเกตว่ามีคำเชื่อมแค่สองคำ แต่ยังลื่น"
+   ],
+   "head": "Model paragraph",
+   "v": "george",
+   "items": [
+    [
+     "The strongest argument for online learning is flexibility.",
+     "topic sentence"
+    ],
+    [
+     "Students who work can watch lectures at night or at weekends.",
+     "explain"
+    ],
+    [
+     "**This** matters most for older learners with families, who might otherwise not study at all.",
+     "this = flexibility"
+    ],
+    [
+     "**For instance**, a nurse on night shifts can still complete a degree.",
+     "example"
+    ],
+    [
+     "**Such** access, **therefore**, widens who can benefit from higher education.",
+     "link back"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Three slips: two ideas in one paragraph, a linker that doesn't match the logic, and one-sentence paragraphs."
+   ],
+   "th": [
+    "สามจุดพลาด สองความคิดในย่อหน้าเดียว คำเชื่อมไม่ตรงตรรกะ และย่อหน้าประโยคเดียว"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "(Cost and the environment mixed in one paragraph)",
+     "**One paragraph = one central idea**",
+     "แยกย่อหน้าตามความคิดหลัก"
+    ],
+    [
+     "Buses are cheap. However, they are popular.",
+     "Buses are cheap. **As a result**, they are popular.",
+     "however = ขัดแย้ง ไม่ตรงกับเหตุผล"
+    ],
+    [
+     "(A paragraph with only one sentence)",
+     "Develop it: **explain + example + link**",
+     "ย่อหน้าต้องพัฒนาความคิด"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The best version links through meaning and reference words, with one linker where the logic needs it. The others pile up linkers, mismatch the logic, or repeat the noun.",
+    "The answer is the version that says: this low cost attracts more riders, which, in turn, reduces traffic."
+   ],
+   "th": [
+    "เวอร์ชันที่ดีที่สุดเชื่อมด้วยความหมายและคำอ้างอิง มีคำเชื่อมแค่ตรงที่ตรรกะต้องการ",
+    "คำตอบคือเวอร์ชัน this low cost attracts more riders, which, in turn, reduces traffic"
+   ],
+   "head": "Which is most coherent?",
+   "q": "Which version would score highest for Coherence and Cohesion?",
+   "o": [
+    "Firstly, buses are cheap. Moreover, buses are popular. Furthermore, buses reduce traffic.",
+    "Buses are cheap. However, buses are popular. Nevertheless, buses reduce traffic.",
+    "Buses are cheap, and this low cost attracts more riders, which, in turn, reduces traffic.",
+    "Buses are cheap. Buses are popular. Buses reduce traffic. Buses are good."
+   ],
+   "a": 2,
+   "why": "เชื่อมด้วยความหมาย (this low cost, which, in turn) ไม่ใช้คำเชื่อมซ้อน ไม่ซ้ำคำนาม และตรรกะตรง"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "One idea per paragraph. Topic sentence, explain, example, link. Fewer linkers, used where the logic needs them. Reference words instead of repetition.",
+    "If you deleted every linking word, would it still make sense? It should."
+   ],
+   "th": [
+    "หนึ่งความคิดต่อย่อหน้า ประโยคหัวเรื่อง อธิบาย ตัวอย่าง โยงกลับ คำเชื่อมน้อยลง ใช้ตรงที่ตรรกะต้องการ คำอ้างอิงแทนการซ้ำ",
+    "ถ้าลบคำเชื่อมทุกคำออก ยังอ่านรู้เรื่องไหม ควรรู้เรื่อง"
+   ],
+   "text": "**1 ย่อหน้า = 1 ความคิดหลัก** · topic sentence → explain → example → link · คำเชื่อม**น้อยแต่ตรงตรรกะ** (ไม่ใช่ Firstly/Moreover/Furthermore ทุกประโยค) · คำอ้างอิง: **this approach · such courses · the former** · ลบคำเชื่อมแล้วยังต้องอ่านรู้เรื่อง"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What is 'mechanical linking'?",
+   "o": [
+    "using linkers naturally and only where needed",
+    "using only reference words",
+    "using no linking words at all",
+    "starting almost every sentence with a linking word"
+   ],
+   "a": 3,
+   "why": "ใช้คำเชื่อมต้นทุกประโยค = mechanical"
+  },
+  {
+   "q": "How many central ideas should one body paragraph have?",
+   "o": [
+    "one",
+    "three or four",
+    "as many as possible",
+    "none, just examples"
+   ],
+   "a": 0,
+   "why": "หนึ่งย่อหน้าหนึ่งความคิดหลัก"
+  },
+  {
+   "q": "'Buses are cheap. ___, they are popular.' (cause → result)",
+   "o": [
+    "However",
+    "As a result",
+    "Nevertheless",
+    "On the other hand"
+   ],
+   "a": 1,
+   "why": "เหตุ → ผล = As a result"
+  },
+  {
+   "q": "Which avoids repeating 'online learning'?",
+   "o": [
+    "Online learning… online learning…",
+    "Online learning… it… it… it… it…",
+    "Online learning… this approach…",
+    "Online learning… learning online…"
+   ],
+   "a": 2,
+   "why": "this approach = คำอ้างอิง"
+  },
+  {
+   "q": "The first sentence of a body paragraph is usually the:",
+   "o": [
+    "example",
+    "question from the task",
+    "conclusion of the essay",
+    "topic sentence"
+   ],
+   "a": 3,
+   "why": "topic sentence"
+  },
+  {
+   "q": "Which linker is WRONG? 'The plan is expensive. ___, it will save money later.'",
+   "o": [
+    "Therefore",
+    "Even so",
+    "However",
+    "Nevertheless"
+   ],
+   "a": 0,
+   "why": "ขัดแย้ง ไม่ใช่เหตุผล → therefore ผิด"
+  },
+  {
+   "q": "What's wrong with a one-sentence body paragraph?",
+   "o": [
+    "It's too long for the examiner",
+    "The idea isn't developed",
+    "It uses too many linkers",
+    "Nothing, it's ideal"
+   ],
+   "a": 1,
+   "why": "ไม่มีการพัฒนาความคิด"
+  },
+  {
+   "q": "'Such courses' refers to:",
+   "o": [
+    "any course in the world",
+    "the next paragraph",
+    "courses just described",
+    "the essay title"
+   ],
+   "a": 2,
+   "why": "such = ที่เพิ่งกล่าว"
+  },
+  {
+   "q": "Best test for natural cohesion:",
+   "o": [
+    "Count your linking words",
+    "Use a new linker in every sentence",
+    "Make every paragraph the same length",
+    "Delete the linkers and check it still makes sense"
+   ],
+   "a": 3,
+   "why": "ความคิดต้องเชื่อมด้วยตัวมันเอง"
+  },
+  {
+   "q": "'…which, in turn, reduces traffic.' 'In turn' shows:",
+   "o": [
+    "a chain of causes",
+    "a contrast",
+    "an example",
+    "a summary"
+   ],
+   "a": 0,
+   "why": "in turn = ผลต่อเนื่องเป็นทอด ๆ"
+  },
+  {
+   "q": "A paragraph mixes cost and the environment. Best fix:",
+   "o": [
+    "Add 'Moreover' between them",
+    "Split it into two paragraphs",
+    "Delete the examples",
+    "Make it one long sentence"
+   ],
+   "a": 1,
+   "why": "แยกตามความคิดหลัก"
+  },
+  {
+   "q": "Which order develops a paragraph best?",
+   "o": [
+    "example → topic → link → explain",
+    "link → example → topic → explain",
+    "topic → explain → example → link",
+    "explain → link → topic → example"
+   ],
+   "a": 2,
+   "why": "topic → explain → example → link"
+  }
+ ]
+}

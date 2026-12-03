@@ -1,0 +1,342 @@
+{
+ "id": "M8",
+ "week": 40,
+ "exam": "ielts",
+ "title_th": "IELTS Mock เต็มรูปแบบ (ฉบับย่อ): Listening · Reading · Writing · Speaking",
+ "minutes": 120,
+ "intro_th": "ข้อสอบจำลอง IELTS Academic ครบสี่ทักษะในเวอร์ชันย่อ ครอบคลุมสัปดาห์ 28–39 แต่งขึ้นใหม่ทั้งหมดเพื่อฝึก ไม่ใช่ข้อสอบจริง ทำรวดเดียวจับเวลา Listening ~20 นาที · Reading ~30 นาที · Writing 60 นาที · Speaking ~12 นาที (อัดเสียงตัวเอง) ได้ 80% ขึ้นไปในส่วนปรนัย + งานเขียนผ่านเช็กลิสต์เกือบครบ = ระดับ band 7 ขึ้นไป",
+ "sections": [
+  {
+   "title": "Listening Part 1 · จองห้องพักนักศึกษา",
+   "how_th": "เติมแบบฟอร์ม 5 ช่อง ระวังตัวเลข การสะกด และการเปลี่ยนใจกลางประโยค (W23)",
+   "audio": [
+    [
+     "eric",
+     "Good morning, student housing office. How can I help?"
+    ],
+    [
+     "liam",
+     "Hi. I'd like to book a room for next semester, please."
+    ],
+    [
+     "eric",
+     "Of course. Can I have your family name?"
+    ],
+    [
+     "liam",
+     "It's Chaiyasit. That's C-H-A-I-Y-A-S-I-T."
+    ],
+    [
+     "eric",
+     "Thanks. And which hall would you prefer?"
+    ],
+    [
+     "liam",
+     "Riverside Hall, please. Oh, actually, no, Parkview. It's closer to the library."
+    ],
+    [
+     "eric",
+     "Parkview, fine. Single or shared room?"
+    ],
+    [
+     "liam",
+     "Single. What's the weekly rent?"
+    ],
+    [
+     "eric",
+     "It's a hundred and fifteen pounds a week, including Wi-Fi."
+    ],
+    [
+     "liam",
+     "Great. And when can I move in?"
+    ],
+    [
+     "eric",
+     "From the fourteenth of September."
+    ]
+   ],
+   "qs": [
+    {
+     "q": "Family name:",
+     "o": [
+      "Chaiyasith",
+      "Chaiyasit",
+      "Chayasit",
+      "Chaiysit"
+     ],
+     "a": 1,
+     "why": "สะกด C-H-A-I-Y-A-S-I-T"
+    },
+    {
+     "q": "Hall:",
+     "o": [
+      "Riverside",
+      "Library",
+      "Parkview",
+      "Hillside"
+     ],
+     "a": 2,
+     "why": "เปลี่ยนใจ actually, no, Parkview"
+    },
+    {
+     "q": "Room type:",
+     "o": [
+      "shared",
+      "studio",
+      "double",
+      "single"
+     ],
+     "a": 3,
+     "why": "Single"
+    },
+    {
+     "q": "Weekly rent: £___",
+     "o": [
+      "115",
+      "150",
+      "105",
+      "50"
+     ],
+     "a": 0,
+     "why": "a hundred and fifteen"
+    },
+    {
+     "q": "Move-in date:",
+     "o": [
+      "4 September",
+      "14 September",
+      "40 September",
+      "14 December"
+     ],
+     "a": 1,
+     "why": "the fourteenth of September"
+    }
+   ]
+  },
+  {
+   "title": "Listening Part 4 · เลกเชอร์เรื่องเมืองฟองน้ำ",
+   "how_th": "ฟังเลกเชอร์แล้วเติมโน้ต 5 ข้อ ตามป้ายบอกทาง ใช้คำเดียว (W31, W36)",
+   "audio": [
+    [
+     "george",
+     "Today I'll talk about sponge cities, an approach to flooding that began in China."
+    ],
+    [
+     "george",
+     "The basic idea is to let cities absorb rainwater, rather than pushing it away through pipes."
+    ],
+    [
+     "george",
+     "The first technique is permeable pavement, which allows water to soak into the ground."
+    ],
+    [
+     "george",
+     "Turning now to the second technique: rooftop gardens, which hold rainwater and also cool buildings."
+    ],
+    [
+     "george",
+     "Take, for instance, one district where flooding fell by around sixty percent within five years."
+    ],
+    [
+     "george",
+     "The key point, however, is cost. Retrofitting old neighbourhoods is far more expensive than building new ones."
+    ]
+   ],
+   "qs": [
+    {
+     "q": "Sponge cities let cities ___ rainwater.",
+     "o": [
+      "absorb",
+      "push",
+      "sell",
+      "pump"
+     ],
+     "a": 0,
+     "why": "absorb rainwater"
+    },
+    {
+     "q": "Technique 1: ___ pavement",
+     "o": [
+      "plastic",
+      "permeable",
+      "porous-free",
+      "painted"
+     ],
+     "a": 1,
+     "why": "permeable pavement"
+    },
+    {
+     "q": "Technique 2: rooftop ___",
+     "o": [
+      "pools",
+      "panels",
+      "gardens",
+      "tanks"
+     ],
+     "a": 2,
+     "why": "rooftop gardens"
+    },
+    {
+     "q": "Flooding fell by around ___ % in one district.",
+     "o": [
+      "16",
+      "90",
+      "6",
+      "60"
+     ],
+     "a": 3,
+     "why": "around sixty percent"
+    },
+    {
+     "q": "Main problem: ___",
+     "o": [
+      "cost",
+      "rain",
+      "China",
+      "pipes"
+     ],
+     "a": 0,
+     "why": "The key point, however, is cost"
+    }
+   ]
+  },
+  {
+   "title": "Academic Reading · The Value of Boredom",
+   "how_th": "อ่านแล้วตอบ 8 ข้อ: ทัศนคติผู้เขียน True/False/Not Given การอ้างอิงคำ และ matching features (W29, W33, W38) เวลาแนะนำ 15 นาที",
+   "passage": "**The Value of Boredom**\nFor most of history, boredom was simply part of life. Today, a smartphone means that a dull moment rarely lasts more than a few seconds. Some psychologists argue that this is a loss. In a widely reported study, **Mann** asked one group of participants to copy numbers from a phone book before a creativity task; this group produced more original ideas than a group that started the task immediately. **Mann** suggested that boredom pushes the mind to wander, and that wandering produces new connections.\nNot everyone is convinced. **Elpidorou** accepts that boredom can be useful, but argues that its value lies in its function as a signal: it tells us that what we are doing no longer matters to us, and that we should change course. On this view, boredom is not good in itself; it is useful only if we listen to it. **Danckert**, meanwhile, has found that people who are frequently bored are more likely to make risky decisions, which suggests that chronic boredom carries real costs.\nWhat seems clear is that the so-called problem of boredom is far from simple. A few minutes without a screen may well spark an idea; months of under-stimulating work are another matter.",
+   "qs": [
+    {
+     "q": "Which researcher linked boredom with creativity in an experiment?",
+     "o": [
+      "Mann",
+      "Elpidorou",
+      "Danckert"
+     ],
+     "a": 0,
+     "why": "Mann: copying numbers → more original ideas"
+    },
+    {
+     "q": "Which researcher sees boredom mainly as a signal to change what we're doing?",
+     "o": [
+      "Mann",
+      "Elpidorou",
+      "Danckert"
+     ],
+     "a": 1,
+     "why": "function as a signal"
+    },
+    {
+     "q": "Which researcher connected frequent boredom with risky choices?",
+     "o": [
+      "Mann",
+      "Elpidorou",
+      "Danckert"
+     ],
+     "a": 2,
+     "why": "more likely to make risky decisions"
+    },
+    {
+     "q": "True / False / Not Given: In Mann's study, the bored group produced more original ideas.",
+     "o": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "a": 0,
+     "why": "produced more original ideas"
+    },
+    {
+     "q": "True / False / Not Given: Elpidorou believes boredom is good in itself.",
+     "o": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "a": 1,
+     "why": "boredom is not good in itself"
+    },
+    {
+     "q": "True / False / Not Given: Danckert's participants were all university students.",
+     "o": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "a": 2,
+     "why": "ไม่ได้กล่าวถึงกลุ่มตัวอย่าง"
+    },
+    {
+     "q": "'it is useful only if we listen to it' — 'it' refers to:",
+     "o": [
+      "the signal of a phone",
+      "boredom",
+      "the study",
+      "our course"
+     ],
+     "a": 1,
+     "why": "it = boredom"
+    },
+    {
+     "q": "The writer's overall attitude to boredom is:",
+     "o": [
+      "entirely positive",
+      "completely negative",
+      "balanced and cautious",
+      "uninterested"
+     ],
+     "a": 2,
+     "why": "far from simple · a few minutes… / months… = ชั่งสองด้าน"
+    }
+   ]
+  },
+  {
+   "title": "Writing Task 1 · กราฟ",
+   "how_th": "20 นาที อย่างน้อย 150 คำ มีภาพรวม ตัวเลขแม่นยำ ไม่ใส่ความเห็น (W25, W30, W37)",
+   "qs": [],
+   "task": {
+    "prompt": "The table shows the percentage of university students in one country using four study methods in 2016 and 2026 (made-up data).\n| Method | 2016 | 2026 |\n| Printed textbooks | 72% | 38% |\n| E-books | 15% | 46% |\n| Video lectures | 20% | 64% |\n| Study groups | 41% | 39% |\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "model": "The table compares the proportion of university students using four study methods in 2016 and 2026.\nOverall, digital methods gained considerable ground over the decade, while the use of printed textbooks declined sharply. Study groups, by contrast, remained almost unchanged.\nIn 2016, printed textbooks were by far the most common method, used by 72% of students. By 2026, however, this figure had almost halved, falling to 38%. Over the same period, the use of e-books roughly tripled, from 15% to 46%.\nVideo lectures saw the most dramatic growth, rising from a fifth of students to nearly two thirds (64%), which made them the most popular method in 2026. Study groups, meanwhile, dipped only marginally, from 41% to 39%.",
+    "check_th": [
+     "ภาพรวมจับแนวโน้มหลัก (ดิจิทัลเพิ่ม หนังสือเล่มลด study groups คงที่)",
+     "คำบอกขนาดตรงตัวเลข (almost halved · roughly tripled · dipped marginally)",
+     "มีการเปรียบเทียบ ไม่ไล่ทุกตัวเลข",
+     "ไม่ใส่เหตุผลหรือความเห็น",
+     "อย่างน้อย 150 คำ"
+    ]
+   }
+  },
+  {
+   "title": "Writing Task 2",
+   "how_th": "40 นาที อย่างน้อย 250 คำ อ่านโจทย์ให้ครบทุกส่วน มีจุดยืนชัด PEEL และหักล้าง (W28, W32, W35)",
+   "qs": [],
+   "task": {
+    "prompt": "In many countries, people are spending more time online and less time in face-to-face interaction.\nWhy is this happening? Is this a positive or negative development?\nWrite at least 250 words.",
+    "model": "Across much of the world, a growing share of daily communication now takes place through screens rather than in person. This essay will argue that convenience and work patterns explain the shift, and that, on balance, it is a negative development, although it brings some clear benefits.\nThe main reason for this change is convenience. Messaging apps allow people to keep in touch with dozens of friends at once, at any hour, and at no cost. Remote work has reinforced the trend: many employees who once met colleagues daily now interact almost entirely through video calls. For younger people in particular, online communities may also feel safer and more accessible than face-to-face groups.\nAdmittedly, these tools have real advantages. Families separated by distance can talk every day, and people with rare interests can find others who share them. However, a growing body of research suggests that online contact tends to be shallower than meeting in person, and heavy social media use has been linked to loneliness, especially among teenagers. Face-to-face interaction builds trust and empathy in ways that a screen struggles to replicate.\nIn conclusion, while the move online is driven by genuine convenience and offers some benefits, I believe its overall effect is negative, because it risks replacing deep relationships with frequent but superficial contact.",
+    "check_th": [
+     "ตอบทั้งสองคำถาม (Why? + positive or negative?)",
+     "จุดยืนชัดตั้งแต่บทนำและคงที่ถึงบทสรุป",
+     "PEEL ในแต่ละย่อหน้า มีตัวอย่าง",
+     "ยอมรับอีกด้านแล้วหักล้าง (Admittedly… However…)",
+     "hedging (tends to, may, suggests)",
+     "อย่างน้อย 250 คำ"
+    ]
+   }
+  },
+  {
+   "title": "Speaking Parts 1–3",
+   "how_th": "อัดเสียงตัวเองตอบทุกข้อ Part 1 ข้อละ ~20 วินาที Part 2 เตรียม 1 นาที พูด 2 นาที Part 3 ข้อละ 45–60 วินาที (W19, W24, W34, W39)",
+   "qs": [],
+   "task": {
+    "prompt": "PART 1\n1. Do you prefer studying in the morning or at night? Why?\n2. How often do you use public transport?\nPART 2\nDescribe a skill you would like to learn.\nYou should say: what the skill is · why you want to learn it · how you would learn it · and explain how it would change your life.\nPART 3\n1. Why do some adults stop learning new skills?\n2. Should schools teach practical skills like cooking and money management?\n3. How might technology change the way people learn in the future?",
+    "model": "(Part 3, question 1) I think it depends on the person, but one common reason is time. A generation ago, people often stayed in one job for life, whereas nowadays careers change faster, so you'd expect adults to keep learning. On the other hand, many adults are simply exhausted after work and family responsibilities. There's also a confidence issue: some people feel they're too old to be beginners again. So, overall, I'd say it's less about ability and more about energy and self-belief.",
+    "check_th": [
+     "Part 1: ตอบตรงแล้วขยายด้วยเหตุผลหนึ่งข้อ",
+     "Part 2: ครบทุกหัวข้อ มีฉากเรื่องจริงและความรู้สึก ใช้ tense หลากหลาย พูดได้เกือบ 2 นาที",
+     "Part 3: เทียบกลุ่มหรือเวลา ชั่งสองด้าน hedge และสรุป (So, overall…)",
+     "ใช้ discourse markers อย่างพอดี",
+     "ไม่ท่องคำตอบ"
+    ]
+   }
+  }
+ ]
+}

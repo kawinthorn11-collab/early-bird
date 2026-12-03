@@ -1,0 +1,353 @@
+{
+ "id": "T20",
+ "week": 34,
+ "level": "C1",
+ "track": "talk",
+ "title_th": "ให้ฟีดแบ็กและวิจารณ์งานเพื่อนอย่างสุภาพและมีประโยชน์",
+ "title_en": "Giving feedback and critique politely",
+ "goal_th": "ให้ฟีดแบ็กงานเพื่อนแบบ peer review ในมหาวิทยาลัยได้: เริ่มจากจุดแข็งที่เจาะจง ให้คำแนะนำที่ทำได้จริง (It might be worth…, Have you considered…?) ใช้ I-statement (I found it hard to follow…) แทนการตัดสิน รับฟีดแบ็กอย่างมืออาชีพ (That's really helpful, could you say more about…?) และถามต่อเพื่อให้ฟีดแบ็กชัดขึ้น",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Your friend asks, what do you think of my presentation? You think the slides are a mess. Say it's great, and you don't help. Say it's a mess, and you hurt. There's a third way.",
+    "Today: feedback that's honest, specific and kind, and how to take it well."
+   ],
+   "th": [
+    "เพื่อนถามว่า คิดยังไงกับพรีเซนต์ของฉัน คุณคิดว่าสไลด์รก บอกว่าดีมากก็ไม่ช่วย บอกว่ารกก็ทำร้าย ยังมีทางที่สาม",
+    "วันนี้ ฟีดแบ็กที่ซื่อตรง เจาะจง และใจดี และวิธีรับฟีดแบ็กให้ดี"
+   ],
+   "big": "Honest, specific, kind",
+   "sub": "Feedback that helps"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "A simple shape: a specific strength, one or two suggestions, and encouragement. Specific means pointing to a real moment, not just good job."
+   ],
+   "th": [
+    "โครงง่าย ๆ จุดแข็งที่เจาะจง คำแนะนำหนึ่งสองข้อ และกำลังใจ เจาะจงคือชี้ช่วงจริง ไม่ใช่แค่ good job"
+   ],
+   "head": "Strength → suggestion → encouragement",
+   "rows": [
+    [
+     "strength",
+     "Your opening story really grabbed my attention."
+    ],
+    [
+     "suggestion",
+     "It might be worth cutting the text on slide 4."
+    ],
+    [
+     "question",
+     "Have you considered adding one chart?"
+    ],
+    [
+     "encourage",
+     "With that change, it'll be really strong."
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Judgements attack. I-statements describe your experience. I found it hard to follow is easier to hear than it's confusing."
+   ],
+   "th": [
+    "การตัดสินคือการโจมตี I-statement บอกประสบการณ์ของเรา I found it hard to follow ฟังง่ายกว่า it's confusing"
+   ],
+   "head": "Judgement vs I-statement",
+   "a": {
+    "title": "Judgement",
+    "items": [
+     "Your slides are confusing.",
+     "This part is boring.",
+     "You talk too fast."
+    ]
+   },
+   "b": {
+    "title": "I-statement",
+    "items": [
+     "**I found it hard to follow** the slide with the table.",
+     "**I lost focus a bit** in the middle section.",
+     "**I couldn't always catch** the numbers."
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Suggestion frames keep it light. It might be worth. Have you thought about. One thing that could help is. What if you tried."
+   ],
+   "th": [
+    "กรอบคำแนะนำทำให้เบา It might be worth / Have you thought about / One thing that could help is / What if you tried"
+   ],
+   "head": "Suggestion frames",
+   "rows": [
+    [
+     "might be worth",
+     "It might be worth adding a summary slide."
+    ],
+    [
+     "have you considered",
+     "Have you considered starting with the data?"
+    ],
+    [
+     "could help",
+     "One thing that could help is a clearer title."
+    ],
+    [
+     "what if",
+     "What if you tried fewer words per slide?"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Taking feedback well matters too. Thank them, ask for detail, and don't defend yourself straight away."
+   ],
+   "th": [
+    "การรับฟีดแบ็กให้ดีก็สำคัญ ขอบคุณ ขอรายละเอียด และอย่าแก้ตัวทันที"
+   ],
+   "head": "Receiving feedback",
+   "rows": [
+    [
+     "thank",
+     "Thanks, that's really helpful."
+    ],
+    [
+     "ask",
+     "Could you say more about the part that was hard to follow?"
+    ],
+    [
+     "check",
+     "So you'd suggest fewer words per slide?"
+    ],
+    [
+     "avoid",
+     "✗ But that's not my fault, the time was short."
+    ]
+   ]
+  },
+  {
+   "k": "dialogue",
+   "say": [
+    "Two classmates swap feedback on a presentation. Notice the strength, the suggestion, and how the feedback is received."
+   ],
+   "th": [
+    "เพื่อนร่วมชั้นสองคนให้ฟีดแบ็กพรีเซนต์กัน สังเกตจุดแข็ง คำแนะนำ และวิธีรับฟีดแบ็ก"
+   ],
+   "head": "Peer feedback",
+   "cast": [
+    {
+     "name": "Tom",
+     "v": "chris"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "turns": [
+    [
+     1,
+     "So, be honest. What did you think?",
+     "บอกตรง ๆ เลย คิดยังไง"
+    ],
+    [
+     0,
+     "Your opening story really grabbed me. The part about the flooded campus was great.",
+     "เรื่องเปิดของนายดึงความสนใจได้มาก ตอนที่เล่าเรื่องแคมปัสน้ำท่วมดีมาก"
+    ],
+    [
+     0,
+     "I did find it a bit hard to follow slide four, with the big table. It might be worth turning that into a chart.",
+     "แต่ฉันตามสไลด์สี่ที่มีตารางใหญ่ไม่ค่อยทัน อาจจะลองเปลี่ยนเป็นกราฟ"
+    ],
+    [
+     1,
+     "Thanks, that's really helpful. Could you say more about what was hard to follow?",
+     "ขอบคุณ มีประโยชน์มาก ช่วยบอกเพิ่มได้ไหมว่าตรงไหนที่ตามยาก"
+    ],
+    [
+     0,
+     "There were so many numbers that I didn't know which one mattered. Maybe highlight just one.",
+     "ตัวเลขเยอะจนไม่รู้ว่าตัวไหนสำคัญ ลองเน้นแค่ตัวเดียว"
+    ],
+    [
+     1,
+     "Got it. Fewer numbers, one highlight. Thanks.",
+     "เข้าใจแล้ว ตัวเลขน้อยลง เน้นตัวเดียว ขอบคุณ"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The best feedback is specific and uses a suggestion frame. It's bad is a judgement, it's perfect isn't honest, and you should quit isn't helpful.",
+    "The answer is: I found the table on slide four hard to follow. It might be worth using a chart."
+   ],
+   "th": [
+    "ฟีดแบ็กที่ดีที่สุดเจาะจงและใช้กรอบคำแนะนำ",
+    "คำตอบคือ I found the table on slide four hard to follow. It might be worth using a chart."
+   ],
+   "head": "Best feedback",
+   "q": "Which feedback is the most useful and polite?",
+   "o": [
+    "Your slides are bad.",
+    "It's perfect, don't change anything at all.",
+    "I found the table on slide 4 hard to follow. It might be worth using a chart.",
+    "You should probably just give up on this one."
+   ],
+   "a": 2,
+   "why": "I-statement + เจาะจง (slide 4) + คำแนะนำที่ทำได้ (chart)"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Specific strength, one or two suggestions, encouragement. I-statements, not judgements. And when it's your turn, thank, ask, and check.",
+    "Good feedback is a gift. Give it carefully, take it gratefully."
+   ],
+   "th": [
+    "จุดแข็งเจาะจง คำแนะนำหนึ่งสองข้อ กำลังใจ ใช้ I-statement ไม่ตัดสิน และเมื่อเป็นฝ่ายรับ ขอบคุณ ถาม และเช็ก",
+    "ฟีดแบ็กที่ดีคือของขวัญ ให้อย่างระมัดระวัง รับอย่างขอบคุณ"
+   ],
+   "text": "โครง: **จุดแข็งเจาะจง → คำแนะนำ 1–2 ข้อ → กำลังใจ** · I-statement: **I found it hard to follow…** · คำแนะนำ: **It might be worth… · Have you considered…? · What if you tried…?** · รับ: **Thanks, that's helpful. Could you say more about…?** · ไม่แก้ตัวทันที"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which is the most specific praise?",
+   "o": [
+    "Good job, really, well done.",
+    "It was OK, I guess, overall.",
+    "Nice. I liked it, I think.",
+    "Your opening story about the flood really grabbed my attention."
+   ],
+   "a": 3,
+   "why": "เจาะจงถึงช่วงจริง"
+  },
+  {
+   "q": "Which is an I-statement?",
+   "o": [
+    "I lost focus a bit in the middle.",
+    "Your talk was really boring today.",
+    "Everyone in the room hated it.",
+    "You're far too slow when you talk."
+   ],
+   "a": 0,
+   "why": "บอกประสบการณ์ของเรา"
+  },
+  {
+   "q": "'It might be worth adding a summary slide.' This is:",
+   "o": [
+    "a strong criticism",
+    "a gentle suggestion",
+    "a question about time",
+    "praise"
+   ],
+   "a": 1,
+   "why": "กรอบคำแนะนำแบบนุ่ม"
+  },
+  {
+   "q": "Best response when you receive feedback:",
+   "o": [
+    "That's wrong, you didn't understand it.",
+    "Whatever you say, I don't mind.",
+    "Thanks, that's helpful. Could you say more about it?",
+    "I don't really need any feedback."
+   ],
+   "a": 2,
+   "why": "ขอบคุณ + ถามรายละเอียด"
+  },
+  {
+   "q": "How many suggestions are best in one round of feedback?",
+   "o": [
+    "As many as possible",
+    "Ten or more",
+    "None at all",
+    "One or two"
+   ],
+   "a": 3,
+   "why": "หนึ่งสองข้อ จะได้ใช้จริง"
+  },
+  {
+   "q": "'Have you considered starting with the data?' is:",
+   "o": [
+    "a suggestion phrased as a question",
+    "an order that must be followed",
+    "a compliment about the slides",
+    "a complaint about the talk"
+   ],
+   "a": 0,
+   "why": "คำแนะนำในรูปคำถาม"
+  },
+  {
+   "q": "Why use I-statements?",
+   "o": [
+    "They are shorter and quicker to say",
+    "They describe your experience instead of judging the person",
+    "They sound more formal and academic",
+    "Teachers require them in every class"
+   ],
+   "a": 1,
+   "why": "ไม่ตัดสินคน"
+  },
+  {
+   "q": "What should you avoid when receiving feedback?",
+   "o": [
+    "Thanking the person for their time",
+    "Asking for a specific example",
+    "Defending yourself immediately",
+    "Checking that you understood"
+   ],
+   "a": 2,
+   "why": "อย่าแก้ตัวทันที"
+  },
+  {
+   "q": "'So you'd suggest fewer words per slide?' The speaker is:",
+   "o": [
+    "complaining about the slides",
+    "disagreeing with the feedback",
+    "ending the conversation",
+    "checking understanding"
+   ],
+   "a": 3,
+   "why": "เช็กความเข้าใจ"
+  },
+  {
+   "q": "Which feedback is NOT actionable?",
+   "o": [
+    "It just felt wrong somehow.",
+    "Highlight one key number only.",
+    "Try using fewer words per slide.",
+    "Add a short summary at the end."
+   ],
+   "a": 0,
+   "why": "ไม่บอกว่าต้องแก้อะไร"
+  },
+  {
+   "q": "The best order for feedback is:",
+   "o": [
+    "suggestion → strength → criticism",
+    "strength → suggestion → encouragement",
+    "criticism → criticism → strength",
+    "encouragement only, nothing else"
+   ],
+   "a": 1,
+   "why": "จุดแข็ง → คำแนะนำ → กำลังใจ"
+  },
+  {
+   "q": "'What if you tried a chart instead?' is:",
+   "o": [
+    "a fact about the chart",
+    "an insult about the work",
+    "a suggestion",
+    "a polite way to say goodbye"
+   ],
+   "a": 2,
+   "why": "กรอบ What if you tried = คำแนะนำ"
+  }
+ ]
+}

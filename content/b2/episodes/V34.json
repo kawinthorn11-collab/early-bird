@@ -1,0 +1,308 @@
+{
+ "id": "V34",
+ "week": 51,
+ "level": "C1",
+ "track": "vocab",
+ "title_th": "ทบทวนตระกูลคำ: เปลี่ยนชนิดคำให้ถูกในทุกประโยค",
+ "title_en": "Word families review",
+ "goal_th": "ทบทวนตระกูลคำที่ใช้บ่อยในงานวิชาการและ TOEIC: กริยา-คำนาม-คุณศัพท์-กริยาวิเศษณ์ (analyse / analysis / analytical / analytically, economy / economic / economical, rely / reliance / reliable / reliably) คำลงท้ายที่บอกชนิดคำ (-tion, -ment, -ity, -ive, -al, -ous, -ly) คำที่หมายถึงคน vs สิ่ง และวิธีเดาชนิดคำจากตำแหน่งในประโยค",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Analyse, analysis, analytical, analytically. Four words, one family. Pick the wrong member, and the sentence breaks. TOEIC Part five tests this in almost every set.",
+    "Today: word families, suffixes, and how the sentence tells you which form to use."
+   ],
+   "th": [
+    "Analyse, analysis, analytical, analytically สี่คำ ตระกูลเดียว เลือกผิดตัว ประโยคพัง TOEIC Part 5 ทดสอบเรื่องนี้แทบทุกชุด",
+    "วันนี้ ตระกูลคำ คำลงท้าย และวิธีที่ประโยคบอกว่าต้องใช้รูปไหน"
+   ],
+   "big": "Analyse · analysis · analytical",
+   "sub": "Pick the right family member"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Suffixes tell you the type. Nouns: -tion, -ment, -ity, -ness, -ance. Adjectives: -ive, -al, -ous, -able, -ful. Adverbs: -ly. Verbs: -ise, -ify, -en."
+   ],
+   "th": [
+    "คำลงท้ายบอกชนิดคำ นาม: -tion, -ment, -ity, -ness, -ance / คุณศัพท์: -ive, -al, -ous, -able, -ful / กริยาวิเศษณ์: -ly / กริยา: -ise, -ify, -en"
+   ],
+   "head": "Suffix signals",
+   "rows": [
+    [
+     "noun",
+     "-tion · -ment · -ity · -ness · -ance / -ence"
+    ],
+    [
+     "adjective",
+     "-ive · -al · -ous · -able · -ful · -ic"
+    ],
+    [
+     "adverb",
+     "-ly"
+    ],
+    [
+     "verb",
+     "-ise / -ize · -ify · -en"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Position tells you the form. After the or a: noun. Before a noun: adjective. Before an adjective or after a verb: adverb. After to or a modal: verb."
+   ],
+   "th": [
+    "ตำแหน่งบอกรูปคำ หลัง the หรือ a: นาม / หน้านาม: คุณศัพท์ / หน้าคุณศัพท์หรือหลังกริยา: กริยาวิเศษณ์ / หลัง to หรือ modal: กริยา"
+   ],
+   "head": "Position decides",
+   "rows": [
+    [
+     "the ___ of",
+     "the analysis of the data (noun)"
+    ],
+    [
+     "a ___ approach",
+     "an analytical approach (adjective)"
+    ],
+    [
+     "___ analysed",
+     "carefully analysed (adverb)"
+    ],
+    [
+     "to ___",
+     "to analyse (verb)"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Common families. Rely, reliance, reliable, reliably. Economy, economic, economical, economically. Compete, competition, competitive, competitor. Apply, application, applicant, applicable."
+   ],
+   "th": [
+    "ตระกูลที่พบบ่อย rely, reliance, reliable, reliably / economy, economic, economical, economically / compete, competition, competitive, competitor / apply, application, applicant, applicable"
+   ],
+   "head": "Families to know",
+   "rows": [
+    [
+     "rely",
+     "reliance · reliable · reliably"
+    ],
+    [
+     "economy",
+     "economic (about the economy) · economical (saves money)"
+    ],
+    [
+     "compete",
+     "competition · competitive · competitor (person)"
+    ],
+    [
+     "apply",
+     "application · applicant (person) · applicable"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five TOEIC-style sentences. Hear which family member fits."
+   ],
+   "th": [
+    "ห้าประโยคสไตล์ TOEIC ฟังว่าสมาชิกตัวไหนของตระกูลที่ใช่"
+   ],
+   "head": "Listen and repeat",
+   "v": "eric",
+   "items": [
+    [
+     "The **analysis** of the survey took three weeks.",
+     "นาม หลัง the"
+    ],
+    [
+     "She has a very **analytical** mind.",
+     "คุณศัพท์ หน้านาม"
+    ],
+    [
+     "The data was **carefully** checked.",
+     "กริยาวิเศษณ์"
+    ],
+    [
+     "This car is very **economical** to run.",
+     "ประหยัด"
+    ],
+    [
+     "All **applicants** must submit a portfolio.",
+     "คน"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The gap is before a noun, approach, so we need an adjective. Analytical fits. Analysis is a noun, analyse a verb, and analytically an adverb.",
+    "The answer is analytical."
+   ],
+   "th": [
+    "ช่องว่างอยู่หน้าคำนาม approach จึงต้องการคุณศัพท์ analytical",
+    "คำตอบคือ analytical"
+   ],
+   "head": "TOEIC Part 5",
+   "q": "The consultant took a highly ___ approach to the problem.",
+   "o": [
+    "analysis",
+    "analyse",
+    "analytical",
+    "analytically"
+   ],
+   "a": 2,
+   "why": "หน้าคำนาม → คุณศัพท์"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Read the position first: after the, before a noun, before an adjective, after to. Then check the suffix. And remember the people words: applicant, competitor, analyst.",
+    "Learn new words as a family of four, not one."
+   ],
+   "th": [
+    "อ่านตำแหน่งก่อน หลัง the หน้านาม หน้าคุณศัพท์ หลัง to แล้วเช็กคำลงท้าย และจำคำที่หมายถึงคน applicant, competitor, analyst",
+    "เรียนคำใหม่เป็นตระกูลสี่ตัว ไม่ใช่ตัวเดียว"
+   ],
+   "text": "ตำแหน่ง: **the ___** = นาม · **___ + นาม** = คุณศัพท์ · **___ + คุณศัพท์ / กริยา + ___** = -ly · **to / can + ___** = กริยา · คำลงท้าย: **-tion -ment -ity** (นาม) · **-ive -al -ous -able** (คุณศัพท์) · **-ly** · คน: **applicant · competitor · analyst** · economic ≠ economical"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'The ___ of the results took a week.'",
+   "o": [
+    "analytically",
+    "analyse",
+    "analytical",
+    "analysis"
+   ],
+   "a": 3,
+   "why": "หลัง the → นาม"
+  },
+  {
+   "q": "'She is a ___ worker.'",
+   "o": [
+    "reliable",
+    "reliance",
+    "rely",
+    "reliably"
+   ],
+   "a": 0,
+   "why": "หน้านาม → คุณศัพท์"
+  },
+  {
+   "q": "'The engine runs ___.'",
+   "o": [
+    "reliable",
+    "reliably",
+    "reliance",
+    "rely"
+   ],
+   "a": 1,
+   "why": "หลังกริยา → -ly"
+  },
+  {
+   "q": "'___ growth slowed last year.' (about the economy)",
+   "o": [
+    "Economical",
+    "Economy",
+    "Economic",
+    "Economically"
+   ],
+   "a": 2,
+   "why": "economic = เกี่ยวกับเศรษฐกิจ"
+  },
+  {
+   "q": "'This printer is very ___; it uses little ink.'",
+   "o": [
+    "economic",
+    "economist",
+    "economy",
+    "economical"
+   ],
+   "a": 3,
+   "why": "economical = ประหยัด"
+  },
+  {
+   "q": "'All ___ must bring ID.' (people applying)",
+   "o": [
+    "applicants",
+    "applications",
+    "applicable",
+    "apply"
+   ],
+   "a": 0,
+   "why": "คน"
+  },
+  {
+   "q": "Which suffix usually makes a noun?",
+   "o": [
+    "-ive",
+    "-tion",
+    "-ly",
+    "-ous"
+   ],
+   "a": 1,
+   "why": "-tion"
+  },
+  {
+   "q": "Which suffix usually makes an adjective?",
+   "o": [
+    "-ity",
+    "-ment",
+    "-ous",
+    "-ness"
+   ],
+   "a": 2,
+   "why": "-ous"
+  },
+  {
+   "q": "'The market is highly ___.'",
+   "o": [
+    "compete",
+    "competition",
+    "competitor",
+    "competitive"
+   ],
+   "a": 3,
+   "why": "คุณศัพท์"
+  },
+  {
+   "q": "'Our main ___ opened a new store.' (a rival company)",
+   "o": [
+    "competitor",
+    "competition",
+    "competitive",
+    "compete"
+   ],
+   "a": 0,
+   "why": "คู่แข่ง (ผู้)"
+  },
+  {
+   "q": "'We need to ___ the process.' (make simple)",
+   "o": [
+    "simple",
+    "simplify",
+    "simplicity",
+    "simply"
+   ],
+   "a": 1,
+   "why": "หลัง to → กริยา"
+  },
+  {
+   "q": "'The rule is not ___ to part-time staff.'",
+   "o": [
+    "application",
+    "applicant",
+    "applicable",
+    "apply"
+   ],
+   "a": 2,
+   "why": "applicable = ใช้บังคับได้"
+  }
+ ]
+}

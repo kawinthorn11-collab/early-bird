@@ -1,0 +1,308 @@
+{
+ "id": "X21",
+ "week": 43,
+ "level": "C1",
+ "track": "toeic",
+ "title_th": "ทบทวน TOEIC Listening เพื่อ 900: สรุปกับดักทั้งสี่ Part",
+ "title_en": "TOEIC Listening review for 900: traps across all four parts",
+ "goal_th": "ทบทวน TOEIC Listening ทั้งสี่ Part ในบทเดียว: Part 1 (state vs action, คำที่ภาพไม่ได้บอก) Part 2 (คำซ้ำ เสียงคล้าย คำตอบอ้อม) Part 3 (อ่านคำถามล่วงหน้า สามคน ความหมายแฝง graphic) Part 4 (ประกาศ ข้อความเสียง โครงสร้างการพูด) พร้อมรายการตรวจสอบตัวเองก่อนวันสอบ",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Four parts, a hundred questions, forty-five minutes, and the same few traps repeated in new clothes. Learn the traps, and the test gets smaller.",
+    "Today: every major listening trap in one review, part by part."
+   ],
+   "th": [
+    "สี่ Part หนึ่งร้อยข้อ สี่สิบห้านาที และกับดักไม่กี่แบบที่กลับมาในชุดใหม่ เรียนกับดัก แล้วข้อสอบจะเล็กลง",
+    "วันนี้ กับดักหลักของ Listening ทั้งหมดในบททบทวนเดียว ทีละ Part"
+   ],
+   "big": "Same traps, new clothes",
+   "sub": "The whole Listening test"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Part one, photos. Check state versus action: is she wearing a jacket, or putting one on? And reject options with things you can't see."
+   ],
+   "th": [
+    "Part 1 รูปภาพ เช็กสภาพกับการกระทำ เธอใส่แจ็กเก็ตอยู่ หรือกำลังสวม และตัดตัวเลือกที่มีสิ่งที่มองไม่เห็นในภาพ"
+   ],
+   "head": "Part 1 · photos",
+   "rows": [
+    [
+     "state vs action",
+     "is wearing (state) · is putting on (action)"
+    ],
+    [
+     "passive state",
+     "The chairs have been stacked. (done already)"
+    ],
+    [
+     "not in photo",
+     "reject anything you can't see"
+    ],
+    [
+     "general words",
+     "equipment · items · documents"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Part two, questions and responses. Repeated words and sound-alikes are traps. The right answer is often indirect: I'm not sure, let me check."
+   ],
+   "th": [
+    "Part 2 คำถามและคำตอบ คำซ้ำและเสียงคล้ายเป็นกับดัก คำตอบที่ถูกมักอ้อม I'm not sure, let me check"
+   ],
+   "head": "Part 2 · question-response",
+   "rows": [
+    [
+     "repeat trap",
+     "Q: copy → A: coffee ✗"
+    ],
+    [
+     "wh- question",
+     "Yes / No answers are wrong"
+    ],
+    [
+     "indirect OK",
+     "It's on your desk. · Ask Ken."
+    ],
+    [
+     "choice question",
+     "Either works. · Neither, actually."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Parts three and four. Read the three questions first. Expect paraphrase. Listen for implied meaning. For graphics, the answer is usually not the obvious number, but the one linked to it."
+   ],
+   "th": [
+    "Part 3 และ 4 อ่านสามคำถามก่อน คาดว่าจะถอดความ ฟังความหมายแฝง ข้อกราฟิก คำตอบมักไม่ใช่ตัวเลขที่เห็นชัด แต่เป็นสิ่งที่เชื่อมกับมัน"
+   ],
+   "head": "Parts 3–4 · conversations and talks",
+   "rows": [
+    [
+     "preview",
+     "read 3 questions before each set"
+    ],
+    [
+     "paraphrase",
+     "held up = delayed · booked up = full"
+    ],
+    [
+     "implied",
+     "I wouldn't count on it = unlikely"
+    ],
+    [
+     "graphic",
+     "hear the price → answer is the item, or vice versa"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five quick trap checks. Listen, then think: which trap is it?"
+   ],
+   "th": [
+    "ห้ากับดักแบบเร็ว ฟังแล้วคิดว่าเป็นกับดักแบบไหน"
+   ],
+   "head": "Spot the trap",
+   "v": "eric",
+   "items": [
+    [
+     "Photo: a man holding a box. Option: He's opening the box.",
+     "action ที่ไม่เห็นในภาพ"
+    ],
+    [
+     "Q: Where's the copy room? Option: I'd love a coffee.",
+     "เสียงคล้าย copy / coffee"
+    ],
+    [
+     "Q: When does the meeting start? Option: Yes, it does.",
+     "wh- question ตอบ yes ไม่ได้"
+    ],
+    [
+     "You hear: The flight is held up. Answer: The flight is delayed.",
+     "ถอดความ"
+    ],
+    [
+     "You hear: I wouldn't count on it. Answer: It's unlikely.",
+     "ความหมายแฝง"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "A where question needs a place or an indirect answer. Yes, I did is a yes-no answer, and copies is a sound-alike trap. Ask Mai, she ordered them, is an indirect but correct response.",
+    "The answer is: ask Mai, she ordered them."
+   ],
+   "th": [
+    "คำถาม where ต้องการสถานที่หรือคำตอบอ้อม Yes, I did ตอบ yes/no ส่วน copies เป็นกับดักเสียงคล้าย",
+    "คำตอบคือ ask Mai, she ordered them"
+   ],
+   "head": "TOEIC Part 2",
+   "q": "Where are the new laptops being kept?",
+   "o": [
+    "Yes, I kept them.",
+    "Ask Mai. She ordered them.",
+    "They're very new.",
+    "About ten copies."
+   ],
+   "a": 1,
+   "why": "คำตอบอ้อมที่ถูก · ตัวเลือกอื่นตอบ yes/no หรือใช้คำซ้ำ/เสียงคล้าย"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Part one, state or action, only what you see. Part two, beware repeats, accept indirect answers. Parts three and four, preview, paraphrase, implied meaning, and graphic links.",
+    "Before test day, do one full listening section with a timer, and mark every trap that caught you."
+   ],
+   "th": [
+    "Part 1 สภาพหรือการกระทำ เฉพาะที่เห็น Part 2 ระวังคำซ้ำ ยอมรับคำตอบอ้อม Part 3 และ 4 อ่านล่วงหน้า ถอดความ ความหมายแฝง และการเชื่อมกราฟิก",
+    "ก่อนวันสอบ ทำ Listening เต็มชุดจับเวลาหนึ่งครั้ง แล้วจดกับดักที่โดน"
+   ],
+   "text": "**P1**: is wearing vs is putting on · has been stacked · ตัดสิ่งที่มองไม่เห็น · **P2**: คำซ้ำ/เสียงคล้าย = กับดัก · wh- ห้ามตอบ yes/no · คำตอบอ้อมถูกได้ · **P3–4**: อ่านคำถามก่อน · **ถอดความ** · ความหมายแฝง · กราฟิก = ข้อมูลที่เชื่อมกัน"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Photo: a woman already wearing a coat. Correct option:",
+   "o": [
+    "She's taking off a coat.",
+    "She's putting on a coat.",
+    "She's buying a coat.",
+    "She's wearing a coat."
+   ],
+   "a": 3,
+   "why": "state"
+  },
+  {
+   "q": "'The chairs have been stacked' describes:",
+   "o": [
+    "a finished state",
+    "an action happening now",
+    "a future plan",
+    "a question"
+   ],
+   "a": 0,
+   "why": "passive state"
+  },
+  {
+   "q": "Q: 'When is the report due?' Which is wrong?",
+   "o": [
+    "By Friday.",
+    "Yes, it is.",
+    "Let me check.",
+    "Ask the manager."
+   ],
+   "a": 1,
+   "why": "wh- ตอบ yes ไม่ได้"
+  },
+  {
+   "q": "Q: 'Where's the copy room?' Which option is a sound-alike trap?",
+   "o": [
+    "Next to reception.",
+    "Down the hall.",
+    "I'd like a coffee.",
+    "On the second floor."
+   ],
+   "a": 2,
+   "why": "copy / coffee"
+  },
+  {
+   "q": "Q: 'Tea or coffee?' A good answer:",
+   "o": [
+    "It's hot.",
+    "Yes, please.",
+    "No, I don't.",
+    "Either is fine."
+   ],
+   "a": 3,
+   "why": "choice question"
+  },
+  {
+   "q": "In Part 3, what should you do before each set?",
+   "o": [
+    "read the questions",
+    "close your eyes",
+    "check the time",
+    "guess all answers"
+   ],
+   "a": 0,
+   "why": "อ่านคำถามก่อน"
+  },
+  {
+   "q": "'The order is held up' is best paraphrased as:",
+   "o": [
+    "the order is lifted",
+    "the order is delayed",
+    "the order is cheap",
+    "the order is cancelled"
+   ],
+   "a": 1,
+   "why": "ถอดความ"
+  },
+  {
+   "q": "'I wouldn't count on it' means:",
+   "o": [
+    "count it again",
+    "it's certain",
+    "it's unlikely",
+    "it's free"
+   ],
+   "a": 2,
+   "why": "ไม่น่าเกิด"
+  },
+  {
+   "q": "In graphic questions, the answer is usually:",
+   "o": [
+    "not on the graphic",
+    "always the first item",
+    "the largest number",
+    "linked information, not the number you heard"
+   ],
+   "a": 3,
+   "why": "ข้อมูลที่เชื่อมกัน"
+  },
+  {
+   "q": "Is an indirect answer like 'Let me check' ever correct in Part 2?",
+   "o": [
+    "Yes, often",
+    "No, never",
+    "Only in Part 1",
+    "Only for yes/no questions"
+   ],
+   "a": 0,
+   "why": "บ่อยครั้ง"
+  },
+  {
+   "q": "In Part 1, an option mentioning something not in the photo is:",
+   "o": [
+    "always right",
+    "wrong",
+    "half right",
+    "a bonus"
+   ],
+   "a": 1,
+   "why": "ผิด"
+  },
+  {
+   "q": "Best final preparation:",
+   "o": [
+    "sleeping during practice",
+    "only reading tips",
+    "a full timed listening section, noting traps",
+    "skipping Part 2"
+   ],
+   "a": 2,
+   "why": "ทำเต็มชุดจับเวลา"
+  }
+ ]
+}

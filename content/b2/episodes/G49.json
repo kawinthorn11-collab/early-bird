@@ -1,0 +1,338 @@
+{
+ "id": "G49",
+ "week": 40,
+ "level": "C1",
+ "track": "grammar",
+ "title_th": "คลินิกแกรมมาร์ C1: ข้อผิดที่ทำให้ติดอยู่ที่ B2",
+ "title_en": "C1 error clinic: the mistakes that keep you at B2",
+ "goal_th": "แก้ข้อผิดระดับสูงที่ทำให้ติดอยู่ที่ B2: inversion ไม่กลับกริยา (Not only he passed) subjunctive เติม s (recommend that he goes) quantifier ผิดความหมาย (few vs a few) dangling participle (Walking home, the rain started) นามวลีที่กริยาผันผิดตัว และ preposition หลังคำนามที่ใช้ nominalisation (an increase of → in) พร้อมวิธีตรวจงานตัวเอง",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Walking into the exam hall, my pen fell out of my bag. Did your pen walk into the exam hall? That's a dangling participle, and it's one of six C1 errors that quietly cost marks.",
+    "Today: six advanced errors, how to spot them, and a checklist for your own writing."
+   ],
+   "th": [
+    "Walking into the exam hall, my pen fell out of my bag ปากกาของคุณเดินเข้าห้องสอบเหรอ นั่นคือ dangling participle และเป็นหนึ่งในหกข้อผิดระดับ C1 ที่เสียคะแนนแบบเงียบ ๆ",
+    "วันนี้ หกข้อผิดขั้นสูง วิธีจับ และเช็กลิสต์สำหรับงานเขียนของเรา"
+   ],
+   "big": "Walking in, my pen…",
+   "sub": "Six errors that cost C1"
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Errors one to three: inversion without the flip, subjunctive with an s, and few where you mean a few."
+   ],
+   "th": [
+    "ข้อผิดหนึ่งถึงสาม inversion ไม่กลับกริยา subjunctive เติม s และ few ทั้งที่หมายถึง a few"
+   ],
+   "head": "Errors 1–3",
+   "items": [
+    [
+     "Not only she passed, she won a prize.",
+     "Not only **did she pass**, …",
+     "inversion ต้องกลับกริยา (W30)"
+    ],
+    [
+     "We recommend that he goes early.",
+     "…that he **go** early.",
+     "subjunctive ไม่เติม s (W33)"
+    ],
+    [
+     "Few friends helped me, which was lovely.",
+     "**A few** friends helped me, …",
+     "a few = บวก (W39)"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Errors four to six: a dangling participle, a verb agreeing with the wrong noun, and the wrong preposition after a nominalised noun."
+   ],
+   "th": [
+    "ข้อผิดสี่ถึงหก dangling participle กริยาผันตามคำนามผิดตัว และคำบุพบทผิดหลังคำนามที่ใช้ nominalisation"
+   ],
+   "head": "Errors 4–6",
+   "items": [
+    [
+     "Walking home, the rain started.",
+     "Walking home, **I got caught** in the rain.",
+     "ประธานต้องเป็นคนที่ walk (dangling participle)"
+    ],
+    [
+     "The quality of the answers were poor.",
+     "The **quality** … **was** poor.",
+     "กริยาตามคำนามหลัก (W37)"
+    ],
+    [
+     "There was an increase of prices.",
+     "an increase **in** prices",
+     "increase / rise / fall **in** (W29)"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "The dangling participle deserves a closer look. An ing phrase at the start must describe the subject that follows. If it doesn't, the sentence says something silly."
+   ],
+   "th": [
+    "dangling participle ต้องดูให้ละเอียด วลี -ing ต้นประโยคต้องบอกถึงประธานที่ตามมา ถ้าไม่ใช่ ประโยคจะพูดเรื่องตลก ๆ"
+   ],
+   "head": "Dangling participles",
+   "a": {
+    "title": "Dangling ✗",
+    "items": [
+     "Having finished the essay, **the computer** crashed.",
+     "Looking out of the window, **the mountains** were beautiful."
+    ]
+   },
+   "b": {
+    "title": "Fixed ✓",
+    "items": [
+     "Having finished the essay, **I** saved it twice.",
+     "Looking out of the window, **I** saw beautiful mountains."
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "A self-check routine before you submit. Read once for meaning, once for these six errors, and once aloud."
+   ],
+   "th": [
+    "ขั้นตอนตรวจงานก่อนส่ง อ่านรอบหนึ่งเพื่อความหมาย รอบสองหาหกข้อผิดนี้ รอบสามอ่านออกเสียง"
+   ],
+   "head": "Your C1 checklist",
+   "rows": [
+    [
+     "1",
+     "negative word first? → flip the verb"
+    ],
+    [
+     "2",
+     "recommend / essential that? → base verb"
+    ],
+    [
+     "3",
+     "few vs a few: right attitude?"
+    ],
+    [
+     "4",
+     "-ing at the start: does it match the subject?"
+    ],
+    [
+     "5",
+     "long subject: verb agrees with the head noun?"
+    ],
+    [
+     "6",
+     "rise / increase / fall + in"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five corrected sentences. Listen and repeat the right version."
+   ],
+   "th": [
+    "ห้าประโยคที่แก้แล้ว ฟังแล้วพูดตามแบบที่ถูก"
+   ],
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "**Rarely have we seen** such strong results.",
+     "inversion"
+    ],
+    [
+     "The tutor insisted that every essay **be** submitted online.",
+     "subjunctive passive"
+    ],
+    [
+     "**Having read** the report, **the committee** approved the plan.",
+     "participle ตรงกับประธาน"
+    ],
+    [
+     "The number of applicants **has** doubled.",
+     "head noun = number"
+    ],
+    [
+     "There has been **a sharp rise in** demand.",
+     "rise in"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The ing phrase, after reviewing the data, must describe the subject. Only the researchers could review data. The others make the conclusion or the data do the reviewing.",
+    "The answer is: the researchers concluded that the method worked."
+   ],
+   "th": [
+    "วลี -ing ต้องบอกถึงประธาน มีแต่นักวิจัยที่ review ข้อมูลได้",
+    "คำตอบคือ the researchers concluded that the method worked"
+   ],
+   "head": "Which is correct?",
+   "q": "'After reviewing the data, ___'",
+   "o": [
+    "the conclusion was that the method worked.",
+    "the researchers concluded that the method worked.",
+    "the method was shown to work by it.",
+    "it was clear the method had worked well."
+   ],
+   "a": 1,
+   "why": "ผู้ทำ reviewing = the researchers → ประธานต้องเป็นนักวิจัย"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Flip after negatives. Base verb after recommend and essential. Few or a few for attitude. Match the ing phrase to the subject. Agree with the head noun. Rise in, not rise of.",
+    "Fix these six, and your writing looks C1 even before your vocabulary does."
+   ],
+   "th": [
+    "กลับกริยาหลังคำปฏิเสธ กริยารูปเดิมหลัง recommend และ essential few หรือ a few ตามทัศนคติ วลี -ing ตรงกับประธาน ผันตามคำนามหลัก rise in ไม่ใช่ rise of",
+    "แก้หกข้อนี้ งานเขียนจะดูเป็น C1 ก่อนคำศัพท์เสียอีก"
+   ],
+   "text": "1 **Not only did…** (กลับกริยา) · 2 **recommend that he go** · 3 **few** (−) / **a few** (+) · 4 วลี **-ing ต้นประโยค = ประธาน** · 5 กริยาตาม**คำนามหลัก** · 6 **rise / increase / fall in** · ตรวจ 3 รอบ: ความหมาย → 6 ข้อ → อ่านออกเสียง"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Correct the error: 'Not only he finished early, he also helped others.'",
+   "o": [
+    "Not only finished he early…",
+    "Not only he finishing early…",
+    "Not only he did finish early…",
+    "Not only did he finish early…"
+   ],
+   "a": 3,
+   "why": "กลับกริยา"
+  },
+  {
+   "q": "'The doctor recommended that she ___ more water.'",
+   "o": [
+    "drink",
+    "drinks",
+    "drank",
+    "will drink"
+   ],
+   "a": 0,
+   "why": "subjunctive"
+  },
+  {
+   "q": "Which sentence has a dangling participle?",
+   "o": [
+    "Walking to class, I saw an accident.",
+    "Walking to class, an accident happened.",
+    "While I was walking to class, I saw an accident.",
+    "I saw an accident while walking to class."
+   ],
+   "a": 1,
+   "why": "accident ไม่ได้ walking"
+  },
+  {
+   "q": "'The cost of the new textbooks ___ risen.'",
+   "o": [
+    "have",
+    "are",
+    "has",
+    "were"
+   ],
+   "a": 2,
+   "why": "head noun = cost"
+  },
+  {
+   "q": "'There was a fall ___ unemployment.'",
+   "o": [
+    "of",
+    "on",
+    "at",
+    "in"
+   ],
+   "a": 3,
+   "why": "fall in"
+  },
+  {
+   "q": "'___ friends came to my party, so I felt lonely.'",
+   "o": [
+    "Few",
+    "A few",
+    "Quite a few",
+    "Many"
+   ],
+   "a": 0,
+   "why": "รู้สึกเหงา → few (เชิงลบ)"
+  },
+  {
+   "q": "Fix: 'Having eaten lunch, the meeting started.'",
+   "o": [
+    "Having eaten lunch, the meeting was started.",
+    "Having eaten lunch, we started the meeting.",
+    "Having eaten lunch, it started.",
+    "Having eaten, the lunch started the meeting."
+   ],
+   "a": 1,
+   "why": "ประธาน = คนที่กิน"
+  },
+  {
+   "q": "Which is correct?",
+   "o": [
+    "Never I have seen this.",
+    "Never I saw this.",
+    "Never have I seen this.",
+    "Never seen I have this."
+   ],
+   "a": 2,
+   "why": "Never + have + I"
+  },
+  {
+   "q": "'It is essential that every student ___ the form.'",
+   "o": [
+    "signs",
+    "is signing",
+    "signed",
+    "sign"
+   ],
+   "a": 3,
+   "why": "subjunctive"
+  },
+  {
+   "q": "Which preposition follows 'decline'? 'a decline ___ sales'",
+   "o": [
+    "in",
+    "of",
+    "for",
+    "with"
+   ],
+   "a": 0,
+   "why": "decline in"
+  },
+  {
+   "q": "The best self-check order is:",
+   "o": [
+    "only spelling",
+    "meaning → the six errors → read aloud",
+    "read aloud only",
+    "count words only"
+   ],
+   "a": 1,
+   "why": "สามรอบ"
+  },
+  {
+   "q": "'The number of students who use the gym ___ increasing.'",
+   "o": [
+    "are",
+    "have",
+    "is",
+    "were"
+   ],
+   "a": 2,
+   "why": "head = number"
+  }
+ ]
+}

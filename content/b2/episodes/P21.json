@@ -1,0 +1,305 @@
+{
+ "id": "P21",
+ "week": 42,
+ "level": "C1",
+ "track": "sound",
+ "title_th": "ทำนองเสียงเล่าเรื่อง: ความตื่นเต้น ความประหลาดใจ และการหยุดเพื่อสร้างอารมณ์",
+ "title_en": "Expressive intonation for stories",
+ "goal_th": "ใช้เสียงเล่าเรื่องให้มีชีวิต: ช่วงเสียงกว้างเมื่อตื่นเต้น เสียงต่ำช้าเมื่อจริงจังหรือเศร้า หยุดก่อนจุดพีค เน้นคำสำคัญด้วยความสูงและความยาว เปลี่ยนความเร็ว (เร็วตอนเหตุการณ์เร่ง ช้าตอนสำคัญ) และใช้เสียงแสดงความรู้สึก (wow, oh no) ให้เป็นธรรมชาติ ใช้ได้ทั้ง IELTS Speaking Part 2 และการพรีเซนต์",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Same story, two voices. One flat, like reading a list. One that rises, slows, pauses before the surprise. Listeners remember the second one, every time.",
+    "Today: using pitch, speed and pauses so your stories sound alive."
+   ],
+   "th": [
+    "เรื่องเดียวกัน สองเสียง แบบหนึ่งเรียบเหมือนอ่านรายการ อีกแบบขึ้น ช้าลง หยุดก่อนจุดเซอร์ไพรส์ คนฟังจำแบบที่สองได้เสมอ",
+    "วันนี้ ใช้ระดับเสียง ความเร็ว และการหยุด ให้เรื่องเล่ามีชีวิต"
+   ],
+   "big": "And then… silence.",
+   "sub": "Stories that sound alive"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Three dials. Pitch: higher and wider for excitement, lower for serious moments. Speed: faster when things happen quickly, slower for the important part. Pauses: right before the surprise."
+   ],
+   "th": [
+    "สามปุ่ม ระดับเสียง: สูงและกว้างเมื่อตื่นเต้น ต่ำเมื่อจริงจัง ความเร็ว: เร็วเมื่อเหตุการณ์เร่ง ช้าเมื่อเป็นช่วงสำคัญ การหยุด: ก่อนจุดเซอร์ไพรส์"
+   ],
+   "head": "Three dials",
+   "rows": [
+    [
+     "pitch",
+     "wide range = excited · low, narrow = serious, sad"
+    ],
+    [
+     "speed",
+     "fast = action · slow = key moment"
+    ],
+    [
+     "pause",
+     "just before the surprise or punchline"
+    ],
+    [
+     "stress",
+     "longer and higher on the key word"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Flat reading versus storytelling. Notice where the voice rises, where it slows, and where it stops."
+   ],
+   "th": [
+    "อ่านแบบเรียบกับเล่าเรื่อง สังเกตว่าเสียงขึ้นตรงไหน ช้าลงตรงไหน และหยุดตรงไหน"
+   ],
+   "head": "Flat vs alive",
+   "a": {
+    "title": "Flat",
+    "items": [
+     "I opened the door and there was a cat in my bed.",
+     "(same pitch, same speed, no pause)"
+    ]
+   },
+   "b": {
+    "title": "Alive",
+    "items": [
+     "I opened the door… (pause)",
+     "and there… was a **CAT**… (slow, high)",
+     "**in my BED**. (stress, then fall)"
+    ]
+   }
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Listen to these story lines. Copy the rise, the slow-down and the pause."
+   ],
+   "th": [
+    "ฟังประโยคเล่าเรื่องเหล่านี้ เลียนแบบเสียงขึ้น การช้าลง และการหยุด"
+   ],
+   "head": "Copy the voice",
+   "v": "brian",
+   "items": [
+    [
+     "So I'm running for the bus, bag open, papers flying everywhere…",
+     "เร็ว: เหตุการณ์เร่ง"
+    ],
+    [
+     "And just as I reach the door… … it closes.",
+     "หยุดก่อนจุดพีค"
+    ],
+    [
+     "You will **never** guess who was driving.",
+     "เน้น never"
+    ],
+    [
+     "It was… my **old English teacher**.",
+     "หยุด + เน้น"
+    ],
+    [
+     "Honestly, I've **never** been so embarrassed in my **life**.",
+     "เน้นคำหลัก ปิดด้วยเสียงลง"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Reaction sounds make you sound natural. Wow, with a rise and fall. Oh no, low and slow. Seriously, rising for disbelief."
+   ],
+   "th": [
+    "เสียงตอบรับทำให้ฟังเป็นธรรมชาติ wow ขึ้นแล้วลง / oh no ต่ำและช้า / seriously ขึ้นเพื่อไม่อยากเชื่อ"
+   ],
+   "head": "Reaction sounds",
+   "rows": [
+    [
+     "wow",
+     "rise-fall: amazed"
+    ],
+    [
+     "oh no",
+     "low, slow: sympathy"
+    ],
+    [
+     "seriously?",
+     "rising: disbelief"
+    ],
+    [
+     "no way!",
+     "high, then fall: surprise"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Before a surprising reveal, the most effective technique is a short pause. Speeding up, a flat tone or whispering every word would weaken it.",
+    "The answer is pause just before the surprise."
+   ],
+   "th": [
+    "ก่อนเผยเรื่องเซอร์ไพรส์ เทคนิคที่ได้ผลที่สุดคือหยุดสั้น ๆ",
+    "คำตอบคือ หยุดก่อนจุดเซอร์ไพรส์"
+   ],
+   "head": "Best technique",
+   "q": "You're about to reveal the surprising end of your story. What should your voice do?",
+   "o": [
+    "speed up and rush it",
+    "pause just before the surprise",
+    "stay completely flat",
+    "whisper every word"
+   ],
+   "a": 1,
+   "why": "หยุดก่อนจุดเซอร์ไพรส์ สร้างความคาดหวัง"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Wide pitch for excitement, low for serious. Fast for action, slow for the key moment. Pause before the surprise. Stretch the key word.",
+    "Record yourself telling a thirty-second story. If you sound bored, so will they."
+   ],
+   "th": [
+    "ระดับเสียงกว้างเมื่อตื่นเต้น ต่ำเมื่อจริงจัง เร็วตอนเหตุการณ์ ช้าตอนสำคัญ หยุดก่อนเซอร์ไพรส์ ลากคำสำคัญ",
+    "อัดเสียงตัวเองเล่าเรื่องสามสิบวินาที ถ้าเสียงเราเบื่อ คนฟังก็จะเบื่อ"
+   ],
+   "text": "**ระดับเสียง**: กว้าง = ตื่นเต้น · ต่ำ = จริงจัง · **ความเร็ว**: เร็ว = เหตุการณ์ · ช้า = จุดสำคัญ · **หยุด** ก่อนเซอร์ไพรส์ · **เน้น** คำสำคัญให้สูงและยาว · เสียงตอบรับ: wow ↗↘ · oh no ↘ · seriously? ↗ · อัดเสียงตัวเองฟัง"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "To sound excited, your pitch should be:",
+   "o": [
+    "silent",
+    "flat",
+    "very low",
+    "wider and higher"
+   ],
+   "a": 3,
+   "why": "กว้างและสูง"
+  },
+  {
+   "q": "Where should you pause in a story?",
+   "o": [
+    "just before the surprise",
+    "in the middle of every word",
+    "never",
+    "only at the start"
+   ],
+   "a": 0,
+   "why": "ก่อนจุดเซอร์ไพรส์"
+  },
+  {
+   "q": "When describing fast action, your speed should be:",
+   "o": [
+    "slower",
+    "faster",
+    "the same",
+    "stopped"
+   ],
+   "a": 1,
+   "why": "เร็วขึ้น"
+  },
+  {
+   "q": "For a sad or serious moment, use:",
+   "o": [
+    "a laugh",
+    "high, fast pitch",
+    "low, slow pitch",
+    "a whisper only"
+   ],
+   "a": 2,
+   "why": "ต่ำและช้า"
+  },
+  {
+   "q": "How do you stress a key word?",
+   "o": [
+    "say it quietly",
+    "say it faster",
+    "skip it",
+    "make it longer and higher"
+   ],
+   "a": 3,
+   "why": "ยาวและสูง"
+  },
+  {
+   "q": "'Seriously?' with rising intonation shows:",
+   "o": [
+    "disbelief",
+    "boredom",
+    "agreement",
+    "sadness"
+   ],
+   "a": 0,
+   "why": "ไม่อยากเชื่อ"
+  },
+  {
+   "q": "Why record yourself telling a story?",
+   "o": [
+    "to post it online",
+    "to hear if you sound flat or alive",
+    "it's required in IELTS",
+    "to check spelling"
+   ],
+   "a": 1,
+   "why": "ฟังว่าเรียบหรือมีชีวิต"
+  },
+  {
+   "q": "A flat voice makes listeners feel:",
+   "o": [
+    "scared",
+    "excited",
+    "bored",
+    "hungry"
+   ],
+   "a": 2,
+   "why": "เบื่อ"
+  },
+  {
+   "q": "'Oh no' for sympathy is usually:",
+   "o": [
+    "shouted",
+    "high and fast",
+    "rising",
+    "low and slow"
+   ],
+   "a": 3,
+   "why": "ต่ำและช้า"
+  },
+  {
+   "q": "Which part of a story should be slowest?",
+   "o": [
+    "the key moment",
+    "the background",
+    "the introduction",
+    "the end of every sentence"
+   ],
+   "a": 0,
+   "why": "จุดสำคัญ"
+  },
+  {
+   "q": "Expressive intonation helps in IELTS Speaking with:",
+   "o": [
+    "Writing Task 1",
+    "Pronunciation and fluency",
+    "Reading speed",
+    "Spelling"
+   ],
+   "a": 1,
+   "why": "การออกเสียงและความคล่อง"
+  },
+  {
+   "q": "'No way!' for surprise usually goes:",
+   "o": [
+    "very low",
+    "flat",
+    "high, then falls",
+    "silent"
+   ],
+   "a": 2,
+   "why": "สูงแล้วลง"
+  }
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "id": "G41",
+ "week": 32,
+ "level": "C1",
+ "track": "grammar",
+ "title_th": "โครงสร้างไม่ระบุตัวบุคคล: It is widely acknowledged that…, X is thought to…",
+ "title_en": "Impersonal structures: It is widely acknowledged that…, X is thought to have…",
+ "goal_th": "รายงานความเชื่อหรือข้อเท็จจริงทั่วไปโดยไม่ต้องบอกว่าใครพูด: It is + V3 + that (It is widely acknowledged that…) และ ประธาน + be + V3 + to V1 / to have V3 (The building is thought to be… / He is believed to have left…) และ There is said to be… เลือกรูป to V1 สำหรับปัจจุบัน และ to have V3 สำหรับอดีต ใช้ในงานเขียนวิชาการและข่าว",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "People say the temple is eight hundred years old. Fine for a chat. In an essay: the temple is said to be eight hundred years old. Nobody named, and it sounds like research.",
+    "Today: the structures that report what people think, without saying which people."
+   ],
+   "th": [
+    "People say the temple is eight hundred years old ใช้คุยได้ ในเรียงความ: the temple is said to be eight hundred years old ไม่ระบุใคร และฟังเหมือนงานวิจัย",
+    "วันนี้ โครงสร้างที่รายงานสิ่งที่คนคิด โดยไม่ต้องบอกว่าใครคิด"
+   ],
+   "big": "It is said that…",
+   "sub": "Report beliefs without naming anyone"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Pattern one: it is, a past participle, then that. It is widely believed that. It is generally accepted that.",
+    "Add an adverb to sound precise: widely, generally, commonly."
+   ],
+   "th": [
+    "รูปที่หนึ่ง it is + V3 + that: it is widely believed that / it is generally accepted that",
+    "เติม adverb ให้แม่นยำ widely, generally, commonly"
+   ],
+   "head": "It is + V3 + that",
+   "rows": [
+    [
+     "belief",
+     "It is widely believed that…"
+    ],
+    [
+     "agreement",
+     "It is generally accepted / acknowledged that…"
+    ],
+    [
+     "report",
+     "It has been reported / suggested that…"
+    ],
+    [
+     "expectation",
+     "It is expected / estimated that…"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Pattern two starts with the real subject. The temple is said to be old. Sleep is known to improve memory.",
+    "For the past, use to have plus past participle. The king is believed to have built it."
+   ],
+   "th": [
+    "รูปที่สองขึ้นต้นด้วยประธานจริง The temple is said to be old / Sleep is known to improve memory",
+    "สำหรับอดีตใช้ to have + V3: The king is believed to have built it"
+   ],
+   "head": "Subject + be + V3 + to…",
+   "rows": [
+    [
+     "now",
+     "The temple is said to be 800 years old."
+    ],
+    [
+     "now, ongoing",
+     "Prices are expected to be rising."
+    ],
+    [
+     "past",
+     "The king is believed to have built it."
+    ],
+    [
+     "there",
+     "There is thought to be a hidden room."
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "The two patterns say the same thing. Choose by what you want as the topic of the sentence.",
+    "If the paragraph is about the temple, start with the temple."
+   ],
+   "th": [
+    "สองรูปความหมายเดียวกัน เลือกตามสิ่งที่อยากให้เป็นหัวเรื่องของประโยค",
+    "ถ้าย่อหน้าพูดถึงวัด ให้ขึ้นต้นด้วยวัด"
+   ],
+   "head": "Same meaning, different topic",
+   "a": {
+    "title": "It is … that",
+    "items": [
+     "**It is thought that** the fire **started** in the kitchen.",
+     "**It is estimated that** 2 million people **visit** each year."
+    ]
+   },
+   "b": {
+    "title": "Subject + to",
+    "items": [
+     "The fire **is thought to have started** in the kitchen.",
+     "2 million people **are estimated to visit** each year."
+    ]
+   }
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five sentences you might read in a textbook or a news report. Listen, then repeat."
+   ],
+   "th": [
+    "ห้าประโยคที่อาจเจอในตำราหรือข่าว ฟังแล้วพูดตาม"
+   ],
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "**It is widely acknowledged that** sleep affects learning.",
+     "เป็นที่ยอมรับกันอย่างกว้างขวางว่า"
+    ],
+    [
+     "The painting **is believed to have been** stolen in 1990.",
+     "เชื่อกันว่าถูกขโมยไปเมื่อปี 1990"
+    ],
+    [
+     "Exercise **is known to reduce** stress.",
+     "เป็นที่รู้กันว่าช่วยลดความเครียด"
+    ],
+    [
+     "**There is said to be** a tunnel under the old palace.",
+     "ว่ากันว่ามีอุโมงค์"
+    ],
+    [
+     "The project **is expected to be completed** by 2028.",
+     "คาดว่าจะเสร็จภายในปี 2028"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Four slips: the wrong time with to, missing it, a doubled subject, and an active verb where you need the passive."
+   ],
+   "th": [
+    "สี่จุดพลาด เวลาผิดหลัง to ลืม it ประธานซ้ำ และใช้กริยาแบบ active ตรงที่ต้องใช้ passive"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "He is believed to leave the country last year.",
+     "He is believed **to have left** the country last year.",
+     "อดีต → to have + V3"
+    ],
+    [
+     "Is widely accepted that smoking is harmful.",
+     "**It** is widely accepted that…",
+     "ต้องมี it"
+    ],
+    [
+     "The bridge it is said to be unsafe.",
+     "The bridge **is said to be** unsafe.",
+     "ประธานตัวเดียว"
+    ],
+    [
+     "It believes that the fire started at night.",
+     "It **is believed** that…",
+     "ต้องเป็น passive: is believed"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Last year is the past, so we need to have plus past participle. To be and to resign are present.",
+    "The answer is to have resigned: the minister is reported to have resigned last year."
+   ],
+   "th": [
+    "last year คืออดีต จึงต้องใช้ to have + V3 / to be และ to resign เป็นปัจจุบัน",
+    "คำตอบคือ to have resigned"
+   ],
+   "head": "TOEIC Part 5",
+   "q": "The former minister is reported ___ from the board last year.",
+   "o": [
+    "to resign",
+    "to have resigned",
+    "resigning",
+    "that he resigned"
+   ],
+   "a": 1,
+   "why": "อดีต (last year) → is reported + to have + V3"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "It is plus past participle plus that. Or subject plus be plus past participle plus to. Use to have for the past.",
+    "Add widely or generally, and you sound like a researcher, not a gossip."
+   ],
+   "th": [
+    "it is + V3 + that หรือ ประธาน + be + V3 + to ใช้ to have สำหรับอดีต",
+    "เติม widely หรือ generally แล้วจะฟังเหมือนนักวิจัย ไม่ใช่คนนินทา"
+   ],
+   "text": "**It is widely believed / generally accepted / estimated that…** · **X is said / thought / known to + V1** (ปัจจุบัน) · **X is believed to have + V3** (อดีต) · **There is said to be…** · เลือกรูปตามหัวเรื่องของย่อหน้า"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "It is widely ___ that exercise improves mood.",
+   "o": [
+    "accept",
+    "acceptance",
+    "accepting",
+    "accepted"
+   ],
+   "a": 3,
+   "why": "It is + V3 + that"
+  },
+  {
+   "q": "The castle is thought ___ over 500 years old.",
+   "o": [
+    "to be",
+    "being",
+    "to have",
+    "that is"
+   ],
+   "a": 0,
+   "why": "ปัจจุบัน → to be"
+  },
+  {
+   "q": "The thief is believed ___ the country last night.",
+   "o": [
+    "to leave",
+    "to have left",
+    "leaving",
+    "left"
+   ],
+   "a": 1,
+   "why": "อดีต (last night) → to have + V3"
+  },
+  {
+   "q": "___ is estimated that 30% of students work part-time.",
+   "o": [
+    "There",
+    "This",
+    "It",
+    "That"
+   ],
+   "a": 2,
+   "why": "It is estimated that"
+  },
+  {
+   "q": "There ___ to be a ghost in the old library.",
+   "o": [
+    "is saying",
+    "says",
+    "said",
+    "is said"
+   ],
+   "a": 3,
+   "why": "There is said to be"
+  },
+  {
+   "q": "Choose the correct sentence.",
+   "o": [
+    "It is believed that the plan will fail.",
+    "It believes that the plan will fail.",
+    "Is believed that the plan will fail.",
+    "It is believe that the plan will fail."
+   ],
+   "a": 0,
+   "why": "It is + V3 (believed) + that"
+  },
+  {
+   "q": "Green tea is known ___ antioxidants.",
+   "o": [
+    "containing",
+    "to contain",
+    "to have contained",
+    "contains"
+   ],
+   "a": 1,
+   "why": "ข้อเท็จจริงปัจจุบัน → to contain"
+  },
+  {
+   "q": "The fire is thought ___ in the kitchen.",
+   "o": [
+    "to start",
+    "starting",
+    "to have started",
+    "started"
+   ],
+   "a": 2,
+   "why": "เหตุการณ์ในอดีต → to have started"
+  },
+  {
+   "q": "Which is most suitable for an academic essay?",
+   "o": [
+    "People say social media is bad.",
+    "My friend says social media is bad.",
+    "Everyone knows social media is bad.",
+    "It is often argued that social media harms well-being."
+   ],
+   "a": 3,
+   "why": "โครงสร้างไม่ระบุตัวบุคคล + hedge = ภาษาวิชาการ"
+  },
+  {
+   "q": "The new station is expected ___ in 2028.",
+   "o": [
+    "to open",
+    "to have opened",
+    "opening",
+    "opened"
+   ],
+   "a": 0,
+   "why": "อนาคต/ปัจจุบัน → to open"
+  },
+  {
+   "q": "Rewrite: 'People believe that the statue was made in 1200.' → The statue is believed ___ in 1200.",
+   "o": [
+    "to make",
+    "to have been made",
+    "to be made",
+    "making"
+   ],
+   "a": 1,
+   "why": "อดีต + passive → to have been made"
+  },
+  {
+   "q": "It ___ that the company will cut 200 jobs.",
+   "o": [
+    "has reported",
+    "reports",
+    "has been reported",
+    "is reporting"
+   ],
+   "a": 2,
+   "why": "It has been reported that (passive)"
+  }
+ ],
+ "notes": [
+  {
+   "h": "โครงสร้างไม่ระบุบุคคล",
+   "items": [
+    "It is widely believed / generally accepted that…",
+    "It has been reported / estimated that…",
+    "X is said / thought / known to + V1",
+    "X is believed to have + V3 (อดีต)",
+    "There is said to be…"
+   ]
+  }
+ ]
+}

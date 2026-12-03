@@ -1,0 +1,303 @@
+{
+ "id": "I38",
+ "week": 44,
+ "level": "C1",
+ "track": "ielts",
+ "title_th": "ฟังการอภิปรายในสัมมนา: IELTS Listening Part 3 และห้องเรียนจริง",
+ "title_en": "Listening to seminar discussions",
+ "goal_th": "ฟังการอภิปรายที่มีหลายคนพูด (IELTS Part 3 และสัมมนาจริง): ติดตามว่าใครพูดอะไร แยกความเห็นที่ตกลงกับไม่ตกลง จับการเปลี่ยนใจ (Actually, now that you mention it…) จับข้อตกลงสุดท้าย ตอบ matching / multiple choice เรื่องความเห็นของแต่ละคน และระวังตัวเลือกที่ถูกพูดถึงแต่ถูกปฏิเสธ",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Three students and a tutor, all talking about their project. One suggests interviews, another says surveys, the tutor hesitates, and they end up choosing something else entirely. Which method did they choose?",
+    "Today: following a discussion, tracking who thinks what, and catching the final decision."
+   ],
+   "th": [
+    "นักศึกษาสามคนกับอาจารย์ คุยกันเรื่องโปรเจกต์ คนหนึ่งเสนอสัมภาษณ์ อีกคนบอกแบบสอบถาม อาจารย์ลังเล แล้วสุดท้ายเลือกอย่างอื่นเลย พวกเขาเลือกวิธีไหน",
+    "วันนี้ ติดตามการอภิปราย จับว่าใครคิดอะไร และจับการตัดสินใจสุดท้าย"
+   ],
+   "big": "Who decided what?",
+   "sub": "Following a discussion"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Agreement and disagreement have signals. That's a good point. I'm with you there. Versus: I'm not so sure. I see it differently. Hmm, maybe, but."
+   ],
+   "th": [
+    "การเห็นด้วยและไม่เห็นด้วยมีสัญญาณ That's a good point / I'm with you there กับ I'm not so sure / I see it differently / Hmm, maybe, but"
+   ],
+   "head": "Agree or disagree?",
+   "rows": [
+    [
+     "agree",
+     "That's a good point. · I'm with you there. · Exactly."
+    ],
+    [
+     "partly",
+     "Up to a point. · Maybe, but…"
+    ],
+    [
+     "disagree",
+     "I'm not so sure. · I see it differently."
+    ],
+    [
+     "tutor doubt",
+     "Have you thought about…? (= probably a problem)"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "The answer is usually what's finally decided, not what's first suggested. Listen for: so we'll go with, let's settle on, in that case, actually."
+   ],
+   "th": [
+    "คำตอบมักเป็นสิ่งที่ตัดสินใจสุดท้าย ไม่ใช่สิ่งที่เสนอแรก ฟังคำว่า so we'll go with, let's settle on, in that case, actually"
+   ],
+   "head": "Catch the final decision",
+   "rows": [
+    [
+     "decision",
+     "So we'll go with… · Let's settle on…"
+    ],
+    [
+     "change",
+     "Actually, now that you mention it… · On second thoughts…"
+    ],
+    [
+     "reject",
+     "That might be too time-consuming. · Let's not."
+    ],
+    [
+     "trap",
+     "mentioned ≠ chosen"
+    ]
+   ]
+  },
+  {
+   "k": "dialogue",
+   "say": [
+    "A short seminar discussion. Track each person's view, and the final choice."
+   ],
+   "th": [
+    "การอภิปรายสัมมนาสั้น ๆ ติดตามความเห็นของแต่ละคน และการเลือกสุดท้าย"
+   ],
+   "head": "Choosing a research method",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "george"
+    },
+    {
+     "name": "Ken",
+     "v": "eric"
+    },
+    {
+     "name": "Tom",
+     "v": "chris"
+    }
+   ],
+   "turns": [
+    [
+     1,
+     "I think we should do interviews. We'd get really detailed answers.",
+     "ผมว่าเราควรสัมภาษณ์ จะได้คำตอบละเอียดมาก"
+    ],
+    [
+     2,
+     "I'm not so sure. Interviews take ages. An online survey would reach more people.",
+     "ผมไม่ค่อยแน่ใจ สัมภาษณ์ใช้เวลานาน แบบสอบถามออนไลน์ได้คนเยอะกว่า"
+    ],
+    [
+     0,
+     "Have you thought about response rates? Online surveys often get very few replies.",
+     "เคยคิดเรื่องอัตราการตอบกลับไหม แบบสอบถามออนไลน์มักมีคนตอบน้อยมาก"
+    ],
+    [
+     2,
+     "Hmm, true. On second thoughts, maybe that's risky.",
+     "อืม จริง คิดอีกที อาจจะเสี่ยง"
+    ],
+    [
+     1,
+     "What about a short paper survey in lectures, then a few interviews?",
+     "แล้วแบบสอบถามกระดาษสั้น ๆ ในห้องเรียน แล้วสัมภาษณ์อีกนิดหน่อยล่ะ"
+    ],
+    [
+     0,
+     "That's a good balance. So you'll go with a mixed approach.",
+     "สมดุลดี งั้นก็ใช้วิธีผสม"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Interviews and online surveys were both suggested, then questioned. The tutor confirms the final choice: a paper survey plus a few interviews, a mixed approach.",
+    "The answer is a mixed approach."
+   ],
+   "th": [
+    "ทั้งสัมภาษณ์และแบบสอบถามออนไลน์ถูกเสนอแล้วถูกตั้งคำถาม อาจารย์ยืนยันการเลือกสุดท้าย แบบสอบถามกระดาษบวกสัมภาษณ์เล็กน้อย = วิธีผสม",
+    "คำตอบคือวิธีผสม"
+   ],
+   "head": "IELTS Part 3",
+   "q": "Which research method do the students finally choose?",
+   "o": [
+    "interviews only",
+    "an online survey",
+    "a paper survey plus some interviews",
+    "no research at all"
+   ],
+   "a": 2,
+   "why": "สุดท้าย: So you'll go with a mixed approach · สิ่งที่เสนอก่อนถูกตั้งคำถามแล้ว"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Track each speaker's view. Listen for agreement and doubt signals. Wait for the final decision: so we'll go with, on second thoughts, in that case.",
+    "Mentioned is not chosen. The last word usually wins."
+   ],
+   "th": [
+    "ติดตามความเห็นของแต่ละคน ฟังสัญญาณเห็นด้วยและสงสัย รอการตัดสินใจสุดท้าย so we'll go with, on second thoughts, in that case",
+    "ถูกพูดถึงไม่ใช่ถูกเลือก คำพูดสุดท้ายมักชนะ"
+   ],
+   "text": "เห็นด้วย: **That's a good point · I'm with you there** · ไม่เห็นด้วย: **I'm not so sure · I see it differently** · อาจารย์สงสัย: **Have you thought about…?** · เปลี่ยนใจ: **On second thoughts · Actually** · ตัดสิน: **So we'll go with… · Let's settle on…** · **ถูกพูดถึง ≠ ถูกเลือก**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'I'm with you there' means:",
+   "o": [
+    "I'm leaving",
+    "I disagree",
+    "I'm next to you",
+    "I agree"
+   ],
+   "a": 3,
+   "why": "เห็นด้วย"
+  },
+  {
+   "q": "'I'm not so sure' usually signals:",
+   "o": [
+    "mild disagreement",
+    "full agreement",
+    "a decision",
+    "a joke"
+   ],
+   "a": 0,
+   "why": "ไม่ค่อยเห็นด้วย"
+  },
+  {
+   "q": "A tutor says 'Have you thought about the cost?' This usually suggests:",
+   "o": [
+    "full approval",
+    "a possible problem",
+    "a new topic",
+    "the end of the class"
+   ],
+   "a": 1,
+   "why": "ชี้ปัญหา"
+  },
+  {
+   "q": "'On second thoughts…' signals:",
+   "o": [
+    "a question",
+    "agreement",
+    "a change of mind",
+    "a summary"
+   ],
+   "a": 2,
+   "why": "เปลี่ยนใจ"
+  },
+  {
+   "q": "In Part 3, the correct answer is usually:",
+   "o": [
+    "the tutor's first word",
+    "the first suggestion",
+    "the longest idea",
+    "the final decision"
+   ],
+   "a": 3,
+   "why": "สิ่งที่ตัดสินสุดท้าย"
+  },
+  {
+   "q": "'So we'll go with option B' signals:",
+   "o": [
+    "a decision",
+    "a doubt",
+    "a new suggestion",
+    "a disagreement"
+   ],
+   "a": 0,
+   "why": "ตัดสินใจ"
+  },
+  {
+   "q": "An option that was mentioned but rejected is:",
+   "o": [
+    "always correct",
+    "a common trap",
+    "never in the test",
+    "a hint"
+   ],
+   "a": 1,
+   "why": "กับดัก"
+  },
+  {
+   "q": "'Up to a point' means:",
+   "o": [
+    "completely disagree",
+    "completely agree",
+    "partly agree",
+    "no opinion"
+   ],
+   "a": 2,
+   "why": "เห็นด้วยบางส่วน"
+  },
+  {
+   "q": "Why were interviews rejected at first?",
+   "o": [
+    "they're too cheap",
+    "they're illegal",
+    "the tutor hates them",
+    "they take a long time"
+   ],
+   "a": 3,
+   "why": "ใช้เวลานาน"
+  },
+  {
+   "q": "Why was the online survey questioned?",
+   "o": [
+    "low response rates",
+    "too expensive",
+    "too many replies",
+    "no internet"
+   ],
+   "a": 0,
+   "why": "คนตอบน้อย"
+  },
+  {
+   "q": "'That's a good balance' from the tutor shows:",
+   "o": [
+    "rejection",
+    "approval",
+    "confusion",
+    "boredom"
+   ],
+   "a": 1,
+   "why": "เห็นชอบ"
+  },
+  {
+   "q": "Best strategy for discussion questions:",
+   "o": [
+    "only listen to the tutor",
+    "write the first idea you hear",
+    "track each speaker and wait for the final decision",
+    "guess before listening"
+   ],
+   "a": 2,
+   "why": "ติดตามและรอการตัดสินใจ"
+  }
+ ]
+}

@@ -1,0 +1,355 @@
+{
+ "id": "V12",
+ "week": 29,
+ "level": "C1",
+ "track": "vocab",
+ "title_th": "Hedging และ Boosting: พูดให้หนักแน่นหรือระมัดระวังพอดีกับหลักฐาน",
+ "title_en": "Hedging and boosting: claims as strong as the evidence",
+ "goal_th": "ลดน้ำหนักคำกล่าวอ้างด้วย hedge (may, appear to, tend to, suggest, to some extent, it is likely that) เพิ่มน้ำหนักด้วย booster (clearly, undoubtedly, demonstrate, strong evidence) เลือกระดับให้ตรงกับหลักฐาน แยก suggest / indicate / show / prove และหลีกเลี่ยง hedge ซ้อนจนไม่มีความหมาย",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Coffee cures cancer. That's a headline. Coffee may be linked to a lower risk of some cancers. That's a scientist.",
+    "Today: the words that set how sure you sound, and how to match them to your evidence."
+   ],
+   "th": [
+    "Coffee cures cancer นั่นคือพาดหัวข่าว / Coffee may be linked to a lower risk of some cancers นั่นคือนักวิทยาศาสตร์",
+    "วันนี้ คำที่ตั้งระดับความมั่นใจ และวิธีจับคู่กับหลักฐาน"
+   ],
+   "big": "May. Clearly. Proves.",
+   "sub": "Sound exactly as sure as you are"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Hedges make a claim softer. Modals like may and might. Verbs like appear, seem, tend and suggest. Phrases like to some extent.",
+    "They don't make you sound weak. They make you sound careful, and examiners reward careful."
+   ],
+   "th": [
+    "hedge ทำให้คำกล่าวอ้างเบาลง modal เช่น may, might / กริยาเช่น appear, seem, tend, suggest / วลีเช่น to some extent",
+    "ไม่ได้ทำให้ฟังดูอ่อน แต่ฟังดูรอบคอบ และผู้ตรวจให้คะแนนความรอบคอบ"
+   ],
+   "head": "Hedges: soften",
+   "rows": [
+    [
+     "modal",
+     "may · might · could"
+    ],
+    [
+     "verb",
+     "appear to · seem to · tend to · suggest"
+    ],
+    [
+     "adverb",
+     "possibly · probably · largely · generally"
+    ],
+    [
+     "phrase",
+     "to some extent · in many cases · it is likely that"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Boosters do the opposite. Clearly, undoubtedly, it is evident that. Use them only when the evidence is strong.",
+    "A booster on weak evidence is the fastest way to lose a reader's trust."
+   ],
+   "th": [
+    "booster ทำตรงข้าม clearly, undoubtedly, it is evident that ใช้เฉพาะเมื่อหลักฐานหนักแน่น",
+    "booster บนหลักฐานอ่อน คือวิธีที่เร็วที่สุดที่จะเสียความเชื่อใจของผู้อ่าน"
+   ],
+   "head": "Boosters: strengthen",
+   "rows": [
+    [
+     "adverb",
+     "clearly · undoubtedly · certainly"
+    ],
+    [
+     "verb",
+     "demonstrate · confirm · establish"
+    ],
+    [
+     "phrase",
+     "it is evident that · there is strong evidence that"
+    ],
+    [
+     "careful!",
+     "prove = 100%: rare in research"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Picture a line from guess to fact. Suggest sits low, indicate in the middle, show and demonstrate higher, prove at the very end.",
+    "Pick the verb that sits where your evidence sits."
+   ],
+   "th": [
+    "นึกภาพเส้นจากเดาไปถึงข้อเท็จจริง suggest อยู่ต่ำ indicate อยู่กลาง show และ demonstrate สูงขึ้น prove อยู่สุดปลาย",
+    "เลือกกริยาที่อยู่ตรงกับระดับหลักฐานของเรา"
+   ],
+   "head": "Reporting verbs, weak to strong",
+   "rows": [
+    [
+     "suggest",
+     "weak: one small study, early results"
+    ],
+    [
+     "indicate",
+     "moderate: some data points the same way"
+    ],
+    [
+     "show",
+     "good: clear results"
+    ],
+    [
+     "demonstrate",
+     "strong: large, repeated studies"
+    ],
+    [
+     "prove",
+     "100%: rare outside maths"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Same finding, three strengths. Listen to how each version changes how sure the writer sounds."
+   ],
+   "th": [
+    "ผลการวิจัยเดียวกัน สามระดับ ฟังว่าแต่ละแบบเปลี่ยนความมั่นใจของผู้เขียนอย่างไร"
+   ],
+   "head": "One finding, three strengths",
+   "v": "george",
+   "items": [
+    [
+     "Exercise **may** improve memory in older adults.",
+     "อาจจะ (หลักฐานน้อย)"
+    ],
+    [
+     "The data **indicate** that exercise **tends to** improve memory.",
+     "มีแนวโน้ม (หลักฐานปานกลาง)"
+    ],
+    [
+     "Large trials **clearly demonstrate** that exercise improves memory.",
+     "ชัดเจน (หลักฐานแข็งแรง)"
+    ],
+    [
+     "**To some extent**, social media **can** reduce loneliness.",
+     "ในระดับหนึ่ง"
+    ],
+    [
+     "**It is evident that** the policy has reduced crime.",
+     "เห็นได้ชัดว่า"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Three traps. Proving with one small study. Stacking hedges until the sentence says nothing. And always or never in an essay."
+   ],
+   "th": [
+    "สามกับดัก ใช้ prove กับงานวิจัยเล็ก ๆ ชิ้นเดียว ซ้อน hedge จนประโยคไม่มีความหมาย และใช้ always หรือ never ในเรียงความ"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "One small survey proves that students are lazy.",
+     "One small survey **suggests that some** students **may** lack motivation.",
+     "หลักฐานน้อย → suggest + may"
+    ],
+    [
+     "It might possibly perhaps be somewhat true.",
+     "It **may** be true.",
+     "hedge ตัวเดียวพอ ซ้อนหลายตัวฟังไม่มั่นใจ"
+    ],
+    [
+     "Technology always makes people lazy.",
+     "Technology **can** make **some** people less active.",
+     "always เหมารวม → can + some"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "One study of forty students is weak evidence. Proves and clearly demonstrates are too strong. Has nothing to do with is wrong.",
+    "The best fit is suggests: a study of forty students suggests that music may help concentration."
+   ],
+   "th": [
+    "งานวิจัยนักศึกษาสี่สิบคนชิ้นเดียวเป็นหลักฐานอ่อน proves และ clearly demonstrates แรงเกินไป",
+    "ที่พอดีคือ suggests: a study of forty students suggests that music may help concentration"
+   ],
+   "head": "IELTS: match the evidence",
+   "q": "A single study of 40 students found that music helped some of them concentrate. Which sentence best reports it?",
+   "o": [
+    "The study proves that music improves concentration.",
+    "The study suggests that music may help concentration.",
+    "The study clearly demonstrates music always works.",
+    "Music has nothing to do with concentration."
+   ],
+   "a": 1,
+   "why": "หลักฐานจำกัด (40 คน, บางคน) → suggests + may · prove / clearly demonstrate / always แรงเกินหลักฐาน"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Hedge when the evidence is limited, boost when it's strong, and never prove what you've only suggested.",
+    "One hedge per claim is enough."
+   ],
+   "th": [
+    "hedge เมื่อหลักฐานจำกัด boost เมื่อหลักฐานแข็ง และอย่า prove สิ่งที่แค่ suggest",
+    "หนึ่งคำกล่าวอ้าง hedge ตัวเดียวพอ"
+   ],
+   "text": "**hedge**: may · tend to · appear to · suggest · to some extent · it is likely that · **boost**: clearly · undoubtedly · demonstrate · it is evident that · กริยารายงาน: suggest < indicate < show < demonstrate < **prove** (เกือบไม่ใช้) · ระดับคำ = ระดับหลักฐาน · hedge ตัวเดียวพอ"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which is a hedge?",
+   "o": [
+    "clearly",
+    "undoubtedly",
+    "demonstrate",
+    "tend to"
+   ],
+   "a": 3,
+   "why": "tend to = มีแนวโน้ม (ลดน้ำหนัก) · ที่เหลือเป็น booster"
+  },
+  {
+   "q": "Which reporting verb is the WEAKEST?",
+   "o": [
+    "suggest",
+    "demonstrate",
+    "show",
+    "prove"
+   ],
+   "a": 0,
+   "why": "suggest อ่อนที่สุด · prove แรงที่สุด"
+  },
+  {
+   "q": "A large study of 50,000 people found a strong link. Best verb?",
+   "o": [
+    "suggests",
+    "demonstrates",
+    "might hint",
+    "guesses"
+   ],
+   "a": 1,
+   "why": "หลักฐานแข็ง (ขนาดใหญ่ ผลชัด) → demonstrates"
+  },
+  {
+   "q": "What's wrong with: 'It might possibly perhaps be true'?",
+   "o": [
+    "Nothing",
+    "Wrong tense",
+    "Too many hedges",
+    "It's too strong"
+   ],
+   "a": 2,
+   "why": "hedge ซ้อนสามตัว → ใช้ตัวเดียว: It may be true."
+  },
+  {
+   "q": "Choose the best academic sentence.",
+   "o": [
+    "Video games always cause violence.",
+    "Everyone agrees games are violent.",
+    "Video games are 100% bad.",
+    "Video games may contribute to aggression in some players."
+   ],
+   "a": 3,
+   "why": "may + contribute to + some = อ้างพอดีกับหลักฐาน"
+  },
+  {
+   "q": "'It is evident that…' is a:",
+   "o": [
+    "booster",
+    "hedge",
+    "question",
+    "conclusion only"
+   ],
+   "a": 0,
+   "why": "it is evident that = เห็นได้ชัดว่า (booster)"
+  },
+  {
+   "q": "Why do examiners reward hedging?",
+   "o": [
+    "It makes essays longer",
+    "It shows careful, accurate claims",
+    "It hides grammar mistakes",
+    "It's more informal"
+   ],
+   "a": 1,
+   "why": "hedging แสดงความรอบคอบและแม่นยำในการอ้าง"
+  },
+  {
+   "q": "'The results ___ that sleep affects grades, but more research is needed.'",
+   "o": [
+    "prove",
+    "certify",
+    "indicate",
+    "guarantee"
+   ],
+   "a": 2,
+   "why": "but more research is needed → หลักฐานปานกลาง → indicate"
+  },
+  {
+   "q": "Which phrase softens a claim?",
+   "o": [
+    "definitely",
+    "without doubt",
+    "it is certain that",
+    "to some extent"
+   ],
+   "a": 3,
+   "why": "to some extent = ในระดับหนึ่ง"
+  },
+  {
+   "q": "Which word should you almost never use about a single study?",
+   "o": [
+    "prove",
+    "indicate",
+    "suggest",
+    "appear"
+   ],
+   "a": 0,
+   "why": "prove = พิสูจน์ 100% งานวิจัยชิ้นเดียวแทบไม่เคยพิสูจน์ได้"
+  },
+  {
+   "q": "'Online learning ___ suit adults with jobs.' Best hedge:",
+   "o": [
+    "always does",
+    "tends to",
+    "never will",
+    "certainly must"
+   ],
+   "a": 1,
+   "why": "tends to = มีแนวโน้ม (hedge พอดี)"
+  },
+  {
+   "q": "Which sentence uses a booster appropriately?",
+   "o": [
+    "Based on one interview, it is clear that all managers are unhappy.",
+    "Maybe clearly the sky is green.",
+    "After decades of data from 40 countries, there is strong evidence that smoking causes cancer.",
+    "It is undoubtedly possible that perhaps it rains."
+   ],
+   "a": 2,
+   "why": "หลักฐานหลายสิบปี 40 ประเทศ → strong evidence เหมาะสม"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ระดับความมั่นใจ",
+   "items": [
+    "hedge: may · tend to · appear to · to some extent · it is likely that",
+    "boost: clearly · undoubtedly · it is evident that · strong evidence",
+    "suggest < indicate < show < demonstrate < prove"
+   ]
+  }
+ ]
+}

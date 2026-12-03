@@ -1,0 +1,322 @@
+{
+ "id": "T31",
+ "week": 49,
+ "level": "C1",
+ "track": "talk",
+ "title_th": "บริหารโปรเจกต์กลุ่ม: แบ่งงาน ตามงาน จัดการคนไม่ช่วย และปิดงาน",
+ "title_en": "Managing group projects",
+ "goal_th": "บริหารโปรเจกต์กลุ่มในมหาวิทยาลัยด้วยภาษาอังกฤษ: วางแผนและแบ่งงานตามจุดแข็ง (Who'd like to take on…?) ตั้ง deadline ภายใน ตามงานอย่างสุภาพ (Just checking in on…) จัดการสมาชิกที่ไม่ช่วยโดยไม่ทะเลาะ (I've noticed…, Is everything OK?) แก้ความขัดแย้ง และรวมงานให้เป็นเสียงเดียวกันก่อนส่ง",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Four people, one project, and one person who hasn't replied for a week. Every student knows this story. The English for handling it calmly is a skill employers pay for.",
+    "Today: planning, following up, dealing with a free rider, and finishing strong."
+   ],
+   "th": [
+    "สี่คน หนึ่งโปรเจกต์ และหนึ่งคนที่ไม่ตอบมาหนึ่งสัปดาห์ นักศึกษาทุกคนรู้เรื่องนี้ ภาษาอังกฤษสำหรับจัดการอย่างใจเย็นคือทักษะที่นายจ้างยอมจ่ายเงินให้",
+    "วันนี้ วางแผน ตามงาน จัดการคนที่ไม่ช่วย และจบงานให้ดี"
+   ],
+   "big": "Just checking in…",
+   "sub": "Projects that actually finish"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Plan by strengths. Who'd like to take on the research? Mai, you're great with design. Could you handle the slides? Then set internal deadlines before the real one."
+   ],
+   "th": [
+    "วางแผนตามจุดแข็ง Who'd like to take on the research? / Mai, you're great with design. Could you handle the slides? แล้วตั้ง deadline ภายในก่อนวันส่งจริง"
+   ],
+   "head": "Plan and divide",
+   "rows": [
+    [
+     "volunteer",
+     "Who'd like to take on the research?"
+    ],
+    [
+     "strengths",
+     "You're great with data. Could you handle the charts?"
+    ],
+    [
+     "internal deadline",
+     "Let's aim to have drafts by Wednesday."
+    ],
+    [
+     "shared doc",
+     "Let's put everything in one shared folder."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Follow up politely. Just checking in on the slides. How's it going? Do you need a hand with anything? A gentle reminder that drafts are due Wednesday."
+   ],
+   "th": [
+    "ตามงานอย่างสุภาพ Just checking in on the slides / How's it going? / Do you need a hand with anything? / A gentle reminder that drafts are due Wednesday"
+   ],
+   "head": "Following up",
+   "rows": [
+    [
+     "check in",
+     "Just checking in on your section. How's it going?"
+    ],
+    [
+     "offer help",
+     "Do you need a hand with anything?"
+    ],
+    [
+     "remind",
+     "A gentle reminder that drafts are due Wednesday."
+    ],
+    [
+     "escalate (polite)",
+     "We're a bit behind. Could we find a time today to catch up?"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "The free rider. Talk privately first. Describe, don't accuse. Ask if everything's OK. Agree a small next step. Only involve the tutor if nothing changes."
+   ],
+   "th": [
+    "คนไม่ช่วยงาน คุยเป็นการส่วนตัวก่อน บรรยาย ไม่กล่าวหา ถามว่าโอเคไหม ตกลงขั้นต่อไปเล็ก ๆ ปรึกษาอาจารย์ถ้าไม่มีอะไรเปลี่ยน"
+   ],
+   "head": "Handling a free rider",
+   "rows": [
+    [
+     "describe",
+     "I've noticed your section hasn't been uploaded yet."
+    ],
+    [
+     "ask",
+     "Is everything OK? Is there anything getting in the way?"
+    ],
+    [
+     "agree",
+     "Could you send a first draft by Friday?"
+    ],
+    [
+     "last step",
+     "If we're still stuck, we may need to talk to the tutor together."
+    ]
+   ]
+  },
+  {
+   "k": "dialogue",
+   "say": [
+    "A private message to a teammate who's gone quiet. Notice there's no blame."
+   ],
+   "th": [
+    "ข้อความส่วนตัวถึงเพื่อนที่เงียบหายไป สังเกตว่าไม่มีการกล่าวโทษ"
+   ],
+   "head": "Checking in",
+   "cast": [
+    {
+     "name": "Pete",
+     "v": "liam"
+    },
+    {
+     "name": "Tom",
+     "v": "chris"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Hey Tom, just checking in. I've noticed the data section isn't in the folder yet. Is everything OK?",
+     "เฮ้ Tom แค่มาถามดู เห็นว่าส่วนข้อมูลยังไม่ได้อยู่ในโฟลเดอร์ ทุกอย่างโอเคไหม"
+    ],
+    [
+     1,
+     "Sorry, man. I've had three exams this week. I totally lost track.",
+     "ขอโทษนะ สัปดาห์นี้สอบสามวิชา ลืมไปเลย"
+    ],
+    [
+     0,
+     "No worries, that sounds rough. Could you get a first draft in by Friday? Even rough notes would help.",
+     "ไม่เป็นไร ฟังดูหนักมาก ส่งร่างแรกภายในวันศุกร์ได้ไหม แค่โน้ตคร่าว ๆ ก็ช่วยได้"
+    ],
+    [
+     1,
+     "Yeah, Friday's fine. Thanks for being cool about it.",
+     "ได้ วันศุกร์โอเค ขอบคุณที่ใจเย็นนะ"
+    ],
+    [
+     0,
+     "Of course. And if you need a hand with the charts, just ask.",
+     "แน่นอน ถ้าต้องการช่วยเรื่องกราฟก็บอกได้เลย"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The best first step with a quiet teammate is a private, blame-free check-in. Complaining to the tutor immediately or posting in the group chat escalates too fast.",
+    "The answer is the private check-in."
+   ],
+   "th": [
+    "ขั้นแรกที่ดีที่สุดกับเพื่อนที่เงียบคือถามส่วนตัวแบบไม่กล่าวโทษ",
+    "คำตอบคือการถามส่วนตัว"
+   ],
+   "head": "Best first step",
+   "q": "A teammate hasn't contributed for a week. What's the best first step?",
+   "o": [
+    "Complain to the tutor immediately",
+    "Message them privately: 'Just checking in. Is everything OK?'",
+    "Post in the group chat that they're lazy",
+    "Do their part and say nothing"
+   ],
+   "a": 1,
+   "why": "ถามส่วนตัว ไม่กล่าวโทษ"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Divide by strengths and set internal deadlines. Check in, don't chase. With a free rider: private, describe, ask, agree a small step. Tutor last.",
+    "Calm, clear and kind gets more done than angry."
+   ],
+   "th": [
+    "แบ่งตามจุดแข็งและตั้ง deadline ภายใน ถามไถ่ ไม่ไล่ล่า กับคนไม่ช่วย: ส่วนตัว บรรยาย ถาม ตกลงขั้นเล็ก ๆ อาจารย์เป็นทางสุดท้าย",
+    "ใจเย็น ชัด และใจดี ได้งานมากกว่าโกรธ"
+   ],
+   "text": "แบ่ง: **Who'd like to take on…? · You're great with… Could you handle…?** · deadline ภายใน · ตาม: **Just checking in on… · Do you need a hand?** · คนไม่ช่วย: **ส่วนตัว → I've noticed… → Is everything OK? → Could you… by Friday?** → อาจารย์ทางสุดท้าย"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'Just checking in on your section' is:",
+   "o": [
+    "an insult",
+    "a complaint",
+    "a goodbye",
+    "a polite nudge"
+   ],
+   "a": 3,
+   "why": "ตามงานสุภาพ"
+  },
+  {
+   "q": "'Who'd like to take on the research?' asks for:",
+   "o": [
+    "a volunteer",
+    "a deadline",
+    "a grade",
+    "an apology"
+   ],
+   "a": 0,
+   "why": "หาอาสา"
+  },
+  {
+   "q": "Why set internal deadlines?",
+   "o": [
+    "to annoy teammates",
+    "time to check work",
+    "the tutor requires it",
+    "to finish later"
+   ],
+   "a": 1,
+   "why": "มีเวลารวมและตรวจ"
+  },
+  {
+   "q": "Best way to start talking to a free rider:",
+   "o": [
+    "I'm telling the tutor.",
+    "You're lazy.",
+    "Is everything OK?",
+    "Forget it."
+   ],
+   "a": 2,
+   "why": "บรรยาย + ถาม"
+  },
+  {
+   "q": "When should you involve the tutor?",
+   "o": [
+    "before the project starts",
+    "immediately",
+    "never",
+    "only as a last step"
+   ],
+   "a": 3,
+   "why": "ทางสุดท้าย"
+  },
+  {
+   "q": "'Do you need a hand with anything?' is:",
+   "o": [
+    "an offer",
+    "a criticism",
+    "a deadline",
+    "a joke"
+   ],
+   "a": 0,
+   "why": "เสนอช่วย"
+  },
+  {
+   "q": "Describing instead of accusing means:",
+   "o": [
+    "shouting",
+    "stating facts",
+    "ignoring the problem",
+    "posting online"
+   ],
+   "a": 1,
+   "why": "บอกข้อเท็จจริง"
+  },
+  {
+   "q": "'A gentle reminder that drafts are due Wednesday' is:",
+   "o": [
+    "a new task",
+    "a threat",
+    "a reminder",
+    "a cancellation"
+   ],
+   "a": 2,
+   "why": "เตือนสุภาพ"
+  },
+  {
+   "q": "Dividing work by strengths means:",
+   "o": [
+    "random tasks",
+    "everyone does everything",
+    "the leader does all",
+    "play to strengths"
+   ],
+   "a": 3,
+   "why": "ตามความถนัด"
+  },
+  {
+   "q": "Posting in the group chat that someone is lazy:",
+   "o": [
+    "escalates conflict",
+    "solves the problem",
+    "is polite",
+    "is required"
+   ],
+   "a": 0,
+   "why": "ทำให้ขัดแย้งแรงขึ้น"
+  },
+  {
+   "q": "'Could you get a first draft in by Friday?' agrees:",
+   "o": [
+    "a punishment",
+    "a clear next step",
+    "a final grade",
+    "a holiday"
+   ],
+   "a": 1,
+   "why": "ขั้นต่อไปที่ชัด"
+  },
+  {
+   "q": "A shared folder helps the team:",
+   "o": [
+    "skip deadlines",
+    "hide work",
+    "one place for all",
+    "avoid talking"
+   ],
+   "a": 2,
+   "why": "รวมงานไว้ที่เดียว"
+  }
+ ]
+}

@@ -1,0 +1,369 @@
+{
+ "id": "I24",
+ "week": 30,
+ "level": "C1",
+ "track": "ielts",
+ "title_th": "IELTS Writing Task 1 แบนด์ 8: ความแม่นยำของตัวเลขและภาษา",
+ "title_en": "IELTS Task 1 band 8: precision with numbers and language",
+ "goal_th": "เขียนรายงานกราฟระดับแบนด์ 8: เลือกคำบอกขนาดการเปลี่ยนแปลงให้ตรงตัวเลข (a marginal rise, a substantial drop, roughly doubled, a threefold increase) ใช้คำประมาณ (just under, approximately, well over) เทียบด้วยโครงสร้างหลากหลาย (twice as many as, the highest figure was recorded in, followed by) จัดกลุ่มข้อมูลแทนการไล่ทุกตัวเลข และไม่ใส่ความเห็นหรือสาเหตุที่กราฟไม่ได้บอก",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Sales rose from ten to twelve percent. A seven writes: sales rose. An eight writes: sales edged up by two percentage points. Same chart. Precision is the difference.",
+    "Today: the exact words for the exact size of a change."
+   ],
+   "th": [
+    "ยอดขายเพิ่มจากสิบเป็นสิบสองเปอร์เซ็นต์ แบนด์เจ็ดเขียนว่า sales rose แบนด์แปดเขียนว่า sales edged up by two percentage points กราฟเดียวกัน ความแม่นยำคือความต่าง",
+    "วันนี้ คำที่ตรงเป๊ะกับขนาดของการเปลี่ยนแปลง"
+   ],
+   "big": "Edged up by 2 points",
+   "sub": "Band 8 is precise"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Match the word to the size. Small changes edge up or dip slightly. Big changes surge or plummet.",
+    "Don't call a two percent change dramatic. Examiners check the numbers."
+   ],
+   "th": [
+    "จับคู่คำกับขนาด เปลี่ยนน้อยใช้ edge up หรือ dip slightly เปลี่ยนมากใช้ surge หรือ plummet",
+    "อย่าเรียกการเปลี่ยนสองเปอร์เซ็นต์ว่า dramatic ผู้ตรวจเช็กตัวเลขจริง"
+   ],
+   "head": "Size of change",
+   "rows": [
+    [
+     "tiny",
+     "edged up · dipped · a marginal rise / fall"
+    ],
+    [
+     "moderate",
+     "rose steadily · a modest increase"
+    ],
+    [
+     "large",
+     "surged · soared · plummeted · a substantial drop"
+    ],
+    [
+     "multiples",
+     "doubled · tripled · a threefold increase · halved"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Approximation words show you read carefully. Twenty-nine percent is just under thirty. Fifty-three is just over half.",
+    "Percent and percentage points are different. Ten to twelve percent is two points, but a twenty percent increase."
+   ],
+   "th": [
+    "คำประมาณแสดงว่าอ่านละเอียด 29% คือ just under 30 / 53% คือ just over half",
+    "percent กับ percentage points ต่างกัน จาก 10 เป็น 12% คือเพิ่ม 2 points แต่คิดเป็นการเพิ่ม 20 percent"
+   ],
+   "head": "Approximation and points",
+   "rows": [
+    [
+     "a little below",
+     "just under · slightly below · nearly"
+    ],
+    [
+     "a little above",
+     "just over · slightly above · marginally more than"
+    ],
+    [
+     "a lot above",
+     "well over · considerably more than"
+    ],
+    [
+     "fractions",
+     "roughly a third · just over half · nearly a quarter"
+    ],
+    [
+     "points vs percent",
+     "10% → 12% = up 2 percentage points"
+    ]
+   ]
+  },
+  {
+   "k": "chart",
+   "say": [
+    "Made-up data: how first-year students at a university travel to campus, two years apart.",
+    "A band eight writer groups: two modes grew, two shrank. Then the biggest changes, with precise numbers."
+   ],
+   "th": [
+    "ข้อมูลสมมติ: นักศึกษาปีหนึ่งเดินทางมามหาวิทยาลัยอย่างไร ห่างกันสองปี",
+    "นักเขียนแบนด์แปดจัดกลุ่ม สองวิธีเพิ่ม สองวิธีลด แล้วค่อยบอกการเปลี่ยนแปลงใหญ่ที่สุดด้วยตัวเลขแม่นยำ"
+   ],
+   "head": "Made-up data: travel to campus (%)",
+   "kind": "bar",
+   "labels": [
+    "Bus",
+    "Car",
+    "Bike",
+    "Walk"
+   ],
+   "series": [
+    {
+     "name": "2024",
+     "data": [
+      30,
+      41,
+      9,
+      20
+     ]
+    },
+    {
+     "name": "2026",
+     "data": [
+      44,
+      22,
+      18,
+      16
+     ]
+    }
+   ],
+   "unit": "%"
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Listen to four band eight sentences about that chart. Notice grouping, precise verbs and approximation."
+   ],
+   "th": [
+    "ฟังสี่ประโยคแบนด์แปดเกี่ยวกับกราฟนั้น สังเกตการจัดกลุ่ม กริยาที่แม่นยำ และคำประมาณ"
+   ],
+   "head": "Model sentences",
+   "v": "george",
+   "items": [
+    [
+     "**Overall**, public and active transport gained ground at the expense of the car.",
+     "ภาพรวม: จัดกลุ่ม ไม่ไล่ตัวเลข"
+    ],
+    [
+     "The share of students driving **almost halved**, falling from 41% to 22%.",
+     "almost halved: ขนาดตรงตัวเลข"
+    ],
+    [
+     "Cycling **doubled**, from 9% to 18%, **while** bus use **rose by 14 percentage points**.",
+     "doubled + percentage points"
+    ],
+    [
+     "Walking **dipped slightly**, to **just over** one in six students.",
+     "dipped slightly + just over"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Four ways to lose the band eight: wrong size word, mixing percent and points, listing every number, and guessing reasons."
+   ],
+   "th": [
+    "สี่วิธีที่เสียแบนด์แปด ใช้คำขนาดผิด สับสน percent กับ points ไล่ทุกตัวเลข และเดาเหตุผล"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "Walking fell dramatically from 20% to 16%.",
+     "Walking **fell slightly / dipped** from 20% to 16%.",
+     "สี่จุดไม่ใช่ dramatic"
+    ],
+    [
+     "Bus use rose by 14% (30 → 44).",
+     "Bus use rose **by 14 percentage points**.",
+     "30→44 = 14 points (เพิ่มขึ้นราว 47 percent)"
+    ],
+    [
+     "Bus 30, car 41, bike 9, walk 20 in 2024 and…",
+     "**Group**: bus and bike grew, car and walking fell.",
+     "จัดกลุ่มก่อน แล้วยกตัวเลขสำคัญ"
+    ],
+    [
+     "Car use fell because petrol got expensive.",
+     "Car use fell **sharply**, from 41% to 22%.",
+     "Task 1 ไม่เดาสาเหตุที่กราฟไม่ได้บอก"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "From forty-one to twenty-two is a fall of nineteen points, nearly half. Slightly and dramatically doubled are wrong sizes.",
+    "The best is: car use almost halved."
+   ],
+   "th": [
+    "จาก 41 เป็น 22 ลดลง 19 points เกือบครึ่ง slightly และ dramatically doubled ขนาดผิด",
+    "ที่ดีที่สุดคือ car use almost halved"
+   ],
+   "head": "Which sentence is most precise?",
+   "q": "Car use fell from 41% to 22%. Which description is most accurate?",
+   "o": [
+    "Car use fell slightly.",
+    "Car use almost halved.",
+    "Car use dramatically doubled.",
+    "Car use stayed roughly stable."
+   ],
+   "a": 1,
+   "why": "41 → 22 ≈ ลดลงเกือบครึ่ง → almost halved · slightly / stable ขนาดผิด · doubled ทิศทางผิด"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Size word matches the number. Approximate honestly. Points for percentages, percent for growth.",
+    "Group first, then give the two or three numbers that matter. No reasons, no opinions."
+   ],
+   "th": [
+    "คำบอกขนาดตรงกับตัวเลข ประมาณอย่างซื่อตรง points สำหรับเปอร์เซ็นต์ percent สำหรับอัตราเติบโต",
+    "จัดกลุ่มก่อน แล้วให้ตัวเลขสองสามตัวที่สำคัญ ไม่มีเหตุผล ไม่มีความเห็น"
+   ],
+   "text": "น้อย: **edged up · dipped · a marginal rise** · มาก: **surged · plummeted · a substantial drop** · ทวีคูณ: **doubled · halved · a threefold increase** · ประมาณ: **just under · just over · roughly a third** · 10%→12% = **2 percentage points** · จัดกลุ่มก่อน · ไม่เดาสาเหตุ"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Sales rose from 50 to 52 units. Best description:",
+   "o": [
+    "Sales surged.",
+    "Sales plummeted.",
+    "Sales soared.",
+    "Sales edged up."
+   ],
+   "a": 3,
+   "why": "เพิ่มน้อยมาก → edged up"
+  },
+  {
+   "q": "Unemployment went from 8% to 4%.",
+   "o": [
+    "Unemployment halved.",
+    "Unemployment doubled.",
+    "Unemployment dipped slightly.",
+    "Unemployment tripled."
+   ],
+   "a": 0,
+   "why": "8 → 4 = ลดลงครึ่งหนึ่ง → halved"
+  },
+  {
+   "q": "A figure of 29% is best described as:",
+   "o": [
+    "well over a quarter and nearly a third",
+    "just under 30%",
+    "exactly a half",
+    "well over 40%"
+   ],
+   "a": 1,
+   "why": "29% = just under 30%"
+  },
+  {
+   "q": "Interest rates rose from 3% to 5%. They rose by:",
+   "o": [
+    "2 percent",
+    "5 percentage points",
+    "2 percentage points",
+    "200 percent"
+   ],
+   "a": 2,
+   "why": "ผลต่างระหว่างเปอร์เซ็นต์ = percentage points"
+  },
+  {
+   "q": "Visitors went from 200 to 600. This is:",
+   "o": [
+    "a twofold increase",
+    "a slight dip",
+    "a marginal rise",
+    "a threefold increase"
+   ],
+   "a": 3,
+   "why": "200 → 600 = สามเท่า → threefold"
+  },
+  {
+   "q": "What should a band 8 Task 1 answer avoid?",
+   "o": [
+    "Giving reasons not shown in the chart",
+    "Grouping data",
+    "An overview",
+    "Comparing figures"
+   ],
+   "a": 0,
+   "why": "Task 1 รายงานเฉพาะข้อมูล ไม่เดาสาเหตุ"
+  },
+  {
+   "q": "Which is the best overview sentence?",
+   "o": [
+    "In 2024 bus was 30, car 41, bike 9, walk 20.",
+    "Overall, bus and bike use grew while car use fell sharply.",
+    "I think cars are bad.",
+    "Bus is good because it's cheap."
+   ],
+   "a": 1,
+   "why": "ภาพรวมจัดกลุ่มแนวโน้มหลัก ไม่ไล่ตัวเลข ไม่ใส่ความเห็น"
+  },
+  {
+   "q": "53% of students is:",
+   "o": [
+    "nearly a quarter",
+    "well under half",
+    "just over half",
+    "roughly a third"
+   ],
+   "a": 2,
+   "why": "53% = just over half"
+  },
+  {
+   "q": "Prices dropped from 100 to 40. Which verb fits best?",
+   "o": [
+    "dipped",
+    "edged down",
+    "levelled off",
+    "plummeted"
+   ],
+   "a": 3,
+   "why": "ลด 60% = มาก → plummeted"
+  },
+  {
+   "q": "'The number of cyclists was twice ___ that of walkers.'",
+   "o": [
+    "as high as",
+    "higher as",
+    "as higher than",
+    "high than"
+   ],
+   "a": 0,
+   "why": "twice as + adj + as"
+  },
+  {
+   "q": "Which phrase means 'a lot more than'?",
+   "o": [
+    "just over",
+    "well over",
+    "slightly above",
+    "nearly"
+   ],
+   "a": 1,
+   "why": "well over = มากกว่าเยอะ"
+  },
+  {
+   "q": "Bus use: 30% → 44%. Which is accurate?",
+   "o": [
+    "Bus use rose by 14%.",
+    "Bus use doubled.",
+    "Bus use rose by 14 percentage points.",
+    "Bus use dipped."
+   ],
+   "a": 2,
+   "why": "30 → 44 = เพิ่ม 14 percentage points (ไม่ใช่ 14 percent)"
+  }
+ ],
+ "notes": [
+  {
+   "h": "คำบอกขนาด",
+   "items": [
+    "edged up / dipped / marginal",
+    "rose steadily / modest",
+    "surged / plummeted / substantial",
+    "doubled / halved / threefold",
+    "just under / just over / well over / roughly a third",
+    "percentage points ≠ percent"
+   ]
+  }
+ ]
+}

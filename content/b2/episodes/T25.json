@@ -1,0 +1,325 @@
+{
+ "id": "T25",
+ "week": 41,
+ "level": "C1",
+ "track": "talk",
+ "title_th": "เจรจาต่อรองระดับ C1: ตั้งเงื่อนไข ยื่นข้อเสนอ และหาทางออกที่ทั้งสองฝ่ายพอใจ",
+ "title_en": "Negotiating at C1: conditions, offers and win-win outcomes",
+ "goal_th": "เจรจาต่อรองในงานกลุ่ม ที่ทำงาน และการเช่าซื้อ: ถามความต้องการอีกฝ่าย (What matters most to you?) ยื่นข้อเสนอแบบมีเงื่อนไข (If you could…, we could…, Provided that…) ปฏิเสธอย่างสุภาพ (I'm afraid that's a bit beyond our budget) เสนอทางเลือก (How about if we…?) ซื้อเวลา และสรุปข้อตกลงให้ชัด",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "The landlord says the rent is twelve thousand. You say ten. He says eleven and a half. That's haggling. Negotiating is different: if I sign for a full year, could we agree on eleven thousand, with internet included?",
+    "Today: the language of conditional offers, polite refusals and deals where both sides win."
+   ],
+   "th": [
+    "เจ้าของห้องบอกค่าเช่าหนึ่งหมื่นสอง คุณบอกหนึ่งหมื่น เขาบอกหนึ่งหมื่นหนึ่งพันห้า นั่นคือการต่อราคา การเจรจาต่างออกไป ถ้าผมเซ็นสัญญาเต็มปี ตกลงที่หนึ่งหมื่นหนึ่งพัน รวมเน็ตได้ไหม",
+    "วันนี้ ภาษาของข้อเสนอแบบมีเงื่อนไข การปฏิเสธอย่างสุภาพ และข้อตกลงที่ทั้งสองฝ่ายชนะ"
+   ],
+   "big": "If you…, we could…",
+   "sub": "Deals both sides like"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Start by finding out what matters to them. What's most important to you here? Is there any flexibility on the date? What would make this work for you?"
+   ],
+   "th": [
+    "เริ่มจากหาว่าอะไรสำคัญกับอีกฝ่าย What's most important to you here? / Is there any flexibility on the date? / What would make this work for you?"
+   ],
+   "head": "Explore first",
+   "rows": [
+    [
+     "priorities",
+     "What's most important to you here?"
+    ],
+    [
+     "flexibility",
+     "Is there any flexibility on the price / date?"
+    ],
+    [
+     "their view",
+     "What would make this work for you?"
+    ],
+    [
+     "clarify",
+     "So, if I understand correctly, your main concern is…"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Make offers conditional. Give something only when you get something. If you could cover the internet, we could sign for a year. Provided that, as long as, on condition that."
+   ],
+   "th": [
+    "ทำข้อเสนอแบบมีเงื่อนไข ให้เมื่อได้ If you could cover the internet, we could sign for a year / provided that, as long as, on condition that"
+   ],
+   "head": "Conditional offers",
+   "rows": [
+    [
+     "if…could",
+     "If you could lower the price, we could order more."
+    ],
+    [
+     "provided that",
+     "We can agree, provided that delivery is free."
+    ],
+    [
+     "as long as",
+     "That's fine, as long as we get it by Friday."
+    ],
+    [
+     "how about if",
+     "How about if we split the cost?"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Refuse the offer, not the person. Soften with I'm afraid, a bit, at the moment. Then keep the door open with an alternative."
+   ],
+   "th": [
+    "ปฏิเสธข้อเสนอ ไม่ใช่ตัวคน ทำให้นุ่มด้วย I'm afraid, a bit, at the moment แล้วเปิดทางไว้ด้วยทางเลือก"
+   ],
+   "head": "Refusing politely",
+   "a": {
+    "title": "Blunt",
+    "items": [
+     "No. Too expensive.",
+     "We won't do that.",
+     "That's a bad offer."
+    ]
+   },
+   "b": {
+    "title": "Diplomatic",
+    "items": [
+     "**I'm afraid that's a bit beyond our budget at the moment.**",
+     "**That might be difficult for us. Could we look at…?**",
+     "**I see where you're coming from, but…**"
+    ]
+   }
+  },
+  {
+   "k": "dialogue",
+   "say": [
+    "A student negotiates a room rental. Notice the questions, the conditional offer and the summary."
+   ],
+   "th": [
+    "นักศึกษาเจรจาเช่าห้อง สังเกตคำถาม ข้อเสนอแบบมีเงื่อนไข และการสรุป"
+   ],
+   "head": "Renting a room",
+   "cast": [
+    {
+     "name": "Landlord",
+     "v": "george"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "The room is twelve thousand baht a month.",
+     "ห้องนี้เดือนละหนึ่งหมื่นสองพันบาท"
+    ],
+    [
+     1,
+     "It's a lovely room. Is there any flexibility on the price?",
+     "ห้องสวยมากครับ ราคายืดหยุ่นได้ไหมครับ"
+    ],
+    [
+     0,
+     "What did you have in mind?",
+     "คิดไว้เท่าไหร่"
+    ],
+    [
+     1,
+     "If I signed for a full year, could we agree on eleven thousand, with internet included?",
+     "ถ้าผมเซ็นสัญญาเต็มปี ตกลงที่หนึ่งหมื่นหนึ่งพัน รวมอินเทอร์เน็ตได้ไหมครับ"
+    ],
+    [
+     0,
+     "Eleven is a bit low. Eleven and a half, with internet, for a year.",
+     "หนึ่งหมื่นหนึ่งต่ำไปหน่อย หนึ่งหมื่นหนึ่งพันห้า รวมเน็ต สัญญาหนึ่งปี"
+    ],
+    [
+     1,
+     "That works for me. So, to confirm: eleven thousand five hundred, internet included, twelve-month contract.",
+     "ตกลงครับ ยืนยันนะครับ หนึ่งหมื่นหนึ่งพันห้า รวมเน็ต สัญญาสิบสองเดือน"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "A good negotiation move trades something for something. If you could deliver by Monday, we could pay in advance is a conditional offer. The others are blunt demands or give everything away.",
+    "The answer is the conditional offer."
+   ],
+   "th": [
+    "การเจรจาที่ดีคือแลกสิ่งหนึ่งกับอีกสิ่งหนึ่ง If you could deliver by Monday, we could pay in advance คือข้อเสนอแบบมีเงื่อนไข",
+    "คำตอบคือข้อเสนอแบบมีเงื่อนไข"
+   ],
+   "head": "Best negotiating move",
+   "q": "Which is the best negotiating move?",
+   "o": [
+    "Deliver by Monday or we cancel.",
+    "If you could deliver by Monday, we could pay in advance.",
+    "Okay, we'll accept whatever you say.",
+    "Your offer is terrible."
+   ],
+   "a": 1,
+   "why": "ข้อเสนอแบบมีเงื่อนไข แลกเปลี่ยนกัน"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Explore first. Trade, don't give: if you could, we could. Refuse the offer, not the person. And always summarise the deal out loud.",
+    "A good deal is one both sides would sign again."
+   ],
+   "th": [
+    "ถามก่อน แลก ไม่ใช่ให้ฟรี if you could, we could ปฏิเสธข้อเสนอ ไม่ใช่ตัวคน และสรุปข้อตกลงออกเสียงเสมอ",
+    "ข้อตกลงที่ดีคือข้อตกลงที่ทั้งสองฝ่ายยินดีเซ็นอีกครั้ง"
+   ],
+   "text": "ถาม: **What's most important to you? · Is there any flexibility on…?** · เสนอ: **If you could…, we could… · provided that · as long as · How about if…?** · ปฏิเสธ: **I'm afraid that's a bit beyond our budget** · สรุป: **So, to confirm: …**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which question explores the other side's priorities?",
+   "o": [
+    "Is that your final answer?",
+    "Why are you so expensive?",
+    "Can you just say yes?",
+    "What matters most to you?"
+   ],
+   "a": 3,
+   "why": "ถามความต้องการ"
+  },
+  {
+   "q": "'If you could lower the price, we could order more.' This is:",
+   "o": [
+    "a conditional offer",
+    "a polite refusal",
+    "a direct threat",
+    "a final summary"
+   ],
+   "a": 0,
+   "why": "ข้อเสนอแบบมีเงื่อนไข"
+  },
+  {
+   "q": "Most diplomatic refusal:",
+   "o": [
+    "No way, not at that price.",
+    "I'm afraid that's a bit beyond our budget.",
+    "That is a ridiculous price, sorry.",
+    "Forget it, we are not paying that."
+   ],
+   "a": 1,
+   "why": "ปฏิเสธอย่างสุภาพ"
+  },
+  {
+   "q": "'Is there any flexibility on the date?' asks:",
+   "o": [
+    "for a cancellation",
+    "the exact date",
+    "whether it can move",
+    "about the weather"
+   ],
+   "a": 2,
+   "why": "ยืดหยุ่นได้ไหม"
+  },
+  {
+   "q": "Why summarise the deal at the end?",
+   "o": [
+    "It's just polite filler",
+    "To make the meeting longer",
+    "To change the deal",
+    "So both sides know the terms"
+   ],
+   "a": 3,
+   "why": "ยืนยันเงื่อนไข"
+  },
+  {
+   "q": "'Provided that delivery is free' means:",
+   "o": [
+    "only if delivery is free",
+    "even though delivery isn't free",
+    "delivery was free last time",
+    "we'll pay for delivery"
+   ],
+   "a": 0,
+   "why": "ก็ต่อเมื่อ"
+  },
+  {
+   "q": "Giving a concession without getting anything back is:",
+   "o": [
+    "always the best move",
+    "usually a weak move",
+    "required in every deal",
+    "a conditional offer"
+   ],
+   "a": 1,
+   "why": "ควรแลกเปลี่ยน"
+  },
+  {
+   "q": "'I see where you're coming from, but…' is used to:",
+   "o": [
+    "end the negotiation",
+    "agree completely",
+    "show you understand, then disagree",
+    "make a threat"
+   ],
+   "a": 2,
+   "why": "เข้าใจก่อนไม่เห็นด้วย"
+  },
+  {
+   "q": "'How about if we split the cost?' proposes:",
+   "o": [
+    "raising the price",
+    "cancelling the deal",
+    "paying everything yourself",
+    "sharing the cost"
+   ],
+   "a": 3,
+   "why": "แบ่งค่าใช้จ่าย"
+  },
+  {
+   "q": "A 'win-win' outcome means:",
+   "o": [
+    "both sides gain something",
+    "one side wins it all",
+    "nobody agrees in the end",
+    "the price stays the highest"
+   ],
+   "a": 0,
+   "why": "ทั้งสองฝ่ายได้"
+  },
+  {
+   "q": "Which is a blunt, unhelpful response?",
+   "o": [
+    "That might be difficult. Could we look at other options?",
+    "No. Too expensive.",
+    "I'm afraid that's beyond our budget right now.",
+    "Is there any flexibility?"
+   ],
+   "a": 1,
+   "why": "ห้วนเกิน"
+  },
+  {
+   "q": "'So, to confirm: 11,500, internet included, 12 months.' This is:",
+   "o": [
+    "a polite refusal",
+    "a brand new demand",
+    "a summary of the agreement",
+    "a question about the price"
+   ],
+   "a": 2,
+   "why": "สรุปข้อตกลง"
+  }
+ ]
+}

@@ -1,0 +1,341 @@
+{
+ "id": "V16",
+ "week": 33,
+ "level": "C1",
+ "track": "vocab",
+ "title_th": "สร้างคำระดับ C1: เปลี่ยนชนิดคำโดยไม่เปลี่ยนรูป และคำประสม",
+ "title_en": "C1 word formation: conversion and compounds",
+ "goal_th": "เข้าใจ conversion: คำเดียวใช้เป็นคำนามหรือกริยาได้โดยไม่เปลี่ยนรูป (to access / an access, to email, a must, a buy) และการย้ายเสียงหนักในคู่คำนาม-กริยา (a REcord / to reCORD, a PROgress / to proGRESS) ใช้คำประสม (worldwide, long-term, cost-effective, well-being, downside, outcome) ใช้ hyphen กับคำคุณศัพท์ประสมหน้าคำนาม (a five-year plan) และเดาความหมายคำประสมใหม่ในการอ่าน",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Can you email me? Google it. That's a must. English loves turning nouns into verbs and verbs into nouns, with no ending at all.",
+    "Today: conversion, compound words, and one sneaky stress shift that changes the meaning."
+   ],
+   "th": [
+    "Can you email me? / Google it / That's a must ภาษาอังกฤษชอบเปลี่ยนคำนามเป็นกริยา และกริยาเป็นคำนาม โดยไม่เติมอะไรเลย",
+    "วันนี้ conversion คำประสม และการย้ายเสียงหนักที่เปลี่ยนความหมาย"
+   ],
+   "big": "Can you email me?",
+   "sub": "Same word, new job"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Conversion means one word, two jobs. Access the files. Have access to the files. Text me. Send me a text.",
+    "Many new verbs come from technology and business."
+   ],
+   "th": [
+    "conversion คือคำเดียวสองหน้าที่ access the files / have access to the files / text me / send me a text",
+    "กริยาใหม่หลายคำมาจากเทคโนโลยีและธุรกิจ"
+   ],
+   "head": "Noun ↔ verb",
+   "rows": [
+    [
+     "noun → verb",
+     "email · text · google · chair (a meeting) · host · fund"
+    ],
+    [
+     "verb → noun",
+     "a buy · a must · a read · a guess · a find"
+    ],
+    [
+     "both",
+     "access · contact · request · impact · update"
+    ],
+    [
+     "adj → verb",
+     "to empty · to clean · to calm · to dry"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Some two-syllable pairs move their stress. Noun on the first syllable, verb on the second. A REcord, to reCORD. A PROgress, to proGRESS."
+   ],
+   "th": [
+    "บางคู่สองพยางค์ย้ายเสียงหนัก คำนามเน้นพยางค์แรก กริยาเน้นพยางค์ที่สอง a REcord / to reCORD, a PROgress / to proGRESS"
+   ],
+   "head": "Stress shift",
+   "rows": [
+    [
+     "record",
+     "a REcord · to reCORD"
+    ],
+    [
+     "present",
+     "a PREsent · to preSENT"
+    ],
+    [
+     "increase",
+     "an INcrease · to inCREASE"
+    ],
+    [
+     "object",
+     "an OBject · to obJECT (= disagree)"
+    ],
+    [
+     "conduct",
+     "CONduct (behaviour) · to conDUCT (a study)"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Compounds join two words into one idea. Some are closed, some take a hyphen, some stay apart. Academic favourites: outcome, downside, well-being, long-term, cost-effective."
+   ],
+   "th": [
+    "คำประสมรวมสองคำเป็นความคิดเดียว บางคำติดกัน บางคำมี hyphen บางคำแยก คำที่วิชาการชอบ: outcome, downside, well-being, long-term, cost-effective"
+   ],
+   "head": "Academic compounds",
+   "rows": [
+    [
+     "closed",
+     "outcome · downside · worldwide · workload · breakthrough"
+    ],
+    [
+     "hyphen",
+     "well-being · long-term · cost-effective · decision-making"
+    ],
+    [
+     "open",
+     "health care · climate change · social media"
+    ],
+    [
+     "number + noun",
+     "a five-year plan (no s) · a two-hour exam"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five sentences. Spot the conversion or compound, then repeat."
+   ],
+   "th": [
+    "ห้าประโยค หา conversion หรือคำประสม แล้วพูดตาม"
+   ],
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "Students can **access** the library database from home.",
+     "access = กริยา"
+    ],
+    [
+     "The university will **fund** ten new scholarships.",
+     "fund = กริยา (ให้ทุน)"
+    ],
+    [
+     "We need to **record** the interviews for our **records**.",
+     "กริยา re-CORD · คำนาม RE-cords"
+    ],
+    [
+     "One **downside** of remote work is a heavier **workload**.",
+     "คำประสมแบบติดกัน"
+    ],
+    [
+     "The government launched a **five-year**, **cost-effective** plan.",
+     "hyphen หน้าคำนาม"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Three slips: a plural s inside a number compound, the wrong stress, and a missing hyphen before a noun."
+   ],
+   "th": [
+    "สามจุดพลาด เติม s ในคำประสมตัวเลข เน้นเสียงผิด และลืม hyphen หน้าคำนาม"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "a three-years course",
+     "a **three-year** course",
+     "หน้าคำนามไม่เติม s"
+    ],
+    [
+     "Please RE-cord the lecture. (noun stress on a verb)",
+     "Please **re-CORD** the lecture.",
+     "กริยาเน้นพยางค์ที่สอง"
+    ],
+    [
+     "a long term plan",
+     "a **long-term** plan",
+     "คุณศัพท์ประสมหน้าคำนามใส่ hyphen"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Before a noun, a number compound takes a hyphen and no plural s. Two hours and two-hours are wrong here.",
+    "The answer is two-hour: a two-hour exam."
+   ],
+   "th": [
+    "หน้าคำนาม คำประสมตัวเลขมี hyphen และไม่เติม s",
+    "คำตอบคือ two-hour: a two-hour exam"
+   ],
+   "head": "TOEIC Part 5",
+   "q": "Candidates must complete a ___ exam on Saturday morning.",
+   "o": [
+    "two hours",
+    "two-hour",
+    "two-hours",
+    "two hour's"
+   ],
+   "a": 1,
+   "why": "ตัวเลข + คำนามเป็นคุณศัพท์หน้าคำนาม → two-hour (ไม่มี s)"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "One word can do two jobs. Two-syllable nouns stress the front, verbs the back. Compound adjectives before a noun get a hyphen and no s.",
+    "When you meet a new compound, split it: downside equals down plus side."
+   ],
+   "th": [
+    "คำเดียวทำได้สองหน้าที่ คำนามสองพยางค์เน้นหน้า กริยาเน้นหลัง คุณศัพท์ประสมหน้าคำนามมี hyphen และไม่เติม s",
+    "เจอคำประสมใหม่ ให้แยก downside = down + side"
+   ],
+   "text": "conversion: **email · access · fund · a must · a buy** · เสียงหนัก: **REcord / reCORD · INcrease / inCREASE · OBject / obJECT** · คำประสม: **outcome · downside · well-being · long-term · cost-effective** · หน้าคำนาม: **a five-year plan**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which sentence uses 'access' as a verb?",
+   "o": [
+    "We have no access.",
+    "Access denied.",
+    "Access is limited.",
+    "You can access it online."
+   ],
+   "a": 3,
+   "why": "access + กรรม = กริยา"
+  },
+  {
+   "q": "Where is the stress in the VERB 'record'?",
+   "o": [
+    "re-CORD",
+    "RE-cord",
+    "both equal",
+    "no stress"
+   ],
+   "a": 0,
+   "why": "กริยาเน้นพยางค์ที่สอง"
+  },
+  {
+   "q": "'This book is a must.' Must is used as:",
+   "o": [
+    "a verb",
+    "a noun",
+    "an adjective",
+    "an adverb"
+   ],
+   "a": 1,
+   "why": "a must = สิ่งที่ต้องมี (คำนาม)"
+  },
+  {
+   "q": "Choose the correct compound.",
+   "o": [
+    "a ten-minutes walk",
+    "a ten minute's walk",
+    "a ten-minute walk",
+    "a ten minutes walk"
+   ],
+   "a": 2,
+   "why": "หน้าคำนามไม่เติม s และมี hyphen"
+  },
+  {
+   "q": "'One ___ of the plan is its high cost.'",
+   "o": [
+    "downward",
+    "downsize",
+    "sidedown",
+    "downside"
+   ],
+   "a": 3,
+   "why": "downside = ข้อเสีย"
+  },
+  {
+   "q": "The noun 'increase' is stressed:",
+   "o": [
+    "IN-crease",
+    "in-CREASE",
+    "in-crease-E",
+    "equally"
+   ],
+   "a": 0,
+   "why": "คำนามเน้นหน้า"
+  },
+  {
+   "q": "'Who will chair the meeting?' Chair means:",
+   "o": [
+    "sit on",
+    "lead",
+    "cancel",
+    "clean"
+   ],
+   "a": 1,
+   "why": "chair (กริยา) = เป็นประธานการประชุม"
+  },
+  {
+   "q": "Which is spelled correctly?",
+   "o": [
+    "well being",
+    "wellbeing-",
+    "well-being",
+    "well-beings-"
+   ],
+   "a": 2,
+   "why": "well-being (หรือ wellbeing)"
+  },
+  {
+   "q": "'I object!' Object here means:",
+   "o": [
+    "a thing",
+    "to agree",
+    "a goal",
+    "to disagree"
+   ],
+   "a": 3,
+   "why": "ob-JECT (กริยา) = คัดค้าน"
+  },
+  {
+   "q": "'The study's ___ was surprising.'",
+   "o": [
+    "outcome",
+    "comeout",
+    "income-out",
+    "outcame"
+   ],
+   "a": 0,
+   "why": "outcome = ผลลัพธ์"
+  },
+  {
+   "q": "A 'breakthrough' is:",
+   "o": [
+    "a broken window",
+    "an important discovery",
+    "a short break",
+    "a failure"
+   ],
+   "a": 1,
+   "why": "breakthrough = การค้นพบสำคัญ"
+  },
+  {
+   "q": "'The project is ___ and saves money.'",
+   "o": [
+    "cost effective",
+    "costs-effective",
+    "cost-effective",
+    "effective-cost"
+   ],
+   "a": 2,
+   "why": "cost-effective"
+  }
+ ]
+}

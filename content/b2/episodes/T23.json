@@ -1,0 +1,310 @@
+{
+ "id": "T23",
+ "week": 38,
+ "level": "C1",
+ "track": "talk",
+ "title_th": "เขียนและพูดแบบบทความแสดงความเห็น (op-ed): จุดยืนชัด เหตุผลแน่น",
+ "title_en": "Op-ed style argument: a clear stance in a short piece",
+ "goal_th": "เขียนหรือพูดความเห็นสั้นแบบ op-ed ได้: เปิดด้วยเรื่องหรือข้อเท็จจริงที่ดึงความสนใจ บอกจุดยืนตั้งแต่ย่อหน้าแรก ให้เหตุผลสองสามข้อพร้อมหลักฐาน ยอมรับมุมตรงข้ามแล้วตอบ และจบด้วยข้อเสนอที่ทำได้จริง ใช้ภาษาที่มั่นใจแต่ไม่หยาบหรือเกินจริง เหมาะกับบทความในบล็อก โพสต์ LinkedIn และการพูดในชั้นเรียน",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Every morning, eight hundred students stand in the sun waiting for one campus shuttle. That's how an op-ed starts: a real scene, then a clear opinion. Our university needs a second bus line, and it needs one this term.",
+    "Today: writing and speaking a short opinion piece that people actually finish reading."
+   ],
+   "th": [
+    "ทุกเช้า นักศึกษาแปดร้อยคนยืนตากแดดรอรถรับส่งคันเดียว นี่คือวิธีเปิด op-ed ฉากจริง แล้วความเห็นที่ชัด มหาวิทยาลัยต้องการรถสายที่สอง และต้องการภายในเทอมนี้",
+    "วันนี้ เขียนและพูดบทความแสดงความเห็นสั้น ๆ ที่คนอ่านจนจบ"
+   ],
+   "big": "Scene. Stance. Solution.",
+   "sub": "Opinion pieces that land"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Five parts. Hook with a scene or a striking fact. State your stance in one sentence. Two or three reasons with evidence. The other side. A practical call."
+   ],
+   "th": [
+    "ห้าส่วน hook ด้วยฉากหรือข้อเท็จจริงที่สะดุดตา บอกจุดยืนในประโยคเดียว เหตุผลสองสามข้อพร้อมหลักฐาน มุมของอีกฝ่าย และข้อเสนอที่ทำได้"
+   ],
+   "head": "Op-ed structure",
+   "rows": [
+    [
+     "hook",
+     "a short real scene or a surprising number"
+    ],
+    [
+     "stance",
+     "one clear sentence: X should / must…"
+    ],
+    [
+     "reasons",
+     "two or three, each with evidence"
+    ],
+    [
+     "other side",
+     "Some will say… That's fair, but…"
+    ],
+    [
+     "call",
+     "a specific, realistic next step"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Confident is good. Aggressive isn't. Strong verbs and clear claims, yes. Insults and exaggeration, no."
+   ],
+   "th": [
+    "มั่นใจดี ก้าวร้าวไม่ดี กริยาหนักแน่นและคำกล่าวที่ชัด ใช่ คำดูถูกและพูดเกินจริง ไม่"
+   ],
+   "head": "Confident vs aggressive",
+   "a": {
+    "title": "Confident",
+    "items": [
+     "The university **should** add a second bus line.",
+     "**The evidence is clear**: waiting times have doubled.",
+     "**This is a fixable problem.**"
+    ]
+   },
+   "b": {
+    "title": "Aggressive",
+    "items": [
+     "The university **obviously doesn't care** about students.",
+     "**Everyone** waits **hours** every day.",
+     "**Anyone who disagrees is selfish.**"
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Useful phrases. For the stance: it's time to, we need to, the solution is simple. For the other side: some will argue, that's a fair point, but. For the end: here's what should happen next."
+   ],
+   "th": [
+    "วลีที่มีประโยชน์ จุดยืน: it's time to / we need to / the solution is simple อีกฝ่าย: some will argue / that's a fair point, but ปิด: here's what should happen next"
+   ],
+   "head": "Op-ed phrases",
+   "rows": [
+    [
+     "stance",
+     "It's time to… · We need to… · The answer is simple:"
+    ],
+    [
+     "evidence",
+     "Consider this: … · The numbers speak for themselves."
+    ],
+    [
+     "other side",
+     "Some will argue that… That's a fair point, but…"
+    ],
+    [
+     "call",
+     "Here's what should happen next: … · Starting this term, …"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "A short op-ed, read aloud. Notice how fast it gets to the point."
+   ],
+   "th": [
+    "op-ed สั้น ๆ อ่านออกเสียง สังเกตว่าเข้าประเด็นเร็วแค่ไหน"
+   ],
+   "head": "A 45-second op-ed (made up)",
+   "v": "brian",
+   "items": [
+    [
+     "Every morning, hundreds of students stand in the sun waiting for one shuttle bus.",
+     "hook: ฉาก"
+    ],
+    [
+     "**It's time** the university added a second line.",
+     "stance"
+    ],
+    [
+     "Waiting times have doubled since last year, and students are missing the start of lectures.",
+     "reason + evidence"
+    ],
+    [
+     "**Some will argue that** a new bus is expensive. **That's fair, but** missed classes cost more.",
+     "other side"
+    ],
+    [
+     "**Here's what should happen next**: a trial route this term, reviewed after eight weeks.",
+     "call"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "A strong stance is one clear sentence. Maybe things could be better is vague, and the university is evil is aggressive.",
+    "The answer is: the university should add a second shuttle route this term."
+   ],
+   "th": [
+    "จุดยืนที่แข็งแรงคือประโยคเดียวที่ชัด maybe things could be better คลุมเครือ the university is evil ก้าวร้าว",
+    "คำตอบคือ the university should add a second shuttle route this term"
+   ],
+   "head": "Best stance sentence",
+   "q": "Which is the best stance sentence for an op-ed about campus transport?",
+   "o": [
+    "Maybe things could possibly be a bit better.",
+    "The university is evil and never listens.",
+    "The university should add a second shuttle route this term.",
+    "Transport is a topic that many people talk about."
+   ],
+   "a": 2,
+   "why": "ชัด เจาะจง ทำได้จริง ไม่ก้าวร้าว"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Scene, stance, two or three reasons, the other side, a realistic call. Confident, not aggressive. Under three hundred words.",
+    "If a reader stops after the first paragraph, they should still know what you think."
+   ],
+   "th": [
+    "ฉาก จุดยืน เหตุผลสองสามข้อ อีกฝ่าย ข้อเสนอที่ทำได้ มั่นใจ ไม่ก้าวร้าว ไม่เกินสามร้อยคำ",
+    "ถ้าคนอ่านหยุดหลังย่อหน้าแรก ก็ยังต้องรู้ว่าเราคิดอะไร"
+   ],
+   "text": "**ฉาก/ข้อเท็จจริง → จุดยืน 1 ประโยค → เหตุผล 2–3 ข้อ + หลักฐาน → Some will argue… That's fair, but… → ข้อเสนอที่ทำได้** · มั่นใจ ไม่ก้าวร้าว ไม่เหมารวม · < 300 คำ · ย่อหน้าแรกต้องบอกจุดยืน"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "How should an op-ed usually start?",
+   "o": [
+    "With a dictionary definition of the topic",
+    "With 'In this essay I will discuss…'",
+    "With the conclusion and final summary",
+    "With a vivid scene or a striking fact"
+   ],
+   "a": 3,
+   "why": "hook ดึงความสนใจ"
+  },
+  {
+   "q": "Where should the stance appear?",
+   "o": [
+    "In the first paragraph",
+    "Only at the very end",
+    "Nowhere, let readers guess",
+    "In the title only"
+   ],
+   "a": 0,
+   "why": "ย่อหน้าแรก"
+  },
+  {
+   "q": "Which is confident but NOT aggressive?",
+   "o": [
+    "Anyone who disagrees is just being stupid.",
+    "The evidence is clear: waiting times have doubled.",
+    "They obviously don't care about us at all.",
+    "Everyone hates this policy, every single one."
+   ],
+   "a": 1,
+   "why": "มั่นใจด้วยหลักฐาน"
+  },
+  {
+   "q": "'Some will argue that… That's a fair point, but…' is used to:",
+   "o": [
+    "insult the people who disagree with you",
+    "end the article with a final summary",
+    "address the other side, then answer it",
+    "give a statistic from a recent survey"
+   ],
+   "a": 2,
+   "why": "ยอมรับแล้วตอบ"
+  },
+  {
+   "q": "A good call to action is:",
+   "o": [
+    "vague: things should improve somehow",
+    "impossible: free buses forever for all",
+    "angry: fire everyone who runs transport",
+    "specific and realistic: a trial route this term"
+   ],
+   "a": 3,
+   "why": "เจาะจงและทำได้"
+  },
+  {
+   "q": "Ideal length for a short op-ed:",
+   "o": [
+    "under about 300 words",
+    "about 3,000 words, like a long essay",
+    "one sentence, as short as possible",
+    "ten pages, with charts and tables"
+   ],
+   "a": 0,
+   "why": "สั้นกระชับ"
+  },
+  {
+   "q": "'Everyone waits hours every day' is a problem because it's:",
+   "o": [
+    "too specific about the time",
+    "an exaggeration",
+    "too short to be persuasive",
+    "too polite and too careful"
+   ],
+   "a": 1,
+   "why": "เกินจริง"
+  },
+  {
+   "q": "Which is NOT part of the op-ed structure?",
+   "o": [
+    "the hook at the very start",
+    "the stance in one sentence",
+    "a list of all your hobbies",
+    "the other side and your answer"
+   ],
+   "a": 2,
+   "why": "ไม่เกี่ยวกับโครงสร้าง"
+  },
+  {
+   "q": "'The numbers speak for themselves' introduces:",
+   "o": [
+    "the title",
+    "a joke",
+    "the other side",
+    "evidence"
+   ],
+   "a": 3,
+   "why": "นำหลักฐาน"
+  },
+  {
+   "q": "Why acknowledge the other side?",
+   "o": [
+    "It makes you look fair and more persuasive",
+    "It's required by English grammar rules",
+    "It makes the piece much longer",
+    "It shows you're unsure of your view"
+   ],
+   "a": 0,
+   "why": "ยุติธรรมและน่าเชื่อ"
+  },
+  {
+   "q": "Which opening is the strongest hook?",
+   "o": [
+    "Transport is a very important topic today.",
+    "Every morning, 800 students wait in the sun for one bus.",
+    "This article is about buses and transport.",
+    "I will now discuss transport on campus."
+   ],
+   "a": 1,
+   "why": "ฉากที่เห็นภาพ"
+  },
+  {
+   "q": "If a reader stops after the first paragraph, they should know:",
+   "o": [
+    "nothing yet",
+    "your name only",
+    "your stance",
+    "the last sentence"
+   ],
+   "a": 2,
+   "why": "จุดยืน"
+  }
+ ]
+}

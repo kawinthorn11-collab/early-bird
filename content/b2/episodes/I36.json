@@ -1,0 +1,303 @@
+{
+ "id": "I36",
+ "week": 42,
+ "level": "C1",
+ "track": "ielts",
+ "title_th": "สรุปและถอดความแหล่งข้อมูล: summary writing สำหรับมหาวิทยาลัยและ IELTS",
+ "title_en": "Summarising and paraphrasing sources",
+ "goal_th": "เขียนสรุปแหล่งข้อมูลอย่างมีระบบ: อ่านแล้วหาใจความหลัก (main idea) และประเด็นสนับสนุนหลัก ตัดตัวอย่างและรายละเอียดรอง เขียนด้วยคำของตัวเองพร้อมอ้างอิง ใช้กริยารายงานที่เหมาะ (argues, found, suggests) ไม่ใส่ความเห็นตัวเองในบทสรุป และย่อความยาวเหลือประมาณหนึ่งในสี่ ใช้ได้ทั้ง IELTS summary completion และงานมหาวิทยาลัย",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Your professor says: summarise this article in a hundred words. The article is eight hundred words. What goes? The examples, the stories, the repetition. What stays? One main idea and two or three key points.",
+    "Today: a five-step method for summaries that are short, accurate and in your own words."
+   ],
+   "th": [
+    "อาจารย์บอกว่า สรุปบทความนี้ในหนึ่งร้อยคำ บทความยาวแปดร้อยคำ อะไรต้องตัด ตัวอย่าง เรื่องเล่า การพูดซ้ำ อะไรเก็บไว้ ใจความหลักหนึ่งข้อ และประเด็นสำคัญสองสามข้อ",
+    "วันนี้ วิธีห้าขั้นสำหรับบทสรุปที่สั้น ถูกต้อง และเป็นคำของเราเอง"
+   ],
+   "big": "800 words → 100",
+   "sub": "Summaries that work"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Five steps. Read for the gist. Find the main idea. Pick the key points. Close the text and write from memory. Check against the original."
+   ],
+   "th": [
+    "ห้าขั้น อ่านจับใจความ หาใจความหลัก เลือกประเด็นหลัก ปิดบทความแล้วเขียนจากความจำ ตรวจกับต้นฉบับ"
+   ],
+   "head": "Five-step summary",
+   "rows": [
+    [
+     "1 gist",
+     "Read once quickly. What's it about?"
+    ],
+    [
+     "2 main idea",
+     "One sentence: the author's central claim."
+    ],
+    [
+     "3 key points",
+     "Two or three reasons or findings. Skip examples."
+    ],
+    [
+     "4 write",
+     "Close the text. Write in your own words."
+    ],
+    [
+     "5 check",
+     "Compare: accurate? no copied phrases? no opinion?"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Keep the main points. Cut examples, stories, statistics that only illustrate, and repetition."
+   ],
+   "th": [
+    "เก็บประเด็นหลัก ตัดตัวอย่าง เรื่องเล่า สถิติที่แค่ประกอบ และการพูดซ้ำ"
+   ],
+   "head": "Keep vs cut",
+   "a": {
+    "title": "Keep",
+    "items": [
+     "the main claim",
+     "key reasons or findings",
+     "the conclusion"
+    ]
+   },
+   "b": {
+    "title": "Cut",
+    "items": [
+     "examples and anecdotes",
+     "minor statistics",
+     "repeated points",
+     "your own opinion"
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Start with the source and a reporting verb. In her 2024 article, Lee argues that. Use present tense for the author's argument."
+   ],
+   "th": [
+    "เริ่มด้วยแหล่งที่มาและกริยารายงาน In her 2024 article, Lee argues that ใช้ปัจจุบันกาลกับข้อโต้แย้งของผู้เขียน"
+   ],
+   "head": "Summary language",
+   "rows": [
+    [
+     "opening",
+     "In her 2024 article, Lee argues that…"
+    ],
+    [
+     "findings",
+     "The study found that… / Lee shows that…"
+    ],
+    [
+     "adding",
+     "She also points out that…"
+    ],
+    [
+     "ending",
+     "Lee concludes that…"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "A three-sentence summary of a made-up eight-hundred-word article on remote work."
+   ],
+   "th": [
+    "บทสรุปสามประโยคของบทความสมมติแปดร้อยคำเรื่องการทำงานทางไกล"
+   ],
+   "head": "Model summary",
+   "v": "george",
+   "items": [
+    [
+     "**In his 2025 article, Ortiz argues that** remote work benefits employees but weakens team learning.",
+     "main idea"
+    ],
+    [
+     "**He shows that** remote staff report higher satisfaction, yet junior employees learn more slowly without informal contact.",
+     "key points"
+    ],
+    [
+     "**Ortiz concludes that** companies should adopt hybrid schedules that bring new staff together regularly.",
+     "conclusion"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "A summary must keep the main idea and leave out examples and personal opinion. Option B does that. A copies, C adds opinion, and D is only an example.",
+    "The answer is B."
+   ],
+   "th": [
+    "บทสรุปต้องเก็บใจความหลัก ตัดตัวอย่างและความเห็นส่วนตัว ข้อ B ทำแบบนั้น",
+    "คำตอบคือ B"
+   ],
+   "head": "Which is the best summary sentence?",
+   "q": "Which sentence best summarises an article arguing that sleep matters more than extra study time before exams?",
+   "o": [
+    "The article says that sleep, more than anything, is important before exams, in fact.",
+    "The author argues that sleep improves exam performance more than extra revision.",
+    "I think sleep is really important, and everyone should sleep more.",
+    "One student slept eight hours and got an A."
+   ],
+   "a": 1,
+   "why": "ใจความหลัก + ถอดความ + กริยารายงาน ไม่มีความเห็นหรือตัวอย่าง"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Gist, main idea, key points, close the text, write, check. Keep claims and findings, cut examples and opinion. Name the source and use a reporting verb.",
+    "If you can't summarise it, you haven't understood it yet."
+   ],
+   "th": [
+    "จับใจความ ใจความหลัก ประเด็นหลัก ปิดบทความ เขียน ตรวจ เก็บข้อกล่าวอ้างและผลการวิจัย ตัดตัวอย่างและความเห็น บอกแหล่งที่มาและใช้กริยารายงาน",
+    "ถ้าสรุปไม่ได้ แปลว่ายังไม่เข้าใจ"
+   ],
+   "text": "1 อ่านจับใจความ · 2 ใจความหลัก 1 ประโยค · 3 ประเด็นหลัก 2–3 ข้อ · 4 **ปิดบทความแล้วเขียน** · 5 ตรวจ · เก็บ: claim · findings · conclusion · ตัด: ตัวอย่าง · สถิติประกอบ · การซ้ำ · **ความเห็นตัวเอง** · **In her 2024 article, Lee argues that…**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What should a summary include?",
+   "o": [
+    "the full title only",
+    "every example",
+    "your opinion",
+    "the main points"
+   ],
+   "a": 3,
+   "why": "ใจความหลัก + ประเด็นหลัก"
+  },
+  {
+   "q": "Which should you usually cut?",
+   "o": [
+    "examples",
+    "the conclusion",
+    "the main claim",
+    "the key findings"
+   ],
+   "a": 0,
+   "why": "ตัดตัวอย่าง"
+  },
+  {
+   "q": "Why close the text before writing?",
+   "o": [
+    "to save paper",
+    "to avoid copying",
+    "it's a rule in exams",
+    "to forget the details"
+   ],
+   "a": 1,
+   "why": "เขียนด้วยคำตัวเอง"
+  },
+  {
+   "q": "Best opening for a summary:",
+   "o": [
+    "Once upon a time…",
+    "I really like this article because…",
+    "Ortiz (2025) argues that…",
+    "This is a summary."
+   ],
+   "a": 2,
+   "why": "แหล่งที่มา + กริยารายงาน"
+  },
+  {
+   "q": "Should you add your opinion in a summary?",
+   "o": [
+    "Only if you agree",
+    "Yes, always",
+    "Only at the start",
+    "No"
+   ],
+   "a": 3,
+   "why": "ไม่ใส่ความเห็น"
+  },
+  {
+   "q": "Which tense is usual for the author's argument?",
+   "o": [
+    "present simple",
+    "past perfect",
+    "future",
+    "present continuous"
+   ],
+   "a": 0,
+   "why": "Lee argues"
+  },
+  {
+   "q": "A summary of an 800-word article might be about:",
+   "o": [
+    "800 words",
+    "about 150 words",
+    "2,000 words",
+    "five words"
+   ],
+   "a": 1,
+   "why": "ราวหนึ่งในสี่หรือน้อยกว่า"
+  },
+  {
+   "q": "'The study found that…' is used to report:",
+   "o": [
+    "your opinion",
+    "the author's hobby",
+    "findings",
+    "a question"
+   ],
+   "a": 2,
+   "why": "ผลการวิจัย"
+  },
+  {
+   "q": "Which is NOT a step in the method?",
+   "o": [
+    "read for the gist",
+    "check against the original",
+    "find the main idea",
+    "copy the best sentences"
+   ],
+   "a": 3,
+   "why": "ไม่ลอกประโยค"
+  },
+  {
+   "q": "'Lee concludes that…' introduces:",
+   "o": [
+    "the final point",
+    "an example",
+    "a statistic",
+    "your view"
+   ],
+   "a": 0,
+   "why": "ข้อสรุปของผู้เขียน"
+  },
+  {
+   "q": "If you can't summarise a text, it probably means:",
+   "o": [
+    "the text is bad",
+    "you missed the point",
+    "summaries are impossible",
+    "you need more words"
+   ],
+   "a": 1,
+   "why": "ยังไม่เข้าใจ"
+  },
+  {
+   "q": "Minor statistics that only illustrate a point should be:",
+   "o": [
+    "doubled",
+    "copied exactly",
+    "cut",
+    "moved to the start"
+   ],
+   "a": 2,
+   "why": "ตัด"
+  }
+ ]
+}

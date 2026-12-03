@@ -1,0 +1,396 @@
+{
+ "id": "P15",
+ "week": 28,
+ "level": "C1",
+ "track": "sound",
+ "title_th": "ออกเสียงคำวิชาการและชื่อเฉพาะ: hypothesis, phenomenon, Nietzsche",
+ "title_en": "Pronouncing academic words and names",
+ "goal_th": "ออกเสียงคำวิชาการที่คนไทยมักพลาดให้ถูกเสียงหนัก (hypothesis, phenomenon, methodology, statistics, category, comparable) ลดเสียงสระที่ไม่เน้นเป็นเสียง schwa จัดการคำพหูพจน์ภาษากรีก-ละติน (criterion → criteria, phenomenon → phenomena, analysis → analyses) และวิธีถามและเช็กการออกเสียงชื่อคนหรือชื่อทฤษฎีที่ไม่แน่ใจอย่างมั่นใจ",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "You give a brilliant presentation, then say hy-po-THE-sis, and the room winces a little. One stress in the wrong place, and the expert sounds like a beginner.",
+    "Today: the academic words that trip up even strong speakers, and how to say names you've only ever read."
+   ],
+   "th": [
+    "คุณพรีเซนต์ได้ยอดเยี่ยม แล้วพูดว่า hy-po-THE-sis ทั้งห้องสะดุ้งนิด ๆ เสียงหนักผิดตำแหน่งเดียว ผู้เชี่ยวชาญก็ฟังดูเหมือนมือใหม่",
+    "วันนี้ คำวิชาการที่แม้แต่คนพูดเก่งยังพลาด และวิธีพูดชื่อที่เคยแต่อ่านแต่ไม่เคยได้ยิน"
+   ],
+   "big": "hyPOthesis",
+   "sub": "Academic words, said right"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "These six words carry their stress early, not where Thai speakers expect. Hy POTH esis. Phe NOM enon.",
+    "Category is CAT egory. Comparable is COM parable, not com PAIR able."
+   ],
+   "th": [
+    "หกคำนี้เสียงหนักอยู่ต้น ๆ ไม่ใช่ตรงที่คนไทยคาดไว้ hy-POTH-esis / phe-NOM-enon",
+    "category คือ CAT-egory / comparable คือ COM-parable ไม่ใช่ com-PAIR-able"
+   ],
+   "head": "Where the stress really goes",
+   "rows": [
+    [
+     "hypothesis",
+     "hy · POTH · e · sis"
+    ],
+    [
+     "phenomenon",
+     "phe · NOM · e · non"
+    ],
+    [
+     "methodology",
+     "me · tho · DOL · o · gy"
+    ],
+    [
+     "statistics",
+     "sta · TIS · tics"
+    ],
+    [
+     "category",
+     "CAT · e · go · ry"
+    ],
+    [
+     "comparable",
+     "COM · pa · ra · ble"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Listen to each word alone, then inside a sentence. Copy the beat."
+   ],
+   "th": [
+    "ฟังแต่ละคำเดี่ยว ๆ แล้วฟังในประโยค เลียนแบบจังหวะ"
+   ],
+   "head": "Listen and repeat",
+   "v": "will",
+   "items": [
+    [
+     "Our **hypothesis** was partly supported by the data.",
+     "hy-POTH-esis"
+    ],
+    [
+     "This **phenomenon** is common in large cities.",
+     "phe-NOM-enon"
+    ],
+    [
+     "The **methodology** section explains how we collected the data.",
+     "metho-DOL-ogy"
+    ],
+    [
+     "The **statistics** don't tell the whole story.",
+     "sta-TIS-tics"
+    ],
+    [
+     "The two groups are **comparable** in age and income.",
+     "COM-parable"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Unstressed vowels shrink to a quick uh sound, called schwa. That's what makes English sound smooth.",
+    "In analysis, only NAL is strong. The other syllables are short and soft: uh NAL uh sis."
+   ],
+   "th": [
+    "สระที่ไม่เน้นจะหดเหลือเสียง เออะ สั้น ๆ เรียกว่า schwa นี่คือสิ่งที่ทำให้ภาษาอังกฤษฟังลื่น",
+    "ใน analysis มีแค่ NAL ที่หนัก พยางค์อื่นสั้นและเบา: uh-NAL-uh-sis"
+   ],
+   "head": "Schwa: the secret of smooth",
+   "a": {
+    "title": "Every syllable full (sounds robotic)",
+    "items": [
+     "a · NA · LY · SIS",
+     "PHO · TO · GRA · PHY",
+     "E · CO · NO · MY"
+    ]
+   },
+   "b": {
+    "title": "Stress one, shrink the rest",
+    "items": [
+     "uh · **NAL** · uh · sis",
+     "fuh · **TOG** · ruh · fee",
+     "ih · **KON** · uh · mee"
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Greek and Latin words keep their own plurals. One criterion, two criteria. One phenomenon, many phenomena.",
+    "Analysis becomes analyses, and the last syllable changes to seez."
+   ],
+   "th": [
+    "คำกรีกและละตินมีรูปพหูพจน์ของตัวเอง criterion หนึ่ง criteria หลายอัน / phenomenon หนึ่ง phenomena หลายอัน",
+    "analysis เป็น analyses และพยางค์ท้ายเปลี่ยนเป็นเสียง ซีส"
+   ],
+   "head": "Plurals that change their sound",
+   "rows": [
+    [
+     "criterion → criteria",
+     "one criterion · four criteria"
+    ],
+    [
+     "phenomenon → phenomena",
+     "a rare phenomenon · natural phenomena"
+    ],
+    [
+     "analysis → analyses",
+     "a-NAL-y-sis → a-NAL-y-seez"
+    ],
+    [
+     "hypothesis → hypotheses",
+     "hy-POTH-e-sis → hy-POTH-e-seez"
+    ],
+    [
+     "datum → data",
+     "the data show / the data shows (both used)"
+    ]
+   ]
+  },
+  {
+   "k": "points",
+   "say": [
+    "Names you've only read are the scariest. You don't have to guess. Ask, check, or say it confidently and move on.",
+    "Here are four safe moves. Most professors are happy you asked."
+   ],
+   "th": [
+    "ชื่อที่เคยแต่อ่านน่ากลัวที่สุด ไม่ต้องเดา ถาม เช็ก หรือพูดอย่างมั่นใจแล้วไปต่อ",
+    "นี่คือสี่วิธีที่ปลอดภัย อาจารย์ส่วนใหญ่ดีใจที่เราถาม"
+   ],
+   "head": "Names you've only read",
+   "items": [
+    "Ask: **How do you pronounce the author's name?**",
+    "Check: **Is it NEE-chuh or NIT-shee?** (Nietzsche → NEE-chuh)",
+    "Listen first: search the name and hear it before your presentation",
+    "Own it: if no one knows, say it once clearly and keep going"
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Four common slips: hypothesis with stress on the, criterias with an extra s, a criteria for one, and com PAIR able."
+   ],
+   "th": [
+    "สี่จุดที่พลาดบ่อย hypothesis เน้นที่ the / criterias เติม s ซ้ำ / a criteria สำหรับอันเดียว / com-PAIR-able"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "hypo-THE-sis",
+     "hy-**POTH**-esis",
+     "เสียงหนักอยู่พยางค์ที่สอง"
+    ],
+    [
+     "There are three criterias.",
+     "There are three **criteria**.",
+     "criteria เป็นพหูพจน์อยู่แล้ว"
+    ],
+    [
+     "One important criteria is cost.",
+     "One important **criterion** is cost.",
+     "เอกพจน์ = criterion"
+    ],
+    [
+     "com-PAIR-able results",
+     "**COM**-parable results",
+     "เน้นพยางค์แรก (ต่างจาก compare)"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Economy, economist and economize all hit the same beat: e CON.",
+    "Economic is the odd one out. Words ending in i c stress the syllable just before: eco NOM ic."
+   ],
+   "th": [
+    "economy, economist และ economize เน้นจังหวะเดียวกันคือ e-CON",
+    "economic คือคำที่ต่าง คำที่ลงท้าย -ic เน้นพยางค์ก่อน -ic: eco-NOM-ic"
+   ],
+   "head": "Odd one out",
+   "q": "Which word has its main stress on a DIFFERENT syllable from the others?",
+   "o": [
+    "economy",
+    "economist",
+    "economic",
+    "economize"
+   ],
+   "a": 2,
+   "why": "e-CON-o-my / e-CON-o-mist / e-CON-o-mize เน้นพยางค์ที่สอง · e-co-NOM-ic เน้นพยางค์ที่สาม (คำลงท้าย -ic เน้นพยางค์ก่อน -ic)"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Stress one syllable, shrink the rest, and learn the plural with the word.",
+    "And when a name scares you, ask. Asking sounds confident, guessing doesn't."
+   ],
+   "th": [
+    "เน้นพยางค์เดียว หดพยางค์ที่เหลือ และเรียนรูปพหูพจน์ไปพร้อมคำ",
+    "ถ้าชื่อไหนน่ากลัว ถามเลย การถามฟังดูมั่นใจ การเดาไม่ใช่"
+   ],
+   "text": "hy**POTH**esis · phe**NOM**enon · metho**DOL**ogy · sta**TIS**tics · **CAT**egory · **COM**parable · สระที่ไม่เน้น → schwa (เออะ) · criterion → criteria · phenomenon → phenomena · analysis → analys**e**s (ซีส) · ชื่อที่ไม่แน่ใจ: **How do you pronounce…?**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Where is the main stress in 'hypothesis'?",
+   "o": [
+    "HY-po-the-sis",
+    "hy-po-the-SIS",
+    "hy-po-THE-sis",
+    "hy-POTH-e-sis"
+   ],
+   "a": 3,
+   "why": "hy-POTH-esis เสียงหนักพยางค์ที่สอง"
+  },
+  {
+   "q": "Choose the correct sentence.",
+   "o": [
+    "There are three main criteria.",
+    "There are three main criterias.",
+    "There is three main criteria.",
+    "There are three main criterion."
+   ],
+   "a": 0,
+   "why": "criteria = พหูพจน์ของ criterion (ไม่เติม s)"
+  },
+  {
+   "q": "The plural of 'phenomenon' is:",
+   "o": [
+    "phenomenons",
+    "phenomena",
+    "phenomenas",
+    "phenomenies"
+   ],
+   "a": 1,
+   "why": "phenomenon → phenomena (รูปกรีก)"
+  },
+  {
+   "q": "How is the last syllable of 'analyses' (plural) said?",
+   "o": [
+    "-sis",
+    "-sez",
+    "-seez",
+    "-size"
+   ],
+   "a": 2,
+   "why": "analysis (-sis) → analyses (-seez)"
+  },
+  {
+   "q": "Where is the stress in 'comparable'?",
+   "o": [
+    "com-pa-ra-BLE",
+    "com-PAIR-a-ble",
+    "com-pa-RA-ble",
+    "COM-pa-ra-ble"
+   ],
+   "a": 3,
+   "why": "COM-parable เน้นพยางค์แรก ต่างจาก com-PARE"
+  },
+  {
+   "q": "What is a schwa?",
+   "o": [
+    "A short, weak 'uh' sound in unstressed syllables",
+    "A loud stressed vowel",
+    "A type of consonant",
+    "A silent letter"
+   ],
+   "a": 0,
+   "why": "schwa = เสียง เออะ สั้น ๆ ในพยางค์ที่ไม่เน้น"
+  },
+  {
+   "q": "Where is the stress in 'methodology'?",
+   "o": [
+    "ME-tho-do-lo-gy",
+    "me-tho-DOL-o-gy",
+    "me-THO-do-lo-gy",
+    "me-tho-do-LO-gy"
+   ],
+   "a": 1,
+   "why": "คำที่ลงท้าย -ology เน้นพยางค์ก่อน -ology: metho-DOL-ogy"
+  },
+  {
+   "q": "You're not sure how to say an author's name before a presentation. The best move is:",
+   "o": [
+    "Skip the name",
+    "Spell it out letter by letter",
+    "Ask or check how to pronounce it",
+    "Use a different author"
+   ],
+   "a": 2,
+   "why": "ถามหรือเช็กก่อนเป็นวิธีที่มั่นใจและเป็นมืออาชีพ"
+  },
+  {
+   "q": "Which word has the stress on the SECOND syllable?",
+   "o": [
+    "category",
+    "photograph",
+    "comparable",
+    "statistics"
+   ],
+   "a": 3,
+   "why": "sta-TIS-tics · CAT-egory / COM-parable / PHO-tograph เน้นพยางค์แรก"
+  },
+  {
+   "q": "'One important ___ is cost.'",
+   "o": [
+    "criterion",
+    "criteria",
+    "criterias",
+    "criterions"
+   ],
+   "a": 0,
+   "why": "เอกพจน์ (one) → criterion"
+  },
+  {
+   "q": "Why do unstressed syllables shrink in English?",
+   "o": [
+    "It's a mistake native speakers make",
+    "It creates the rhythm of stressed and weak beats",
+    "Only British people do it",
+    "To spell words differently"
+   ],
+   "a": 1,
+   "why": "ภาษาอังกฤษเป็นภาษาจังหวะหนัก-เบา พยางค์เบาจึงหดลง"
+  },
+  {
+   "q": "The plural of 'hypothesis' is:",
+   "o": [
+    "hypothesises",
+    "hypothesis",
+    "hypotheses",
+    "hypothesi"
+   ],
+   "a": 2,
+   "why": "-sis → -ses: hypothesis → hypotheses"
+  }
+ ],
+ "notes": [
+  {
+   "h": "เสียงหนักที่ต้องจำ",
+   "items": [
+    "hy·POTH·esis",
+    "phe·NOM·enon",
+    "metho·DOL·ogy",
+    "sta·TIS·tics",
+    "CAT·egory",
+    "COM·parable"
+   ]
+  },
+  {
+   "h": "พหูพจน์กรีก-ละติน",
+   "items": [
+    "criterion → criteria",
+    "phenomenon → phenomena",
+    "analysis → analyses",
+    "hypothesis → hypotheses"
+   ]
+  }
+ ]
+}

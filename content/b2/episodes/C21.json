@@ -1,0 +1,322 @@
+{
+ "id": "C21",
+ "week": 43,
+ "level": "C1",
+ "track": "slang",
+ "title_th": "สำนวนจากกีฬาและธุรกิจ: ballpark figure, touch base, drop the ball",
+ "title_en": "Idioms from sport and business",
+ "goal_th": "เข้าใจสำนวนจากกีฬาและธุรกิจที่คนอเมริกันใช้ในที่ทำงาน: ballpark figure (ตัวเลขคร่าว ๆ), touch base (ติดต่อสั้น ๆ), drop the ball (ทำพลาด), the ball is in your court (ถึงตาคุณตัดสินใจ), get the ball rolling (เริ่ม), level playing field (ยุติธรรม), move the goalposts (เปลี่ยนกติกากลางคัน), think outside the box, back to square one และรู้ว่าใช้แค่ไหนไม่ให้เป็นศัพท์ออฟฟิศเกินไป",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Can you give me a ballpark figure? Let's touch base on Monday. I think we dropped the ball on this one. If you've never played baseball, office English can sound like a sports commentary.",
+    "Today: the sports and business idioms you'll hear in American workplaces."
+   ],
+   "th": [
+    "Can you give me a ballpark figure? / Let's touch base on Monday / I think we dropped the ball on this one ถ้าไม่เคยเล่นเบสบอล ภาษาอังกฤษในออฟฟิศอาจฟังเหมือนคอมเมนต์กีฬา",
+    "วันนี้ สำนวนกีฬาและธุรกิจที่จะได้ยินในที่ทำงานอเมริกัน"
+   ],
+   "big": "Ballpark figure?",
+   "sub": "Sports talk at the office"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Ball idioms. A ballpark figure is a rough estimate. Drop the ball means make a mistake by forgetting. The ball is in your court means it's your decision. Get the ball rolling means start."
+   ],
+   "th": [
+    "สำนวนลูกบอล ballpark figure = ตัวเลขคร่าว ๆ / drop the ball = พลาดเพราะลืม / the ball is in your court = ถึงตาคุณตัดสินใจ / get the ball rolling = เริ่ม"
+   ],
+   "head": "Ball idioms",
+   "rows": [
+    [
+     "ballpark figure",
+     "a rough estimate"
+    ],
+    [
+     "drop the ball",
+     "make a mistake, forget to do something"
+    ],
+    [
+     "the ball is in your court",
+     "it's your turn to decide or act"
+    ],
+    [
+     "get the ball rolling",
+     "start something"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "More from sport. A level playing field means fair for everyone. Move the goalposts means change the rules unfairly. Back to square one means start again from the beginning."
+   ],
+   "th": [
+    "จากกีฬาอีก level playing field = ยุติธรรมสำหรับทุกคน / move the goalposts = เปลี่ยนกติกาอย่างไม่ยุติธรรม / back to square one = กลับไปเริ่มใหม่"
+   ],
+   "head": "Fairness and starting over",
+   "rows": [
+    [
+     "level playing field",
+     "equal chances for everyone"
+    ],
+    [
+     "move the goalposts",
+     "change the rules or targets unfairly"
+    ],
+    [
+     "back to square one",
+     "start again from the beginning"
+    ],
+    [
+     "a whole new ball game",
+     "a completely different situation"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Office favourites. Touch base means make brief contact. Think outside the box means be creative. On the same page means agree, understand the same thing. Circle back means return to a topic later."
+   ],
+   "th": [
+    "คำโปรดในออฟฟิศ touch base = ติดต่อสั้น ๆ / think outside the box = คิดสร้างสรรค์ / on the same page = เข้าใจตรงกัน / circle back = กลับมาคุยทีหลัง"
+   ],
+   "head": "Office idioms",
+   "rows": [
+    [
+     "touch base",
+     "Let's touch base next week."
+    ],
+    [
+     "on the same page",
+     "Are we all on the same page?"
+    ],
+    [
+     "think outside the box",
+     "We need to think outside the box."
+    ],
+    [
+     "circle back",
+     "Let's circle back to this on Friday."
+    ]
+   ]
+  },
+  {
+   "k": "dialogue",
+   "say": [
+    "A quick team chat. Count the idioms."
+   ],
+   "th": [
+    "คุยกันในทีมสั้น ๆ นับสำนวน"
+   ],
+   "head": "Monday stand-up",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Let's get the ball rolling. Pete, can you give me a ballpark figure for the budget?",
+     "เริ่มกันเลย Pete ประมาณงบคร่าว ๆ ให้หน่อยได้ไหม"
+    ],
+    [
+     1,
+     "Roughly fifty thousand. But the client keeps moving the goalposts.",
+     "ราวห้าหมื่น แต่ลูกค้าเปลี่ยนเป้าไปเรื่อย ๆ"
+    ],
+    [
+     0,
+     "Then let's touch base with them today, so we're all on the same page.",
+     "งั้นติดต่อเขาวันนี้ จะได้เข้าใจตรงกัน"
+    ],
+    [
+     1,
+     "Sure. If they change it again, we're back to square one.",
+     "ได้ครับ ถ้าเขาเปลี่ยนอีก เราก็กลับไปเริ่มใหม่"
+    ],
+    [
+     0,
+     "Then the ball's in their court. Let's circle back on Thursday.",
+     "ถ้าอย่างนั้นก็ถึงตาเขาตัดสินใจ วันพฤหัสค่อยมาคุยกันอีกที"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "A ballpark figure is a rough estimate. It has nothing to do with sports venues or exact numbers.",
+    "The answer is a rough estimate."
+   ],
+   "th": [
+    "ballpark figure คือตัวเลขคร่าว ๆ ไม่เกี่ยวกับสนามกีฬาหรือตัวเลขที่แน่นอน",
+    "คำตอบคือ ตัวเลขคร่าว ๆ"
+   ],
+   "head": "What does it mean?",
+   "q": "'Can you give me a ballpark figure?' The speaker wants:",
+   "o": [
+    "the exact final price",
+    "a rough estimate",
+    "a baseball ticket",
+    "a photo"
+   ],
+   "a": 1,
+   "why": "ballpark = ประมาณคร่าว ๆ"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Ballpark, drop the ball, ball in your court, get the ball rolling, level playing field, move the goalposts, back to square one, touch base, on the same page.",
+    "Understand them all. Use one or two naturally. Too many sounds like a parody of an office."
+   ],
+   "th": [
+    "ballpark, drop the ball, ball in your court, get the ball rolling, level playing field, move the goalposts, back to square one, touch base, on the same page",
+    "เข้าใจทั้งหมด ใช้หนึ่งสองคำอย่างเป็นธรรมชาติ ใช้มากเกินฟังเหมือนล้อเลียนคนออฟฟิศ"
+   ],
+   "text": "**ballpark figure** (ตัวเลขคร่าว ๆ) · **drop the ball** (พลาด) · **the ball is in your court** (ถึงตาคุณ) · **get the ball rolling** (เริ่ม) · **level playing field** (ยุติธรรม) · **move the goalposts** (เปลี่ยนกติกา) · **back to square one** (เริ่มใหม่) · **touch base** · **on the same page** · **circle back**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'Let's touch base next week' means:",
+   "o": [
+    "move offices",
+    "play baseball",
+    "argue",
+    "check in briefly"
+   ],
+   "a": 3,
+   "why": "ติดต่อสั้น ๆ"
+  },
+  {
+   "q": "'I dropped the ball on that report' means:",
+   "o": [
+    "I made a mistake",
+    "I finished early",
+    "I liked it",
+    "I printed it"
+   ],
+   "a": 0,
+   "why": "พลาด"
+  },
+  {
+   "q": "'The ball is in your court' means:",
+   "o": [
+    "you lost",
+    "you decide now",
+    "you're the referee",
+    "you must exercise"
+   ],
+   "a": 1,
+   "why": "ถึงตาคุณ"
+  },
+  {
+   "q": "'Back to square one' means:",
+   "o": [
+    "a small room",
+    "a new office",
+    "start again",
+    "a win"
+   ],
+   "a": 2,
+   "why": "เริ่มใหม่"
+  },
+  {
+   "q": "'They keep moving the goalposts' means:",
+   "o": [
+    "they win every game",
+    "they're building a field",
+    "they're very fair",
+    "they change rules"
+   ],
+   "a": 3,
+   "why": "เปลี่ยนกติกา"
+  },
+  {
+   "q": "'A level playing field' means:",
+   "o": [
+    "fair conditions",
+    "a flat park",
+    "a tie score",
+    "a sports event"
+   ],
+   "a": 0,
+   "why": "ยุติธรรม"
+  },
+  {
+   "q": "'Let's get the ball rolling' means:",
+   "o": [
+    "let's stop",
+    "let's start",
+    "let's play",
+    "let's go home"
+   ],
+   "a": 1,
+   "why": "เริ่ม"
+  },
+  {
+   "q": "'Are we on the same page?' asks:",
+   "o": [
+    "are we in one room",
+    "are we reading one book",
+    "do we agree?",
+    "is the page printed"
+   ],
+   "a": 2,
+   "why": "เข้าใจตรงกันไหม"
+  },
+  {
+   "q": "'Think outside the box' means:",
+   "o": [
+    "think less",
+    "leave the office",
+    "open a box",
+    "be creative"
+   ],
+   "a": 3,
+   "why": "คิดสร้างสรรค์"
+  },
+  {
+   "q": "'Let's circle back to this' means:",
+   "o": [
+    "return to it later",
+    "draw a circle",
+    "cancel it",
+    "walk around"
+   ],
+   "a": 0,
+   "why": "กลับมาคุยทีหลัง"
+  },
+  {
+   "q": "'That's a whole new ball game' means:",
+   "o": [
+    "a new sport",
+    "a new situation",
+    "a match",
+    "a party"
+   ],
+   "a": 1,
+   "why": "สถานการณ์ใหม่ทั้งหมด"
+  },
+  {
+   "q": "Using many office idioms in one sentence can sound:",
+   "o": [
+    "very natural",
+    "very academic",
+    "like a parody",
+    "rude"
+   ],
+   "a": 2,
+   "why": "เหมือนล้อเลียน"
+  }
+ ]
+}

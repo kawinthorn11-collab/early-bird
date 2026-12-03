@@ -1,0 +1,360 @@
+{
+ "id": "T19",
+ "week": 33,
+ "level": "C1",
+ "track": "talk",
+ "title_th": "โต้วาที: หักล้าง ยอมรับบางส่วน และรักษาจุดยืน",
+ "title_en": "Debating: rebuttal, concession and holding your ground",
+ "goal_th": "โต้วาทีแบบมหาวิทยาลัยได้: ฟังและสรุปข้อโต้แย้งของฝ่ายตรงข้ามอย่างยุติธรรมก่อนหักล้าง (My opponent argues that…) ยอมรับบางส่วนแล้วหักกลับ (I accept that…, but…) ชี้จุดอ่อนในเหตุผล (That doesn't necessarily follow, That's a generalisation) ขอพูดและรักษาสิทธิ์การพูดอย่างสุภาพ (If I could just finish…) และสรุปปิดท้ายด้วยเหตุผลที่แข็งแรงที่สุด",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "In a debate, the loudest person rarely wins. The one who repeats the other side's point fairly, then takes it apart, does.",
+    "Today: the moves and phrases of a good debater, from rebuttal to the final summary."
+   ],
+   "th": [
+    "ในการโต้วาที คนเสียงดังที่สุดมักไม่ชนะ คนที่สรุปประเด็นของอีกฝ่ายอย่างยุติธรรม แล้วรื้อมันทีละชิ้นต่างหากที่ชนะ",
+    "วันนี้ ท่าและวลีของนักโต้วาทีที่ดี ตั้งแต่การหักล้างไปถึงการสรุปปิด"
+   ],
+   "big": "Fair, then firm",
+   "sub": "Debate like a pro"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Rebuttal has three steps. Restate their point fairly. Name the weakness. Give your counter-evidence.",
+    "Skipping step one makes you look like you didn't listen."
+   ],
+   "th": [
+    "การหักล้างมีสามขั้น สรุปประเด็นเขาอย่างยุติธรรม ชี้จุดอ่อน ให้หลักฐานโต้กลับ",
+    "ข้ามขั้นแรกจะดูเหมือนไม่ได้ฟัง"
+   ],
+   "head": "Rebuttal in three steps",
+   "rows": [
+    [
+     "restate",
+     "My opponent argues that homework builds discipline."
+    ],
+    [
+     "weakness",
+     "But that assumes all homework is useful."
+    ],
+    [
+     "counter",
+     "In fact, studies of primary schools show little benefit."
+    ],
+    [
+     "link",
+     "So the real question is the quality, not the amount."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Name the flaw in their reasoning. That doesn't necessarily follow. That's a generalisation. That's one example, not a trend.",
+    "Attack the argument, never the person."
+   ],
+   "th": [
+    "ชี้ข้อบกพร่องในเหตุผล That doesn't necessarily follow / That's a generalisation / That's one example, not a trend",
+    "โจมตีข้อโต้แย้ง ไม่โจมตีตัวคน"
+   ],
+   "head": "Naming the flaw",
+   "rows": [
+    [
+     "logic gap",
+     "That doesn't necessarily follow."
+    ],
+    [
+     "overgeneral",
+     "That's a generalisation. Not every…"
+    ],
+    [
+     "weak evidence",
+     "That's one example, not a trend."
+    ],
+    [
+     "false choice",
+     "It's not either-or. We can do both."
+    ],
+    [
+     "correlation",
+     "Those two things happen together, but one doesn't cause the other."
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Conceding a small point makes you look reasonable, and your main point stronger.",
+    "I accept that. I'll grant you that. Then turn with but, however or even so."
+   ],
+   "th": [
+    "ยอมรับประเด็นเล็กทำให้ดูมีเหตุผล และประเด็นหลักแข็งแรงขึ้น",
+    "I accept that / I'll grant you that แล้วหักด้วย but, however หรือ even so"
+   ],
+   "head": "Concede, then turn",
+   "a": {
+    "title": "Concede",
+    "items": [
+     "**I accept that** it costs more at first.",
+     "**I'll grant you that** some students misuse phones.",
+     "**You're right that** the data is limited."
+    ]
+   },
+   "b": {
+    "title": "Turn",
+    "items": [
+     "**…but** over five years it saves money.",
+     "**…however**, a ban punishes everyone.",
+     "**…even so**, the trend is clear."
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Protect your turn politely. If I could just finish my point. Let me come back to that in a moment.",
+    "To interrupt, ask: may I come in here?"
+   ],
+   "th": [
+    "รักษาสิทธิ์การพูดอย่างสุภาพ If I could just finish my point / Let me come back to that in a moment",
+    "จะแทรก ถามว่า may I come in here?"
+   ],
+   "head": "Managing turns",
+   "rows": [
+    [
+     "hold the floor",
+     "If I could just finish… / Let me finish this point."
+    ],
+    [
+     "delay",
+     "I'll come back to that in a moment."
+    ],
+    [
+     "interrupt",
+     "May I come in here? / Sorry, can I just respond to that?"
+    ],
+    [
+     "summary",
+     "To sum up our side: three reasons…"
+    ]
+   ]
+  },
+  {
+   "k": "dialogue",
+   "say": [
+    "A short debate: should phones be banned in university lectures? Notice the restate, concede and turn."
+   ],
+   "th": [
+    "โต้วาทีสั้น ๆ: ควรห้ามมือถือในห้องเลกเชอร์ไหม สังเกตการสรุป ยอมรับ และหักกลับ"
+   ],
+   "head": "Phones in lectures",
+   "cast": [
+    {
+     "name": "Ken",
+     "v": "eric"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Phones should be banned in lectures. Every student I see on a phone is on social media.",
+     "ควรห้ามมือถือในเลกเชอร์ นักศึกษาทุกคนที่ผมเห็นใช้มือถือเล่นโซเชียลหมด"
+    ],
+    [
+     1,
+     "My opponent argues that phones distract students. I'll grant you that some students misuse them.",
+     "อีกฝ่ายบอกว่ามือถือทำให้นักศึกษาเสียสมาธิ ผมยอมรับว่ามีนักศึกษาบางคนใช้ผิดทาง"
+    ],
+    [
+     1,
+     "But every student you see is a generalisation. Many of us use phones to read slides, check terms, or record notes.",
+     "แต่ทุกคนที่คุณเห็นเป็นการเหมารวม หลายคนใช้มือถือดูสไลด์ ค้นศัพท์ หรือบันทึกโน้ต"
+    ],
+    [
+     0,
+     "Sorry, can I just come in here? Studies show phones lower test scores.",
+     "ขอโทษนะ ขอแทรกหน่อย มีงานวิจัยว่ามือถือทำให้คะแนนสอบลดลง"
+    ],
+    [
+     1,
+     "If I could just finish my point. Those studies measured phone use, not a ban. It's not either-or. We can set clear rules instead of punishing everyone.",
+     "ขอพูดให้จบก่อนนะครับ งานวิจัยเหล่านั้นวัดการใช้มือถือ ไม่ได้วัดการห้าม มันไม่ใช่ต้องเลือกอย่างใดอย่างหนึ่ง เราตั้งกติกาชัด ๆ แทนการลงโทษทุกคนได้"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "We need a fair restatement, a concession and a turn. Calling the opponent silly attacks the person, and just disagreeing gives no reason.",
+    "The best is: I accept that phones can distract, but a total ban punishes students who use them well."
+   ],
+   "th": [
+    "ต้องการการสรุปที่ยุติธรรม การยอมรับ และการหักกลับ เรียกอีกฝ่ายว่าโง่คือโจมตีตัวคน และแค่ไม่เห็นด้วยไม่มีเหตุผล",
+    "ที่ดีที่สุดคือ I accept that phones can distract, but a total ban punishes students who use them well"
+   ],
+   "head": "Best rebuttal",
+   "q": "Opponent: 'Phones distract students, so they must be banned.' Which reply is the strongest rebuttal?",
+   "o": [
+    "That's a silly idea from a silly person.",
+    "I accept that phones can distract, but a total ban punishes students who use them well.",
+    "I disagree. No.",
+    "Phones are good. Everyone loves phones."
+   ],
+   "a": 1,
+   "why": "ยอมรับบางส่วน (I accept) + หักกลับด้วยเหตุผล (but a total ban…) · ไม่โจมตีตัวบุคคล"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Restate fairly, name the flaw, give evidence. Concede small, turn big. Attack ideas, not people.",
+    "And end with your strongest reason, not your newest one."
+   ],
+   "th": [
+    "สรุปอย่างยุติธรรม ชี้ข้อบกพร่อง ให้หลักฐาน ยอมรับเรื่องเล็ก หักเรื่องใหญ่ โจมตีความคิด ไม่ใช่คน",
+    "และจบด้วยเหตุผลที่แข็งแรงที่สุด ไม่ใช่เหตุผลที่ใหม่ที่สุด"
+   ],
+   "text": "หักล้าง: **My opponent argues that… But… In fact…** · ชี้ข้อบกพร่อง: **That doesn't necessarily follow · That's a generalisation · It's not either-or** · ยอมรับแล้วหัก: **I'll grant you that…, but…** · รักษาสิทธิ์: **If I could just finish…** · แทรก: **May I come in here?**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "The first step of a good rebuttal is to:",
+   "o": [
+    "shout louder than your opponent",
+    "agree with everything they said",
+    "change the topic completely",
+    "restate the opponent's point fairly"
+   ],
+   "a": 3,
+   "why": "สรุปประเด็นอีกฝ่ายอย่างยุติธรรมก่อน"
+  },
+  {
+   "q": "'That's one example, not a trend.' This points out:",
+   "o": [
+    "weak evidence",
+    "good evidence",
+    "a joke",
+    "a summary"
+   ],
+   "a": 0,
+   "why": "ตัวอย่างเดียวไม่ใช่แนวโน้ม = หลักฐานอ่อน"
+  },
+  {
+   "q": "'I'll grant you that…' is used to:",
+   "o": [
+    "refuse to listen",
+    "concede a point",
+    "end the debate",
+    "interrupt rudely"
+   ],
+   "a": 1,
+   "why": "ยอมรับประเด็น"
+  },
+  {
+   "q": "Which is a polite way to keep speaking?",
+   "o": [
+    "Be quiet, I am talking now!",
+    "Stop interrupting me right now.",
+    "If I could just finish my point.",
+    "You never listen to anyone here."
+   ],
+   "a": 2,
+   "why": "รักษาสิทธิ์การพูดอย่างสุภาพ"
+  },
+  {
+   "q": "'It's not either-or.' The speaker means:",
+   "o": [
+    "there are only two possible options",
+    "the question itself is unfair",
+    "neither option works in practice",
+    "both options can be combined"
+   ],
+   "a": 3,
+   "why": "ไม่ต้องเลือกอย่างใดอย่างหนึ่ง"
+  },
+  {
+   "q": "Which attacks the person, not the argument?",
+   "o": [
+    "You're too young to understand this.",
+    "That doesn't necessarily follow from it.",
+    "That's a generalisation about students.",
+    "The data actually says otherwise."
+   ],
+   "a": 0,
+   "why": "โจมตีตัวบุคคล (ad hominem)"
+  },
+  {
+   "q": "'May I come in here?' is used to:",
+   "o": [
+    "leave the room for a short while",
+    "politely interrupt",
+    "close the debate and announce a winner",
+    "ask the judges for a short break"
+   ],
+   "a": 1,
+   "why": "ขอแทรกอย่างสุภาพ"
+  },
+  {
+   "q": "Why concede a small point?",
+   "o": [
+    "It shows weakness and loses you points",
+    "It ends the debate in your favour",
+    "It makes you seem reasonable and strengthens your main point",
+    "It is simply required by the rules"
+   ],
+   "a": 2,
+   "why": "ดูมีเหตุผล และประเด็นหลักแข็งขึ้น"
+  },
+  {
+   "q": "'Every student I see is on social media.' Best response:",
+   "o": [
+    "Social media is great.",
+    "That's completely true.",
+    "I see that too every day.",
+    "That's a generalisation."
+   ],
+   "a": 3,
+   "why": "every = เหมารวม"
+  },
+  {
+   "q": "In your closing summary, you should end with:",
+   "o": [
+    "your strongest reason",
+    "your newest idea",
+    "a question to the judges",
+    "an apology to the audience"
+   ],
+   "a": 0,
+   "why": "จบด้วยเหตุผลที่แข็งแรงที่สุด"
+  },
+  {
+   "q": "'Those two things happen together, but one doesn't cause the other' points out:",
+   "o": [
+    "a spelling error in their notes",
+    "correlation vs causation",
+    "a time limit that was broken",
+    "a concession they made earlier"
+   ],
+   "a": 1,
+   "why": "สัมพันธ์กันไม่ได้แปลว่าเป็นเหตุ"
+  },
+  {
+   "q": "'I'll come back to that in a moment' is used to:",
+   "o": [
+    "avoid the question forever",
+    "agree with the opponent",
+    "delay a point and continue your own",
+    "end your turn straight away"
+   ],
+   "a": 2,
+   "why": "ขอเลื่อนประเด็นไว้ แล้วพูดต่อ"
+  }
+ ]
+}

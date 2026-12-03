@@ -1,0 +1,356 @@
+{
+ "id": "X17",
+ "week": 29,
+ "level": "C1",
+ "track": "toeic",
+ "title_th": "TOEIC 900: ข้อ Part 5 ที่ยากที่สุด",
+ "title_en": "TOEIC 900: the hardest Part 5 items",
+ "goal_th": "ทำข้อ Part 5 ระดับ 900 ได้: คำที่ดูคล้ายกันแต่หน้าที่ต่าง (despite / although, due to / because, whereas / whether) รูปคำที่ต้องดูทั้งประโยค (-ing vs -ed adjective, noun ที่เป็นคน vs สิ่งของ) collocation ทางธุรกิจ (comply with, adhere to, in accordance with, eligible for) คำสรรพนามและ quantifiers ที่หลอก (each / every / all, either / neither) และทำข้อละไม่เกิน 20 วินาที",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Most people finish Part five with a score near seven hundred. The last thirty points before nine hundred hide in about ten questions. Today, we hunt those ten.",
+    "Hard Part five items look like vocabulary, but they're really grammar in disguise."
+   ],
+   "th": [
+    "คนส่วนใหญ่ทำ Part 5 ได้คะแนนแถวเจ็ดร้อย สามสิบคะแนนสุดท้ายก่อนเก้าร้อยซ่อนอยู่ในประมาณสิบข้อ วันนี้เราล่าสิบข้อนั้น",
+    "ข้อ Part 5 ที่ยากดูเหมือนข้อคำศัพท์ แต่จริง ๆ คือแกรมมาร์ที่ปลอมตัวมา"
+   ],
+   "big": "The last 10 questions",
+   "sub": "Part 5 at 900 level"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Twins that look alike but take different things. Despite takes a noun. Although takes a clause. Due to takes a noun. Because takes a clause.",
+    "Check what comes after the gap before you think about meaning."
+   ],
+   "th": [
+    "คู่แฝดที่ดูคล้ายแต่ตามด้วยของต่างกัน despite ตามด้วยคำนาม although ตามด้วยอนุประโยค due to ตามด้วยคำนาม because ตามด้วยอนุประโยค",
+    "ดูสิ่งที่ตามหลังช่องว่างก่อนคิดเรื่องความหมาย"
+   ],
+   "head": "Same meaning, different grammar",
+   "rows": [
+    [
+     "+ noun",
+     "despite · in spite of · due to · because of · during"
+    ],
+    [
+     "+ clause",
+     "although · even though · because · since · while"
+    ],
+    [
+     "+ either",
+     "before · after · since (time)"
+    ],
+    [
+     "contrast vs choice",
+     "whereas (contrast) · whether (choice: whether or not)"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Adjectives in ing describe the thing that causes the feeling. Adjectives in ed describe the person who feels it.",
+    "And watch nouns: an applicant is a person, an application is the form. Attendees are people, attendance is the number."
+   ],
+   "th": [
+    "คุณศัพท์ -ing บอกสิ่งที่ทำให้เกิดความรู้สึก -ed บอกคนที่รู้สึก",
+    "และระวังคำนาม applicant คือคน application คือแบบฟอร์ม / attendees คือคน attendance คือจำนวนคนมา"
+   ],
+   "head": "Form traps",
+   "a": {
+    "title": "-ing vs -ed",
+    "items": [
+     "The results were **disappointing**. (the results)",
+     "The manager was **disappointed**. (the person)",
+     "a **confusing** policy · **confused** staff"
+    ]
+   },
+   "b": {
+    "title": "person vs thing",
+    "items": [
+     "**applicant** (person) · **application** (form)",
+     "**attendee** (person) · **attendance** (number)",
+     "**supervisor** (person) · **supervision** (act)"
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Business collocations. These words come with fixed partners, and the test checks the partner.",
+    "Comply with, adhere to, in accordance with, eligible for, responsible for, prior to."
+   ],
+   "th": [
+    "คู่คำธุรกิจ คำเหล่านี้มีคู่ตายตัว และข้อสอบตรวจที่คู่ของมัน",
+    "comply with, adhere to, in accordance with, eligible for, responsible for, prior to"
+   ],
+   "head": "Fixed business partners",
+   "rows": [
+    [
+     "follow a rule",
+     "comply **with** · adhere **to** · in accordance **with**"
+    ],
+    [
+     "qualify",
+     "eligible **for** a refund · entitled **to** a discount"
+    ],
+    [
+     "duty",
+     "responsible **for** · in charge **of**"
+    ],
+    [
+     "time",
+     "prior **to** the meeting (= before)"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Each and every take a singular noun. All takes a plural. Either means one of two, neither means not one of two.",
+    "Neither takes nor, either takes or."
+   ],
+   "th": [
+    "each และ every ตามด้วยนามเอกพจน์ all ตามด้วยพหูพจน์ either แปลว่าอันใดอันหนึ่งในสอง neither แปลว่าไม่ใช่ทั้งสอง",
+    "neither คู่กับ nor / either คู่กับ or"
+   ],
+   "head": "Quantifier traps",
+   "a": {
+    "title": "each · every · all",
+    "items": [
+     "**Each** employee **has** a badge.",
+     "**Every** room **is** cleaned daily.",
+     "**All** employees **have** badges."
+    ]
+   },
+   "b": {
+    "title": "either · neither",
+    "items": [
+     "**Either** Monday **or** Tuesday is fine.",
+     "**Neither** option **is** cheap.",
+     "**Neither** the manager **nor** the staff **knew**."
+    ]
+   }
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Five traps from real 900-level questions."
+   ],
+   "th": [
+    "ห้ากับดักจากข้อระดับ 900"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "Although the rain, the event continued.",
+     "**Despite** the rain, the event continued.",
+     "the rain = คำนาม → despite"
+    ],
+    [
+     "All applicants must comply to the rules.",
+     "All applicants must comply **with** the rules.",
+     "comply **with**"
+    ],
+    [
+     "The applications must sign the form.",
+     "The **applicants** must sign the form.",
+     "คนที่เซ็น = applicant"
+    ],
+    [
+     "Every employees has a locker.",
+     "Every **employee** has a locker.",
+     "every + เอกพจน์"
+    ],
+    [
+     "We were very interesting in the offer.",
+     "We were very **interested** in the offer.",
+     "คนรู้สึก → -ed"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "After the gap comes a noun phrase, the heavy traffic. Although and even though need a clause.",
+    "Whereas shows contrast between two clauses. So it's despite: despite the heavy traffic, everyone arrived on time."
+   ],
+   "th": [
+    "หลังช่องว่างเป็นวลีคำนาม the heavy traffic although และ even though ต้องการอนุประโยค",
+    "whereas ใช้เทียบสองอนุประโยค ดังนั้นคือ despite: despite the heavy traffic, everyone arrived on time"
+   ],
+   "head": "TOEIC Part 5 · 900 level",
+   "q": "___ the heavy traffic, every speaker arrived before the conference began.",
+   "o": [
+    "Although",
+    "Despite",
+    "Even though",
+    "Whereas"
+   ],
+   "a": 1,
+   "why": "ตามด้วยวลีคำนาม (the heavy traffic) → Despite · Although / Even though / Whereas ต้องตามด้วยอนุประโยค"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Look right of the gap first: noun or clause? Then person or thing, feeling or cause, singular or plural.",
+    "Twenty seconds a question. If it's still a coin toss, guess and move on."
+   ],
+   "th": [
+    "ดูขวาของช่องว่างก่อน: คำนามหรืออนุประโยค แล้วดูคนหรือสิ่งของ ความรู้สึกหรือสาเหตุ เอกพจน์หรือพหูพจน์",
+    "ข้อละยี่สิบวินาที ถ้ายังเหมือนโยนเหรียญ เดาแล้วไปต่อ"
+   ],
+   "text": "ดู**ขวา**ของช่องว่างก่อน · + คำนาม: **despite / due to / during** · + อนุประโยค: **although / because / while** · -ing (สิ่งที่ทำให้รู้สึก) vs -ed (คนรู้สึก) · applicant (คน) / application (สิ่ง) · comply **with** · adhere **to** · eligible **for** · prior **to** · each / every + เอกพจน์ · neither … **nor** · ข้อละ 20 วินาที"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "___ the delay, the shipment arrived in good condition.",
+   "o": [
+    "Although",
+    "Whereas",
+    "Because",
+    "Despite"
+   ],
+   "a": 3,
+   "why": "the delay = คำนาม → Despite"
+  },
+  {
+   "q": "All contractors must ___ with the new safety regulations.",
+   "o": [
+    "comply",
+    "adhere",
+    "follow",
+    "obey"
+   ],
+   "a": 0,
+   "why": "comply with · adhere ต้องใช้ to"
+  },
+  {
+   "q": "The ___ for the marketing position must submit a portfolio.",
+   "o": [
+    "applications",
+    "applicants",
+    "applying",
+    "applied"
+   ],
+   "a": 1,
+   "why": "คนที่ส่งพอร์ต = applicants"
+  },
+  {
+   "q": "The sales figures for May were ___.",
+   "o": [
+    "disappointed",
+    "disappoint",
+    "disappointing",
+    "disappointment"
+   ],
+   "a": 2,
+   "why": "ตัวเลขเป็นสิ่งที่ทำให้ผิดหวัง → -ing"
+  },
+  {
+   "q": "Customers are ___ for a full refund within 30 days.",
+   "o": [
+    "capable",
+    "entitled",
+    "responsible",
+    "eligible"
+   ],
+   "a": 3,
+   "why": "eligible for · entitled ต้องใช้ to"
+  },
+  {
+   "q": "Every ___ must wear an ID badge.",
+   "o": [
+    "visitor",
+    "visitors",
+    "visiting",
+    "visits"
+   ],
+   "a": 0,
+   "why": "every + นามเอกพจน์"
+  },
+  {
+   "q": "Neither the director ___ the assistant was available.",
+   "o": [
+    "or",
+    "nor",
+    "and",
+    "but"
+   ],
+   "a": 1,
+   "why": "neither … nor"
+  },
+  {
+   "q": "Please read the manual ___ operating the machine.",
+   "o": [
+    "before of",
+    "prior",
+    "prior to",
+    "previous to"
+   ],
+   "a": 2,
+   "why": "prior to + -ing / คำนาม = ก่อน"
+  },
+  {
+   "q": "The flight was cancelled ___ the storm.",
+   "o": [
+    "because",
+    "since",
+    "although",
+    "due to"
+   ],
+   "a": 3,
+   "why": "the storm = คำนาม → due to · because ต้องตามด้วยอนุประโยค"
+  },
+  {
+   "q": "Online sales rose, ___ in-store sales fell slightly.",
+   "o": [
+    "whereas",
+    "despite",
+    "whether",
+    "due to"
+   ],
+   "a": 0,
+   "why": "เปรียบเทียบสองอนุประโยคที่ตรงข้าม → whereas"
+  },
+  {
+   "q": "Staff ___ in the training session will receive a certificate.",
+   "o": [
+    "attendance",
+    "attending",
+    "attended to",
+    "attend"
+   ],
+   "a": 1,
+   "why": "staff (who are) attending = ผู้เข้าร่วม (reduced relative clause)"
+  },
+  {
+   "q": "Refunds will be issued in accordance ___ company policy.",
+   "o": [
+    "to",
+    "of",
+    "with",
+    "by"
+   ],
+   "a": 2,
+   "why": "in accordance with"
+  }
+ ],
+ "notes": [
+  {
+   "h": "คู่คำ TOEIC 900",
+   "items": [
+    "despite / due to + คำนาม · although / because + อนุประโยค",
+    "comply with · adhere to · in accordance with",
+    "eligible for · entitled to · prior to",
+    "applicant / application · attendee / attendance",
+    "each / every + เอกพจน์ · neither … nor"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,332 @@
+{
+ "id": "P18",
+ "week": 35,
+ "level": "C1",
+ "track": "sound",
+ "title_th": "เสียงย่อในการพูดเร็วของเจ้าของภาษา: gonna, wanna, gotcha, d'you",
+ "title_en": "Reductions in fast native speech",
+ "goal_th": "ฟังและเข้าใจเสียงย่อในการพูดเร็ว: gonna (going to), wanna (want to), gotta (got to), hafta (have to), lemme (let me), gimme (give me), d'you / didja (do you / did you), whaddya (what do you), shoulda / coulda (should have) และเสียง t ที่หายหรือเป็น d รู้ว่าใช้ในการพูดได้ แต่ไม่เขียนในงานทางการ",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Whaddya wanna do tonight? Five words, said as two. If your ears expect what do you want to do, you'll miss half of every real conversation.",
+    "Today: the reductions native speakers use constantly, so you can hear them, and use the safe ones yourself."
+   ],
+   "th": [
+    "Whaddya wanna do tonight? ห้าคำ พูดเหมือนสองคำ ถ้าหูเราคาดว่าจะได้ยิน what do you want to do จะพลาดครึ่งหนึ่งของบทสนทนาจริง",
+    "วันนี้ เสียงย่อที่เจ้าของภาษาใช้ตลอด ให้ฟังออก และใช้แบบที่ปลอดภัยได้"
+   ],
+   "big": "Whaddya wanna do?",
+   "sub": "Hear real speed English"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Going to becomes gonna, but only before a verb. Want to becomes wanna. Got to becomes gotta. Have to becomes hafta."
+   ],
+   "th": [
+    "going to เป็น gonna แต่เฉพาะเมื่อตามด้วยกริยา want to เป็น wanna / got to เป็น gotta / have to เป็น hafta"
+   ],
+   "head": "The big four",
+   "rows": [
+    [
+     "going to + verb",
+     "I'm gonna call her. (not: I'm gonna the shop)"
+    ],
+    [
+     "want to",
+     "Do you wanna come?"
+    ],
+    [
+     "got to",
+     "I gotta go."
+    ],
+    [
+     "have to",
+     "We hafta finish tonight."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Pronoun reductions. Let me, lemme. Give me, gimme. Do you, d'you or dya. Did you, didja. What do you, whaddya. And got you, gotcha."
+   ],
+   "th": [
+    "เสียงย่อกับสรรพนาม let me = lemme / give me = gimme / do you = d'you / did you = didja / what do you = whaddya / got you = gotcha"
+   ],
+   "head": "With pronouns",
+   "rows": [
+    [
+     "let me / give me",
+     "lemme see · gimme a sec"
+    ],
+    [
+     "do you / did you",
+     "d'you know? · didja see it?"
+    ],
+    [
+     "what do you",
+     "whaddya think?"
+    ],
+    [
+     "got you",
+     "gotcha (= I understand)"
+    ],
+    [
+     "should have",
+     "shoulda · coulda · woulda"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Each line is said twice: first slowly, then at real speed. Listen for what disappears."
+   ],
+   "th": [
+    "แต่ละบรรทัดพูดสองครั้ง ช้าก่อน แล้วความเร็วจริง ฟังว่าอะไรหายไป"
+   ],
+   "head": "Slow, then fast",
+   "v": "chris",
+   "items": [
+    [
+     "What are you going to do? … Whatcha gonna do?",
+     "what are you going to → whatcha gonna"
+    ],
+    [
+     "Do you want to get some food? … D'you wanna get some food?",
+     "do you want to → d'you wanna"
+    ],
+    [
+     "Let me see. … Lemme see.",
+     "let me → lemme"
+    ],
+    [
+     "I should have told you. … I shoulda told you.",
+     "should have → shoulda"
+    ],
+    [
+     "Did you eat yet? … Didja eat yet?",
+     "did you → didja"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "These are normal in speech, even for educated speakers. But never write them in an essay or email. Write the full form."
+   ],
+   "th": [
+    "ในการพูดเป็นเรื่องปกติ แม้แต่คนมีการศึกษา แต่ห้ามเขียนในเรียงความหรืออีเมล ให้เขียนรูปเต็ม"
+   ],
+   "head": "Say it vs write it",
+   "a": {
+    "title": "Fine in speech",
+    "items": [
+     "I'm gonna be late.",
+     "Wanna grab coffee?",
+     "Gotcha, thanks!"
+    ]
+   },
+   "b": {
+    "title": "Write it in full",
+    "items": [
+     "I **am going to** be late.",
+     "**Would you like to** have coffee?",
+     "**I understand**, thank you."
+    ]
+   }
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Two traps: gonna before a place, and writing reductions in formal work."
+   ],
+   "th": [
+    "สองกับดัก ใช้ gonna หน้าสถานที่ และเขียนคำย่อในงานทางการ"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "I'm gonna the library.",
+     "I'm **going to** the library.",
+     "gonna ใช้เมื่อตามด้วยกริยาเท่านั้น"
+    ],
+    [
+     "Dear Professor, I wanna ask about the exam.",
+     "Dear Professor, **I would like to** ask about the exam.",
+     "งานเขียนทางการใช้รูปเต็ม"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Whaddya is what do you, and wanna is want to. So the question is: what do you want to do this weekend?",
+    "The others mishear the reductions."
+   ],
+   "th": [
+    "whaddya คือ what do you และ wanna คือ want to คำถามคือ what do you want to do this weekend?",
+    "ตัวเลือกอื่นฟังเสียงย่อผิด"
+   ],
+   "head": "Listening: what did he say?",
+   "q": "You hear: 'Whaddya wanna do this weekend?' He is asking:",
+   "o": [
+    "What do you want to do this weekend?",
+    "What did you do last weekend?",
+    "Why do you want to work this weekend?",
+    "Where do you want to go this weekend?"
+   ],
+   "a": 0,
+   "why": "whaddya = what do you · wanna = want to"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Gonna, wanna, gotta, hafta, lemme, gimme, didja, whaddya. Train your ears with real shows and podcasts.",
+    "Use the common ones when chatting with friends. Write the full forms, always."
+   ],
+   "th": [
+    "gonna, wanna, gotta, hafta, lemme, gimme, didja, whaddya ฝึกหูด้วยซีรีส์และพอดแคสต์จริง",
+    "ใช้แบบที่พบบ่อยเวลาคุยกับเพื่อน แต่เขียนรูปเต็มเสมอ"
+   ],
+   "text": "**gonna** (going to + V) · **wanna** (want to) · **gotta** (got to) · **hafta** (have to) · **lemme / gimme** · **d'you / didja / whaddya** · **gotcha** · **shoulda / coulda** · พูดได้ · **เขียนรูปเต็มเสมอ**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'I'm gonna call you later.' Gonna =",
+   "o": [
+    "give me",
+    "got to",
+    "want to",
+    "going to"
+   ],
+   "a": 3,
+   "why": "gonna = going to"
+  },
+  {
+   "q": "'Lemme think.' Lemme =",
+   "o": [
+    "let me",
+    "leave me",
+    "lend me",
+    "tell me"
+   ],
+   "a": 0,
+   "why": "lemme = let me"
+  },
+  {
+   "q": "Which is WRONG?",
+   "o": [
+    "I'm gonna study.",
+    "I'm gonna the gym.",
+    "I'm gonna eat.",
+    "Are you gonna come?"
+   ],
+   "a": 1,
+   "why": "gonna ต้องตามด้วยกริยา"
+  },
+  {
+   "q": "'Didja finish it?' means:",
+   "o": [
+    "Did she finish it?",
+    "Do you finish it?",
+    "Did you finish it?",
+    "Would you finish it?"
+   ],
+   "a": 2,
+   "why": "didja = did you"
+  },
+  {
+   "q": "'I shoulda left earlier.' means:",
+   "o": [
+    "I should leave earlier.",
+    "I left earlier.",
+    "I shall leave earlier.",
+    "I should have left earlier."
+   ],
+   "a": 3,
+   "why": "shoulda = should have"
+  },
+  {
+   "q": "'Gotcha!' as a reply usually means:",
+   "o": [
+    "I understand",
+    "I caught a fish",
+    "Go away now",
+    "I'm angry with you"
+   ],
+   "a": 0,
+   "why": "gotcha = เข้าใจแล้ว"
+  },
+  {
+   "q": "Where should you NOT write 'wanna'?",
+   "o": [
+    "a text to a friend",
+    "an email to a professor",
+    "a social media comment",
+    "a chat message"
+   ],
+   "a": 1,
+   "why": "งานเขียนทางการใช้รูปเต็ม"
+  },
+  {
+   "q": "'Gimme a sec.' means:",
+   "o": [
+    "Go meet a friend.",
+    "Get me a seat.",
+    "Give me a second.",
+    "Give me a sec card."
+   ],
+   "a": 2,
+   "why": "gimme = give me"
+  },
+  {
+   "q": "'We hafta leave now.' Hafta =",
+   "o": [
+    "have a",
+    "half of",
+    "had to",
+    "have to"
+   ],
+   "a": 3,
+   "why": "hafta = have to"
+  },
+  {
+   "q": "'Whaddya think?' =",
+   "o": [
+    "What do you think?",
+    "Where did you think?",
+    "Why do you think?",
+    "What did they think?"
+   ],
+   "a": 0,
+   "why": "whaddya = what do you"
+  },
+  {
+   "q": "Are reductions like 'gonna' used by educated native speakers?",
+   "o": [
+    "Never, they're slang only",
+    "Yes, often, in speech",
+    "Only by children",
+    "Only in songs"
+   ],
+   "a": 1,
+   "why": "ใช้ทั่วไปในการพูด"
+  },
+  {
+   "q": "'I gotta go.' Gotta =",
+   "o": [
+    "get a",
+    "go to",
+    "got to / have got to",
+    "good to"
+   ],
+   "a": 2,
+   "why": "gotta = (have) got to"
+  }
+ ]
+}

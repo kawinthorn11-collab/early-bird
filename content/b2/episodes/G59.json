@@ -1,0 +1,308 @@
+{
+ "id": "G59",
+ "week": 50,
+ "level": "C1",
+ "track": "grammar",
+ "title_th": "สรุปแกรมมาร์ C1 ภาค 1: โครงสร้างที่ทำให้ประโยคเป็นวิชาการ",
+ "title_en": "C1 grammar roundup 1: structures for academic sentences",
+ "goal_th": "รวบรวมโครงสร้างที่ทำให้ประโยคเป็นวิชาการ: nominalisation (a rise in, the failure to), นามวลีซับซ้อน, relative clause ขั้นสูง (most of whom, the extent to which), impersonal (It is widely believed that, X is thought to have), end-weight (It is clear that…), passive และ cohesion แบบ given-new พร้อมแบบฝึกเขียนประโยคใหม่",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Weeks twenty-eight to forty-nine, on four screens. Today's part one is about how academic sentences are built: nouns that carry actions, clauses that pack information, and the order that makes it easy to read.",
+    "If a screen feels new, that's the week to rewatch."
+   ],
+   "th": [
+    "สัปดาห์ยี่สิบแปดถึงสี่สิบเก้า บนสี่หน้าจอ วันนี้ภาคหนึ่งเกี่ยวกับวิธีสร้างประโยควิชาการ คำนามที่แบกการกระทำ อนุประโยคที่อัดข้อมูล และลำดับที่ทำให้อ่านง่าย",
+    "ถ้าหน้าจอไหนรู้สึกใหม่ นั่นคือสัปดาห์ที่ต้องดูซ้ำ"
+   ],
+   "big": "Academic sentences, built",
+   "sub": "Roundup part 1"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Nouns carry the action. Prices rose sharply becomes a sharp rise in prices. Complex noun phrases pack detail before and after the head noun."
+   ],
+   "th": [
+    "คำนามแบกการกระทำ prices rose sharply เป็น a sharp rise in prices นามวลีซับซ้อนอัดรายละเอียดหน้าและหลังคำนามหลัก"
+   ],
+   "head": "Nominalisation and noun phrases (W29, W37)",
+   "rows": [
+    [
+     "nominalise",
+     "rose sharply → a sharp rise in"
+    ],
+    [
+     "link",
+     "Fees doubled. This increase…"
+    ],
+    [
+     "pre-modify",
+     "a two-year government-funded project"
+    ],
+    [
+     "post-modify",
+     "students living in rural areas · data collected in 2024"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Clauses that pack information. Most of whom, some of which, the extent to which, whose for things. And reporting without naming: it is widely believed that, X is thought to have."
+   ],
+   "th": [
+    "อนุประโยคที่อัดข้อมูล most of whom, some of which, the extent to which, whose กับสิ่งของ และรายงานแบบไม่ระบุ it is widely believed that, X is thought to have"
+   ],
+   "head": "Relatives and impersonals (W32, W45)",
+   "rows": [
+    [
+     "quantifier",
+     "300 applied, most of whom were international."
+    ],
+    [
+     "preposition",
+     "the extent to which sleep affects grades"
+    ],
+    [
+     "impersonal",
+     "It is widely acknowledged that…"
+    ],
+    [
+     "past",
+     "The temple is believed to have been built in 1200."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Order for easy reading. Given before new. Heavy parts at the end, with it or there or the passive."
+   ],
+   "th": [
+    "ลำดับเพื่อให้อ่านง่าย ข้อมูลเก่าก่อนใหม่ ส่วนหนักไว้ท้าย ด้วย it, there หรือ passive"
+   ],
+   "head": "Given-new and end-weight (W35, W47)",
+   "rows": [
+    [
+     "given → new",
+     "…a new library. The library will open 24 hours."
+    ],
+    [
+     "extraposition",
+     "It is unlikely that the project will finish on time."
+    ],
+    [
+     "there",
+     "There were over 300 applications for ten places."
+    ],
+    [
+     "passive",
+     "The app was designed by a team from five countries."
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five sentences, each combining two or more structures. Listen and repeat."
+   ],
+   "th": [
+    "ห้าประโยค แต่ละประโยครวมโครงสร้างสองแบบขึ้นไป ฟังแล้วพูดตาม"
+   ],
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "**It is widely believed that** the sharp **rise in** rents has driven students out of the city.",
+     "impersonal + nominalisation"
+    ],
+    [
+     "The survey reached 3,000 people, **most of whom** were under thirty.",
+     "relative"
+    ],
+    [
+     "**There has been** considerable debate about **the extent to which** AI affects learning.",
+     "there + preposition relative"
+    ],
+    [
+     "The policy, **introduced in 2024**, has had a measurable **impact on** traffic.",
+     "post-modification + noun + on"
+    ],
+    [
+     "**This decline** was largely **attributed to** higher fees.",
+     "given-new + passive"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The best academic version uses an impersonal structure, nominalisation and the right preposition. A and C are informal or wrong, and D repeats 'people say'.",
+    "The answer is B."
+   ],
+   "th": [
+    "เวอร์ชันวิชาการที่ดีที่สุดใช้ impersonal, nominalisation และคำบุพบทที่ถูก",
+    "คำตอบคือ B"
+   ],
+   "head": "Most academic version",
+   "q": "Plain: 'People think prices went up a lot because of the drought.' Best academic version:",
+   "o": [
+    "People think prices went up a lot due to drought.",
+    "It is widely believed that the sharp rise in prices was caused by the drought.",
+    "Prices went up a lot, people say, because drought.",
+    "People say that people think prices rose."
+   ],
+   "a": 1,
+   "why": "impersonal + nominalisation (rise in) + passive"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Nominalise actions. Build noun phrases. Pack with most of whom and the extent to which. Report impersonally. Put given before new, and heavy last.",
+    "Part two of the roundup, next week, covers emphasis, hypotheticals and connectors."
+   ],
+   "th": [
+    "ทำการกระทำเป็นคำนาม สร้างนามวลี อัดด้วย most of whom และ the extent to which รายงานแบบไม่ระบุตัว ข้อมูลเก่าก่อนใหม่ ส่วนหนักไว้ท้าย",
+    "ภาคสองสัปดาห์หน้า ครอบคลุมการเน้น ความหมายสมมติ และคำเชื่อม"
+   ],
+   "text": "**nominalisation**: a sharp rise in (W29) · **noun phrases**: pre/post-modification (W37) · **most of whom · the extent to which · whose** (W45) · **It is widely believed that · X is thought to have V3** (W32) · **given → new** (W35) · **end-weight**: It is clear that… · There were… · passive (W47)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'Sales fell sharply' → nominalised:",
+   "o": [
+    "falling sales sharp",
+    "sales sharp falling",
+    "a sharply fall of sales",
+    "a sharp fall in sales"
+   ],
+   "a": 3,
+   "why": "W29"
+  },
+  {
+   "q": "'200 people applied, most ___ were women.'",
+   "o": [
+    "of whom",
+    "of them",
+    "of which",
+    "who"
+   ],
+   "a": 0,
+   "why": "W45"
+  },
+  {
+   "q": "'It is widely ___ that exercise reduces stress.'",
+   "o": [
+    "accept",
+    "accepted",
+    "accepting",
+    "acceptance"
+   ],
+   "a": 1,
+   "why": "W32"
+  },
+  {
+   "q": "'The castle is believed ___ in 1500.'",
+   "o": [
+    "being built",
+    "to build",
+    "to have been built",
+    "built"
+   ],
+   "a": 2,
+   "why": "W32"
+  },
+  {
+   "q": "'The study examined the extent ___ diet affects mood.'",
+   "o": [
+    "that",
+    "which",
+    "of which",
+    "to which"
+   ],
+   "a": 3,
+   "why": "W45"
+  },
+  {
+   "q": "Which follows end-weight best?",
+   "o": [
+    "It is unclear whether the plan will work.",
+    "Whether the plan will work is unclear.",
+    "Unclear is whether it works.",
+    "The plan, unclear, works whether."
+   ],
+   "a": 0,
+   "why": "W47"
+  },
+  {
+   "q": "'…a new bus line. ___ will run every ten minutes.'",
+   "o": [
+    "Ten minutes",
+    "The new line",
+    "Every bus",
+    "A line new"
+   ],
+   "a": 1,
+   "why": "given → new (W35)"
+  },
+  {
+   "q": "'The quality of the essays submitted by students ___ improved.'",
+   "o": [
+    "are",
+    "have",
+    "has",
+    "were"
+   ],
+   "a": 2,
+   "why": "head noun (W37)"
+  },
+  {
+   "q": "'Students ___ in dorms' (= who live)",
+   "o": [
+    "lives",
+    "lived",
+    "to live",
+    "living"
+   ],
+   "a": 3,
+   "why": "W37"
+  },
+  {
+   "q": "'There ___ over 300 applications.'",
+   "o": [
+    "were",
+    "was",
+    "is",
+    "be"
+   ],
+   "a": 0,
+   "why": "there + plural"
+  },
+  {
+   "q": "'This increase' at the start of a sentence is an example of:",
+   "o": [
+    "new information",
+    "given information linking back",
+    "a question",
+    "slang"
+   ],
+   "a": 1,
+   "why": "W35"
+  },
+  {
+   "q": "'The impact ___ the environment'",
+   "o": [
+    "in",
+    "to",
+    "on",
+    "at"
+   ],
+   "a": 2,
+   "why": "impact on"
+  }
+ ]
+}

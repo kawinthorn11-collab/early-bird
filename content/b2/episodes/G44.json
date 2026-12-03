@@ -1,0 +1,322 @@
+{
+ "id": "G44",
+ "week": 35,
+ "level": "C1",
+ "track": "grammar",
+ "title_th": "Cohesion ขั้นสูง: ข้อมูลเก่าก่อนข้อมูลใหม่ (given → new)",
+ "title_en": "Advanced cohesion: given before new information",
+ "goal_th": "เรียงข้อมูลในประโยคให้อ่านลื่น: ขึ้นต้นประโยคด้วยข้อมูลที่ผู้อ่านรู้แล้ว (given) และจบด้วยข้อมูลใหม่ (new) ใช้ passive, this + คำนามสรุป และ nominalisation เพื่อย้ายข้อมูลเก่าขึ้นหน้า ทำให้ย่อหน้าต่อเนื่องเป็นลูกโซ่ และรู้ว่าเมื่อไร passive ทำให้อ่านง่ายขึ้นไม่ใช่ยากขึ้น",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Two paragraphs, same facts, same grammar, no mistakes. One reads like a river, the other like a pile of bricks. The difference is the order of information inside each sentence.",
+    "Today: given before new, the secret behind writing that just flows."
+   ],
+   "th": [
+    "สองย่อหน้า ข้อเท็จจริงเดียวกัน แกรมมาร์ถูกหมด อันหนึ่งอ่านลื่นเหมือนแม่น้ำ อีกอันเหมือนกองอิฐ ความต่างคือลำดับข้อมูลในแต่ละประโยค",
+    "วันนี้ ข้อมูลเก่าก่อนข้อมูลใหม่ ความลับของงานเขียนที่ลื่นไหล"
+   ],
+   "big": "Old → New",
+   "sub": "Why some writing flows"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Start each sentence with something the reader already knows. End with the new part. The new part of one sentence becomes the start of the next.",
+    "That's a chain, and readers follow chains easily."
+   ],
+   "th": [
+    "ขึ้นต้นประโยคด้วยสิ่งที่ผู้อ่านรู้แล้ว จบด้วยส่วนใหม่ ส่วนใหม่ของประโยคหนึ่งกลายเป็นจุดเริ่มของประโยคถัดไป",
+    "นั่นคือลูกโซ่ และผู้อ่านตามลูกโซ่ได้ง่าย"
+   ],
+   "head": "The chain",
+   "rows": [
+    [
+     "sentence 1",
+     "Many cities now have **bike-sharing schemes**."
+    ],
+    [
+     "sentence 2",
+     "**These schemes** let people rent a bike with an **app**."
+    ],
+    [
+     "sentence 3",
+     "**The app** also shows where free bikes are parked."
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Here's the same content twice. On the left, every sentence starts with something new, and the reader keeps jumping. On the right, each one starts with what came before."
+   ],
+   "th": [
+    "เนื้อหาเดียวกันสองแบบ ซ้ายทุกประโยคขึ้นต้นด้วยของใหม่ ผู้อ่านต้องกระโดดตลอด ขวาแต่ละประโยคขึ้นต้นด้วยสิ่งที่เพิ่งพูด"
+   ],
+   "head": "Bricks vs river",
+   "a": {
+    "title": "Bricks",
+    "items": [
+     "Plastic waste is a growing problem.",
+     "Recycling schemes were introduced by the city in 2023.",
+     "A 30% fall in landfill was the result."
+    ]
+   },
+   "b": {
+    "title": "River",
+    "items": [
+     "Plastic waste is a growing problem.",
+     "**To tackle it**, the city introduced recycling schemes in 2023.",
+     "**These schemes** led to a 30% fall in landfill."
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Three tools move old information to the front. Passive voice. This plus a summary noun. And nominalisation."
+   ],
+   "th": [
+    "สามเครื่องมือย้ายข้อมูลเก่าขึ้นหน้า passive voice / this + คำนามสรุป / nominalisation"
+   ],
+   "head": "Tools for moving given information forward",
+   "rows": [
+    [
+     "passive",
+     "…a new vaccine. **The vaccine was developed** by a small team."
+    ],
+    [
+     "this + noun",
+     "…prices doubled. **This increase** hit students hardest."
+    ],
+    [
+     "nominalisation",
+     "…the factory closed. **The closure** cost 500 jobs."
+    ],
+    [
+     "reference",
+     "…two options. **The former** is cheaper."
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "A short paragraph built as a chain. Listen to how each sentence picks up the last one."
+   ],
+   "th": [
+    "ย่อหน้าสั้นที่สร้างเป็นลูกโซ่ ฟังว่าแต่ละประโยคหยิบต่อจากประโยคก่อนอย่างไร"
+   ],
+   "head": "A chain paragraph",
+   "v": "george",
+   "items": [
+    [
+     "Many students now work part-time while studying.",
+     "ข้อมูลใหม่: งานพาร์ตไทม์"
+    ],
+    [
+     "**This work** helps them pay rent, but it also takes time from study.",
+     "this work = เก่า"
+    ],
+    [
+     "**That lost study time** is linked to lower grades in some surveys.",
+     "lost study time = เก่า"
+    ],
+    [
+     "**These findings** have led some universities to offer more paid campus jobs.",
+     "these findings = เก่า"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Two slips: passive that hides the topic, and starting with new information that the reader can't connect."
+   ],
+   "th": [
+    "สองจุดพลาด passive ที่ซ่อนหัวเรื่อง และขึ้นต้นด้วยข้อมูลใหม่ที่ผู้อ่านเชื่อมไม่ได้"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "…the drug. Patients with diabetes were given the drug by doctors.",
+     "…the drug. **The drug** was given to patients with diabetes.",
+     "ขึ้นต้นด้วยสิ่งที่เพิ่งพูด (the drug)"
+    ],
+    [
+     "…prices rose. A student survey found that many skipped meals.",
+     "…prices rose. **This rise** led many students to skip meals, a survey found.",
+     "เชื่อมด้วย this + noun"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The previous sentence ended with a new library. The best next sentence starts with that: the library.",
+    "The answer is: the library will open twenty-four hours a day during exams."
+   ],
+   "th": [
+    "ประโยคก่อนจบด้วย a new library ประโยคถัดไปที่ดีที่สุดขึ้นต้นด้วยสิ่งนั้น",
+    "คำตอบคือ the library will open twenty-four hours a day during exams"
+   ],
+   "head": "Best next sentence",
+   "q": "'The university has just opened a new library.' Which sentence follows most smoothly?",
+   "o": [
+    "Twenty-four hours a day during exams is when the library opens.",
+    "The library will open twenty-four hours a day during exams.",
+    "Exams are when twenty-four-hour opening happens at the library.",
+    "During exams, opening twenty-four hours is what the library does."
+   ],
+   "a": 1,
+   "why": "ขึ้นต้นด้วยข้อมูลเก่า (the library) จบด้วยข้อมูลใหม่ (24 ชั่วโมงช่วงสอบ)"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Old first, new last. Let the end of one sentence become the start of the next. Use passive, this plus a noun, and nominalisation to move old information forward.",
+    "Read your paragraph aloud. If you feel a jump, fix the start of that sentence."
+   ],
+   "th": [
+    "เก่าก่อน ใหม่ทีหลัง ให้ท้ายประโยคหนึ่งเป็นต้นประโยคถัดไป ใช้ passive, this + คำนาม และ nominalisation ย้ายข้อมูลเก่าขึ้นหน้า",
+    "อ่านออกเสียง ถ้ารู้สึกสะดุด แก้ต้นประโยคนั้น"
+   ],
+   "text": "**ข้อมูลเก่า (given) ต้นประโยค → ข้อมูลใหม่ (new) ท้ายประโยค** · ท้ายประโยค A = ต้นประโยค B (ลูกโซ่) · เครื่องมือ: **passive · this + คำนามสรุป · nominalisation · the former/latter** · อ่านออกเสียงหาจุดสะดุด"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "In good academic writing, a sentence usually starts with:",
+   "o": [
+    "completely new information",
+    "a long list of numbers",
+    "a question for the reader",
+    "information the reader already knows"
+   ],
+   "a": 3,
+   "why": "given ก่อน new"
+  },
+  {
+   "q": "'…a new vaccine. ___ was tested on 3,000 volunteers.'",
+   "o": [
+    "The vaccine",
+    "Volunteers",
+    "3,000 people",
+    "A test"
+   ],
+   "a": 0,
+   "why": "ขึ้นต้นด้วยข้อมูลเก่า (the vaccine)"
+  },
+  {
+   "q": "'Fees rose by 20%. ___ led to protests.'",
+   "o": [
+    "Students",
+    "This increase",
+    "Protests",
+    "A rise of prices"
+   ],
+   "a": 1,
+   "why": "this + คำนามสรุป"
+  },
+  {
+   "q": "Which tool can move old information to the front?",
+   "o": [
+    "a rhetorical question",
+    "an exclamation mark",
+    "the passive voice",
+    "a very long adjective"
+   ],
+   "a": 2,
+   "why": "passive ย้ายผู้ถูกกระทำ (ข้อมูลเก่า) ขึ้นหน้า"
+  },
+  {
+   "q": "Why do 'brick' paragraphs feel hard to read?",
+   "o": [
+    "They have spelling mistakes",
+    "They use too many examples",
+    "They are too short to follow",
+    "Each sentence starts with something new, so readers jump"
+   ],
+   "a": 3,
+   "why": "ไม่มีการเชื่อมข้อมูลเก่า-ใหม่"
+  },
+  {
+   "q": "'…the factory closed. ___ cost 500 jobs.'",
+   "o": [
+    "The closure",
+    "500 workers",
+    "Jobs",
+    "A factory"
+   ],
+   "a": 0,
+   "why": "nominalisation (closed → closure)"
+  },
+  {
+   "q": "Where does new, important information usually go?",
+   "o": [
+    "At the start of the sentence",
+    "At the end of the sentence",
+    "In brackets only",
+    "In the title only"
+   ],
+   "a": 1,
+   "why": "ท้ายประโยค = ตำแหน่งเน้นข้อมูลใหม่"
+  },
+  {
+   "q": "'…two options: buses and trams. The latter is faster.' The latter =",
+   "o": [
+    "buses",
+    "both of them",
+    "trams",
+    "neither of them"
+   ],
+   "a": 2,
+   "why": "the latter = ตัวที่สอง"
+  },
+  {
+   "q": "A 'chain' paragraph means:",
+   "o": [
+    "every sentence is the same length",
+    "sentences are joined with and",
+    "each sentence has a number",
+    "the new part of one sentence starts the next"
+   ],
+   "a": 3,
+   "why": "ท้ายประโยคหนึ่ง = ต้นประโยคถัดไป"
+  },
+  {
+   "q": "Best way to find cohesion problems in your writing:",
+   "o": [
+    "Read it aloud and notice the jumps",
+    "Count the words in it",
+    "Check the spelling only",
+    "Add more linking words everywhere"
+   ],
+   "a": 0,
+   "why": "อ่านออกเสียงหาจุดสะดุด"
+  },
+  {
+   "q": "'Many cities have bike schemes. ___ let people rent bikes by app.'",
+   "o": [
+    "People",
+    "These schemes",
+    "Apps",
+    "Renting"
+   ],
+   "a": 1,
+   "why": "these schemes = ข้อมูลเก่า"
+  },
+  {
+   "q": "Linking words like 'however' alone are enough for cohesion.",
+   "o": [
+    "True, always",
+    "True for essays only",
+    "False; the order of information also matters",
+    "Only in British English"
+   ],
+   "a": 2,
+   "why": "ลำดับข้อมูลเก่า-ใหม่สำคัญไม่แพ้คำเชื่อม"
+  }
+ ]
+}

@@ -1,0 +1,304 @@
+{
+ "id": "T28",
+ "week": 45,
+ "level": "C1",
+ "track": "talk",
+ "title_th": "สัมภาษณ์งานและฝึกงาน: ตอบด้วยทักษะ ไม่ใช่แค่ความรู้สึก",
+ "title_en": "Job and internship interviews",
+ "goal_th": "เตรียมสัมภาษณ์งานและฝึกงานในหลักสูตรสหกิจ: ตอบคำถามพื้นฐาน (Why this company? What can you bring? Tell me about a time you worked in a team) ด้วยทักษะที่ตรงกับตำแหน่งและตัวอย่างจริง ใช้กริยาแสดงความสามารถ (organised, coordinated, analysed, improved) ตอบเรื่องเงินเดือนหรือความคาดหวังอย่างสุภาพ ถามคำถามกลับที่ดี และส่งอีเมลขอบคุณหลังสัมภาษณ์ โดยใช้เฉพาะประสบการณ์จริงของตัวเอง",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Why do you want to work here? Because I need a job is honest, but it won't get you hired. Because your team builds learning apps, and I've spent a year using one to take my English from A2 to C1. That one might.",
+    "Today: interview answers that connect your real skills to their real needs."
+   ],
+   "th": [
+    "Why do you want to work here? ตอบว่าเพราะต้องการงาน ซื่อตรงแต่ไม่ได้งาน ตอบว่าเพราะทีมคุณสร้างแอปการเรียน และฉันใช้แอปแบบนี้มาหนึ่งปีพาภาษาอังกฤษจาก A2 ไป C1 อันนี้อาจจะได้งาน",
+    "วันนี้ คำตอบสัมภาษณ์ที่เชื่อมทักษะจริงของเรากับความต้องการจริงของเขา"
+   ],
+   "big": "Your skills, their needs",
+   "sub": "Interviews that get offers"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Why this company? Show you've researched them. Mention one specific thing they do, and connect it to your interest or skill."
+   ],
+   "th": [
+    "ทำไมบริษัทนี้ แสดงว่าค้นข้อมูลมา พูดถึงสิ่งเฉพาะหนึ่งอย่างที่บริษัททำ แล้วเชื่อมกับความสนใจหรือทักษะของเรา"
+   ],
+   "head": "Why this company?",
+   "rows": [
+    [
+     "research",
+     "I read that your team recently launched [real product / project]."
+    ],
+    [
+     "connect",
+     "That fits my interest in [real interest]."
+    ],
+    [
+     "value",
+     "I think I could contribute by [real skill]."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Action verbs make your experience sound strong. Not I helped with the event, but I coordinated three volunteers. Organised, coordinated, analysed, improved, designed, presented."
+   ],
+   "th": [
+    "กริยาแสดงการกระทำทำให้ประสบการณ์ฟังหนักแน่น ไม่ใช่ I helped with the event แต่เป็น I coordinated three volunteers / organised, coordinated, analysed, improved, designed, presented"
+   ],
+   "head": "Action verbs",
+   "rows": [
+    [
+     "weak",
+     "I helped with… · I was part of… · I did…"
+    ],
+    [
+     "strong",
+     "I organised… · I coordinated… · I analysed…"
+    ],
+    [
+     "result",
+     "…which reduced waiting time by half."
+    ],
+    [
+     "numbers",
+     "three volunteers · 200 students · two weeks"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Tricky questions. Salary: give a range or show flexibility. Weakness: real, with a fix. Where in five years: connect growth to the role."
+   ],
+   "th": [
+    "คำถามยาก เงินเดือน: ให้ช่วงหรือแสดงความยืดหยุ่น จุดอ่อน: ของจริงพร้อมวิธีแก้ ห้าปีข้างหน้า: เชื่อมการเติบโตกับตำแหน่ง"
+   ],
+   "head": "Tricky questions",
+   "rows": [
+    [
+     "salary",
+     "I'm flexible. Could you tell me the range for this role?"
+    ],
+    [
+     "weakness",
+     "[real weakness] + what I'm doing about it"
+    ],
+    [
+     "five years",
+     "I'd like to have grown into [related role / skill]."
+    ],
+    [
+     "your question",
+     "What does success look like in the first three months?"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Model lines for a co-op internship interview. They show structure only. Your answers must come from your own experience."
+   ],
+   "th": [
+    "ประโยคตัวอย่างสำหรับสัมภาษณ์ฝึกงานสหกิจ แสดงแค่โครงสร้าง คำตอบจริงต้องมาจากประสบการณ์ของตัวเอง"
+   ],
+   "head": "Model lines (structure only)",
+   "v": "liam",
+   "items": [
+    [
+     "**I read that your company** recently opened an office in Chiang Mai.",
+     "แสดงว่าค้นข้อมูล"
+    ],
+    [
+     "**In a group project, I coordinated** four classmates and set weekly deadlines.",
+     "action verb"
+    ],
+    [
+     "**As a result**, we submitted two days early.",
+     "ผลลัพธ์"
+    ],
+    [
+     "**I'm flexible on salary.** Could you tell me the range for this position?",
+     "เงินเดือน"
+    ],
+    [
+     "**What does success look like** in the first three months?",
+     "ถามกลับ"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "A strong answer names a specific action and a result. I coordinated four classmates and we finished early does that. The others are vague, negative or off topic.",
+    "The answer is the one with coordinated and a result."
+   ],
+   "th": [
+    "คำตอบที่ดีบอกการกระทำเฉพาะและผลลัพธ์",
+    "คำตอบคือตัวที่มี coordinated และผลลัพธ์"
+   ],
+   "head": "Strongest answer",
+   "q": "'Tell me about a time you worked in a team.' Which answer is strongest?",
+   "o": [
+    "I'm a team player and I like people.",
+    "I coordinated four classmates on a project, set weekly deadlines, and we submitted two days early.",
+    "Teams are often difficult for me.",
+    "My friend was the leader, so I don't know."
+   ],
+   "a": 1,
+   "why": "action verb + รายละเอียด + ผลลัพธ์ (STAR)"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Research the company and name one real thing. Use action verbs, numbers and results. Handle salary and weakness honestly. Ask one smart question. Then send a short thank-you email.",
+    "Only real experiences. Small and true beats big and invented."
+   ],
+   "th": [
+    "ค้นข้อมูลบริษัทและพูดถึงสิ่งจริงหนึ่งอย่าง ใช้กริยาการกระทำ ตัวเลข และผลลัพธ์ ตอบเรื่องเงินเดือนและจุดอ่อนอย่างซื่อตรง ถามคำถามดีหนึ่งข้อ แล้วส่งอีเมลขอบคุณสั้น ๆ",
+    "ใช้แต่ประสบการณ์จริง เล็กแต่จริงชนะใหญ่แต่แต่ง"
+   ],
+   "text": "ทำไมบริษัทนี้: **I read that your company…** + เชื่อมทักษะ · กริยา: **organised · coordinated · analysed · improved** + **ตัวเลข** + **ผลลัพธ์** · เงินเดือน: **I'm flexible. Could you tell me the range?** · ถามกลับ: **What does success look like in the first three months?** · อีเมลขอบคุณภายใน 24 ชม. · **เรื่องจริงเท่านั้น**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Best answer to 'Why this company?'",
+   "o": [
+    "I need a job.",
+    "My friend works here.",
+    "It's close to my house.",
+    "Your app fits my interest in education."
+   ],
+   "a": 3,
+   "why": "แสดงว่าค้นข้อมูล + เชื่อมความสนใจ"
+  },
+  {
+   "q": "Which is the strongest action verb?",
+   "o": [
+    "coordinated",
+    "helped",
+    "was there",
+    "did"
+   ],
+   "a": 0,
+   "why": "coordinated"
+  },
+  {
+   "q": "Why add numbers to your examples?",
+   "o": [
+    "They're required by law",
+    "They prove results",
+    "They're shorter",
+    "They hide weaknesses"
+   ],
+   "a": 1,
+   "why": "จับต้องได้"
+  },
+  {
+   "q": "Best way to answer a salary question as a student:",
+   "o": [
+    "I don't care about money.",
+    "As much as possible.",
+    "I am flexible on that.",
+    "Same as the manager."
+   ],
+   "a": 2,
+   "why": "ยืดหยุ่นและสุภาพ"
+  },
+  {
+   "q": "A good question to ask at the end:",
+   "o": [
+    "Did I get the job?",
+    "How many holidays do I get?",
+    "Can I leave early?",
+    "What does success look like?"
+   ],
+   "a": 3,
+   "why": "แสดงความตั้งใจ"
+  },
+  {
+   "q": "After an interview, you should:",
+   "o": [
+    "email thanks",
+    "call every hour",
+    "post about it online",
+    "do nothing ever"
+   ],
+   "a": 0,
+   "why": "อีเมลขอบคุณ"
+  },
+  {
+   "q": "'I was part of a team' is weaker than:",
+   "o": [
+    "I was in a team",
+    "I led five people",
+    "There was a team",
+    "Teams exist"
+   ],
+   "a": 1,
+   "why": "action verb"
+  },
+  {
+   "q": "A strong answer usually ends with:",
+   "o": [
+    "an apology",
+    "a question",
+    "a result",
+    "a joke"
+   ],
+   "a": 2,
+   "why": "ผลลัพธ์"
+  },
+  {
+   "q": "Should you invent experience to impress?",
+   "o": [
+    "Only for big companies",
+    "Yes, everyone does",
+    "Only small details",
+    "No, only real ones"
+   ],
+   "a": 3,
+   "why": "เรื่องจริงเท่านั้น"
+  },
+  {
+   "q": "'Where do you see yourself in five years?' Best approach:",
+   "o": [
+    "link it to the role",
+    "say you'll have their job",
+    "say you don't know",
+    "talk about holidays"
+   ],
+   "a": 0,
+   "why": "เชื่อมกับตำแหน่ง"
+  },
+  {
+   "q": "Which shows research about the company?",
+   "o": [
+    "You're a company.",
+    "You opened a Chiang Mai office.",
+    "I like companies.",
+    "Is this a company?"
+   ],
+   "a": 1,
+   "why": "ข้อมูลเฉพาะ"
+  },
+  {
+   "q": "A real weakness answer should include:",
+   "o": [
+    "blaming others",
+    "a joke",
+    "a fix you are working on",
+    "nothing else"
+   ],
+   "a": 2,
+   "why": "วิธีแก้"
+  }
+ ]
+}

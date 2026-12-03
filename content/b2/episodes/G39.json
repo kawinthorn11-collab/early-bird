@@ -1,0 +1,361 @@
+{
+ "id": "G39",
+ "week": 30,
+ "level": "C1",
+ "track": "grammar",
+ "title_th": "Fronting และ cleft ขั้นสูง: What I need is…, It was… that…, Not only… but",
+ "title_en": "Fronting and advanced clefts: What I need is…, It was… that…, Not only did…",
+ "goal_th": "เน้นข้อมูลด้วยการจัดลำดับประโยค: wh-cleft (What surprised me was…, All I want is…), it-cleft (It was Mai who…, It wasn't until… that…), reversed cleft (That's what I mean.) และการยกส่วนขึ้นหน้าพร้อมกลับกริยาหลังคำปฏิเสธ (Not only did…, Never have I…, Only then did…, Little did they know…) ใช้ทั้งในการพูดเพื่อเน้นและในงานเขียนเพื่อเชื่อมข้อมูล",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "I need sleep. Fine. What I really need is sleep. Now it sounds like a confession. Same words, new order, new feeling.",
+    "Today: moving information to the front or into a frame, so the listener hears exactly what you want to stress."
+   ],
+   "th": [
+    "I need sleep ก็โอเค / What I really need is sleep ตอนนี้ฟังเหมือนสารภาพ คำเดิม ลำดับใหม่ ความรู้สึกใหม่",
+    "วันนี้ ย้ายข้อมูลขึ้นหน้าหรือใส่กรอบ ให้คนฟังได้ยินตรงจุดที่เราอยากเน้น"
+   ],
+   "big": "What I need is…",
+   "sub": "Word order that points a spotlight"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "A wh-cleft puts the new, important part at the end, where English puts its stress. What surprised me was the price.",
+    "All I want, the thing I hate, the reason why: same pattern, different openers."
+   ],
+   "th": [
+    "wh-cleft วางส่วนที่ใหม่และสำคัญไว้ท้ายประโยค ซึ่งเป็นตำแหน่งที่ภาษาอังกฤษเน้น What surprised me was the price",
+    "All I want, the thing I hate, the reason why: รูปเดียวกัน ตัวขึ้นต้นต่างกัน"
+   ],
+   "head": "Wh-clefts: build up, then reveal",
+   "rows": [
+    [
+     "What + clause + be",
+     "What surprised me was the price."
+    ],
+    [
+     "All + clause + be",
+     "All I want is a quiet room."
+    ],
+    [
+     "The thing / reason",
+     "The reason I left was the noise."
+    ],
+    [
+     "What … do is + V1",
+     "What you should do is call her."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "An it-cleft points at one part and says: this one, not another. It was Mai who found the error. Not Tom, Mai.",
+    "It wasn't until midnight that we finished means we finished only at midnight, later than expected."
+   ],
+   "th": [
+    "it-cleft ชี้ไปที่ส่วนหนึ่งแล้วบอกว่า อันนี้ ไม่ใช่อันอื่น It was Mai who found the error ไม่ใช่ Tom แต่เป็น Mai",
+    "It wasn't until midnight that we finished แปลว่าเสร็จตอนเที่ยงคืนเลย ช้ากว่าที่คิด"
+   ],
+   "head": "It-clefts: this one, not that one",
+   "rows": [
+    [
+     "person",
+     "It was Mai who found the error."
+    ],
+    [
+     "time",
+     "It was in 2019 that the company moved."
+    ],
+    [
+     "reason",
+     "It's because of the rain that we stayed in."
+    ],
+    [
+     "not until",
+     "It wasn't until midnight that we finished."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Put a negative word first, and the verb flips like a question. Not only did she pass, she topped the class.",
+    "Never have I seen. Only then did I realise. Little did they know. Formal, dramatic, and great in a speech."
+   ],
+   "th": [
+    "วางคำปฏิเสธไว้หน้าสุด กริยาจะกลับแบบประโยคคำถาม Not only did she pass, she topped the class",
+    "Never have I seen / Only then did I realise / Little did they know ทางการ ดราม่า และเหมาะกับสุนทรพจน์"
+   ],
+   "head": "Negative fronting + inversion",
+   "rows": [
+    [
+     "Not only",
+     "Not only did she pass, (but) she also topped the class."
+    ],
+    [
+     "Never",
+     "Never have I seen such a crowd."
+    ],
+    [
+     "Only then / Only when",
+     "Only then did I realise my mistake."
+    ],
+    [
+     "Little",
+     "Little did they know what was coming."
+    ],
+    [
+     "Rarely / Seldom",
+     "Rarely do we get a chance like this."
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five sentences. Hear where the spotlight falls, then repeat with the same stress."
+   ],
+   "th": [
+    "ห้าประโยค ฟังว่าแสงไฟส่องตรงไหน แล้วพูดตามด้วยเสียงหนักแบบเดียวกัน"
+   ],
+   "head": "Listen and repeat",
+   "v": "will",
+   "items": [
+    [
+     "**What I love about this city is** the street food at midnight.",
+     "สิ่งที่ฉันชอบเกี่ยวกับเมืองนี้คือสตรีทฟู้ดตอนเที่ยงคืน"
+    ],
+    [
+     "**It was my grandmother who** taught me to cook.",
+     "คนที่สอนฉันทำอาหารคือยาย"
+    ],
+    [
+     "**Not only did** the team **win**, they broke the record.",
+     "ทีมไม่เพียงชนะ แต่ยังทำลายสถิติด้วย"
+    ],
+    [
+     "**It wasn't until** I moved abroad **that** I understood my parents.",
+     "จนกระทั่งย้ายไปต่างประเทศ ฉันถึงเข้าใจพ่อแม่"
+    ],
+    [
+     "**Little did I know** that this job would change my life.",
+     "ตอนนั้นฉันไม่รู้เลยว่างานนี้จะเปลี่ยนชีวิต"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Four slips: no flip after not only, a doubled verb in the wh-cleft, the wrong tense in it was, and forgetting that after it wasn't until."
+   ],
+   "th": [
+    "สี่จุดพลาด ไม่กลับกริยาหลัง not only / กริยาซ้ำใน wh-cleft / กาลผิดใน it was / ลืม that หลัง it wasn't until"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "Not only she passed, she won a prize.",
+     "Not only **did she pass**, she won a prize.",
+     "หลัง not only ต้องกลับกริยา (did + ประธาน + V1)"
+    ],
+    [
+     "What I need is is a break.",
+     "What I need **is** a break.",
+     "be ตัวเดียว"
+    ],
+    [
+     "Never I have seen this.",
+     "Never **have I** seen this.",
+     "never ขึ้นหน้า → กลับกริยา"
+    ],
+    [
+     "It wasn't until 9 pm we left.",
+     "It wasn't until 9 pm **that** we left.",
+     "it-cleft ต้องมี that"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Only after puts the verb in question order. We realised and we did realise aren't flipped. Realised we didn't is backwards.",
+    "The answer is did we realise: only after the meeting did we realise the mistake."
+   ],
+   "th": [
+    "only after ทำให้กริยาเรียงแบบคำถาม we realised และ we did realise ไม่ได้กลับ",
+    "คำตอบคือ did we realise: only after the meeting did we realise the mistake"
+   ],
+   "head": "TOEIC Part 5",
+   "q": "Only after the meeting had ended ___ how serious the mistake was.",
+   "o": [
+    "we realised",
+    "did we realise",
+    "we did realise",
+    "realised we did"
+   ],
+   "a": 1,
+   "why": "Only after … ขึ้นหน้า → กลับกริยาในประโยคหลัก: did + we + realise"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Wh-cleft to build up and reveal. It-cleft to point: this one, not that one. Negative first, then flip the verb.",
+    "In conversation, clefts. In speeches and essays, fronting. Once or twice, for impact."
+   ],
+   "th": [
+    "wh-cleft สร้างความคาดหวังแล้วเผย it-cleft ชี้: อันนี้ไม่ใช่อันนั้น คำปฏิเสธขึ้นหน้าแล้วกลับกริยา",
+    "บทสนทนาใช้ cleft สุนทรพจน์และเรียงความใช้ fronting ใช้หนึ่งหรือสองครั้งเพื่อสร้างพลัง"
+   ],
+   "text": "**What I need is…** (เน้นท้าย) · **It was X who/that…** (ชี้เฉพาะ) · **It wasn't until X that…** (เพิ่งจะ) · คำปฏิเสธขึ้นหน้า + กลับกริยา: **Not only did… / Never have I… / Only then did… / Little did they know…**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "___ I need right now is a long holiday.",
+   "o": [
+    "That",
+    "It",
+    "Which",
+    "What"
+   ],
+   "a": 3,
+   "why": "wh-cleft: What + clause + is …"
+  },
+  {
+   "q": "Not only ___ the exam, she also got a scholarship.",
+   "o": [
+    "did she pass",
+    "she passed",
+    "she did pass",
+    "passed she"
+   ],
+   "a": 0,
+   "why": "Not only ขึ้นหน้า → did + ประธาน + V1"
+  },
+  {
+   "q": "It was Ken ___ broke the printer, not me.",
+   "o": [
+    "which",
+    "who",
+    "what",
+    "whom he"
+   ],
+   "a": 1,
+   "why": "it-cleft กับคน → who (หรือ that)"
+  },
+  {
+   "q": "It wasn't until I read the email ___ I understood the problem.",
+   "o": [
+    "when",
+    "which",
+    "that",
+    "then"
+   ],
+   "a": 2,
+   "why": "It wasn't until … that …"
+  },
+  {
+   "q": "Never ___ such a beautiful sunset.",
+   "o": [
+    "I have seen",
+    "seen I have",
+    "I saw",
+    "have I seen"
+   ],
+   "a": 3,
+   "why": "Never ขึ้นหน้า → have + I + seen"
+  },
+  {
+   "q": "___ did they know that their small app would make them millionaires.",
+   "o": [
+    "Little",
+    "Few",
+    "Less",
+    "Small"
+   ],
+   "a": 0,
+   "why": "Little did they know = พวกเขาไม่รู้เลยว่า"
+  },
+  {
+   "q": "Choose the sentence that stresses WHO did it.",
+   "o": [
+    "Mai found the mistake.",
+    "It was Mai who found the mistake.",
+    "The mistake was found.",
+    "Mai, the mistake, found."
+   ],
+   "a": 1,
+   "why": "it-cleft ชี้ตัวบุคคล"
+  },
+  {
+   "q": "'All I want is some peace and quiet.' The speaker wants:",
+   "o": [
+    "many things",
+    "nothing",
+    "only one thing",
+    "a party"
+   ],
+   "a": 2,
+   "why": "All I want is = ต้องการแค่สิ่งเดียว"
+  },
+  {
+   "q": "Rarely ___ a chance to meet the CEO.",
+   "o": [
+    "we get",
+    "got we",
+    "we do get",
+    "do we get"
+   ],
+   "a": 3,
+   "why": "Rarely ขึ้นหน้า → do + we + get"
+  },
+  {
+   "q": "What you should do ___ talk to your tutor.",
+   "o": [
+    "is",
+    "is to",
+    "are",
+    "does"
+   ],
+   "a": 0,
+   "why": "What … do is + V1 (to เป็นทางเลือก แต่ is ถูกแน่นอน)"
+  },
+  {
+   "q": "Which sentence is correct?",
+   "o": [
+    "Only then I realised my mistake.",
+    "Only then did I realise my mistake.",
+    "Only then realised I my mistake.",
+    "Only then I did realise my mistake."
+   ],
+   "a": 1,
+   "why": "Only then + did + I + realise"
+  },
+  {
+   "q": "Where do wh-clefts usually put the most important information?",
+   "o": [
+    "At the beginning",
+    "In the middle",
+    "At the end",
+    "In brackets"
+   ],
+   "a": 2,
+   "why": "ส่วนท้ายประโยค (หลัง is) เป็นจุดที่ได้รับเน้น"
+  }
+ ],
+ "notes": [
+  {
+   "h": "รูปเน้นข้อมูล",
+   "items": [
+    "What I need is… / All I want is…",
+    "It was X who/that…",
+    "It wasn't until X that…",
+    "Not only did… / Never have I… / Only then did… / Little did they know…"
+   ]
+  }
+ ]
+}

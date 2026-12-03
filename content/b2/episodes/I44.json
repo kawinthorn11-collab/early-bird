@@ -1,0 +1,300 @@
+{
+ "id": "I44",
+ "week": 50,
+ "level": "C1",
+ "track": "ielts",
+ "title_th": "จำลอง Task 2 จับเวลา 40 นาที: แผน เขียน และตรวจแบบแบนด์ 8",
+ "title_en": "Timed Task 2 simulation",
+ "goal_th": "ฝึก IELTS Writing Task 2 แบบจับเวลาจริง 40 นาที: 5 นาทีวางแผน (ถอดโจทย์ จุดยืน สองเหตุผล ตัวอย่าง) 30 นาทีเขียน (บทนำ 3 ประโยค ย่อหน้าละ 90–100 คำ บทสรุป 2 ประโยค) 5 นาทีตรวจ (หกข้อผิด C1 คำซ้ำ จุดยืนคงที่) พร้อมโจทย์ฝึกและตัวอย่างแผนจริง",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Forty minutes. Two hundred and fifty words. No dictionary, no second chance. Today we run the whole thing like the real exam, with a clock for every stage.",
+    "Five minutes to plan, thirty to write, five to check. Let's go."
+   ],
+   "th": [
+    "สี่สิบนาที สองร้อยห้าสิบคำ ไม่มีพจนานุกรม ไม่มีโอกาสที่สอง วันนี้เราทำทั้งหมดเหมือนสอบจริง มีนาฬิกาทุกขั้น",
+    "ห้านาทีวางแผน สามสิบนาทีเขียน ห้านาทีตรวจ ไปกันเลย"
+   ],
+   "big": "5 · 30 · 5",
+   "sub": "Task 2 against the clock"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Minutes zero to five: plan. Underline the question. Choose a qualified position. Two main reasons. One specific example each. Write the plan as keywords."
+   ],
+   "th": [
+    "นาทีศูนย์ถึงห้า วางแผน ขีดเส้นใต้โจทย์ เลือกจุดยืนที่มีเงื่อนไข สองเหตุผลหลัก ตัวอย่างเฉพาะข้อละหนึ่ง เขียนแผนเป็นคำสำคัญ"
+   ],
+   "head": "Minutes 0–5: plan",
+   "rows": [
+    [
+     "question",
+     "Some say university should be free for all. Discuss both views and give your opinion."
+    ],
+    [
+     "position",
+     "free for low-income students, not for all"
+    ],
+    [
+     "body 1",
+     "case for free: access · e.g. first-generation students"
+    ],
+    [
+     "body 2",
+     "my view: targeted funding is fairer · e.g. scholarships"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Minutes five to thirty-five: write. Introduction in three sentences. Two body paragraphs of about ninety to a hundred words. A two-sentence conclusion."
+   ],
+   "th": [
+    "นาทีห้าถึงสามสิบห้า เขียน บทนำสามประโยค สองย่อหน้าเนื้อหาราวเก้าสิบถึงร้อยคำ บทสรุปสองประโยค"
+   ],
+   "head": "Minutes 5–35: write",
+   "rows": [
+    [
+     "introduction",
+     "paraphrase · both views · your position (3 sentences)"
+    ],
+    [
+     "body 1",
+     "PEEL · 90–100 words · the other view, fairly"
+    ],
+    [
+     "body 2",
+     "PEEL · 90–100 words · your view, strongest"
+    ],
+    [
+     "conclusion",
+     "restate position · synthesise (2 sentences)"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Minutes thirty-five to forty: check. Position consistent? The six C1 errors? Repeated words? Count roughly: ten lines is about a hundred words."
+   ],
+   "th": [
+    "นาทีสามสิบห้าถึงสี่สิบ ตรวจ จุดยืนคงที่ไหม หกข้อผิด C1 คำซ้ำ นับคร่าว ๆ สิบบรรทัดราวร้อยคำ"
+   ],
+   "head": "Minutes 35–40: check",
+   "rows": [
+    [
+     "position",
+     "same in intro and conclusion?"
+    ],
+    [
+     "errors",
+     "inversion · subjunctive · few/a few · -ing subject · agreement · rise in"
+    ],
+    [
+     "punctuation",
+     "comma splices? , however?"
+    ],
+    [
+     "repetition",
+     "the same word three times? swap one"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "The introduction for today's practice question. Listen, then write your own."
+   ],
+   "th": [
+    "บทนำสำหรับโจทย์ฝึกวันนี้ ฟังแล้วเขียนของตัวเอง"
+   ],
+   "head": "Model introduction",
+   "v": "george",
+   "items": [
+    [
+     "The question of who should pay for university education has become increasingly contested.",
+     "paraphrase"
+    ],
+    [
+     "While some argue that higher education should be free for everyone, others maintain that students should contribute.",
+     "สองมุม"
+    ],
+    [
+     "In my view, tuition should be free for low-income students, but not for all.",
+     "จุดยืนมีเงื่อนไข"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The plan stage should take about five minutes. Spending fifteen leaves too little writing time, and skipping the plan risks a weak position.",
+    "The answer is about five minutes."
+   ],
+   "th": [
+    "การวางแผนควรใช้ราวห้านาที ใช้สิบห้านาทีเหลือเวลาเขียนน้อยเกิน ข้ามแผนเสี่ยงจุดยืนอ่อน",
+    "คำตอบคือ ราวห้านาที"
+   ],
+   "head": "Timing",
+   "q": "In a 40-minute Task 2, how long should you spend planning?",
+   "o": [
+    "none",
+    "about 5 minutes",
+    "about 15 minutes",
+    "about 25 minutes"
+   ],
+   "a": 1,
+   "why": "5 · 30 · 5"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Five to plan, thirty to write, five to check. Three-sentence intro, two PEEL bodies, a two-sentence conclusion. Then check position, errors, punctuation and repetition.",
+    "Do this once a week with a real clock, and test day will feel familiar."
+   ],
+   "th": [
+    "ห้าวางแผน สามสิบเขียน ห้าตรวจ บทนำสามประโยค สองย่อหน้า PEEL บทสรุปสองประโยค แล้วตรวจจุดยืน ข้อผิด วรรคตอน และคำซ้ำ",
+    "ทำแบบนี้สัปดาห์ละครั้งจับเวลาจริง วันสอบจะรู้สึกคุ้นเคย"
+   ],
+   "text": "**5 นาที วางแผน**: ขีดเส้นใต้ · จุดยืนมีเงื่อนไข · 2 เหตุผล · ตัวอย่าง · **30 นาที เขียน**: บทนำ 3 ประโยค · 2 × PEEL (90–100 คำ) · บทสรุป 2 ประโยค · **5 นาที ตรวจ**: จุดยืนคงที่ · 6 ข้อผิด C1 · , however · คำซ้ำ · ฝึกสัปดาห์ละครั้ง"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Recommended split for Task 2:",
+   "o": [
+    "10 plan, 20 write, 10 check",
+    "0 plan, 40 write",
+    "20 plan, 20 write",
+    "5 plan, 30 write, 5 check"
+   ],
+   "a": 3,
+   "why": "5 · 30 · 5"
+  },
+  {
+   "q": "How many sentences in a strong introduction?",
+   "o": [
+    "three",
+    "one",
+    "ten",
+    "none"
+   ],
+   "a": 0,
+   "why": "ราวสาม"
+  },
+  {
+   "q": "Ideal body paragraph length:",
+   "o": [
+    "about 20 words",
+    "90–100 words",
+    "about 300 words",
+    "one sentence"
+   ],
+   "a": 1,
+   "why": "90–100 คำ"
+  },
+  {
+   "q": "The plan should be written as:",
+   "o": [
+    "a complete essay",
+    "full paragraphs",
+    "keywords",
+    "nothing"
+   ],
+   "a": 2,
+   "why": "คำสำคัญ"
+  },
+  {
+   "q": "What should you check first in the final minutes?",
+   "o": [
+    "your name",
+    "the font",
+    "the word count exactly",
+    "a steady position"
+   ],
+   "a": 3,
+   "why": "จุดยืนคงที่"
+  },
+  {
+   "q": "Ten handwritten lines are roughly:",
+   "o": [
+    "100 words",
+    "10 words",
+    "500 words",
+    "1,000 words"
+   ],
+   "a": 0,
+   "why": "ราวร้อยคำ"
+  },
+  {
+   "q": "A 'qualified' position is:",
+   "o": [
+    "an extreme view",
+    "a view with limits",
+    "no view",
+    "a copied view"
+   ],
+   "a": 1,
+   "why": "มีเงื่อนไข"
+  },
+  {
+   "q": "Where should your strongest argument go?",
+   "o": [
+    "nowhere",
+    "the introduction",
+    "body paragraph 2",
+    "the title"
+   ],
+   "a": 2,
+   "why": "ย่อหน้าที่สอง"
+  },
+  {
+   "q": "Which is one of the six C1 errors to check?",
+   "o": [
+    "having a conclusion",
+    "using paragraphs",
+    "writing 250 words",
+    "a dangling -ing"
+   ],
+   "a": 3,
+   "why": "ข้อผิด C1"
+  },
+  {
+   "q": "How often should you do a timed simulation?",
+   "o": [
+    "weekly",
+    "never",
+    "once a year",
+    "only on test day"
+   ],
+   "a": 0,
+   "why": "สัปดาห์ละครั้ง"
+  },
+  {
+   "q": "A two-sentence conclusion should:",
+   "o": [
+    "add new evidence",
+    "restate it",
+    "change your view",
+    "ask a question"
+   ],
+   "a": 1,
+   "why": "ย้ำและสังเคราะห์"
+  },
+  {
+   "q": "Skipping the plan risks:",
+   "o": [
+    "nothing",
+    "a higher score",
+    "a weak position",
+    "more time to check"
+   ],
+   "a": 2,
+   "why": "จุดยืนอ่อน"
+  }
+ ]
+}

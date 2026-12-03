@@ -1,0 +1,298 @@
+{
+ "id": "G56",
+ "week": 47,
+ "level": "C1",
+ "track": "grammar",
+ "title_th": "End-weight: ย้ายส่วนที่ยาวไปท้ายประโยคด้วย it, there และ passive",
+ "title_en": "Heavy subjects and end-weight",
+ "goal_th": "ทำให้ประโยคอ่านง่ายด้วยหลัก end-weight: ย้ายประธานยาวไปท้ายด้วย extraposition (It is clear that… / It surprised everyone that…), ใช้ there is / there are นำข้อมูลใหม่ที่ยาว, ใช้ passive เพื่อให้ส่วนยาวอยู่ท้าย, ย้ายวลีหรือ relative clause ยาวไปท้าย และหลีกเลี่ยงประธานยาวที่ทำให้ผู้อ่านรอกริยานานเกิน",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "That so many students, despite rising fees and fewer scholarships, still choose to study abroad is surprising. By the time you reach the verb, you've forgotten the subject.",
+    "Today: end-weight. Put the heavy part last, and sentences become easy to read."
+   ],
+   "th": [
+    "ประโยคที่ประธานยาวมาก กว่าจะถึงกริยาก็ลืมประธานไปแล้ว",
+    "วันนี้ end-weight ย้ายส่วนที่หนักไปท้าย แล้วประโยคจะอ่านง่าย"
+   ],
+   "big": "It is surprising that…",
+   "sub": "Put the heavy part last"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Extraposition. Replace a long that-clause subject with it, and move the clause to the end. That he resigned surprised us becomes it surprised us that he resigned."
+   ],
+   "th": [
+    "extraposition แทนประธานที่เป็น that-clause ยาว ๆ ด้วย it แล้วย้าย clause ไปท้าย That he resigned surprised us เป็น It surprised us that he resigned"
+   ],
+   "head": "It … that (extraposition)",
+   "rows": [
+    [
+     "heavy",
+     "That so many students still study abroad is surprising."
+    ],
+    [
+     "light",
+     "It is surprising that so many students still study abroad."
+    ],
+    [
+     "to-infinitive",
+     "To finish on time was impossible. → It was impossible to finish on time."
+    ],
+    [
+     "whether",
+     "It is unclear whether the plan will work."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "There is and there are introduce long new information at the end. A problem with the new timetable that nobody noticed exists becomes there is a problem with the new timetable that nobody noticed."
+   ],
+   "th": [
+    "there is / there are นำข้อมูลใหม่ยาว ๆ ไปไว้ท้าย"
+   ],
+   "head": "There + be",
+   "rows": [
+    [
+     "heavy",
+     "A serious problem that nobody had predicted emerged."
+    ],
+    [
+     "light",
+     "There emerged a serious problem that nobody had predicted. / There was a serious problem…"
+    ],
+    [
+     "numbers",
+     "There were more than 200 applications for ten places."
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Passive can move a long agent to the end. Active with a heavy subject feels top-heavy. Passive lets it trail off naturally."
+   ],
+   "th": [
+    "passive ย้ายผู้กระทำยาว ๆ ไปท้ายได้ active ที่ประธานหนักรู้สึกหัวหนัก passive ทำให้มันไหลไปท้ายอย่างเป็นธรรมชาติ"
+   ],
+   "head": "Passive for end-weight",
+   "a": {
+    "title": "Top-heavy",
+    "items": [
+     "**A team of researchers from three universities in Japan and Korea** developed the vaccine."
+    ]
+   },
+   "b": {
+    "title": "Balanced",
+    "items": [
+     "The vaccine was developed **by a team of researchers from three universities in Japan and Korea**."
+    ]
+   }
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five balanced sentences. Notice the short start and the long end."
+   ],
+   "th": [
+    "ห้าประโยคที่สมดุล สังเกตต้นสั้นและท้ายยาว"
+   ],
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "**It is widely accepted that** regular exercise improves mental health.",
+     "extraposition"
+    ],
+    [
+     "**It remains unclear whether** the new policy will reduce traffic.",
+     "whether"
+    ],
+    [
+     "**There were** more than three hundred applications for twenty places.",
+     "there + ข้อมูลยาว"
+    ],
+    [
+     "The bridge **was designed by** an architect who had never built in the tropics.",
+     "passive"
+    ],
+    [
+     "**It was impossible** to finish the survey before the deadline.",
+     "to-infinitive"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The balanced version starts light and ends heavy: it is unlikely that the project will be finished before the rainy season. The others put the long clause first or break grammar.",
+    "The answer is the extraposed version."
+   ],
+   "th": [
+    "เวอร์ชันที่สมดุลเริ่มเบาและจบหนัก",
+    "คำตอบคือเวอร์ชัน extraposition"
+   ],
+   "head": "Which is easiest to read?",
+   "q": "Which sentence follows the end-weight principle best?",
+   "o": [
+    "That the project will be finished before the rainy season is unlikely.",
+    "It is unlikely that the project will be finished before the rainy season.",
+    "Unlikely is it the project finished before rain.",
+    "The project, before the rainy season, finished, is unlikely."
+   ],
+   "a": 1,
+   "why": "it + ส่วนสั้น → ส่วนยาวไว้ท้าย"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Heavy parts go last. Use it with that, to or whether. Use there is for long new information. Use the passive to move a long agent to the end.",
+    "If your reader waits too long for the verb, rebalance the sentence."
+   ],
+   "th": [
+    "ส่วนหนักไว้ท้าย ใช้ it กับ that, to หรือ whether ใช้ there is กับข้อมูลใหม่ยาว ๆ ใช้ passive ย้ายผู้กระทำยาวไปท้าย",
+    "ถ้าผู้อ่านต้องรอกริยานานเกินไป ปรับสมดุลประโยค"
+   ],
+   "text": "**End-weight**: ส่วนยาวไว้ท้าย · **It is clear / surprising / unlikely that…** · **It was impossible to…** · **It is unclear whether…** · **There is / There were + ข้อมูลยาว** · **passive**: …was developed **by a team of…** · ประธานสั้น กริยามาเร็ว"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Rewrite: 'That she won surprised everyone.' →",
+   "o": [
+    "She won it surprised.",
+    "It surprised that everyone she won.",
+    "Surprised everyone that she won it.",
+    "It surprised everyone that she won."
+   ],
+   "a": 3,
+   "why": "extraposition"
+  },
+  {
+   "q": "'To finish on time was impossible.' Most natural:",
+   "o": [
+    "It was impossible to finish on time.",
+    "Impossible was to finish on time.",
+    "To finish was it impossible on time.",
+    "It finish on time was impossible."
+   ],
+   "a": 0,
+   "why": "it + to-infinitive"
+  },
+  {
+   "q": "'It is unclear ___ the plan will work.'",
+   "o": [
+    "that whether",
+    "whether",
+    "what",
+    "which"
+   ],
+   "a": 1,
+   "why": "whether"
+  },
+  {
+   "q": "Why use end-weight?",
+   "o": [
+    "it's required in all writing",
+    "it makes sentences longer",
+    "readers process sentences more easily",
+    "it hides the subject"
+   ],
+   "a": 2,
+   "why": "อ่านง่าย"
+  },
+  {
+   "q": "Which uses 'there' for end-weight?",
+   "o": [
+    "There applications.",
+    "Over 300 applications for ten places there were.",
+    "Applications were there over 300.",
+    "There were over 300 applications for ten places."
+   ],
+   "a": 3,
+   "why": "there + ข้อมูลยาว"
+  },
+  {
+   "q": "Which passive moves a long agent to the end?",
+   "o": [
+    "The app was designed by a team of students from five countries.",
+    "A team of students from five countries designed the app.",
+    "Designed was the app.",
+    "The app designed a team."
+   ],
+   "a": 0,
+   "why": "passive"
+  },
+  {
+   "q": "A 'top-heavy' sentence has:",
+   "o": [
+    "a short subject",
+    "a very long subject before the verb",
+    "no verb",
+    "two subjects"
+   ],
+   "a": 1,
+   "why": "ประธานยาว"
+  },
+  {
+   "q": "'It is widely accepted that…' is an example of:",
+   "o": [
+    "a cleft",
+    "inversion",
+    "extraposition",
+    "ellipsis"
+   ],
+   "a": 2,
+   "why": "extraposition"
+  },
+  {
+   "q": "In 'It is clear that prices will rise', what is the real subject?",
+   "o": [
+    "prices",
+    "it",
+    "clear",
+    "that prices will rise"
+   ],
+   "a": 3,
+   "why": "that-clause"
+  },
+  {
+   "q": "End-weight usually puts ___ information at the end.",
+   "o": [
+    "new and long",
+    "old and short",
+    "no",
+    "the verb"
+   ],
+   "a": 0,
+   "why": "ใหม่และยาว"
+  },
+  {
+   "q": "Which is easier to read?",
+   "o": [
+    "That fees will rise next year is likely.",
+    "It is likely that fees will rise next year.",
+    "Likely is that fees rise next year.",
+    "Fees likely that will rise next year it is."
+   ],
+   "a": 1,
+   "why": "end-weight"
+  },
+  {
+   "q": "'It surprised everyone that…' — 'it' is:",
+   "o": [
+    "the object",
+    "a pronoun for a thing",
+    "a dummy subject",
+    "a mistake"
+   ],
+   "a": 2,
+   "why": "ประธานแทน"
+  }
+ ]
+}

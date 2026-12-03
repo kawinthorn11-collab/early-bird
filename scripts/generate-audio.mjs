@@ -86,13 +86,17 @@ const todo = jobs.filter((j) => !ONLY_B2 || j.prio === 0).sort((a, b) => a.prio 
 const slowTodo = jobs.filter((j) => j.slow && !manifest[audioKey(j.voice, j.text, true)]);
 
 // --engine kokoro: free, open-source local voice (scripts/tts/kokoro_tts.py), same file names, so the app needs no change
+// Kokoro spells out capitals (NAL → "N-A-L") and reads " / " as "slash". Captions keep the capitals that mark stress,
+// so only the text sent to the voice is changed; the file name still comes from the caption text.
+const ACRONYMS = new Set(['AI', 'BTS', 'BU', 'CEO', 'CV', 'HR', 'ID', 'IELTS', 'MRT', 'OK', 'TA', 'TG', 'TOEIC', 'TV', 'UK', 'US']);
+const spoken = (t) => t.replace(/\s+\/\s+/g, ', ').replace(/\b[\w']*[A-Z]{2,}[\w']*\b/g, (w) => (ACRONYMS.has(w) ? w : w.toLowerCase()));
 if (flag('engine', 'elevenlabs') === 'kokoro') {
   const KOKORO = ['liam', 'will', 'brian', 'chris', 'eric', 'george'];
   const local = todo.filter((j) => KOKORO.includes(j.voice));
   console.log(`kokoro: ${local.length} lines (${todo.length - local.length} skipped: voice not mapped)`);
   if (DRY || !local.length) process.exit(0);
   const py = path.join(process.env.HOME, '.cache/early-bird-tts/bin/python');
-  const job = local.map((j) => ({ voice: j.voice, text: j.text, out: path.join(AUDIO, `${audioKey(j.voice, j.text)}.mp3`) }));
+  const job = local.map((j) => ({ voice: j.voice, text: spoken(j.text), out: path.join(AUDIO, `${audioKey(j.voice, j.text)}.mp3`) }));
   await new Promise((ok, fail) => {
     const p = spawn(py, [path.join(ROOT, 'scripts/tts/kokoro_tts.py')], { stdio: ['pipe', 'inherit', 'ignore'] });
     p.on('exit', (code) => (code === 0 ? ok() : fail(new Error(`kokoro exited ${code}`))));

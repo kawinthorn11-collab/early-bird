@@ -1,0 +1,354 @@
+{
+ "id": "P17",
+ "week": 32,
+ "level": "C1",
+ "track": "sound",
+ "title_th": "พูดประโยคยาวและรายการให้ฟังง่าย: chunking, ทำนองเสียงรายการ, การหยุด",
+ "title_en": "Delivering long sentences and lists",
+ "goal_th": "พูดประโยคยาวในการพรีเซนต์ให้คนฟังตามทัน: แบ่งเป็นกลุ่มความคิด หยุดที่จุดเปลี่ยน ใช้ทำนองเสียงรายการ (ขึ้น ขึ้น ขึ้น ลง) ใช้เสียงขึ้นบอกว่ายังไม่จบ และเสียงลงบอกว่าจบ อ่านตัวเลขและวันที่ยาว ๆ อย่างชัดเจน และหายใจในจังหวะที่ถูกต้อง",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "The project, which started in twenty twenty-four with a small team of five volunteers from three faculties, now involves more than two hundred students. Did you get lost? So does your audience.",
+    "Today: how to say a long sentence so the listener never gets lost."
+   ],
+   "th": [
+    "โครงการนี้ ซึ่งเริ่มในปี 2024 ด้วยทีมอาสาสมัครเล็ก ๆ ห้าคนจากสามคณะ ตอนนี้มีนักศึกษาร่วมกว่าสองร้อยคน หลงไหม ผู้ฟังของเราก็หลงเหมือนกัน",
+    "วันนี้ วิธีพูดประโยคยาวให้ผู้ฟังไม่หลงเลย"
+   ],
+   "big": "Chunk. Pause. Land.",
+   "sub": "Long sentences, easy to follow"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Break a long sentence into chunks of meaning. Pause briefly between them. One stressed word per chunk.",
+    "Never pause in the middle of a chunk, like between an adjective and its noun."
+   ],
+   "th": [
+    "แบ่งประโยคยาวเป็นกลุ่มความหมาย หยุดสั้น ๆ ระหว่างกลุ่ม หนึ่งกลุ่มเน้นหนึ่งคำ",
+    "อย่าหยุดกลางกลุ่ม เช่น ระหว่างคุณศัพท์กับคำนาม"
+   ],
+   "head": "Chunk it",
+   "rows": [
+    [
+     "chunk 1",
+     "The PROject /"
+    ],
+    [
+     "chunk 2",
+     "which started in twenty twenty-FOUR /"
+    ],
+    [
+     "chunk 3",
+     "with a small team of five VOLunteers /"
+    ],
+    [
+     "chunk 4",
+     "now involves more than two hundred STUdents."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Lists have a melody. Rise on every item except the last, then fall. The fall tells the listener the list is finished.",
+    "If you rise on the last item, it sounds like you have more to say."
+   ],
+   "th": [
+    "รายการมีทำนอง เสียงขึ้นทุกรายการยกเว้นตัวสุดท้าย แล้วเสียงลง เสียงลงบอกผู้ฟังว่ารายการจบแล้ว",
+    "ถ้าเสียงขึ้นที่ตัวสุดท้าย จะฟังเหมือนยังมีอะไรจะพูดอีก"
+   ],
+   "head": "List melody: up, up, up, down",
+   "rows": [
+    [
+     "closed list",
+     "We need BREAD ↗, MILK ↗, and EGGS ↘."
+    ],
+    [
+     "open list",
+     "We could add fruit ↗, cheese ↗, rice ↗… (more coming)"
+    ],
+    [
+     "choice question",
+     "Tea ↗ or coffee ↘? (pick one)"
+    ],
+    [
+     "yes/no question",
+     "Tea or coffee ↗? (anything to drink?)"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Listen to five lines from a short presentation. Notice the pauses and the final fall."
+   ],
+   "th": [
+    "ฟังห้าบรรทัดจากการพรีเซนต์สั้น ๆ สังเกตการหยุดและเสียงลงตอนจบ"
+   ],
+   "head": "Listen and repeat",
+   "v": "will",
+   "items": [
+    [
+     "Our survey covered three groups: / first-year students, / staff, / and local residents.",
+     "รายการปิด: ขึ้น ขึ้น ลง"
+    ],
+    [
+     "The results, / which surprised us, / were very clear.",
+     "แทรกข้อมูลด้วยการหยุดสองข้าง"
+    ],
+    [
+     "Between twenty nineteen / and twenty twenty-five, / costs nearly doubled.",
+     "ตัวเลขยาว แบ่งกลุ่ม"
+    ],
+    [
+     "We have two options: / expand the service, / or close it.",
+     "ทางเลือก: ขึ้น แล้วลง"
+    ],
+    [
+     "So, / to sum up, / it works, / it's cheap, / and students love it.",
+     "สรุปเป็นรายการสามข้อ"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Numbers need extra care. Say years in pairs: twenty twenty-five. Pause between large groups. Stress the part that changes.",
+    "Fifteen versus fifty: stress the end for fif TEEN, the start for FIF ty."
+   ],
+   "th": [
+    "ตัวเลขต้องระวังเป็นพิเศษ พูดปีเป็นคู่ twenty twenty-five หยุดระหว่างกลุ่มใหญ่ เน้นส่วนที่เปลี่ยน",
+    "fifteen กับ fifty: fif-TEEN เน้นท้าย / FIF-ty เน้นหน้า"
+   ],
+   "head": "Numbers out loud",
+   "rows": [
+    [
+     "years",
+     "2025 = twenty twenty-FIVE"
+    ],
+    [
+     "big numbers",
+     "2,450,000 = two million / four hundred and fifty thousand"
+    ],
+    [
+     "teens vs tens",
+     "fif-TEEN · FIF-ty · thir-TEEN · THIR-ty"
+    ],
+    [
+     "percent",
+     "12.5% = twelve point five percent"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Three habits that lose an audience: no pauses, rising at the end of a list, and breathing in the middle of a chunk."
+   ],
+   "th": [
+    "สามนิสัยที่ทำให้เสียผู้ฟัง ไม่หยุดเลย เสียงขึ้นตอนจบรายการ และหายใจกลางกลุ่มคำ"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "Ourprojectwhichstartedin2024nowinvolves200students.",
+     "Our project / which started in 2024 / now involves 200 students.",
+     "หยุดระหว่างกลุ่มความหมาย"
+    ],
+    [
+     "…staff, students, and residents ↗ (rising)",
+     "…and residents ↘ (falling)",
+     "ตัวสุดท้ายเสียงลง"
+    ],
+    [
+     "a small team / of volunteers (breath here)",
+     "a small team of volunteers / (breath here)",
+     "หายใจที่จุดหยุด ไม่ใช่กลางกลุ่ม"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The final item of a closed list falls. Rising on the last item suggests more is coming, and a flat tone sounds unfinished too.",
+    "So in we need bread, milk, and eggs, the voice falls on eggs."
+   ],
+   "th": [
+    "รายการปิด ตัวสุดท้ายเสียงลง ถ้าขึ้นจะฟังเหมือนยังมีต่อ เสียงเรียบก็ฟังไม่จบเช่นกัน",
+    "ดังนั้นใน we need bread, milk, and eggs เสียงลงที่ eggs"
+   ],
+   "head": "Which word falls?",
+   "q": "In 'We need bread, milk, and eggs.' (a complete list), where does the voice fall?",
+   "o": [
+    "on 'bread'",
+    "on 'milk'",
+    "on 'eggs'",
+    "it rises on every word"
+   ],
+   "a": 2,
+   "why": "รายการปิด: ขึ้น (bread) ขึ้น (milk) ลง (eggs)"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Chunk by meaning, pause between chunks, stress one word in each. Lists go up, up, up, down.",
+    "Mark your notes with slashes and arrows before you present. It works like a music score."
+   ],
+   "th": [
+    "แบ่งตามความหมาย หยุดระหว่างกลุ่ม เน้นหนึ่งคำต่อกลุ่ม รายการ ขึ้น ขึ้น ขึ้น ลง",
+    "ใส่ / และลูกศรในโน้ตก่อนพรีเซนต์ ใช้เหมือนโน้ตเพลง"
+   ],
+   "text": "แบ่ง**กลุ่มความหมาย** + หยุดสั้น ๆ (/) · หนึ่งกลุ่มเน้น 1 คำ · รายการปิด: **↗ ↗ ↘** · ทางเลือก: Tea ↗ or coffee ↘? · ปี: twenty twenty-FIVE · fif-TEEN vs FIF-ty · หายใจที่จุดหยุด · ใส่ / และลูกศรในโน้ต"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Where is the best pause? 'The students who passed the test will receive a certificate.'",
+   "o": [
+    "The / students who passed the test will…",
+    "The students who passed the test will receive a / certificate.",
+    "The students who / passed the test will receive…",
+    "The students who passed the test / will receive a certificate."
+   ],
+   "a": 3,
+   "why": "หยุดหลังกลุ่มประธานยาว"
+  },
+  {
+   "q": "In a closed list, the last item usually has:",
+   "o": [
+    "a falling tone",
+    "a rising tone",
+    "no stress",
+    "a whisper"
+   ],
+   "a": 0,
+   "why": "ตัวสุดท้ายเสียงลง = จบรายการ"
+  },
+  {
+   "q": "'Tea or coffee ↘?' with a fall on coffee means:",
+   "o": [
+    "Do you want any drink?",
+    "Choose one of these two.",
+    "I'm not sure.",
+    "I want both."
+   ],
+   "a": 1,
+   "why": "choice question: ขึ้นแล้วลง = เลือกหนึ่ง"
+  },
+  {
+   "q": "How do you usually say the year 2026?",
+   "o": [
+    "two thousand twenty-six only",
+    "two-zero-two-six",
+    "twenty twenty-six",
+    "twenty-six"
+   ],
+   "a": 2,
+   "why": "ปีมักพูดเป็นคู่: twenty twenty-six"
+  },
+  {
+   "q": "Where should you breathe in a long sentence?",
+   "o": [
+    "in the middle of a chunk of meaning",
+    "quickly after every single word",
+    "never, you should hold your breath",
+    "at a pause between chunks"
+   ],
+   "a": 3,
+   "why": "หายใจที่จุดหยุดระหว่างกลุ่ม"
+  },
+  {
+   "q": "Which word is stressed at the END? ",
+   "o": [
+    "fifteen",
+    "fifty",
+    "forty",
+    "sixty"
+   ],
+   "a": 0,
+   "why": "fif-TEEN เน้นท้าย · -ty เน้นหน้า"
+  },
+  {
+   "q": "Rising on the last item of a list suggests:",
+   "o": [
+    "the list is finished",
+    "more items might be coming",
+    "you're angry",
+    "you're asking for the time"
+   ],
+   "a": 1,
+   "why": "เสียงขึ้น = ยังไม่จบ"
+  },
+  {
+   "q": "'The results, which surprised us, were clear.' How do you say the middle part?",
+   "o": [
+    "Faster, so the sentence feels shorter",
+    "Much louder than the rest of it",
+    "With a short pause before and after it",
+    "Skip it so the point is clearer"
+   ],
+   "a": 2,
+   "why": "ข้อมูลแทรกมีหยุดสองข้าง"
+  },
+  {
+   "q": "How many stressed words per chunk is a good guide?",
+   "o": [
+    "none",
+    "five",
+    "every word",
+    "about one"
+   ],
+   "a": 3,
+   "why": "หนึ่งกลุ่มเน้นหนึ่งคำหลัก"
+  },
+  {
+   "q": "A good way to prepare a presentation script is to:",
+   "o": [
+    "mark pauses (/) and tone arrows",
+    "memorise it with no marks",
+    "write it in capitals",
+    "read it as fast as possible"
+   ],
+   "a": 0,
+   "why": "ใส่ / และลูกศรเหมือนโน้ตเพลง"
+  },
+  {
+   "q": "'2,450,000' is best said:",
+   "o": [
+    "two-four-five-zero-zero-zero-zero, digit by digit",
+    "two million, four hundred and fifty thousand",
+    "twenty-four fifty thousand and zero",
+    "two point four five, then the zeros"
+   ],
+   "a": 1,
+   "why": "แบ่งกลุ่ม: two million / four hundred and fifty thousand"
+  },
+  {
+   "q": "Why do pauses help listeners?",
+   "o": [
+    "They hide small mistakes in grammar",
+    "They make the whole talk much shorter",
+    "They give time to process each idea",
+    "They're required by the rules of grammar"
+   ],
+   "a": 2,
+   "why": "ให้เวลาผู้ฟังประมวลแต่ละความคิด"
+  }
+ ],
+ "notes": [
+  {
+   "h": "พูดประโยคยาว",
+   "items": [
+    "แบ่งกลุ่มความหมาย + หยุด (/)",
+    "รายการ: ↗ ↗ ↘",
+    "ทางเลือก: A ↗ or B ↘?",
+    "ปี: twenty twenty-five",
+    "fif-TEEN vs FIF-ty",
+    "หายใจที่จุดหยุด"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,312 @@
+{
+ "id": "X20",
+ "week": 39,
+ "level": "C1",
+ "track": "toeic",
+ "title_th": "TOEIC 900: คำศัพท์ธุรกิจที่แยกคน 800 ออกจาก 900",
+ "title_en": "TOEIC 900: business words that separate 800 from 900",
+ "goal_th": "ใช้คำศัพท์ธุรกิจระดับสูงที่ออกบ่อยใน Part 5–7: การเงิน (revenue, expenditure, reimburse, invoice, quarterly) บุคคล (personnel, candidate, supervisor, attendee) การดำเนินงาน (implement, streamline, outsource, merge, expand) และคำที่ดูคล้ายกัน (affordable / reasonable, comprehensive / comprehensible, considerable / considerate, economic / economical)",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Reimburse. Streamline. Comprehensive. If those feel half-familiar, they're exactly the words between you and nine hundred.",
+    "Today: high-level business vocabulary, and the look-alike pairs TOEIC loves to test."
+   ],
+   "th": [
+    "Reimburse / Streamline / Comprehensive ถ้าคำพวกนี้คุ้น ๆ แบบครึ่ง ๆ กลาง ๆ นี่แหละคือคำที่กั้นระหว่างเรากับเก้าร้อย",
+    "วันนี้ คำศัพท์ธุรกิจระดับสูง และคู่คำหน้าตาคล้ายที่ TOEIC ชอบออก"
+   ],
+   "big": "Reimburse. Streamline.",
+   "sub": "The last vocabulary gap"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Money words. Revenue is money coming in. Expenditure is money going out. Reimburse means pay someone back. An invoice is a bill from a supplier."
+   ],
+   "th": [
+    "คำเรื่องเงิน revenue = รายได้ / expenditure = รายจ่าย / reimburse = จ่ายคืน / invoice = ใบแจ้งหนี้"
+   ],
+   "head": "Finance",
+   "rows": [
+    [
+     "in / out",
+     "revenue · profit · expenditure · expenses"
+    ],
+    [
+     "pay back",
+     "reimburse travel expenses · a refund"
+    ],
+    [
+     "documents",
+     "invoice · receipt · quote / estimate"
+    ],
+    [
+     "time",
+     "quarterly results · fiscal year · annual budget"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Operations verbs. Implement a plan. Streamline a process. Outsource work. Merge with another company. Expand into new markets."
+   ],
+   "th": [
+    "กริยาการดำเนินงาน implement a plan / streamline a process / outsource work / merge with another company / expand into new markets"
+   ],
+   "head": "Operations",
+   "rows": [
+    [
+     "do a plan",
+     "implement · carry out · launch"
+    ],
+    [
+     "make simpler",
+     "streamline · simplify"
+    ],
+    [
+     "external",
+     "outsource · contract out"
+    ],
+    [
+     "grow",
+     "expand into · acquire · merge with"
+    ],
+    [
+     "stop",
+     "discontinue a product · suspend a service"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Look-alike pairs. Comprehensive means complete. Comprehensible means understandable. Considerable means large. Considerate means kind. Economic is about the economy. Economical means saving money."
+   ],
+   "th": [
+    "คู่คำหน้าตาคล้าย comprehensive = ครบถ้วน / comprehensible = เข้าใจได้ / considerable = มาก / considerate = เกรงใจ / economic = เกี่ยวกับเศรษฐกิจ / economical = ประหยัด"
+   ],
+   "head": "Look-alikes",
+   "a": {
+    "title": "Word",
+    "items": [
+     "**comprehensive** report",
+     "**considerable** increase",
+     "**economic** growth",
+     "**reliable** supplier"
+    ]
+   },
+   "b": {
+    "title": "Look-alike",
+    "items": [
+     "**comprehensible** instructions",
+     "**considerate** colleague",
+     "**economical** car",
+     "**reliant** on one supplier"
+    ]
+   }
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five TOEIC-style sentences. Listen for the high-level word."
+   ],
+   "th": [
+    "ห้าประโยคสไตล์ TOEIC ฟังคำระดับสูง"
+   ],
+   "head": "Listen and repeat",
+   "v": "eric",
+   "items": [
+    [
+     "Employees will be **reimbursed** for travel expenses within ten days.",
+     "จ่ายคืน"
+    ],
+    [
+     "The new software has **streamlined** the ordering process.",
+     "ทำให้กระบวนการคล่องตัว"
+    ],
+    [
+     "The company plans to **expand into** Southeast Asian markets.",
+     "ขยายสู่ตลาด"
+    ],
+    [
+     "**Quarterly revenue** rose by eight percent.",
+     "รายได้รายไตรมาส"
+    ],
+    [
+     "Please send a **comprehensive** report by Friday.",
+     "รายงานครบถ้วน"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The meaning is pay back the cost, and it's about employees and expenses. Reimburse fits. Refund is for customers and purchases, and the others don't take expenses.",
+    "The answer is reimbursed."
+   ],
+   "th": [
+    "ความหมายคือจ่ายค่าใช้จ่ายคืน เกี่ยวกับพนักงานและค่าใช้จ่าย reimburse ตรงที่สุด refund ใช้กับลูกค้าและการซื้อ",
+    "คำตอบคือ reimbursed"
+   ],
+   "head": "TOEIC Part 5",
+   "q": "Staff who attend the conference will be ___ for their hotel costs.",
+   "o": [
+    "refunded",
+    "reimbursed",
+    "streamlined",
+    "implemented"
+   ],
+   "a": 1,
+   "why": "reimburse someone for expenses = จ่ายคืนค่าใช้จ่าย"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Revenue in, expenditure out, reimburse to pay back. Implement, streamline, outsource, merge, expand. And watch the look-alikes: comprehensive, considerable, economic, reliable.",
+    "Learn them in a sentence, never alone."
+   ],
+   "th": [
+    "revenue เข้า expenditure ออก reimburse จ่ายคืน implement, streamline, outsource, merge, expand และระวังคู่หน้าตาคล้าย comprehensive, considerable, economic, reliable",
+    "เรียนในประโยค ไม่เรียนเดี่ยว ๆ"
+   ],
+   "text": "เงิน: **revenue · expenditure · reimburse · invoice · quarterly** · งาน: **implement · streamline · outsource · merge with · expand into · discontinue** · คู่คล้าย: **comprehensive / comprehensible · considerable / considerate · economic / economical · reliable / reliant**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'Revenue' means:",
+   "o": [
+    "a business trip",
+    "money a company spends",
+    "a type of tax",
+    "money a company earns"
+   ],
+   "a": 3,
+   "why": "รายได้"
+  },
+  {
+   "q": "The company will ___ you for the taxi fare.",
+   "o": [
+    "reimburse",
+    "invoice",
+    "streamline",
+    "merge"
+   ],
+   "a": 0,
+   "why": "จ่ายคืน"
+  },
+  {
+   "q": "'Streamline a process' means:",
+   "o": [
+    "make it slower",
+    "make it simpler and more efficient",
+    "stop it completely",
+    "move it abroad"
+   ],
+   "a": 1,
+   "why": "ทำให้คล่องตัว"
+  },
+  {
+   "q": "'We will ___ the new policy next month.'",
+   "o": [
+    "invoice",
+    "reimburse",
+    "implement",
+    "comprehend"
+   ],
+   "a": 2,
+   "why": "implement a policy"
+  },
+  {
+   "q": "A ___ report covers everything in detail.",
+   "o": [
+    "comprehensible",
+    "comprehend",
+    "comprehending",
+    "comprehensive"
+   ],
+   "a": 3,
+   "why": "comprehensive = ครบถ้วน"
+  },
+  {
+   "q": "There has been a ___ increase in sales.",
+   "o": [
+    "considerable",
+    "considerate",
+    "considering",
+    "consideration"
+   ],
+   "a": 0,
+   "why": "considerable = มาก"
+  },
+  {
+   "q": "This car is very ___; it uses little fuel.",
+   "o": [
+    "economic",
+    "economical",
+    "economy",
+    "economist"
+   ],
+   "a": 1,
+   "why": "economical = ประหยัด"
+  },
+  {
+   "q": "'Outsource' means:",
+   "o": [
+    "sell products abroad",
+    "fire all staff",
+    "hire another company to do the work",
+    "open a new branch"
+   ],
+   "a": 2,
+   "why": "จ้างภายนอก"
+  },
+  {
+   "q": "A document asking a customer to pay is an:",
+   "o": [
+    "itinerary",
+    "revenue",
+    "agenda",
+    "invoice"
+   ],
+   "a": 3,
+   "why": "ใบแจ้งหนี้"
+  },
+  {
+   "q": "'Quarterly' means:",
+   "o": [
+    "every three months",
+    "every year",
+    "every week",
+    "every four years"
+   ],
+   "a": 0,
+   "why": "ทุกสามเดือน"
+  },
+  {
+   "q": "The two firms agreed to ___ next year.",
+   "o": [
+    "reimburse",
+    "merge",
+    "invoice",
+    "streamline"
+   ],
+   "a": 1,
+   "why": "merge = ควบรวม"
+  },
+  {
+   "q": "'The product has been discontinued' means:",
+   "o": [
+    "it is on sale",
+    "it is very popular",
+    "it is no longer made",
+    "it is new"
+   ],
+   "a": 2,
+   "why": "เลิกผลิต"
+  }
+ ]
+}

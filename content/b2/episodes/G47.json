@@ -1,0 +1,335 @@
+{
+ "id": "G47",
+ "week": 38,
+ "level": "C1",
+ "track": "grammar",
+ "title_th": "ใช้ tense สร้างระยะห่างและความสุภาพ: I was wondering, I had hoped, I'm hoping",
+ "title_en": "Tense for politeness and distance: I was wondering, I had hoped",
+ "goal_th": "ใช้ tense ในอดีตและ continuous เพื่อความสุภาพและระยะห่าง ไม่ใช่เวลา: I was wondering if…, I was hoping you could…, I had hoped to… (หวังไว้แต่ไม่เป็นไปตามนั้น), I'm hoping… / I'm wondering…, Did you want…? และเลือกระดับความสุภาพให้เหมาะกับอาจารย์ ลูกค้า หรือเพื่อน",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "I want an extension. True, but a professor might frown. I was wondering if I could have an extension. Same request, but the past tense makes it softer. You're not talking about yesterday. You're being polite.",
+    "Today: tense as a politeness tool, not a clock."
+   ],
+   "th": [
+    "I want an extension จริง แต่อาจารย์อาจขมวดคิ้ว / I was wondering if I could have an extension คำขอเดิม แต่อดีตกาลทำให้นุ่มลง ไม่ได้พูดถึงเมื่อวาน แต่กำลังสุภาพ",
+    "วันนี้ tense ในฐานะเครื่องมือความสุภาพ ไม่ใช่นาฬิกา"
+   ],
+   "big": "I was wondering if…",
+   "sub": "Past tense, present politeness"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Move a request back in time, and it gets softer. I want, I'd like, I was wondering if, I was hoping you could. The further back, the politer."
+   ],
+   "th": [
+    "ถอยคำขอไปในอดีต แล้วจะนุ่มลง I want / I'd like / I was wondering if / I was hoping you could ยิ่งถอย ยิ่งสุภาพ"
+   ],
+   "head": "The politeness ladder",
+   "rows": [
+    [
+     "direct",
+     "I want to change my group."
+    ],
+    [
+     "polite",
+     "I'd like to change my group."
+    ],
+    [
+     "more polite",
+     "I was wondering if I could change my group."
+    ],
+    [
+     "very polite",
+     "I was hoping you might let me change my group."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Continuous adds softness too. I'm hoping is gentler than I hope. I'm wondering is less demanding than I wonder. It sounds like your idea is still open."
+   ],
+   "th": [
+    "continuous ก็เพิ่มความนุ่ม I'm hoping นุ่มกว่า I hope / I'm wondering ฟังไม่เรียกร้องเท่า I wonder ฟังเหมือนความคิดยังเปิดอยู่"
+   ],
+   "head": "Continuous for softness",
+   "rows": [
+    [
+     "hope",
+     "I'm hoping to finish by Friday."
+    ],
+    [
+     "wonder",
+     "I'm wondering whether we should change the plan."
+    ],
+    [
+     "question",
+     "Were you wanting to join us? (very soft, service English)"
+    ],
+    [
+     "offer",
+     "Did you want some help? (= Do you want…?)"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Past perfect for disappointed hopes. I had hoped to finish today means I didn't. We had planned to go, but it rained."
+   ],
+   "th": [
+    "past perfect สำหรับความหวังที่ไม่เป็นจริง I had hoped to finish today แปลว่าไม่เสร็จ / We had planned to go, but it rained"
+   ],
+   "head": "Had hoped: it didn't happen",
+   "rows": [
+    [
+     "hope",
+     "I had hoped to submit it today, but the site crashed."
+    ],
+    [
+     "plan",
+     "We had planned to meet, but Ken was sick."
+    ],
+    [
+     "expect",
+     "I had expected more people to come."
+    ],
+    [
+     "meaning",
+     "→ the hope, plan or expectation failed"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five polite lines for university and work. Listen to how soft they are."
+   ],
+   "th": [
+    "ห้าประโยคสุภาพสำหรับมหาวิทยาลัยและที่ทำงาน ฟังว่านุ่มแค่ไหน"
+   ],
+   "head": "Listen and repeat",
+   "v": "will",
+   "items": [
+    [
+     "**I was wondering if** you could look at my outline.",
+     "ขอให้อาจารย์ดูโครงร่าง"
+    ],
+    [
+     "**I was hoping** we could meet after class.",
+     "อยากนัดเจอหลังเลิกเรียน"
+    ],
+    [
+     "**I'm hoping** to get feedback before the deadline.",
+     "หวังว่าจะได้ฟีดแบ็ก"
+    ],
+    [
+     "**I had hoped** to finish the draft today, but I need one more day.",
+     "หวังไว้ แต่ไม่เสร็จ"
+    ],
+    [
+     "**Did you want** me to send the slides now?",
+     "สุภาพ = Do you want…?"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Three slips: mixing tenses after I was wondering, using had hoped when it did happen, and being too direct with a professor."
+   ],
+   "th": [
+    "สามจุดพลาด ผสม tense หลัง I was wondering ใช้ had hoped ทั้งที่เกิดขึ้นจริง และพูดตรงเกินกับอาจารย์"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "I was wondering if you can help me.",
+     "I was wondering if you **could** help me.",
+     "หลัง was wondering ใช้ could"
+    ],
+    [
+     "I had hoped to pass, and I passed!",
+     "I **hoped** to pass, and I did! / I'm so glad I passed.",
+     "had hoped = ไม่ได้เป็นอย่างนั้น"
+    ],
+    [
+     "(To a professor) I want a meeting tomorrow.",
+     "**I was wondering if** we could meet tomorrow.",
+     "เลือกระดับให้เหมาะกับผู้ฟัง"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "I had hoped to finish means the hope didn't come true. So the speaker didn't finish the report.",
+    "The other options read it as a past fact or a future plan."
+   ],
+   "th": [
+    "I had hoped to finish แปลว่าความหวังไม่เป็นจริง ผู้พูดจึงทำรายงานไม่เสร็จ",
+    "ตัวเลือกอื่นตีความเป็นข้อเท็จจริงในอดีตหรือแผนอนาคต"
+   ],
+   "head": "What does it mean?",
+   "q": "'I had hoped to finish the report today.' This means the speaker:",
+   "o": [
+    "finished it today as planned",
+    "did not finish it today",
+    "will finish it tomorrow for sure",
+    "has never written a report"
+   ],
+   "a": 1,
+   "why": "had hoped = หวังไว้แต่ไม่เป็นจริง"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Step back in time to step up in politeness. I was wondering if, I was hoping you could, I'm hoping. And had hoped means it didn't happen.",
+    "Professors, clients, strangers: go back. Friends: stay direct."
+   ],
+   "th": [
+    "ถอยเวลาเพื่อเพิ่มความสุภาพ I was wondering if / I was hoping you could / I'm hoping และ had hoped แปลว่าไม่ได้เป็นอย่างนั้น",
+    "อาจารย์ ลูกค้า คนแปลกหน้า: ถอย เพื่อน: ตรงได้"
+   ],
+   "text": "สุภาพขึ้นเรื่อย ๆ: **I want → I'd like → I was wondering if I could → I was hoping you might** · continuous: **I'm hoping · I'm wondering** · **Did you want…?** = Do you want…? · **I had hoped to…** = ไม่ได้เป็นอย่างนั้น · หลัง was wondering ใช้ **could**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which is the most polite?",
+   "o": [
+    "I want an extension for my essay now.",
+    "Give me an extension for the essay, please.",
+    "Extension, please, for the essay, thanks.",
+    "I was wondering if I could have an extension."
+   ],
+   "a": 3,
+   "why": "ถอยไปอดีต = สุภาพที่สุด"
+  },
+  {
+   "q": "'I was wondering if you ___ help me.'",
+   "o": [
+    "could",
+    "can",
+    "will",
+    "are"
+   ],
+   "a": 0,
+   "why": "หลัง was wondering ใช้ could"
+  },
+  {
+   "q": "'I had hoped to go to the concert.' Did the speaker go?",
+   "o": [
+    "Yes, they went to it",
+    "No, they didn't go",
+    "They're going tomorrow",
+    "They're there right now"
+   ],
+   "a": 1,
+   "why": "had hoped = ไม่ได้ไป"
+  },
+  {
+   "q": "'Did you want some coffee?' is asking about:",
+   "o": [
+    "the past only",
+    "next year",
+    "now, politely",
+    "a past habit"
+   ],
+   "a": 2,
+   "why": "อดีตเพื่อความสุภาพ = ตอนนี้"
+  },
+  {
+   "q": "Why does 'I was wondering' sound polite?",
+   "o": [
+    "It talks about something that happened yesterday",
+    "It's only used in British English",
+    "It's longer, and longer always means polite",
+    "Past tense creates distance, so it's less direct"
+   ],
+   "a": 3,
+   "why": "อดีตสร้างระยะห่าง"
+  },
+  {
+   "q": "'I'm hoping to finish by Friday' is softer than:",
+   "o": [
+    "I hope to finish by Friday",
+    "I had hoped to finish it",
+    "I hoped to finish it last week",
+    "I will definitely finish it"
+   ],
+   "a": 0,
+   "why": "continuous นุ่มกว่า simple"
+  },
+  {
+   "q": "'We had planned to meet, but…' The meeting:",
+   "o": [
+    "happened as planned",
+    "didn't happen",
+    "is happening now",
+    "will happen soon"
+   ],
+   "a": 1,
+   "why": "had planned = ไม่ได้เป็นไปตามแผน"
+  },
+  {
+   "q": "Writing to a professor, the best opening is:",
+   "o": [
+    "I want you to check my essay today.",
+    "Check my essay, please, as soon as you can.",
+    "I was wondering if you might have time to look at my essay.",
+    "Essay check needed ASAP, thanks a lot."
+   ],
+   "a": 2,
+   "why": "สุภาพเหมาะกับอาจารย์"
+  },
+  {
+   "q": "With close friends, 'I was hoping you might possibly…' may sound:",
+   "o": [
+    "natural and perfectly normal",
+    "like modern teenage slang",
+    "rude and quite aggressive",
+    "too formal or distant"
+   ],
+   "a": 3,
+   "why": "ทางการเกินไปกับเพื่อน"
+  },
+  {
+   "q": "'I had expected more people to come.' The speaker feels:",
+   "o": [
+    "a little disappointed",
+    "pleased with the turnout",
+    "angry at everyone",
+    "confused about the date"
+   ],
+   "a": 0,
+   "why": "คาดไว้มากกว่านี้ = ผิดหวังเล็กน้อย"
+  },
+  {
+   "q": "Which uses tense for politeness, not time?",
+   "o": [
+    "I was at home all day yesterday.",
+    "I was wondering if you're free.",
+    "I went to Japan with my family in 2023.",
+    "She was sleeping at nine last night."
+   ],
+   "a": 1,
+   "why": "was wondering = สุภาพ ไม่ใช่เวลา"
+  },
+  {
+   "q": "'I was hoping you could ___ me the notes.'",
+   "o": [
+    "sending",
+    "sent",
+    "send",
+    "to send"
+   ],
+   "a": 2,
+   "why": "could + V1"
+  }
+ ]
+}

@@ -1,0 +1,365 @@
+{
+ "id": "X18",
+ "week": 32,
+ "level": "C1",
+ "track": "toeic",
+ "title_th": "TOEIC Listening 900: ความเร็วและการถอดความ",
+ "title_en": "TOEIC Listening 900: speed and paraphrase",
+ "goal_th": "ทำ Listening ระดับ 900: จับคำตอบที่ถูกถอดความ (paraphrase) แทนคำเดิม (postponed → put off → moved to a later date) รู้ทันกับดักคำซ้ำ (คำเดียวกับที่ได้ยินมักผิด) ฟังสำเนียงอเมริกัน อังกฤษ ออสเตรเลีย แคนาดา ที่พูดเร็ว เข้าใจ implied meaning (I wouldn't count on it = ไม่น่าจะเกิด) และอ่านคำถามล่วงหน้าทุกชุด",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "You hear: the shipment will be held up until Thursday. The answer says: it will be delayed. Different words, same meaning. At nine hundred, that's almost every question.",
+    "Today: the paraphrase game, and why the option that repeats exact words is usually the trap."
+   ],
+   "th": [
+    "ได้ยินว่า the shipment will be held up until Thursday คำตอบเขียนว่า it will be delayed คำต่าง ความหมายเดียวกัน ระดับเก้าร้อยแทบทุกข้อเป็นแบบนี้",
+    "วันนี้ เกมถอดความ และทำไมตัวเลือกที่ใช้คำเดิมเป๊ะมักเป็นกับดัก"
+   ],
+   "big": "Held up = delayed",
+   "sub": "Listen for meaning, not words"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "The right answer rarely repeats what you hear. It paraphrases. Learn the common pairs, and you'll spot them instantly."
+   ],
+   "th": [
+    "คำตอบที่ถูกแทบไม่ใช้คำที่ได้ยิน แต่ถอดความ เรียนคู่ที่พบบ่อย แล้วจะจับได้ทันที"
+   ],
+   "head": "Common TOEIC paraphrases",
+   "rows": [
+    [
+     "delay",
+     "held up · pushed back · running behind"
+    ],
+    [
+     "cancel",
+     "called off · won't go ahead"
+    ],
+    [
+     "full",
+     "booked up · no vacancies · sold out"
+    ],
+    [
+     "cheaper",
+     "at a reduced rate · discounted · lower price"
+    ],
+    [
+     "contact",
+     "get in touch · reach out · give someone a call"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Sound-alike and same-word traps. If you heard copy, an option with coffee is suspicious. If you heard the exact phrase, double-check the meaning.",
+    "Test makers put your heard words in a wrong answer on purpose."
+   ],
+   "th": [
+    "กับดักเสียงคล้ายและคำซ้ำ ถ้าได้ยิน copy ตัวเลือกที่มี coffee ให้ระวัง ถ้าได้ยินวลีเดิมเป๊ะ ให้เช็กความหมายอีกครั้ง",
+    "ผู้ออกข้อสอบจงใจใส่คำที่ได้ยินไว้ในคำตอบที่ผิด"
+   ],
+   "head": "Repeat-word traps",
+   "a": {
+    "title": "You hear",
+    "items": [
+     "The **printer** on the **third floor** is broken.",
+     "I'll **book** the room for **Friday**."
+    ]
+   },
+   "b": {
+    "title": "Trap option",
+    "items": [
+     "The **third floor** is being **painted**. ✗",
+     "He is reading a **book** on **Friday**. ✗"
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "At nine hundred, speakers often imply rather than say. I wouldn't count on it means probably not. That's easier said than done means it's difficult.",
+    "Questions with imply or suggest want this hidden meaning."
+   ],
+   "th": [
+    "ระดับเก้าร้อย ผู้พูดมักบอกเป็นนัยแทนพูดตรง I wouldn't count on it แปลว่าน่าจะไม่ / That's easier said than done แปลว่ายาก",
+    "คำถามที่มี imply หรือ suggest ต้องการความหมายแฝงนี้"
+   ],
+   "head": "Implied meaning",
+   "rows": [
+    [
+     "probably not",
+     "I wouldn't count on it. · I doubt it."
+    ],
+    [
+     "difficult",
+     "That's easier said than done."
+    ],
+    [
+     "agree strongly",
+     "You can say that again. · Tell me about it."
+    ],
+    [
+     "no preference",
+     "Either works for me. · I'm easy."
+    ],
+    [
+     "not now",
+     "Can we circle back to that?"
+    ]
+   ]
+  },
+  {
+   "k": "dialogue",
+   "say": [
+    "A fast Part three conversation. Listen for the paraphrase of the main problem, and one implied meaning."
+   ],
+   "th": [
+    "บทสนทนา Part 3 แบบเร็ว ฟังการถอดความของปัญหาหลัก และความหมายแฝงหนึ่งจุด"
+   ],
+   "head": "Part 3 at speed",
+   "cast": [
+    {
+     "name": "Woman",
+     "v": "brian"
+    },
+    {
+     "name": "Man",
+     "v": "george"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Have you heard? The supplier says our chairs are held up at the port until next week.",
+     "ได้ยินยัง ซัพพลายเออร์บอกว่าเก้าอี้ของเราติดอยู่ที่ท่าเรือถึงสัปดาห์หน้า"
+    ],
+    [
+     1,
+     "Next week? But the new office opens on Monday. Can they send part of the order by air?",
+     "สัปดาห์หน้า แต่ออฟฟิศใหม่เปิดวันจันทร์ ส่งบางส่วนทางเครื่องบินได้ไหม"
+    ],
+    [
+     0,
+     "I asked. They said they'd try, but I wouldn't count on it.",
+     "ถามแล้ว เขาบอกจะลอง แต่ฉันว่าอย่าหวังเลย"
+    ],
+    [
+     1,
+     "Then let's rent some chairs for the first few days. I'll get in touch with the events company.",
+     "งั้นเช่าเก้าอี้ใช้ไปก่อนสักสองสามวัน ผมจะติดต่อบริษัทจัดงานเอง"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Three habits that cost points at nine hundred: picking the option with the exact words, missing what's implied, and not reading ahead."
+   ],
+   "th": [
+    "สามนิสัยที่เสียคะแนนระดับเก้าร้อย เลือกตัวเลือกที่มีคำเดิม พลาดความหมายแฝง และไม่อ่านคำถามล่วงหน้า"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "Heard 'port' → chooses 'The chairs are at the airport'",
+     "**The delivery has been delayed.**",
+     "เลือกความหมาย ไม่ใช่คำ"
+    ],
+    [
+     "'I wouldn't count on it' → 'The supplier will send by air'",
+     "**Air delivery is unlikely.**",
+     "ความหมายแฝง = ไม่น่าจะเกิด"
+    ],
+    [
+     "Reads questions while the audio plays",
+     "**Read all three questions before** each set",
+     "อ่านล่วงหน้าทุกชุด"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Held up at the port is the problem. The correct option paraphrases it as delayed. Damaged and wrong size aren't mentioned, and the port is a repeat-word trap.",
+    "The answer is: a delivery has been delayed."
+   ],
+   "th": [
+    "held up at the port คือปัญหา ตัวเลือกที่ถูกถอดความเป็น delayed ส่วน damaged และ wrong size ไม่ได้พูดถึง และ port เป็นกับดักคำซ้ำ",
+    "คำตอบคือ a delivery has been delayed"
+   ],
+   "head": "TOEIC Part 3",
+   "q": "What problem does the woman mention?",
+   "o": [
+    "A delivery has been delayed.",
+    "The port has closed for repairs.",
+    "Some chairs arrived damaged.",
+    "The office is the wrong size."
+   ],
+   "a": 0,
+   "why": "held up = delayed (ถอดความ) · port เป็นคำที่ได้ยินแต่ใส่ในคำตอบผิด"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Expect a paraphrase. Be suspicious of options with your heard words. Listen for what people imply.",
+    "And read the three questions before every set. At nine hundred, preview is everything."
+   ],
+   "th": [
+    "คาดว่าคำตอบจะถอดความ ระวังตัวเลือกที่มีคำที่ได้ยิน ฟังสิ่งที่คนพูดเป็นนัย",
+    "และอ่านสามคำถามก่อนทุกชุด ระดับเก้าร้อย การอ่านล่วงหน้าคือทุกอย่าง"
+   ],
+   "text": "คำตอบถูก = **ถอดความ** (held up → delayed · booked up → full · called off → cancelled) · ตัวเลือกที่มีคำเดิมเป๊ะ = **ระวัง** · ความหมายแฝง: **I wouldn't count on it** (ไม่น่าเกิด) · **easier said than done** (ยาก) · อ่าน 3 คำถามก่อนทุกชุด"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'The conference has been called off.' This means it has been:",
+   "o": [
+    "postponed",
+    "extended",
+    "moved online",
+    "cancelled"
+   ],
+   "a": 3,
+   "why": "call off = cancel"
+  },
+  {
+   "q": "'The hotel is fully booked.' Best paraphrase:",
+   "o": [
+    "The hotel has no rooms available.",
+    "The hotel sells books in the lobby.",
+    "The hotel is closed for the season.",
+    "The hotel offers cheap rooms now."
+   ],
+   "a": 0,
+   "why": "fully booked = ไม่มีห้องว่าง"
+  },
+  {
+   "q": "'I wouldn't count on it.' The speaker thinks it is:",
+   "o": [
+    "certain",
+    "unlikely",
+    "already done",
+    "a good idea"
+   ],
+   "a": 1,
+   "why": "wouldn't count on it = ไม่น่าเกิด"
+  },
+  {
+   "q": "Why are options with exactly the words you heard often wrong?",
+   "o": [
+    "They're usually too short to be right",
+    "They're always the correct answer",
+    "Test makers use them as traps",
+    "They're spoken in the wrong accent"
+   ],
+   "a": 2,
+   "why": "ผู้ออกข้อสอบจงใจใช้คำที่ได้ยินในคำตอบผิด"
+  },
+  {
+   "q": "'The meeting was pushed back to 3 p.m.' This means the meeting:",
+   "o": [
+    "was earlier",
+    "was shorter",
+    "was cancelled",
+    "was later"
+   ],
+   "a": 3,
+   "why": "push back = เลื่อนออกไป"
+  },
+  {
+   "q": "'That's easier said than done.' The speaker means:",
+   "o": [
+    "it's difficult",
+    "it's simple",
+    "it's finished",
+    "it's funny"
+   ],
+   "a": 0,
+   "why": "พูดง่ายทำยาก"
+  },
+  {
+   "q": "'Please get in touch with the IT team.' Best paraphrase:",
+   "o": [
+    "Touch the IT equipment.",
+    "Contact the IT team.",
+    "Join the IT team.",
+    "Avoid the IT team."
+   ],
+   "a": 1,
+   "why": "get in touch with = contact"
+  },
+  {
+   "q": "'Tell me about it!' as a reply usually means:",
+   "o": [
+    "Please explain it to me again.",
+    "I don't know anything about it.",
+    "I strongly agree.",
+    "Please stop talking about it."
+   ],
+   "a": 2,
+   "why": "Tell me about it = เห็นด้วยมาก (ฉันก็เจอ)"
+  },
+  {
+   "q": "'The items are available at a reduced rate this week.' This means they are:",
+   "o": [
+    "imported",
+    "sold out",
+    "faster",
+    "discounted"
+   ],
+   "a": 3,
+   "why": "reduced rate = ลดราคา"
+  },
+  {
+   "q": "Best strategy before each Part 3 set:",
+   "o": [
+    "Read the three questions and options",
+    "Close your eyes and relax",
+    "Write notes on the photo",
+    "Check your answer sheet"
+   ],
+   "a": 0,
+   "why": "อ่านคำถามล่วงหน้า"
+  },
+  {
+   "q": "'Either works for me.' The speaker:",
+   "o": [
+    "prefers the first option",
+    "has no preference",
+    "refuses both",
+    "is confused"
+   ],
+   "a": 1,
+   "why": "อันไหนก็ได้"
+  },
+  {
+   "q": "You heard 'The printer on the third floor is broken.' Which option is most likely a trap?",
+   "o": [
+    "A machine needs to be fixed.",
+    "Some equipment is out of order.",
+    "The third floor is being painted.",
+    "A device isn't working properly."
+   ],
+   "a": 2,
+   "why": "มีคำ third floor แต่ความหมายผิด = กับดักคำซ้ำ"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ถอดความที่ออกบ่อย",
+   "items": [
+    "held up / pushed back = delayed",
+    "called off = cancelled",
+    "booked up / no vacancies = full",
+    "reduced rate = discounted",
+    "get in touch = contact",
+    "I wouldn't count on it = unlikely"
+   ]
+  }
+ ]
+}

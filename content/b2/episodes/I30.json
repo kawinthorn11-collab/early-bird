@@ -1,0 +1,329 @@
+{
+ "id": "I30",
+ "week": 36,
+ "level": "C1",
+ "track": "ielts",
+ "title_th": "IELTS Listening Part 4 ระดับ C1: เลกเชอร์วิชาการยาวโดยไม่มีช่วงพัก",
+ "title_en": "IELTS Listening Part 4 at C1: a long lecture with no break",
+ "goal_th": "ทำ IELTS Listening Part 4 ระดับแบนด์ 8: อ่านคำถาม 10 ข้อล่วงหน้าใน 30–45 วินาที ทำนายชนิดคำและหัวข้อของแต่ละช่อง ตามโครงสร้างเลกเชอร์ด้วยหัวข้อย่อยในโน้ต ไม่หลงเมื่อพลาดหนึ่งข้อ จับคำที่ถอดความ สะกดคำวิชาการให้ถูก และระวังกฎจำนวนคำ",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Part four. Ten questions. One speaker. No break in the middle. If you lose your place at question thirty-three, you can lose the next four as well.",
+    "Today: how to prepare in forty-five seconds, and how to recover when you miss one."
+   ],
+   "th": [
+    "Part 4 สิบข้อ ผู้พูดคนเดียว ไม่มีช่วงพักกลาง ถ้าหลงที่ข้อสามสิบสาม อาจพลาดอีกสี่ข้อตามไปด้วย",
+    "วันนี้ เตรียมตัวในสี่สิบห้าวินาที และฟื้นตัวเมื่อพลาดหนึ่งข้อ"
+   ],
+   "big": "Ten gaps. No pause.",
+   "sub": "Part 4 without panic"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Use the preparation time well. Read the title and subheadings. For each gap, predict the word type: noun, number, adjective, or verb.",
+    "Circle the words just before and after each gap. Those are your anchors."
+   ],
+   "th": [
+    "ใช้เวลาเตรียมให้ดี อ่านหัวเรื่องและหัวข้อย่อย ทำนายชนิดคำของแต่ละช่อง นาม ตัวเลข คุณศัพท์ หรือกริยา",
+    "วงกลมคำก่อนและหลังแต่ละช่อง นั่นคือหมุดของเรา"
+   ],
+   "head": "45 seconds of preparation",
+   "rows": [
+    [
+     "1 title",
+     "Urban beekeeping (what's the topic?)"
+    ],
+    [
+     "2 subheadings",
+     "History · Benefits · Problems (the lecture's map)"
+    ],
+    [
+     "3 word type",
+     "the ___ of honey → noun · ___ % → number"
+    ],
+    [
+     "4 anchors",
+     "circle words right before and after each gap"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Subheadings in the notes follow the lecture. When you hear the lecturer move to a new section, check that your eyes have moved too."
+   ],
+   "th": [
+    "หัวข้อย่อยในโน้ตเรียงตามเลกเชอร์ เมื่อได้ยินอาจารย์ขึ้นหัวข้อใหม่ ให้เช็กว่าตาเราเลื่อนตามด้วย"
+   ],
+   "head": "Follow the map",
+   "rows": [
+    [
+     "signpost",
+     "Now let's turn to the benefits…"
+    ],
+    [
+     "your eyes",
+     "jump to the Benefits subheading"
+    ],
+    [
+     "missed a gap?",
+     "leave it, guess later, keep listening for the next anchor"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "The recording paraphrases the notes. The note says reduces stress. The speaker says lowers anxiety levels. Listen for meaning."
+   ],
+   "th": [
+    "เสียงถอดความจากโน้ต โน้ตเขียน reduces stress ผู้พูดพูดว่า lowers anxiety levels ฟังความหมาย"
+   ],
+   "head": "Notes vs what you hear",
+   "a": {
+    "title": "In your notes",
+    "items": [
+     "Bees help ___ in city parks.",
+     "Main problem: lack of ___"
+    ]
+   },
+   "b": {
+    "title": "What you hear",
+    "items": [
+     "…urban bees play a key role in **pollinating** the plants in our parks…",
+     "…the biggest challenge is that there simply isn't enough **forage**, that is, flowers to feed on…"
+    ]
+   }
+  },
+  {
+   "k": "examples",
+   "say": [
+    "A short lecture extract. Follow the subheadings, and catch the two answers."
+   ],
+   "th": [
+    "ส่วนหนึ่งของเลกเชอร์ ตามหัวข้อย่อย และจับคำตอบสองข้อ"
+   ],
+   "head": "Lecture extract (made up)",
+   "v": "george",
+   "items": [
+    [
+     "Today's topic is **urban beekeeping**, which has grown rapidly in European cities.",
+     "title"
+    ],
+    [
+     "**Turning first to the benefits**, city bees play a key role in pollinating parks and gardens.",
+     "Benefits → pollinating"
+    ],
+    [
+     "Honey from city hives is also surprisingly **clean**, as bees filter many pollutants.",
+     "adjective"
+    ],
+    [
+     "**Now, the problems.** The biggest is a shortage of **forage**, that is, enough flowers.",
+     "Problems → forage"
+    ],
+    [
+     "Some cities now require beekeepers to plant **one square metre** of flowers per hive.",
+     "number + noun"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Three slips: wrong spelling, too many words, and chasing a missed answer while the next one goes by."
+   ],
+   "th": [
+    "สามจุดพลาด สะกดผิด เกินจำนวนคำ และตามหาคำตอบที่พลาดจนคำตอบถัดไปผ่านไป"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "polinating / pollenating",
+     "**pollinating**",
+     "สะกดผิด = ผิดทั้งข้อ"
+    ],
+    [
+     "ONE WORD ONLY → 'enough flowers'",
+     "**forage**",
+     "เช็กกฎจำนวนคำ"
+    ],
+    [
+     "(Still thinking about Q33 while Q34 plays)",
+     "**Let it go.** Listen for the Q34 anchor.",
+     "ปล่อยข้อที่พลาด ฟังหมุดข้อถัดไป"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The note says the biggest problem is a lack of something. The speaker said a shortage of forage, that is, enough flowers. One word only, so the answer is forage.",
+    "Flowers alone would also need checking, but forage is the word used for the gap."
+   ],
+   "th": [
+    "โน้ตบอกว่าปัญหาใหญ่ที่สุดคือการขาดอะไรบางอย่าง ผู้พูดบอกว่า a shortage of forage คำเดียว จึงตอบ forage",
+    "forage คือคำที่ตรงกับช่อง"
+   ],
+   "head": "Note completion · ONE WORD ONLY",
+   "q": "Notes: 'Main problem: a shortage of ___' (ONE WORD ONLY)",
+   "o": [
+    "forage",
+    "enough flowers",
+    "honey",
+    "pollution"
+   ],
+   "a": 0,
+   "why": "a shortage of forage · enough flowers = สองคำ (เกิน) · honey / pollution ไม่ใช่ปัญหาหลัก"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Title, subheadings, word types, anchors: forty-five seconds. Follow the map. Miss one, let it go. Check spelling and word limits at the end.",
+    "Part four rewards calm more than speed."
+   ],
+   "th": [
+    "หัวเรื่อง หัวข้อย่อย ชนิดคำ หมุด ในสี่สิบห้าวินาที ตามแผนที่ พลาดหนึ่งข้อให้ปล่อย เช็กการสะกดและจำนวนคำตอนท้าย",
+    "Part 4 ให้รางวัลความใจเย็นมากกว่าความเร็ว"
+   ],
+   "text": "เตรียม 45 วิ: **หัวเรื่อง → หัวข้อย่อย → ชนิดคำแต่ละช่อง → วงกลมหมุด** · ได้ยิน signpost → ตาเลื่อนตามหัวข้อ · คำตอบมักถูก**ถอดความ** · พลาดข้อหนึ่ง → **ปล่อย** ฟังหมุดข้อถัดไป · เช็กสะกดและ**จำนวนคำ**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What should you do first in the preparation time?",
+   "o": [
+    "Write down possible answers",
+    "Check spelling of every word",
+    "Close your eyes and relax",
+    "Read the title and subheadings"
+   ],
+   "a": 3,
+   "why": "อ่านหัวเรื่องและหัวข้อย่อย = แผนที่เลกเชอร์"
+  },
+  {
+   "q": "'___ % of hives' — what type of word is missing?",
+   "o": [
+    "a number",
+    "a verb",
+    "a person's name",
+    "an adjective"
+   ],
+   "a": 0,
+   "why": "หน้า % = ตัวเลข"
+  },
+  {
+   "q": "You missed question 33. What should you do?",
+   "o": [
+    "Keep thinking about it until you remember",
+    "Let it go and listen for question 34's anchor",
+    "Stop the test and wait",
+    "Write the whole sentence"
+   ],
+   "a": 1,
+   "why": "ปล่อยแล้วฟังหมุดข้อถัดไป"
+  },
+  {
+   "q": "'Anchors' are:",
+   "o": [
+    "the subheadings only",
+    "the answers you are sure about",
+    "the words right before and after a gap",
+    "the speaker's name"
+   ],
+   "a": 2,
+   "why": "คำก่อน-หลังช่องว่าง"
+  },
+  {
+   "q": "The notes say 'reduces stress'. You might hear:",
+   "o": [
+    "increases stress",
+    "stress reduction is impossible",
+    "reduces streets",
+    "lowers anxiety levels"
+   ],
+   "a": 3,
+   "why": "ถอดความ"
+  },
+  {
+   "q": "ONE WORD ONLY. You write 'enough flowers'. The result:",
+   "o": [
+    "wrong: too many words",
+    "correct",
+    "half marks",
+    "correct if spelled right"
+   ],
+   "a": 0,
+   "why": "เกินจำนวนคำ = ผิด"
+  },
+  {
+   "q": "Is Part 4 one speaker or a conversation?",
+   "o": [
+    "two speakers",
+    "one speaker (a lecture)",
+    "four speakers",
+    "a phone call"
+   ],
+   "a": 1,
+   "why": "Part 4 = ผู้พูดคนเดียว"
+  },
+  {
+   "q": "Is there a break in the middle of Part 4?",
+   "o": [
+    "Yes, a 30-second break",
+    "Yes, after each question",
+    "No, it runs without a pause",
+    "Only on the computer test"
+   ],
+   "a": 2,
+   "why": "ไม่มีช่วงพักกลาง"
+  },
+  {
+   "q": "Hearing 'Now let's turn to the problems' means:",
+   "o": [
+    "the lecture is over",
+    "go back to question 31",
+    "the answer is 'problems'",
+    "move your eyes to the next subheading"
+   ],
+   "a": 3,
+   "why": "signpost → เลื่อนตาไปหัวข้อถัดไป"
+  },
+  {
+   "q": "Which spelling is correct?",
+   "o": [
+    "pollinating",
+    "polinating",
+    "pollenating",
+    "polinnating"
+   ],
+   "a": 0,
+   "why": "pollinating"
+  },
+  {
+   "q": "What does Part 4 reward most?",
+   "o": [
+    "speed of writing",
+    "calm, steady focus",
+    "guessing quickly",
+    "knowing the topic beforehand"
+   ],
+   "a": 1,
+   "why": "ความใจเย็นและสมาธิต่อเนื่อง"
+  },
+  {
+   "q": "'the ___ of honey' — the missing word is most likely:",
+   "o": [
+    "a number",
+    "a verb",
+    "a noun",
+    "an adverb"
+   ],
+   "a": 2,
+   "why": "the ___ of = คำนาม"
+  }
+ ]
+}

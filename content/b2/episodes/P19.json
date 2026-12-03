@@ -1,0 +1,326 @@
+{
+ "id": "P19",
+ "week": 37,
+ "level": "C1",
+ "track": "sound",
+ "title_th": "Shadowing ขั้นสูง: เสียงเชื่อม (linking), เสียงหาย (elision) และเสียงกลืน (assimilation)",
+ "title_en": "Shadowing with linking, elision and assimilation",
+ "goal_th": "พูดตามเจ้าของภาษาด้วยเทคนิค shadowing ขั้นสูง: เชื่อมพยัญชนะท้ายกับสระต้นคำถัดไป (an_apple, turn_off) แทรกเสียง /w/ /j/ ระหว่างสระ (go_w_out, I_y_am) เสียงหาย (next day → nex day, friendship → frienship) และเสียงกลืน (did you → didju, don't you → donchu, in Paris → im Paris) ฝึก 4 ขั้น: ฟัง ฟังพร้อมอ่าน พูดตามแบบมีบท และพูดตามแบบไม่มีบท",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Turn it off. If you say four separate words, it sounds robotic. Native speakers say tur-ni-toff. The words melt together.",
+    "Today: the three ways English sounds melt, and a shadowing routine to make them yours."
+   ],
+   "th": [
+    "Turn it off ถ้าพูดสี่คำแยกกัน ฟังเหมือนหุ่นยนต์ เจ้าของภาษาพูดว่า tur-ni-toff คำละลายเข้าหากัน",
+    "วันนี้ สามวิธีที่เสียงภาษาอังกฤษละลาย และขั้นตอน shadowing ที่ทำให้เป็นของเรา"
+   ],
+   "big": "tur-ni-toff",
+   "sub": "How English sounds melt"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Linking. A word ending in a consonant joins the next word starting with a vowel. Turn it off. An apple. Pick it up.",
+    "Between two vowels, a small w or y sound slips in. Go out sounds like go-wout. I am sounds like I-yam."
+   ],
+   "th": [
+    "linking พยัญชนะท้ายคำเชื่อมกับสระต้นคำถัดไป turn it off / an apple / pick it up",
+    "ระหว่างสระสองตัว จะมีเสียง w หรือ y เล็ก ๆ แทรก go out เป็น go-wout / I am เป็น I-yam"
+   ],
+   "head": "Linking",
+   "rows": [
+    [
+     "consonant + vowel",
+     "turn_it_off → tur-ni-toff · pick_it_up → pi-ki-tup"
+    ],
+    [
+     "vowel + vowel (w)",
+     "go_out → go-wout · do_it → do-wit"
+    ],
+    [
+     "vowel + vowel (y)",
+     "I_am → I-yam · see_it → see-yit"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Elision. A sound disappears, usually t or d between two consonants. Next day becomes nex day. Last week becomes las week. Friendship becomes frienship."
+   ],
+   "th": [
+    "elision เสียงหายไป มักเป็น t หรือ d ระหว่างพยัญชนะสองตัว next day เป็น nex day / last week เป็น las week / friendship เป็น frienship"
+   ],
+   "head": "Elision: sounds that vanish",
+   "rows": [
+    [
+     "t lost",
+     "next day → nex day · last week → las week · must be → mus be"
+    ],
+    [
+     "d lost",
+     "friendship → frienship · handbag → hanbag"
+    ],
+    [
+     "syllable lost",
+     "chocolate → choc-late · interesting → in-tresting"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Assimilation. A sound changes to suit the next one. Did you becomes didju. Don't you becomes donchu. In Paris becomes im Paris."
+   ],
+   "th": [
+    "assimilation เสียงเปลี่ยนให้เข้ากับเสียงถัดไป did you เป็น didju / don't you เป็น donchu / in Paris เป็น im Paris"
+   ],
+   "head": "Assimilation: sounds that change",
+   "rows": [
+    [
+     "d + you",
+     "did you → didju · would you → wouldju"
+    ],
+    [
+     "t + you",
+     "don't you → donchu · got you → gotchu"
+    ],
+    [
+     "n + p/b/m",
+     "in Paris → im Paris · ten boys → tem boys"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Shadow these five lines. First listen, then speak at the same time as the voice, copying the melting."
+   ],
+   "th": [
+    "shadow ห้าบรรทัดนี้ ฟังก่อน แล้วพูดพร้อมเสียง เลียนแบบการละลายของเสียง"
+   ],
+   "head": "Shadow these",
+   "v": "will",
+   "items": [
+    [
+     "Could you turn it off, please?",
+     "wouldju · tur-ni-toff"
+    ],
+    [
+     "I'll see you next week.",
+     "see-yu · nex week"
+    ],
+    [
+     "Don't you want to come with us?",
+     "donchu · wanna"
+    ],
+    [
+     "Pick it up and put it in the box.",
+     "pi-ki-tup · pu-ti-tin"
+    ],
+    [
+     "We met in Paris last autumn.",
+     "im Paris · las-tautumn"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "A four-step shadowing routine, ten minutes a day. Listen only. Listen and read. Shadow with the script. Shadow without the script."
+   ],
+   "th": [
+    "ขั้นตอน shadowing สี่ขั้น วันละสิบนาที ฟังอย่างเดียว / ฟังพร้อมอ่าน / พูดตามพร้อมบท / พูดตามไม่มีบท"
+   ],
+   "head": "The shadowing routine",
+   "rows": [
+    [
+     "1 listen",
+     "play a 30-second clip twice, no text"
+    ],
+    [
+     "2 listen + read",
+     "follow the transcript, mark links with _"
+    ],
+    [
+     "3 shadow with script",
+     "speak at the same time as the audio"
+    ],
+    [
+     "4 shadow without",
+     "close the script, copy rhythm and melting"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Did you becomes didju, by assimilation. The other options are linking or elision examples, or a wrong transcription.",
+    "The answer is didju."
+   ],
+   "th": [
+    "did you เป็น didju ด้วย assimilation",
+    "คำตอบคือ didju"
+   ],
+   "head": "Which sound change?",
+   "q": "In fast speech, 'Did you eat?' usually sounds like:",
+   "o": [
+    "Did-you eat",
+    "Didju eat",
+    "Di-dyou-weat-tuh",
+    "D'eat you"
+   ],
+   "a": 1,
+   "why": "d + you → ju (assimilation)"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Linking joins words. Elision drops sounds. Assimilation changes them. You don't need to do all of it, but you need to hear all of it.",
+    "Ten minutes of shadowing a day, and in a month your ears and mouth will both be faster."
+   ],
+   "th": [
+    "linking เชื่อมคำ elision ตัดเสียง assimilation เปลี่ยนเสียง ไม่จำเป็นต้องพูดทั้งหมด แต่ต้องฟังออกทั้งหมด",
+    "shadowing วันละสิบนาที อีกหนึ่งเดือนทั้งหูและปากจะเร็วขึ้น"
+   ],
+   "text": "**Linking**: turn_it_off → tur-ni-toff · go_w_out · I_y_am · **Elision**: next day → nex day · friendship → frienship · **Assimilation**: did you → didju · don't you → donchu · in Paris → im Paris · Shadowing 4 ขั้น: **ฟัง → ฟัง+อ่าน → พูดตาม+บท → พูดตามไม่มีบท** (10 นาที/วัน)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'Pick it up' in fast speech sounds like:",
+   "o": [
+    "pick · it · up (separate)",
+    "pi-cup",
+    "pick-tup",
+    "pi-ki-tup"
+   ],
+   "a": 3,
+   "why": "linking พยัญชนะ + สระ"
+  },
+  {
+   "q": "'Go out' often has a small extra sound:",
+   "o": [
+    "/w/: go-wout",
+    "/y/: go-yout",
+    "/t/: go-tout",
+    "no extra sound"
+   ],
+   "a": 0,
+   "why": "สระ + สระ (o + ou) → w"
+  },
+  {
+   "q": "'Next day' often sounds like:",
+   "o": [
+    "next-a-day",
+    "nex day",
+    "neck stay",
+    "nexted day"
+   ],
+   "a": 1,
+   "why": "elision: t หาย"
+  },
+  {
+   "q": "'Don't you' often sounds like:",
+   "o": [
+    "don-tyou",
+    "don you",
+    "donchu",
+    "don-tee-you"
+   ],
+   "a": 2,
+   "why": "assimilation t + you → ch"
+  },
+  {
+   "q": "'In Paris' often sounds like:",
+   "o": [
+    "in Paris (clear n)",
+    "i-Paris",
+    "ing Paris",
+    "im Paris"
+   ],
+   "a": 3,
+   "why": "n → m หน้า p"
+  },
+  {
+   "q": "What is 'elision'?",
+   "o": [
+    "a sound disappears",
+    "a sound changes",
+    "two words join with a vowel",
+    "a word is stressed"
+   ],
+   "a": 0,
+   "why": "เสียงหาย"
+  },
+  {
+   "q": "What is 'assimilation'?",
+   "o": [
+    "a sound disappears",
+    "a sound changes to suit the next sound",
+    "a new word is created",
+    "a pause between words"
+   ],
+   "a": 1,
+   "why": "เสียงเปลี่ยนตามเสียงถัดไป"
+  },
+  {
+   "q": "The first step of shadowing is:",
+   "o": [
+    "speak without listening",
+    "write the transcript yourself",
+    "listen only, no text",
+    "read silently"
+   ],
+   "a": 2,
+   "why": "ฟังอย่างเดียวก่อน"
+  },
+  {
+   "q": "'I am' in connected speech often sounds like:",
+   "o": [
+    "I-am (with a pause)",
+    "I-wam",
+    "I-tam",
+    "I-yam"
+   ],
+   "a": 3,
+   "why": "สระ + สระ (i + a) → y"
+  },
+  {
+   "q": "'Friendship' often loses which sound?",
+   "o": [
+    "the d",
+    "the f",
+    "the sh",
+    "the r"
+   ],
+   "a": 0,
+   "why": "frienship (d หาย)"
+  },
+  {
+   "q": "How long should daily shadowing practice be?",
+   "o": [
+    "about 3 hours",
+    "about 10 minutes",
+    "only once a month",
+    "30 seconds a week"
+   ],
+   "a": 1,
+   "why": "วันละราวสิบนาที"
+  },
+  {
+   "q": "Do you need to use every sound change when you speak?",
+   "o": [
+    "Yes, or you'll fail",
+    "Only in writing",
+    "No, but you need to recognise them when listening",
+    "Only British speakers use them"
+   ],
+   "a": 2,
+   "why": "ไม่ต้องพูดทั้งหมด แต่ต้องฟังออก"
+  }
+ ]
+}

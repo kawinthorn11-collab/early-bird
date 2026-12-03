@@ -1,0 +1,327 @@
+{
+ "id": "I32",
+ "week": 38,
+ "level": "C1",
+ "track": "ielts",
+ "title_th": "IELTS Reading: Matching features และ Matching information",
+ "title_en": "IELTS Reading: matching features and matching information",
+ "goal_th": "ทำข้อสอบ matching สองแบบให้แม่น: matching features (จับคู่ข้อความกับนักวิจัย ช่วงเวลา หรือสถานที่ ตัวเลือกใช้ซ้ำได้) และ matching information (หาว่าข้อมูลอยู่ในย่อหน้าไหน ข้อไม่เรียงตามลำดับ) ใช้วิธีหาชื่อในข้อความก่อนแล้วอ่านรอบ ๆ รู้ทันการถอดความ และวางแผนเวลาเพราะข้อพวกนี้กินเวลามาก",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Match each statement with the researcher who made it. Five names, seven statements, and the names are scattered across nine paragraphs. This is where many candidates lose ten minutes.",
+    "Today: two matching tasks, and a method that makes them fast."
+   ],
+   "th": [
+    "จับคู่แต่ละข้อความกับนักวิจัย ห้าชื่อ เจ็ดข้อความ ชื่อกระจายอยู่ในเก้าย่อหน้า นี่คือที่ผู้สอบหลายคนเสียไปสิบนาที",
+    "วันนี้ ข้อสอบ matching สองแบบ และวิธีที่ทำให้เร็ว"
+   ],
+   "big": "Who said what?",
+   "sub": "Matching, fast and accurate"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Matching features: match statements to people, dates or places. The trick: scan for the names first, and circle every one in the passage.",
+    "Then read only the sentences around each name. Options can be used more than once."
+   ],
+   "th": [
+    "matching features: จับคู่ข้อความกับคน วันที่ หรือสถานที่ เคล็ดลับ: scan หาชื่อก่อน วงกลมทุกชื่อในบทความ",
+    "แล้วอ่านเฉพาะประโยครอบชื่อ ตัวเลือกใช้ซ้ำได้"
+   ],
+   "head": "Matching features",
+   "rows": [
+    [
+     "1",
+     "circle every name / date in the passage"
+    ],
+    [
+     "2",
+     "read 2–3 sentences around each one"
+    ],
+    [
+     "3",
+     "match by meaning, not exact words"
+    ],
+    [
+     "note",
+     "a name may match two statements, or none"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Matching information: which paragraph contains this? The questions are not in order. Read the question words carefully: an example of, a reason for, a comparison between."
+   ],
+   "th": [
+    "matching information: ย่อหน้าไหนมีข้อมูลนี้ คำถามไม่เรียงตามลำดับ อ่านคำสำคัญของคำถามให้ดี an example of / a reason for / a comparison between"
+   ],
+   "head": "Matching information",
+   "rows": [
+    [
+     "key phrase",
+     "an example of · a description of · a reason for"
+    ],
+    [
+     "key phrase",
+     "a comparison between · a prediction about · a criticism of"
+    ],
+    [
+     "method",
+     "read paragraph by paragraph, check all questions each time"
+    ],
+    [
+     "note",
+     "some paragraphs may be used twice, some never"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "The trap: the same name appears, but the statement belongs to someone else nearby. Always check who is actually speaking in that sentence."
+   ],
+   "th": [
+    "กับดัก: ชื่อเดียวกันปรากฏ แต่ข้อความเป็นของคนอื่นที่อยู่ใกล้ ๆ เช็กเสมอว่าใครพูดจริงในประโยคนั้น"
+   ],
+   "head": "Whose idea is it?",
+   "a": {
+    "title": "Passage",
+    "items": [
+     "**Lee** agreed with earlier work, but **Patel** went further, arguing that sleep was **the main factor**."
+    ]
+   },
+   "b": {
+    "title": "Statement",
+    "items": [
+     "'Sleep is the most important cause.' → **Patel**, not Lee",
+     "Lee only agreed with earlier work"
+    ]
+   }
+  },
+  {
+   "k": "examples",
+   "say": [
+    "A short made-up passage. Listen for which researcher says what."
+   ],
+   "th": [
+    "บทความสมมติสั้น ๆ ฟังว่านักวิจัยคนไหนพูดอะไร"
+   ],
+   "head": "Who said what? (made up)",
+   "v": "george",
+   "items": [
+    [
+     "**Kim** found that students who exercised before exams scored higher.",
+     "Kim: exercise → higher scores"
+    ],
+    [
+     "**Davies**, however, questioned whether the effect lasted.",
+     "Davies: doubts long-term effect"
+    ],
+    [
+     "**Kim** later showed the benefit still appeared a year later.",
+     "Kim: long-term confirmed"
+    ],
+    [
+     "**Ortiz** compared exercise with extra sleep and found sleep mattered more.",
+     "Ortiz: comparison, sleep > exercise"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Three slips: reading the whole passage for each question, matching exact words, and assuming one name per statement."
+   ],
+   "th": [
+    "สามจุดพลาด อ่านทั้งบทความทุกข้อ จับคู่จากคำเดิมเป๊ะ และคิดว่าหนึ่งชื่อต่อหนึ่งข้อ"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "(Reads all 9 paragraphs for every question)",
+     "**Circle names once**, then read around them",
+     "ประหยัดเวลา"
+    ],
+    [
+     "Statement says 'doubted' → picks the paragraph with 'doubt'",
+     "Look for **meaning**: questioned, was sceptical",
+     "คำตอบถูกถอดความ"
+    ],
+    [
+     "Uses each name only once",
+     "**Names can repeat**; check the instructions",
+     "ใช้ซ้ำได้"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Davies questioned whether the effect lasted. That's doubt about long-term benefits. Kim found and confirmed benefits, and Ortiz compared sleep and exercise.",
+    "The answer is Davies."
+   ],
+   "th": [
+    "Davies questioned whether the effect lasted คือความสงสัยเรื่องผลระยะยาว Kim พบและยืนยันผล Ortiz เปรียบเทียบการนอนกับการออกกำลังกาย",
+    "คำตอบคือ Davies"
+   ],
+   "head": "Matching features",
+   "q": "Which researcher doubted that the benefits would continue over time?",
+   "o": [
+    "Kim",
+    "Davies",
+    "Ortiz"
+   ],
+   "a": 1,
+   "why": "questioned whether the effect lasted = doubted it would continue (ถอดความ)"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Features: circle the names first, read around them, match by meaning, names can repeat. Information: know the key phrase, read paragraph by paragraph, check every question each time.",
+    "Matching takes time. Do it after the faster question types in the set."
+   ],
+   "th": [
+    "features: วงกลมชื่อก่อน อ่านรอบ ๆ จับคู่ตามความหมาย ชื่อใช้ซ้ำได้ information: รู้คำสำคัญ อ่านทีละย่อหน้า เช็กทุกคำถามทุกครั้ง",
+    "matching ใช้เวลา ทำหลังข้อแบบที่เร็วกว่าในชุดเดียวกัน"
+   ],
+   "text": "**Matching features**: วงกลมชื่อ/วันที่ก่อน → อ่าน 2–3 ประโยครอบ ๆ → จับคู่**ตามความหมาย** · ชื่อใช้ซ้ำได้ · **Matching information**: จับคำสำคัญ (**an example of · a reason for · a comparison**) → อ่านทีละย่อหน้า เช็กทุกข้อ · ทำหลังข้อที่เร็วกว่า"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "In matching features, what should you do first?",
+   "o": [
+    "Read the whole passage slowly",
+    "Read the title only",
+    "Answer the first question immediately",
+    "Circle every name in the passage"
+   ],
+   "a": 3,
+   "why": "วงกลมชื่อก่อน"
+  },
+  {
+   "q": "Can a name be used for more than one statement?",
+   "o": [
+    "Often yes, check the instructions",
+    "Never, each name is used once",
+    "Only the first name in the list",
+    "Only in the Academic Reading test"
+   ],
+   "a": 0,
+   "why": "ใช้ซ้ำได้"
+  },
+  {
+   "q": "Are matching information questions in passage order?",
+   "o": [
+    "Yes, they always follow the passage",
+    "No, they are not in order",
+    "Only in the first half of the test",
+    "Only in the paper-based test"
+   ],
+   "a": 1,
+   "why": "ไม่เรียงตามลำดับ"
+  },
+  {
+   "q": "'An example of' in a question means look for:",
+   "o": [
+    "a date when something happened",
+    "a definition of a technical word",
+    "a specific case or instance",
+    "the conclusion of the whole text"
+   ],
+   "a": 2,
+   "why": "ตัวอย่างเฉพาะ"
+  },
+  {
+   "q": "Statement: 'was sceptical about the results'. The passage may say:",
+   "o": [
+    "strongly supported the results",
+    "repeated the results",
+    "published the results",
+    "questioned the results"
+   ],
+   "a": 3,
+   "why": "ถอดความ sceptical = questioned"
+  },
+  {
+   "q": "'Lee agreed with earlier work, but Patel argued sleep was the main factor.' Who said sleep was most important?",
+   "o": [
+    "Patel",
+    "Lee",
+    "Both",
+    "Neither"
+   ],
+   "a": 0,
+   "why": "เช็กว่าใครพูดจริง"
+  },
+  {
+   "q": "Why do matching tasks take a long time?",
+   "o": [
+    "They have no correct answers at all",
+    "The answers are scattered and not in order",
+    "They are always the first task",
+    "They only use numbers, not words"
+   ],
+   "a": 1,
+   "why": "คำตอบกระจาย"
+  },
+  {
+   "q": "Best timing strategy for matching tasks:",
+   "o": [
+    "Do them before everything else in the set",
+    "Skip them every single time",
+    "Do them after faster question types",
+    "Spend thirty minutes on them alone"
+   ],
+   "a": 2,
+   "why": "ทำหลังข้อที่เร็วกว่า"
+  },
+  {
+   "q": "'A comparison between X and Y' means the paragraph:",
+   "o": [
+    "describes only X",
+    "criticises a person",
+    "gives a date",
+    "compares X and Y"
+   ],
+   "a": 3,
+   "why": "เปรียบเทียบสองอย่าง"
+  },
+  {
+   "q": "In matching information, can one paragraph be the answer twice?",
+   "o": [
+    "Yes, sometimes",
+    "No, never",
+    "Only paragraph A",
+    "Only if it's long"
+   ],
+   "a": 0,
+   "why": "บางย่อหน้าใช้ได้มากกว่าหนึ่งครั้ง"
+  },
+  {
+   "q": "Matching by exact words is risky because:",
+   "o": [
+    "the passage has no useful words",
+    "answers are usually paraphrased",
+    "the names are always wrong",
+    "it's much too fast to be safe"
+   ],
+   "a": 1,
+   "why": "คำตอบมักถอดความ"
+  },
+  {
+   "q": "After circling names, you should read:",
+   "o": [
+    "the whole passage again from the start",
+    "only the first sentence of the passage",
+    "the 2–3 sentences around each name",
+    "only the questions, not the passage"
+   ],
+   "a": 2,
+   "why": "อ่านรอบชื่อ"
+  }
+ ]
+}

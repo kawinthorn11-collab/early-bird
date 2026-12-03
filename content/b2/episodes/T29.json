@@ -1,0 +1,308 @@
+{
+ "id": "T29",
+ "week": 46,
+ "level": "C1",
+ "track": "talk",
+ "title_th": "โครงสร้างสุนทรพจน์: เปิดให้จำ เนื้อหาสามส่วน ปิดให้ประทับใจ",
+ "title_en": "Speech structure for public speaking",
+ "goal_th": "สร้างสุนทรพจน์ 3–5 นาที: เปิดด้วย hook (คำถาม เรื่องเล่า ตัวเลข) บอกแผน (Today I'll cover three things) เนื้อหาสามประเด็นพร้อมการเปลี่ยนผ่าน (That brings me to my second point) และปิดด้วยการย้อนกลับไปที่ hook และข้อความที่จำได้ ฝึกพูดจากโน้ตคำสำคัญ จัดการความตื่นเต้น และใช้การสบตาและการหยุด",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Most speeches start with: hello, my name is, today I will talk about. The audience is already checking their phones. Great speeches start with a question, a story, or a number that matters.",
+    "Today: a simple structure for any short speech, from the first line to the last."
+   ],
+   "th": [
+    "สุนทรพจน์ส่วนใหญ่เริ่มด้วย hello, my name is, today I will talk about ผู้ฟังเริ่มดูโทรศัพท์แล้ว สุนทรพจน์ที่ดีเริ่มด้วยคำถาม เรื่องเล่า หรือตัวเลขที่สำคัญ",
+    "วันนี้ โครงสร้างง่าย ๆ สำหรับสุนทรพจน์สั้นทุกแบบ ตั้งแต่บรรทัดแรกจนบรรทัดสุดท้าย"
+   ],
+   "big": "Hook. Three. Callback.",
+   "sub": "Speeches people remember"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Open with a hook, then a roadmap. A question, a short story, or a striking number. Then: today I'll cover three things."
+   ],
+   "th": [
+    "เปิดด้วย hook แล้วบอกแผน คำถาม เรื่องสั้น หรือตัวเลขที่สะดุดตา แล้ว today I'll cover three things"
+   ],
+   "head": "Opening",
+   "rows": [
+    [
+     "question",
+     "How many of you slept less than six hours last night?"
+    ],
+    [
+     "story",
+     "Last year, I couldn't order a coffee in English."
+    ],
+    [
+     "number",
+     "Every day, 300 students wait for one shuttle bus."
+    ],
+    [
+     "roadmap",
+     "Today I'll cover three things: …, …, and …"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Three main points, each with an example. Transitions tell the audience where they are. That brings me to my second point. Finally, and most importantly."
+   ],
+   "th": [
+    "สามประเด็นหลัก แต่ละประเด็นมีตัวอย่าง การเปลี่ยนผ่านบอกผู้ฟังว่าอยู่ตรงไหน That brings me to my second point / Finally, and most importantly"
+   ],
+   "head": "Body and transitions",
+   "rows": [
+    [
+     "point 1",
+     "First, let's look at…"
+    ],
+    [
+     "transition",
+     "That brings me to my second point."
+    ],
+    [
+     "point 2",
+     "Second, …"
+    ],
+    [
+     "transition",
+     "Finally, and most importantly, …"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Close by calling back to your hook. If you asked a question, answer it. If you told a story, finish it. Then one line you want them to remember."
+   ],
+   "th": [
+    "ปิดด้วยการย้อนกลับไปที่ hook ถ้าถามคำถาม ตอบมัน ถ้าเล่าเรื่อง จบเรื่อง แล้วประโยคเดียวที่อยากให้จำ"
+   ],
+   "head": "Closing: the callback",
+   "rows": [
+    [
+     "summary",
+     "So, three things: …, …, and …"
+    ],
+    [
+     "callback",
+     "Remember those 300 students waiting for one bus?"
+    ],
+    [
+     "final line",
+     "Let's give them a second one."
+    ],
+    [
+     "thanks",
+     "Thank you."
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "A one-minute speech outline. Hear how the end connects back to the start. The details here are a model, so use your own real stories."
+   ],
+   "th": [
+    "โครงสุนทรพจน์หนึ่งนาที ฟังว่าตอนจบเชื่อมกลับไปที่ตอนต้นอย่างไร รายละเอียดเป็นตัวอย่าง ให้ใช้เรื่องจริงของตัวเอง"
+   ],
+   "head": "Model outline",
+   "v": "brian",
+   "items": [
+    [
+     "**How many of you** have missed a class because of a late bus?",
+     "hook: คำถาม"
+    ],
+    [
+     "**Today I'll cover three things**: the problem, the cost, and a simple fix.",
+     "roadmap"
+    ],
+    [
+     "**That brings me to my second point**: every missed lecture costs us real learning.",
+     "transition"
+    ],
+    [
+     "**Finally, and most importantly**, a second shuttle line would cost less than one new car park.",
+     "ประเด็นสุดท้าย"
+    ],
+    [
+     "**So, next time you're waiting at that bus stop**, remember: one bus is not enough.",
+     "callback"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The strongest opening grabs attention immediately. A question that involves the audience does that. The others are routine or apologetic.",
+    "The answer is the audience question."
+   ],
+   "th": [
+    "การเปิดที่แข็งแรงที่สุดดึงความสนใจทันที คำถามที่ทำให้ผู้ฟังมีส่วนร่วมทำแบบนั้น",
+    "คำตอบคือคำถามถึงผู้ฟัง"
+   ],
+   "head": "Best opening line",
+   "q": "Which is the best opening line for a speech about sleep?",
+   "o": [
+    "Hello, my name is Pete, and today I will talk about sleep.",
+    "How many of you slept less than six hours last night?",
+    "Sorry, I'm a bit nervous, so please be patient.",
+    "Sleep is a topic that many people talk about."
+   ],
+   "a": 1,
+   "why": "hook ที่ดึงผู้ฟังเข้ามามีส่วนร่วม"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Hook, roadmap, three points with transitions, summary, callback, final line. Speak from keyword notes, look up at the end of each sentence, and pause before the important bits.",
+    "Nerves are normal. Practise the first thirty seconds the most. After that, the structure carries you."
+   ],
+   "th": [
+    "hook แผน สามประเด็นพร้อมการเปลี่ยนผ่าน สรุป ย้อนกลับ ประโยคสุดท้าย พูดจากโน้ตคำสำคัญ เงยหน้าตอนจบแต่ละประโยค และหยุดก่อนส่วนสำคัญ",
+    "ตื่นเต้นเป็นเรื่องปกติ ฝึกสามสิบวินาทีแรกให้มากที่สุด หลังจากนั้นโครงสร้างจะพาไปเอง"
+   ],
+   "text": "**Hook** (คำถาม/เรื่องเล่า/ตัวเลข) → **Roadmap**: Today I'll cover three things → **3 ประเด็น** + **That brings me to my second point · Finally, and most importantly** → **สรุป** → **Callback** ย้อนไปที่ hook → **ประโยคสุดท้าย** · โน้ตคำสำคัญ · เงยหน้า · หยุด · ฝึก 30 วิแรกมากที่สุด"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What should a speech start with?",
+   "o": [
+    "the conclusion",
+    "your full CV",
+    "an apology",
+    "a hook"
+   ],
+   "a": 3,
+   "why": "hook"
+  },
+  {
+   "q": "'Today I'll cover three things' is a:",
+   "o": [
+    "roadmap",
+    "conclusion",
+    "question",
+    "joke"
+   ],
+   "a": 0,
+   "why": "บอกแผน"
+  },
+  {
+   "q": "'That brings me to my second point' is a:",
+   "o": [
+    "hook",
+    "transition",
+    "conclusion",
+    "statistic"
+   ],
+   "a": 1,
+   "why": "การเปลี่ยนผ่าน"
+  },
+  {
+   "q": "A 'callback' in the conclusion means:",
+   "o": [
+    "asking for questions",
+    "phoning someone",
+    "returning to your opening hook",
+    "repeating every point word for word"
+   ],
+   "a": 2,
+   "why": "ย้อนกลับไปที่ hook"
+  },
+  {
+   "q": "How many main points work well in a short speech?",
+   "o": [
+    "none",
+    "about twelve",
+    "one hundred",
+    "about three"
+   ],
+   "a": 3,
+   "why": "ราวสามประเด็น"
+  },
+  {
+   "q": "Which is a weak opening?",
+   "o": [
+    "Hello, my name is… and today I will talk about…",
+    "Every day, 300 students wait for one bus.",
+    "Last year, I couldn't order a coffee in English.",
+    "How many of you skipped breakfast?"
+   ],
+   "a": 0,
+   "why": "เปิดแบบธรรมดา"
+  },
+  {
+   "q": "Speaking from keyword notes helps you:",
+   "o": [
+    "read every word",
+    "look at the audience more",
+    "speak faster",
+    "avoid pausing"
+   ],
+   "a": 1,
+   "why": "สบตาผู้ฟัง"
+  },
+  {
+   "q": "Which part should you practise most?",
+   "o": [
+    "the slide titles",
+    "the thank-you",
+    "the first thirty seconds",
+    "the middle sentence"
+   ],
+   "a": 2,
+   "why": "สามสิบวินาทีแรก"
+  },
+  {
+   "q": "'Finally, and most importantly' signals:",
+   "o": [
+    "a joke",
+    "the introduction",
+    "a question",
+    "the last and key point"
+   ],
+   "a": 3,
+   "why": "ประเด็นสุดท้ายที่สำคัญที่สุด"
+  },
+  {
+   "q": "Where should you pause?",
+   "o": [
+    "before important points",
+    "in the middle of every word",
+    "never",
+    "only at the end"
+   ],
+   "a": 0,
+   "why": "ก่อนประเด็นสำคัญ"
+  },
+  {
+   "q": "Should you apologise for being nervous at the start?",
+   "o": [
+    "Yes, always",
+    "No, start with your hook",
+    "Only twice",
+    "Only in English"
+   ],
+   "a": 1,
+   "why": "เริ่มด้วย hook"
+  },
+  {
+   "q": "The final line should be:",
+   "o": [
+    "your phone number",
+    "a list of sources",
+    "one memorable message",
+    "an apology"
+   ],
+   "a": 2,
+   "why": "ข้อความเดียวที่จำได้"
+  }
+ ]
+}

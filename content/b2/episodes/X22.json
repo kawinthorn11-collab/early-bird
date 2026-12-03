@@ -1,0 +1,308 @@
+{
+ "id": "X22",
+ "week": 47,
+ "level": "C1",
+ "track": "toeic",
+ "title_th": "TOEIC 900: กับดักสุดท้ายใน Reading Part 5–7",
+ "title_en": "TOEIC 900: the final Reading traps",
+ "goal_th": "รวมกับดักสุดท้ายของ Reading ระดับ 900: Part 5 (รูปคำที่ถูกแต่ความหมายผิด, คำเชื่อม vs บุพบท, tense ในอนาคตกับ by the time) Part 6 (ข้อแทรกประโยคที่ต้องดูทั้งย่อหน้า คำอ้างอิง this / these) Part 7 (NOT true, inference, คำถามความหมายคำในบริบท, ข้อความหลายชิ้นที่ข้อมูลเปลี่ยน) และวิธีตัดตัวเลือกให้เหลือสองแล้วตัดสินด้วยหลักฐาน",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "You know the grammar. You know the words. But at nine hundred, the traps are clever: an answer that's grammatically right but means the wrong thing, or a detail that was true in email one but changed in email two.",
+    "Today: the final traps, and a method for the last ten percent."
+   ],
+   "th": [
+    "เรารู้แกรมมาร์ รู้คำศัพท์ แต่ที่ระดับเก้าร้อย กับดักฉลาด คำตอบที่แกรมมาร์ถูกแต่ความหมายผิด หรือรายละเอียดที่จริงในอีเมลแรกแต่เปลี่ยนในอีเมลที่สอง",
+    "วันนี้ กับดักสุดท้าย และวิธีเก็บสิบเปอร์เซ็นต์สุดท้าย"
+   ],
+   "big": "Right grammar, wrong meaning",
+   "sub": "The last 10 percent"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Part five: check meaning, not just form. By the time takes future perfect. Several options can be grammatical. Only one fits the sentence's logic."
+   ],
+   "th": [
+    "Part 5 เช็กความหมาย ไม่ใช่แค่รูป by the time ใช้ future perfect หลายตัวเลือกอาจถูกแกรมมาร์ แต่มีตัวเดียวที่ตรงตรรกะ"
+   ],
+   "head": "Part 5 final traps",
+   "rows": [
+    [
+     "by the time",
+     "By the time you arrive, we **will have finished**."
+    ],
+    [
+     "meaning",
+     "affordable vs reasonable vs considerable: which fits?"
+    ],
+    [
+     "connector vs prep",
+     "although + clause · despite + noun"
+    ],
+    [
+     "-ing vs -ed",
+     "interesting results · interested staff"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Part six: sentence insertion questions need the whole paragraph. Look for reference words like this, these, such, and for the logic before and after."
+   ],
+   "th": [
+    "Part 6 ข้อแทรกประโยคต้องดูทั้งย่อหน้า มองหาคำอ้างอิง this, these, such และตรรกะก่อนและหลัง"
+   ],
+   "head": "Part 6 final traps",
+   "rows": [
+    [
+     "reference",
+     "'These changes…' → the sentence before must mention changes"
+    ],
+    [
+     "logic",
+     "a result needs a cause before it"
+    ],
+    [
+     "tense",
+     "the inserted sentence must match the timeline"
+    ],
+    [
+     "check",
+     "read the paragraph with your choice inserted"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Part seven: NOT questions, inference, and multi-text changes. For NOT, find the three that are mentioned. For inference, choose what must be true, not what might be. In multi-text sets, the later text can cancel the earlier one."
+   ],
+   "th": [
+    "Part 7 คำถาม NOT, inference และข้อมูลที่เปลี่ยนในหลายข้อความ NOT หาสามตัวที่มีกล่าวถึง inference เลือกสิ่งที่ต้องจริง ไม่ใช่อาจจะจริง ชุดหลายข้อความ ข้อความหลังยกเลิกข้อความแรกได้"
+   ],
+   "head": "Part 7 final traps",
+   "rows": [
+    [
+     "NOT true",
+     "eliminate the three that ARE stated"
+    ],
+    [
+     "inference",
+     "must be true from the text, not just possible"
+    ],
+    [
+     "word in context",
+     "'The figures are sound' → reliable, not noise"
+    ],
+    [
+     "changes",
+     "a later email can change the date, price or place"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five final reminders. Listen and pick the one you need most."
+   ],
+   "th": [
+    "ห้าเตือนสุดท้าย ฟังแล้วเลือกข้อที่ต้องการมากที่สุด"
+   ],
+   "head": "Final reminders",
+   "v": "eric",
+   "items": [
+    [
+     "**By the time** the meeting starts, the report **will have been** sent.",
+     "future perfect"
+    ],
+    [
+     "In Part 6, **read the paragraph again** with your choice inserted.",
+     "เช็กทั้งย่อหน้า"
+    ],
+    [
+     "For **NOT** questions, find the **three** answers that **are** in the text.",
+     "ตัดสามตัว"
+    ],
+    [
+     "In multi-text sets, **the later text wins** when details change.",
+     "ข้อความหลังชนะ"
+    ],
+    [
+     "When two options remain, **find the exact line** that proves one.",
+     "หาหลักฐาน"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "In a word-in-context question, sound here means reliable, as in sound financial figures. Loud, healthy and noisy are other meanings that don't fit.",
+    "The answer is reliable."
+   ],
+   "th": [
+    "ในคำถามความหมายตามบริบท sound ในที่นี้แปลว่าน่าเชื่อถือ",
+    "คำตอบคือ reliable"
+   ],
+   "head": "TOEIC Part 7 · word in context",
+   "q": "'The auditors confirmed that the company's financial figures are sound.' The word 'sound' is closest in meaning to:",
+   "o": [
+    "loud",
+    "reliable",
+    "healthy-looking",
+    "musical"
+   ],
+   "a": 1,
+   "why": "sound (figures) = เชื่อถือได้"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Part five: meaning over form. Part six: reread the whole paragraph. Part seven: eliminate three for NOT, choose must-be-true for inference, and let the later text win.",
+    "When you're down to two, prove one with a line from the text."
+   ],
+   "th": [
+    "Part 5 ความหมายสำคัญกว่ารูป Part 6 อ่านทั้งย่อหน้าซ้ำ Part 7 ตัดสามตัวสำหรับ NOT เลือกสิ่งที่ต้องจริงสำหรับ inference และให้ข้อความหลังชนะ",
+    "เมื่อเหลือสองตัว พิสูจน์ด้วยบรรทัดจากข้อความ"
+   ],
+   "text": "P5: **ความหมาย > รูป** · **By the time… will have V3** · P6: แทรกแล้ว**อ่านทั้งย่อหน้า** · ดูคำอ้างอิง **this / these / such** · P7: **NOT** = ตัด 3 ตัวที่มี · **inference** = ต้องจริง · **word in context** · ชุดหลายข้อความ: **ข้อความหลังชนะ** · เหลือ 2 ตัว → หาบรรทัดพิสูจน์"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "By the time you read this, I ___ the country.",
+   "o": [
+    "will be leaving",
+    "am leaving",
+    "leave",
+    "will have left"
+   ],
+   "a": 3,
+   "why": "by the time → future perfect"
+  },
+  {
+   "q": "In Part 6, after choosing a sentence to insert, you should:",
+   "o": [
+    "reread the paragraph",
+    "move on immediately",
+    "count the words",
+    "choose the longest"
+   ],
+   "a": 0,
+   "why": "อ่านทั้งย่อหน้า"
+  },
+  {
+   "q": "For a NOT question, the best method is to:",
+   "o": [
+    "pick the first option",
+    "drop the three stated ones",
+    "pick the longest one",
+    "skip it and move on"
+   ],
+   "a": 1,
+   "why": "ตัดสามตัว"
+  },
+  {
+   "q": "An inference answer must be:",
+   "o": [
+    "your own opinion",
+    "possibly true",
+    "true from the text",
+    "the article title"
+   ],
+   "a": 2,
+   "why": "ต้องจริงตามข้อความ"
+  },
+  {
+   "q": "In a multi-text set, email 1 says Monday; email 2 changes it to Tuesday. The answer is:",
+   "o": [
+    "neither",
+    "Monday",
+    "both",
+    "Tuesday"
+   ],
+   "a": 3,
+   "why": "ข้อความหลังชนะ"
+  },
+  {
+   "q": "'These changes will take effect in May.' The sentence before it must mention:",
+   "o": [
+    "changes",
+    "May",
+    "a person",
+    "a price"
+   ],
+   "a": 0,
+   "why": "คำอ้างอิง"
+  },
+  {
+   "q": "'The figures are sound' — sound means:",
+   "o": [
+    "noisy",
+    "reliable",
+    "musical",
+    "healthy"
+   ],
+   "a": 1,
+   "why": "น่าเชื่อถือ"
+  },
+  {
+   "q": "Two options remain. What should you do?",
+   "o": [
+    "pick the first",
+    "pick the longer one",
+    "find proof in the text",
+    "leave it blank"
+   ],
+   "a": 2,
+   "why": "หาหลักฐาน"
+  },
+  {
+   "q": "'___ the heavy rain, the event continued.'",
+   "o": [
+    "Unless",
+    "Although",
+    "Because",
+    "Despite"
+   ],
+   "a": 3,
+   "why": "despite + noun"
+  },
+  {
+   "q": "The staff were very ___ in the new system.",
+   "o": [
+    "interested",
+    "interesting",
+    "interest",
+    "interestingly"
+   ],
+   "a": 0,
+   "why": "คนรู้สึก → -ed"
+  },
+  {
+   "q": "Which is a common Part 5 trap at 900 level?",
+   "o": [
+    "no correct answer",
+    "right form, wrong meaning",
+    "two identical options",
+    "options in Thai"
+   ],
+   "a": 1,
+   "why": "ถูกแกรมมาร์แต่ผิดความหมาย"
+  },
+  {
+   "q": "Is it OK to leave Reading questions blank?",
+   "o": [
+    "Only in Part 7",
+    "Yes, to save time",
+    "No, always guess",
+    "Only NOT questions"
+   ],
+   "a": 2,
+   "why": "ไม่หักคะแนน เดาเสมอ"
+  }
+ ]
+}

@@ -1,0 +1,335 @@
+{
+ "id": "G50",
+ "week": 41,
+ "level": "C1",
+ "track": "grammar",
+ "title_th": "คำเชื่อมทางการระดับ C1: insofar as, notwithstanding, given that, whereby, albeit",
+ "title_en": "Formal conjunctions: insofar as, notwithstanding, given that, whereby, albeit",
+ "goal_th": "ใช้คำเชื่อมทางการระดับ C1 ในงานเขียนวิชาการ: given that (เนื่องจาก), insofar as (ในแง่ที่ / เท่าที่), notwithstanding (แม้ว่า + คำนาม), whereby (ซึ่งโดยวิธีนั้น), albeit (แม้จะ + คำคุณศัพท์/วลี), provided that, inasmuch as รู้โครงสร้างที่ตามมา (อนุประโยคหรือคำนาม) และไม่ใช้มากจนอ่านยาก",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "The plan worked, albeit slowly. One word, albeit, and you've packed a whole although-clause into three syllables. These are the connectors that make writing sound truly academic.",
+    "Today: six formal connectors, what follows them, and when to use them."
+   ],
+   "th": [
+    "The plan worked, albeit slowly คำเดียว albeit แล้วเราอัดทั้งอนุประโยค although ลงในสามพยางค์ นี่คือคำเชื่อมที่ทำให้งานเขียนฟังเป็นวิชาการจริง ๆ",
+    "วันนี้ หกคำเชื่อมทางการ สิ่งที่ตามหลัง และเมื่อไรควรใช้"
+   ],
+   "big": "…albeit slowly",
+   "sub": "Connectors for serious writing"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Given that means because, or considering that. It's followed by a clause. Given that fees have risen, demand has fallen."
+   ],
+   "th": [
+    "given that = เนื่องจาก หรือ เมื่อพิจารณาว่า ตามด้วยอนุประโยค Given that fees have risen, demand has fallen"
+   ],
+   "head": "Given that · insofar as",
+   "rows": [
+    [
+     "given that + clause",
+     "Given that most students work, evening classes make sense."
+    ],
+    [
+     "given + noun",
+     "Given the cost, the plan was dropped."
+    ],
+    [
+     "insofar as + clause",
+     "The policy succeeded insofar as crime fell. (= only to the extent that)"
+    ],
+    [
+     "inasmuch as",
+     "= because, to the extent that (very formal)"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Notwithstanding means despite, and takes a noun. Albeit means although, and takes an adjective or short phrase. Whereby means by which."
+   ],
+   "th": [
+    "notwithstanding = despite ตามด้วยคำนาม / albeit = although ตามด้วยคุณศัพท์หรือวลีสั้น / whereby = โดยวิธีนั้น"
+   ],
+   "head": "Notwithstanding · albeit · whereby",
+   "rows": [
+    [
+     "notwithstanding + noun",
+     "Notwithstanding the delays, the project finished on budget."
+    ],
+    [
+     "albeit + adj / phrase",
+     "Prices rose, albeit slightly. · a useful, albeit expensive, tool"
+    ],
+    [
+     "whereby",
+     "a system whereby students rate their tutors"
+    ],
+    [
+     "provided that",
+     "You may leave early, provided that you finish."
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Match the formal word to its everyday partner. And mind what follows: a clause, a noun, or just an adjective."
+   ],
+   "th": [
+    "จับคู่คำทางการกับคำทั่วไป และระวังสิ่งที่ตามหลัง อนุประโยค คำนาม หรือแค่คุณศัพท์"
+   ],
+   "head": "Formal ↔ everyday",
+   "a": {
+    "title": "Formal",
+    "items": [
+     "given that + clause",
+     "notwithstanding + noun",
+     "albeit + adj/phrase",
+     "whereby + clause"
+    ]
+   },
+   "b": {
+    "title": "Everyday",
+    "items": [
+     "because / since + clause",
+     "despite + noun",
+     "although it was + adj",
+     "by which / through which"
+    ]
+   }
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five academic sentences. Listen for the connector, then repeat."
+   ],
+   "th": [
+    "ห้าประโยควิชาการ ฟังคำเชื่อม แล้วพูดตาม"
+   ],
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "**Given that** most users are students, the app should be free.",
+     "เนื่องจาก"
+    ],
+    [
+     "The reform was successful **insofar as** it reduced waiting times.",
+     "ในแง่ที่"
+    ],
+    [
+     "**Notwithstanding** its high cost, the project was approved.",
+     "แม้ว่า + คำนาม"
+    ],
+    [
+     "The results improved, **albeit** only slightly.",
+     "แม้จะ"
+    ],
+    [
+     "The university introduced a scheme **whereby** students mentor first-years.",
+     "ซึ่งโดยวิธีนั้น"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Three slips: albeit with a full clause, notwithstanding with a clause, and stacking too many formal connectors."
+   ],
+   "th": [
+    "สามจุดพลาด albeit ตามด้วยอนุประโยคเต็ม notwithstanding ตามด้วยอนุประโยค และใส่คำเชื่อมทางการซ้อนเยอะเกิน"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "The plan worked, albeit it was slow.",
+     "The plan worked, **albeit slowly**.",
+     "albeit + คำ/วลีสั้น ไม่ใช่อนุประโยค"
+    ],
+    [
+     "Notwithstanding it rained, we played.",
+     "**Notwithstanding the rain**, we played. / **Although** it rained, …",
+     "notwithstanding + คำนาม"
+    ],
+    [
+     "Given that, notwithstanding, insofar as, whereby… (all in one paragraph)",
+     "Use **one or two** per paragraph",
+     "มากเกินอ่านยาก"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "After the gap comes an adverb, slowly, not a clause. Albeit fits. Although and even though need a clause, and despite needs a noun.",
+    "The answer is albeit."
+   ],
+   "th": [
+    "หลังช่องว่างเป็น adverb (slowly) ไม่ใช่อนุประโยค albeit ตรงที่สุด",
+    "คำตอบคือ albeit"
+   ],
+   "head": "Choose the connector",
+   "q": "Sales recovered in the final quarter, ___ slowly.",
+   "o": [
+    "although",
+    "albeit",
+    "despite",
+    "even though"
+   ],
+   "a": 1,
+   "why": "ตามด้วยคำวิเศษณ์สั้น ๆ → albeit"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Given that for reasons. Insofar as for limits. Notwithstanding plus a noun. Albeit plus a short phrase. Whereby for systems.",
+    "One or two in an essay show range. Ten show nerves."
+   ],
+   "th": [
+    "given that สำหรับเหตุผล insofar as สำหรับขอบเขต notwithstanding + คำนาม albeit + วลีสั้น whereby สำหรับระบบ",
+    "ใช้หนึ่งสองครั้งในเรียงความแสดงช่วงภาษา ใช้สิบครั้งแสดงความตื่นเต้น"
+   ],
+   "text": "**given that** + อนุประโยค (= because) · **insofar as** (= เท่าที่ / ในแง่ที่) · **notwithstanding** + คำนาม (= despite) · **albeit** + คุณศัพท์/วลีสั้น (= although) · **whereby** (= by which) · **provided that** · ใช้ 1–2 ครั้งต่อย่อหน้า"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'___ the weather, the event went ahead.' (= despite)",
+   "o": [
+    "Insofar as",
+    "Albeit",
+    "Whereby",
+    "Notwithstanding"
+   ],
+   "a": 3,
+   "why": "notwithstanding + คำนาม"
+  },
+  {
+   "q": "'The results improved, ___ slightly.'",
+   "o": [
+    "albeit",
+    "whereby",
+    "given that",
+    "notwithstanding that"
+   ],
+   "a": 0,
+   "why": "albeit + adverb"
+  },
+  {
+   "q": "'___ most students work part-time, classes run in the evening.'",
+   "o": [
+    "Albeit",
+    "Given that",
+    "Notwithstanding",
+    "Whereby"
+   ],
+   "a": 1,
+   "why": "given that + อนุประโยค"
+  },
+  {
+   "q": "'A system ___ users vote for new features.'",
+   "o": [
+    "notwithstanding",
+    "albeit",
+    "whereby",
+    "given"
+   ],
+   "a": 2,
+   "why": "whereby = by which"
+  },
+  {
+   "q": "'The policy worked ___ it reduced crime, but costs rose.'",
+   "o": [
+    "whereby",
+    "albeit",
+    "notwithstanding",
+    "insofar as"
+   ],
+   "a": 3,
+   "why": "insofar as = ในแง่ที่"
+  },
+  {
+   "q": "Which is correct?",
+   "o": [
+    "It worked, albeit slowly.",
+    "It worked, albeit it was slow.",
+    "It worked, albeit of slowness.",
+    "Albeit it worked slowly."
+   ],
+   "a": 0,
+   "why": "albeit + วลีสั้น"
+  },
+  {
+   "q": "'Notwithstanding' is closest in meaning to:",
+   "o": [
+    "because of",
+    "despite",
+    "in addition to",
+    "as a result of"
+   ],
+   "a": 1,
+   "why": "= despite"
+  },
+  {
+   "q": "'Given the cost, the plan was dropped.' Given means:",
+   "o": [
+    "although",
+    "giving away",
+    "considering",
+    "unless"
+   ],
+   "a": 2,
+   "why": "given = เมื่อพิจารณา"
+  },
+  {
+   "q": "How many formal connectors per paragraph is sensible?",
+   "o": [
+    "none ever",
+    "at least ten",
+    "one in every sentence",
+    "one or two"
+   ],
+   "a": 3,
+   "why": "หนึ่งถึงสอง"
+  },
+  {
+   "q": "'Albeit' is closest to:",
+   "o": [
+    "although",
+    "because",
+    "therefore",
+    "unless"
+   ],
+   "a": 0,
+   "why": "albeit ≈ although"
+  },
+  {
+   "q": "'You may borrow it, ___ you return it by Friday.'",
+   "o": [
+    "notwithstanding",
+    "provided that",
+    "albeit",
+    "whereby"
+   ],
+   "a": 1,
+   "why": "provided that = ถ้า (เงื่อนไข)"
+  },
+  {
+   "q": "Which needs a noun after it, not a clause?",
+   "o": [
+    "given that",
+    "provided that",
+    "notwithstanding",
+    "insofar as"
+   ],
+   "a": 2,
+   "why": "notwithstanding + คำนาม"
+  }
+ ]
+}

@@ -1,0 +1,303 @@
+{
+ "id": "I45",
+ "week": 51,
+ "level": "C1",
+ "track": "ielts",
+ "title_th": "แผนวันสอบ IELTS: ก่อนสอบ ระหว่างสอบ และการจัดการความตื่นเต้น",
+ "title_en": "IELTS test-day plan",
+ "goal_th": "เตรียมวันสอบ IELTS ให้พร้อม: สัปดาห์สุดท้าย (ทบทวนเบา ๆ ทำ mock หนึ่งชุด ไม่เรียนใหม่) คืนก่อนสอบ (เอกสาร พาสปอร์ต นอนเพียงพอ) เช้าวันสอบ (อุ่นเครื่องด้วยการฟังและพูดภาษาอังกฤษ 15 นาที) ระหว่างสอบ (จัดเวลาแต่ละ part เดาเมื่อไม่รู้ ไม่ติดข้อเดียว) Speaking (พูดอุ่นเครื่องก่อนเข้า) และเทคนิคลดความตื่นเต้นที่มีหลักฐาน (หายใจช้า ตั้งชื่ออารมณ์)",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "You've done the work. Now the only thing that can go wrong is the day itself: a forgotten passport, no sleep, or nerves that freeze your mind. All three can be prevented.",
+    "Today: a calm, practical plan from one week before to the final speaking question."
+   ],
+   "th": [
+    "เราทำงานหนักมาแล้ว ตอนนี้สิ่งเดียวที่ผิดพลาดได้คือตัววันสอบเอง ลืมพาสปอร์ต นอนไม่พอ หรือตื่นเต้นจนสมองค้าง ทั้งสามอย่างป้องกันได้",
+    "วันนี้ แผนที่ใจเย็นและใช้ได้จริง ตั้งแต่หนึ่งสัปดาห์ก่อนจนถึงคำถามพูดข้อสุดท้าย"
+   ],
+   "big": "Calm is a plan",
+   "sub": "Test day, prepared"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "The final week. One full mock, early in the week. Then light review only: your mistake list, your phrases sheet. No new grammar. Normal sleep."
+   ],
+   "th": [
+    "สัปดาห์สุดท้าย mock เต็มชุดหนึ่งครั้งต้นสัปดาห์ แล้วทบทวนเบา ๆ รายการข้อผิดของตัวเอง แผ่นสรุปวลี ไม่เรียนแกรมมาร์ใหม่ นอนตามปกติ"
+   ],
+   "head": "The final week",
+   "rows": [
+    [
+     "day 1–2",
+     "one full timed mock"
+    ],
+    [
+     "day 3–5",
+     "review your own mistake list and phrase sheet"
+    ],
+    [
+     "day 6",
+     "light listening and speaking only"
+    ],
+    [
+     "night before",
+     "passport · confirmation · pencils · water · sleep 7+ hours"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Test morning. Eat breakfast. Arrive early. Warm up with fifteen minutes of English: a podcast, then speak aloud to yourself. Your brain switches language before the test starts."
+   ],
+   "th": [
+    "เช้าวันสอบ กินอาหารเช้า ไปถึงก่อนเวลา อุ่นเครื่องภาษาอังกฤษสิบห้านาที ฟังพอดแคสต์ แล้วพูดกับตัวเอง สมองจะสลับภาษาก่อนเริ่มสอบ"
+   ],
+   "head": "Test morning",
+   "rows": [
+    [
+     "eat",
+     "a normal breakfast, some water"
+    ],
+    [
+     "arrive",
+     "at least 30 minutes early"
+    ],
+    [
+     "warm up",
+     "15 min English podcast + speak aloud"
+    ],
+    [
+     "avoid",
+     "cramming new words, energy drinks"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "During the test. Listening: read ahead, never chase a missed answer. Reading: twenty minutes per passage, guess and move on. Writing: Task two first, it's worth more. Speaking: extend every answer."
+   ],
+   "th": [
+    "ระหว่างสอบ Listening: อ่านล่วงหน้า อย่าตามคำตอบที่พลาด Reading: ข้อความละยี่สิบนาที เดาแล้วไปต่อ Writing: ทำ Task 2 ก่อน คะแนนมากกว่า Speaking: ขยายทุกคำตอบ"
+   ],
+   "head": "During the test",
+   "rows": [
+    [
+     "Listening",
+     "read ahead · let missed answers go · check spelling"
+    ],
+    [
+     "Reading",
+     "~20 min per passage · no blanks"
+    ],
+    [
+     "Writing",
+     "Task 2 first (40 min) · Task 1 (20 min)"
+    ],
+    [
+     "Speaking",
+     "extend · use fillers, not silence"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Managing nerves. Slow breathing: in for four, out for six, four times. Name it: I feel nervous, and that's normal. Nerves mean you care, and a little adrenaline helps focus."
+   ],
+   "th": [
+    "จัดการความตื่นเต้น หายใจช้า เข้าสี่ ออกหก สี่รอบ ตั้งชื่อ: I feel nervous, and that's normal ความตื่นเต้นแปลว่าเราใส่ใจ และอะดรีนาลีนนิดหน่อยช่วยให้โฟกัส"
+   ],
+   "head": "Managing nerves",
+   "rows": [
+    [
+     "breathe",
+     "in 4 · out 6 · four rounds"
+    ],
+    [
+     "name it",
+     "'I feel nervous, and that's normal.'"
+    ],
+    [
+     "reframe",
+     "nervous = ready, my body is preparing"
+    ],
+    [
+     "reset",
+     "if you blank: breathe once, reread the question"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "In IELTS Writing, Task two is worth twice as much as Task one, so many candidates start with it. Spending sixty minutes on Task one leaves nothing for Task two.",
+    "The answer is: start with Task two, forty minutes."
+   ],
+   "th": [
+    "ใน IELTS Writing Task 2 คะแนนเป็นสองเท่าของ Task 1 ผู้สอบหลายคนเริ่มที่ Task 2",
+    "คำตอบคือ เริ่ม Task 2 สี่สิบนาที"
+   ],
+   "head": "Writing strategy",
+   "q": "What's a common smart strategy for IELTS Writing timing?",
+   "o": [
+    "Spend 60 minutes on Task 1",
+    "Do Task 2 first in about 40 minutes, then Task 1 in 20",
+    "Skip Task 1 entirely",
+    "Write both in 15 minutes"
+   ],
+   "a": 1,
+   "why": "Task 2 คะแนนมากกว่า"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "One mock, then light review. Documents and sleep the night before. Fifteen minutes of English warm-up. Task two first. Breathe four in, six out, when nerves rise.",
+    "You've done fifty weeks of work. The day just lets it show."
+   ],
+   "th": [
+    "mock หนึ่งชุด แล้วทบทวนเบา ๆ เอกสารและการนอนคืนก่อน อุ่นเครื่องภาษาอังกฤษสิบห้านาที ทำ Task 2 ก่อน หายใจเข้าสี่ออกหกเมื่อตื่นเต้น",
+    "เราทำงานมาห้าสิบสัปดาห์ วันสอบแค่ให้มันได้แสดงออกมา"
+   ],
+   "text": "สัปดาห์สุดท้าย: **mock 1 ชุด → ทบทวนรายการข้อผิด · ไม่เรียนใหม่** · คืนก่อน: **พาสปอร์ต · ยืนยันสอบ · ดินสอ · นอน 7+ ชม.** · เช้า: **อาหารเช้า · ไปก่อน 30 นาที · อุ่นเครื่อง 15 นาที** · สอบ: **Task 2 ก่อน · ไม่ปล่อยว่าง · ไม่ไล่ข้อที่พลาด** · ตื่นเต้น: **หายใจ 4–6 × 4 · ตั้งชื่ออารมณ์**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What should you do in the final week?",
+   "o": [
+    "nothing at all",
+    "learn new grammar every day",
+    "study 12 hours a day",
+    "one mock, then light review"
+   ],
+   "a": 3,
+   "why": "ทบทวนเบา ๆ"
+  },
+  {
+   "q": "What should you bring on test day?",
+   "o": [
+    "your passport or ID",
+    "your phone in the exam room",
+    "a dictionary",
+    "notes"
+   ],
+   "a": 0,
+   "why": "บัตรประจำตัว"
+  },
+  {
+   "q": "A good morning warm-up is:",
+   "o": [
+    "cramming 100 new words",
+    "15 minutes of English listening and speaking",
+    "two energy drinks",
+    "no breakfast"
+   ],
+   "a": 1,
+   "why": "อุ่นเครื่องภาษาอังกฤษ"
+  },
+  {
+   "q": "In Writing, many candidates do which task first?",
+   "o": [
+    "neither",
+    "Task 1",
+    "Task 2",
+    "both at once"
+   ],
+   "a": 2,
+   "why": "Task 2"
+  },
+  {
+   "q": "If you miss a Listening answer, you should:",
+   "o": [
+    "ask the invigilator",
+    "stop and think about it",
+    "leave the room",
+    "let it go and focus on the next"
+   ],
+   "a": 3,
+   "why": "ปล่อยไป"
+  },
+  {
+   "q": "The breathing technique suggested is:",
+   "o": [
+    "in for 4, out for 6",
+    "hold your breath",
+    "breathe very fast",
+    "no breathing technique"
+   ],
+   "a": 0,
+   "why": "เข้า 4 ออก 6"
+  },
+  {
+   "q": "'Name it to tame it' means:",
+   "o": [
+    "naming the examiner",
+    "saying 'I feel nervous' helps calm you",
+    "writing your name",
+    "ignoring feelings"
+   ],
+   "a": 1,
+   "why": "ตั้งชื่ออารมณ์"
+  },
+  {
+   "q": "How early should you arrive?",
+   "o": [
+    "10 minutes late",
+    "exactly on time",
+    "at least 30 minutes early",
+    "the day before"
+   ],
+   "a": 2,
+   "why": "ก่อน 30 นาที"
+  },
+  {
+   "q": "Should you leave Reading questions blank?",
+   "o": [
+    "Only the last passage",
+    "Yes, if unsure",
+    "Only TFNG",
+    "No, always guess"
+   ],
+   "a": 3,
+   "why": "เดาเสมอ"
+  },
+  {
+   "q": "In Speaking, instead of long silence, use:",
+   "o": [
+    "natural fillers like 'Let me think'",
+    "'I don't know' and stop",
+    "Thai words",
+    "silence is best"
+   ],
+   "a": 0,
+   "why": "filler"
+  },
+  {
+   "q": "How much sleep the night before?",
+   "o": [
+    "3 hours",
+    "7+ hours",
+    "none",
+    "12 hours with an alarm at 3 a.m."
+   ],
+   "a": 1,
+   "why": "7 ชั่วโมงขึ้นไป"
+  },
+  {
+   "q": "If your mind goes blank during the test:",
+   "o": [
+    "leave",
+    "give up",
+    "breathe once and reread the question",
+    "write anything random"
+   ],
+   "a": 2,
+   "why": "หายใจแล้วอ่านใหม่"
+  }
+ ]
+}

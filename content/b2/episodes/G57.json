@@ -1,0 +1,332 @@
+{
+ "id": "G57",
+ "week": 48,
+ "level": "C1",
+ "track": "grammar",
+ "title_th": "เครื่องหมายวรรคตอนในงานเขียนวิชาการ: semicolon, colon, dash และ comma ที่ทำให้ความหมายเปลี่ยน",
+ "title_en": "Punctuation for academic writing: semicolons, colons and dashes",
+ "goal_th": "ใช้เครื่องหมายวรรคตอนระดับ C1: semicolon เชื่อมสองประโยคที่สัมพันธ์กัน (และหน้า however / therefore) colon นำรายการ คำอธิบาย หรือคำพูดอ้าง dash เน้นหรือแทรก comma กับ non-defining relative clause ที่เปลี่ยนความหมาย และหลีกเลี่ยง comma splice ที่พบบ่อยในงานเขียนคนไทย",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "The students who passed received a certificate. The students, who passed, received a certificate. Two commas, and the meaning changes completely. In the second, everyone passed.",
+    "Today: the punctuation that changes meaning, and the one mistake that appears in almost every Thai learner's essay."
+   ],
+   "th": [
+    "The students who passed received a certificate กับ The students, who passed, received a certificate สองคอมมา ความหมายเปลี่ยนทั้งหมด ประโยคที่สองแปลว่าทุกคนผ่าน",
+    "วันนี้ เครื่องหมายวรรคตอนที่เปลี่ยนความหมาย และข้อผิดหนึ่งข้อที่พบในเรียงความคนไทยเกือบทุกคน"
+   ],
+   "big": "; : —",
+   "sub": "Punctuation that means something"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "The comma splice: two full sentences joined only by a comma. It's the most common punctuation error. Fix it with a full stop, a semicolon, or a linking word."
+   ],
+   "th": [
+    "comma splice: สองประโยคสมบูรณ์เชื่อมด้วยคอมมาอย่างเดียว เป็นข้อผิดที่พบบ่อยที่สุด แก้ด้วยจุด semicolon หรือคำเชื่อม"
+   ],
+   "head": "Fix the comma splice",
+   "rows": [
+    [
+     "✗ splice",
+     "Fees rose, many students left."
+    ],
+    [
+     "full stop",
+     "Fees rose. Many students left."
+    ],
+    [
+     "semicolon",
+     "Fees rose; many students left."
+    ],
+    [
+     "linker",
+     "Fees rose, so many students left."
+    ],
+    [
+     "however",
+     "Fees rose; however, enrolment stayed stable."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "The colon introduces what follows: a list, an explanation, or an example. Use it after a complete sentence."
+   ],
+   "th": [
+    "colon นำสิ่งที่ตามมา รายการ คำอธิบาย หรือตัวอย่าง ใช้หลังประโยคสมบูรณ์"
+   ],
+   "head": "Colons",
+   "rows": [
+    [
+     "list",
+     "The study had three aims: to measure, to compare and to explain."
+    ],
+    [
+     "explanation",
+     "The reason was simple: nobody had been told."
+    ],
+    [
+     "quotation",
+     "As Lee states: 'Sleep is not optional.'"
+    ],
+    [
+     "✗",
+     "The aims are: to measure… (no complete sentence before)"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Dashes add emphasis or an interruption, more strongly than commas. Use a pair for an aside, or one before a dramatic ending. Use them sparingly in formal writing."
+   ],
+   "th": [
+    "dash เพิ่มการเน้นหรือแทรก แรงกว่าคอมมา ใช้คู่สำหรับข้อความแทรก หรือหนึ่งตัวก่อนตอนจบที่หนักแน่น ใช้น้อย ๆ ในงานเขียนทางการ"
+   ],
+   "head": "Dashes",
+   "rows": [
+    [
+     "aside (pair)",
+     "The results — though preliminary — were encouraging."
+    ],
+    [
+     "emphasis (single)",
+     "One factor mattered more than any other — cost."
+    ],
+    [
+     "in formal essays",
+     "use sparingly; commas or colons are often better"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Commas around a relative clause change the meaning. No commas means only some. Commas mean all, plus extra information."
+   ],
+   "th": [
+    "คอมมารอบ relative clause เปลี่ยนความหมาย ไม่มีคอมมา = เฉพาะบางส่วน มีคอมมา = ทั้งหมด พร้อมข้อมูลเพิ่ม"
+   ],
+   "head": "Commas that change meaning",
+   "a": {
+    "title": "No commas: only some",
+    "items": [
+     "The students **who passed** received a certificate.",
+     "→ only those who passed"
+    ]
+   },
+   "b": {
+    "title": "Commas: all of them",
+    "items": [
+     "The students**, who passed,** received a certificate.",
+     "→ all the students passed"
+    ]
+   }
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five well-punctuated academic sentences. Listen for the pauses the punctuation creates."
+   ],
+   "th": [
+    "ห้าประโยควิชาการที่ใส่วรรคตอนถูก ฟังการหยุดที่เครื่องหมายสร้าง"
+   ],
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "The policy was popular; however, it was expensive.",
+     "semicolon + however"
+    ],
+    [
+     "The survey asked three questions: how, why and how often.",
+     "colon + list"
+    ],
+    [
+     "The answer was clear: more funding was needed.",
+     "colon + explanation"
+    ],
+    [
+     "The findings — though limited — were consistent.",
+     "dash pair"
+    ],
+    [
+     "Bangkok, which has over ten million people, is Thailand's largest city.",
+     "non-defining clause"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Fees rose, many students left joins two full sentences with only a comma. That's a comma splice. The semicolon version fixes it.",
+    "The answer is the semicolon version."
+   ],
+   "th": [
+    "Fees rose, many students left เชื่อมสองประโยคสมบูรณ์ด้วยคอมมา = comma splice",
+    "คำตอบคือเวอร์ชัน semicolon"
+   ],
+   "head": "Which is correct?",
+   "q": "Which sentence is correctly punctuated?",
+   "o": [
+    "Fees rose, many students left.",
+    "Fees rose; many students left.",
+    "Fees rose: many students, left.",
+    "Fees, rose many students left."
+   ],
+   "a": 1,
+   "why": "semicolon เชื่อมสองประโยคสมบูรณ์ได้"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "No comma splices: use a full stop, a semicolon, or a linker. Colons after a complete sentence. Dashes sparingly. And commas around a relative clause mean all, not some.",
+    "Before you submit, search your essay for comma plus however. Most of them need a semicolon."
+   ],
+   "th": [
+    "ไม่มี comma splice ใช้จุด semicolon หรือคำเชื่อม colon หลังประโยคสมบูรณ์ dash ใช้น้อย ๆ และคอมมารอบ relative clause แปลว่าทั้งหมด ไม่ใช่บางส่วน",
+    "ก่อนส่ง ค้นหา คอมมา + however ในเรียงความ ส่วนใหญ่ต้องเป็น semicolon"
+   ],
+   "text": "❌ **comma splice**: Fees rose, students left. → **. / ; / , so** · **; however,** · **colon** หลังประโยคสมบูรณ์ → รายการ / คำอธิบาย · **dash** — เน้น / แทรก (ใช้น้อย) · **who passed** (บางคน) vs **, who passed,** (ทุกคน) · ค้นหา ', however' ก่อนส่ง"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What is a comma splice?",
+   "o": [
+    "a comma before 'and'",
+    "a list with commas",
+    "a missing full stop at the end",
+    "two full sentences joined only by a comma"
+   ],
+   "a": 3,
+   "why": "สองประโยคเชื่อมด้วยคอมมา"
+  },
+  {
+   "q": "Which fixes 'Prices rose, sales fell'?",
+   "o": [
+    "Prices rose; sales fell.",
+    "Prices rose, sales, fell.",
+    "Prices, rose sales fell.",
+    "Prices rose: sales, fell."
+   ],
+   "a": 0,
+   "why": "semicolon"
+  },
+  {
+   "q": "Correct punctuation before 'however' joining two sentences:",
+   "o": [
+    ", however",
+    "; however,",
+    ": however",
+    "— however"
+   ],
+   "a": 1,
+   "why": "; however,"
+  },
+  {
+   "q": "A colon can introduce:",
+   "o": [
+    "the subject",
+    "a question only",
+    "a list or explanation",
+    "a verb"
+   ],
+   "a": 2,
+   "why": "รายการ / คำอธิบาย"
+  },
+  {
+   "q": "'The students, who passed, got a prize' means:",
+   "o": [
+    "it's unclear",
+    "only some passed",
+    "nobody passed",
+    "all the students passed"
+   ],
+   "a": 3,
+   "why": "ทั้งหมด"
+  },
+  {
+   "q": "'The students who passed got a prize' means:",
+   "o": [
+    "only those who passed got it",
+    "all students passed",
+    "nobody got it",
+    "the prize was shared"
+   ],
+   "a": 0,
+   "why": "เฉพาะบางคน"
+  },
+  {
+   "q": "Which colon use is WRONG?",
+   "o": [
+    "There were three aims: to measure, compare and explain.",
+    "The aims are: to measure and compare.",
+    "The reason was simple: cost.",
+    "She had one goal: to pass."
+   ],
+   "a": 1,
+   "why": "ก่อน colon ไม่ใช่ประโยคสมบูรณ์"
+  },
+  {
+   "q": "Dashes in formal essays should be used:",
+   "o": [
+    "never at all",
+    "in every sentence",
+    "sparingly",
+    "instead of full stops"
+   ],
+   "a": 2,
+   "why": "ใช้น้อย"
+  },
+  {
+   "q": "'One factor mattered most — cost.' The dash adds:",
+   "o": [
+    "a mistake",
+    "a question",
+    "a list",
+    "emphasis"
+   ],
+   "a": 3,
+   "why": "การเน้น"
+  },
+  {
+   "q": "Which is NOT a way to fix a comma splice?",
+   "o": [
+    "add another comma",
+    "use a full stop",
+    "use a semicolon",
+    "add 'so' or 'but'"
+   ],
+   "a": 0,
+   "why": "เติมคอมมาไม่ช่วย"
+  },
+  {
+   "q": "'Bangkok, which has over ten million people, is…' The commas show the clause is:",
+   "o": [
+    "essential to identify Bangkok",
+    "extra information",
+    "a mistake",
+    "a list"
+   ],
+   "a": 1,
+   "why": "ข้อมูลเพิ่มเติม"
+  },
+  {
+   "q": "Quick self-check before submitting an essay:",
+   "o": [
+    "remove every semicolon",
+    "count all commas",
+    "search for ', however' and fix it",
+    "add more dashes"
+   ],
+   "a": 2,
+   "why": "หา , however"
+  }
+ ]
+}

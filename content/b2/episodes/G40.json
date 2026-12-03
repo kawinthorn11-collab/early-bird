@@ -1,0 +1,385 @@
+{
+ "id": "G40",
+ "week": 31,
+ "level": "C1",
+ "track": "grammar",
+ "title_th": "Ellipsis และ substitution: ตัดคำซ้ำด้วย so, not, do so, one",
+ "title_en": "Ellipsis and substitution: so, not, do so, one, and leaving words out",
+ "goal_th": "หลีกเลี่ยงการพูดซ้ำแบบเจ้าของภาษา: ใช้ so / not แทนอนุประโยค (I think so, I hope not, I'm afraid so) ใช้ do / do so / did too แทนกริยาวลี ใช้ one / ones แทนคำนาม ตัดคำหลังกริยาช่วย (I can't, but she can) และหลัง to (I'd love to) และรู้ว่าเมื่อไรควรใช้ neither / so + กริยาช่วย",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Are you coming to the party? Yes, I am coming to the party. Correct, and a little robotic. Native speakers say: I think so. Or: I'd love to.",
+    "Today: the small words that stand in for whole phrases, so you stop repeating yourself."
+   ],
+   "th": [
+    "Are you coming to the party? / Yes, I am coming to the party. ถูก แต่ฟังเหมือนหุ่นยนต์ เจ้าของภาษาพูดว่า I think so หรือ I'd love to",
+    "วันนี้ คำเล็ก ๆ ที่แทนทั้งวลี เพื่อเลิกพูดซ้ำ"
+   ],
+   "big": "I hope so.",
+   "sub": "Say less, mean the same"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "So replaces a positive clause, not replaces a negative one. Is it going to rain? I hope not. Will she pass? I think so.",
+    "With think and expect, the negative usually goes first: I don't think so."
+   ],
+   "th": [
+    "so แทนอนุประโยคบอกเล่า not แทนอนุประโยคปฏิเสธ Is it going to rain? I hope not / Will she pass? I think so",
+    "กับ think และ expect มักวางปฏิเสธไว้หน้า: I don't think so"
+   ],
+   "head": "So and not for a whole clause",
+   "rows": [
+    [
+     "positive",
+     "I think so · I hope so · I'm afraid so · I guess so"
+    ],
+    [
+     "negative",
+     "I hope not · I'm afraid not · I guess not"
+    ],
+    [
+     "think / expect",
+     "I don't think so (more natural than I think not)"
+    ],
+    [
+     "formal",
+     "If so, … · If not, …"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Do and did replace a verb phrase. She loves jazz, and so do I. He didn't finish, but I did.",
+    "Do so is more formal: the committee asked us to cut costs, and we did so."
+   ],
+   "th": [
+    "do และ did แทนกริยาวลี She loves jazz, and so do I / He didn't finish, but I did",
+    "do so เป็นทางการกว่า the committee asked us to cut costs, and we did so"
+   ],
+   "head": "Do, do so, so do I",
+   "rows": [
+    [
+     "agree +",
+     "I love it. — So do I. / Me too."
+    ],
+    [
+     "agree −",
+     "I don't eat meat. — Neither do I. / Me neither."
+    ],
+    [
+     "contrast",
+     "He didn't call, but she did."
+    ],
+    [
+     "formal",
+     "We were asked to leave, and we did so."
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "One replaces a countable noun you've just said. Ones for plurals. I like the blue one. The cheaper ones.",
+    "Don't use one for uncountables. Not a cold one water. Just: some cold water, or a cold one, for a drink you already named."
+   ],
+   "th": [
+    "one แทนนามนับได้ที่เพิ่งพูดถึง ones สำหรับพหูพจน์ I like the blue one / the cheaper ones",
+    "อย่าใช้ one กับนามนับไม่ได้ ไม่พูดว่า a cold one water แค่พูด some cold water"
+   ],
+   "head": "One and ones",
+   "a": {
+    "title": "Correct",
+    "items": [
+     "Which bag? — **The red one**.",
+     "These shoes are tight. I need **bigger ones**.",
+     "My laptop is old. I want **a new one**."
+    ]
+   },
+   "b": {
+    "title": "Wrong",
+    "items": [
+     "I need ~~a new one~~ advice. → **some new advice**",
+     "The red ~~one~~ bag → **the red one** (no noun after)",
+     "~~ones~~ after my / your alone → **mine / yours**"
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Ellipsis just leaves words out. After a helper verb: I can't swim, but she can. After to: Do you want to come? I'd love to."
+   ],
+   "th": [
+    "ellipsis คือการตัดคำออก หลังกริยาช่วย I can't swim, but she can / หลัง to: Do you want to come? I'd love to"
+   ],
+   "head": "Ellipsis: leave it out",
+   "rows": [
+    [
+     "after helper",
+     "I can't swim, but she can. · He has finished, and I have too."
+    ],
+    [
+     "after to",
+     "Do you want to join? — I'd love to. / I'm trying to."
+    ],
+    [
+     "in answers",
+     "Who broke it? — Tom did."
+    ],
+    [
+     "in writing",
+     "Some students chose A; others, B."
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five short exchanges. Hear how little each answer needs."
+   ],
+   "th": [
+    "บทสนทนาสั้น ๆ ห้าคู่ ฟังว่าคำตอบแต่ละอันใช้คำน้อยแค่ไหน"
+   ],
+   "head": "Listen and repeat",
+   "v": "will",
+   "items": [
+    [
+     "Is the library open on Sunday? — **I'm afraid not.**",
+     "เสียดายว่าไม่เปิด"
+    ],
+    [
+     "I loved that film. — **So did I.**",
+     "ฉันก็ชอบ"
+    ],
+    [
+     "Can you help me move on Saturday? — **I'd love to.**",
+     "ยินดีมาก"
+    ],
+    [
+     "Which charger is yours? — **The white one.**",
+     "อันสีขาว"
+    ],
+    [
+     "I haven't finished the essay. — **Neither have I.**",
+     "ฉันก็ยังไม่เสร็จ"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Four slips: so with a negative meaning, a doubled verb after neither, one with uncountables, and repeating the whole sentence."
+   ],
+   "th": [
+    "สี่จุดพลาด ใช้ so กับความหมายปฏิเสธ กริยาผิดหลัง neither ใช้ one กับนามนับไม่ได้ และพูดทั้งประโยคซ้ำ"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "Will it rain? — I hope so not.",
+     "I hope **not**.",
+     "ปฏิเสธใช้ not อย่างเดียว"
+    ],
+    [
+     "I don't like it. — Neither I don't.",
+     "**Neither do I.**",
+     "neither + กริยาช่วยบอกเล่า + ประธาน"
+    ],
+    [
+     "Can I have a hot one water?",
+     "Can I have **some hot water**?",
+     "นามนับไม่ได้ไม่ใช้ one"
+    ],
+    [
+     "Do you want to come? — Yes, I want to come to the party.",
+     "**I'd love to.**",
+     "ตัดส่วนที่ซ้ำ ฟังเป็นธรรมชาติกว่า"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Agreeing with a negative needs neither plus a helper. So do I is for positives. Neither I do has the wrong order.",
+    "The answer is neither do I."
+   ],
+   "th": [
+    "เห็นด้วยกับประโยคปฏิเสธใช้ neither + กริยาช่วย so do I ใช้กับบอกเล่า neither I do ลำดับผิด",
+    "คำตอบคือ neither do I"
+   ],
+   "head": "Best reply",
+   "q": "'I don't really enjoy group projects.' — '___ Too many free riders.'",
+   "o": [
+    "So do I.",
+    "Neither do I.",
+    "Neither I do.",
+    "I don't so."
+   ],
+   "a": 1,
+   "why": "เห็นด้วยกับประโยคปฏิเสธ → Neither + do + I"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "So and not for clauses, do for verbs, one for nouns, and just stop after can or to.",
+    "Less repetition sounds more fluent, and more C1."
+   ],
+   "th": [
+    "so และ not แทนอนุประโยค do แทนกริยา one แทนคำนาม และหยุดหลัง can หรือ to ได้เลย",
+    "ซ้ำน้อยลง ฟังคล่องขึ้น และเป็น C1 มากขึ้น"
+   ],
+   "text": "**I think so / I hope not / I'm afraid so** · **So do I / Neither do I** · formal: **do so** · **the red one / bigger ones** (นามนับได้เท่านั้น) · ตัดหลังกริยาช่วย: **I can't, but she can** · ตัดหลัง to: **I'd love to**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'Is the shop open today?' — 'I'm afraid ___.'",
+   "o": [
+    "no",
+    "none",
+    "don't",
+    "not"
+   ],
+   "a": 3,
+   "why": "I'm afraid not = เสียดายว่าไม่"
+  },
+  {
+   "q": "'Will we finish on time?' — 'I hope ___.'",
+   "o": [
+    "so",
+    "it",
+    "yes",
+    "that"
+   ],
+   "a": 0,
+   "why": "I hope so = หวังว่าจะเป็นอย่างนั้น"
+  },
+  {
+   "q": "'I love spicy food.' — '___.'",
+   "o": [
+    "Neither do I",
+    "So do I",
+    "So I do",
+    "I do so"
+   ],
+   "a": 1,
+   "why": "เห็นด้วยกับบอกเล่า → So do I"
+  },
+  {
+   "q": "'I haven't seen that film.' — '___.'",
+   "o": [
+    "So have I",
+    "Neither I have",
+    "Neither have I",
+    "I haven't so"
+   ],
+   "a": 2,
+   "why": "ปฏิเสธ + present perfect → Neither have I"
+  },
+  {
+   "q": "These batteries are dead. Do you have any new ___?",
+   "o": [
+    "one",
+    "them ones",
+    "it",
+    "ones"
+   ],
+   "a": 3,
+   "why": "พหูพจน์ → ones"
+  },
+  {
+   "q": "Which sentence is wrong?",
+   "o": [
+    "Can I have a cold one water?",
+    "I'd like the blue one.",
+    "The cheaper ones are over there.",
+    "My phone broke, so I bought a new one."
+   ],
+   "a": 0,
+   "why": "water นับไม่ได้ → some cold water"
+  },
+  {
+   "q": "'Do you want to come with us?' — 'I'd love ___.'",
+   "o": [
+    "it",
+    "to",
+    "so",
+    "one"
+   ],
+   "a": 1,
+   "why": "ตัดกริยาหลัง to: I'd love to"
+  },
+  {
+   "q": "'I can't drive, but my sister ___.'",
+   "o": [
+    "can drive it",
+    "does",
+    "can",
+    "is"
+   ],
+   "a": 2,
+   "why": "ตัดคำหลังกริยาช่วย: but my sister can"
+  },
+  {
+   "q": "Choose the most natural reply: 'Is it going to rain?'",
+   "o": [
+    "I think not.",
+    "I don't think.",
+    "I think no.",
+    "I don't think so."
+   ],
+   "a": 3,
+   "why": "กับ think ใช้ I don't think so เป็นธรรมชาติที่สุด"
+  },
+  {
+   "q": "'The council asked residents to recycle more, and most ___.'",
+   "o": [
+    "did so",
+    "made so",
+    "did it so",
+    "so did"
+   ],
+   "a": 0,
+   "why": "do so = ทำเช่นนั้น (ทางการ)"
+  },
+  {
+   "q": "'Who finished the report?' — 'Mai ___.'",
+   "o": [
+    "finished",
+    "did",
+    "was",
+    "has done it"
+   ],
+   "a": 1,
+   "why": "ตอบสั้นด้วยกริยาช่วย: Mai did"
+  },
+  {
+   "q": "'Are you coming tomorrow?' — 'If ___, bring your laptop.' (said by a third person)",
+   "o": [
+    "it",
+    "yes",
+    "so",
+    "do"
+   ],
+   "a": 2,
+   "why": "If so = ถ้าใช่ / ถ้าเป็นอย่างนั้น"
+  }
+ ],
+ "notes": [
+  {
+   "h": "คำแทน",
+   "items": [
+    "I think so / I hope not / I'm afraid so",
+    "So do I / Neither do I",
+    "do so (ทางการ)",
+    "the red one / bigger ones",
+    "I can't, but she can / I'd love to",
+    "If so, … / If not, …"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,397 @@
+{
+ "id": "T18",
+ "week": 31,
+ "level": "C1",
+ "track": "talk",
+ "title_th": "สัมภาษณ์มหาวิทยาลัยและทุน: ตอบด้วยเรื่องจริงของตัวเองอย่างมีโครงสร้าง",
+ "title_en": "University and scholarship interviews: structured answers from your real story",
+ "goal_th": "ตอบคำถามสัมภาษณ์ทุนและมหาวิทยาลัยที่พบบ่อย (Tell me about yourself / Why this programme? / A challenge you overcame / Your weaknesses / Where do you see yourself?) ด้วยโครงสร้าง STAR และ Past-Present-Future ใช้ประสบการณ์จริงของตัวเองเท่านั้น ไม่แต่งเรื่อง ซื้อเวลาคิดอย่างสุภาพ ตอบจุดอ่อนอย่างซื่อตรงพร้อมสิ่งที่กำลังแก้ และถามคำถามกลับกรรมการอย่างมีคุณภาพ",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Tell me about yourself. Five words, and most people panic, or recite their CV. The panel has heard that a hundred times. What they haven't heard is your real story, told well.",
+    "Today: structures for the questions every scholarship panel asks. The content comes from you, and only you."
+   ],
+   "th": [
+    "Tell me about yourself ห้าคำ คนส่วนใหญ่ตื่นเต้น หรือท่องประวัติ กรรมการได้ยินแบบนั้นมาร้อยครั้ง สิ่งที่ยังไม่เคยได้ยินคือเรื่องจริงของคุณ ที่เล่าได้ดี",
+    "วันนี้ โครงสร้างสำหรับคำถามที่กรรมการทุนถามทุกครั้ง เนื้อหามาจากคุณ และคุณคนเดียว"
+   ],
+   "big": "Your story, structured",
+   "sub": "Interviews that sound like you"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "For tell me about yourself, use past, present, future. Where you come from, what you're doing now, and where you want to go.",
+    "Keep it under a minute, and end on why you're in this room."
+   ],
+   "th": [
+    "สำหรับ tell me about yourself ใช้ อดีต ปัจจุบัน อนาคต มาจากไหน ตอนนี้ทำอะไร และอยากไปไหน",
+    "ไม่เกินหนึ่งนาที และจบด้วยเหตุผลที่มาอยู่ในห้องนี้"
+   ],
+   "head": "Tell me about yourself: past → present → future",
+   "rows": [
+    [
+     "past",
+     "I grew up in [your real place], where I first got interested in [real interest]."
+    ],
+    [
+     "present",
+     "Right now I'm [real current activity], and I've been [real effort, e.g. studying English every day]."
+    ],
+    [
+     "future",
+     "I'd like to [real goal], which is why this scholarship matters to me."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "For a challenge or achievement, use STAR. Situation, task, action, result. Most of your time goes on action: what you did.",
+    "Use I, not we. The panel is choosing you, not your team."
+   ],
+   "th": [
+    "สำหรับความท้าทายหรือความสำเร็จ ใช้ STAR สถานการณ์ หน้าที่ การกระทำ ผลลัพธ์ ใช้เวลาส่วนใหญ่กับการกระทำ ว่าเราทำอะไร",
+    "ใช้ I ไม่ใช่ we กรรมการกำลังเลือกคุณ ไม่ใช่ทีม"
+   ],
+   "head": "STAR for 'a challenge you faced'",
+   "rows": [
+    [
+     "Situation",
+     "Set the scene in one sentence."
+    ],
+    [
+     "Task",
+     "What did you need to do?"
+    ],
+    [
+     "Action",
+     "What did YOU do, step by step? (most time here)"
+    ],
+    [
+     "Result",
+     "What changed? What did you learn?"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "The weakness question is a test of honesty. A fake weakness like I work too hard sounds rehearsed.",
+    "Give a real weakness, then show what you're doing about it."
+   ],
+   "th": [
+    "คำถามจุดอ่อนคือการทดสอบความซื่อตรง จุดอ่อนปลอมอย่าง I work too hard ฟังเหมือนท่องมา",
+    "บอกจุดอ่อนจริง แล้วแสดงว่ากำลังแก้อย่างไร"
+   ],
+   "head": "Weakness: fake vs real",
+   "a": {
+    "title": "Sounds rehearsed",
+    "items": [
+     "I'm a perfectionist.",
+     "I work too hard.",
+     "I don't really have any weaknesses."
+    ]
+   },
+   "b": {
+    "title": "Sounds honest",
+    "items": [
+     "**My speaking used to be slow when I was nervous.**",
+     "**So I've been** practising out loud every day **and** recording myself.",
+     "**It's improving, but I'm still working on it.**"
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "You can buy time politely. That's a great question. Let me think for a second. Do you mean in my studies or in general?",
+    "A three-second pause looks thoughtful. A rushed answer looks nervous."
+   ],
+   "th": [
+    "ซื้อเวลาอย่างสุภาพได้ That's a great question / Let me think for a second / Do you mean in my studies or in general?",
+    "หยุดสามวินาทีดูรอบคอบ ตอบรีบดูตื่นเต้น"
+   ],
+   "head": "Buying time and closing",
+   "rows": [
+    [
+     "think",
+     "That's an interesting question. Let me think for a moment."
+    ],
+    [
+     "clarify",
+     "Just to check, do you mean…?"
+    ],
+    [
+     "your question",
+     "What do successful scholars usually do in their first year?"
+    ],
+    [
+     "thanks",
+     "Thank you for your time. I really appreciate the opportunity."
+    ]
+   ]
+  },
+  {
+   "k": "dialogue",
+   "say": [
+    "Listen to a practice interview. The candidate's answers are only a model of the structure, not a story to copy. Your answers must be your own."
+   ],
+   "th": [
+    "ฟังการสัมภาษณ์ฝึก คำตอบของผู้สมัครเป็นแค่ตัวอย่างโครงสร้าง ไม่ใช่เรื่องที่จะลอก คำตอบของคุณต้องเป็นเรื่องของคุณเอง"
+   ],
+   "head": "A practice interview (model only)",
+   "cast": [
+    {
+     "name": "Panel",
+     "v": "george"
+    },
+    {
+     "name": "Candidate",
+     "v": "liam"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "So, why have you applied for this programme?",
+     "ทำไมถึงสมัครโครงการนี้"
+    ],
+    [
+     1,
+     "That's a good question. Two reasons, really. First, I want to study abroad for a semester, and this scholarship makes that possible.",
+     "เป็นคำถามที่ดีครับ มีสองเหตุผล ข้อแรก ผมอยากไปเรียนต่างประเทศหนึ่งเทอม และทุนนี้ทำให้เป็นไปได้"
+    ],
+    [
+     1,
+     "Second, I've been building my English for over a year, and I'd like to test it in a real academic setting.",
+     "ข้อสอง ผมฝึกภาษาอังกฤษมากว่าหนึ่งปีแล้ว และอยากลองใช้ในบรรยากาศวิชาการจริง"
+    ],
+    [
+     0,
+     "Tell me about a time things didn't go to plan.",
+     "เล่าถึงครั้งที่สิ่งต่าง ๆ ไม่เป็นไปตามแผน"
+    ],
+    [
+     1,
+     "Let me think for a second. Last term, my group presentation fell apart two days before the deadline. I reorganised the slides, gave everyone one part, and we finished on time. I learned to check progress earlier.",
+     "ขอคิดสักครู่ครับ เทอมที่แล้วงานพรีเซนต์กลุ่มพังก่อนส่งสองวัน ผมจัดสไลด์ใหม่ แบ่งให้ทุกคนคนละส่วน และเราเสร็จทัน ผมเรียนรู้ว่าต้องเช็กความคืบหน้าเร็วกว่านี้"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Four ways to lose a panel: reciting a memorised script, using we for everything, a fake weakness, and inventing a story."
+   ],
+   "th": [
+    "สี่วิธีที่ทำให้กรรมการไม่ประทับใจ ท่องสคริปต์ ใช้ we ทุกเรื่อง จุดอ่อนปลอม และแต่งเรื่อง"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "(Recites a memorised paragraph)",
+     "Memorise the **structure**, not the words",
+     "จำโครง แล้วพูดเป็นธรรมชาติ"
+    ],
+    [
+     "We did the research. We presented. We won.",
+     "**I** organised… **I** contacted… **I** presented…",
+     "บอกบทบาทของตัวเอง"
+    ],
+    [
+     "My weakness is that I care too much.",
+     "A **real** weakness + **what you're doing about it**",
+     "ซื่อตรงน่าเชื่อกว่า"
+    ],
+    [
+     "(Invents a volunteering trip that never happened)",
+     "Use **only true experiences**, even small ones",
+     "กรรมการถามต่อเจาะลึก เรื่องแต่งจะพังทันที"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "A strong answer uses I, gives real actions, and ends with a result and a lesson. We did everything is vague, and I don't have problems is not credible.",
+    "The best is the STAR answer: I reorganised the slides, gave each member one part, and we finished on time."
+   ],
+   "th": [
+    "คำตอบที่ดีใช้ I บอกการกระทำจริง และจบด้วยผลลัพธ์และบทเรียน we did everything คลุมเครือ I don't have problems ไม่น่าเชื่อ",
+    "ที่ดีที่สุดคือคำตอบแบบ STAR"
+   ],
+   "head": "Which answer is strongest?",
+   "q": "Panel: 'Tell me about a challenge you overcame.' Which answer is strongest?",
+   "o": [
+    "We had problems, but we did everything and it was fine.",
+    "I don't really have problems. Everything goes well for me.",
+    "Two days before the deadline our slides were a mess, so I reorganised them and gave each member one part. We finished on time, and I learned to check progress earlier.",
+    "Challenges are part of life, and life is a journey."
+   ],
+   "a": 2,
+   "why": "STAR ครบ (สถานการณ์ → การกระทำของฉัน → ผลลัพธ์ → บทเรียน) · ข้ออื่นคลุมเครือ ไม่น่าเชื่อ หรือไม่ได้ตอบคำถาม"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Past, present, future for yourself. STAR for stories. A real weakness with a plan. And a good question for them at the end.",
+    "Most of all, only real experiences. A small true story beats a big invented one, every time."
+   ],
+   "th": [
+    "อดีต ปัจจุบัน อนาคต สำหรับแนะนำตัว STAR สำหรับเรื่องเล่า จุดอ่อนจริงพร้อมแผน และคำถามดี ๆ ให้กรรมการตอนจบ",
+    "ที่สำคัญที่สุด ใช้แต่ประสบการณ์จริง เรื่องเล็กที่จริงชนะเรื่องใหญ่ที่แต่งเสมอ"
+   ],
+   "text": "แนะนำตัว: **อดีต → ปัจจุบัน → อนาคต** (ไม่เกิน 1 นาที) · เรื่องเล่า: **STAR** (ใช้ **I**) · จุดอ่อน: **จริง + กำลังแก้อย่างไร** · ซื้อเวลา: **Let me think for a moment** · ถามกลับ 1 ข้อ · **ใช้แต่ประสบการณ์จริงของตัวเองเท่านั้น**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What does STAR stand for?",
+   "o": [
+    "Speak clearly, Think first, Answer fully, Repeat",
+    "Start strong, Talk slowly, Ask questions, Reply",
+    "Story, Theme, Argument, Reason for applying",
+    "Situation, Task, Action, Result"
+   ],
+   "a": 3,
+   "why": "STAR = Situation, Task, Action, Result"
+  },
+  {
+   "q": "In a STAR answer, where should most of your time go?",
+   "o": [
+    "Action",
+    "Situation, describing the background in detail",
+    "Task, explaining exactly what was expected",
+    "Result, listing every outcome and number"
+   ],
+   "a": 0,
+   "why": "Action: สิ่งที่ฉันทำ คือส่วนที่กรรมการอยากฟังมากที่สุด"
+  },
+  {
+   "q": "Which is the best way to buy time?",
+   "o": [
+    "Stay silent for thirty seconds and look down",
+    "That's an interesting question. Let me think for a moment.",
+    "Say 'I don't know' and wait for the next one",
+    "Ask them to skip to the next question, please"
+   ],
+   "a": 1,
+   "why": "ซื้อเวลาอย่างสุภาพแล้วตอบ"
+  },
+  {
+   "q": "Why use 'I' rather than 'we' in a story?",
+   "o": [
+    "It sounds more modest and polite to the panel",
+    "It's shorter, so the answer fits the time limit",
+    "The panel is assessing you, not your team",
+    "Because 'we' is not grammatical in interviews"
+   ],
+   "a": 2,
+   "why": "กรรมการต้องการรู้บทบาทของคุณ"
+  },
+  {
+   "q": "Which weakness answer is best?",
+   "o": [
+    "I'm a perfectionist.",
+    "I have no weaknesses.",
+    "I work too hard.",
+    "I used to freeze when speaking English, so I've been practising aloud daily. It's improving."
+   ],
+   "a": 3,
+   "why": "จุดอ่อนจริง + สิ่งที่ทำเพื่อแก้ + ความคืบหน้า"
+  },
+  {
+   "q": "What's the best structure for 'Tell me about yourself'?",
+   "o": [
+    "Past → present → future, under a minute",
+    "Your full CV, year by year, from primary school",
+    "Your family members' jobs and where they work",
+    "Only your hobbies and what you do at weekends"
+   ],
+   "a": 0,
+   "why": "อดีต → ปัจจุบัน → อนาคต และจบที่เหตุผลที่สมัคร"
+  },
+  {
+   "q": "Why should you never invent a story for an interview?",
+   "o": [
+    "Invented stories are usually too long to tell",
+    "Panels ask follow-up questions and invented details fall apart",
+    "Panels prefer short answers with no stories",
+    "Panels only want numbers and exam scores"
+   ],
+   "a": 1,
+   "why": "กรรมการถามเจาะลึก เรื่องแต่งจะพัง และขาดความซื่อตรง"
+  },
+  {
+   "q": "Which is a good question to ask the panel at the end?",
+   "o": [
+    "How much money will I receive each month?",
+    "Did I pass, or do I need to wait for an email?",
+    "What do successful scholars usually do in their first year?",
+    "Is it OK if I leave a bit early today?"
+   ],
+   "a": 2,
+   "why": "คำถามที่แสดงความสนใจและวางแผนระยะยาว"
+  },
+  {
+   "q": "'Just to check, do you mean in my studies or in general?' This is:",
+   "o": [
+    "rude, because you should answer straight away",
+    "avoiding the question by changing the topic",
+    "ending the interview early on purpose",
+    "clarifying the question"
+   ],
+   "a": 3,
+   "why": "ขอความชัดเจนอย่างสุภาพ"
+  },
+  {
+   "q": "Should you memorise your answers word for word?",
+   "o": [
+    "No, memorise the structure and key points",
+    "Yes, memorise every word of every answer",
+    "Only memorise the answer about weaknesses",
+    "Only memorise answers in Thai, then translate"
+   ],
+   "a": 0,
+   "why": "จำโครงและประเด็น พูดเป็นธรรมชาติ"
+  },
+  {
+   "q": "A strong 'Result' in STAR includes:",
+   "o": [
+    "the names of everyone in your team",
+    "what changed and what you learned",
+    "the exact date and time it happened",
+    "an apology for what went wrong"
+   ],
+   "a": 1,
+   "why": "ผลลัพธ์ + บทเรียน"
+  },
+  {
+   "q": "Which ending is best?",
+   "o": [
+    "OK, bye then, see you around sometime.",
+    "So, did I get it? When will I know?",
+    "Thank you for your time. I really appreciate the opportunity.",
+    "That's all, I guess. Can I go now?"
+   ],
+   "a": 2,
+   "why": "ขอบคุณอย่างสุภาพและมั่นใจ"
+  }
+ ],
+ "notes": [
+  {
+   "h": "โครงคำตอบสัมภาษณ์",
+   "items": [
+    "Tell me about yourself: past → present → future",
+    "Challenge: STAR (ใช้ I)",
+    "Weakness: real + what I'm doing about it",
+    "Buy time: Let me think for a moment.",
+    "Clarify: Just to check, do you mean…?",
+    "ใช้แต่เรื่องจริงของตัวเอง"
+   ]
+  }
+ ]
+}

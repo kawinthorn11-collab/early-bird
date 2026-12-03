@@ -1,0 +1,312 @@
+{
+ "id": "T24",
+ "week": 40,
+ "level": "C1",
+ "track": "talk",
+ "title_th": "นำเสนอข้อมูลด้วยเสียง: อธิบายกราฟให้คนฟังตามทันโดยไม่ต้องอ่านสไลด์",
+ "title_en": "Presenting data aloud: talking through a chart",
+ "goal_th": "นำเสนอกราฟหรือตัวเลขด้วยการพูด: แนะนำกราฟ (This chart shows…, Along the bottom we have…) ชี้จุดสำคัญทีละจุด (As you can see…, What's striking here is…) ปัดตัวเลขให้จำง่าย (just over a third, roughly double) ตีความว่าข้อมูลหมายถึงอะไร (What this tells us is…) และตอบคำถามเรื่องข้อมูล ไม่อ่านตัวเลขทุกตัวจากสไลด์",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Thirty-seven point four percent, forty-one point two, twenty-nine point eight. The audience stopped listening at the second number. A good presenter says: almost two in five, up a little, then down sharply.",
+    "Today: talking about data so people remember it."
+   ],
+   "th": [
+    "สามสิบเจ็ดจุดสี่เปอร์เซ็นต์ สี่สิบเอ็ดจุดสอง ยี่สิบเก้าจุดแปด ผู้ฟังหยุดฟังตั้งแต่ตัวเลขที่สอง ผู้นำเสนอที่ดีพูดว่า เกือบสองในห้า เพิ่มนิดหน่อย แล้วลดลงแรง",
+    "วันนี้ พูดเรื่องข้อมูลให้คนจำได้"
+   ],
+   "big": "Almost two in five",
+   "sub": "Data people remember"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Introduce the chart before the numbers. What it shows, the axes, the time period, and the units. Ten seconds that save a lot of confusion."
+   ],
+   "th": [
+    "แนะนำกราฟก่อนตัวเลข แสดงอะไร แกน ช่วงเวลา และหน่วย สิบวินาทีที่ช่วยลดความสับสนได้มาก"
+   ],
+   "head": "Introduce the chart",
+   "rows": [
+    [
+     "what",
+     "This chart shows how students travel to campus."
+    ],
+    [
+     "axes",
+     "Along the bottom we have the years; up the side, the percentage."
+    ],
+    [
+     "lines / bars",
+     "The blue line is bus use; the orange line is cars."
+    ],
+    [
+     "period",
+     "It covers the last five years."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Point to one thing at a time, and say why it matters. As you can see. What's striking here is. If we look at. This is important because."
+   ],
+   "th": [
+    "ชี้ทีละอย่าง และบอกว่าทำไมสำคัญ As you can see / What's striking here is / If we look at / This is important because"
+   ],
+   "head": "Guide their eyes",
+   "rows": [
+    [
+     "point",
+     "As you can see, bus use has risen steadily."
+    ],
+    [
+     "highlight",
+     "What's striking here is the drop in 2025."
+    ],
+    [
+     "focus",
+     "If we look at the last two years…"
+    ],
+    [
+     "meaning",
+     "What this tells us is that…"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Round your numbers. Say just over a third, not thirty-four point two percent. Say roughly doubled, not went from four thousand one hundred to eight thousand three hundred."
+   ],
+   "th": [
+    "ปัดตัวเลข พูด just over a third ไม่ใช่ 34.2% / พูด roughly doubled ไม่ใช่จาก 4,100 เป็น 8,300"
+   ],
+   "head": "Round for the ear",
+   "rows": [
+    [
+     "34.2%",
+     "just over a third"
+    ],
+    [
+     "48.7%",
+     "almost half"
+    ],
+    [
+     "4,100 → 8,300",
+     "roughly doubled"
+    ],
+    [
+     "19.6%",
+     "about one in five"
+    ],
+    [
+     "keep exact",
+     "only the one number that really matters"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "A 30-second chart talk. Notice it introduces, points, rounds and interprets."
+   ],
+   "th": [
+    "การพูดกราฟสามสิบวินาที สังเกตว่าแนะนำ ชี้ ปัด และตีความ"
+   ],
+   "head": "Model chart talk (made-up data)",
+   "v": "brian",
+   "items": [
+    [
+     "**This chart shows** how first-year students get to campus, over five years.",
+     "แนะนำ"
+    ],
+    [
+     "**As you can see**, bus use has **roughly doubled**.",
+     "ชี้ + ปัด"
+    ],
+    [
+     "**What's striking here is** the drop in car use, to **about one in five** students.",
+     "เน้น + ปัด"
+    ],
+    [
+     "**What this tells us is that** the new bus routes are working.",
+     "ตีความ"
+    ],
+    [
+     "**So the key takeaway is**: keep investing in the routes.",
+     "ข้อสรุป"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The audience needs a memorable, rounded figure. Thirty-three point eight percent is hard to keep, so just over a third works best. The others are wrong or vague.",
+    "The answer is: just over a third of students cycle."
+   ],
+   "th": [
+    "ผู้ฟังต้องการตัวเลขที่ปัดแล้วจำง่าย 33.8% จำยาก just over a third ดีที่สุด",
+    "คำตอบคือ just over a third of students cycle"
+   ],
+   "head": "Best spoken version",
+   "q": "Your slide says 33.8% of students cycle. What's the best thing to SAY?",
+   "o": [
+    "Thirty-three point eight percent of students cycle.",
+    "Just over a third of students cycle.",
+    "Most students cycle.",
+    "Some number of students cycle, I think."
+   ],
+   "a": 1,
+   "why": "ปัดเป็น just over a third (33.8% > 33.3%)"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Introduce the chart, guide their eyes one point at a time, round the numbers, and always say what it means.",
+    "Your slide holds the details. Your voice tells the story."
+   ],
+   "th": [
+    "แนะนำกราฟ พาสายตาทีละจุด ปัดตัวเลข และบอกเสมอว่าหมายถึงอะไร",
+    "สไลด์เก็บรายละเอียด เสียงของเราเล่าเรื่อง"
+   ],
+   "text": "แนะนำ: **This chart shows… · Along the bottom… · The blue line is…** · ชี้: **As you can see… · What's striking here is…** · ปัด: **just over a third · almost half · roughly doubled · about one in five** · ตีความ: **What this tells us is… · The key takeaway is…**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What should you do before talking about the numbers?",
+   "o": [
+    "read every number on the slide aloud",
+    "apologise for how busy the chart is",
+    "skip straight to your conclusion",
+    "introduce what the chart shows and its axes"
+   ],
+   "a": 3,
+   "why": "แนะนำกราฟก่อน"
+  },
+  {
+   "q": "Best spoken version of 49.2%:",
+   "o": [
+    "almost half",
+    "forty-nine point two percent",
+    "most",
+    "a little"
+   ],
+   "a": 0,
+   "why": "ปัด = almost half"
+  },
+  {
+   "q": "'What's striking here is…' is used to:",
+   "o": [
+    "end the whole talk quickly",
+    "highlight an important point",
+    "apologise for an error in the data",
+    "introduce yourself to the audience"
+   ],
+   "a": 1,
+   "why": "เน้นจุดสำคัญ"
+  },
+  {
+   "q": "Numbers went from 2,050 to 6,100. Say:",
+   "o": [
+    "fell slightly",
+    "doubled",
+    "roughly tripled",
+    "stayed the same"
+   ],
+   "a": 2,
+   "why": "≈ 3 เท่า"
+  },
+  {
+   "q": "'What this tells us is…' introduces:",
+   "o": [
+    "a brand new chart or slide",
+    "a joke to relax the audience",
+    "a question for the audience",
+    "an interpretation"
+   ],
+   "a": 3,
+   "why": "ตีความข้อมูล"
+  },
+  {
+   "q": "Why round numbers when speaking?",
+   "o": [
+    "Listeners remember rounded numbers better",
+    "Exact numbers are always wrong anyway",
+    "It's shorter to type on the slides",
+    "It hides the real data from people"
+   ],
+   "a": 0,
+   "why": "จำง่ายกว่า"
+  },
+  {
+   "q": "'Along the bottom we have the years' describes:",
+   "o": [
+    "the title at the top of the chart",
+    "the horizontal axis",
+    "the colour of the bars",
+    "the conclusion of the talk"
+   ],
+   "a": 1,
+   "why": "แกนนอน"
+  },
+  {
+   "q": "21% is best said as:",
+   "o": [
+    "most",
+    "about half",
+    "about one in five",
+    "just under a third"
+   ],
+   "a": 2,
+   "why": "≈ 1 ใน 5"
+  },
+  {
+   "q": "Which is the best closing for a data talk?",
+   "o": [
+    "Okay, next slide.",
+    "That's the chart, I guess.",
+    "Any numbers I missed?",
+    "So the key takeaway is: …"
+   ],
+   "a": 3,
+   "why": "สรุปข้อความหลัก"
+  },
+  {
+   "q": "What's the main problem with reading every number on the slide?",
+   "o": [
+    "The audience gets lost and stops listening",
+    "It's grammatically wrong to read numbers",
+    "It makes the presentation too short",
+    "The slide disappears if you read it"
+   ],
+   "a": 0,
+   "why": "ผู้ฟังหลุด"
+  },
+  {
+   "q": "'As you can see, bus use has risen steadily' is used to:",
+   "o": [
+    "introduce the speaker before the talk",
+    "guide the audience's eyes to a trend",
+    "ask the audience a difficult question",
+    "end the talk and say goodbye"
+   ],
+   "a": 1,
+   "why": "พาสายตา"
+  },
+  {
+   "q": "Which number should you keep exact?",
+   "o": [
+    "every single number on the slide",
+    "none at all, round everything",
+    "only the one that really matters",
+    "only the very smallest one"
+   ],
+   "a": 2,
+   "why": "เก็บตัวเลขสำคัญตัวเดียว"
+  }
+ ]
+}

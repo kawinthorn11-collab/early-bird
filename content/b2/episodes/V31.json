@@ -1,0 +1,308 @@
+{
+ "id": "V31",
+ "week": 48,
+ "level": "C1",
+ "track": "vocab",
+ "title_th": "คำศัพท์หัวข้อ: จริยธรรมเทคโนโลยีและ AI",
+ "title_en": "Topic words: technology ethics and AI",
+ "goal_th": "ใช้คำศัพท์จริยธรรมเทคโนโลยีและ AI สำหรับ IELTS และการอภิปราย: AI (artificial intelligence, algorithm, automation, machine learning, generative AI) ความเสี่ยง (privacy, surveillance, data breach, algorithmic bias, misinformation, job displacement) และการกำกับดูแล (regulation, accountability, transparency, consent, ethical guidelines) พร้อมคำคู่สำหรับสองด้านของการโต้แย้ง",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "An app decides who gets a loan. A camera recognises your face in a crowd. A chatbot writes your essay. Who's responsible when it goes wrong? That's the question behind most technology essays now.",
+    "Today: the vocabulary of AI and technology ethics."
+   ],
+   "th": [
+    "แอปตัดสินว่าใครได้เงินกู้ กล้องจำหน้าคุณในฝูงชน แชตบอตเขียนเรียงความให้ ใครรับผิดชอบเมื่อมีอะไรผิดพลาด นั่นคือคำถามเบื้องหลังเรียงความเรื่องเทคโนโลยีส่วนใหญ่ตอนนี้",
+    "วันนี้ คำศัพท์ AI และจริยธรรมเทคโนโลยี"
+   ],
+   "big": "Who's accountable?",
+   "sub": "AI and technology ethics"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "The technology. Artificial intelligence. Algorithms: sets of rules a computer follows. Automation: machines doing tasks people did. Machine learning. Generative AI that creates text or images."
+   ],
+   "th": [
+    "เทคโนโลยี artificial intelligence / algorithm = ชุดกฎที่คอมพิวเตอร์ทำตาม / automation = เครื่องทำงานแทนคน / machine learning / generative AI ที่สร้างข้อความหรือภาพ"
+   ],
+   "head": "The technology",
+   "rows": [
+    [
+     "AI",
+     "artificial intelligence · generative AI · chatbots"
+    ],
+    [
+     "how",
+     "algorithms · machine learning · training data"
+    ],
+    [
+     "effect",
+     "automation · efficiency · productivity"
+    ],
+    [
+     "devices",
+     "facial recognition · smart devices · sensors"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "The risks. Privacy and surveillance. A data breach is when personal data is stolen. Algorithmic bias is unfair results from biased data. Job displacement is people losing jobs to machines."
+   ],
+   "th": [
+    "ความเสี่ยง privacy และ surveillance / data breach = ข้อมูลส่วนตัวถูกขโมย / algorithmic bias = ผลไม่ยุติธรรมจากข้อมูลลำเอียง / job displacement = คนตกงานเพราะเครื่องจักร"
+   ],
+   "head": "The risks",
+   "rows": [
+    [
+     "data",
+     "privacy · data breach · surveillance"
+    ],
+    [
+     "fairness",
+     "algorithmic bias · discrimination"
+    ],
+    [
+     "truth",
+     "misinformation · deepfakes"
+    ],
+    [
+     "work",
+     "job displacement · deskilling"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Governance. Regulation. Accountability: someone must answer for harm. Transparency: being open about how a system works. Consent: permission to use data. Ethical guidelines."
+   ],
+   "th": [
+    "การกำกับดูแล regulation / accountability = ต้องมีผู้รับผิดชอบ / transparency = เปิดเผยว่าระบบทำงานอย่างไร / consent = การยินยอมให้ใช้ข้อมูล / ethical guidelines"
+   ],
+   "head": "Governance",
+   "rows": [
+    [
+     "rules",
+     "regulation · ethical guidelines · standards"
+    ],
+    [
+     "responsibility",
+     "accountability · liability"
+    ],
+    [
+     "openness",
+     "transparency · explainability"
+    ],
+    [
+     "permission",
+     "informed consent · opt in / opt out"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five essay-ready sentences. Listen for the collocations."
+   ],
+   "th": [
+    "ห้าประโยคพร้อมใช้ในเรียงความ ฟังคำคู่"
+   ],
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "**Automation** may lead to **job displacement** in manufacturing.",
+     "ตกงานจากระบบอัตโนมัติ"
+    ],
+    [
+     "**Algorithmic bias** can reinforce existing inequalities.",
+     "อคติของอัลกอริทึม"
+    ],
+    [
+     "Companies must obtain **informed consent** before collecting data.",
+     "การยินยอม"
+    ],
+    [
+     "Stronger **regulation** could improve **accountability** in AI systems.",
+     "การกำกับ / ความรับผิดชอบ"
+    ],
+    [
+     "**Generative AI** has made it easier to create convincing **deepfakes**.",
+     "AI สร้างเนื้อหา / ภาพปลอม"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "When a hiring algorithm rejects more women because of biased training data, that's algorithmic bias. Privacy and data breach are about data security, and automation is about machines doing work.",
+    "The answer is algorithmic bias."
+   ],
+   "th": [
+    "เมื่ออัลกอริทึมรับคนเข้าทำงานปฏิเสธผู้หญิงมากกว่าเพราะข้อมูลฝึกลำเอียง นั่นคือ algorithmic bias",
+    "คำตอบคือ algorithmic bias"
+   ],
+   "head": "IELTS vocabulary",
+   "q": "A hiring algorithm rejects more female applicants because it was trained on biased past data. This is:",
+   "o": [
+    "a data breach",
+    "algorithmic bias",
+    "automation",
+    "informed consent"
+   ],
+   "a": 1,
+   "why": "algorithmic bias"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Technology: algorithms, automation, generative AI. Risks: privacy, surveillance, algorithmic bias, job displacement, misinformation. Governance: regulation, accountability, transparency, consent.",
+    "Prepare one benefit, one risk and one solution, and most AI questions are covered."
+   ],
+   "th": [
+    "เทคโนโลยี: algorithms, automation, generative AI ความเสี่ยง: privacy, surveillance, algorithmic bias, job displacement, misinformation การกำกับ: regulation, accountability, transparency, consent",
+    "เตรียมประโยชน์หนึ่ง ความเสี่ยงหนึ่ง และทางแก้หนึ่ง คำถามเรื่อง AI ส่วนใหญ่ก็ครอบคลุม"
+   ],
+   "text": "เทคโนโลยี: **algorithm · automation · machine learning · generative AI · facial recognition** · เสี่ยง: **privacy · surveillance · data breach · algorithmic bias · deepfakes · job displacement** · กำกับ: **regulation · accountability · transparency · informed consent · ethical guidelines**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "An 'algorithm' is:",
+   "o": [
+    "a website",
+    "a type of robot",
+    "a phone",
+    "a set of rules"
+   ],
+   "a": 3,
+   "why": "ชุดกฎ"
+  },
+  {
+   "q": "'Automation' means:",
+   "o": [
+    "machines doing tasks",
+    "automatic doors only",
+    "driving a car",
+    "writing by hand"
+   ],
+   "a": 0,
+   "why": "ระบบอัตโนมัติ"
+  },
+  {
+   "q": "A 'data breach' is when:",
+   "o": [
+    "data is deleted by the user",
+    "data is stolen",
+    "a computer is turned off",
+    "data is backed up"
+   ],
+   "a": 1,
+   "why": "ข้อมูลรั่ว"
+  },
+  {
+   "q": "'Algorithmic bias' produces:",
+   "o": [
+    "better privacy",
+    "faster computers",
+    "unfair results",
+    "more jobs"
+   ],
+   "a": 2,
+   "why": "ผลไม่ยุติธรรม"
+  },
+  {
+   "q": "'Accountability' means:",
+   "o": [
+    "deleting data",
+    "counting money",
+    "hiding errors",
+    "someone answers for it"
+   ],
+   "a": 3,
+   "why": "ความรับผิดชอบ"
+  },
+  {
+   "q": "'Transparency' in AI means:",
+   "o": [
+    "openness",
+    "invisible screens",
+    "faster AI",
+    "no rules"
+   ],
+   "a": 0,
+   "why": "ความโปร่งใส"
+  },
+  {
+   "q": "'Informed consent' means:",
+   "o": [
+    "no permission",
+    "informed permission",
+    "a legal fine",
+    "a password"
+   ],
+   "a": 1,
+   "why": "ยินยอมโดยเข้าใจ"
+  },
+  {
+   "q": "'Job displacement' refers to:",
+   "o": [
+    "getting promoted",
+    "moving to a new office",
+    "jobs lost to machines",
+    "working from home"
+   ],
+   "a": 2,
+   "why": "ตกงานเพราะเครื่องจักร"
+  },
+  {
+   "q": "'Deepfakes' are:",
+   "o": [
+    "old films",
+    "deep sea photos",
+    "true news reports",
+    "realistic fakes"
+   ],
+   "a": 3,
+   "why": "ภาพ/วิดีโอปลอม"
+  },
+  {
+   "q": "'Surveillance' means:",
+   "o": [
+    "close monitoring",
+    "a survey",
+    "a holiday",
+    "a game"
+   ],
+   "a": 0,
+   "why": "การเฝ้าติดตาม"
+  },
+  {
+   "q": "Which is a governance solution?",
+   "o": [
+    "more data breaches",
+    "regulation",
+    "less transparency",
+    "hidden algorithms"
+   ],
+   "a": 1,
+   "why": "การกำกับดูแล"
+  },
+  {
+   "q": "'Generative AI' can:",
+   "o": [
+    "only store files",
+    "only calculate",
+    "create content",
+    "repair cars"
+   ],
+   "a": 2,
+   "why": "สร้างเนื้อหา"
+  }
+ ]
+}

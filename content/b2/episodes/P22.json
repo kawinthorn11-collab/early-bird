@@ -1,0 +1,306 @@
+{
+ "id": "P22",
+ "week": 44,
+ "level": "C1",
+ "track": "sound",
+ "title_th": "ลำดับความสำคัญการออกเสียงสำหรับคนไทย: เสียงไหนแก้แล้วคนเข้าใจมากที่สุด",
+ "title_en": "Pronunciation priorities for Thai speakers",
+ "goal_th": "จัดลำดับการฝึกออกเสียงตามผลต่อความเข้าใจ (intelligibility): 1) เสียงท้ายคำ (-s, -ed, -t, -k) 2) เสียงหนักของคำ 3) th /θ ð/ 4) v vs w 5) r vs l 6) เสียงสระยาว-สั้น (ship / sheep) 7) พยัญชนะควบ (str, spl) รู้ว่าสำเนียงไม่ต้องเหมือนเจ้าของภาษา แต่ต้องเข้าใจได้ และวิธีฝึกด้วยคู่คำ (minimal pairs) และการอัดเสียง",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "You don't need a perfect American accent. You need people to understand you the first time. Some sounds matter far more than others for that.",
+    "Today: the seven pronunciation priorities for Thai speakers, ranked by how much they help listeners."
+   ],
+   "th": [
+    "ไม่จำเป็นต้องมีสำเนียงอเมริกันเป๊ะ แต่ต้องให้คนเข้าใจตั้งแต่ครั้งแรก บางเสียงสำคัญกว่าเสียงอื่นมากสำหรับเรื่องนี้",
+    "วันนี้ เจ็ดลำดับความสำคัญการออกเสียงสำหรับคนไทย เรียงตามว่าช่วยคนฟังได้มากแค่ไหน"
+   ],
+   "big": "Clear beats perfect",
+   "sub": "What to fix first"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "The top three. Word endings first, because they carry grammar. Then word stress, because English listeners find words by their stress. Then sentence stress."
+   ],
+   "th": [
+    "สามอันดับแรก เสียงท้ายคำก่อน เพราะแบกแกรมมาร์ แล้วเสียงหนักในคำ เพราะคนฟังภาษาอังกฤษหาคำจากเสียงหนัก แล้วเสียงหนักในประโยค"
+   ],
+   "head": "Priorities 1–3",
+   "rows": [
+    [
+     "1 endings",
+     "worked · books · bigger · fast (not 'fas')"
+    ],
+    [
+     "2 word stress",
+     "deVElopment · PHOtograph · phoTOgraphy"
+    ],
+    [
+     "3 sentence stress",
+     "stress content words, shrink the rest"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Priorities four to seven. Long and short vowels: ship and sheep, full and fool. V and W: very, not wery. R and L: rice and lice. And the th sounds."
+   ],
+   "th": [
+    "ลำดับสี่ถึงเจ็ด สระยาว-สั้น ship กับ sheep, full กับ fool / V กับ W: very ไม่ใช่ wery / R กับ L: rice กับ lice / และเสียง th"
+   ],
+   "head": "Priorities 4–7",
+   "rows": [
+    [
+     "4 vowels",
+     "ship / sheep · full / fool · live / leave"
+    ],
+    [
+     "5 v / w",
+     "very · vest vs west · vine vs wine"
+    ],
+    [
+     "6 r / l",
+     "rice / lice · right / light · grass / glass"
+    ],
+    [
+     "7 th",
+     "think (θ) · this (ð) · not 'tink' or 'dis'"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Minimal pairs: two words that differ by one sound. Practise them in pairs, and record yourself. If a friend can tell which you said, it's clear enough."
+   ],
+   "th": [
+    "คู่คำ minimal pairs คือสองคำที่ต่างกันเสียงเดียว ฝึกเป็นคู่ และอัดเสียงตัวเอง ถ้าเพื่อนบอกได้ว่าเราพูดคำไหน ก็ชัดพอแล้ว"
+   ],
+   "head": "Minimal pairs",
+   "a": {
+    "title": "Pair A",
+    "items": [
+     "ship",
+     "vest",
+     "rice",
+     "think",
+     "full"
+    ]
+   },
+   "b": {
+    "title": "Pair B",
+    "items": [
+     "sheep",
+     "west",
+     "lice",
+     "sink",
+     "fool"
+    ]
+   }
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five minimal-pair sentences. Listen for the one sound that changes the meaning."
+   ],
+   "th": [
+    "ห้าประโยคคู่คำ ฟังเสียงเดียวที่เปลี่ยนความหมาย"
+   ],
+   "head": "Listen and repeat",
+   "v": "will",
+   "items": [
+    [
+     "Is that a **ship** or a **sheep**?",
+     "สระสั้น / ยาว"
+    ],
+    [
+     "I need a new **vest**. Go **west**.",
+     "v / w"
+    ],
+    [
+     "The **rice** is ready. (not lice!)",
+     "r / l"
+    ],
+    [
+     "I **think** so. (not sink)",
+     "th"
+    ],
+    [
+     "She **worked** late and **asked** for help.",
+     "เสียงท้าย -ed"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The question is which feature most affects whether listeners understand you. Word endings carry grammar and meaning, so they come first. A perfect accent isn't needed.",
+    "The answer is word endings."
+   ],
+   "th": [
+    "คำถามคือคุณลักษณะไหนมีผลมากที่สุดต่อการที่คนฟังเข้าใจ เสียงท้ายคำแบกแกรมมาร์และความหมาย จึงมาก่อน ไม่จำเป็นต้องมีสำเนียงเป๊ะ",
+    "คำตอบคือเสียงท้ายคำ"
+   ],
+   "head": "What matters most?",
+   "q": "For a Thai speaker, which usually improves intelligibility most?",
+   "o": [
+    "sounding exactly American",
+    "clear word endings like -s and -ed",
+    "speaking very fast",
+    "using slang"
+   ],
+   "a": 1,
+   "why": "เสียงท้ายแบกแกรมมาร์และความหมาย"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Endings, word stress, sentence stress, then vowels, v and w, r and l, and th. Practise minimal pairs and record yourself.",
+    "Clear beats perfect. Your accent is part of who you are. Just make sure it's understood."
+   ],
+   "th": [
+    "เสียงท้าย เสียงหนักในคำ เสียงหนักในประโยค แล้วสระ v และ w r และ l และ th ฝึกคู่คำและอัดเสียงตัวเอง",
+    "ชัดดีกว่าเป๊ะ สำเนียงเป็นส่วนหนึ่งของตัวเรา แค่ให้แน่ใจว่าคนเข้าใจ"
+   ],
+   "text": "1 **เสียงท้าย** (-s, -ed, -t, -k) · 2 **เสียงหนักในคำ** · 3 **เสียงหนักในประโยค** · 4 สระยาว/สั้น (ship/sheep) · 5 **v / w** · 6 **r / l** · 7 **th** · ฝึก **minimal pairs** + อัดเสียง · ชัดดีกว่าเป๊ะ"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which is the top priority for Thai speakers?",
+   "o": [
+    "slang",
+    "a perfect accent",
+    "speaking fast",
+    "word endings"
+   ],
+   "a": 3,
+   "why": "เสียงท้าย"
+  },
+  {
+   "q": "'Ship' and 'sheep' differ in:",
+   "o": [
+    "vowel length",
+    "final consonant",
+    "stress",
+    "spelling only"
+   ],
+   "a": 0,
+   "why": "สระสั้น/ยาว"
+  },
+  {
+   "q": "Thai speakers often say 'wery' instead of:",
+   "o": [
+    "worry",
+    "very",
+    "where",
+    "wary"
+   ],
+   "a": 1,
+   "why": "v / w"
+  },
+  {
+   "q": "A 'minimal pair' is:",
+   "o": [
+    "a pair of friends",
+    "a short sentence",
+    "two words differing by one sound",
+    "two synonyms"
+   ],
+   "a": 2,
+   "why": "คู่คำต่างเสียงเดียว"
+  },
+  {
+   "q": "'Rice' vs 'lice' practises:",
+   "o": [
+    "vowels",
+    "v and w",
+    "th",
+    "r and l"
+   ],
+   "a": 3,
+   "why": "r / l"
+  },
+  {
+   "q": "Why is word stress a high priority?",
+   "o": [
+    "listeners recognise words by their stress",
+    "it changes spelling",
+    "it's only for poetry",
+    "it's not important"
+   ],
+   "a": 0,
+   "why": "หาคำจากเสียงหนัก"
+  },
+  {
+   "q": "'Think' is often mispronounced as:",
+   "o": [
+    "fink only",
+    "tink or sink",
+    "drink",
+    "thank"
+   ],
+   "a": 1,
+   "why": "th"
+  },
+  {
+   "q": "Do you need a native-like accent to be understood?",
+   "o": [
+    "Only in IELTS",
+    "Yes, always",
+    "No",
+    "Only in the US"
+   ],
+   "a": 2,
+   "why": "ไม่จำเป็น"
+  },
+  {
+   "q": "A good test of clarity is:",
+   "o": [
+    "you speak quickly",
+    "you speak very loudly",
+    "you use long words",
+    "a friend can tell which word you said"
+   ],
+   "a": 3,
+   "why": "เพื่อนแยกคำได้"
+  },
+  {
+   "q": "'Full' and 'fool' differ in:",
+   "o": [
+    "vowel sound",
+    "first consonant",
+    "stress",
+    "number of letters only"
+   ],
+   "a": 0,
+   "why": "สระ"
+  },
+  {
+   "q": "Which ending is often dropped by Thai speakers?",
+   "o": [
+    "the w in 'work'",
+    "-ed in 'worked'",
+    "the first letter",
+    "nothing"
+   ],
+   "a": 1,
+   "why": "เสียงท้าย -ed"
+  },
+  {
+   "q": "The best way to check your pronunciation is to:",
+   "o": [
+    "only write",
+    "read silently",
+    "record yourself and listen",
+    "avoid speaking"
+   ],
+   "a": 2,
+   "why": "อัดเสียงฟัง"
+  }
+ ]
+}

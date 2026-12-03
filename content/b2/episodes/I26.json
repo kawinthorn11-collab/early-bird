@@ -1,0 +1,337 @@
+{
+ "id": "I26",
+ "week": 32,
+ "level": "C1",
+ "track": "ielts",
+ "title_th": "IELTS Writing Task 2: คำถามสองส่วน และข้อดีข้อเสีย",
+ "title_en": "IELTS Task 2: two-part questions and advantages vs disadvantages",
+ "goal_th": "อ่านโจทย์ Task 2 ให้ครบทุกส่วน: two-part question (Why…? What can be done?) ต้องตอบทั้งสองคำถามอย่างสมดุล advantages / disadvantages (Do the advantages outweigh the disadvantages?) ต้องมีจุดยืนชัด วางแผนย่อหน้าตามประเภทโจทย์ ใช้ภาษาชั่งน้ำหนัก (outweigh, on balance, the benefits far exceed) และไม่ตอบแค่ส่วนเดียว",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "The question asks two things. Most candidates answer one brilliantly, and the other in one line. Task response drops to a six, however good the English is.",
+    "Today: two question types where reading the question is half the battle."
+   ],
+   "th": [
+    "โจทย์ถามสองอย่าง ผู้สอบส่วนใหญ่ตอบข้อหนึ่งได้ยอดเยี่ยม แล้วอีกข้อตอบบรรทัดเดียว Task response ตกเหลือหก ไม่ว่าภาษาจะดีแค่ไหน",
+    "วันนี้ โจทย์สองประเภทที่การอ่านคำถามคือครึ่งหนึ่งของชัยชนะ"
+   ],
+   "big": "Answer every part",
+   "sub": "Two-part and advantage questions"
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Two types. A two-part question has two direct questions. An advantages question asks you to weigh, and sometimes to decide.",
+    "Underline every question word before you plan."
+   ],
+   "th": [
+    "สองประเภท two-part มีคำถามตรงสองข้อ advantages ให้ชั่งน้ำหนัก และบางครั้งให้ตัดสิน",
+    "ขีดเส้นใต้ทุกคำถามก่อนวางแผน"
+   ],
+   "head": "Read the question type",
+   "a": {
+    "title": "Two-part",
+    "items": [
+     "Many young people **leave rural areas**.",
+     "**Why** does this happen?",
+     "**What** can be done to reduce it?",
+     "→ answer **both**, equally"
+    ]
+   },
+   "b": {
+    "title": "Advantages vs disadvantages",
+    "items": [
+     "More students study **online**.",
+     "**Do the advantages outweigh** the disadvantages?",
+     "→ discuss both, then **decide**"
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Plan by type. For two-part: one paragraph per question. For outweigh: one paragraph on each side, and your verdict in the intro and conclusion.",
+    "Same four paragraphs, different jobs."
+   ],
+   "th": [
+    "วางแผนตามประเภท two-part: หนึ่งย่อหน้าต่อหนึ่งคำถาม outweigh: หนึ่งย่อหน้าต่อแต่ละด้าน และคำตัดสินในบทนำและบทสรุป",
+    "สี่ย่อหน้าเท่าเดิม หน้าที่ต่างกัน"
+   ],
+   "head": "Four-paragraph plans",
+   "rows": [
+    [
+     "two-part",
+     "Intro (answer both briefly) → Body 1: Why → Body 2: Solutions → Conclusion"
+    ],
+    [
+     "outweigh",
+     "Intro (your verdict) → Body 1: the weaker side → Body 2: the stronger side → Conclusion"
+    ],
+    [
+     "adv + disadv only",
+     "Intro → Body 1: advantages → Body 2: disadvantages → Conclusion (no verdict needed)"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Weighing language. The benefits outweigh the drawbacks. On balance. The advantages far exceed. While there are risks, they are minor compared with."
+   ],
+   "th": [
+    "ภาษาชั่งน้ำหนัก the benefits outweigh the drawbacks / on balance / the advantages far exceed / while there are risks, they are minor compared with"
+   ],
+   "head": "Language for weighing",
+   "rows": [
+    [
+     "verdict",
+     "The advantages clearly outweigh the disadvantages."
+    ],
+    [
+     "balance",
+     "On balance, I believe… / Overall, …"
+    ],
+    [
+     "compare",
+     "…far exceed… / …are minor compared with…"
+    ],
+    [
+     "concede",
+     "While online study can be isolating, …"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Listen to an introduction for an outweigh question. Notice the verdict is clear from sentence two."
+   ],
+   "th": [
+    "ฟังบทนำสำหรับโจทย์ outweigh สังเกตว่าคำตัดสินชัดตั้งแต่ประโยคที่สอง"
+   ],
+   "head": "Model introduction",
+   "v": "george",
+   "items": [
+    [
+     "In recent years, a growing number of students have chosen to study online rather than on campus.",
+     "ปูพื้น (paraphrase โจทย์)"
+    ],
+    [
+     "**While** this trend has some drawbacks, **I believe the advantages clearly outweigh** them.",
+     "คำตัดสินชัดเจน"
+    ],
+    [
+     "This essay will first consider the risk of isolation, and then explain why flexibility and cost **matter more**.",
+     "บอกแผน"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Three ways to lose task response: answering one part, no verdict when asked, and a verdict that changes."
+   ],
+   "th": [
+    "สามวิธีที่เสีย task response ตอบส่วนเดียว ไม่ให้คำตัดสินเมื่อโจทย์ถาม และคำตัดสินเปลี่ยนไปมา"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "Why…? What can be done? → 3 paragraphs on Why, 1 line on solutions",
+     "**One full paragraph each**",
+     "สองคำถามต้องสมดุล"
+    ],
+    [
+     "Do advantages outweigh…? → lists both, never decides",
+     "**State your verdict** in the intro and conclusion",
+     "outweigh = ต้องตัดสิน"
+    ],
+    [
+     "Intro: advantages win · Conclusion: disadvantages win",
+     "**Same verdict** from start to end",
+     "จุดยืนต้องคงที่"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The question asks whether advantages outweigh disadvantages, so the plan must weigh both and decide. A only advantages plan or a solutions plan misses the task.",
+    "The best plan discusses both sides and gives a clear verdict."
+   ],
+   "th": [
+    "โจทย์ถามว่าข้อดีมากกว่าข้อเสียไหม แผนต้องชั่งทั้งสองด้านแล้วตัดสิน แผนที่มีแต่ข้อดีหรือมีแต่ทางแก้ไม่ตรงโจทย์",
+    "แผนที่ดีที่สุดคืออภิปรายทั้งสองด้านแล้วให้คำตัดสินที่ชัด"
+   ],
+   "head": "Which plan fits the question?",
+   "q": "'More people now work from home. Do the advantages of this outweigh the disadvantages?' Which plan fits best?",
+   "o": [
+    "Body 1: three advantages. Body 2: more advantages. No verdict.",
+    "Body 1: disadvantages. Body 2: advantages. Verdict: advantages outweigh.",
+    "Body 1: why people work from home. Body 2: solutions.",
+    "Body 1: my own job. Body 2: my friend's job."
+   ],
+   "a": 1,
+   "why": "outweigh → ต้องชั่งสองด้าน + ให้คำตัดสินที่ชัด"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Underline every question. Two-part: one paragraph each. Outweigh: both sides, plus a clear verdict, the same from start to end.",
+    "Reading the question carefully is the cheapest band you'll ever earn."
+   ],
+   "th": [
+    "ขีดเส้นใต้ทุกคำถาม two-part: ย่อหน้าละคำถาม outweigh: สองด้าน + คำตัดสินที่ชัด เหมือนเดิมตั้งแต่ต้นจนจบ",
+    "อ่านโจทย์ให้ละเอียด คือแบนด์ที่ได้มาง่ายที่สุด"
+   ],
+   "text": "ขีดเส้นใต้**ทุกคำถาม** · two-part: **1 ย่อหน้าต่อ 1 คำถาม** (สมดุล) · outweigh: สองด้าน + **คำตัดสินชัด** ในบทนำและบทสรุป · ภาษา: **outweigh · on balance · far exceed · minor compared with** · จุดยืนคงที่"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'Why is this happening? What can be done about it?' How many parts must you answer?",
+   "o": [
+    "One",
+    "Any one of them",
+    "Three",
+    "Two"
+   ],
+   "a": 3,
+   "why": "สองคำถาม ต้องตอบทั้งสอง"
+  },
+  {
+   "q": "'Do the advantages outweigh the disadvantages?' requires:",
+   "o": [
+    "a clear verdict",
+    "only advantages",
+    "only solutions",
+    "a personal story"
+   ],
+   "a": 0,
+   "why": "outweigh = ต้องตัดสินว่าด้านไหนมากกว่า"
+  },
+  {
+   "q": "Which phrase gives a verdict?",
+   "o": [
+    "Some people think differently about it.",
+    "On balance, the benefits clearly outweigh the drawbacks.",
+    "There are many things to say on this.",
+    "This is a big and important topic."
+   ],
+   "a": 1,
+   "why": "on balance + outweigh = คำตัดสิน"
+  },
+  {
+   "q": "For a two-part question, the best body plan is:",
+   "o": [
+    "both paragraphs on part one",
+    "a list of examples",
+    "one paragraph for each part",
+    "one long paragraph"
+   ],
+   "a": 2,
+   "why": "หนึ่งย่อหน้าต่อหนึ่งคำถาม"
+  },
+  {
+   "q": "'Discuss the advantages and disadvantages.' (no 'outweigh') Do you need a verdict?",
+   "o": [
+    "Yes, always",
+    "Only if you have time",
+    "Only in Thai",
+    "Not necessarily"
+   ],
+   "a": 3,
+   "why": "ไม่ได้ถามให้ตัดสิน จึงไม่จำเป็น (แต่ใส่สั้น ๆ ได้)"
+  },
+  {
+   "q": "Where should your verdict appear in an 'outweigh' essay?",
+   "o": [
+    "In the introduction and the conclusion",
+    "Only in the very last line of the essay",
+    "Nowhere, the reader can work it out",
+    "Only in the middle of body paragraph 2"
+   ],
+   "a": 0,
+   "why": "บอกจุดยืนในบทนำ และยืนยันในบทสรุป"
+  },
+  {
+   "q": "'While online study can be isolating, …' The writer is:",
+   "o": [
+    "changing sides halfway through the essay",
+    "conceding a disadvantage before the main point",
+    "ending the essay with a summary",
+    "asking the reader a direct question"
+   ],
+   "a": 1,
+   "why": "while = ยอมรับข้อเสียก่อนนำเสนอจุดยืน"
+  },
+  {
+   "q": "What happens if you answer only one part of a two-part question?",
+   "o": [
+    "Nothing",
+    "You get extra marks",
+    "Task response is limited",
+    "Grammar score drops"
+   ],
+   "a": 2,
+   "why": "ตอบไม่ครบ = task response ถูกจำกัด"
+  },
+  {
+   "q": "Which verb means 'to be greater in importance than'?",
+   "o": [
+    "outgrow",
+    "outrun",
+    "overtake",
+    "outweigh"
+   ],
+   "a": 3,
+   "why": "outweigh"
+  },
+  {
+   "q": "Your intro says advantages win. Your conclusion says disadvantages win. The problem is:",
+   "o": [
+    "an inconsistent position",
+    "too many examples in each paragraph",
+    "spelling mistakes in key words",
+    "language that is far too formal"
+   ],
+   "a": 0,
+   "why": "จุดยืนไม่คงที่"
+  },
+  {
+   "q": "In an outweigh essay, which side often goes in Body 1?",
+   "o": [
+    "your own personal story from school",
+    "the side you agree with less",
+    "a long list of statistics and figures",
+    "the conclusion, written in advance"
+   ],
+   "a": 1,
+   "why": "ด้านที่อ่อนกว่าก่อน แล้วจบด้วยด้านที่แข็งกว่า"
+  },
+  {
+   "q": "Best first step in the exam?",
+   "o": [
+    "Start writing immediately",
+    "Count the words in the question",
+    "Underline every question word and plan by type",
+    "Write the conclusion first"
+   ],
+   "a": 2,
+   "why": "ขีดเส้นใต้คำถาม แล้ววางแผนตามประเภท"
+  }
+ ],
+ "notes": [
+  {
+   "h": "วางแผนตามประเภท",
+   "items": [
+    "Two-part: Body 1 = คำถาม 1 · Body 2 = คำถาม 2",
+    "Outweigh: Body 1 = ด้านที่อ่อน · Body 2 = ด้านที่แข็ง · มีคำตัดสิน",
+    "Adv + Disadv: สองด้าน ไม่จำเป็นต้องตัดสิน",
+    "outweigh · on balance · far exceed · minor compared with"
+   ]
+  }
+ ]
+}

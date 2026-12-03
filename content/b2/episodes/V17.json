@@ -1,0 +1,334 @@
+{
+ "id": "V17",
+ "week": 34,
+ "level": "C1",
+ "track": "vocab",
+ "title_th": "อ้างอิงและถอดความแหล่งข้อมูล: According to, As X points out, paraphrase อย่างถูกวิธี",
+ "title_en": "Citing and paraphrasing sources",
+ "goal_th": "นำแหล่งข้อมูลเข้าสู่งานเขียนวิชาการอย่างถูกต้อง: วลีอ้างอิง (According to…, As X points out…, X found that…, In a 2024 study, …) ถอดความด้วยสามเทคนิค (เปลี่ยนคำเหมือน เปลี่ยนโครงสร้าง เปลี่ยนชนิดคำ) โดยไม่เปลี่ยนความหมาย รู้ว่าเมื่อไรต้องใช้เครื่องหมายคำพูด และเข้าใจว่าการคัดลอกโดยไม่อ้างอิงคือการลอกเลียนงาน",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Copy one sentence from a website into your essay without credit, and at university that has a name: plagiarism. It can fail a course. The fix is simple: cite it, or truly paraphrase it.",
+    "Today: the phrases for bringing sources in, and three ways to paraphrase honestly."
+   ],
+   "th": [
+    "คัดลอกประโยคจากเว็บมาใส่เรียงความโดยไม่ให้เครดิต ในมหาวิทยาลัยมีชื่อเรียกว่า plagiarism อาจทำให้ตกวิชา ทางแก้ง่าย อ้างอิง หรือถอดความจริง ๆ",
+    "วันนี้ วลีนำแหล่งข้อมูลเข้ามา และสามวิธีถอดความอย่างซื่อตรง"
+   ],
+   "big": "According to…",
+   "sub": "Use sources, honestly"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Signal phrases tell the reader where an idea comes from. According to, as someone points out, a study found that."
+   ],
+   "th": [
+    "วลีนำบอกผู้อ่านว่าความคิดมาจากไหน According to / as someone points out / a study found that"
+   ],
+   "head": "Signal phrases",
+   "rows": [
+    [
+     "neutral",
+     "According to the WHO, … · A 2024 study found that…"
+    ],
+    [
+     "agreeing",
+     "As Lee (2023) points out, … · Lee rightly notes that…"
+    ],
+    [
+     "reporting a view",
+     "Smith argues that… · Some researchers suggest that…"
+    ],
+    [
+     "data",
+     "Figures from the ministry show that…"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Three ways to paraphrase. Change the words. Change the structure. Change the word class. Use at least two together.",
+    "A real paraphrase keeps the meaning, and changes the wording."
+   ],
+   "th": [
+    "สามวิธีถอดความ เปลี่ยนคำ เปลี่ยนโครงสร้าง เปลี่ยนชนิดคำ ใช้อย่างน้อยสองวิธีพร้อมกัน",
+    "การถอดความจริงคงความหมายแต่เปลี่ยนถ้อยคำ"
+   ],
+   "head": "Three paraphrase tools",
+   "rows": [
+    [
+     "synonyms",
+     "rise → increase · significant → considerable"
+    ],
+    [
+     "structure",
+     "active → passive · clause → phrase"
+    ],
+    [
+     "word class",
+     "rapidly increased → a rapid increase"
+    ],
+    [
+     "original",
+     "Online learning has grown rapidly since 2020."
+    ],
+    [
+     "paraphrase",
+     "There has been a sharp rise in online study over the past few years."
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Changing two words isn't a paraphrase. It's patchwriting, and it still counts as copying."
+   ],
+   "th": [
+    "เปลี่ยนแค่สองคำไม่ใช่การถอดความ เรียกว่า patchwriting และยังนับเป็นการลอก"
+   ],
+   "head": "Patchwriting vs paraphrase",
+   "a": {
+    "title": "Patchwriting ✗",
+    "items": [
+     "Original: Sleep loss **reduces** students' **ability to concentrate**.",
+     "Online learning has grown **quickly** since 2020. (one word changed)"
+    ]
+   },
+   "b": {
+    "title": "Real paraphrase ✓",
+    "items": [
+     "Students who **do not get enough sleep** tend to **find it harder to focus**.",
+     "**There has been a sharp rise** in online study **over the past few years**."
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Use quotation marks when the exact words matter, like a definition or a famous line. Keep quotes short, and always say who said it."
+   ],
+   "th": [
+    "ใช้เครื่องหมายคำพูดเมื่อถ้อยคำเป๊ะสำคัญ เช่น นิยามหรือประโยคดัง อ้างสั้น ๆ และบอกเสมอว่าใครพูด"
+   ],
+   "head": "When to quote",
+   "rows": [
+    [
+     "quote",
+     "a definition · a striking phrase · exact data wording"
+    ],
+    [
+     "paraphrase",
+     "most ideas and findings"
+    ],
+    [
+     "never",
+     "copy without quotes or credit"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five sentences that bring in sources. Listen for the signal phrase."
+   ],
+   "th": [
+    "ห้าประโยคที่นำแหล่งข้อมูลเข้ามา ฟังหาวลีนำ"
+   ],
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "**According to** the World Health Organization, adults need at least seven hours of sleep.",
+     "อ้างอิงเป็นกลาง"
+    ],
+    [
+     "**As** Chen (2022) **points out**, cheap flights have changed student travel.",
+     "อ้างอิงแบบเห็นด้วย"
+    ],
+    [
+     "**A 2024 study found that** students who took notes by hand remembered more.",
+     "รายงานผลการวิจัย"
+    ],
+    [
+     "**Some researchers suggest that** short breaks improve focus.",
+     "รายงานแบบระมัดระวัง"
+    ],
+    [
+     "**Figures from** the city council **show that** bus use doubled.",
+     "อ้างอิงข้อมูล"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Option B changes only one or two words, so it's patchwriting. Option C changes the meaning. Option D copies exactly.",
+    "The real paraphrase changes words and structure but keeps the meaning: students who don't sleep enough tend to find it harder to focus."
+   ],
+   "th": [
+    "B เปลี่ยนแค่หนึ่งสองคำ = patchwriting C เปลี่ยนความหมาย D ลอกเป๊ะ",
+    "การถอดความจริงเปลี่ยนคำและโครงสร้างแต่คงความหมาย"
+   ],
+   "head": "Which is a real paraphrase?",
+   "q": "Original: 'Sleep loss reduces students' ability to concentrate.' Which is the best paraphrase?",
+   "o": [
+    "Students who don't sleep enough tend to find it harder to focus.",
+    "Sleep loss lowers students' ability to concentrate.",
+    "Students who sleep too much cannot concentrate at all.",
+    "Sleep loss reduces students' ability to concentrate."
+   ],
+   "a": 0,
+   "why": "เปลี่ยนคำ (sleep loss → don't sleep enough, concentrate → focus) และโครงสร้าง แต่คงความหมาย"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Signal the source, paraphrase with two tools, quote only when the exact words matter, and always give credit.",
+    "Paraphrasing also proves to the examiner that you understood."
+   ],
+   "th": [
+    "บอกแหล่งที่มา ถอดความด้วยสองเครื่องมือ อ้างคำพูดตรงเฉพาะเมื่อถ้อยคำสำคัญ และให้เครดิตเสมอ",
+    "การถอดความยังพิสูจน์ให้ผู้ตรวจเห็นว่าเราเข้าใจ"
+   ],
+   "text": "วลีนำ: **According to… · As X points out… · A 2024 study found that… · Some researchers suggest that…** · ถอดความ: **คำเหมือน + โครงสร้าง + ชนิดคำ** (อย่างน้อย 2) · เปลี่ยนแค่ 1–2 คำ = **patchwriting** · อ้างตรงเมื่อถ้อยคำสำคัญ · คัดลอกไม่อ้างอิง = **plagiarism**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What is plagiarism?",
+   "o": [
+    "Using sources and giving clear credit",
+    "Quoting a definition with quotation marks",
+    "Writing a short summary of your own essay",
+    "Copying words or ideas without credit"
+   ],
+   "a": 3,
+   "why": "ลอกโดยไม่ให้เครดิต"
+  },
+  {
+   "q": "Which is a neutral signal phrase?",
+   "o": [
+    "According to the report, …",
+    "Everyone already knows that…",
+    "I personally feel that maybe…",
+    "It's completely obvious that…"
+   ],
+   "a": 0,
+   "why": "According to = อ้างอิงเป็นกลาง"
+  },
+  {
+   "q": "Changing only one or two words of a source is called:",
+   "o": [
+    "paraphrasing",
+    "patchwriting",
+    "summarising",
+    "quoting"
+   ],
+   "a": 1,
+   "why": "patchwriting ยังนับเป็นการลอก"
+  },
+  {
+   "q": "'The economy grew rapidly.' → 'There was rapid economic growth.' This changes:",
+   "o": [
+    "only one small synonym",
+    "the meaning of the sentence",
+    "word class and structure",
+    "nothing important at all"
+   ],
+   "a": 2,
+   "why": "grew → growth, rapidly → rapid"
+  },
+  {
+   "q": "When should you use quotation marks?",
+   "o": [
+    "For every single sentence you write",
+    "Only for numbers, dates and names",
+    "Never, they are not academic",
+    "When the exact words matter"
+   ],
+   "a": 3,
+   "why": "เมื่อถ้อยคำเป๊ะสำคัญ"
+  },
+  {
+   "q": "'As Smith (2021) points out, …' suggests the writer:",
+   "o": [
+    "agrees with Smith's point",
+    "strongly disagrees with Smith",
+    "has never actually read Smith",
+    "is secretly Smith writing again"
+   ],
+   "a": 0,
+   "why": "points out = ผู้เขียนเห็นด้วย"
+  },
+  {
+   "q": "A good paraphrase must:",
+   "o": [
+    "change the meaning so it sounds new",
+    "keep the meaning but change the wording",
+    "copy the structure exactly as it is",
+    "be much longer than the original text"
+   ],
+   "a": 1,
+   "why": "คงความหมาย เปลี่ยนถ้อยคำ"
+  },
+  {
+   "q": "Which is a synonym swap for 'significant'?",
+   "o": [
+    "unclear and hard to measure",
+    "small and hardly noticeable",
+    "considerable",
+    "recent and from this year"
+   ],
+   "a": 2,
+   "why": "significant ≈ considerable"
+  },
+  {
+   "q": "Do you need to cite a source if you paraphrase it?",
+   "o": [
+    "No, paraphrasing removes the need to",
+    "Only when it's in the conclusion",
+    "Only if it contains numbers or data",
+    "Yes, the idea still comes from the source"
+   ],
+   "a": 3,
+   "why": "ความคิดยังเป็นของแหล่งข้อมูล ต้องอ้างอิง"
+  },
+  {
+   "q": "'A 2024 study found that…' is used to:",
+   "o": [
+    "report research findings",
+    "give your own personal opinion",
+    "end the essay with a summary",
+    "ask the reader a question"
+   ],
+   "a": 0,
+   "why": "รายงานผลการวิจัย"
+  },
+  {
+   "q": "Why does paraphrasing help in IELTS?",
+   "o": [
+    "It makes the essays much shorter",
+    "It shows range of vocabulary and understanding",
+    "Copying the question gets extra marks",
+    "It hides any grammar mistakes"
+   ],
+   "a": 1,
+   "why": "แสดงคลังคำและความเข้าใจ"
+  },
+  {
+   "q": "Active to passive: 'Researchers tested 200 students.' →",
+   "o": [
+    "200 students tested the researchers.",
+    "Researchers tests 200 students again.",
+    "200 students were tested by researchers.",
+    "Testing was 200 students by them."
+   ],
+   "a": 2,
+   "why": "เปลี่ยนโครงสร้างเป็น passive"
+  }
+ ]
+}

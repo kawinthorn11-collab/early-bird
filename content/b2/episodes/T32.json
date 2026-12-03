@@ -1,0 +1,308 @@
+{
+ "id": "T32",
+ "week": 50,
+ "level": "C1",
+ "track": "talk",
+ "title_th": "พรีเซนต์สัมมนาครั้งสุดท้าย: รวมทุกทักษะในสิบนาที",
+ "title_en": "The final seminar presentation",
+ "goal_th": "นำเสนอสัมมนาสิบนาทีที่รวมทุกทักษะ: hook และ roadmap, นำเสนอข้อมูลด้วยการปัดตัวเลข, อ้างแหล่งที่มาด้วยวาจา, ยอมรับข้อจำกัด, สรุปแบบ callback, แล้วรับคำถามอย่างมืออาชีพ (That's a great question…, I'm not sure, but…, Could you clarify…?) และปิดอย่างมั่นใจ ใช้เป็นแบบฝึกครบวงจรก่อนพรีเซนต์จริงในมหาวิทยาลัย",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "This is the one that brings everything together. A hook, a roadmap, a chart, a source, a limitation, a callback, and then the scary part: questions from the audience.",
+    "Today: a ten-minute seminar presentation from first word to last answer."
+   ],
+   "th": [
+    "นี่คือบทที่รวมทุกอย่างเข้าด้วยกัน hook แผน กราฟ แหล่งที่มา ข้อจำกัด การย้อนกลับ แล้วส่วนที่น่ากลัว คำถามจากผู้ฟัง",
+    "วันนี้ พรีเซนต์สัมมนาสิบนาที ตั้งแต่คำแรกถึงคำตอบสุดท้าย"
+   ],
+   "big": "Ten minutes. Then questions.",
+   "sub": "Everything, together"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "The ten-minute map. One minute: hook and roadmap. Seven minutes: three points with data and sources. One minute: limitation and conclusion. One minute: questions."
+   ],
+   "th": [
+    "แผนที่สิบนาที หนึ่งนาที: hook และแผน เจ็ดนาที: สามประเด็นพร้อมข้อมูลและแหล่งที่มา หนึ่งนาที: ข้อจำกัดและบทสรุป หนึ่งนาที: คำถาม"
+   ],
+   "head": "The ten-minute map",
+   "rows": [
+    [
+     "0–1",
+     "hook + roadmap"
+    ],
+    [
+     "1–8",
+     "3 points: claim · data (rounded) · source"
+    ],
+    [
+     "8–9",
+     "limitation + callback conclusion"
+    ],
+    [
+     "9–10+",
+     "questions"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Sources and limitations out loud. According to a 2024 study by. The data on this slide comes from. One limitation of this research is. We should be careful not to overgeneralise."
+   ],
+   "th": [
+    "บอกแหล่งที่มาและข้อจำกัดด้วยวาจา According to a 2024 study by / The data on this slide comes from / One limitation of this research is / We should be careful not to overgeneralise"
+   ],
+   "head": "Credibility",
+   "rows": [
+    [
+     "source",
+     "According to a 2024 study by Chen, …"
+    ],
+    [
+     "slide",
+     "The data on this slide comes from the city council."
+    ],
+    [
+     "limitation",
+     "One limitation is that the sample was small."
+    ],
+    [
+     "caution",
+     "So we should be careful not to overgeneralise."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Handling questions. Thank and repeat the question. Answer briefly. If you don't know, say so honestly and offer to follow up. If it's unclear, ask to clarify."
+   ],
+   "th": [
+    "รับคำถาม ขอบคุณและทวนคำถาม ตอบสั้น ๆ ถ้าไม่รู้ บอกตรง ๆ และเสนอตามไปหาคำตอบ ถ้าไม่ชัด ขอให้อธิบาย"
+   ],
+   "head": "Questions",
+   "rows": [
+    [
+     "thank + repeat",
+     "That's a great question. So you're asking whether…"
+    ],
+    [
+     "don't know",
+     "I'm not sure, but I'll look into it and get back to you."
+    ],
+    [
+     "unclear",
+     "Could you clarify what you mean by…?"
+    ],
+    [
+     "off topic",
+     "That's interesting, but slightly beyond today's focus."
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Key moments from a model seminar on campus transport. The details are a sample to show the shape."
+   ],
+   "th": [
+    "ช่วงสำคัญจากสัมมนาตัวอย่างเรื่องการเดินทางในมหาวิทยาลัย รายละเอียดเป็นตัวอย่างเพื่อแสดงรูปแบบ"
+   ],
+   "head": "Model moments",
+   "v": "brian",
+   "items": [
+    [
+     "**How many of you** waited more than ten minutes for a bus this week?",
+     "hook"
+    ],
+    [
+     "**According to** the university's own survey, waiting times have **roughly doubled**.",
+     "source + rounded data"
+    ],
+    [
+     "**One limitation** is that the survey only covered weekday mornings.",
+     "limitation"
+    ],
+    [
+     "**So, remember that ten-minute wait?** A second route could cut it in half.",
+     "callback"
+    ],
+    [
+     "**That's a great question. I'm not sure**, but I'll check the budget figures and get back to you.",
+     "honest answer"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "When you don't know an answer, honesty plus a follow-up keeps your credibility. Making something up or ignoring the question damages it.",
+    "The answer is: I'm not sure, but I'll look into it."
+   ],
+   "th": [
+    "เมื่อไม่รู้คำตอบ ความซื่อตรงพร้อมการตามต่อรักษาความน่าเชื่อถือ แต่งเรื่องหรือเมินคำถามทำลายมัน",
+    "คำตอบคือ I'm not sure, but I'll look into it"
+   ],
+   "head": "Best answer to a hard question",
+   "q": "Someone asks a question you can't answer. What's best?",
+   "o": [
+    "Make up a confident answer.",
+    "That's a great question. I'm not sure, but I'll look into it and get back to you.",
+    "Ignore it and move on.",
+    "Say the question is irrelevant."
+   ],
+   "a": 1,
+   "why": "ซื่อตรง + เสนอตามคำตอบ"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Hook and roadmap. Three points with rounded data and named sources. One honest limitation. A callback. Then thank, repeat, answer, and be honest when you don't know.",
+    "Practise it out loud three times with a timer. The third run is always the best."
+   ],
+   "th": [
+    "hook และแผน สามประเด็นพร้อมข้อมูลปัดและแหล่งที่มา ข้อจำกัดหนึ่งข้อ การย้อนกลับ แล้วขอบคุณ ทวน ตอบ และซื่อตรงเมื่อไม่รู้",
+    "ซ้อมออกเสียงจับเวลาสามรอบ รอบที่สามดีที่สุดเสมอ"
+   ],
+   "text": "**0–1** hook + roadmap · **1–8** 3 ประเด็น: claim · ข้อมูลปัด · **According to…** · **8–9** **One limitation is…** + callback · **9–10** คำถาม: **That's a great question. So you're asking… · I'm not sure, but I'll look into it · Could you clarify…?** · ซ้อม 3 รอบจับเวลา"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "How should a seminar presentation start?",
+   "o": [
+    "with questions",
+    "with an apology",
+    "with the references",
+    "a hook and a plan"
+   ],
+   "a": 3,
+   "why": "hook + แผน"
+  },
+  {
+   "q": "'According to a 2024 study by Chen…' does what?",
+   "o": [
+    "names a source",
+    "asks a question",
+    "ends the talk",
+    "apologises"
+   ],
+   "a": 0,
+   "why": "บอกแหล่งที่มา"
+  },
+  {
+   "q": "Why mention a limitation?",
+   "o": [
+    "it weakens everything",
+    "it shows honesty",
+    "it's required by law",
+    "to fill time"
+   ],
+   "a": 1,
+   "why": "ซื่อตรงและคิดวิพากษ์"
+  },
+  {
+   "q": "Best response when you don't know the answer:",
+   "o": [
+    "Ignore the question.",
+    "Make something up.",
+    "I’m not sure; I’ll check.",
+    "That's a stupid question."
+   ],
+   "a": 2,
+   "why": "ซื่อตรง"
+  },
+  {
+   "q": "'So you're asking whether…' helps you:",
+   "o": [
+    "change topic",
+    "avoid the question",
+    "end the session",
+    "repeat the question"
+   ],
+   "a": 3,
+   "why": "ทวนคำถาม"
+  },
+  {
+   "q": "'Could you clarify what you mean by…?' is used when:",
+   "o": [
+    "it is unclear",
+    "you know the answer",
+    "you want to leave",
+    "the time is up"
+   ],
+   "a": 0,
+   "why": "คำถามไม่ชัด"
+  },
+  {
+   "q": "A callback conclusion:",
+   "o": [
+    "introduces new data",
+    "echoes the hook",
+    "lists references",
+    "asks for applause"
+   ],
+   "a": 1,
+   "why": "ย้อนกลับไปที่ hook"
+  },
+  {
+   "q": "How should you present data aloud?",
+   "o": [
+    "skip it",
+    "read every decimal",
+    "round it, explain it",
+    "show it without speaking"
+   ],
+   "a": 2,
+   "why": "ปัดและตีความ"
+  },
+  {
+   "q": "'That's slightly beyond today's focus' is used for:",
+   "o": [
+    "a source",
+    "a great question",
+    "the conclusion",
+    "off-topic questions"
+   ],
+   "a": 3,
+   "why": "คำถามนอกเรื่อง"
+  },
+  {
+   "q": "How many times should you rehearse out loud?",
+   "o": [
+    "three times",
+    "never",
+    "once silently",
+    "fifty times"
+   ],
+   "a": 0,
+   "why": "ราวสามรอบ"
+  },
+  {
+   "q": "'We should be careful not to overgeneralise' shows:",
+   "o": [
+    "certainty",
+    "caution",
+    "a joke",
+    "a question"
+   ],
+   "a": 1,
+   "why": "ระมัดระวัง"
+  },
+  {
+   "q": "Roughly how much of a 10-minute talk goes to the main points?",
+   "o": [
+    "all ten",
+    "one minute",
+    "about seven",
+    "none"
+   ],
+   "a": 2,
+   "why": "ราวเจ็ดนาที"
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "id": "I37",
+ "week": 43,
+ "level": "C1",
+ "track": "ielts",
+ "title_th": "โครงสร้างเรียงความโต้แย้งระดับมหาวิทยาลัย: thesis, signposting และ counter-argument",
+ "title_en": "The university argumentative essay",
+ "goal_th": "เขียนเรียงความโต้แย้งระดับมหาวิทยาลัย (1,500–2,500 คำ) ซึ่งต่างจาก IELTS: thesis statement ที่ชัดและโต้แย้งได้ บทนำที่บอกแผน (This essay will first…) ย่อหน้าที่มี topic sentence และหลักฐานจากแหล่งอ้างอิง ส่วนโต้แย้งฝ่ายตรงข้าม การใช้ signposting ระหว่างส่วน และบทสรุปที่สังเคราะห์ ไม่ใช่แค่ซ้ำ พร้อมอ้างอิงอย่างถูกต้อง",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "IELTS gives you forty minutes and two hundred and fifty words. University gives you three weeks and two thousand. The skills are the same, but the scale changes everything.",
+    "Today: how a university argumentative essay is built, from thesis to conclusion."
+   ],
+   "th": [
+    "IELTS ให้สี่สิบนาทีกับสองร้อยห้าสิบคำ มหาวิทยาลัยให้สามสัปดาห์กับสองพันคำ ทักษะเดียวกัน แต่ขนาดเปลี่ยนทุกอย่าง",
+    "วันนี้ เรียงความโต้แย้งระดับมหาวิทยาลัยสร้างอย่างไร ตั้งแต่ thesis ถึงบทสรุป"
+   ],
+   "big": "250 → 2,000 words",
+   "sub": "Scaling up your argument"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "The thesis is one sentence that makes a clear, arguable claim. Not a fact. Not a topic. A position someone could disagree with."
+   ],
+   "th": [
+    "thesis คือประโยคเดียวที่เป็นข้อกล่าวอ้างที่ชัดและโต้แย้งได้ ไม่ใช่ข้อเท็จจริง ไม่ใช่หัวข้อ แต่เป็นจุดยืนที่คนอื่นไม่เห็นด้วยได้"
+   ],
+   "head": "A strong thesis",
+   "rows": [
+    [
+     "topic (weak)",
+     "This essay is about social media."
+    ],
+    [
+     "fact (weak)",
+     "Many teenagers use social media."
+    ],
+    [
+     "thesis (strong)",
+     "Schools should teach social media literacy, because banning phones fails to prepare students for online life."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "The structure. Introduction with context, thesis and plan. Body sections, each with a claim and evidence from sources. A section on counter-arguments. A conclusion that synthesises."
+   ],
+   "th": [
+    "โครงสร้าง บทนำที่มีบริบท thesis และแผน ส่วนเนื้อหาแต่ละส่วนมีข้อกล่าวอ้างและหลักฐานจากแหล่งอ้างอิง ส่วนข้อโต้แย้งฝ่ายตรงข้าม และบทสรุปที่สังเคราะห์"
+   ],
+   "head": "Essay map",
+   "rows": [
+    [
+     "introduction",
+     "context → thesis → 'This essay will first… then… finally…'"
+    ],
+    [
+     "body sections",
+     "claim → evidence (cited) → analysis → link"
+    ],
+    [
+     "counter-argument",
+     "strongest opposing view → response"
+    ],
+    [
+     "conclusion",
+     "synthesise, implications, no new evidence"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Signposting guides the reader through a long text. Having established that, this essay now turns to. A further consideration is. Taken together, these findings suggest."
+   ],
+   "th": [
+    "signposting นำผู้อ่านผ่านข้อความยาว Having established that, this essay now turns to / A further consideration is / Taken together, these findings suggest"
+   ],
+   "head": "Signposting at length",
+   "rows": [
+    [
+     "plan",
+     "This essay will first examine…, then consider…, before arguing that…"
+    ],
+    [
+     "move on",
+     "Having established X, this essay now turns to Y."
+    ],
+    [
+     "add",
+     "A further consideration is…"
+    ],
+    [
+     "synthesise",
+     "Taken together, these findings suggest that…"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "A summary conclusion repeats. A synthesising conclusion connects the points and says what they mean together, and why it matters."
+   ],
+   "th": [
+    "บทสรุปแบบสรุปซ้ำ แบบสังเคราะห์เชื่อมประเด็นและบอกว่ารวมกันแล้วหมายถึงอะไร และทำไมสำคัญ"
+   ],
+   "head": "Repeat vs synthesise",
+   "a": {
+    "title": "Repeats",
+    "items": [
+     "In conclusion, social media has benefits and problems, and schools should teach it."
+    ]
+   },
+   "b": {
+    "title": "Synthesises",
+    "items": [
+     "**Taken together**, the evidence suggests that bans address the symptom, not the cause; **teaching critical use is therefore** both more effective and more realistic."
+    ]
+   }
+  },
+  {
+   "k": "exam",
+   "say": [
+    "A thesis must be a clear, arguable position. A and C are just a topic and a fact. D is a question. B takes a position someone could challenge.",
+    "The answer is B."
+   ],
+   "th": [
+    "thesis ต้องเป็นจุดยืนที่ชัดและโต้แย้งได้ A และ C เป็นแค่หัวข้อและข้อเท็จจริง D เป็นคำถาม B มีจุดยืนที่คนอื่นค้านได้",
+    "คำตอบคือ B"
+   ],
+   "head": "Which is the best thesis?",
+   "q": "Which is the strongest thesis statement?",
+   "o": [
+    "This essay discusses tourism in Thailand.",
+    "Thailand should limit visitor numbers at fragile heritage sites to protect them for future generations.",
+    "Many tourists visit Thailand every year.",
+    "Is tourism good or bad for Thailand?"
+   ],
+   "a": 1,
+   "why": "จุดยืนชัด + โต้แย้งได้ + มีเหตุผล"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "One arguable thesis. A plan in the introduction. Sections with claims, sources and analysis. A counter-argument. A conclusion that synthesises.",
+    "Long essays need more signposts, not more linking words."
+   ],
+   "th": [
+    "thesis หนึ่งประโยคที่โต้แย้งได้ แผนในบทนำ ส่วนที่มีข้อกล่าวอ้าง แหล่งอ้างอิง และการวิเคราะห์ ข้อโต้แย้งฝ่ายตรงข้าม บทสรุปที่สังเคราะห์",
+    "เรียงความยาวต้องการ signpost มากขึ้น ไม่ใช่คำเชื่อมมากขึ้น"
+   ],
+   "text": "**Thesis** = จุดยืนที่โต้แย้งได้ 1 ประโยค · บทนำ: บริบท → thesis → **This essay will first…** · เนื้อหา: claim → **หลักฐานอ้างอิง** → วิเคราะห์ → link · **counter-argument** · บทสรุป: **Taken together…** (สังเคราะห์ ไม่มีหลักฐานใหม่)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "A thesis statement should be:",
+   "o": [
+    "a question",
+    "a general topic",
+    "a well-known fact",
+    "an arguable claim"
+   ],
+   "a": 3,
+   "why": "จุดยืนที่โต้แย้งได้"
+  },
+  {
+   "q": "Where does the thesis usually appear?",
+   "o": [
+    "in the introduction",
+    "in the conclusion only",
+    "in the title",
+    "in the references"
+   ],
+   "a": 0,
+   "why": "บทนำ"
+  },
+  {
+   "q": "'This essay will first examine…' is part of:",
+   "o": [
+    "the conclusion",
+    "the plan",
+    "a body paragraph",
+    "the references"
+   ],
+   "a": 1,
+   "why": "บอกแผน"
+  },
+  {
+   "q": "What should body sections include?",
+   "o": [
+    "only questions",
+    "only personal stories",
+    "cited claims",
+    "no sources"
+   ],
+   "a": 2,
+   "why": "ข้อกล่าวอ้าง + หลักฐาน"
+  },
+  {
+   "q": "A good conclusion should:",
+   "o": [
+    "start a new topic",
+    "add new evidence",
+    "change the thesis",
+    "synthesise"
+   ],
+   "a": 3,
+   "why": "สังเคราะห์"
+  },
+  {
+   "q": "'Having established that…, this essay now turns to…' is:",
+   "o": [
+    "signposting",
+    "a citation",
+    "a thesis",
+    "a question"
+   ],
+   "a": 0,
+   "why": "ป้ายบอกทาง"
+  },
+  {
+   "q": "Why include a counter-argument section?",
+   "o": [
+    "to change your mind",
+    "to weigh other views",
+    "to make it longer only",
+    "it's not needed"
+   ],
+   "a": 1,
+   "why": "แสดงว่าพิจารณามุมอื่น"
+  },
+  {
+   "q": "Which is a topic, not a thesis?",
+   "o": [
+    "Universities must cap fees.",
+    "Cities should tax cars to cut emissions.",
+    "This essay is about climate change.",
+    "Schools should ban junk food."
+   ],
+   "a": 2,
+   "why": "แค่หัวข้อ"
+  },
+  {
+   "q": "'Taken together, these findings suggest…' is used to:",
+   "o": [
+    "give an example",
+    "introduce a new source",
+    "ask a question",
+    "synthesise"
+   ],
+   "a": 3,
+   "why": "สังเคราะห์"
+  },
+  {
+   "q": "Should a conclusion introduce new evidence?",
+   "o": [
+    "No",
+    "Yes, always",
+    "Only statistics",
+    "Only quotations"
+   ],
+   "a": 0,
+   "why": "ไม่"
+  },
+  {
+   "q": "Long essays mainly need more:",
+   "o": [
+    "slang",
+    "signposting",
+    "exclamation marks",
+    "short sentences"
+   ],
+   "a": 1,
+   "why": "ป้ายบอกทาง"
+  },
+  {
+   "q": "What's the main difference from IELTS essays?",
+   "o": [
+    "no paragraphs",
+    "no thesis needed",
+    "length and sources",
+    "only opinions"
+   ],
+   "a": 2,
+   "why": "ความยาว แหล่งอ้างอิง ความลึก"
+  }
+ ]
+}

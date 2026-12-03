@@ -1,0 +1,351 @@
+{
+ "id": "C19",
+ "week": 38,
+ "level": "C1",
+ "track": "slang",
+ "title_th": "คำเน้นและคำเติมแบบอเมริกัน: super, totally, literally, kind of, you know",
+ "title_en": "Casual intensifiers and fillers",
+ "goal_th": "เข้าใจและใช้คำเน้นแบบสบาย ๆ (super, totally, so, way, literally, insanely, lowkey / highkey) และคำเติม (like, you know, I mean, kind of, sort of, basically) แบบเจ้าของภาษาอเมริกันรุ่นใหม่ รู้ความหมายที่เปลี่ยนไป (literally ใช้เน้นแทน figuratively) รู้ว่าใช้แค่ไหนไม่ให้ฟังเยอะเกิน และไม่ใช้ในงานเขียนหรือการสอบพูดทางการ",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "That party was, like, literally the best night ever. Lowkey I didn't wanna leave. Native speakers talk like this all the time. If you only know textbook English, half of it sounds like noise.",
+    "Today: the casual words that crank meaning up, or soften it down."
+   ],
+   "th": [
+    "That party was, like, literally the best night ever. Lowkey I didn't wanna leave. เจ้าของภาษาพูดแบบนี้ตลอด ถ้ารู้แต่ภาษาตำรา ครึ่งหนึ่งจะฟังเหมือนเสียงรบกวน",
+    "วันนี้ คำสบาย ๆ ที่ทำให้ความหมายแรงขึ้น หรือเบาลง"
+   ],
+   "big": "Literally the best",
+   "sub": "Turning it up, turning it down"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Turning it up. Super, totally, so, way, insanely. Way too expensive. Super tired. Totally worth it."
+   ],
+   "th": [
+    "เพิ่มความแรง super, totally, so, way, insanely / way too expensive / super tired / totally worth it"
+   ],
+   "head": "Intensifiers",
+   "rows": [
+    [
+     "super",
+     "super tired · super nice"
+    ],
+    [
+     "totally",
+     "totally worth it · I totally forgot"
+    ],
+    [
+     "way",
+     "way too expensive · way better"
+    ],
+    [
+     "insanely",
+     "insanely good · insanely busy"
+    ],
+    [
+     "highkey",
+     "highkey obsessed (= openly, a lot)"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Literally used to mean exactly, not figuratively. Now people use it just for emphasis. I literally died laughing doesn't mean anyone died.",
+    "Lowkey means a little, or secretly. Lowkey hungry. Lowkey I like that song."
+   ],
+   "th": [
+    "literally เคยแปลว่า ตามตัวอักษรจริง ๆ ตอนนี้คนใช้แค่เน้น I literally died laughing ไม่ได้แปลว่ามีใครตาย",
+    "lowkey แปลว่า นิดหน่อย หรือแอบ ๆ lowkey hungry / lowkey I like that song"
+   ],
+   "head": "Literally and lowkey",
+   "rows": [
+    [
+     "literally (emphasis)",
+     "I literally can't move. (= I'm very tired)"
+    ],
+    [
+     "lowkey",
+     "I'm lowkey nervous. (= a bit / secretly)"
+    ],
+    [
+     "highkey",
+     "I highkey love this. (= openly, a lot)"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Turning it down, or buying time. Kind of, sort of, like, you know, I mean, basically. They soften a statement or fill a pause."
+   ],
+   "th": [
+    "ลดความแรง หรือซื้อเวลา kind of, sort of, like, you know, I mean, basically ทำให้คำพูดนุ่มลงหรือเติมช่วงหยุด"
+   ],
+   "head": "Softeners and fillers",
+   "rows": [
+    [
+     "kind of / sort of",
+     "It's kind of expensive. (= a bit)"
+    ],
+    [
+     "like",
+     "It was, like, ten dollars. (= about) · She was like, 'No way!' (= said)"
+    ],
+    [
+     "you know",
+     "It's just, you know, a lot of work."
+    ],
+    [
+     "basically",
+     "Basically, we missed the bus."
+    ]
+   ]
+  },
+  {
+   "k": "dialogue",
+   "say": [
+    "Two friends after a concert. Count the intensifiers and fillers."
+   ],
+   "th": [
+    "เพื่อนสองคนหลังคอนเสิร์ต นับคำเน้นและคำเติม"
+   ],
+   "head": "After the concert",
+   "cast": [
+    {
+     "name": "Jay",
+     "v": "chris"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Dude, that concert was insanely good.",
+     "เฮ้ย คอนเสิร์ตดีบ้าไปเลย"
+    ],
+    [
+     1,
+     "Right? I'm literally still shaking. The tickets were way too expensive, but totally worth it.",
+     "ใช่ไหม ฉันยังสั่นอยู่เลย ตั๋วแพงเกินไปมาก แต่คุ้มสุด ๆ"
+    ],
+    [
+     0,
+     "And the guitarist was, like, super close to us.",
+     "แล้วมือกีตาร์ก็อยู่ใกล้เรามากเลย"
+    ],
+    [
+     1,
+     "I know. I'm lowkey hungry now, though. Basically, I didn't eat all day.",
+     "ใช่ แต่ตอนนี้แอบหิว คือทั้งวันยังไม่ได้กินอะไรเลย"
+    ],
+    [
+     0,
+     "Same. Let's grab some, you know, actual food.",
+     "เหมือนกัน ไปหาอะไรกินจริง ๆ จัง ๆ กันเถอะ"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Two traps: using them too much, and using them in formal settings like IELTS or emails."
+   ],
+   "th": [
+    "สองกับดัก ใช้มากเกิน และใช้ในสถานการณ์ทางการอย่าง IELTS หรืออีเมล"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "So, like, I was, like, super, like, totally tired, like.",
+     "I was **super** tired.",
+     "หนึ่งคำต่อประโยคพอ"
+    ],
+    [
+     "(IELTS) The policy is literally insanely bad.",
+     "The policy has **serious** weaknesses.",
+     "ภาษาสอบใช้ระดับกลาง-ทางการ"
+    ],
+    [
+     "(Email to professor) I'm lowkey confused about the essay.",
+     "I'm **a little** unsure about the essay.",
+     "อีเมลทางการ"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Lowkey means a little, or secretly. The speaker is a bit excited, but not showing it much. The other options take it literally or reverse it.",
+    "The answer is: a little, quietly excited."
+   ],
+   "th": [
+    "lowkey แปลว่านิดหน่อย หรือแอบ ๆ ผู้พูดตื่นเต้นนิด ๆ แต่ไม่แสดงออกมาก",
+    "คำตอบคือ ตื่นเต้นนิดหน่อยแบบเงียบ ๆ"
+   ],
+   "head": "What does it mean?",
+   "q": "'I'm lowkey excited about the trip.' The speaker is:",
+   "o": [
+    "not excited at all about it",
+    "a little, quietly excited",
+    "extremely and loudly excited",
+    "angry about the trip plan"
+   ],
+   "a": 1,
+   "why": "lowkey = นิดหน่อย / แอบ ๆ"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Up: super, totally, way, insanely, highkey. Down: kind of, sort of, lowkey. Fillers: like, you know, I mean, basically. Literally now often just means very.",
+    "Understand all of them. Use one or two with friends. Keep them out of exams and emails."
+   ],
+   "th": [
+    "ขึ้น: super, totally, way, insanely, highkey ลง: kind of, sort of, lowkey เติม: like, you know, I mean, basically literally ตอนนี้มักแปลว่า มาก",
+    "เข้าใจทั้งหมด ใช้สักหนึ่งสองคำกับเพื่อน ไม่ใช้ในการสอบและอีเมล"
+   ],
+   "text": "เพิ่ม: **super · totally · way · insanely · highkey · literally** (= มาก) · ลด: **kind of · sort of · lowkey** · เติม: **like · you know · I mean · basically** · like = about / said · ใช้กับเพื่อน 1–2 คำต่อประโยค · **ไม่ใช้ในสอบ อีเมล งานเขียน**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'This pizza is way better than the last one.' Way means:",
+   "o": [
+    "a road",
+    "a method",
+    "a little",
+    "much"
+   ],
+   "a": 3,
+   "why": "way = มาก (เน้น)"
+  },
+  {
+   "q": "'I literally died laughing.' This means:",
+   "o": [
+    "the speaker laughed a lot",
+    "the speaker actually died",
+    "the speaker was sad",
+    "the speaker couldn't laugh"
+   ],
+   "a": 0,
+   "why": "literally ใช้เน้น"
+  },
+  {
+   "q": "'It's kind of expensive.' means:",
+   "o": [
+    "very, very expensive indeed",
+    "a bit expensive",
+    "free of charge for everyone",
+    "cheap compared with others"
+   ],
+   "a": 1,
+   "why": "kind of = ค่อนข้าง / นิดหน่อย"
+  },
+  {
+   "q": "'It was like ten dollars.' Like means:",
+   "o": [
+    "similar to",
+    "enjoy",
+    "about",
+    "exactly"
+   ],
+   "a": 2,
+   "why": "like = ประมาณ"
+  },
+  {
+   "q": "'She was like, \"No way!\"' Like here means:",
+   "o": [
+    "she enjoyed",
+    "she disagreed with like",
+    "she looked similar",
+    "she said"
+   ],
+   "a": 3,
+   "why": "be like = พูดว่า"
+  },
+  {
+   "q": "'I'm highkey obsessed with this show.' means:",
+   "o": [
+    "openly and very obsessed",
+    "a little interested in it",
+    "secretly bored by it",
+    "not interested at all"
+   ],
+   "a": 0,
+   "why": "highkey = เปิดเผย มาก"
+  },
+  {
+   "q": "Where should you avoid 'super' and 'literally'?",
+   "o": [
+    "chatting with friends at a café",
+    "IELTS Writing and formal emails",
+    "text messages to your close friends",
+    "social media posts and comments"
+   ],
+   "a": 1,
+   "why": "บริบททางการ"
+  },
+  {
+   "q": "'Basically, we missed the bus.' Basically introduces:",
+   "o": [
+    "a scientific fact from a study",
+    "a question to the listener",
+    "a summary of what happened",
+    "a formal complaint letter"
+   ],
+   "a": 2,
+   "why": "สรุปเรื่อง"
+  },
+  {
+   "q": "Using 'like' in every phrase makes you sound:",
+   "o": [
+    "more fluent and more natural",
+    "very formal and academic",
+    "like a university professor",
+    "less clear and less confident"
+   ],
+   "a": 3,
+   "why": "ใช้มากเกินฟังไม่มั่นใจ"
+  },
+  {
+   "q": "'Totally worth it' means:",
+   "o": [
+    "completely worth it",
+    "not worth it at all, sadly",
+    "maybe worth it, not sure",
+    "worth about half the price"
+   ],
+   "a": 0,
+   "why": "totally = สุด ๆ"
+  },
+  {
+   "q": "Which is the most formal way to say 'super tired'?",
+   "o": [
+    "insanely tired, like, really",
+    "extremely tired",
+    "literally dead right now",
+    "lowkey dead after today"
+   ],
+   "a": 1,
+   "why": "extremely = ทางการกว่า"
+  },
+  {
+   "q": "'You know' in 'It's just, you know, a lot.' is used to:",
+   "o": [
+    "ask the listener a real question",
+    "show strong disagreement with them",
+    "fill a pause and invite agreement",
+    "end the sentence and the conversation"
+   ],
+   "a": 2,
+   "why": "คำเติม ชวนให้เห็นด้วย"
+  }
+ ]
+}

@@ -1,0 +1,312 @@
+{
+ "id": "G54",
+ "week": 45,
+ "level": "C1",
+ "track": "grammar",
+ "title_th": "Appositive และ relative clause ขั้นสูง: of whom, in which, whose, a figure that…",
+ "title_en": "Appositives and advanced relative clauses",
+ "goal_th": "อัดข้อมูลในประโยคด้วย appositive (Dr Lee, a leading expert, …) และ relative clause ขั้นสูง: quantifier + of whom / of which (most of whom, some of which), preposition + which / whom (the extent to which, the period during which), whose กับสิ่งของ (a company whose profits…), และ which ที่ขยายทั้งประโยค ใช้คอมมาให้ถูกระหว่างแบบจำกัดกับไม่จำกัดความหมาย",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Two hundred students applied. Most of them were international. Two sentences. Or one: two hundred students applied, most of whom were international. Tighter, smoother, and very academic.",
+    "Today: appositives and advanced relative clauses, the tools for packing information neatly."
+   ],
+   "th": [
+    "นักศึกษาสองร้อยคนสมัคร ส่วนใหญ่เป็นนักศึกษาต่างชาติ สองประโยค หรือประโยคเดียว two hundred students applied, most of whom were international กระชับกว่า ลื่นกว่า และวิชาการมาก",
+    "วันนี้ appositive และ relative clause ขั้นสูง เครื่องมือสำหรับอัดข้อมูลอย่างเรียบร้อย"
+   ],
+   "big": "…most of whom…",
+   "sub": "Pack information neatly"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "An appositive is a noun phrase that renames the noun before it, between commas. Dr Lee, a leading climate scientist, disagreed. Bangkok, the capital, is crowded."
+   ],
+   "th": [
+    "appositive คือนามวลีที่เรียกคำนามข้างหน้าอีกชื่อหนึ่ง อยู่ระหว่างคอมมา Dr Lee, a leading climate scientist, disagreed / Bangkok, the capital, is crowded"
+   ],
+   "head": "Appositives",
+   "rows": [
+    [
+     "person",
+     "Dr Lee, **a leading climate scientist**, disagreed."
+    ],
+    [
+     "place",
+     "Chiang Mai, **the largest city in the north**, …"
+    ],
+    [
+     "thing",
+     "The report, **a 200-page study**, …"
+    ],
+    [
+     "no 'who is'",
+     "→ shorter than a relative clause"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Quantifier plus of whom or of which. Most of whom, some of which, none of whom, all of which. Use whom for people, which for things. Never them or it."
+   ],
+   "th": [
+    "quantifier + of whom หรือ of which most of whom, some of which, none of whom, all of which ใช้ whom กับคน which กับสิ่งของ ห้ามใช้ them หรือ it"
+   ],
+   "head": "most of whom · some of which",
+   "rows": [
+    [
+     "people",
+     "200 students applied, **most of whom** were international."
+    ],
+    [
+     "things",
+     "We tested five apps, **two of which** worked well."
+    ],
+    [
+     "none",
+     "He has three brothers, **none of whom** live nearby."
+    ],
+    [
+     "not",
+     "✗ most of them (after a comma, in one sentence)"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Preposition plus which or whom, formal style. The extent to which. The period during which. The person to whom I spoke. And whose works for things too: a company whose profits fell."
+   ],
+   "th": [
+    "บุพบท + which หรือ whom แบบทางการ the extent to which / the period during which / the person to whom I spoke และ whose ใช้กับสิ่งของได้ด้วย a company whose profits fell"
+   ],
+   "head": "Preposition + which / whose",
+   "rows": [
+    [
+     "extent",
+     "the extent **to which** social media affects sleep"
+    ],
+    [
+     "time",
+     "the period **during which** prices rose"
+    ],
+    [
+     "person",
+     "the professor **to whom** I sent the email"
+    ],
+    [
+     "whose (thing)",
+     "a city **whose** population has doubled"
+    ],
+    [
+     "comment",
+     "Fees rose, **which** angered students."
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five academic sentences. Listen for how much information each one carries."
+   ],
+   "th": [
+    "ห้าประโยควิชาการ ฟังว่าแต่ละประโยคแบกข้อมูลมากแค่ไหน"
+   ],
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "Professor Chen, **an expert in urban design**, led the project.",
+     "appositive"
+    ],
+    [
+     "The survey reached 3,000 people, **most of whom** were under thirty.",
+     "most of whom"
+    ],
+    [
+     "The study examined **the extent to which** sleep affects grades.",
+     "the extent to which"
+    ],
+    [
+     "Singapore, **whose** public transport is world-class, has few traffic jams.",
+     "whose + สถานที่"
+    ],
+    [
+     "Many students work part-time, **which** reduces their study time.",
+     "which ขยายทั้งประโยค"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "After a comma and a quantifier, we need of whom for people. Of them and of who are wrong, and which is for things.",
+    "The answer is of whom: forty volunteers, half of whom were students."
+   ],
+   "th": [
+    "หลังคอมมาและ quantifier ต้องใช้ of whom กับคน",
+    "คำตอบคือ of whom"
+   ],
+   "head": "TOEIC Part 5",
+   "q": "The museum recruited forty volunteers, half ___ were university students.",
+   "o": [
+    "of them",
+    "of whom",
+    "of which",
+    "of who"
+   ],
+   "a": 1,
+   "why": "quantifier + of whom (คน)"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Appositives rename. Most of whom for people, some of which for things. To which, during which, to whom. Whose for people and things. Which to comment on a whole idea.",
+    "One or two per paragraph make your writing dense and smooth."
+   ],
+   "th": [
+    "appositive เรียกชื่ออีกแบบ most of whom กับคน some of which กับสิ่งของ to which, during which, to whom whose ใช้กับคนและสิ่งของ which ขยายทั้งความคิด",
+    "ย่อหน้าละหนึ่งสองครั้ง ทำให้งานเขียนแน่นและลื่น"
+   ],
+   "text": "appositive: **Dr Lee, a leading expert, …** · **most / some / none / all + of whom** (คน) / **of which** (สิ่ง) · **the extent to which · the period during which · to whom** · **whose** + คน/สิ่ง · **, which** ขยายทั้งประโยค · ห้าม of them หลังคอมมาในประโยคเดียว"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'Dr Kim, ___, gave the opening talk.'",
+   "o": [
+    "which economist",
+    "who a well-known economist",
+    "is a well-known economist",
+    "a well-known economist"
+   ],
+   "a": 3,
+   "why": "appositive"
+  },
+  {
+   "q": "'I have two sisters, both ___ live abroad.'",
+   "o": [
+    "of whom",
+    "of them",
+    "of which",
+    "who"
+   ],
+   "a": 0,
+   "why": "both of whom"
+  },
+  {
+   "q": "'We visited five temples, three ___ were over 500 years old.'",
+   "o": [
+    "of whom",
+    "of which",
+    "of them",
+    "which"
+   ],
+   "a": 1,
+   "why": "of which (สิ่ง)"
+  },
+  {
+   "q": "'The study measured the extent ___ stress affects memory.'",
+   "o": [
+    "of which",
+    "which",
+    "to which",
+    "that which"
+   ],
+   "a": 2,
+   "why": "the extent to which"
+  },
+  {
+   "q": "'A company ___ profits doubled' — fill the gap.",
+   "o": [
+    "that's",
+    "who's",
+    "which",
+    "whose"
+   ],
+   "a": 3,
+   "why": "whose + สิ่ง"
+  },
+  {
+   "q": "'Prices rose sharply, ___ surprised economists.'",
+   "o": [
+    "which",
+    "that",
+    "what",
+    "who"
+   ],
+   "a": 0,
+   "why": ", which ขยายทั้งประโยค"
+  },
+  {
+   "q": "'The person ___ I spoke was very helpful.' (formal)",
+   "o": [
+    "to who",
+    "to whom",
+    "whom to",
+    "which to"
+   ],
+   "a": 1,
+   "why": "to whom"
+  },
+  {
+   "q": "Which is correct?",
+   "o": [
+    "30 people came, most of them were students.",
+    "30 people came, most of who were students.",
+    "30 people came, most of whom were students.",
+    "30 people came, most which were students."
+   ],
+   "a": 2,
+   "why": "most of whom"
+  },
+  {
+   "q": "An appositive is:",
+   "o": [
+    "a conjunction",
+    "a type of verb",
+    "a question",
+    "a noun phrase that renames another noun"
+   ],
+   "a": 3,
+   "why": "นามวลีเรียกชื่อซ้ำ"
+  },
+  {
+   "q": "'The years ___ the war lasted were hard.' (formal)",
+   "o": [
+    "during which",
+    "which during",
+    "in that",
+    "when which"
+   ],
+   "a": 0,
+   "why": "during which"
+  },
+  {
+   "q": "'None of whom' refers to:",
+   "o": [
+    "things",
+    "people",
+    "places only",
+    "times"
+   ],
+   "a": 1,
+   "why": "คน"
+  },
+  {
+   "q": "Why use 'most of whom' instead of two sentences?",
+   "o": [
+    "It's required",
+    "It's informal",
+    "It's more concise and academic",
+    "It's shorter to spell"
+   ],
+   "a": 2,
+   "why": "กระชับและวิชาการ"
+  }
+ ]
+}

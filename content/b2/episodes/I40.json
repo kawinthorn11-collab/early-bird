@@ -1,0 +1,312 @@
+{
+ "id": "I40",
+ "week": 46,
+ "level": "C1",
+ "track": "ielts",
+ "title_th": "IELTS Writing Task 1: ช่วงคำศัพท์ — ไม่ซ้ำคำ increase ทั้งรายงาน",
+ "title_en": "IELTS Task 1: vocabulary range without repetition",
+ "goal_th": "เพิ่มช่วงคำศัพท์ใน Task 1: สลับคำนามและกริยา (rose → a rise), ใช้คำเหมือนของ increase / decrease / stay the same หลายแบบ เรียกข้อมูลหลายแบบ (the figure for, the proportion of, the number of, the share of) ใช้คำบอกเวลา (over the period, by 2025, in the following decade) และคำเปรียบเทียบ (compared with, whereas, while) โดยไม่ใช้คำหรูที่ผิดบริบท",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Increased. Increased. Increased. Decreased. Increased. Examiners see this in every second Task one answer, and it holds lexical resource at six.",
+    "Today: a toolkit of change words, data nouns and time phrases, so every sentence sounds fresh."
+   ],
+   "th": [
+    "Increased. Increased. Increased. Decreased. Increased. ผู้ตรวจเห็นแบบนี้ในทุก ๆ สองคำตอบของ Task 1 และมันกดคะแนนคำศัพท์ไว้ที่หก",
+    "วันนี้ ชุดเครื่องมือคำบอกการเปลี่ยนแปลง คำนามข้อมูล และวลีเวลา เพื่อให้ทุกประโยคฟังใหม่"
+   ],
+   "big": "Not 'increased' again",
+   "sub": "Task 1 vocabulary range"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Swap verbs and nouns. Prices rose sharply. There was a sharp rise in prices. Prices saw a sharp rise. Three structures, same fact."
+   ],
+   "th": [
+    "สลับกริยาและคำนาม Prices rose sharply / There was a sharp rise in prices / Prices saw a sharp rise สามโครงสร้าง ข้อเท็จจริงเดียว"
+   ],
+   "head": "Verb ↔ noun",
+   "rows": [
+    [
+     "verb",
+     "Sales rose sharply."
+    ],
+    [
+     "there was",
+     "There was a sharp rise in sales."
+    ],
+    [
+     "saw / experienced",
+     "Sales saw a sharp rise."
+    ],
+    [
+     "noun subject",
+     "A sharp rise in sales occurred."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Change words, grouped. Up: rose, climbed, grew, increased. Down: fell, dropped, declined, decreased. Flat: remained stable, levelled off, plateaued. Up and down: fluctuated."
+   ],
+   "th": [
+    "คำเปลี่ยนแปลง จัดกลุ่ม ขึ้น: rose, climbed, grew, increased / ลง: fell, dropped, declined, decreased / คงที่: remained stable, levelled off, plateaued / ขึ้นลง: fluctuated"
+   ],
+   "head": "Change words",
+   "rows": [
+    [
+     "up",
+     "rose · climbed · grew · went up · increased"
+    ],
+    [
+     "down",
+     "fell · dropped · declined · decreased · went down"
+    ],
+    [
+     "flat",
+     "remained stable · levelled off · plateaued · stayed constant"
+    ],
+    [
+     "up and down",
+     "fluctuated · was volatile"
+    ],
+    [
+     "peak / low",
+     "peaked at · hit a low of · bottomed out"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Name the data in different ways. The figure for. The number of. The proportion of. The share of. The percentage of. Use number for countables, amount for uncountables, proportion and share for parts of a whole."
+   ],
+   "th": [
+    "เรียกข้อมูลหลายแบบ the figure for / the number of / the proportion of / the share of / the percentage of / number กับนับได้ amount กับนับไม่ได้ proportion และ share กับส่วนของทั้งหมด"
+   ],
+   "head": "Data nouns",
+   "rows": [
+    [
+     "countable",
+     "the number of visitors"
+    ],
+    [
+     "uncountable",
+     "the amount of water"
+    ],
+    [
+     "part of whole",
+     "the proportion / share / percentage of students"
+    ],
+    [
+     "general",
+     "the figure for Japan"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five sentences about one made-up line graph. Notice no word repeats."
+   ],
+   "th": [
+    "ห้าประโยคเกี่ยวกับกราฟเส้นสมมติ สังเกตว่าไม่มีคำซ้ำ"
+   ],
+   "head": "Five sentences, no repeats",
+   "v": "george",
+   "items": [
+    [
+     "**The number of** cyclists **climbed** steadily between 2015 and 2020.",
+     "climbed"
+    ],
+    [
+     "**There was a slight dip in** the figure for 2021.",
+     "a slight dip"
+    ],
+    [
+     "The **share** of commuters using buses **remained stable** at around 30%.",
+     "remained stable"
+    ],
+    [
+     "Car use **peaked at** 55% in 2018, **before declining** sharply.",
+     "peaked / declining"
+    ],
+    [
+     "**By 2025**, walking had **overtaken** driving for short journeys.",
+     "overtaken"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Visitors are countable, so the number of. The amount of is for uncountables, and proportion needs a whole to be a part of.",
+    "The answer is the number of."
+   ],
+   "th": [
+    "visitors นับได้ จึงใช้ the number of",
+    "คำตอบคือ the number of"
+   ],
+   "head": "Choose the data noun",
+   "q": "___ visitors to the museum doubled between 2020 and 2025.",
+   "o": [
+    "The amount of",
+    "The number of",
+    "The proportion",
+    "The share"
+   ],
+   "a": 1,
+   "why": "นามนับได้ → the number of"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Swap verb and noun forms. Rotate rose, climbed, grew. Name the data: number, amount, proportion, share, figure. Add time phrases: by, over, in the following.",
+    "Variety, yes. Fancy words in the wrong place, no."
+   ],
+   "th": [
+    "สลับรูปกริยาและคำนาม หมุนเวียน rose, climbed, grew เรียกข้อมูล: number, amount, proportion, share, figure เพิ่มวลีเวลา: by, over, in the following",
+    "หลากหลาย ใช่ คำหรูผิดที่ ไม่"
+   ],
+   "text": "สลับรูป: **rose → a rise in → saw a rise** · ขึ้น: **rose · climbed · grew** · ลง: **fell · dropped · declined** · คงที่: **remained stable · levelled off · plateaued** · **fluctuated · peaked at · hit a low of** · ข้อมูล: **number** (นับได้) · **amount** (นับไม่ได้) · **proportion / share** · **figure for** · เวลา: **by 2025 · over the period**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which is a noun form of 'rose sharply'?",
+   "o": [
+    "a sharply",
+    "sharply rising",
+    "rose sharp",
+    "a sharp rise"
+   ],
+   "a": 3,
+   "why": "a sharp rise"
+  },
+  {
+   "q": "'The ___ of water used fell.'",
+   "o": [
+    "amount",
+    "number",
+    "many",
+    "few"
+   ],
+   "a": 0,
+   "why": "amount + นับไม่ได้"
+  },
+  {
+   "q": "Which means 'stayed the same'?",
+   "o": [
+    "fluctuated",
+    "plateaued",
+    "peaked",
+    "plummeted"
+   ],
+   "a": 1,
+   "why": "plateaued"
+  },
+  {
+   "q": "'Went up and down repeatedly' is:",
+   "o": [
+    "declined",
+    "levelled off",
+    "fluctuated",
+    "climbed"
+   ],
+   "a": 2,
+   "why": "fluctuated"
+  },
+  {
+   "q": "'The ___ of students who cycle' (part of a whole)",
+   "o": [
+    "figure of all",
+    "amount",
+    "number of many",
+    "proportion"
+   ],
+   "a": 3,
+   "why": "proportion"
+  },
+  {
+   "q": "Which is NOT a synonym of 'increased'?",
+   "o": [
+    "declined",
+    "grew",
+    "climbed",
+    "rose"
+   ],
+   "a": 0,
+   "why": "declined = ลด"
+  },
+  {
+   "q": "'Car use ___ at 55% in 2018.' (highest point)",
+   "o": [
+    "bottomed",
+    "peaked",
+    "dipped",
+    "levelled"
+   ],
+   "a": 1,
+   "why": "peaked at"
+  },
+  {
+   "q": "'By 2025, walking ___ driving.' (became bigger)",
+   "o": [
+    "is overtaking",
+    "overtake",
+    "had overtaken",
+    "overtaken"
+   ],
+   "a": 2,
+   "why": "had overtaken"
+  },
+  {
+   "q": "Why vary change words in Task 1?",
+   "o": [
+    "it's not useful",
+    "to make it longer",
+    "examiners like synonyms only",
+    "to improve lexical resource"
+   ],
+   "a": 3,
+   "why": "ช่วงคำศัพท์"
+  },
+  {
+   "q": "'There was a slight ___ in 2021.' (small fall)",
+   "o": [
+    "dip",
+    "peak",
+    "surge",
+    "climb"
+   ],
+   "a": 0,
+   "why": "dip"
+  },
+  {
+   "q": "'The figure for Japan' refers to:",
+   "o": [
+    "a picture of Japan",
+    "the data value for Japan",
+    "Japan's population only",
+    "a statue"
+   ],
+   "a": 1,
+   "why": "ค่าข้อมูล"
+  },
+  {
+   "q": "Using a rare word in the wrong context can:",
+   "o": [
+    "have no effect",
+    "always raise it",
+    "lower your score",
+    "impress every examiner"
+   ],
+   "a": 2,
+   "why": "ลดคะแนน"
+  }
+ ]
+}

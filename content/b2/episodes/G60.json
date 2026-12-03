@@ -1,0 +1,308 @@
+{
+ "id": "G60",
+ "week": 51,
+ "level": "C1",
+ "track": "grammar",
+ "title_th": "สรุปแกรมมาร์ C1 ภาค 2: เน้น สมมติ เชื่อม และน้ำเสียง",
+ "title_en": "C1 grammar roundup 2: emphasis, hypotheticals, connectors and tone",
+ "goal_th": "รวบรวมโครงสร้าง C1 ภาคสอง: การเน้น (cleft, fronting, inversion, emphatic do, whatsoever) ความหมายสมมติ (It's high time, as if, if only, would rather + V2) คำเชื่อมทางการ (given that, albeit, notwithstanding, whereby) ความสุภาพด้วย tense (I was wondering) subjunctive (recommend that he go) และ ellipsis / substitution (so, not, do so, one)",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Part two of the roundup. Not how sentences are built, but how they feel: emphasis, imagination, connection and politeness.",
+    "If any screen feels unfamiliar, the week number is your rewatch guide."
+   ],
+   "th": [
+    "ภาคสองของการสรุป ไม่ใช่ประโยคสร้างอย่างไร แต่ประโยครู้สึกอย่างไร การเน้น จินตนาการ การเชื่อมโยง และความสุภาพ",
+    "ถ้าหน้าจอไหนไม่คุ้น เลขสัปดาห์คือคู่มือดูซ้ำ"
+   ],
+   "big": "How sentences feel",
+   "sub": "Roundup part 2"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Emphasis. Clefts: what I need is, it was Mai who. Inversion after negatives: never have I, not only did. Emphatic do, the very, whatsoever."
+   ],
+   "th": [
+    "การเน้น cleft: what I need is, it was Mai who / inversion หลังคำปฏิเสธ: never have I, not only did / emphatic do, the very, whatsoever"
+   ],
+   "head": "Emphasis (W28, W30, W43)",
+   "rows": [
+    [
+     "cleft",
+     "What surprised me was the price. · It was Ken who called."
+    ],
+    [
+     "inversion",
+     "Not only did she pass… · Had I known…"
+    ],
+    [
+     "emphatic do",
+     "I do understand."
+    ],
+    [
+     "intensifiers",
+     "the very first · no reason whatsoever · by far the best"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Hypothetical meaning. Past forms for unreal ideas. It's high time we left. As if he knew. If only I had. I'd rather you didn't."
+   ],
+   "th": [
+    "ความหมายสมมติ รูปอดีตกับความคิดที่ไม่จริง It's high time we left / As if he knew / If only I had / I'd rather you didn't"
+   ],
+   "head": "Hypotheticals (W34, W42)",
+   "rows": [
+    [
+     "it's time",
+     "It's high time the city acted."
+    ],
+    [
+     "as if",
+     "He talks as if he owned the place."
+    ],
+    [
+     "if only",
+     "If only I had more time. · If only I'd listened."
+    ],
+    [
+     "would rather",
+     "I'd rather you didn't post that."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Connection and tone. Formal connectors: given that, albeit, notwithstanding, whereby. Politeness through tense: I was wondering if. Subjunctive: we recommend that he go. Ellipsis: I hope so, neither do I."
+   ],
+   "th": [
+    "การเชื่อมและน้ำเสียง คำเชื่อมทางการ: given that, albeit, notwithstanding, whereby / สุภาพด้วย tense: I was wondering if / subjunctive: we recommend that he go / ellipsis: I hope so, neither do I"
+   ],
+   "head": "Connectors and tone (W31, W33, W38, W41)",
+   "rows": [
+    [
+     "formal",
+     "given that · albeit · notwithstanding · whereby"
+    ],
+    [
+     "polite",
+     "I was wondering if you could…"
+    ],
+    [
+     "subjunctive",
+     "It is essential that every student attend."
+    ],
+    [
+     "ellipsis",
+     "I hope so. · Neither do I. · I'd love to."
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five sentences mixing part two structures. Listen and repeat."
+   ],
+   "th": [
+    "ห้าประโยคผสมโครงสร้างภาคสอง ฟังแล้วพูดตาม"
+   ],
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "**What matters most** is that every student **be** heard.",
+     "cleft + subjunctive"
+    ],
+    [
+     "**Never have** I seen the campus so empty.",
+     "inversion"
+    ],
+    [
+     "**It's high time** the university **updated** its website.",
+     "hypothetical"
+    ],
+    [
+     "The results improved, **albeit** slowly, **given that** funding was cut.",
+     "formal connectors"
+    ],
+    [
+     "**I was wondering if** you **could** look at my draft.",
+     "polite tense"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "It's high time takes a past verb for an unreal present. Introduce is present, will introduce is future, and introducing is wrong form.",
+    "The answer is introduced."
+   ],
+   "th": [
+    "It's high time ตามด้วยกริยาอดีตสำหรับปัจจุบันที่ไม่จริง",
+    "คำตอบคือ introduced"
+   ],
+   "head": "Roundup check",
+   "q": "It's high time the government ___ stricter rules on plastic.",
+   "o": [
+    "introduce",
+    "introduced",
+    "will introduce",
+    "introducing"
+   ],
+   "a": 1,
+   "why": "It's high time + V2 (W42)"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Emphasis: cleft, inversion, do. Hypotheticals: past for unreal. Connectors: given that, albeit. Tone: I was wondering, subjunctive, ellipsis.",
+    "With part one, that's the complete C1 grammar toolkit."
+   ],
+   "th": [
+    "การเน้น: cleft, inversion, do / ความหมายสมมติ: อดีตแทนสิ่งไม่จริง / คำเชื่อม: given that, albeit / น้ำเสียง: I was wondering, subjunctive, ellipsis",
+    "รวมกับภาคหนึ่ง คือชุดเครื่องมือแกรมมาร์ C1 ครบชุด"
+   ],
+   "text": "เน้น: **What I need is… · It was X who… · Never have I… · Not only did… · I do… · whatsoever** (W28, W30, W43) · สมมติ: **It's high time + V2 · as if · if only · would rather + V2** (W34, W42) · เชื่อม: **given that · albeit · notwithstanding · whereby** (W41) · น้ำเสียง: **I was wondering if · that he go · I hope so · Neither do I** (W31, W33, W38)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'___ I need now is a long holiday.'",
+   "o": [
+    "It",
+    "That",
+    "Which",
+    "What"
+   ],
+   "a": 3,
+   "why": "W30"
+  },
+  {
+   "q": "'Not only ___ late, he forgot the slides.'",
+   "o": [
+    "was he",
+    "he was",
+    "he did",
+    "did he was"
+   ],
+   "a": 0,
+   "why": "W30"
+  },
+  {
+   "q": "'I ___ understand your concern.' (emphatic)",
+   "o": [
+    "am",
+    "do",
+    "very",
+    "so"
+   ],
+   "a": 1,
+   "why": "W43"
+  },
+  {
+   "q": "'If only I ___ more money now.'",
+   "o": [
+    "have",
+    "will have",
+    "had",
+    "having"
+   ],
+   "a": 2,
+   "why": "W42"
+  },
+  {
+   "q": "'He acts as if he ___ the boss.'",
+   "o": [
+    "is",
+    "being",
+    "will be",
+    "were"
+   ],
+   "a": 3,
+   "why": "W42"
+  },
+  {
+   "q": "'The scheme worked, ___ slowly.'",
+   "o": [
+    "albeit",
+    "although",
+    "despite",
+    "whereby"
+   ],
+   "a": 0,
+   "why": "W41"
+  },
+  {
+   "q": "'We recommend that she ___ early.'",
+   "o": [
+    "applies",
+    "apply",
+    "applied",
+    "will apply"
+   ],
+   "a": 1,
+   "why": "W33"
+  },
+  {
+   "q": "'I was wondering if you ___ help me.'",
+   "o": [
+    "can",
+    "will",
+    "could",
+    "are"
+   ],
+   "a": 2,
+   "why": "W38"
+  },
+  {
+   "q": "'I don't like rainy days.' — '___.'",
+   "o": [
+    "I don't so",
+    "So do I",
+    "Neither I do",
+    "Neither do I"
+   ],
+   "a": 3,
+   "why": "W31"
+  },
+  {
+   "q": "'There is no excuse ___.'",
+   "o": [
+    "whatsoever",
+    "very",
+    "so",
+    "much"
+   ],
+   "a": 0,
+   "why": "W43"
+  },
+  {
+   "q": "'___ most staff work remotely, meetings are online.'",
+   "o": [
+    "Albeit",
+    "Given that",
+    "Notwithstanding",
+    "Whereby"
+   ],
+   "a": 1,
+   "why": "W41"
+  },
+  {
+   "q": "'It was Mai ___ found the mistake.'",
+   "o": [
+    "what",
+    "which",
+    "who",
+    "whom she"
+   ],
+   "a": 2,
+   "why": "W30"
+  }
+ ]
+}

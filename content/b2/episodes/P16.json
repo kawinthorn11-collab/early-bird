@@ -1,0 +1,352 @@
+{
+ "id": "P16",
+ "week": 30,
+ "level": "C1",
+ "track": "sound",
+ "title_th": "จังหวะภาษาอังกฤษ: เน้นคำสำคัญ ย่อคำเล็ก พูดเร็วแบบธรรมชาติ",
+ "title_en": "Rhythm and stress-timing at natural speed",
+ "goal_th": "พูดตามจังหวะ stress-timed ของภาษาอังกฤษ: คำสำคัญ (นาม กริยาหลัก คุณศัพท์ คำปฏิเสธ) เสียงหนักและยาว คำเล็ก (a, the, to, of, and, can, was) เป็นรูปเสียงเบา (weak form) ทำให้ประโยคยาวขึ้นแต่ใช้เวลาเท่าเดิม แบ่งประโยคยาวเป็นกลุ่มความคิด (thought groups) และฟังเจ้าของภาษาพูดเร็วได้เข้าใจมากขึ้น",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Clap four beats. Cats chase mice. The cats have been chasing the mice. More words, same four beats. That's the secret rhythm of English.",
+    "Thai gives every syllable time. English squeezes the small words between the big ones. Today, you learn the squeeze."
+   ],
+   "th": [
+    "ปรบมือสี่จังหวะ Cats chase mice / The cats have been chasing the mice คำเยอะขึ้น แต่จังหวะเท่าเดิม นี่คือจังหวะลับของภาษาอังกฤษ",
+    "ภาษาไทยให้เวลาทุกพยางค์ ภาษาอังกฤษบีบคำเล็กไว้ระหว่างคำใหญ่ วันนี้เราเรียนการบีบ"
+   ],
+   "big": "CATS · CHASE · MICE",
+   "sub": "Big words land on the beat"
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Content words carry meaning, so they get the beat. Function words are the glue, so they shrink.",
+    "Negatives are content words. Can is weak, can't is strong. That's how listeners tell them apart."
+   ],
+   "th": [
+    "คำเนื้อหามีความหมาย จึงได้จังหวะ คำไวยากรณ์เป็นกาว จึงหดลง",
+    "คำปฏิเสธเป็นคำเนื้อหา can เสียงเบา can't เสียงหนัก ผู้ฟังแยกสองคำนี้จากตรงนี้"
+   ],
+   "head": "On the beat vs squeezed",
+   "a": {
+    "title": "Stressed (content)",
+    "items": [
+     "nouns · main verbs · adjectives · adverbs",
+     "negatives: **can't · don't · never**",
+     "question words: **what · where · why**"
+    ]
+   },
+   "b": {
+    "title": "Weak (function)",
+    "items": [
+     "a · the · to · of · for · and · but",
+     "can · was · were · have · do (helpers)",
+     "him · her · them · you (pronouns)"
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Weak forms turn into a schwa. To becomes tuh. Of becomes uv. And becomes n. Can becomes k'n.",
+    "Native speakers don't say I can go with three equal beats. They say i k'n GO."
+   ],
+   "th": [
+    "รูปเสียงเบากลายเป็น schwa to เป็น tuh / of เป็น uv / and เป็น n / can เป็น k'n",
+    "เจ้าของภาษาไม่พูด I can go สามจังหวะเท่ากัน แต่พูดว่า i k'n GO"
+   ],
+   "head": "Weak forms",
+   "rows": [
+    [
+     "to",
+     "tuh: I want tuh GO"
+    ],
+    [
+     "of",
+     "uv: a CUP uv TEA"
+    ],
+    [
+     "and",
+     "n: BREAD n BUTter"
+    ],
+    [
+     "can",
+     "k'n: i k'n SWIM (can't = CAN'T, strong)"
+    ],
+    [
+     "was / were",
+     "wuz / wer: it wuz FUN"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Each sentence keeps the same number of beats, even as it grows. Clap along, then repeat."
+   ],
+   "th": [
+    "แต่ละประโยคมีจำนวนจังหวะเท่าเดิม แม้คำจะเพิ่มขึ้น ปรบมือตาม แล้วพูดตาม"
+   ],
+   "head": "Same beats, more words",
+   "v": "will",
+   "items": [
+    [
+     "**CATS** **CHASE** **MICE**.",
+     "สามจังหวะ"
+    ],
+    [
+     "The **CATS** are **CHAS**ing the **MICE**.",
+     "สามจังหวะเหมือนเดิม"
+    ],
+    [
+     "The **CATS** have been **CHAS**ing the **MICE**.",
+     "สามจังหวะ คำเล็กถูกบีบ"
+    ],
+    [
+     "I **WANT** to **GO** to the **BEACH**.",
+     "i WANT tuh GO tuh thuh BEACH"
+    ],
+    [
+     "I **CAN'T** come, but **KEN** can.",
+     "CAN'T หนัก / can เบา"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Long sentences break into thought groups. Pause briefly between groups, and stress the key word in each.",
+    "When I finished the exam, pause, I went straight to bed."
+   ],
+   "th": [
+    "ประโยคยาวแบ่งเป็นกลุ่มความคิด หยุดสั้น ๆ ระหว่างกลุ่ม และเน้นคำหลักในแต่ละกลุ่ม",
+    "When I finished the exam (หยุด) I went straight to bed"
+   ],
+   "head": "Thought groups",
+   "rows": [
+    [
+     "clause",
+     "When I finished the EXAM / I went straight to BED."
+    ],
+    [
+     "list",
+     "We need BREAD / MILK / and EGGS."
+    ],
+    [
+     "subject",
+     "The student who sits by the WINdow / is from CHIang Mai."
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Three habits that make English sound Thai-timed: every word the same length, strong small words, and no pauses in long sentences."
+   ],
+   "th": [
+    "สามนิสัยที่ทำให้ภาษาอังกฤษฟังเป็นจังหวะไทย ทุกคำยาวเท่ากัน คำเล็กเสียงหนัก และไม่หยุดในประโยคยาว"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "I · WANT · TO · GO · TO · THE · BEACH (all equal)",
+     "i **WANT** tuh **GO** tuh thuh **BEACH**",
+     "บีบคำเล็กระหว่างคำหลัก"
+    ],
+    [
+     "I CAN swim. (strong can)",
+     "i k'n **SWIM**",
+     "can บอกเล่าเสียงเบา ถ้าเน้น คนฟังอาจได้ยินเป็น can't"
+    ],
+    [
+     "Whenifinishedtheexamiwentstraighttobed.",
+     "When I finished the **EXAM** / I went straight to **BED**.",
+     "หยุดระหว่างกลุ่มความคิด"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Listen to the stress. In I can't come, the strong word is can't. In I can come, can is weak and come is strong.",
+    "So the speaker who stresses CAN'T is refusing."
+   ],
+   "th": [
+    "ฟังเสียงหนัก ใน I can't come คำที่หนักคือ can't ใน I can come คำว่า can เบา come หนัก",
+    "ดังนั้นคนที่เน้น CAN'T กำลังปฏิเสธ"
+   ],
+   "head": "Listening: can or can't?",
+   "q": "You hear: 'i CAN'T come on FRIday.' Which word was stressed, and what does it tell you?",
+   "o": [
+    "'can' is weak → the speaker can come",
+    "'can't' is strong → the speaker cannot come",
+    "'Friday' is weak → the day is unimportant",
+    "'I' is strong → someone else is coming"
+   ],
+   "a": 1,
+   "why": "คำปฏิเสธเป็นคำเนื้อหา เสียงหนัก (CAN'T) · can บอกเล่าจะเบา (k'n)"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Big words on the beat, small words squeezed in between. Negatives always strong. Pause between thought groups.",
+    "Shadow a native speaker for two minutes a day, and the rhythm becomes yours."
+   ],
+   "th": [
+    "คำใหญ่ลงจังหวะ คำเล็กบีบไว้ระหว่าง คำปฏิเสธหนักเสมอ หยุดระหว่างกลุ่มความคิด",
+    "พูดตามเจ้าของภาษาวันละสองนาที แล้วจังหวะจะกลายเป็นของเรา"
+   ],
+   "text": "คำเนื้อหา (นาม กริยาหลัก คุณศัพท์ **ปฏิเสธ**) = หนัก · คำไวยากรณ์ (a, the, to, of, and, can, was) = เบา → schwa · **to = tuh · of = uv · and = n · can = k'n** (can't หนัก) · แบ่ง **thought groups** แล้วหยุดสั้น ๆ · shadow วันละ 2 นาที"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "In 'I want to go home', which words are usually stressed?",
+   "o": [
+    "I, to",
+    "I, want, to, go, home equally",
+    "to, home",
+    "want, go, home"
+   ],
+   "a": 3,
+   "why": "คำเนื้อหา (want, go, home) หนัก · I / to เบา"
+  },
+  {
+   "q": "How is 'to' usually said in 'I need to leave'?",
+   "o": [
+    "tuh, weak",
+    "TOO, strong",
+    "toe",
+    "it's silent"
+   ],
+   "a": 0,
+   "why": "to เป็นคำไวยากรณ์ → รูปเบา tuh"
+  },
+  {
+   "q": "Which word is normally STRESSED?",
+   "o": [
+    "can (positive)",
+    "can't",
+    "the",
+    "of"
+   ],
+   "a": 1,
+   "why": "คำปฏิเสธเป็นคำเนื้อหา → เสียงหนัก"
+  },
+  {
+   "q": "'Bread and butter' sounds like:",
+   "o": [
+    "BREAD AND BUTter (equal)",
+    "bread AND butter",
+    "BREAD n BUTter",
+    "BREAD-AND-BUT-TER"
+   ],
+   "a": 2,
+   "why": "and → n (รูปเบา)"
+  },
+  {
+   "q": "English rhythm is called stress-timed because:",
+   "o": [
+    "every syllable takes the same time",
+    "only verbs are stressed",
+    "it has no stress",
+    "stressed syllables come at regular beats and weak ones are squeezed"
+   ],
+   "a": 3,
+   "why": "จังหวะเกิดจากพยางค์หนักที่มาเป็นระยะ คำเบาถูกบีบ"
+  },
+  {
+   "q": "Why might 'I CAN swim' confuse a listener?",
+   "o": [
+    "A strong 'can' can sound like 'can't'",
+    "It's grammatically wrong",
+    "Swim is weak",
+    "It's too short"
+   ],
+   "a": 0,
+   "why": "can บอกเล่าปกติเบา ถ้าเน้นอาจฟังเป็น can't"
+  },
+  {
+   "q": "Where is the best pause? 'When I got home I called my mum.'",
+   "o": [
+    "When / I got home I called my mum.",
+    "When I got home / I called my mum.",
+    "When I got / home I called my mum.",
+    "No pause"
+   ],
+   "a": 1,
+   "why": "หยุดระหว่างอนุประโยค (thought group)"
+  },
+  {
+   "q": "'A cup of tea' — how is 'of' usually said?",
+   "o": [
+    "OFF",
+    "of (strong)",
+    "uv",
+    "silent"
+   ],
+   "a": 2,
+   "why": "of → uv"
+  },
+  {
+   "q": "Which type of word is usually WEAK?",
+   "o": [
+    "nouns",
+    "adjectives",
+    "negatives",
+    "articles (a, the)"
+   ],
+   "a": 3,
+   "why": "คำนำหน้านาม (a, the) เป็นคำไวยากรณ์ → เบา"
+  },
+  {
+   "q": "'The cats have been chasing the mice' has about the same number of beats as:",
+   "o": [
+    "Cats chase mice.",
+    "The cats chased.",
+    "Cats.",
+    "The the the the."
+   ],
+   "a": 0,
+   "why": "คำหลักสามคำเท่ากัน (cats, chase, mice) → จังหวะสามเท่ากัน"
+  },
+  {
+   "q": "A good daily habit for rhythm is:",
+   "o": [
+    "reading word lists aloud slowly",
+    "shadowing a native speaker for a few minutes",
+    "saying every syllable strongly",
+    "only reading silently"
+   ],
+   "a": 1,
+   "why": "shadowing ฝึกจังหวะและรูปเสียงเบาได้ดีที่สุด"
+  },
+  {
+   "q": "'It was fun.' How is 'was' usually said?",
+   "o": [
+    "WAZ, strong",
+    "wass",
+    "wuz, weak",
+    "silent"
+   ],
+   "a": 2,
+   "why": "was เป็นกริยาช่วย/เชื่อม → รูปเบา wuz"
+  }
+ ],
+ "notes": [
+  {
+   "h": "รูปเสียงเบา",
+   "items": [
+    "to → tuh",
+    "of → uv",
+    "and → n",
+    "can → k'n (can't = หนัก)",
+    "was → wuz",
+    "the → thuh"
+   ]
+  }
+ ]
+}

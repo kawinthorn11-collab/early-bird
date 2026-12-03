@@ -1,0 +1,345 @@
+{
+ "id": "V21",
+ "week": 38,
+ "level": "C1",
+ "track": "vocab",
+ "title_th": "สลับระดับภาษา: จากภาษาพูดเป็นภาษาทางการและกลับกัน",
+ "title_en": "Switching register: informal to formal and back",
+ "goal_th": "สลับระดับภาษาได้ตามสถานการณ์: แปลงคำพูดธรรมดาเป็นทางการ (get → obtain/receive, need → require, help → assist, ask for → request, find out → discover, a lot of → a considerable number of) รู้ลักษณะภาษาทางการ (ไม่ย่อคำ ใช้ passive และ nominalisation ไม่ใช้ phrasal verb มากเกิน) และรู้ว่าทางการเกินไปกับเพื่อนก็ฟังแปลก",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Hey, can you help me out with the form? Perfect for a friend. To a university office: I would be grateful if you could assist me with the application form. Same request, different world.",
+    "Today: switching register, up and down, without sounding like a robot."
+   ],
+   "th": [
+    "Hey, can you help me out with the form? เหมาะกับเพื่อน ถ้าเขียนถึงสำนักงานมหาวิทยาลัย: I would be grateful if you could assist me with the application form คำขอเดิม แต่คนละโลก",
+    "วันนี้ สลับระดับภาษา ขึ้นและลง โดยไม่ฟังเหมือนหุ่นยนต์"
+   ],
+   "big": "Help me out → Assist me",
+   "sub": "Same message, right register"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Formal verbs replace everyday ones. Get becomes obtain or receive. Need becomes require. Help becomes assist. Ask for becomes request. Find out becomes discover."
+   ],
+   "th": [
+    "กริยาทางการแทนกริยาทั่วไป get เป็น obtain หรือ receive / need เป็น require / help เป็น assist / ask for เป็น request / find out เป็น discover"
+   ],
+   "head": "Everyday → formal verbs",
+   "rows": [
+    [
+     "get",
+     "obtain · receive · acquire"
+    ],
+    [
+     "need",
+     "require"
+    ],
+    [
+     "help",
+     "assist · support"
+    ],
+    [
+     "ask for",
+     "request · enquire about"
+    ],
+    [
+     "find out",
+     "discover · establish · determine"
+    ],
+    [
+     "give",
+     "provide · supply"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Formal phrases replace casual ones. A lot of becomes a considerable number of. About becomes regarding. But becomes however. Because of becomes due to."
+   ],
+   "th": [
+    "วลีทางการแทนวลีสบาย ๆ a lot of เป็น a considerable number of / about เป็น regarding / but เป็น however / because of เป็น due to"
+   ],
+   "head": "Everyday → formal phrases",
+   "rows": [
+    [
+     "a lot of",
+     "a considerable number / amount of · numerous"
+    ],
+    [
+     "about",
+     "regarding · concerning · with regard to"
+    ],
+    [
+     "but",
+     "however · nevertheless"
+    ],
+    [
+     "because of",
+     "due to · owing to"
+    ],
+    [
+     "so",
+     "therefore · consequently"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Formal writing also changes grammar. No contractions. More passive. More nouns. Fewer phrasal verbs."
+   ],
+   "th": [
+    "งานเขียนทางการเปลี่ยนแกรมมาร์ด้วย ไม่ย่อคำ ใช้ passive มากขึ้น ใช้คำนามมากขึ้น ใช้ phrasal verb น้อยลง"
+   ],
+   "head": "Informal vs formal grammar",
+   "a": {
+    "title": "Informal",
+    "items": [
+     "We **can't** fix it till Monday.",
+     "**They're looking into** the problem.",
+     "**We found out that** costs went up."
+    ]
+   },
+   "b": {
+    "title": "Formal",
+    "items": [
+     "The issue **cannot be resolved** until Monday.",
+     "The problem **is being investigated**.",
+     "**An increase in costs was identified.**"
+    ]
+   }
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Each line is said twice: casual, then formal. Listen to what changes."
+   ],
+   "th": [
+    "แต่ละบรรทัดพูดสองครั้ง แบบสบาย ๆ แล้วแบบทางการ ฟังว่าอะไรเปลี่ยน"
+   ],
+   "head": "Casual … formal",
+   "v": "george",
+   "items": [
+    [
+     "Can you send me the info? … Could you please provide the information?",
+     "send → provide"
+    ],
+    [
+     "We need more time. … Additional time is required.",
+     "need → require (passive)"
+    ],
+    [
+     "I'm writing about my grades. … I am writing regarding my results.",
+     "about → regarding"
+    ],
+    [
+     "Lots of students complained. … A considerable number of students complained.",
+     "lots of → a considerable number of"
+    ],
+    [
+     "We found out there was a mistake. … It was discovered that an error had occurred.",
+     "found out → discovered"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Three register slips: casual words in a formal email, formal words with a friend, and mixing both in one sentence."
+   ],
+   "th": [
+    "สามจุดพลาดเรื่องระดับภาษา ใช้คำสบาย ๆ ในอีเมลทางการ ใช้คำทางการกับเพื่อน และผสมทั้งสองในประโยคเดียว"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "Dear Sir, I wanna get some info about the course.",
+     "Dear Sir, **I would like to obtain information regarding** the course.",
+     "อีเมลทางการ"
+    ],
+    [
+     "(To a friend) I require assistance with my homework.",
+     "**Can you help me with** my homework?",
+     "กับเพื่อนพูดธรรมดา"
+    ],
+    [
+     "I'm writing to request some stuff about fees.",
+     "I am writing to request **information about** fees.",
+     "ไม่ผสมระดับ"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "This is an email to an admissions office, so we need the formal choice. Wanna get and gimme are casual, and the third is impolite.",
+    "The answer is: I would be grateful if you could provide further details."
+   ],
+   "th": [
+    "นี่คืออีเมลถึงสำนักงานรับสมัคร ต้องเลือกแบบทางการ",
+    "คำตอบคือ I would be grateful if you could provide further details"
+   ],
+   "head": "Choose the right register",
+   "q": "In an email to a university admissions office, which sentence is best?",
+   "o": [
+    "I wanna get more info, thanks.",
+    "Gimme the details ASAP, please.",
+    "I would be grateful if you could provide further details.",
+    "Tell me more stuff about it now."
+   ],
+   "a": 2,
+   "why": "ทางการ: I would be grateful if you could + provide + further details"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Up: obtain, require, assist, request, regarding, however, due to, no contractions. Down: get, need, help, ask, about, but, because.",
+    "Ask yourself who's reading, then pick one register and stay in it."
+   ],
+   "th": [
+    "ขึ้น: obtain, require, assist, request, regarding, however, due to ไม่ย่อคำ ลง: get, need, help, ask, about, but, because",
+    "ถามตัวเองว่าใครอ่าน แล้วเลือกระดับเดียวและอยู่ในระดับนั้น"
+   ],
+   "text": "get → **obtain / receive** · need → **require** · help → **assist** · ask for → **request** · find out → **discover** · give → **provide** · a lot of → **a considerable number of** · about → **regarding** · but → **however** · because of → **due to** · ทางการ: ไม่ย่อคำ, passive, คำนาม · **ระดับเดียวทั้งข้อความ**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Formal version of 'need':",
+   "o": [
+    "got to",
+    "wanna",
+    "gotta",
+    "require"
+   ],
+   "a": 3,
+   "why": "need → require"
+  },
+  {
+   "q": "Formal version of 'help':",
+   "o": [
+    "assist",
+    "help out",
+    "give a hand",
+    "sort out"
+   ],
+   "a": 0,
+   "why": "help → assist"
+  },
+  {
+   "q": "'I am writing ___ my application.' (formal)",
+   "o": [
+    "about",
+    "regarding",
+    "on the topic of stuff",
+    "concerning stuff"
+   ],
+   "a": 1,
+   "why": "regarding"
+  },
+  {
+   "q": "Formal version of 'a lot of students':",
+   "o": [
+    "loads of students",
+    "tons of students",
+    "a considerable number of students",
+    "lots and lots of students"
+   ],
+   "a": 2,
+   "why": "a considerable number of"
+  },
+  {
+   "q": "Which is formal?",
+   "o": [
+    "We can't fix it till Monday.",
+    "Can't sort it till Monday.",
+    "We gotta fix it by Monday.",
+    "The issue cannot be resolved until Monday."
+   ],
+   "a": 3,
+   "why": "ไม่ย่อ + passive + resolved"
+  },
+  {
+   "q": "Formal version of 'find out':",
+   "o": [
+    "discover",
+    "check out",
+    "look up",
+    "work out"
+   ],
+   "a": 0,
+   "why": "find out → discover"
+  },
+  {
+   "q": "Formal version of 'because of':",
+   "o": [
+    "cos of",
+    "due to",
+    "thanks to that",
+    "'cause of"
+   ],
+   "a": 1,
+   "why": "because of → due to"
+  },
+  {
+   "q": "To a close friend, 'I require assistance' sounds:",
+   "o": [
+    "natural",
+    "rude",
+    "too formal and strange",
+    "like slang"
+   ],
+   "a": 2,
+   "why": "ทางการเกินไปกับเพื่อน"
+  },
+  {
+   "q": "Which feature is typical of formal writing?",
+   "o": [
+    "contractions like don't",
+    "phrasal verbs everywhere",
+    "lots of slang",
+    "more passive and nominalisation"
+   ],
+   "a": 3,
+   "why": "passive และคำนาม"
+  },
+  {
+   "q": "Formal version of 'give':",
+   "o": [
+    "provide",
+    "hand over",
+    "pass on",
+    "dish out"
+   ],
+   "a": 0,
+   "why": "give → provide"
+  },
+  {
+   "q": "'Could you please send me the form?' → most formal:",
+   "o": [
+    "Send the form, OK?",
+    "I would be grateful if you could send me the form.",
+    "Gimme the form.",
+    "Form, please."
+   ],
+   "a": 1,
+   "why": "I would be grateful if you could"
+  },
+  {
+   "q": "Formal version of 'but':",
+   "o": [
+    "yeah but",
+    "though, like",
+    "however",
+    "anyway"
+   ],
+   "a": 2,
+   "why": "but → however"
+  }
+ ]
+}

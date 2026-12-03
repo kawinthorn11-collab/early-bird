@@ -1,0 +1,303 @@
+{
+ "id": "X23",
+ "week": 51,
+ "level": "C1",
+ "track": "toeic",
+ "title_th": "แผนวันสอบ TOEIC 900: ลำดับ เวลา และสมาธิ 2 ชั่วโมง",
+ "title_en": "TOEIC 900 test-day plan",
+ "goal_th": "เตรียมสอบ TOEIC ให้ได้ 900: สัปดาห์สุดท้าย (mock เต็ม 200 ข้อหนึ่งครั้ง ทบทวนกับดัก) วันสอบ (อุ่นหูด้วยภาษาอังกฤษสำเนียงต่าง ๆ) Listening (อ่านล่วงหน้าทุกช่วงว่าง ไม่ย้อนข้อที่พลาด) Reading (Part 5 สิบนาที Part 6 แปดนาที Part 7 ห้าสิบห้านาที) รักษาสมาธิ 2 ชั่วโมง และไม่ปล่อยข้อว่าง",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Two hours, two hundred questions, no break. At nine hundred level, the difference often isn't knowledge. It's stamina, timing and calm.",
+    "Today: the complete TOEIC test-day plan, minute by minute."
+   ],
+   "th": [
+    "สองชั่วโมง สองร้อยข้อ ไม่มีพัก ที่ระดับเก้าร้อย ความต่างมักไม่ใช่ความรู้ แต่เป็นความอึด เวลา และความใจเย็น",
+    "วันนี้ แผนวันสอบ TOEIC ครบชุด นาทีต่อนาที"
+   ],
+   "big": "200 questions. 0 breaks.",
+   "sub": "Stamina, timing, calm"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "The final week. One full two-hour mock to train stamina. Review your trap list. Practise listening to British and Australian voices too."
+   ],
+   "th": [
+    "สัปดาห์สุดท้าย mock เต็มสองชั่วโมงหนึ่งครั้งเพื่อฝึกความอึด ทบทวนรายการกับดัก ฝึกฟังสำเนียงบริติชและออสเตรเลียด้วย"
+   ],
+   "head": "The final week",
+   "rows": [
+    [
+     "stamina",
+     "one full 2-hour mock, no pauses"
+    ],
+    [
+     "traps",
+     "review your personal trap list"
+    ],
+    [
+     "accents",
+     "listen to UK, Australian, Canadian speakers"
+    ],
+    [
+     "night before",
+     "ID · confirmation · pencils · sleep"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Listening, forty-five minutes. Use every pause to read the next questions. In Part two, eliminate sound-alikes. Never go back."
+   ],
+   "th": [
+    "Listening สี่สิบห้านาที ใช้ทุกช่วงหยุดอ่านคำถามถัดไป Part 2 ตัดเสียงคล้าย ไม่ย้อนกลับ"
+   ],
+   "head": "Listening plan",
+   "rows": [
+    [
+     "Part 1 directions",
+     "skip listening to them: preview photos"
+    ],
+    [
+     "Part 2",
+     "eliminate repeats and sound-alikes"
+    ],
+    [
+     "Parts 3–4",
+     "read 3 questions during every pause"
+    ],
+    [
+     "always",
+     "missed one? let it go"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Reading, seventy-five minutes. Ten, eight, fifty-five, two. Checkpoints at ten, eighteen and forty-five minutes. Ninety-second rule. No blanks."
+   ],
+   "th": [
+    "Reading เจ็ดสิบห้านาที สิบ แปด ห้าสิบห้า สอง จุดเช็กที่นาทีสิบ สิบแปด และสี่สิบห้า กฎเก้าสิบวินาที ไม่ปล่อยว่าง"
+   ],
+   "head": "Reading plan",
+   "rows": [
+    [
+     "Part 5",
+     "~10 min"
+    ],
+    [
+     "Part 6",
+     "~8 min"
+    ],
+    [
+     "Part 7",
+     "~55 min (single first, then multi)"
+    ],
+    [
+     "last 2 min",
+     "fill every blank"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Staying focused for two hours. Sit up straight. Breathe slowly between parts. If your attention drifts, tap your pencil once and reread the question. Ignore other candidates."
+   ],
+   "th": [
+    "รักษาสมาธิสองชั่วโมง นั่งหลังตรง หายใจช้า ๆ ระหว่าง part ถ้าสมาธิหลุด เคาะดินสอครั้งเดียวแล้วอ่านคำถามใหม่ ไม่สนใจผู้สอบคนอื่น"
+   ],
+   "head": "Focus for two hours",
+   "rows": [
+    [
+     "posture",
+     "sit up, feet flat"
+    ],
+    [
+     "between parts",
+     "one slow breath"
+    ],
+    [
+     "drift",
+     "tap pencil · reread question"
+    ],
+    [
+     "others",
+     "ignore how fast others turn pages"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "During the Part one directions, you already know the instructions. Use that time to preview the photos. Listening to the directions wastes it.",
+    "The answer is preview the photos."
+   ],
+   "th": [
+    "ช่วงคำสั่ง Part 1 เรารู้คำสั่งอยู่แล้ว ใช้เวลานั้นดูภาพล่วงหน้า",
+    "คำตอบคือ ดูภาพล่วงหน้า"
+   ],
+   "head": "Smart use of time",
+   "q": "While the Part 1 directions are being read, the best thing to do is:",
+   "o": [
+    "listen carefully to the directions",
+    "preview the photos",
+    "close your eyes",
+    "start Part 5"
+   ],
+   "a": 1,
+   "why": "รู้คำสั่งแล้ว → ใช้เวลาดูภาพ"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "One full mock for stamina. Preview during every pause. Ten, eight, fifty-five, two in Reading. Let missed answers go. Never leave a blank.",
+    "At nine hundred, calm is a skill. Practise it like grammar."
+   ],
+   "th": [
+    "mock เต็มหนึ่งชุดเพื่อความอึด อ่านล่วงหน้าทุกช่วงหยุด สิบ แปด ห้าสิบห้า สอง ใน Reading ปล่อยข้อที่พลาด ไม่ปล่อยว่าง",
+    "ที่ระดับเก้าร้อย ความใจเย็นคือทักษะ ฝึกเหมือนแกรมมาร์"
+   ],
+   "text": "สัปดาห์สุดท้าย: **mock 2 ชม. 1 ครั้ง · รายการกับดัก · ฟังหลายสำเนียง** · Listening: **ดูภาพช่วงคำสั่ง · อ่านล่วงหน้าทุกช่วงหยุด · ไม่ย้อน** · Reading: **10 · 8 · 55 · 2** · จุดเช็ก 10 / 18 / 45 · **ห้ามปล่อยว่าง** · สมาธิ: หายใจระหว่าง part · เคาะดินสอ อ่านใหม่"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "How long is the full TOEIC Listening and Reading test?",
+   "o": [
+    "1 hour",
+    "30 minutes",
+    "4 hours",
+    "about 2 hours"
+   ],
+   "a": 3,
+   "why": "ราว 2 ชั่วโมง"
+  },
+  {
+   "q": "Why do one full 2-hour mock in the final week?",
+   "o": [
+    "to train stamina",
+    "to learn new grammar",
+    "to memorise answers",
+    "to tire yourself out"
+   ],
+   "a": 0,
+   "why": "ความอึด"
+  },
+  {
+   "q": "During the Part 1 directions you should:",
+   "o": [
+    "listen closely",
+    "preview photos",
+    "sleep",
+    "start Reading"
+   ],
+   "a": 1,
+   "why": "ดูภาพ"
+  },
+  {
+   "q": "In Parts 3–4, use every pause to:",
+   "o": [
+    "relax completely",
+    "check old answers",
+    "read ahead",
+    "count questions"
+   ],
+   "a": 2,
+   "why": "อ่านล่วงหน้า"
+  },
+  {
+   "q": "Reading time budget for Part 7:",
+   "o": [
+    "about 75 minutes",
+    "about 10 minutes",
+    "about 2 minutes",
+    "about 55 minutes"
+   ],
+   "a": 3,
+   "why": "ราว 55 นาที"
+  },
+  {
+   "q": "If your attention drifts, you should:",
+   "o": [
+    "tap and reread",
+    "look at other candidates",
+    "stop for five minutes",
+    "leave the room"
+   ],
+   "a": 0,
+   "why": "รีเซ็ตสมาธิ"
+  },
+  {
+   "q": "Is there a penalty for wrong answers?",
+   "o": [
+    "Yes, one point each",
+    "No",
+    "Only in Reading",
+    "Only in Part 2"
+   ],
+   "a": 1,
+   "why": "ไม่มี"
+  },
+  {
+   "q": "Why practise British and Australian accents?",
+   "o": [
+    "accents don't matter",
+    "only Americans speak in TOEIC",
+    "TOEIC uses several accents",
+    "to change your own accent"
+   ],
+   "a": 2,
+   "why": "หลายสำเนียง"
+  },
+  {
+   "q": "In Part 2, which options should you eliminate first?",
+   "o": [
+    "polite answers",
+    "the shortest",
+    "the first",
+    "repeats"
+   ],
+   "a": 3,
+   "why": "คำซ้ำ/เสียงคล้าย"
+  },
+  {
+   "q": "Missed a Listening question?",
+   "o": [
+    "let it go",
+    "go back",
+    "stop",
+    "complain"
+   ],
+   "a": 0,
+   "why": "ปล่อยไป"
+  },
+  {
+   "q": "Last two minutes of Reading:",
+   "o": [
+    "reread Part 5",
+    "fill every blank",
+    "relax",
+    "leave early"
+   ],
+   "a": 1,
+   "why": "เติมทุกข้อ"
+  },
+  {
+   "q": "Other candidates turning pages faster should:",
+   "o": [
+    "make you stop",
+    "make you rush",
+    "be ignored",
+    "be copied"
+   ],
+   "a": 2,
+   "why": "ไม่สนใจ"
+  }
+ ]
+}

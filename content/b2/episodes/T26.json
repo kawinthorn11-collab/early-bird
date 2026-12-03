@@ -1,0 +1,306 @@
+{
+ "id": "T26",
+ "week": 42,
+ "level": "C1",
+ "track": "talk",
+ "title_th": "สื่อสารข้ามวัฒนธรรม: ตรงหรืออ้อม ความเงียบ และการแก้ความเข้าใจผิด",
+ "title_en": "Cross-cultural communication",
+ "goal_th": "สื่อสารกับคนต่างวัฒนธรรมในมหาวิทยาลัยนานาชาติและที่ทำงาน: เข้าใจความต่างระหว่างวัฒนธรรมพูดตรง (direct) กับพูดอ้อม (indirect) ความหมายของความเงียบ การเรียกชื่อและลำดับอาวุโส การให้และรับคำวิจารณ์ ถามเพื่อเช็กความเข้าใจโดยไม่ทำให้อีกฝ่ายเสียหน้า และแก้ความเข้าใจผิดอย่างสุภาพ โดยไม่เหมารวมคนจากประเทศใดประเทศหนึ่ง",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "A German classmate says your draft has three problems. You feel hurt. A Thai classmate says your draft is very interesting, maybe a little long. You feel fine. Same feedback. Different style.",
+    "Today: direct and indirect styles, silence, and how to bridge the gap without stereotyping anyone."
+   ],
+   "th": [
+    "เพื่อนร่วมชั้นชาวเยอรมันบอกว่าร่างงานของคุณมีปัญหาสามจุด คุณรู้สึกเจ็บ เพื่อนคนไทยบอกว่าร่างงานน่าสนใจมาก อาจจะยาวไปนิด คุณรู้สึกโอเค ฟีดแบ็กเดียวกัน สไตล์ต่างกัน",
+    "วันนี้ สไตล์ตรงและอ้อม ความเงียบ และวิธีเชื่อมช่องว่างโดยไม่เหมารวมใคร"
+   ],
+   "big": "Direct or indirect?",
+   "sub": "Bridging communication styles"
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Some people and cultures tend to be direct: they say exactly what they mean. Others tend to be indirect: the meaning is in the context. Neither is better. Individuals vary a lot."
+   ],
+   "th": [
+    "บางคนและบางวัฒนธรรมมักพูดตรง พูดสิ่งที่หมายถึงตรง ๆ บางคนมักพูดอ้อม ความหมายอยู่ในบริบท ไม่มีแบบไหนดีกว่า และแต่ละคนต่างกันมาก"
+   ],
+   "head": "Direct vs indirect",
+   "a": {
+    "title": "More direct",
+    "items": [
+     "**This part doesn't work.**",
+     "**No, I disagree.**",
+     "meaning is in the words"
+    ]
+   },
+   "b": {
+    "title": "More indirect",
+    "items": [
+     "**This part is interesting… maybe we could look at it again?**",
+     "**That's one way to see it.**",
+     "meaning is in the context and tone"
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Silence means different things. In some groups, silence means agreement, or respect, or thinking. In others, it means confusion or disagreement. So check, don't guess."
+   ],
+   "th": [
+    "ความเงียบมีความหมายต่างกัน บางกลุ่มความเงียบแปลว่าเห็นด้วย ให้เกียรติ หรือกำลังคิด บางกลุ่มแปลว่าสับสนหรือไม่เห็นด้วย ดังนั้นให้เช็ก อย่าเดา"
+   ],
+   "head": "Reading silence",
+   "rows": [
+    [
+     "could mean",
+     "agreement · respect · thinking · confusion · disagreement"
+    ],
+    [
+     "so",
+     "check politely instead of assuming"
+    ],
+    [
+     "ask",
+     "I'd love to hear what you think. Any concerns?"
+    ],
+    [
+     "give time",
+     "Take a moment, no rush."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Bridge the gap. Check understanding without blame. Rephrase instead of repeating. Ask about preferences. And explain your own style."
+   ],
+   "th": [
+    "เชื่อมช่องว่าง เช็กความเข้าใจโดยไม่กล่าวโทษ พูดใหม่แทนการพูดซ้ำ ถามเรื่องความชอบ และอธิบายสไตล์ของตัวเอง"
+   ],
+   "head": "Bridging phrases",
+   "rows": [
+    [
+     "check (no blame)",
+     "Let me make sure I explained that clearly. Could you tell me what you'll do first?"
+    ],
+    [
+     "rephrase",
+     "Let me put that another way…"
+    ],
+    [
+     "preferences",
+     "Do you prefer feedback in writing or face to face?"
+    ],
+    [
+     "explain yourself",
+     "I tend to be quite direct, so please tell me if that's too much."
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five useful lines for international group work. Listen and repeat."
+   ],
+   "th": [
+    "ห้าประโยคที่มีประโยชน์สำหรับงานกลุ่มนานาชาติ ฟังแล้วพูดตาม"
+   ],
+   "head": "Listen and repeat",
+   "v": "will",
+   "items": [
+    [
+     "**Let me make sure I explained that clearly.**",
+     "เช็กโดยไม่โทษอีกฝ่าย"
+    ],
+    [
+     "**I tend to be quite direct, so tell me if I'm too blunt.**",
+     "อธิบายสไตล์ตัวเอง"
+    ],
+    [
+     "**How do people usually handle this where you're from?**",
+     "ถามอย่างอยากรู้"
+    ],
+    [
+     "**I may have misunderstood. Did you mean…?**",
+     "แก้ความเข้าใจผิด"
+    ],
+    [
+     "**No rush. Take a moment to think.**",
+     "ให้เวลาคิด"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Checking understanding without blame keeps the other person's face. Did you understand? can embarrass them. The best is: let me make sure I explained that clearly.",
+    "The answer is the no-blame check."
+   ],
+   "th": [
+    "เช็กความเข้าใจโดยไม่โทษ ช่วยรักษาหน้าอีกฝ่าย Did you understand? อาจทำให้อาย",
+    "คำตอบคือการเช็กแบบไม่โทษ"
+   ],
+   "head": "Best way to check",
+   "q": "A classmate went quiet after your explanation. What's the best thing to say?",
+   "o": [
+    "Did you even understand me?",
+    "Let me make sure I explained that clearly.",
+    "Why aren't you saying anything?",
+    "Fine, I'll do it myself."
+   ],
+   "a": 1,
+   "why": "เช็กแบบรับผิดชอบเอง ไม่ทำให้อีกฝ่ายเสียหน้า"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Direct and indirect are both valid. Silence can mean many things, so check. Take responsibility for clarity. Ask, don't assume, and never stereotype.",
+    "Curiosity is the best cross-cultural skill there is."
+   ],
+   "th": [
+    "ตรงและอ้อมถูกทั้งคู่ ความเงียบหมายได้หลายอย่าง ให้เช็ก รับผิดชอบความชัดเจนเอง ถาม อย่าสันนิษฐาน และอย่าเหมารวม",
+    "ความอยากรู้คือทักษะข้ามวัฒนธรรมที่ดีที่สุด"
+   ],
+   "text": "**direct** (ความหมายในคำ) vs **indirect** (ความหมายในบริบท) ไม่มีแบบไหนดีกว่า · ความเงียบ = เห็นด้วย / คิด / สับสน → **เช็ก** · **Let me make sure I explained that clearly** · **I tend to be quite direct…** · **How do people usually handle this where you're from?** · **ไม่เหมารวม**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "A 'direct' communication style means:",
+   "o": [
+    "using only email",
+    "never speaking up",
+    "speaking very loudly",
+    "saying it plainly"
+   ],
+   "a": 3,
+   "why": "พูดตรง"
+  },
+  {
+   "q": "Silence in a group discussion can mean:",
+   "o": [
+    "many things",
+    "always agreement",
+    "always anger",
+    "nothing"
+   ],
+   "a": 0,
+   "why": "หลายความหมาย"
+  },
+  {
+   "q": "Best way to check understanding without blame:",
+   "o": [
+    "Did you even listen?",
+    "Let me explain that better.",
+    "Why don’t you get it?",
+    "Are you confused again?"
+   ],
+   "a": 1,
+   "why": "รับผิดชอบความชัดเจนเอง"
+  },
+  {
+   "q": "Which is a stereotype to avoid?",
+   "o": [
+    "Ask about preferences.",
+    "People vary in style.",
+    "One nation, one style.",
+    "Styles can differ a lot."
+   ],
+   "a": 2,
+   "why": "เหมารวม"
+  },
+  {
+   "q": "'I tend to be quite direct, so tell me if it's too much' helps by:",
+   "o": [
+    "criticising others",
+    "apologising for everything",
+    "ending the talk",
+    "being open"
+   ],
+   "a": 3,
+   "why": "อธิบายสไตล์"
+  },
+  {
+   "q": "Instead of repeating the same words louder, you should:",
+   "o": [
+    "rephrase",
+    "shout",
+    "give up",
+    "write it in capitals"
+   ],
+   "a": 0,
+   "why": "พูดใหม่ด้วยคำอื่น"
+  },
+  {
+   "q": "'This is interesting… maybe we could look at it again?' is likely:",
+   "o": [
+    "strong praise",
+    "soft criticism",
+    "a joke",
+    "a greeting"
+   ],
+   "a": 1,
+   "why": "วิจารณ์แบบอ้อม"
+  },
+  {
+   "q": "'How do people usually handle this where you're from?' shows:",
+   "o": [
+    "boredom",
+    "rudeness",
+    "respect",
+    "a demand"
+   ],
+   "a": 2,
+   "why": "อยากรู้และให้เกียรติ"
+  },
+  {
+   "q": "If you misunderstood someone, say:",
+   "o": [
+    "Whatever, forget it.",
+    "You explained it badly.",
+    "That makes no sense.",
+    "Did you mean…?"
+   ],
+   "a": 3,
+   "why": "แก้อย่างสุภาพ"
+  },
+  {
+   "q": "Is a direct style better than an indirect one?",
+   "o": [
+    "No",
+    "Yes, always",
+    "Only in Asia",
+    "Only in emails"
+   ],
+   "a": 0,
+   "why": "ไม่มีแบบไหนดีกว่า"
+  },
+  {
+   "q": "'No rush, take a moment' helps people who:",
+   "o": [
+    "want to leave",
+    "need time to think",
+    "are angry",
+    "are late"
+   ],
+   "a": 1,
+   "why": "ให้เวลาคิด"
+  },
+  {
+   "q": "The best cross-cultural skill is:",
+   "o": [
+    "using slang",
+    "speaking fast",
+    "curiosity",
+    "avoiding people"
+   ],
+   "a": 2,
+   "why": "ความอยากรู้"
+  }
+ ]
+}

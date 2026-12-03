@@ -1,0 +1,308 @@
+{
+ "id": "T30",
+ "week": 48,
+ "level": "C1",
+ "track": "talk",
+ "title_th": "คุยเรื่องแหล่งข้อมูลและความซื่อตรงทางวิชาการ: AI, การอ้างอิง และการขอความช่วยเหลือ",
+ "title_en": "Discussing sources and academic integrity",
+ "goal_th": "พูดคุยกับอาจารย์และเพื่อนเรื่องแหล่งข้อมูลและความซื่อตรงทางวิชาการ: ถามเรื่องการอ้างอิง (Which referencing style do you prefer?) ถามเรื่องการใช้ AI อย่างโปร่งใส (Is it OK to use AI for brainstorming if I declare it?) แยกการช่วยเหลือที่ยอมรับได้กับการลอก ปฏิเสธเพื่อนที่ขอลอกงานอย่างสุภาพ และอธิบายแหล่งที่มาของข้อมูลในการพรีเซนต์",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "A friend messages: can I see your essay? Just to get an idea. Your tutor asks: did you use AI for this? These are real moments at university, and how you answer matters.",
+    "Today: the English for honest conversations about sources, AI and help."
+   ],
+   "th": [
+    "เพื่อนส่งข้อความมา ขอดูเรียงความหน่อยได้ไหม แค่ดูไอเดีย อาจารย์ถามว่า ใช้ AI ทำงานนี้ไหม นี่คือช่วงเวลาจริงในมหาวิทยาลัย และวิธีตอบมีความสำคัญ",
+    "วันนี้ ภาษาอังกฤษสำหรับคุยอย่างซื่อตรงเรื่องแหล่งข้อมูล AI และการช่วยเหลือ"
+   ],
+   "big": "Honest about sources",
+   "sub": "Integrity in plain English"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Asking your tutor about rules. Which referencing style should we use? Is it OK to use AI for brainstorming? Do I need to declare it? How much can I quote?"
+   ],
+   "th": [
+    "ถามอาจารย์เรื่องกฎ Which referencing style should we use? / Is it OK to use AI for brainstorming? / Do I need to declare it? / How much can I quote?"
+   ],
+   "head": "Asking about the rules",
+   "rows": [
+    [
+     "referencing",
+     "Which referencing style would you like us to use?"
+    ],
+    [
+     "AI",
+     "Is it OK to use AI for brainstorming, as long as I declare it?"
+    ],
+    [
+     "quotes",
+     "Is there a limit on direct quotations?"
+    ],
+    [
+     "group work",
+     "How much can we share notes with other groups?"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Acceptable help versus misconduct. Discussing ideas, getting feedback, and using tools openly are usually fine. Copying, submitting someone else's work, or hiding AI use usually aren't. Rules differ by course, so ask."
+   ],
+   "th": [
+    "การช่วยเหลือที่ยอมรับได้กับการทุจริต คุยความคิด ขอฟีดแบ็ก และใช้เครื่องมืออย่างเปิดเผยมักโอเค การลอก ส่งงานคนอื่น หรือซ่อนการใช้ AI มักไม่โอเค กฎต่างกันตามวิชา ให้ถาม"
+   ],
+   "head": "Help or misconduct?",
+   "a": {
+    "title": "Usually fine",
+    "items": [
+     "discussing ideas with classmates",
+     "getting feedback on a draft",
+     "**declared** use of tools, if allowed",
+     "citing every source"
+    ]
+   },
+   "b": {
+    "title": "Usually misconduct",
+    "items": [
+     "copying a friend's essay",
+     "submitting AI text as your own",
+     "buying an essay",
+     "not citing a source"
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Saying no to a friend, kindly. I'd rather not share my essay, but I'm happy to talk through ideas. Let's study together instead."
+   ],
+   "th": [
+    "ปฏิเสธเพื่อนอย่างใจดี I'd rather not share my essay, but I'm happy to talk through ideas / Let's study together instead"
+   ],
+   "head": "Saying no kindly",
+   "rows": [
+    [
+     "refuse",
+     "I'd rather not share my essay, sorry."
+    ],
+    [
+     "reason",
+     "If our work looks similar, we could both get in trouble."
+    ],
+    [
+     "offer",
+     "But I'm happy to talk through the ideas with you."
+    ],
+    [
+     "alternative",
+     "Want to go to the library and work on it together?"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five honest, useful lines. Listen and repeat."
+   ],
+   "th": [
+    "ห้าประโยคที่ซื่อตรงและมีประโยชน์ ฟังแล้วพูดตาม"
+   ],
+   "head": "Listen and repeat",
+   "v": "will",
+   "items": [
+    [
+     "**Is it OK to use AI for brainstorming, as long as I declare it?**",
+     "ถามเรื่อง AI"
+    ],
+    [
+     "**I'd rather not share my essay, but I'm happy to talk through the ideas.**",
+     "ปฏิเสธเพื่อน"
+    ],
+    [
+     "**The data on this slide comes from** a 2024 government report.",
+     "บอกแหล่งที่มา"
+    ],
+    [
+     "**I used a translation tool to check two sentences, and I've noted that.**",
+     "เปิดเผยการใช้เครื่องมือ"
+    ],
+    [
+     "**Which referencing style would you like us to use?**",
+     "ถามเรื่องการอ้างอิง"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The honest, kind response refuses to share the essay, explains the risk, and offers real help. Sending it or ignoring the friend aren't good choices.",
+    "The answer is the kind refusal with an offer to help."
+   ],
+   "th": [
+    "คำตอบที่ซื่อตรงและใจดีปฏิเสธการแชร์เรียงความ อธิบายความเสี่ยง และเสนอความช่วยเหลือจริง",
+    "คำตอบคือการปฏิเสธอย่างใจดีพร้อมเสนอช่วย"
+   ],
+   "head": "Best response",
+   "q": "A friend asks to copy your essay 'just for ideas'. What's the best reply?",
+   "o": [
+    "Sure, here it is.",
+    "I'd rather not share it, but I'm happy to talk through the ideas with you.",
+    "(Ignore the message.)",
+    "Only if you pay me."
+   ],
+   "a": 1,
+   "why": "ปฏิเสธอย่างใจดี + เสนอช่วยแบบที่ถูกต้อง"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Ask about the rules early. Declare any tools you use. Cite every source. Say no to copying kindly, and offer real help instead.",
+    "Integrity is also a skill employers check, so practise it now."
+   ],
+   "th": [
+    "ถามเรื่องกฎแต่เนิ่น ๆ เปิดเผยเครื่องมือที่ใช้ อ้างอิงทุกแหล่ง ปฏิเสธการลอกอย่างใจดี แล้วเสนอความช่วยเหลือจริงแทน",
+    "ความซื่อตรงเป็นทักษะที่นายจ้างตรวจสอบ ฝึกตั้งแต่ตอนนี้"
+   ],
+   "text": "ถาม: **Which referencing style…? · Is it OK to use AI for…, as long as I declare it?** · เปิดเผย: **I used… and I've noted that** · อ้างอิง: **The data comes from…** · ปฏิเสธเพื่อน: **I'd rather not share my essay, but I'm happy to talk through the ideas** · กฎต่างกันตามวิชา → **ถาม**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which is usually acceptable?",
+   "o": [
+    "hiding AI use",
+    "copying a friend's essay",
+    "buying an essay",
+    "sharing ideas"
+   ],
+   "a": 3,
+   "why": "คุยความคิด"
+  },
+  {
+   "q": "If you used an AI tool and it's allowed, you should:",
+   "o": [
+    "declare it",
+    "hide it",
+    "delete your work",
+    "blame the tool"
+   ],
+   "a": 0,
+   "why": "เปิดเผย"
+  },
+  {
+   "q": "Best way to refuse a friend who wants to copy:",
+   "o": [
+    "No, go away.",
+    "I’d rather not, sorry.",
+    "Sure, take it.",
+    "(ignore them)"
+   ],
+   "a": 1,
+   "why": "ปฏิเสธใจดี"
+  },
+  {
+   "q": "Why ask about referencing style early?",
+   "o": [
+    "to avoid citing",
+    "to delay the work",
+    "to follow the rules",
+    "it doesn't matter"
+   ],
+   "a": 2,
+   "why": "ทำตามกฎ"
+  },
+  {
+   "q": "'The data on this slide comes from a 2024 report' is:",
+   "o": [
+    "a question",
+    "plagiarism",
+    "a joke",
+    "citing a source"
+   ],
+   "a": 3,
+   "why": "บอกแหล่งที่มา"
+  },
+  {
+   "q": "Submitting AI-generated text as your own is usually:",
+   "o": [
+    "misconduct",
+    "fine",
+    "required",
+    "a citation"
+   ],
+   "a": 0,
+   "why": "ทุจริต"
+  },
+  {
+   "q": "Do rules on AI use differ between courses?",
+   "o": [
+    "never",
+    "often, so ask",
+    "only in Thailand",
+    "only for exams"
+   ],
+   "a": 1,
+   "why": "มักต่างกัน"
+  },
+  {
+   "q": "Getting feedback on a draft from a tutor is:",
+   "o": [
+    "plagiarism",
+    "misconduct",
+    "fine",
+    "forbidden"
+   ],
+   "a": 2,
+   "why": "ยอมรับได้"
+  },
+  {
+   "q": "Which explains the risk to a friend?",
+   "o": [
+    "Ask someone else.",
+    "I don't like you.",
+    "You're lazy.",
+    "We could both get in trouble."
+   ],
+   "a": 3,
+   "why": "อธิบายความเสี่ยง"
+  },
+  {
+   "q": "Not citing a source you used is:",
+   "o": [
+    "plagiarism",
+    "fine if it's short",
+    "a paraphrase",
+    "required"
+   ],
+   "a": 0,
+   "why": "ลอกเลียน"
+  },
+  {
+   "q": "'Is there a limit on direct quotations?' asks about:",
+   "o": [
+    "the essay deadline",
+    "quote limits",
+    "the font",
+    "the grade"
+   ],
+   "a": 1,
+   "why": "ปริมาณการอ้างตรง"
+  },
+  {
+   "q": "Why is integrity important beyond university?",
+   "o": [
+    "only for exams",
+    "it isn't",
+    "employers value it",
+    "only for teachers"
+   ],
+   "a": 2,
+   "why": "นายจ้างให้ความสำคัญ"
+  }
+ ]
+}

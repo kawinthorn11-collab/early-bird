@@ -1,0 +1,339 @@
+{
+ "id": "G46",
+ "week": 37,
+ "level": "C1",
+ "track": "grammar",
+ "title_th": "นามวลีซับซ้อน: ขยายหน้าและหลังคำนามแบบงานเขียนวิชาการ",
+ "title_en": "Complex noun phrases: pre- and post-modification",
+ "goal_th": "สร้างนามวลีที่อัดข้อมูลแน่นแบบภาษาวิชาการ: ขยายหน้าคำนาม (a rapidly growing online market, a two-year government-funded project) ขยายหลังคำนามด้วยวลีบุพบท วลี -ing / -ed และ to-infinitive (students living in rural areas, the data collected in 2024, the decision to close the library) และอ่านนามวลียาวโดยหาคำนามหลักก่อน",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Students. Fine. Final-year students. Better. Final-year engineering students living in rural areas without reliable internet. That's one noun phrase, and it's carrying a whole paragraph of information.",
+    "Today: building long noun phrases, and reading them without getting lost."
+   ],
+   "th": [
+    "Students ธรรมดา / Final-year students ดีขึ้น / Final-year engineering students living in rural areas without reliable internet นั่นคือนามวลีเดียว แต่แบกข้อมูลทั้งย่อหน้า",
+    "วันนี้ สร้างนามวลียาว และอ่านโดยไม่หลง"
+   ],
+   "big": "…students living in rural areas…",
+   "sub": "One noun, lots of information"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Before the noun: determiner, adverb plus adjective, adjective, noun modifier, then the head noun.",
+    "A rapidly growing online learning market. The head noun is market."
+   ],
+   "th": [
+    "หน้าคำนาม: คำนำหน้า กริยาวิเศษณ์ + คุณศัพท์ คุณศัพท์ คำนามขยาย แล้วคำนามหลัก",
+    "A rapidly growing online learning market คำนามหลักคือ market"
+   ],
+   "head": "Pre-modification",
+   "rows": [
+    [
+     "determiner",
+     "a · the · these · many"
+    ],
+    [
+     "adverb + adj",
+     "rapidly growing · highly qualified"
+    ],
+    [
+     "compound adj",
+     "two-year · government-funded · low-cost"
+    ],
+    [
+     "noun modifier",
+     "online learning · student housing"
+    ],
+    [
+     "HEAD",
+     "market · project · students"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "After the noun, four tools. A prepositional phrase. An ing phrase for active. An ed phrase for passive. And a to-infinitive for purpose or decisions."
+   ],
+   "th": [
+    "หลังคำนามมีสี่เครื่องมือ วลีบุพบท / วลี -ing (active) / วลี -ed (passive) / to-infinitive (จุดประสงค์ หรือการตัดสินใจ)"
+   ],
+   "head": "Post-modification",
+   "rows": [
+    [
+     "preposition",
+     "students **from rural areas** · the impact **of social media on sleep**"
+    ],
+    [
+     "-ing (active)",
+     "students **living in dorms** (= who live)"
+    ],
+    [
+     "-ed (passive)",
+     "the data **collected in 2024** (= that was collected)"
+    ],
+    [
+     "to-infinitive",
+     "the decision **to close the library** · a way **to save money**"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Relative clauses are fine, but reduced phrases are tighter. Students who live in dorms becomes students living in dorms. The data that was collected becomes the data collected."
+   ],
+   "th": [
+    "relative clause ใช้ได้ แต่วลีย่อกระชับกว่า students who live in dorms เป็น students living in dorms / the data that was collected เป็น the data collected"
+   ],
+   "head": "Clause → phrase",
+   "a": {
+    "title": "Full clause",
+    "items": [
+     "students **who live** in dorms",
+     "the report **that was published** last week",
+     "a plan **which aims** to cut costs"
+    ]
+   },
+   "b": {
+    "title": "Reduced",
+    "items": [
+     "students **living** in dorms",
+     "the report **published** last week",
+     "a plan **aiming** to cut costs"
+    ]
+   }
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five academic noun phrases. Hear each one, and find the head noun."
+   ],
+   "th": [
+    "ห้านามวลีวิชาการ ฟังแต่ละอัน แล้วหาคำนามหลัก"
+   ],
+   "head": "Find the head",
+   "v": "george",
+   "items": [
+    [
+     "**A two-year government-funded research project**",
+     "head: project"
+    ],
+    [
+     "**The number of international students enrolling in online courses**",
+     "head: number"
+    ],
+    [
+     "**The decision to raise tuition fees for overseas students**",
+     "head: decision"
+    ],
+    [
+     "**Data collected from over five thousand households**",
+     "head: data"
+    ],
+    [
+     "**A rapidly growing demand for affordable student housing**",
+     "head: demand"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Three slips: plural s in a compound adjective, a verb agreeing with the wrong noun, and a stack too long to read."
+   ],
+   "th": [
+    "สามจุดพลาด s ในคุณศัพท์ประสม กริยาผันตามคำนามผิดตัว และกองคำยาวจนอ่านไม่ได้"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "a three-years project",
+     "a **three-year** project",
+     "คุณศัพท์ประสมไม่มี s"
+    ],
+    [
+     "The number of students using the library are rising.",
+     "The **number** … **is** rising.",
+     "กริยาตามคำนามหลัก (number)"
+    ],
+    [
+     "the university student online course enrolment growth rate",
+     "the **growth rate of** online course enrolment **among** university students",
+     "แตกด้วยคำบุพบท"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Find the head noun. The quality of the essays submitted by first-year students: the head is quality, which is singular, so the verb is has.",
+    "Students and essays are inside the phrase, not the subject."
+   ],
+   "th": [
+    "หาคำนามหลัก the quality of the essays submitted by first-year students คำนามหลักคือ quality เอกพจน์ กริยาจึงเป็น has",
+    "students และ essays อยู่ในวลีขยาย ไม่ใช่ประธาน"
+   ],
+   "head": "TOEIC Part 5",
+   "q": "The quality of the essays submitted by first-year students ___ improved this term.",
+   "o": [
+    "have",
+    "has",
+    "are",
+    "were"
+   ],
+   "a": 1,
+   "why": "คำนามหลัก = quality (เอกพจน์) → has"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Before the noun: adverbs, adjectives, compound adjectives, noun modifiers. After it: prepositions, ing, ed, to. Always know your head noun.",
+    "When reading, find the head first. When writing, read it aloud: if you lose your breath, split it."
+   ],
+   "th": [
+    "หน้าคำนาม: กริยาวิเศษณ์ คุณศัพท์ คุณศัพท์ประสม คำนามขยาย หลังคำนาม: บุพบท -ing -ed to รู้คำนามหลักเสมอ",
+    "ตอนอ่าน หาคำนามหลักก่อน ตอนเขียน อ่านออกเสียง ถ้าหายใจไม่ทัน ให้แตก"
+   ],
+   "text": "หน้า: **a rapidly growing · two-year · government-funded · online learning** + **HEAD** · หลัง: **of / in / for…** · **-ing** (active) · **-ed** (passive) · **to + V** · ย่อ: who live → **living** · that was collected → **collected** · กริยาตาม**คำนามหลัก**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "In 'a rapidly growing online market', the head noun is:",
+   "o": [
+    "rapidly",
+    "growing",
+    "online",
+    "market"
+   ],
+   "a": 3,
+   "why": "คำนามหลักอยู่ท้ายส่วนขยายหน้า"
+  },
+  {
+   "q": "Reduce: 'students who live in rural areas' →",
+   "o": [
+    "students living in rural areas",
+    "students live in rural areas",
+    "students lived in rural areas",
+    "students to live in rural areas"
+   ],
+   "a": 0,
+   "why": "who live → living"
+  },
+  {
+   "q": "Reduce: 'the report that was published last week' →",
+   "o": [
+    "the report publishing last week",
+    "the report published last week",
+    "the report to publish last week",
+    "the report publishes last week"
+   ],
+   "a": 1,
+   "why": "that was published → published"
+  },
+  {
+   "q": "Choose the correct compound adjective.",
+   "o": [
+    "a five-years plan",
+    "a five year's plan",
+    "a five-year plan",
+    "a fives-year plan"
+   ],
+   "a": 2,
+   "why": "ไม่มี s"
+  },
+  {
+   "q": "The number of students using the gym ___ increased.",
+   "o": [
+    "have",
+    "were",
+    "are",
+    "has"
+   ],
+   "a": 3,
+   "why": "head = number (เอกพจน์)"
+  },
+  {
+   "q": "'The decision ___ the library angered students.'",
+   "o": [
+    "to close",
+    "closing",
+    "closed",
+    "for close"
+   ],
+   "a": 0,
+   "why": "decision + to-infinitive"
+  },
+  {
+   "q": "Which is a noun modifier?",
+   "o": [
+    "'quickly' in quickly rising prices",
+    "'student' in student housing",
+    "'the' in the housing",
+    "'rising' in rising prices"
+   ],
+   "a": 1,
+   "why": "คำนามขยายคำนาม"
+  },
+  {
+   "q": "'Data collected in 2024' means data that:",
+   "o": [
+    "collects things in 2024",
+    "will be collected in 2024",
+    "was collected in 2024",
+    "is collecting in 2024"
+   ],
+   "a": 2,
+   "why": "-ed = passive"
+  },
+  {
+   "q": "What's the first step when reading a long noun phrase?",
+   "o": [
+    "Translate every word",
+    "Skip it",
+    "Count the adjectives",
+    "Find the head noun"
+   ],
+   "a": 3,
+   "why": "หาคำนามหลัก"
+  },
+  {
+   "q": "Which is the clearest?",
+   "o": [
+    "the growth rate of online course enrolment among students",
+    "the student online course enrolment growth rate",
+    "growth students online course rate",
+    "the enrolment-growth-student-online rate"
+   ],
+   "a": 0,
+   "why": "แตกด้วยคำบุพบท อ่านง่าย"
+  },
+  {
+   "q": "'Students ___ part-time often sleep less.'",
+   "o": [
+    "work",
+    "working",
+    "worked",
+    "to work"
+   ],
+   "a": 1,
+   "why": "students working = who work (active)"
+  },
+  {
+   "q": "'A way ___ money' (purpose)",
+   "o": [
+    "saving",
+    "saved",
+    "to save",
+    "saves"
+   ],
+   "a": 2,
+   "why": "a way + to-infinitive"
+  }
+ ]
+}

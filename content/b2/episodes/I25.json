@@ -1,0 +1,363 @@
+{
+ "id": "I25",
+ "week": 31,
+ "level": "C1",
+ "track": "ielts",
+ "title_th": "ฟังเลกเชอร์และจดโน้ต: IELTS Listening Part 4 และห้องเรียนจริง",
+ "title_en": "Lectures and note-taking: IELTS Listening Part 4 and real classes",
+ "goal_th": "ฟังเลกเชอร์ยาวโดยจับคำส่งสัญญาณ (signposting) ที่บอกโครงสร้าง (There are three main reasons…, Turning now to…, The key point here is…, To sum up…) จดโน้ตด้วยคำย่อและสัญลักษณ์ (→, ↑, ∴, e.g., w/) แยกประเด็นหลักออกจากตัวอย่าง ทำข้อ note completion ใน IELTS Part 4 ได้แม่นยำ และไม่จดทุกคำ",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "A forty-minute lecture, a professor who speaks fast, and your pen can't keep up. Here's the secret: you don't need every word. You need the signposts.",
+    "Today: hear the structure of a lecture, and write notes that are short, fast, and still make sense tomorrow."
+   ],
+   "th": [
+    "เลกเชอร์สี่สิบนาที อาจารย์พูดเร็ว ปากกาตามไม่ทัน ความลับคือ ไม่ต้องได้ทุกคำ ต้องได้ป้ายบอกทาง",
+    "วันนี้ ฟังโครงสร้างเลกเชอร์ และจดโน้ตให้สั้น เร็ว และพรุ่งนี้ยังอ่านรู้เรื่อง"
+   ],
+   "big": "Follow the signposts",
+   "sub": "Lectures and note-taking"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Lecturers tell you the structure out loud. Listen for these phrases, and you'll always know where you are.",
+    "When you hear the key point is, or what's crucial here, write it down. That's often an exam answer."
+   ],
+   "th": [
+    "อาจารย์บอกโครงสร้างออกมาดัง ๆ ฟังวลีเหล่านี้ แล้วจะรู้ตลอดว่าอยู่ตรงไหน",
+    "เมื่อได้ยิน the key point is หรือ what's crucial here ให้จดทันที มักเป็นคำตอบในข้อสอบ"
+   ],
+   "head": "Signposts in lectures",
+   "rows": [
+    [
+     "plan",
+     "Today I'll cover three areas… / There are two main reasons…"
+    ],
+    [
+     "next",
+     "Turning now to… / Moving on to… / Secondly…"
+    ],
+    [
+     "important",
+     "The key point here is… / What's crucial is…"
+    ],
+    [
+     "example",
+     "Take, for instance… / A good example is…"
+    ],
+    [
+     "summary",
+     "So, to sum up… / What we've seen is…"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Notes aren't sentences. Use symbols. An arrow for leads to, up and down arrows for increase and decrease, three dots for therefore.",
+    "Drop the small words. Keep nouns, verbs and numbers."
+   ],
+   "th": [
+    "โน้ตไม่ใช่ประโยค ใช้สัญลักษณ์ ลูกศรแทน leads to ลูกศรขึ้นลงแทนเพิ่มและลด สามจุดแทน therefore",
+    "ตัดคำเล็กทิ้ง เก็บคำนาม กริยา และตัวเลข"
+   ],
+   "head": "Note symbols",
+   "rows": [
+    [
+     "→",
+     "leads to / causes"
+    ],
+    [
+     "↑ ↓",
+     "increase / decrease"
+    ],
+    [
+     "∴ · ∵",
+     "therefore · because"
+    ],
+    [
+     "e.g. · w/ · w/o",
+     "for example · with · without"
+    ],
+    [
+     "≈ · ≠ · vs",
+     "about · not the same · compared with"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Here's the same sentence from a lecture, as a full sentence and as notes. The notes keep every fact in a third of the words."
+   ],
+   "th": [
+    "ประโยคเดียวกันจากเลกเชอร์ แบบประโยคเต็มกับแบบโน้ต โน้ตเก็บทุกข้อเท็จจริงในหนึ่งในสามของคำ"
+   ],
+   "head": "Sentence vs notes",
+   "a": {
+    "title": "What you hear",
+    "items": [
+     "Urban heat islands form because concrete absorbs heat during the day, and this leads to night-time temperatures up to five degrees higher than in the countryside."
+    ]
+   },
+   "b": {
+    "title": "What you write",
+    "items": [
+     "Urban heat islands",
+     "∵ concrete absorbs heat (day)",
+     "→ night temp ↑ up to 5°C vs countryside"
+    ]
+   }
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Listen to a short part of a made-up lecture on urban trees. Notice the signposts, and imagine your notes."
+   ],
+   "th": [
+    "ฟังส่วนหนึ่งของเลกเชอร์สมมติเรื่องต้นไม้ในเมือง สังเกตป้ายบอกทาง และนึกภาพโน้ตของเรา"
+   ],
+   "head": "A lecture extract",
+   "v": "george",
+   "items": [
+    [
+     "Today I'd like to look at **two main benefits** of trees in cities.",
+     "plan: 2 benefits"
+    ],
+    [
+     "**The first** is cooling. A single large tree can lower nearby temperatures by **up to three degrees**.",
+     "1 cooling: ↓ temp up to 3°C"
+    ],
+    [
+     "**Turning now to** the second benefit: **mental health**.",
+     "2 mental health"
+    ],
+    [
+     "**Take, for instance,** a study in which hospital patients with a view of trees **recovered faster**.",
+     "e.g. patients + tree view → recovery faster"
+    ],
+    [
+     "**So, to sum up**, trees are not decoration. **The key point is** that they are infrastructure.",
+     "∴ trees = infrastructure (KEY)"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Three habits that lose marks. Writing everything, missing the answer while writing, and spelling mistakes in the final answer."
+   ],
+   "th": [
+    "สามนิสัยที่ทำให้เสียคะแนน จดทุกอย่าง พลาดคำตอบระหว่างจด และสะกดผิดในคำตอบสุดท้าย"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "(Writes every word, misses the next point)",
+     "**Key words + symbols only**",
+     "จดเฉพาะคำหลัก ใช้สัญลักษณ์"
+    ],
+    [
+     "Gap: 'trees lower temps by up to ___' → 'three degrees celcius'",
+     "**3 degrees** / **3°C**",
+     "เช็กจำนวนคำที่โจทย์อนุญาตและการสะกด"
+    ],
+    [
+     "Writes the example as the main point",
+     "Main point = **after 'the key point is'**",
+     "แยกประเด็นหลักกับตัวอย่าง"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The gap needs a benefit, and the lecturer signposted it: turning now to the second benefit, mental health. Cooling is the first, recovery is only the example.",
+    "The answer is mental health."
+   ],
+   "th": [
+    "ช่องว่างต้องการประโยชน์ และอาจารย์ส่งสัญญาณ: turning now to the second benefit, mental health / cooling คือข้อแรก recovery เป็นแค่ตัวอย่าง",
+    "คำตอบคือ mental health"
+   ],
+   "head": "IELTS Part 4 · note completion",
+   "q": "Notes: 'Benefit 1: cooling. Benefit 2: ___ (e.g. faster patient recovery).' Write NO MORE THAN TWO WORDS.",
+   "o": [
+    "mental health",
+    "patient recovery",
+    "lower temperatures",
+    "hospital views"
+   ],
+   "a": 0,
+   "why": "Turning now to the second benefit: mental health · patient recovery เป็นตัวอย่าง (for instance) ไม่ใช่ประโยชน์หลัก"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Hear the plan, follow the signposts, and write the key point when you hear the key point is.",
+    "Symbols, no small words, and check your spelling and word limit before you move on."
+   ],
+   "th": [
+    "ฟังแผน ตามป้ายบอกทาง และจดประเด็นหลักเมื่อได้ยิน the key point is",
+    "ใช้สัญลักษณ์ ตัดคำเล็ก และเช็กการสะกดกับจำนวนคำก่อนไปต่อ"
+   ],
+   "text": "ป้ายบอกทาง: **There are three main… / Turning now to… / The key point is… / Take, for instance… / To sum up…** · สัญลักษณ์: → ↑ ↓ ∴ ∵ e.g. w/ ≈ vs · จดคำนาม กริยา ตัวเลข · แยกประเด็นหลักกับตัวอย่าง · เช็กจำนวนคำและการสะกด"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'Turning now to the second factor…' tells you:",
+   "o": [
+    "the lecture is ending",
+    "the lecturer is unsure",
+    "an example is coming",
+    "a new main point is starting"
+   ],
+   "a": 3,
+   "why": "Turning now to = ไปสู่ประเด็นถัดไป"
+  },
+  {
+   "q": "Which phrase signals an example?",
+   "o": [
+    "Take, for instance,",
+    "To sum up",
+    "The key point is",
+    "Moving on to"
+   ],
+   "a": 0,
+   "why": "Take, for instance = ยกตัวอย่าง"
+  },
+  {
+   "q": "In notes, '∴' means:",
+   "o": [
+    "because",
+    "therefore",
+    "about",
+    "not equal"
+   ],
+   "a": 1,
+   "why": "∴ = therefore"
+  },
+  {
+   "q": "Which is the best note for: 'Sales increased sharply because of online advertising'?",
+   "o": [
+    "Sales increased sharply because of online advertising",
+    "sales",
+    "sales ↑↑ ∵ online ads",
+    "online"
+   ],
+   "a": 2,
+   "why": "สัญลักษณ์ + คำหลัก เก็บความหมายครบ"
+  },
+  {
+   "q": "When should you write something down immediately?",
+   "o": [
+    "When you hear 'um'",
+    "Only at the end",
+    "When the lecturer pauses",
+    "When you hear 'The key point here is…'"
+   ],
+   "a": 3,
+   "why": "the key point is… มักตามด้วยข้อมูลสำคัญ/คำตอบ"
+  },
+  {
+   "q": "'w/o' in notes means:",
+   "o": [
+    "without",
+    "with",
+    "would",
+    "work out"
+   ],
+   "a": 0,
+   "why": "w/o = without"
+  },
+  {
+   "q": "A gap allows NO MORE THAN TWO WORDS. You write 'the cooling effect'. What happens?",
+   "o": [
+    "Full marks",
+    "It's wrong: three words",
+    "Half marks",
+    "It's fine if spelled right"
+   ],
+   "a": 1,
+   "why": "เกินจำนวนคำ = ผิด แม้ความหมายถูก"
+  },
+  {
+   "q": "'There are three main reasons…' helps you:",
+   "o": [
+    "find an example",
+    "know the lecture is ending",
+    "predict how many points to listen for",
+    "check spelling"
+   ],
+   "a": 2,
+   "why": "บอกแผน → รู้ว่าต้องฟังกี่ประเด็น"
+  },
+  {
+   "q": "Which word should you usually DROP in notes?",
+   "o": [
+    "concrete",
+    "absorbs",
+    "five",
+    "the"
+   ],
+   "a": 3,
+   "why": "คำเล็ก (the, a, of) ตัดได้ เก็บคำนาม กริยา ตัวเลข"
+  },
+  {
+   "q": "'So, to sum up…' signals:",
+   "o": [
+    "a summary of the main points",
+    "a new topic",
+    "a joke",
+    "a question"
+   ],
+   "a": 0,
+   "why": "To sum up = สรุป"
+  },
+  {
+   "q": "A lecturer says: 'A good example is Singapore, where…' This is:",
+   "o": [
+    "a main point",
+    "an example supporting a point",
+    "the conclusion",
+    "a definition"
+   ],
+   "a": 1,
+   "why": "A good example is = ตัวอย่าง"
+  },
+  {
+   "q": "'↑' in notes means:",
+   "o": [
+    "decrease",
+    "therefore",
+    "increase",
+    "compared with"
+   ],
+   "a": 2,
+   "why": "↑ = increase"
+  }
+ ],
+ "notes": [
+  {
+   "h": "ป้ายบอกทางในเลกเชอร์",
+   "items": [
+    "plan: Today I'll cover… / There are three main…",
+    "next: Turning now to… / Moving on…",
+    "key: The key point is… / What's crucial is…",
+    "example: Take, for instance… / A good example is…",
+    "end: To sum up…"
+   ]
+  },
+  {
+   "h": "สัญลักษณ์โน้ต",
+   "items": [
+    "→ leads to · ↑↓ increase/decrease",
+    "∴ therefore · ∵ because",
+    "e.g. · w/ · w/o · ≈ · vs"
+   ]
+  }
+ ]
+}

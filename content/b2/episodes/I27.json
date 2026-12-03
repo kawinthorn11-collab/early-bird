@@ -1,0 +1,343 @@
+{
+ "id": "I27",
+ "week": 33,
+ "level": "C1",
+ "track": "ielts",
+ "title_th": "IELTS Reading: แยกโครงสร้างประโยควิชาการที่ซับซ้อน",
+ "title_en": "IELTS Reading: parsing complex academic sentences",
+ "goal_th": "อ่านประโยควิชาการยาวที่ซับซ้อนได้: หาประธานและกริยาหลักก่อน ตัดวลีขยายและอนุประโยคแทรกออกชั่วคราว ระบุคำที่ this / which / it ชี้กลับ เข้าใจโครงสร้างที่ทำให้หลง (นามวลียาว ประโยค passive กริยาที่อยู่ไกลจากประธาน การปฏิเสธซ้อน) และใช้ทักษะนี้ตอบคำถาม True/False/Not Given และ sentence completion ได้แม่นขึ้น",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "The decline in bee populations, which researchers had initially attributed to pesticides, appears to be linked to a combination of factors. What's the main verb? If you said attributed, the passage just fooled you.",
+    "Today: a method for cutting long sentences down to their core in seconds."
+   ],
+   "th": [
+    "ประโยคนี้กริยาหลักคืออะไร ถ้าตอบว่า attributed บทความเพิ่งหลอกคุณสำเร็จ",
+    "วันนี้ วิธีตัดประโยคยาวให้เหลือแกนในไม่กี่วินาที"
+   ],
+   "big": "Find the core",
+   "sub": "Long sentences, short work"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Step one: find the main subject and the main verb. Step two: bracket everything else. Commas, which, that, and ing phrases are usually extras.",
+    "Read the core alone. Then add the brackets back one by one."
+   ],
+   "th": [
+    "ขั้นแรก หาประธานและกริยาหลัก ขั้นสอง ใส่วงเล็บส่วนที่เหลือ comma, which, that และวลี -ing มักเป็นส่วนเสริม",
+    "อ่านแกนก่อน แล้วเติมวงเล็บกลับทีละส่วน"
+   ],
+   "head": "Bracket method",
+   "rows": [
+    [
+     "1 core",
+     "The decline … appears to be linked to a combination of factors."
+    ],
+    [
+     "2 bracket",
+     "(in bee populations) (, which researchers had initially attributed to pesticides,)"
+    ],
+    [
+     "3 add back",
+     "researchers first blamed pesticides, but now it seems to be several factors"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Long noun phrases hide the subject. Everything before the main verb can be one giant subject.",
+    "The rapid growth of low-cost airlines in Southeast Asia over the past decade has changed tourism. The subject is the growth. The verb is has changed."
+   ],
+   "th": [
+    "นามวลียาวซ่อนประธาน ทุกอย่างก่อนกริยาหลักอาจเป็นประธานก้อนเดียว",
+    "ประธานคือ the growth กริยาคือ has changed"
+   ],
+   "head": "The giant subject",
+   "a": {
+    "title": "What you read",
+    "items": [
+     "**The rapid growth** of low-cost airlines in Southeast Asia over the past decade **has changed** tourism."
+    ]
+   },
+   "b": {
+    "title": "The core",
+    "items": [
+     "**The growth … has changed** tourism.",
+     "of airlines / in SE Asia / over the decade = extras"
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Reference words point back. This, these, which, it, such, the former, the latter. Always ask: this what?",
+    "A wrong reference is the fastest way to a wrong True False answer."
+   ],
+   "th": [
+    "คำอ้างอิงชี้กลับ this, these, which, it, such, the former, the latter ถามตัวเองเสมอว่า this อะไร",
+    "อ้างอิงผิดคือทางลัดสู่คำตอบ True/False ที่ผิด"
+   ],
+   "head": "Reference: this what?",
+   "rows": [
+    [
+     "this / these",
+     "This finding… → which finding?"
+    ],
+    [
+     "which",
+     ", which… → the noun just before, or the whole idea?"
+    ],
+    [
+     "the former / the latter",
+     "the first / the second of two things"
+    ],
+    [
+     "such",
+     "such measures → the measures just described"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Watch the meaning-flippers. Not, hardly, few, little, fail to, far from, rather than. One small word can reverse a whole sentence."
+   ],
+   "th": [
+    "ระวังคำที่กลับความหมาย not, hardly, few, little, fail to, far from, rather than คำเล็ก ๆ คำเดียวกลับความหมายทั้งประโยคได้"
+   ],
+   "head": "Meaning-flippers",
+   "rows": [
+    [
+     "negative",
+     "hardly · scarcely · few · little (not a few / a little)"
+    ],
+    [
+     "failure",
+     "fail to · far from · by no means"
+    ],
+    [
+     "contrast",
+     "rather than · instead of · as opposed to"
+    ],
+    [
+     "double negative",
+     "not uncommon = fairly common"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five sentences. For each one, hear the core."
+   ],
+   "th": [
+    "ห้าประโยค ฟังแกนของแต่ละประโยค"
+   ],
+   "head": "Core first",
+   "v": "george",
+   "items": [
+    [
+     "The theory, first proposed in 1950 by a little-known Danish chemist, **was rejected**.",
+     "core: The theory was rejected."
+    ],
+    [
+     "Few of the plants grown in the shade **survived**.",
+     "few = เกือบไม่มี"
+    ],
+    [
+     "**It is not uncommon** for students to change majors.",
+     "= fairly common"
+    ],
+    [
+     "Students can choose Spanish or Chinese; **the latter** is more popular.",
+     "the latter = Chinese (ตัวที่สองที่พูดถึง)"
+    ],
+    [
+     "Rather than reducing traffic, the new road **increased** it.",
+     "ถนนใหม่เพิ่มรถ ไม่ใช่ลด"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Core: the decline appears to be linked to a combination of factors. Pesticides were only the initial idea. So the statement saying pesticides are the only cause is false.",
+    "The answer is False."
+   ],
+   "th": [
+    "แกนคือ the decline appears to be linked to a combination of factors ยาฆ่าแมลงเป็นแค่ข้อสันนิษฐานแรก ข้อความที่ว่ายาฆ่าแมลงเป็นสาเหตุเดียวจึงผิด",
+    "คำตอบคือ False"
+   ],
+   "head": "True / False / Not Given",
+   "q": "Passage: 'The decline in bee populations, which researchers had initially attributed to pesticides, appears to be linked to a combination of factors.' Statement: Pesticides are now thought to be the only cause.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "a": 1,
+   "why": "แกน: linked to a combination of factors → ไม่ใช่สาเหตุเดียว · initially attributed = ตอนแรกเคยคิดว่า"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Core first: subject and main verb. Bracket the extras. Ask this what. And circle every little word that flips meaning.",
+    "Ten seconds of parsing saves a minute of rereading."
+   ],
+   "th": [
+    "แกนก่อน ประธานและกริยาหลัก วงเล็บส่วนเสริม ถาม this อะไร และวงกลมคำเล็กที่กลับความหมาย",
+    "แยกประโยคสิบวินาที ประหยัดการอ่านซ้ำหนึ่งนาที"
+   ],
+   "text": "1. หา**ประธาน + กริยาหลัก** 2. **วงเล็บ** which / that / -ing / วลีบุพบท 3. ถาม **this อะไร?** 4. วงกลมคำกลับความหมาย: **few · little · hardly · fail to · rather than · not un-**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'The report, which was written by three experts, was published yesterday.' Main verb:",
+   "o": [
+    "was written by three experts",
+    "yesterday, when it came out",
+    "the three experts who wrote it",
+    "was published"
+   ],
+   "a": 3,
+   "why": "แกน: The report was published"
+  },
+  {
+   "q": "'Few students attended.' This means:",
+   "o": [
+    "almost no students attended",
+    "many students attended",
+    "a small but good number attended",
+    "all students attended"
+   ],
+   "a": 0,
+   "why": "few = แทบไม่มี · a few = มีบ้าง"
+  },
+  {
+   "q": "'It is not uncommon for flights to be delayed.' Delays are:",
+   "o": [
+    "rare, almost never happening",
+    "fairly common",
+    "impossible under the new rules",
+    "always, on every single flight"
+   ],
+   "a": 1,
+   "why": "not uncommon = ค่อนข้างพบบ่อย"
+  },
+  {
+   "q": "'Rather than lowering costs, the system raised them.' Costs:",
+   "o": [
+    "fell",
+    "stayed the same",
+    "rose",
+    "were not mentioned"
+   ],
+   "a": 2,
+   "why": "rather than = แทนที่จะ → ระบบเพิ่มต้นทุน"
+  },
+  {
+   "q": "In 'The growth of online shopping in rural areas has hurt local shops', the subject is:",
+   "o": [
+    "online shopping",
+    "rural areas",
+    "local shops",
+    "the growth"
+   ],
+   "a": 3,
+   "why": "แกน: The growth … has hurt"
+  },
+  {
+   "q": "'Tea and coffee both contain caffeine; the latter has more.' Which has more?",
+   "o": [
+    "coffee",
+    "tea",
+    "both equally",
+    "not given"
+   ],
+   "a": 0,
+   "why": "the latter = ตัวที่สอง = coffee"
+  },
+  {
+   "q": "'The scheme failed to reduce crime.' Crime:",
+   "o": [
+    "was reduced by the new scheme",
+    "was not reduced",
+    "doubled after the scheme began",
+    "disappeared completely"
+   ],
+   "a": 1,
+   "why": "fail to = ไม่สามารถ"
+  },
+  {
+   "q": "Best first step with a long, confusing sentence:",
+   "o": [
+    "Translate every single word first",
+    "Skip it and hope for the best",
+    "Find the main subject and verb",
+    "Read the next paragraph instead"
+   ],
+   "a": 2,
+   "why": "หาแกนก่อน"
+  },
+  {
+   "q": "'This approach' in a passage refers to:",
+   "o": [
+    "any approach anywhere in the world",
+    "an idea in the next paragraph",
+    "the title of the whole passage",
+    "the approach just described"
+   ],
+   "a": 3,
+   "why": "this + คำนาม ชี้กลับสิ่งที่เพิ่งกล่าว"
+  },
+  {
+   "q": "'The results were far from conclusive.' The results were:",
+   "o": [
+    "not at all clear",
+    "very clear and easy to trust",
+    "perfect in every single detail",
+    "published in a top journal"
+   ],
+   "a": 0,
+   "why": "far from = ห่างไกลจาก → ไม่ชัดเลย"
+  },
+  {
+   "q": "'Little evidence supports the claim.' The claim is:",
+   "o": [
+    "well supported by many studies",
+    "poorly supported",
+    "proven beyond any doubt",
+    "completely untested so far"
+   ],
+   "a": 1,
+   "why": "little = แทบไม่มี"
+  },
+  {
+   "q": "Which is usually 'extra' information you can bracket first?",
+   "o": [
+    "the main verb of the sentence",
+    "the subject of the whole sentence",
+    "a clause between commas starting with which",
+    "the word not, wherever it appears"
+   ],
+   "a": 2,
+   "why": ", which … , = ข้อมูลเสริม"
+  }
+ ],
+ "notes": [
+  {
+   "h": "แยกประโยคยาว",
+   "items": [
+    "หาประธาน + กริยาหลัก",
+    "วงเล็บ which / that / -ing / วลีบุพบท",
+    "this / which / the latter ชี้อะไร",
+    "คำกลับความหมาย: few · little · hardly · fail to · far from · rather than · not un-"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,364 @@
+{
+ "id": "T21",
+ "week": 36,
+ "level": "C1",
+ "track": "talk",
+ "title_th": "เล่าเรื่องให้ฟังสนุก: anecdote ที่มีจังหวะ ความตื่นเต้น และตอนจบ",
+ "title_en": "Telling anecdotes: build-up, tension and a punchline",
+ "goal_th": "เล่าเรื่องสั้นจากชีวิตจริงให้น่าฟังด้วยโครงสร้าง: เปิดเรื่องดึงความสนใจ (You'll never guess what happened…) ปูพื้นด้วย past continuous / past perfect สร้างความตื่นเต้น (Suddenly…, Just as…, Before I knew it…) ใช้ historic present เพื่อความสด จบด้วยตอนจบหรือบทเรียน และตอบรับเรื่องเล่าของคนอื่นอย่างมีส่วนร่วม (No way! Then what happened?) โดยใช้แต่เรื่องจริงของตัวเอง",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "You'll never guess what happened on the bus this morning. See? You already want to know. That's the first rule of a good story: make them lean in.",
+    "Today: how to tell a short true story so people actually listen, and how to react when someone tells you one."
+   ],
+   "th": [
+    "You'll never guess what happened on the bus this morning เห็นไหม อยากรู้แล้วใช่ไหม นี่คือกฎแรกของเรื่องเล่าที่ดี ทำให้คนฟังโน้มตัวเข้ามา",
+    "วันนี้ วิธีเล่าเรื่องจริงสั้น ๆ ให้คนตั้งใจฟัง และวิธีตอบรับเมื่อมีคนเล่าให้ฟัง"
+   ],
+   "big": "You'll never guess…",
+   "sub": "Stories people want to hear"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "A good anecdote has five parts. Hook, scene, problem, climax, ending. Keep it under a minute."
+   ],
+   "th": [
+    "เรื่องเล่าที่ดีมีห้าส่วน hook ฉาก ปัญหา จุดพีค ตอนจบ ไม่เกินหนึ่งนาที"
+   ],
+   "head": "Five-part anecdote",
+   "rows": [
+    [
+     "hook",
+     "You'll never guess what happened… / So, the funniest thing…"
+    ],
+    [
+     "scene",
+     "I was waiting for the bus, it was pouring with rain…"
+    ],
+    [
+     "problem",
+     "I'd forgotten my wallet at home."
+    ],
+    [
+     "climax",
+     "Just as the bus arrived, a stranger…"
+    ],
+    [
+     "ending",
+     "Anyway, I still don't know her name. / Lesson learned!"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Tenses do the storytelling. Past continuous sets the scene. Past simple moves the action. Past perfect goes back further."
+   ],
+   "th": [
+    "กาลทำหน้าที่เล่าเรื่อง past continuous ปูฉาก past simple ดำเนินเรื่อง past perfect ย้อนไปก่อนหน้า"
+   ],
+   "head": "Story tenses",
+   "rows": [
+    [
+     "background",
+     "It **was raining** and everyone **was rushing**."
+    ],
+    [
+     "action",
+     "The bus **stopped**, and I **jumped** on."
+    ],
+    [
+     "earlier past",
+     "I realised I **had left** my wallet at home."
+    ],
+    [
+     "live feel (informal)",
+     "So I'm standing there, and this guy **says**…"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Tension words make people lean in. Suddenly. Just as. Out of nowhere. Before I knew it. And then, of course."
+   ],
+   "th": [
+    "คำสร้างความตื่นเต้นทำให้คนฟังโน้มตัว suddenly / just as / out of nowhere / before I knew it / and then, of course"
+   ],
+   "head": "Tension words",
+   "rows": [
+    [
+     "sudden",
+     "Suddenly… / Out of nowhere…"
+    ],
+    [
+     "timing",
+     "Just as I was about to…"
+    ],
+    [
+     "speed",
+     "Before I knew it, …"
+    ],
+    [
+     "irony",
+     "And then, of course, it started raining."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "When someone tells you a story, react. Short reactions keep them going. No way! Seriously? Then what happened? That's hilarious."
+   ],
+   "th": [
+    "เมื่อมีคนเล่าเรื่อง ตอบรับ คำสั้น ๆ ทำให้เขาเล่าต่อ No way! / Seriously? / Then what happened? / That's hilarious"
+   ],
+   "head": "Reacting to stories",
+   "rows": [
+    [
+     "surprise",
+     "No way! · You're kidding! · Seriously?"
+    ],
+    [
+     "keep going",
+     "Then what happened? · And?"
+    ],
+    [
+     "sympathy",
+     "Oh no! · That's awful."
+    ],
+    [
+     "fun",
+     "That's hilarious. · Classic!"
+    ]
+   ]
+  },
+  {
+   "k": "dialogue",
+   "say": [
+    "A short anecdote, with a friend reacting. This story is just a model for the structure. Use your own true stories."
+   ],
+   "th": [
+    "เรื่องเล่าสั้นพร้อมเพื่อนตอบรับ เรื่องนี้เป็นแค่ตัวอย่างโครงสร้าง ให้ใช้เรื่องจริงของตัวเอง"
+   ],
+   "head": "A bus story (model)",
+   "cast": [
+    {
+     "name": "Storyteller",
+     "v": "will"
+    },
+    {
+     "name": "Friend",
+     "v": "eric"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "You'll never guess what happened this morning.",
+     "ไม่มีทางเดาได้หรอกว่าเมื่อเช้าเกิดอะไรขึ้น"
+    ],
+    [
+     1,
+     "Go on.",
+     "เล่ามาเลย"
+    ],
+    [
+     0,
+     "So it was pouring with rain, and I was waiting for the bus. It arrived, I jumped on, and I realised I'd left my wallet at home.",
+     "ฝนตกหนัก ฉันรอรถเมล์อยู่ พอรถมาก็กระโดดขึ้น แล้วก็นึกได้ว่าลืมกระเป๋าเงินไว้ที่บ้าน"
+    ],
+    [
+     1,
+     "Oh no! Then what happened?",
+     "ตายแล้ว แล้วยังไงต่อ"
+    ],
+    [
+     0,
+     "Just as the driver was about to say something, the woman behind me paid for me. Out of nowhere.",
+     "ตอนที่คนขับกำลังจะพูดอะไร ผู้หญิงข้างหลังก็จ่ายให้ฉัน แบบไม่ทันตั้งตัว"
+    ],
+    [
+     1,
+     "No way! That's so kind.",
+     "จริงดิ ใจดีมาก"
+    ],
+    [
+     0,
+     "I know. I didn't even get her name. Lesson learned: always check your bag.",
+     "ใช่ ไม่ได้ถามชื่อเธอด้วย บทเรียน: เช็กกระเป๋าทุกครั้ง"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The storyteller needs a reaction that keeps the story going. Then what happened does that. Okay and whatever stop it, and an unrelated question changes the topic.",
+    "The answer is: no way, then what happened?"
+   ],
+   "th": [
+    "คนเล่าต้องการการตอบรับที่ทำให้เล่าต่อ then what happened ทำแบบนั้น",
+    "คำตอบคือ no way, then what happened?"
+   ],
+   "head": "Best reaction",
+   "q": "Your friend says, 'And just as I reached the door, the lights went out.' Best reaction?",
+   "o": [
+    "Okay, I see. Anyway.",
+    "No way! Then what happened?",
+    "Whatever, it's just a light.",
+    "What time is it now?"
+   ],
+   "a": 1,
+   "why": "แสดงความสนใจและชวนเล่าต่อ"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Hook, scene, problem, climax, ending, under a minute. Continuous for scene, simple for action, perfect for earlier. Tension words. And react when others tell you theirs.",
+    "Use only your own true stories. Small real moments make the best anecdotes."
+   ],
+   "th": [
+    "hook ฉาก ปัญหา จุดพีค ตอนจบ ไม่เกินหนึ่งนาที continuous ปูฉาก simple ดำเนินเรื่อง perfect ย้อนอดีต คำสร้างความตื่นเต้น และตอบรับเมื่อคนอื่นเล่า",
+    "ใช้แต่เรื่องจริงของตัวเอง ช่วงเวลาเล็ก ๆ ที่จริงคือเรื่องเล่าที่ดีที่สุด"
+   ],
+   "text": "**Hook → ฉาก → ปัญหา → จุดพีค → ตอนจบ** (< 1 นาที) · past continuous (ฉาก) · past simple (เหตุการณ์) · past perfect (ก่อนหน้า) · **Suddenly · Just as · Before I knew it · Out of nowhere** · ตอบรับ: **No way! · Then what happened? · That's hilarious** · ใช้เรื่องจริงของตัวเอง"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which is a good hook for a story?",
+   "o": [
+    "The end. Thank you for listening.",
+    "I have a story, but it's not very interesting.",
+    "Grammar is important for stories.",
+    "You'll never guess what happened yesterday."
+   ],
+   "a": 3,
+   "why": "hook ทำให้อยากฟัง"
+  },
+  {
+   "q": "Which tense best sets the scene?",
+   "o": [
+    "It was raining, and people were hurrying.",
+    "It rained, and people hurried.",
+    "It has rained, and people have hurried.",
+    "It will rain, and people will hurry."
+   ],
+   "a": 0,
+   "why": "past continuous = ปูฉาก"
+  },
+  {
+   "q": "'I realised I ___ my keys at home.' (earlier past)",
+   "o": [
+    "left",
+    "had left",
+    "was leaving",
+    "have left"
+   ],
+   "a": 1,
+   "why": "past perfect = ก่อนเหตุการณ์ในอดีต"
+  },
+  {
+   "q": "Which phrase builds tension?",
+   "o": [
+    "Firstly, …",
+    "In conclusion, …",
+    "Just as I was about to leave…",
+    "As a result, …"
+   ],
+   "a": 2,
+   "why": "just as = จังหวะตื่นเต้น"
+  },
+  {
+   "q": "Your friend's story is surprising. Best reaction:",
+   "o": [
+    "Okay, fine.",
+    "Can we talk about something else?",
+    "I already knew that.",
+    "No way! Seriously?"
+   ],
+   "a": 3,
+   "why": "แสดงความประหลาดใจ"
+  },
+  {
+   "q": "How long should a casual anecdote usually be?",
+   "o": [
+    "about one minute",
+    "about ten minutes",
+    "a single word",
+    "as long as possible"
+   ],
+   "a": 0,
+   "why": "ไม่เกินหนึ่งนาที"
+  },
+  {
+   "q": "'So I'm standing there, and this guy says…' uses the present to:",
+   "o": [
+    "talk about the future",
+    "make the story feel live and vivid",
+    "make a grammar mistake on purpose",
+    "show a habit"
+   ],
+   "a": 1,
+   "why": "historic present = เล่าให้สด"
+  },
+  {
+   "q": "'Then what happened?' encourages the speaker to:",
+   "o": [
+    "stop talking now",
+    "change the topic",
+    "continue the story",
+    "repeat the beginning"
+   ],
+   "a": 2,
+   "why": "ชวนเล่าต่อ"
+  },
+  {
+   "q": "Which is the best ending for an anecdote?",
+   "o": [
+    "…so, the end, I guess, maybe.",
+    "…and then, I don't know, whatever.",
+    "…anyway, what's the time?",
+    "…and that's why I always check my bag now."
+   ],
+   "a": 3,
+   "why": "จบด้วยบทเรียนหรือมุก"
+  },
+  {
+   "q": "'Before I knew it, the train had gone.' This shows:",
+   "o": [
+    "something happened very fast",
+    "a slow, careful process",
+    "a future plan",
+    "a polite request"
+   ],
+   "a": 0,
+   "why": "before I knew it = เร็วจนไม่ทันตั้งตัว"
+  },
+  {
+   "q": "For IELTS or interviews, your anecdotes should be:",
+   "o": [
+    "invented to sound impressive",
+    "true experiences from your own life",
+    "copied from a model answer",
+    "about famous people only"
+   ],
+   "a": 1,
+   "why": "ใช้เรื่องจริงของตัวเอง"
+  },
+  {
+   "q": "'Oh no! That's awful.' is a reaction showing:",
+   "o": [
+    "disagreement",
+    "boredom",
+    "sympathy",
+    "confusion"
+   ],
+   "a": 2,
+   "why": "แสดงความเห็นใจ"
+  }
+ ]
+}

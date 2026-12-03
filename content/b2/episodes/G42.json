@@ -1,0 +1,352 @@
+{
+ "id": "G42",
+ "week": 33,
+ "level": "C1",
+ "track": "grammar",
+ "title_th": "Subjunctive และคำสั่งทางการ: insist that he be, It is essential that…",
+ "title_en": "The subjunctive and formal mandatives: insist that he be, it is essential that",
+ "goal_th": "ใช้ subjunctive หลังกริยาและคุณศัพท์ที่แสดงความต้องการหรือความจำเป็น (insist, recommend, suggest, demand, require + that + ประธาน + V1 ไม่ผัน · It is essential / vital / important that + V1) รวมรูปปฏิเสธ (that he not be) และ passive (that it be done) รู้ว่า should + V1 เป็นทางเลือกแบบบริติช และใช้ในอีเมลทางการ ระเบียบ และรายงาน",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "The rules require that every student attend the briefing. Wait. Every student attend? No s? That's not a mistake. That's the subjunctive, and it's all over university rules.",
+    "Today: the bare verb after words like insist, recommend and essential."
+   ],
+   "th": [
+    "ระเบียบกำหนดว่า every student attend the briefing เดี๋ยวนะ attend ไม่มี s นั่นไม่ใช่ความผิด นั่นคือ subjunctive และมีอยู่ทั่วไปในระเบียบมหาวิทยาลัย",
+    "วันนี้ กริยารูปเดิมหลังคำอย่าง insist, recommend และ essential"
+   ],
+   "big": "…that he be on time",
+   "sub": "The verb that never changes"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "After verbs of demanding or advising, plus that, the verb stays in its base form. No s, no past, for every subject.",
+    "She insisted that he be there. They recommend that each student submit early."
+   ],
+   "th": [
+    "หลังกริยาที่แสดงการเรียกร้องหรือแนะนำ + that กริยาคงรูปเดิม ไม่เติม s ไม่เป็นอดีต กับทุกประธาน",
+    "She insisted that he be there / They recommend that each student submit early"
+   ],
+   "head": "Verb + that + base verb",
+   "rows": [
+    [
+     "demand",
+     "demand · insist · require · request"
+    ],
+    [
+     "advise",
+     "recommend · suggest · propose · advise"
+    ],
+    [
+     "example",
+     "The tutor insists that every essay be submitted by noon."
+    ],
+    [
+     "past main verb",
+     "She insisted that he leave. (not left)"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "The same happens after it is plus adjectives of necessity. It is essential that she arrive early. It is vital that the data be checked."
+   ],
+   "th": [
+    "เกิดแบบเดียวกันหลัง it is + คุณศัพท์ที่แสดงความจำเป็น It is essential that she arrive early / It is vital that the data be checked"
+   ],
+   "head": "It is + adjective + that + base verb",
+   "rows": [
+    [
+     "adjectives",
+     "essential · vital · crucial · important · necessary · imperative"
+    ],
+    [
+     "active",
+     "It is crucial that everyone attend."
+    ],
+    [
+     "passive",
+     "It is vital that the form be signed."
+    ],
+    [
+     "negative",
+     "It is important that he not be late."
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "British English often adds should instead. Both are correct, so you'll read both.",
+    "But never use will or a normal present tense there. That's the mistake examiners notice."
+   ],
+   "th": [
+    "อังกฤษแบบบริติชมักเติม should แทน ถูกทั้งคู่ จะเจอทั้งสองแบบ",
+    "แต่ห้ามใช้ will หรือปัจจุบันกาลธรรมดาตรงนั้น นั่นคือข้อผิดที่ผู้ตรวจเห็น"
+   ],
+   "head": "Subjunctive or should",
+   "a": {
+    "title": "American / formal",
+    "items": [
+     "We recommend that he **apply** early.",
+     "It's vital that it **be** done today."
+    ]
+   },
+   "b": {
+    "title": "British alternative",
+    "items": [
+     "We recommend that he **should apply** early.",
+     "It's vital that it **should be** done today."
+    ]
+   }
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five lines from rules, emails and reports. Listen for the unchanged verb."
+   ],
+   "th": [
+    "ห้าบรรทัดจากระเบียบ อีเมล และรายงาน ฟังกริยาที่ไม่เปลี่ยนรูป"
+   ],
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "The university **requires that** every student **complete** the safety course.",
+     "complete ไม่เติม s"
+    ],
+    [
+     "I'd **suggest that** you **not submit** the draft yet.",
+     "ปฏิเสธ: not + V1"
+    ],
+    [
+     "**It is essential that** the lab **be** cleaned after use.",
+     "passive: be + V3"
+    ],
+    [
+     "The committee **demanded that** the report **be** rewritten.",
+     "หลังกริยาอดีตก็ยังเป็น be"
+    ],
+    [
+     "**It is important that** each member **have** a copy.",
+     "have ไม่ใช่ has"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Four slips: adding s, using the past, will, and putting not in the wrong place."
+   ],
+   "th": [
+    "สี่จุดพลาด เติม s ใช้อดีต ใช้ will และวาง not ผิดที่"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "We recommend that she takes the course.",
+     "…that she **take** the course.",
+     "ไม่เติม s"
+    ],
+    [
+     "He insisted that I was present.",
+     "He insisted that I **be** present.",
+     "ความต้องการ ไม่ใช่ข้อเท็จจริง → be"
+    ],
+    [
+     "It's vital that he will attend.",
+     "It's vital that he **attend**.",
+     "ไม่ใช้ will"
+    ],
+    [
+     "I suggest that he doesn't come.",
+     "I suggest that he **not come**.",
+     "not + V1"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "After it is essential that, we need the base verb. Arrives has an s, arrived is past, will arrive adds will.",
+    "The answer is arrive."
+   ],
+   "th": [
+    "หลัง it is essential that ต้องใช้กริยารูปเดิม arrives มี s arrived เป็นอดีต will arrive มี will",
+    "คำตอบคือ arrive"
+   ],
+   "head": "TOEIC Part 5",
+   "q": "It is essential that every participant ___ ten minutes before the session begins.",
+   "o": [
+    "arrives",
+    "arrive",
+    "arrived",
+    "will arrive"
+   ],
+   "a": 1,
+   "why": "It is essential that + ประธาน + V1 (subjunctive)"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Demand, recommend, essential, vital, then that, then the bare verb. No s, no past, no will.",
+    "You'll read it in every university rulebook. Now you'll write it too."
+   ],
+   "th": [
+    "demand, recommend, essential, vital แล้ว that แล้วกริยารูปเดิม ไม่เติม s ไม่เป็นอดีต ไม่ใช้ will",
+    "จะเจอในระเบียบมหาวิทยาลัยทุกเล่ม ตอนนี้เราเขียนได้แล้ว"
+   ],
+   "text": "**insist / recommend / suggest / require / demand + that + V1** · **It is essential / vital / crucial / important that + V1** · ปฏิเสธ: **that he not be** · passive: **that it be done** · บริติช: should + V1 · ห้าม s / อดีต / will"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "The tutor recommends that each student ___ the reading before class.",
+   "o": [
+    "completes",
+    "will complete",
+    "completed",
+    "complete"
+   ],
+   "a": 3,
+   "why": "recommend that + V1"
+  },
+  {
+   "q": "It is vital that the data ___ checked twice.",
+   "o": [
+    "be",
+    "is",
+    "are",
+    "was"
+   ],
+   "a": 0,
+   "why": "passive subjunctive: be + V3"
+  },
+  {
+   "q": "She insisted that he ___ the meeting.",
+   "o": [
+    "attends",
+    "attend",
+    "attended",
+    "will attend"
+   ],
+   "a": 1,
+   "why": "insist that + V1 แม้กริยาหลักเป็นอดีต"
+  },
+  {
+   "q": "I suggest that you ___ late again.",
+   "o": [
+    "don't arrive",
+    "won't arrive",
+    "not arrive",
+    "didn't arrive"
+   ],
+   "a": 2,
+   "why": "ปฏิเสธ subjunctive: not + V1"
+  },
+  {
+   "q": "Which sentence is correct?",
+   "o": [
+    "It's important that she has a ticket.",
+    "It's important that she will have a ticket.",
+    "It's important that she had a ticket.",
+    "It's important that she have a ticket."
+   ],
+   "a": 3,
+   "why": "have (ไม่ใช่ has)"
+  },
+  {
+   "q": "The rules require that all bags ___ left outside.",
+   "o": [
+    "be",
+    "are",
+    "will be",
+    "were"
+   ],
+   "a": 0,
+   "why": "require that + be + V3"
+  },
+  {
+   "q": "Which word is NOT usually followed by the subjunctive?",
+   "o": [
+    "insist",
+    "believe",
+    "recommend",
+    "essential"
+   ],
+   "a": 1,
+   "why": "believe รายงานความเชื่อ ไม่ใช่ความต้องการ"
+  },
+  {
+   "q": "British alternative: 'We propose that the fee ___ reduced.'",
+   "o": [
+    "is being",
+    "will be",
+    "should be",
+    "has been"
+   ],
+   "a": 2,
+   "why": "should + V1 เป็นทางเลือกแบบบริติช"
+  },
+  {
+   "q": "It is crucial that everyone ___ on time.",
+   "o": [
+    "being",
+    "is",
+    "are",
+    "be"
+   ],
+   "a": 3,
+   "why": "it is crucial that + be"
+  },
+  {
+   "q": "The manager demanded that the report ___ by Friday.",
+   "o": [
+    "be finished",
+    "is finished",
+    "was finished",
+    "finishes"
+   ],
+   "a": 0,
+   "why": "demand that + be + V3"
+  },
+  {
+   "q": "Where would you most often see the subjunctive?",
+   "o": [
+    "Text messages to friends",
+    "University rules and formal emails",
+    "Song lyrics",
+    "Casual chats"
+   ],
+   "a": 1,
+   "why": "ภาษาทางการ: ระเบียบ อีเมล รายงาน"
+  },
+  {
+   "q": "'He insisted that I was there.' This means he:",
+   "o": [
+    "demanded I go there",
+    "suggested I go",
+    "said it was a fact that I was there",
+    "required my presence"
+   ],
+   "a": 2,
+   "why": "was = ข้อเท็จจริง · be = ความต้องการ (ความหมายต่างกัน)"
+  }
+ ],
+ "notes": [
+  {
+   "h": "Subjunctive",
+   "items": [
+    "insist / recommend / suggest / require / demand + that + V1",
+    "It is essential / vital / crucial / important that + V1",
+    "that he not be (ปฏิเสธ)",
+    "that it be done (passive)",
+    "BrE: that he should + V1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "id": "C17",
+ "week": 33,
+ "level": "C1",
+ "track": "slang",
+ "title_th": "สำนวนอ้อม และภาษาการทูต: พูดเรื่องยากให้นุ่มนวล",
+ "title_en": "Euphemism and diplomatic language: saying hard things softly",
+ "goal_th": "เข้าใจและใช้สำนวนอ้อม (let go = ไล่ออก, pass away = เสียชีวิต, between jobs = ว่างงาน, economical with the truth = โกหก) ใช้ภาษาการทูตเพื่อปฏิเสธหรือวิจารณ์อย่างสุภาพ (I'm not sure that's the best approach, That might be a bit ambitious, Could we look at other options?) อ่านความหมายจริงของคำพูดในที่ทำงาน และรู้ว่าเมื่อไรควรพูดตรง",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Your boss says your idea is interesting, and might need a bit more thought. Translation? It's not happening. Welcome to diplomatic English.",
+    "Today: the soft words people use for hard news, and how to read them, and use them."
+   ],
+   "th": [
+    "หัวหน้าบอกว่าไอเดียของคุณ interesting และ might need a bit more thought แปลว่าอะไร ไม่ผ่าน ยินดีต้อนรับสู่ภาษาอังกฤษแบบการทูต",
+    "วันนี้ คำนุ่ม ๆ ที่คนใช้กับข่าวร้าย วิธีอ่านความหมายจริง และวิธีใช้เอง"
+   ],
+   "big": "That's… interesting.",
+   "sub": "What they say vs what they mean"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Euphemisms soften painful topics. Let go means fired. Pass away means died. Between jobs means unemployed."
+   ],
+   "th": [
+    "สำนวนอ้อมทำให้เรื่องเจ็บปวดนุ่มลง let go = ถูกไล่ออก / pass away = เสียชีวิต / between jobs = ว่างงาน"
+   ],
+   "head": "Euphemisms",
+   "rows": [
+    [
+     "fired",
+     "let go · made redundant · laid off"
+    ],
+    [
+     "died",
+     "passed away · is no longer with us"
+    ],
+    [
+     "unemployed",
+     "between jobs · looking for new opportunities"
+    ],
+    [
+     "lied",
+     "economical with the truth · misspoke"
+    ],
+    [
+     "old / fat",
+     "senior · a bit on the heavy side"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Diplomatic phrases soften disagreement and criticism at work. The direct version is clear, but can sound rude in English, especially to a boss or client."
+   ],
+   "th": [
+    "วลีการทูตทำให้การไม่เห็นด้วยและการวิจารณ์ในที่ทำงานนุ่มลง แบบตรงชัดแต่ฟังหยาบในภาษาอังกฤษ โดยเฉพาะกับหัวหน้าหรือลูกค้า"
+   ],
+   "head": "Direct vs diplomatic",
+   "a": {
+    "title": "Direct",
+    "items": [
+     "That's wrong.",
+     "That won't work.",
+     "I don't like it.",
+     "You're late."
+    ]
+   },
+   "b": {
+    "title": "Diplomatic",
+    "items": [
+     "**I'm not sure that's quite right.**",
+     "**That might be a bit ambitious.**",
+     "**I'm not completely convinced.**",
+     "**We started a few minutes ago.**"
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Four softeners do most of the work. Not quite, a bit, slightly. Modal verbs: might, could. Questions instead of orders. And I wonder if."
+   ],
+   "th": [
+    "ตัวทำให้นุ่มสี่ตัวทำงานส่วนใหญ่ not quite, a bit, slightly / modal: might, could / ใช้คำถามแทนคำสั่ง / และ I wonder if"
+   ],
+   "head": "The softeners",
+   "rows": [
+    [
+     "downtoners",
+     "a bit · slightly · not quite · not entirely"
+    ],
+    [
+     "modals",
+     "might · could · would"
+    ],
+    [
+     "question",
+     "Could we look at other options?"
+    ],
+    [
+     "I wonder",
+     "I wonder if we should rethink the timeline."
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five things people say at work. Hear the soft version, then what it really means."
+   ],
+   "th": [
+    "ห้าประโยคที่คนพูดในที่ทำงาน ฟังแบบนุ่ม แล้วดูความหมายจริง"
+   ],
+   "head": "What they really mean",
+   "v": "chris",
+   "items": [
+    [
+     "That's an **interesting** idea.",
+     "อาจแปลว่า ไม่ค่อยเห็นด้วย"
+    ],
+    [
+     "We **might want to** revisit the budget.",
+     "งบมีปัญหา ต้องแก้"
+    ],
+    [
+     "**With respect**, I see it differently.",
+     "ไม่เห็นด้วยอย่างแรง"
+    ],
+    [
+     "It's **not ideal**.",
+     "แย่ทีเดียว"
+    ],
+    [
+     "Let's **take this offline**.",
+     "ไม่คุยเรื่องนี้ในที่ประชุม คุยกันทีหลัง"
+    ]
+   ]
+  },
+  {
+   "k": "fix",
+   "say": [
+    "Three slips: being too direct with a superior, being so soft that nobody understands, and taking polite words literally."
+   ],
+   "th": [
+    "สามจุดพลาด พูดตรงเกินกับผู้ใหญ่ นุ่มเกินจนไม่มีใครเข้าใจ และตีความคำสุภาพตามตัวอักษร"
+   ],
+   "head": "Traps",
+   "items": [
+    [
+     "(To a professor) Your deadline is wrong.",
+     "**I wonder if the deadline might be** a typo?",
+     "กับผู้ใหญ่ใช้ภาษาการทูต"
+    ],
+    [
+     "It's maybe possibly a tiny bit not ideal-ish.",
+     "**There's a problem with the data.** Could we fix it today?",
+     "นุ่มได้ แต่ต้องชัด"
+    ],
+    [
+     "Boss: Interesting idea. → You: Great, I'll start now!",
+     "Ask: **Do you have any concerns about it?**",
+     "interesting อาจไม่ใช่คำชม ให้ถามต่อ"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "With respect, I see it differently is polite on the surface but signals strong disagreement. It's not agreement and not confusion.",
+    "The speaker strongly disagrees."
+   ],
+   "th": [
+    "With respect, I see it differently ผิวนอกสุภาพ แต่บอกการไม่เห็นด้วยอย่างแรง ไม่ใช่การเห็นด้วยหรือความสับสน",
+    "ผู้พูดไม่เห็นด้วยอย่างแรง"
+   ],
+   "head": "What does he mean?",
+   "q": "In a meeting, a manager says, 'With respect, I see it rather differently.' He:",
+   "o": [
+    "fully agrees",
+    "strongly disagrees",
+    "didn't hear",
+    "wants to leave"
+   ],
+   "a": 1,
+   "why": "With respect + I see it differently = ไม่เห็นด้วยอย่างสุภาพแต่จริงจัง"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Read soft words for their real meaning. Use a bit, might, could and questions to soften your own.",
+    "But stay clear. Diplomatic means kind and clear, not vague."
+   ],
+   "th": [
+    "อ่านคำนุ่ม ๆ ให้ได้ความหมายจริง ใช้ a bit, might, could และคำถามทำให้ภาษาเรานุ่ม",
+    "แต่ต้องชัด การทูตคือใจดีและชัดเจน ไม่ใช่คลุมเครือ"
+   ],
+   "text": "อ้อม: **let go · passed away · between jobs** · การทูต: **I'm not sure that's quite right · That might be a bit ambitious · Could we look at other options? · I wonder if…** · อ่านความหมายจริง: **interesting** (อาจไม่ชอบ) · **with respect** (ไม่เห็นด้วยแรง) · **not ideal** (แย่) · นุ่มได้ แต่ต้องชัด"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'He was let go last month.' He:",
+   "o": [
+    "went on holiday",
+    "left the country",
+    "got a promotion",
+    "lost his job"
+   ],
+   "a": 3,
+   "why": "let go = ถูกให้ออก"
+  },
+  {
+   "q": "'Her grandfather passed away.' He:",
+   "o": [
+    "died",
+    "moved house",
+    "retired",
+    "won a prize"
+   ],
+   "a": 0,
+   "why": "pass away = เสียชีวิต"
+  },
+  {
+   "q": "Most diplomatic way to disagree with your manager:",
+   "o": [
+    "You're wrong about this one.",
+    "I'm not sure that's quite the right approach.",
+    "That's a stupid plan, honestly.",
+    "No. Just no. Not happening."
+   ],
+   "a": 1,
+   "why": "ภาษาการทูต"
+  },
+  {
+   "q": "'That might be a bit ambitious.' The speaker thinks the plan is:",
+   "o": [
+    "perfect exactly as it is now",
+    "very cheap and easy to do",
+    "probably unrealistic",
+    "already finished and approved"
+   ],
+   "a": 2,
+   "why": "ambitious ในบริบทนี้ = ยากเกินจริง"
+  },
+  {
+   "q": "'Let's take this offline.' means:",
+   "o": [
+    "Turn off the internet in the room.",
+    "Delete the file from the shared drive.",
+    "Let's all go outside right now.",
+    "Let's discuss it later, outside this meeting."
+   ],
+   "a": 3,
+   "why": "take offline = คุยทีหลังนอกที่ประชุม"
+  },
+  {
+   "q": "Which is a softener?",
+   "o": [
+    "slightly",
+    "absolutely",
+    "definitely",
+    "totally"
+   ],
+   "a": 0,
+   "why": "slightly ลดน้ำหนัก"
+  },
+  {
+   "q": "'He was economical with the truth.' He:",
+   "o": [
+    "saved a lot of money on the trip",
+    "didn't tell the whole truth",
+    "was very honest with everyone",
+    "spoke very briefly in the meeting"
+   ],
+   "a": 1,
+   "why": "economical with the truth = ไม่พูดความจริงทั้งหมด"
+  },
+  {
+   "q": "Your boss says, 'Interesting idea.' The best next step is:",
+   "o": [
+    "Start the project immediately",
+    "Ignore it completely",
+    "Ask if they have any concerns",
+    "Repeat the idea louder"
+   ],
+   "a": 2,
+   "why": "interesting อาจไม่ใช่คำชม ถามต่อ"
+  },
+  {
+   "q": "'I'm between jobs at the moment.' The speaker is:",
+   "o": [
+    "working two jobs at the same time",
+    "moving between two office buildings",
+    "taking a short lunch break",
+    "currently unemployed"
+   ],
+   "a": 3,
+   "why": "between jobs = ว่างงาน"
+  },
+  {
+   "q": "What's the risk of being TOO diplomatic?",
+   "o": [
+    "Your message isn't understood",
+    "People will find you rude and cold",
+    "You'll get promoted much faster",
+    "Nothing at all, it's always better"
+   ],
+   "a": 0,
+   "why": "นุ่มเกินจนไม่ชัด"
+  },
+  {
+   "q": "Turn 'Send it now.' into a diplomatic request:",
+   "o": [
+    "Send it. I need it from you.",
+    "Could you send it when you get a chance?",
+    "You must send it now, no delay.",
+    "Send it now, okay? Right now."
+   ],
+   "a": 1,
+   "why": "ใช้คำถาม + could"
+  },
+  {
+   "q": "'It's not ideal.' usually means:",
+   "o": [
+    "It's perfect, just as planned.",
+    "It's a new idea from the team.",
+    "It's quite bad.",
+    "It's finished and ready to go."
+   ],
+   "a": 2,
+   "why": "not ideal = ค่อนข้างแย่ (understatement)"
+  }
+ ]
+}

@@ -1,0 +1,322 @@
+{
+ "id": "C22",
+ "week": 45,
+ "level": "C1",
+ "track": "slang",
+ "title_th": "ภาษาคลุมเครือแบบธรรมชาติ: sort of, and stuff, or something, -ish",
+ "title_en": "Vague language: sort of, and stuff, or something, -ish",
+ "goal_th": "เข้าใจและใช้ภาษาคลุมเครือที่เจ้าของภาษาพูดตลอด: ประมาณจำนวนและเวลา (around, roughly, -ish, or so, give or take) ปิดรายการ (and stuff, and things like that, or something, and so on) ลดความแน่นอน (sort of, kind of, more or less, a bit) และ whatsit / thingy เมื่อนึกคำไม่ออก รู้ว่าทำให้ฟังเป็นกันเอง แต่ต้องหลีกเลี่ยงในงานเขียนทางการและเมื่อต้องการความแม่นยำ",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "See you at sevenish? We'll grab food or something, maybe watch a movie and stuff. Native speakers are vague all the time, on purpose. It sounds relaxed and friendly.",
+    "Today: the vague words that make casual English natural, and when precision matters more."
+   ],
+   "th": [
+    "See you at sevenish? We'll grab food or something, maybe watch a movie and stuff เจ้าของภาษาพูดคลุมเครือตลอดเวลา โดยตั้งใจ ฟังสบาย ๆ และเป็นมิตร",
+    "วันนี้ คำคลุมเครือที่ทำให้ภาษาพูดเป็นธรรมชาติ และเมื่อไรความแม่นยำสำคัญกว่า"
+   ],
+   "big": "Sevenish-ish",
+   "sub": "Being vague on purpose"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Rough numbers and times. Around, roughly, about. Sevenish, twentyish. Or so. Give or take."
+   ],
+   "th": [
+    "ตัวเลขและเวลาประมาณ around, roughly, about / sevenish, twentyish / or so / give or take"
+   ],
+   "head": "Numbers and times",
+   "rows": [
+    [
+     "-ish",
+     "sevenish (about 7) · thirtyish · tallish"
+    ],
+    [
+     "or so",
+     "ten minutes or so · a hundred or so"
+    ],
+    [
+     "give or take",
+     "two hours, give or take"
+    ],
+    [
+     "around / roughly",
+     "around 50 people · roughly half"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Ending a list. And stuff. And things like that. Or something. And so on. Or whatever. They mean the list could continue."
+   ],
+   "th": [
+    "ปิดรายการ and stuff / and things like that / or something / and so on / or whatever แปลว่ารายการยังต่อได้อีก"
+   ],
+   "head": "List endings",
+   "rows": [
+    [
+     "and stuff",
+     "We talked about music and stuff."
+    ],
+    [
+     "and things like that",
+     "pens, notebooks and things like that"
+    ],
+    [
+     "or something",
+     "Let's get pizza or something."
+    ],
+    [
+     "and so on",
+     "(slightly more formal) fees, rent and so on"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Softeners. Sort of, kind of, more or less, a bit. And when you forget a word: the whatsit, the thingy, you know, the thing for."
+   ],
+   "th": [
+    "ตัวทำให้นุ่ม sort of, kind of, more or less, a bit และเมื่อนึกคำไม่ออก the whatsit, the thingy, you know, the thing for"
+   ],
+   "head": "Softeners and forgotten words",
+   "rows": [
+    [
+     "sort of / kind of",
+     "It's sort of complicated."
+    ],
+    [
+     "more or less",
+     "I've more or less finished."
+    ],
+    [
+     "forgot the word",
+     "Pass me the thingy, the thing for opening wine."
+    ],
+    [
+     "whatsit",
+     "He's at the whatsit, the conference."
+    ]
+   ]
+  },
+  {
+   "k": "dialogue",
+   "say": [
+    "Two friends making plans. Notice how vague, and how natural, it sounds."
+   ],
+   "th": [
+    "เพื่อนสองคนนัดกัน สังเกตว่าคลุมเครือแค่ไหน และเป็นธรรมชาติแค่ไหน"
+   ],
+   "head": "Making plans",
+   "cast": [
+    {
+     "name": "Jay",
+     "v": "chris"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Wanna hang out tonight?",
+     "คืนนี้ไปเที่ยวกันไหม"
+    ],
+    [
+     1,
+     "Sure. Sevenish? We could get noodles or something.",
+     "ได้ ราวเจ็ดโมง ไปกินก๋วยเตี๋ยวหรืออะไรสักอย่าง"
+    ],
+    [
+     0,
+     "Cool. Then maybe the night market, look at clothes and stuff.",
+     "เจ๋ง แล้วอาจไปตลาดนัดกลางคืน ดูเสื้อผ้าอะไรพวกนั้น"
+    ],
+    [
+     1,
+     "Sounds good. It's about twenty minutes or so by bus.",
+     "ฟังดูดี นั่งรถเมล์ไปประมาณยี่สิบนาที"
+    ],
+    [
+     0,
+     "Perfect. I'm kind of tired, so not too late.",
+     "เยี่ยม ฉันเหนื่อยนิด ๆ อย่าดึกมากนะ"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Sevenish means around seven, not exactly. So arriving at seven ten is fine. The other options read it too strictly or wrongly.",
+    "The answer is: around seven, roughly."
+   ],
+   "th": [
+    "sevenish แปลว่าประมาณเจ็ดโมง ไม่ใช่เป๊ะ มาเจ็ดโมงสิบก็ได้",
+    "คำตอบคือ ประมาณเจ็ดโมง"
+   ],
+   "head": "What does it mean?",
+   "q": "'Let's meet at sevenish.' This means:",
+   "o": [
+    "exactly 7:00",
+    "around 7",
+    "at 17:00 only",
+    "seven times"
+   ],
+   "a": 1,
+   "why": "-ish = ประมาณ"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Sevenish, or so, give or take. And stuff, or something, things like that. Sort of, kind of, more or less. Thingy when the word won't come.",
+    "Vague is friendly in chat. In essays, exams and instructions, be precise."
+   ],
+   "th": [
+    "sevenish, or so, give or take / and stuff, or something, things like that / sort of, kind of, more or less / thingy เมื่อนึกคำไม่ออก",
+    "คลุมเครือเป็นมิตรเวลาคุย แต่ในเรียงความ ข้อสอบ และคำสั่ง ต้องแม่นยำ"
+   ],
+   "text": "ตัวเลข/เวลา: **-ish · or so · give or take · around · roughly** · ปิดรายการ: **and stuff · and things like that · or something · and so on** · นุ่ม: **sort of · kind of · more or less · a bit** · ลืมคำ: **the thingy · the whatsit** · **ใช้ในการพูด ไม่ใช้ในงานเขียนทางการ**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'It'll take an hour or so' means:",
+   "o": [
+    "no time",
+    "exactly an hour",
+    "more than three hours",
+    "about an hour"
+   ],
+   "a": 3,
+   "why": "ประมาณ"
+  },
+  {
+   "q": "'She's thirtyish.' She is:",
+   "o": [
+    "about 30",
+    "exactly 30",
+    "30 years ago",
+    "30 people"
+   ],
+   "a": 0,
+   "why": "ประมาณสามสิบ"
+  },
+  {
+   "q": "'We talked about school and stuff' means:",
+   "o": [
+    "only school",
+    "school and similar things",
+    "stuff, not school",
+    "nothing"
+   ],
+   "a": 1,
+   "why": "เรื่องโรงเรียนและเรื่องคล้าย ๆ"
+  },
+  {
+   "q": "'Let's get pizza or something' means:",
+   "o": [
+    "no food",
+    "only pizza",
+    "pizza, or similar",
+    "something, not pizza"
+   ],
+   "a": 2,
+   "why": "พิซซ่าหรืออะไรสักอย่าง"
+  },
+  {
+   "q": "'I've more or less finished' means:",
+   "o": [
+    "finished early",
+    "not started",
+    "finished twice",
+    "nearly done"
+   ],
+   "a": 3,
+   "why": "เกือบเสร็จ"
+  },
+  {
+   "q": "'Pass me the thingy' is used when:",
+   "o": [
+    "you forget a word",
+    "you're angry",
+    "you're writing formally",
+    "you know the exact name"
+   ],
+   "a": 0,
+   "why": "นึกคำไม่ออก"
+  },
+  {
+   "q": "Where should you avoid 'and stuff'?",
+   "o": [
+    "chatting with friends",
+    "IELTS Writing",
+    "text messages",
+    "casual plans"
+   ],
+   "a": 1,
+   "why": "งานเขียนทางการ"
+  },
+  {
+   "q": "'Two hours, give or take' means:",
+   "o": [
+    "give two hours",
+    "exactly two hours",
+    "roughly two hours",
+    "take two hours away"
+   ],
+   "a": 2,
+   "why": "ประมาณ"
+  },
+  {
+   "q": "'It's sort of complicated' means:",
+   "o": [
+    "it's sorted",
+    "it's very simple",
+    "it's a type of puzzle",
+    "a bit complicated"
+   ],
+   "a": 3,
+   "why": "ค่อนข้างซับซ้อน"
+  },
+  {
+   "q": "Why do native speakers use vague language?",
+   "o": [
+    "to sound relaxed",
+    "because they forgot grammar",
+    "to sound formal",
+    "to confuse people"
+   ],
+   "a": 0,
+   "why": "ฟังสบายและเป็นมิตร"
+  },
+  {
+   "q": "Which is the most formal list ending?",
+   "o": [
+    "and stuff",
+    "and so on",
+    "or whatever",
+    "and things"
+   ],
+   "a": 1,
+   "why": "and so on"
+  },
+  {
+   "q": "When should you be precise instead of vague?",
+   "o": [
+    "when making loose plans",
+    "in casual chat",
+    "in exams",
+    "never"
+   ],
+   "a": 2,
+   "why": "คำสั่งและข้อสอบ"
+  }
+ ]
+}

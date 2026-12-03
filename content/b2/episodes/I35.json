@@ -1,0 +1,306 @@
+{
+ "id": "I35",
+ "week": 41,
+ "level": "C1",
+ "track": "ielts",
+ "title_th": "อ่านอย่างมีวิจารณญาณ: ประเมินข้อโต้แย้ง หลักฐาน และสมมติฐานที่ซ่อนอยู่",
+ "title_en": "Critical reading: evaluating arguments, evidence and hidden assumptions",
+ "goal_th": "อ่านบทความวิชาการอย่างมีวิจารณญาณ: แยกข้อกล่าวอ้าง (claim) หลักฐาน (evidence) และข้อสรุป หาสมมติฐานที่ซ่อนอยู่ ประเมินหลักฐาน (กลุ่มตัวอย่าง แหล่งที่มา ความสัมพันธ์ vs เหตุ) จับข้อบกพร่องทางตรรกะ (เหมารวม เลือกสองทาง ตัวอย่างเดียว) และตอบคำถาม IELTS ประเภท writer's view / best summary ได้แม่นขึ้น",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Students who eat breakfast get better grades, so schools should serve breakfast. Sounds reasonable. But does breakfast cause the grades, or do families with time for breakfast also have time for homework?",
+    "Today: reading like a sceptic: claim, evidence, assumption, and the gaps between them."
+   ],
+   "th": [
+    "นักเรียนที่กินอาหารเช้าได้เกรดดีกว่า ดังนั้นโรงเรียนควรให้อาหารเช้า ฟังมีเหตุผล แต่อาหารเช้าทำให้เกรดดี หรือครอบครัวที่มีเวลาให้อาหารเช้าก็มีเวลาช่วยทำการบ้านด้วย",
+    "วันนี้ อ่านแบบผู้ตั้งข้อสงสัย ข้อกล่าวอ้าง หลักฐาน สมมติฐาน และช่องว่างระหว่างนั้น"
+   ],
+   "big": "Claim → Evidence → Gap",
+   "sub": "Read like a sceptic"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Every argument has parts. The claim is what the writer wants you to believe. The evidence is the support. The assumption is what must be true for the evidence to support the claim."
+   ],
+   "th": [
+    "ทุกข้อโต้แย้งมีส่วนประกอบ claim คือสิ่งที่ผู้เขียนอยากให้เชื่อ evidence คือสิ่งสนับสนุน assumption คือสิ่งที่ต้องจริงเพื่อให้หลักฐานรองรับข้อกล่าวอ้างได้"
+   ],
+   "head": "Parts of an argument",
+   "rows": [
+    [
+     "claim",
+     "Schools should serve breakfast."
+    ],
+    [
+     "evidence",
+     "Breakfast-eaters get better grades."
+    ],
+    [
+     "hidden assumption",
+     "Breakfast causes the better grades."
+    ],
+    [
+     "question it",
+     "Could something else explain both?"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Four questions to test evidence. Who was studied? How many? Who paid for it? And is it a cause, or just a link?"
+   ],
+   "th": [
+    "สี่คำถามทดสอบหลักฐาน ศึกษาใคร กี่คน ใครออกเงิน และเป็นเหตุ หรือแค่ความสัมพันธ์"
+   ],
+   "head": "Testing evidence",
+   "rows": [
+    [
+     "who",
+     "Is the sample representative?"
+    ],
+    [
+     "how many",
+     "Is it large enough?"
+    ],
+    [
+     "who paid",
+     "Could the source be biased?"
+    ],
+    [
+     "cause or link",
+     "Correlation is not causation."
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Common logical gaps. One example presented as a rule. Only two options when there are more. And a link presented as a cause."
+   ],
+   "th": [
+    "ช่องว่างทางตรรกะที่พบบ่อย ตัวอย่างเดียวที่ทำเป็นกฎ มีแค่สองทางเลือกทั้งที่มีมากกว่า และความสัมพันธ์ที่ทำเป็นเหตุ"
+   ],
+   "head": "Logical gaps",
+   "a": {
+    "title": "Flawed",
+    "items": [
+     "**My cousin** quit sugar and lost weight, so sugar causes obesity.",
+     "**Either** we ban cars, **or** the city dies.",
+     "Ice cream sales **and** drownings both rise in summer, so ice cream causes drowning."
+    ]
+   },
+   "b": {
+    "title": "What's missing",
+    "items": [
+     "one case ≠ a pattern",
+     "false choice: other options exist",
+     "a third factor (hot weather) explains both"
+    ]
+   }
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five sentences from a made-up article. Decide: claim, evidence, or assumption?"
+   ],
+   "th": [
+    "ห้าประโยคจากบทความสมมติ ตัดสินว่าเป็น claim, evidence หรือ assumption"
+   ],
+   "head": "Claim, evidence or assumption?",
+   "v": "george",
+   "items": [
+    [
+     "Cities should plant more trees.",
+     "claim"
+    ],
+    [
+     "A study of 30 cities found cooler temperatures in tree-lined streets.",
+     "evidence"
+    ],
+    [
+     "(Unstated) The cooling was caused by the trees, not by other factors.",
+     "assumption"
+    ],
+    [
+     "The study was funded by a tree-planting charity.",
+     "question the source"
+    ],
+    [
+     "Therefore, every city should spend half its budget on trees.",
+     "conclusion goes too far"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The claim says breakfast causes better grades, but the evidence only shows a link. The best criticism points that out: another factor, like family support, might explain both.",
+    "The others don't question the logic."
+   ],
+   "th": [
+    "ข้อกล่าวอ้างบอกว่าอาหารเช้าทำให้เกรดดี แต่หลักฐานแสดงแค่ความสัมพันธ์ การวิจารณ์ที่ดีที่สุดชี้ประเด็นนี้",
+    "ตัวเลือกอื่นไม่ได้ตั้งคำถามกับตรรกะ"
+   ],
+   "head": "Best criticism",
+   "q": "'Students who eat breakfast get higher grades, so breakfast improves learning.' What is the main weakness?",
+   "o": [
+    "Breakfast is expensive",
+    "A link is presented as a cause; family support could explain both",
+    "Grades are not important",
+    "The sentence is too short"
+   ],
+   "a": 1,
+   "why": "correlation ≠ causation · อาจมีปัจจัยที่สาม"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Find the claim, find the evidence, find the hidden assumption. Ask who, how many, who paid, and cause or link.",
+    "In IELTS, this helps with writer's view questions. At university, it's the whole job."
+   ],
+   "th": [
+    "หา claim หา evidence หา assumption ที่ซ่อน ถาม ใคร กี่คน ใครจ่าย และเป็นเหตุหรือแค่ความสัมพันธ์",
+    "ใน IELTS ช่วยข้อ writer's view ในมหาวิทยาลัย นี่คืองานทั้งหมด"
+   ],
+   "text": "**Claim** (อยากให้เชื่ออะไร) · **Evidence** (อะไรสนับสนุน) · **Assumption** (อะไรต้องจริง) · ทดสอบ: **ใคร? กี่คน? ใครจ่าย? เหตุหรือแค่สัมพันธ์?** · ช่องว่าง: ตัวอย่างเดียว · เลือกสองทาง · **correlation ≠ causation** · ข้อสรุปเกินหลักฐาน"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "The 'claim' in an argument is:",
+   "o": [
+    "the source where the data originally came from",
+    "the statistics used to support the main point",
+    "the title of the article and its subtitle",
+    "what the writer wants you to believe"
+   ],
+   "a": 3,
+   "why": "ข้อกล่าวอ้าง"
+  },
+  {
+   "q": "A 'hidden assumption' is:",
+   "o": [
+    "an unstated belief the argument needs",
+    "a quotation from an expert in the field",
+    "a typing error that changes the meaning",
+    "the conclusion stated in the last line"
+   ],
+   "a": 0,
+   "why": "สิ่งที่ไม่ได้พูดแต่ต้องจริง"
+  },
+  {
+   "q": "'Correlation is not causation' means:",
+   "o": [
+    "statistics are always wrong and should be ignored",
+    "a link alone doesn't prove a cause",
+    "causes don't really exist in science",
+    "only laboratory experiments can be trusted"
+   ],
+   "a": 1,
+   "why": "สัมพันธ์ ≠ เป็นเหตุ"
+  },
+  {
+   "q": "'Either we ban phones, or students will fail.' This is:",
+   "o": [
+    "a fair summary",
+    "strong evidence",
+    "a false choice",
+    "a hedge"
+   ],
+   "a": 2,
+   "why": "เลือกสองทางเทียม"
+  },
+  {
+   "q": "'My friend tried it and it worked, so it works for everyone.' The flaw is:",
+   "o": [
+    "a false choice between two options",
+    "too much data from too many people",
+    "a funder who might be biased",
+    "one example treated as a rule"
+   ],
+   "a": 3,
+   "why": "ตัวอย่างเดียว"
+  },
+  {
+   "q": "Why ask who funded a study?",
+   "o": [
+    "The funder may sway the results",
+    "Rich studies are always more accurate",
+    "It's just an interesting fact to know",
+    "To find the author's home address"
+   ],
+   "a": 0,
+   "why": "อาจมีอคติ"
+  },
+  {
+   "q": "Which is evidence, not a claim?",
+   "o": [
+    "Cities should plant many more trees.",
+    "30 cities with trees had cooler streets.",
+    "Trees are wonderful for everyone.",
+    "Every city must act on trees now."
+   ],
+   "a": 1,
+   "why": "ผลการศึกษา = หลักฐาน"
+  },
+  {
+   "q": "Ice cream sales and drownings both rise in summer. The best explanation:",
+   "o": [
+    "ice cream causes drowning",
+    "drowning causes ice cream sales",
+    "hot weather increases both",
+    "it's a coincidence every year"
+   ],
+   "a": 2,
+   "why": "ปัจจัยที่สาม"
+  },
+  {
+   "q": "A conclusion that 'goes too far' is one that:",
+   "o": [
+    "includes a statistic or two",
+    "is far too short to be useful",
+    "uses the passive voice throughout",
+    "claims more than the evidence shows"
+   ],
+   "a": 3,
+   "why": "สรุปเกินหลักฐาน"
+  },
+  {
+   "q": "Which question tests sample quality?",
+   "o": [
+    "Is the sample big and representative?",
+    "Is the title interesting to read?",
+    "Is the font clear and readable?",
+    "Is the author famous in the field?"
+   ],
+   "a": 0,
+   "why": "กลุ่มตัวอย่าง"
+  },
+  {
+   "q": "Critical reading mostly helps in IELTS with:",
+   "o": [
+    "spelling and capital letter questions",
+    "writer's view and summary questions",
+    "map and plan labelling tasks",
+    "Speaking Part 1 about hobbies"
+   ],
+   "a": 1,
+   "why": "ทัศนคติ/สรุปของผู้เขียน"
+  },
+  {
+   "q": "'Therefore, every city should spend half its budget on trees.' This conclusion is:",
+   "o": [
+    "well supported by just one study",
+    "a careful hedge, nothing more",
+    "too extreme for the evidence",
+    "a simple definition of a word"
+   ],
+   "a": 2,
+   "why": "สุดโต่งเกินหลักฐาน"
+  }
+ ]
+}

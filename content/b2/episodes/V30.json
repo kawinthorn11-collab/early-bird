@@ -1,0 +1,308 @@
+{
+ "id": "V30",
+ "week": 47,
+ "level": "C1",
+ "track": "vocab",
+ "title_th": "ทบทวนคำศัพท์วิชาการ C1: ชุดที่ควรติดตัวไปมหาวิทยาลัย",
+ "title_en": "Academic word review",
+ "goal_th": "ทบทวนคำศัพท์วิชาการ C1 ที่เรียนมาตั้งแต่สัปดาห์ 28: กริยา (analyse, constitute, undermine, facilitate, attribute to) คำนาม (outcome, implication, framework, hypothesis, constraint) คุณศัพท์ (robust, compelling, inconclusive, preliminary) hedging และ stance (arguably, tend to, it is worth noting) พร้อมทดสอบด้วยการถอดความประโยคเต็ม",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Twenty weeks of C1 vocabulary. Some words already feel natural. Others are hiding somewhere in your memory. Today we find out which, and bring them back.",
+    "A review with a twist: you'll rebuild whole sentences, not just match words."
+   ],
+   "th": [
+    "ยี่สิบสัปดาห์ของคำศัพท์ C1 บางคำรู้สึกเป็นธรรมชาติแล้ว บางคำซ่อนอยู่ในความจำ วันนี้มาดูว่าคำไหน และดึงกลับมา",
+    "การทบทวนที่ต่างออกไป เราจะสร้างประโยคเต็มใหม่ ไม่ใช่แค่จับคู่คำ"
+   ],
+   "big": "Twenty weeks, one review",
+   "sub": "Bring the words back"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Verbs that sound like research. Analyse, constitute, undermine, facilitate, attribute to, account for, exacerbate, alleviate."
+   ],
+   "th": [
+    "กริยาที่ฟังเหมือนงานวิจัย analyse, constitute, undermine, facilitate, attribute to, account for, exacerbate, alleviate"
+   ],
+   "head": "Verbs",
+   "rows": [
+    [
+     "make worse / better",
+     "exacerbate · alleviate"
+    ],
+    [
+     "weaken / support",
+     "undermine · underpin"
+    ],
+    [
+     "easier / harder",
+     "facilitate · hinder"
+    ],
+    [
+     "cause / share",
+     "attribute to · account for · constitute"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Nouns. Outcome, implication, framework, constraint, hypothesis, breakthrough, setback, drawback. And adjectives: robust, compelling, inconclusive, preliminary, flawed."
+   ],
+   "th": [
+    "คำนาม outcome, implication, framework, constraint, hypothesis, breakthrough, setback, drawback และคุณศัพท์ robust, compelling, inconclusive, preliminary, flawed"
+   ],
+   "head": "Nouns and adjectives",
+   "rows": [
+    [
+     "results",
+     "outcome · implication · findings"
+    ],
+    [
+     "structure",
+     "framework · constraint · hypothesis"
+    ],
+    [
+     "progress",
+     "breakthrough · setback · drawback"
+    ],
+    [
+     "judging",
+     "robust · compelling · inconclusive · preliminary · flawed"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Same idea, two levels. Plain English on the left. C1 academic on the right. Can you get from left to right without looking?"
+   ],
+   "th": [
+    "ความคิดเดียวสองระดับ ภาษาธรรมดาซ้าย C1 วิชาการขวา เปลี่ยนจากซ้ายไปขวาได้โดยไม่มองไหม"
+   ],
+   "head": "Plain → C1",
+   "a": {
+    "title": "Plain",
+    "items": [
+     "Phones make sleep problems worse.",
+     "The study's results aren't clear yet.",
+     "Students are 40% of users.",
+     "The plan has one big problem."
+    ]
+   },
+   "b": {
+    "title": "C1",
+    "items": [
+     "Phones may **exacerbate** sleep problems.",
+     "The **preliminary** findings are **inconclusive**.",
+     "Students **account for** 40% of users.",
+     "One **drawback** of the plan is…"
+    ]
+   }
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five C1 sentences built from review words. Listen, then try to say each one in plain English."
+   ],
+   "th": [
+    "ห้าประโยค C1 จากคำทบทวน ฟังแล้วลองพูดแต่ละประโยคเป็นภาษาธรรมดา"
+   ],
+   "head": "Listen and repeat",
+   "v": "george",
+   "items": [
+    [
+     "The findings have important **implications** for school policy.",
+     "ผลกระทบที่ตามมา"
+    ],
+    [
+     "Budget **constraints** **hindered** the project.",
+     "ข้อจำกัด / ขัดขวาง"
+    ],
+    [
+     "**Arguably**, the most **compelling** evidence comes from long-term studies.",
+     "stance + คุณศัพท์"
+    ],
+    [
+     "The decline was largely **attributed to** rising costs.",
+     "ระบุสาเหตุ"
+    ],
+    [
+     "Online tools can **facilitate** collaboration, **albeit** imperfectly.",
+     "ทำให้ง่าย / แม้จะ"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The plain sentence says the results are early and not clear. The C1 version is: the preliminary findings are inconclusive. The others change the meaning.",
+    "The answer is preliminary and inconclusive."
+   ],
+   "th": [
+    "ประโยคธรรมดาบอกว่าผลยังเป็นช่วงแรกและไม่ชัด เวอร์ชัน C1 คือ the preliminary findings are inconclusive",
+    "คำตอบคือ preliminary และ inconclusive"
+   ],
+   "head": "Best C1 paraphrase",
+   "q": "Plain: 'The early results of the study don't show anything clear yet.' Best C1 version:",
+   "o": [
+    "The robust findings are conclusive.",
+    "The preliminary findings are inconclusive.",
+    "The compelling outcome is a breakthrough.",
+    "The flawed hypothesis is proven."
+   ],
+   "a": 1,
+   "why": "early = preliminary · not clear = inconclusive"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Review by rebuilding sentences, not by reading lists. Plain to C1, then C1 back to plain.",
+    "Pick five words you'd forgotten today, and use each one once this week."
+   ],
+   "th": [
+    "ทบทวนด้วยการสร้างประโยคใหม่ ไม่ใช่อ่านรายการ ธรรมดาเป็น C1 แล้ว C1 กลับเป็นธรรมดา",
+    "เลือกห้าคำที่ลืมวันนี้ แล้วใช้แต่ละคำหนึ่งครั้งในสัปดาห์นี้"
+   ],
+   "text": "กริยา: **exacerbate · alleviate · undermine · underpin · facilitate · hinder · attribute to · account for · constitute** · นาม: **outcome · implication · framework · constraint · hypothesis · drawback** · คุณศัพท์: **robust · compelling · inconclusive · preliminary · flawed** · ทบทวน = **สร้างประโยคใหม่**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'Exacerbate' is the opposite of:",
+   "o": [
+    "attribute",
+    "facilitate",
+    "constitute",
+    "alleviate"
+   ],
+   "a": 3,
+   "why": "ทำให้แย่ ↔ บรรเทา"
+  },
+  {
+   "q": "Students ___ 40% of the library's users.",
+   "o": [
+    "account for",
+    "attribute to",
+    "undermine",
+    "hinder"
+   ],
+   "a": 0,
+   "why": "account for"
+  },
+  {
+   "q": "'Preliminary findings' are:",
+   "o": [
+    "final results",
+    "early results",
+    "fake results",
+    "old results"
+   ],
+   "a": 1,
+   "why": "ผลเบื้องต้น"
+  },
+  {
+   "q": "A 'constraint' is:",
+   "o": [
+    "a result",
+    "a reward",
+    "a limit",
+    "a goal"
+   ],
+   "a": 2,
+   "why": "ข้อจำกัด"
+  },
+  {
+   "q": "'The results have implications for policy' means they:",
+   "o": [
+    "are hidden",
+    "are about grammar",
+    "are inconclusive",
+    "they affect policy"
+   ],
+   "a": 3,
+   "why": "ผลกระทบที่ตามมา"
+  },
+  {
+   "q": "A 'robust' study is:",
+   "o": [
+    "strong",
+    "small and weak",
+    "new",
+    "expensive"
+   ],
+   "a": 0,
+   "why": "แข็งแรง"
+  },
+  {
+   "q": "'Hinder' means:",
+   "o": [
+    "make easier",
+    "make harder",
+    "measure",
+    "copy"
+   ],
+   "a": 1,
+   "why": "ขัดขวาง"
+  },
+  {
+   "q": "'One drawback of the plan is cost' — drawback =",
+   "o": [
+    "result",
+    "advantage",
+    "downside",
+    "picture"
+   ],
+   "a": 2,
+   "why": "ข้อเสีย"
+  },
+  {
+   "q": "'Inconclusive' means:",
+   "o": [
+    "wrong",
+    "finished",
+    "very clear",
+    "not clear"
+   ],
+   "a": 3,
+   "why": "สรุปไม่ได้"
+  },
+  {
+   "q": "Best way to review vocabulary:",
+   "o": [
+    "rebuild sentences",
+    "read a list once",
+    "copy definitions",
+    "skip review"
+   ],
+   "a": 0,
+   "why": "สร้างประโยค"
+  },
+  {
+   "q": "'A compelling argument' is:",
+   "o": [
+    "boring",
+    "convincing",
+    "weak",
+    "long"
+   ],
+   "a": 1,
+   "why": "น่าเชื่อ"
+  },
+  {
+   "q": "The decline was ___ rising costs.",
+   "o": [
+    "constituted of",
+    "accounted",
+    "attributed to",
+    "facilitated by to"
+   ],
+   "a": 2,
+   "why": "attribute to"
+  }
+ ]
+}

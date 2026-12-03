@@ -1,0 +1,364 @@
+{
+ "id": "T22",
+ "week": 37,
+ "level": "C1",
+ "track": "talk",
+ "title_th": "ดำเนินการประชุม: เปิด คุมวาระ ตัดสินใจ และสรุปงาน",
+ "title_en": "Chairing meetings: agenda, decisions and action points",
+ "goal_th": "เป็นประธานการประชุมในงานกลุ่มหรือที่ทำงาน: เปิดประชุมและบอกวาระ (We've got three items on the agenda), คุมเวลาและวาระ (Let's move on to item two, We're running short of time), ช่วยกลุ่มตัดสินใจ (Shall we go with option B? Are we all agreed?), มอบหมายงาน (Could you take care of…? by Friday) และปิดด้วยการสรุป action points ว่าใครทำอะไรเมื่อไร",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "A meeting with no chair: forty minutes, everyone talks, nothing is decided, and next week you have the same meeting again. A good chair turns that into twenty minutes and three clear decisions.",
+    "Today: the phrases that keep a meeting on track, from the agenda to the action points."
+   ],
+   "th": [
+    "ประชุมที่ไม่มีประธาน สี่สิบนาที ทุกคนพูด ไม่มีอะไรตัดสิน แล้วสัปดาห์หน้าก็ประชุมเรื่องเดิมอีก ประธานที่ดีทำให้เหลือยี่สิบนาทีกับการตัดสินใจที่ชัดสามข้อ",
+    "วันนี้ วลีที่คุมประชุมให้อยู่ในทาง ตั้งแต่วาระจนถึง action points"
+   ],
+   "big": "Who does what, by when?",
+   "sub": "Meetings that decide things"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Open with purpose and agenda. Thanks for coming. The aim today is. We've got three items on the agenda. We'll finish by half past."
+   ],
+   "th": [
+    "เปิดด้วยเป้าหมายและวาระ Thanks for coming / The aim today is / We've got three items on the agenda / We'll finish by half past"
+   ],
+   "head": "Opening",
+   "rows": [
+    [
+     "welcome",
+     "Thanks for coming, everyone. Let's get started."
+    ],
+    [
+     "purpose",
+     "The aim today is to decide on our presentation topic."
+    ],
+    [
+     "agenda",
+     "We've got three items: the topic, roles, and the deadline."
+    ],
+    [
+     "time",
+     "Let's try to finish by 4:30."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Control the flow. Move to the next item. Keep people on topic. Watch the time."
+   ],
+   "th": [
+    "คุมการไหลของประชุม ไปวาระถัดไป ดึงคนให้อยู่ในเรื่อง ดูเวลา"
+   ],
+   "head": "Keeping it on track",
+   "rows": [
+    [
+     "next item",
+     "Let's move on to item two."
+    ],
+    [
+     "off topic",
+     "That's a good point, but let's stick to the agenda."
+    ],
+    [
+     "time",
+     "We're running short of time, so let's be quick."
+    ],
+    [
+     "later",
+     "Can we come back to that at the end?"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Help the group decide. Summarise the options, ask for agreement, and confirm the decision clearly."
+   ],
+   "th": [
+    "ช่วยกลุ่มตัดสินใจ สรุปตัวเลือก ขอความเห็นชอบ และยืนยันการตัดสินใจให้ชัด"
+   ],
+   "head": "Reaching a decision",
+   "rows": [
+    [
+     "options",
+     "So we have two options: A or B."
+    ],
+    [
+     "propose",
+     "Shall we go with option B?"
+    ],
+    [
+     "check",
+     "Are we all agreed? / Does anyone object?"
+    ],
+    [
+     "confirm",
+     "Great, so that's decided: we'll do B."
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Close with action points. Who does what, by when. Could you take care of the slides by Friday? Then summarise all of them."
+   ],
+   "th": [
+    "ปิดด้วย action points ใครทำอะไร เมื่อไร Could you take care of the slides by Friday? แล้วสรุปทั้งหมด"
+   ],
+   "head": "Action points",
+   "rows": [
+    [
+     "assign",
+     "Mai, could you take care of the research by Wednesday?"
+    ],
+    [
+     "volunteer",
+     "Who'd like to do the slides?"
+    ],
+    [
+     "sum up",
+     "So, to recap: Mai, research, Wednesday. Ken, slides, Friday."
+    ],
+    [
+     "next",
+     "Let's meet again on Monday at two."
+    ]
+   ]
+  },
+  {
+   "k": "dialogue",
+   "say": [
+    "A ten-minute group project meeting, compressed. Notice how the chair opens, moves on, decides and assigns."
+   ],
+   "th": [
+    "ประชุมงานกลุ่มสิบนาทีแบบย่อ สังเกตว่าประธานเปิด ไปต่อ ตัดสินใจ และมอบหมายงานอย่างไร"
+   ],
+   "head": "Group project meeting",
+   "cast": [
+    {
+     "name": "Pete (chair)",
+     "v": "liam"
+    },
+    {
+     "name": "Ken",
+     "v": "eric"
+    },
+    {
+     "name": "Tom",
+     "v": "chris"
+    }
+   ],
+   "turns": [
+    [
+     0,
+     "Thanks for coming. We've got two items: our topic, and who does what. Let's try to finish in fifteen minutes.",
+     "ขอบคุณที่มา เรามีสองวาระ หัวข้อ กับใครทำอะไร พยายามจบในสิบห้านาที"
+    ],
+    [
+     1,
+     "I think we should do renewable energy. Oh, and did you see the match last night?",
+     "ผมว่าทำเรื่องพลังงานหมุนเวียน อ้อ เมื่อคืนดูบอลไหม"
+    ],
+    [
+     0,
+     "Ha, let's save the match for later. So we have two options: renewable energy, or city transport. Shall we go with energy?",
+     "เรื่องบอลไว้ทีหลังนะ ตอนนี้มีสองตัวเลือก พลังงานหมุนเวียน หรือการขนส่งในเมือง เลือกพลังงานไหม"
+    ],
+    [
+     2,
+     "Fine by me.",
+     "ได้เลย"
+    ],
+    [
+     0,
+     "Great, so that's decided. Moving on to item two. Ken, could you take care of the research by Wednesday? Tom, the slides by Friday?",
+     "ดี ตัดสินแล้ว ไปวาระที่สอง Ken ช่วยดูเรื่องหาข้อมูลภายในวันพุธ Tom ทำสไลด์ภายในวันศุกร์ได้ไหม"
+    ],
+    [
+     1,
+     "Sure.",
+     "ได้"
+    ],
+    [
+     0,
+     "So, to recap: Ken, research, Wednesday. Tom, slides, Friday. I'll write the script. Let's meet again on Monday.",
+     "สรุปนะ Ken หาข้อมูล วันพุธ Tom สไลด์ วันศุกร์ ผมเขียนสคริปต์ เจอกันอีกทีวันจันทร์"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "The meeting needs a clear ending. The best close recaps who does what by when. The others leave it vague or end with no decisions.",
+    "The answer is the recap."
+   ],
+   "th": [
+    "ประชุมต้องมีตอนจบที่ชัด การปิดที่ดีที่สุดคือสรุปว่าใครทำอะไรเมื่อไร",
+    "คำตอบคือการสรุป"
+   ],
+   "head": "Best way to close",
+   "q": "Which is the best way for a chair to end a meeting?",
+   "o": [
+    "OK, bye everyone, see you whenever.",
+    "So, to recap: Mai does the research by Wednesday, Ken does the slides by Friday. We meet again Monday.",
+    "Let's just see what happens with everything.",
+    "I think we talked about a lot of things today."
+   ],
+   "a": 1,
+   "why": "สรุป action points: ใคร ทำอะไร เมื่อไร + นัดครั้งหน้า"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Open with purpose, agenda and time. Move on, stay on topic, watch the clock. Decide clearly. Close with who, what, by when.",
+    "A meeting without action points is just a conversation."
+   ],
+   "th": [
+    "เปิดด้วยเป้าหมาย วาระ และเวลา ไปต่อ อยู่ในเรื่อง ดูนาฬิกา ตัดสินใจให้ชัด ปิดด้วยใคร อะไร เมื่อไร",
+    "ประชุมที่ไม่มี action points ก็เป็นแค่การคุยกัน"
+   ],
+   "text": "เปิด: **The aim today is… · We've got three items on the agenda · Let's finish by…** · คุม: **Let's move on to item two · let's stick to the agenda · We're running short of time** · ตัดสิน: **Shall we go with…? · Are we all agreed?** · ปิด: **To recap: [ใคร] [อะไร] by [เมื่อไร]**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which is the best opening for a meeting?",
+   "o": [
+    "So, um, does anyone want to talk about stuff?",
+    "Let's just chat about whatever comes up today.",
+    "I'm in charge here, so everybody listen to me.",
+    "Thanks for coming. We've got three items on the agenda."
+   ],
+   "a": 3,
+   "why": "บอกวาระชัดเจน"
+  },
+  {
+   "q": "Someone goes off topic. The chair says:",
+   "o": [
+    "Good point, but let's stick to the agenda.",
+    "Please be quiet, that's not important now.",
+    "Tell us more about that, it sounds fun.",
+    "That's wrong, and you know it's wrong."
+   ],
+   "a": 0,
+   "why": "ดึงกลับเข้าวาระอย่างสุภาพ"
+  },
+  {
+   "q": "'We're running short of time' means:",
+   "o": [
+    "We have lots of time",
+    "We have little time left",
+    "The clock is broken",
+    "The meeting is cancelled"
+   ],
+   "a": 1,
+   "why": "เวลาใกล้หมด"
+  },
+  {
+   "q": "'Are we all agreed?' is used to:",
+   "o": [
+    "start the meeting with a welcome",
+    "assign tasks to each person",
+    "check for agreement on a decision",
+    "end the meeting and leave"
+   ],
+   "a": 2,
+   "why": "เช็กความเห็นชอบ"
+  },
+  {
+   "q": "An 'action point' includes:",
+   "o": [
+    "everyone's opinion",
+    "only the topic",
+    "the meeting room number",
+    "who, what, and by when"
+   ],
+   "a": 3,
+   "why": "ใคร อะไร เมื่อไร"
+  },
+  {
+   "q": "'Let's move on to item two' means:",
+   "o": [
+    "go to the next topic on the agenda",
+    "go back to item one again",
+    "end the meeting right away",
+    "skip every item on the list"
+   ],
+   "a": 0,
+   "why": "ไปวาระถัดไป"
+  },
+  {
+   "q": "Which assigns a task politely?",
+   "o": [
+    "You do the slides. That's it.",
+    "Could you take care of the slides by Friday?",
+    "Slides. Friday. You. Okay?",
+    "Someone should do slides, maybe."
+   ],
+   "a": 1,
+   "why": "มอบหมายงานแบบสุภาพและชัด"
+  },
+  {
+   "q": "'Can we come back to that at the end?' The chair is:",
+   "o": [
+    "ignoring the point forever",
+    "agreeing with it completely",
+    "postponing a point to stay on track",
+    "closing the meeting early"
+   ],
+   "a": 2,
+   "why": "เลื่อนประเด็นเพื่อคุมวาระ"
+  },
+  {
+   "q": "What should a chair do at the end?",
+   "o": [
+    "Leave the room as quickly as possible",
+    "Start a brand new topic for discussion",
+    "Ask everyone about their weekend hobbies",
+    "Recap the decisions and action points"
+   ],
+   "a": 3,
+   "why": "สรุปการตัดสินใจและงาน"
+  },
+  {
+   "q": "'Shall we go with option B?' is a way to:",
+   "o": [
+    "propose a decision",
+    "reject all options",
+    "ask for the time",
+    "start the agenda"
+   ],
+   "a": 0,
+   "why": "เสนอการตัดสินใจ"
+  },
+  {
+   "q": "Why state the finish time at the start?",
+   "o": [
+    "To sound strict and serious to the group",
+    "So everyone keeps their points short",
+    "Because it's a rule in every meeting",
+    "So the meeting always ends very early"
+   ],
+   "a": 1,
+   "why": "ทุกคนจะพูดกระชับ"
+  },
+  {
+   "q": "'That's decided, then.' signals:",
+   "o": [
+    "the meeting has only just started",
+    "nobody in the room agrees at all",
+    "the decision is confirmed",
+    "a brand new topic is about to start"
+   ],
+   "a": 2,
+   "why": "ยืนยันการตัดสินใจ"
+  }
+ ]
+}

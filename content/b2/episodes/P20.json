@@ -1,0 +1,304 @@
+{
+ "id": "P20",
+ "week": 39,
+ "level": "C1",
+ "track": "sound",
+ "title_th": "พยัญชนะควบและเสียงท้ายเมื่อพูดเร็ว: -sts, -ths, -ed, -s",
+ "title_en": "Consonant clusters and word endings at speed",
+ "goal_th": "ออกเสียงพยัญชนะควบและเสียงท้ายที่คนไทยมักตัดทิ้ง: เสียงท้าย -s / -es (/s/ /z/ /ɪz/), -ed (/t/ /d/ /ɪd/), คำที่ลงท้ายพยัญชนะหลายตัว (texts, months, sixths, asked, world) ไม่เติมสระแทรก (s-tudent → student) และเชื่อมเสียงท้ายกับคำถัดไปเพื่อให้พูดเร็วได้โดยไม่ตัดเสียง",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "I ask him yesterday. Did you hear the mistake? The ed was missing. In English, endings carry the grammar. Drop them, and the listener hears the wrong tense.",
+    "Today: clusters and endings, the sounds Thai speakers drop most, and how to keep them at speed."
+   ],
+   "th": [
+    "I ask him yesterday ได้ยินข้อผิดไหม เสียง ed หายไป ในภาษาอังกฤษ เสียงท้ายแบกแกรมมาร์ไว้ ตัดทิ้งเมื่อไร คนฟังได้ยินกาลผิด",
+    "วันนี้ พยัญชนะควบและเสียงท้าย เสียงที่คนไทยตัดทิ้งบ่อยที่สุด และวิธีรักษาไว้แม้พูดเร็ว"
+   ],
+   "big": "ask → asked",
+   "sub": "Endings carry grammar"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "The ed ending has three sounds. After voiceless sounds, it's t: asked, watched. After voiced sounds, it's d: played, called. After t or d, it's id: wanted, needed."
+   ],
+   "th": [
+    "เสียง ed มีสามแบบ หลังเสียงไม่ก้อง เป็น t: asked, watched / หลังเสียงก้อง เป็น d: played, called / หลัง t หรือ d เป็น id: wanted, needed"
+   ],
+   "head": "-ed: /t/ /d/ /ɪd/",
+   "rows": [
+    [
+     "/t/",
+     "asked (askt) · watched · helped · laughed"
+    ],
+    [
+     "/d/",
+     "played · called · lived · cleaned"
+    ],
+    [
+     "/ɪd/",
+     "wanted · needed · decided · started"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "The s ending also has three sounds. S after voiceless: books, cats. Z after voiced: dogs, plays. Iz after hissing sounds: buses, watches, changes."
+   ],
+   "th": [
+    "เสียง s ท้ายก็มีสามแบบ s หลังเสียงไม่ก้อง: books, cats / z หลังเสียงก้อง: dogs, plays / iz หลังเสียงฟู่: buses, watches, changes"
+   ],
+   "head": "-s: /s/ /z/ /ɪz/",
+   "rows": [
+    [
+     "/s/",
+     "books · cats · stops · months"
+    ],
+    [
+     "/z/",
+     "dogs · plays · calls · friends"
+    ],
+    [
+     "/ɪz/",
+     "buses · watches · changes · boxes"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Hard clusters. Texts, months, sixths, world, asked. Don't drop the middle, and don't add a vowel. Not es-tudent, just student. Not tex, but texts."
+   ],
+   "th": [
+    "พยัญชนะควบที่ยาก texts, months, sixths, world, asked อย่าตัดเสียงกลาง และอย่าเติมสระ ไม่ใช่ es-tudent แค่ student ไม่ใช่ tex แต่เป็น texts"
+   ],
+   "head": "Hard clusters",
+   "rows": [
+    [
+     "-xts",
+     "texts (teksts)"
+    ],
+    [
+     "-nths",
+     "months · tenths"
+    ],
+    [
+     "-sks / -skt",
+     "asks · asked"
+    ],
+    [
+     "-rld",
+     "world (one syllable)"
+    ],
+    [
+     "no extra vowel",
+     "student · street · school (not s-tudent)"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Say each line slowly, then at speed. Keep every ending."
+   ],
+   "th": [
+    "พูดแต่ละบรรทัดช้า ๆ แล้วเร็ว เก็บทุกเสียงท้าย"
+   ],
+   "head": "Listen and repeat",
+   "v": "will",
+   "items": [
+    [
+     "She **asked** me three **questions** last **week**.",
+     "askt · questions · week"
+    ],
+    [
+     "He **texts** his **friends** every few **minutes**.",
+     "teksts · friendz · minits"
+    ],
+    [
+     "We **watched** two **matches** this **month**.",
+     "watcht · matchiz · month"
+    ],
+    [
+     "They **decided** to **change** their **plans**.",
+     "decidid · planz"
+    ],
+    [
+     "The **world** **changes** faster than we think.",
+     "world · changiz"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "Watched ends in a voiceless ch sound, so the ending is t. Wanted and decided end in t or d, so they take id. Played is d.",
+    "The answer is watched."
+   ],
+   "th": [
+    "watched ลงท้ายด้วยเสียง ch ที่ไม่ก้อง จึงเป็น t / wanted และ decided ลงท้าย t หรือ d จึงเป็น id / played เป็น d",
+    "คำตอบคือ watched"
+   ],
+   "head": "Which ending sound?",
+   "q": "Which word's -ed ending is pronounced /t/?",
+   "o": [
+    "played",
+    "wanted",
+    "watched",
+    "decided"
+   ],
+   "a": 2,
+   "why": "หลังเสียงไม่ก้อง (ch) → /t/ · played /d/ · wanted, decided /ɪd/"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Ed is t, d, or id. S is s, z, or iz. Keep the middle of clusters, and never add a vowel in front of s.",
+    "Practise slowly with your finger tapping each final sound, then speed up."
+   ],
+   "th": [
+    "ed คือ t, d หรือ id / s คือ s, z หรือ iz เก็บเสียงกลางของพยัญชนะควบ และไม่เติมสระหน้า s",
+    "ฝึกช้า ๆ เคาะนิ้วทุกเสียงท้าย แล้วค่อยเร่ง"
+   ],
+   "text": "**-ed**: /t/ asked · watched — /d/ played · called — /ɪd/ wanted · decided · **-s**: /s/ books — /z/ dogs — /ɪz/ buses · watches · คำยาก: **texts · months · sixths · world · asked** · ไม่เติมสระ: **student** (ไม่ใช่ es-tudent) · เสียงท้ายแบกแกรมมาร์"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "'Asked' is pronounced:",
+   "o": [
+    "ask",
+    "ask-ed",
+    "as",
+    "askt"
+   ],
+   "a": 3,
+   "why": "/t/ หลังเสียงไม่ก้อง"
+  },
+  {
+   "q": "'Wanted' ends with:",
+   "o": [
+    "/ɪd/",
+    "/d/",
+    "/t/",
+    "no sound"
+   ],
+   "a": 0,
+   "why": "หลัง t → /ɪd/"
+  },
+  {
+   "q": "'Played' ends with:",
+   "o": [
+    "/t/",
+    "/d/",
+    "/ɪd/",
+    "silent"
+   ],
+   "a": 1,
+   "why": "หลังเสียงก้อง → /d/"
+  },
+  {
+   "q": "'Buses' ends with:",
+   "o": [
+    "/s/",
+    "/z/",
+    "/ɪz/",
+    "silent"
+   ],
+   "a": 2,
+   "why": "หลังเสียงฟู่ → /ɪz/"
+  },
+  {
+   "q": "'Dogs' ends with:",
+   "o": [
+    "/s/",
+    "silent",
+    "/ɪz/",
+    "/z/"
+   ],
+   "a": 3,
+   "why": "หลังเสียงก้อง → /z/"
+  },
+  {
+   "q": "'Books' ends with:",
+   "o": [
+    "/s/",
+    "/z/",
+    "/ɪz/",
+    "silent"
+   ],
+   "a": 0,
+   "why": "หลังเสียงไม่ก้อง → /s/"
+  },
+  {
+   "q": "Which is the common Thai-speaker error with 'student'?",
+   "o": [
+    "stressing 'dent'",
+    "saying 'es-tudent'",
+    "saying 'students'",
+    "dropping the n"
+   ],
+   "a": 1,
+   "why": "เติมสระหน้า s"
+  },
+  {
+   "q": "Why do word endings matter so much in English?",
+   "o": [
+    "They're silent anyway",
+    "They're always stressed",
+    "They carry grammar like tense and plural",
+    "Only for spelling"
+   ],
+   "a": 2,
+   "why": "เสียงท้ายบอกกาลและพหูพจน์"
+  },
+  {
+   "q": "'Texts' should sound like:",
+   "o": [
+    "tex",
+    "teks",
+    "texes",
+    "teksts"
+   ],
+   "a": 3,
+   "why": "เก็บพยัญชนะครบ"
+  },
+  {
+   "q": "Which -ed is /ɪd/?",
+   "o": [
+    "needed",
+    "called",
+    "helped",
+    "laughed"
+   ],
+   "a": 0,
+   "why": "หลัง d → /ɪd/"
+  },
+  {
+   "q": "'Watches' ends with:",
+   "o": [
+    "/s/",
+    "/ɪz/",
+    "/z/",
+    "silent"
+   ],
+   "a": 1,
+   "why": "หลัง ch → /ɪz/"
+  },
+  {
+   "q": "How many syllables in 'world'?",
+   "o": [
+    "three",
+    "two",
+    "one",
+    "four"
+   ],
+   "a": 2,
+   "why": "world = หนึ่งพยางค์"
+  }
+ ]
+}

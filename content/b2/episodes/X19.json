@@ -1,0 +1,334 @@
+{
+ "id": "X19",
+ "week": 35,
+ "level": "C1",
+ "track": "toeic",
+ "title_th": "TOEIC Reading 900: จัดเวลา 75 นาทีให้ครบ 100 ข้อ",
+ "title_en": "TOEIC Reading 900: timing 75 minutes for 100 questions",
+ "goal_th": "บริหารเวลา TOEIC Reading ระดับ 900: Part 5 ข้อละ 20 วินาที (~10 นาที) Part 6 ชุดละ 2 นาที (~8 นาที) Part 7 ประมาณ 55 นาที อ่านคำถามก่อนข้อความ เลือกระหว่างอ่านละเอียดกับ scan รู้จักข้อที่ควรข้ามแล้วกลับมา และใช้จุดเช็กเวลาสามจุดเพื่อไม่ให้เหลือข้อว่าง",
+ "scenes": [
+  {
+   "k": "title",
+   "say": [
+    "Most people who score eight hundred in Reading don't fail on knowledge. They run out of time, and guess the last fifteen questions blind.",
+    "Today: a minute-by-minute plan, so you reach question two hundred with time to check."
+   ],
+   "th": [
+    "คนส่วนใหญ่ที่ได้แปดร้อยใน Reading ไม่ได้พลาดเพราะความรู้ แต่หมดเวลา แล้วเดาสิบห้าข้อสุดท้ายแบบมืดบอด",
+    "วันนี้ แผนนาทีต่อนาที เพื่อไปถึงข้อสองร้อยพร้อมเวลาเช็ก"
+   ],
+   "big": "75 minutes. 100 questions.",
+   "sub": "A plan for every minute"
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Here's the budget. Part five, about ten minutes. Part six, about eight. That leaves fifty-five for Part seven, plus two to check.",
+    "Part five is speed. Part seven is where the time must go."
+   ],
+   "th": [
+    "งบเวลา Part 5 ราวสิบนาที Part 6 ราวแปดนาที เหลือห้าสิบห้านาทีให้ Part 7 บวกสองนาทีเช็ก",
+    "Part 5 คือความเร็ว Part 7 คือที่ที่เวลาต้องไป"
+   ],
+   "head": "The time budget",
+   "rows": [
+    [
+     "Part 5 (30 Qs)",
+     "≈ 10 min · 20 sec each"
+    ],
+    [
+     "Part 6 (16 Qs)",
+     "≈ 8 min · 2 min per text"
+    ],
+    [
+     "Part 7 (54 Qs)",
+     "≈ 55 min · about 1 min per question"
+    ],
+    [
+     "check",
+     "≈ 2 min · fill every blank"
+    ]
+   ]
+  },
+  {
+   "k": "formula",
+   "say": [
+    "Three clock checkpoints. Start Part six by minute ten. Start Part seven by minute eighteen. Start the multi-passage sets by minute forty-five.",
+    "If you're behind, speed up the single passages, not the end."
+   ],
+   "th": [
+    "จุดเช็กเวลาสามจุด เริ่ม Part 6 ภายในนาทีที่สิบ เริ่ม Part 7 ภายในนาทีที่สิบแปด เริ่มชุดหลายข้อความภายในนาทีที่สี่สิบห้า",
+    "ถ้าช้า ให้เร่ง single passage ไม่ใช่ตอนท้าย"
+   ],
+   "head": "Clock checkpoints",
+   "rows": [
+    [
+     "minute 10",
+     "start Part 6"
+    ],
+    [
+     "minute 18",
+     "start Part 7"
+    ],
+    [
+     "minute 45",
+     "start double and triple passages"
+    ],
+    [
+     "minute 73",
+     "fill any blanks, then check"
+    ]
+   ]
+  },
+  {
+   "k": "compare",
+   "say": [
+    "Not every question deserves the same effort. Detail questions with a name or number: scan. Inference and not-true questions: read carefully, and do them last in the set."
+   ],
+   "th": [
+    "ไม่ใช่ทุกข้อควรใช้แรงเท่ากัน ข้อรายละเอียดที่มีชื่อหรือตัวเลข: scan ข้อ inference และ NOT true: อ่านละเอียด และทำท้ายชุด"
+   ],
+   "head": "Scan or read?",
+   "a": {
+    "title": "Scan (fast)",
+    "items": [
+     "When is the deadline?",
+     "How much does it cost?",
+     "Who will lead the session?"
+    ]
+   },
+   "b": {
+    "title": "Read carefully (slower)",
+    "items": [
+     "What is suggested about…?",
+     "What is NOT mentioned…?",
+     "What is the purpose of…?"
+    ]
+   }
+  },
+  {
+   "k": "formula",
+   "say": [
+    "The skip rule. If a question takes more than ninety seconds, mark your best guess, flag it, and move on. Come back only if time remains."
+   ],
+   "th": [
+    "กฎการข้าม ถ้าข้อไหนใช้เกินเก้าสิบวินาที ทำเครื่องหมายคำตอบที่ดีที่สุด จด แล้วไปต่อ กลับมาถ้ายังมีเวลา"
+   ],
+   "head": "The 90-second rule",
+   "rows": [
+    [
+     "stuck > 90 sec",
+     "guess, flag, move on"
+    ],
+    [
+     "never",
+     "leave a blank (no penalty for wrong answers)"
+    ],
+    [
+     "NOT questions",
+     "eliminate the three that ARE mentioned"
+    ]
+   ]
+  },
+  {
+   "k": "examples",
+   "say": [
+    "Five habits of nine hundred scorers. Listen, then pick one to try in your next practice test."
+   ],
+   "th": [
+    "ห้านิสัยของคนได้เก้าร้อย ฟังแล้วเลือกหนึ่งอย่างไปลองในการฝึกครั้งหน้า"
+   ],
+   "head": "900 habits",
+   "v": "eric",
+   "items": [
+    [
+     "**Read the questions first**, then the passage.",
+     "รู้ว่าหาอะไรก่อนอ่าน"
+    ],
+    [
+     "**Don't read** Part 5 sentences twice. Look at the gap and the words around it.",
+     "Part 5 = ความเร็ว"
+    ],
+    [
+     "In Part 6, **read the sentence before and after** the gap.",
+     "บริบทรอบช่อง"
+    ],
+    [
+     "**Check the clock** at every checkpoint, not every question.",
+     "ไม่เสียสมาธิ"
+    ],
+    [
+     "**Never leave a blank.** Wrong answers cost nothing.",
+     "ไม่มีการหักคะแนน"
+    ]
+   ]
+  },
+  {
+   "k": "exam",
+   "say": [
+    "It's minute twenty-five and you're still on Part six. You're seven minutes behind, so the fix is to move on now and speed up single passages.",
+    "Re-checking Part five or reading every passage twice makes it worse."
+   ],
+   "th": [
+    "นาทีที่ยี่สิบห้ายังอยู่ Part 6 ช้าไปเจ็ดนาที ต้องไปต่อทันทีและเร่ง single passage",
+    "เช็ก Part 5 ซ้ำหรืออ่านทุกข้อความสองรอบจะทำให้แย่ลง"
+   ],
+   "head": "What should you do?",
+   "q": "It's minute 25 and you're still on Part 6. What is the best move?",
+   "o": [
+    "Go back and re-check every Part 5 answer",
+    "Guess the rest of Part 6, start Part 7, and speed up single passages",
+    "Read every Part 7 passage twice to be careful",
+    "Stop and leave the remaining questions blank"
+   ],
+   "a": 1,
+   "why": "เกินจุดเช็ก (นาที 18) → ไปต่อ เร่งข้อความเดี่ยว ไม่ปล่อยว่าง"
+  },
+  {
+   "k": "tip",
+   "say": [
+    "Ten, eight, fifty-five, two. Checkpoints at ten, eighteen and forty-five. Questions first. Ninety-second rule. Never a blank.",
+    "Practise with a timer every time, or the plan won't be there on test day."
+   ],
+   "th": [
+    "สิบ แปด ห้าสิบห้า สอง จุดเช็กที่นาทีสิบ สิบแปด และสี่สิบห้า อ่านคำถามก่อน กฎเก้าสิบวินาที ไม่ปล่อยว่าง",
+    "ฝึกจับเวลาทุกครั้ง ไม่อย่างนั้นแผนจะไม่อยู่ในหัววันสอบจริง"
+   ],
+   "text": "Part 5 **≈10 นาที** (20 วิ/ข้อ) · Part 6 **≈8 นาที** · Part 7 **≈55 นาที** · เช็ก 2 นาที · จุดเช็ก: **นาที 10 → Part 6 · นาที 18 → Part 7 · นาที 45 → multi-passage** · อ่านคำถามก่อน · ติดเกิน 90 วิ → เดา จด ไปต่อ · **ห้ามปล่อยว่าง**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "About how long should Part 5 take in total?",
+   "o": [
+    "about 2 minutes",
+    "about 30 minutes",
+    "about 45 minutes",
+    "about 10 minutes"
+   ],
+   "a": 3,
+   "why": "30 ข้อ × ~20 วินาที"
+  },
+  {
+   "q": "When should you start Part 7?",
+   "o": [
+    "by about minute 18",
+    "after exactly 60 minutes",
+    "right at the very end",
+    "before starting Part 5"
+   ],
+   "a": 0,
+   "why": "จุดเช็กนาทีที่ 18"
+  },
+  {
+   "q": "You're stuck on a question for two minutes. You should:",
+   "o": [
+    "keep reading until you're certain",
+    "guess, flag it, and move on",
+    "leave it blank and go on",
+    "go back to Part 5 to calm down"
+   ],
+   "a": 1,
+   "why": "กฎ 90 วินาที"
+  },
+  {
+   "q": "Is there a penalty for wrong answers in TOEIC?",
+   "o": [
+    "Yes, a quarter point each",
+    "Only in Part 7",
+    "No, so never leave a blank",
+    "Only in Listening"
+   ],
+   "a": 2,
+   "why": "ไม่มีการหักคะแนน"
+  },
+  {
+   "q": "'When is the deadline?' is best answered by:",
+   "o": [
+    "reading every word slowly",
+    "skipping it",
+    "reading the passage twice",
+    "scanning for a date"
+   ],
+   "a": 3,
+   "why": "ข้อรายละเอียด = scan"
+  },
+  {
+   "q": "'What is suggested about the company?' requires:",
+   "o": [
+    "careful reading and inference",
+    "scanning for a number",
+    "only the title",
+    "guessing immediately"
+   ],
+   "a": 0,
+   "why": "inference ต้องอ่านละเอียด"
+  },
+  {
+   "q": "In Part 7, what should you read first?",
+   "o": [
+    "the whole passage twice",
+    "the questions",
+    "only the last paragraph",
+    "the title only"
+   ],
+   "a": 1,
+   "why": "อ่านคำถามก่อน"
+  },
+  {
+   "q": "If you are behind schedule, speed up:",
+   "o": [
+    "the final triple passages",
+    "nothing; just keep going",
+    "the single passages",
+    "Part 5, by re-checking it"
+   ],
+   "a": 2,
+   "why": "เร่ง single passage เพื่อเหลือเวลาให้ชุดยาก"
+  },
+  {
+   "q": "How should you answer 'What is NOT mentioned?'",
+   "o": [
+    "Skip it every time",
+    "Choose the longest option",
+    "Pick the first option",
+    "Find the three things that ARE mentioned"
+   ],
+   "a": 3,
+   "why": "ตัดสามตัวเลือกที่มีในข้อความ"
+  },
+  {
+   "q": "Total Reading time in TOEIC is:",
+   "o": [
+    "75 minutes",
+    "45 minutes",
+    "120 minutes",
+    "100 minutes"
+   ],
+   "a": 0,
+   "why": "75 นาที 100 ข้อ"
+  },
+  {
+   "q": "In Part 6, to choose a sentence for a gap, read:",
+   "o": [
+    "only the gap itself",
+    "the sentences before and after the gap",
+    "only the title of the text",
+    "the next text in the set"
+   ],
+   "a": 1,
+   "why": "บริบทรอบช่อง"
+  },
+  {
+   "q": "How often should you check the clock?",
+   "o": [
+    "after every single question",
+    "never, it distracts you",
+    "at each checkpoint",
+    "only at the very end"
+   ],
+   "a": 2,
+   "why": "เช็กที่จุดเช็ก ไม่ใช่ทุกข้อ"
+  }
+ ]
+}
