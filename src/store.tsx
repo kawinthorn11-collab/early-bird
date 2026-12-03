@@ -78,7 +78,7 @@ function useAccountSync(ready: boolean, p: Progress, s: Settings, setP: (p: Prog
     let merged: { p: Progress; s: Settings } | null = null;
     running.current = import('./sync')
       .then(({ syncNow }) => syncNow({ p: lp, s: ls, sAt: Number(localStorage.getItem(S_AT) ?? 0) },
-        () => confirm('เครื่องนี้มีความคืบหน้าที่เรียนไว้ตอนล็อกอินอีกบัญชี\nรวมเข้ากับบัญชีที่เพิ่งล็อกอินไหม?\n\nตกลง = รวม · ยกเลิก = ใช้ข้อมูลของบัญชีนี้อย่างเดียว')))
+        () => confirm('เครื่องนี้มีความคืบหน้าของอีกบัญชีที่เคยล็อกอินไว้\n\nถ้าเป็นบัญชีของคนอื่น (เช่น เพื่อนหรือแฟนยืมเครื่อง) กด “ยกเลิก” ข้อมูลของเขาปลอดภัยอยู่ในบัญชีเขาแล้ว\n\nถ้าเป็นคุณเองที่เคยใช้อีกบัญชี และอยากย้ายมารวมที่บัญชีนี้ กด “ตกลง”')))
       .then((r) => {
         if (!r) return;
         merged = r;
