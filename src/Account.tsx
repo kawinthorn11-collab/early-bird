@@ -1,6 +1,6 @@
 // Account and personal details: sign-in is handled by Firebase (no password ever reaches us);
 // the personal form below is saved in this browser only.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { useStore } from './store';
 import { exportAll } from './db';
@@ -9,6 +9,7 @@ import { accountReady, FREE_DAYS, finishSignInLink, sendSignInLink, signInWithGo
 import { Back, go } from './ui';
 import { marco } from './pics';
 import { PATH } from './path';
+import { connectNotion, disconnectNotion, finishNotion, FEELINGS, logToNotion, noteToNotion, notionReady, useNotion, type LogEntry } from './notion';
 import type { Me } from './types';
 
 const EMPTY_ME: Me = { university: '', major: '', year: '', goal: '' };
@@ -90,6 +91,12 @@ export function AccountPage() {
         </form>
       </section>
 
+      <section className="acc-card acc-notion">
+        <h2>📒 Notion</h2>
+        <p className="acc-note">เก็บบันทึกว่าเรียนวันไหน ได้กี่คะแนน ไว้แนบตอนยื่นทุน ไม่เชื่อมก็ใช้แอปได้ครบ</p>
+        <NotionCard />
+      </section>
+
       <section className="acc-card acc-warn" role="note">
         <h2>⚠️ ข้อมูลอยู่ในเครื่องนี้เท่านั้น</h2>
         <p>ถ้าล้างข้อมูลเบราว์เซอร์ เปลี่ยนเครื่อง หรือใช้โหมดไม่ระบุตัวตน ข้อมูลส่วนตัวและความคืบหน้าจะหายหมด ล็อกอินก็กู้คืนให้ไม่ได้ เพราะเราไม่ได้เก็บไว้</p>
@@ -138,7 +145,7 @@ export function WelcomePage() {
         <li className="wel-step wel-notion">
           <p className="wel-step-h"><span className="wel-num">2</span>เชื่อม Notion <small>ไม่บังคับ</small></p>
           <p className="wel-step-p">📒 เก็บบันทึกว่าเรียนวันไหน ได้กี่คะแนน ไว้แนบตอนยื่นทุน</p>
-          <button className="wel-soon" disabled>🛠️ กำลังทำ เปิดเร็ว ๆ นี้</button>
+          <NotionCard onSkip={done} />
         </li>
       </ol>
 
@@ -163,6 +170,98 @@ export function LoginGate({ day, checking }: { day: number; checking: boolean })
           {accountReady ? <GoogleButton /> : <p className="acc-note">🔧 ระบบล็อกอินยังไม่เปิด</p>}
           <button className="link wel-mail" onClick={() => go('/account')}>ใช้อีเมลแทน →</button>
         </>}
+      </section>
+    </div>
+  );
+}
+
+/** Notion connect / status, used on the welcome page and the account page. */
+export function NotionCard({ onSkip }: { onSkip?: () => void }) {
+  const link = useNotion();
+  if (!notionReady) return <button className="wel-soon" disabled>🛠️ ยังไม่เปิด เร็ว ๆ นี้</button>;
+  if (link) return (
+    <div className="notion-on">
+      <p>✅ เชื่อม Notion แล้ว{link.ws && <> · <b>{link.ws}</b></>}</p>
+      {!link.db && <p className="acc-note">ไม่พบตาราง "บันทึกรายวัน" ลองเชื่อมใหม่ แล้วเลือกใช้เทมเพลตของ Early Bird</p>}
+      <button className="link" onClick={disconnectNotion}>ยกเลิกการเชื่อม</button>
+    </div>
+  );
+  return (
+    <div className="notion-btns">
+      <button className="notion-go" onClick={connectNotion}><span aria-hidden="true">📒</span>เชื่อม Notion</button>
+      {onSkip && <button className="link" onClick={onSkip}>ข้ามไปก่อน</button>}
+    </div>
+  );
+}
+
+/** Where Notion's consent page sends the learner back. */
+export function NotionDonePage({ payload }: { payload: string }) {
+  const [res] = useState(() => finishNotion(payload));
+  const say = { ok: ['🎉', 'เชื่อม Notion แล้ว', 'เรียนจบบทไหน แอปจะเขียนลง "Early Bird Learning Log" ให้เอง'], nodb: ['⚠️', 'เชื่อมแล้ว แต่ไม่พบตารางบันทึก', 'ลองเชื่อมใหม่ และเลือก "ใช้เทมเพลตของ Early Bird" ในหน้าของ Notion'], cancel: ['🙂', 'ยังไม่ได้เชื่อม', 'เชื่อมทีหลังได้ที่ เพิ่มเติม → บัญชีและข้อมูลส่วนตัว'], error: ['😕', 'เชื่อมไม่สำเร็จ', 'ลองอีกครั้งในอีกสักครู่'] }[res];
+  return (
+    <div className="gate">
+      <section className="gate-card">
+        <p className="gate-badge"><span aria-hidden="true">{say[0]}</span> Notion</p>
+        <h1 className="gate-h">{say[1]}</h1>
+        <p className="gate-p">{say[2]}</p>
+        <button className="acc-google" onClick={() => go('/')}>ไปหน้าวันนี้ →</button>
+      </section>
+    </div>
+  );
+}
+
+/** On a finished lesson: writes the row to Notion once, then lets the learner add how it felt and a note. */
+export function NotionAfterLesson({ entry }: { entry: LogEntry }) {
+  const link = useNotion();
+  const [page, setPage] = useState<string | null>(null);
+  const [state, setState] = useState<'saving' | 'saved' | 'failed' | 'noted'>('saving');
+  const [feeling, setFeeling] = useState('');
+  const [note, setNote] = useState('');
+  const once = useRef(false);
+  useEffect(() => {
+    if (!link?.db || once.current) return;
+    once.current = true;
+    logToNotion(entry).then((id) => { setPage(id); setState('saved'); }).catch(() => setState('failed'));
+  }, [link?.db]);
+  if (!notionReady || !link?.db) return null;
+  return (
+    <div className="notion-after">
+      <p className="notion-status">{state === 'saving' ? '📒 กำลังบันทึกลง Notion…' : state === 'failed' ? '😕 บันทึกลง Notion ไม่สำเร็จ ความคืบหน้าในแอปยังอยู่ครบ' : '📒 บันทึกลง Notion แล้ว ✅'}</p>
+      {page && state !== 'noted' && <>
+        <p className="notion-q">วันนี้รู้สึกยังไง</p>
+        <div className="notion-feel" role="radiogroup" aria-label="ความรู้สึก">
+          {FEELINGS.map((f) => <button key={f} role="radio" aria-checked={feeling === f} className={feeling === f ? 'on' : ''} onClick={() => setFeeling(f)}>{f}</button>)}
+        </div>
+        <label className="acc-field">หมายเหตุ (ไม่บังคับ)<textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder="เช่น ยังสับสน since กับ for" /></label>
+        <button disabled={!feeling && !note} onClick={() => noteToNotion(page, feeling, note).then(() => setState('noted')).catch(() => setState('failed'))}>บันทึกความรู้สึก</button>
+      </>}
+      {state === 'noted' && <p className="notion-status">✍️ เพิ่มความรู้สึกและหมายเหตุแล้ว</p>}
+    </div>
+  );
+}
+
+/** Privacy and terms, linked from the Notion integration settings. */
+export function PrivacyPage() {
+  return (
+    <div className="acc privacy">
+      <Back to="/more" />
+      <h1 className="sb-page-h">ความเป็นส่วนตัวและข้อตกลง</h1>
+      <section className="acc-card">
+        <h2>🔒 เก็บอะไรบ้าง</h2>
+        <ul className="acc-facts">
+          <li>ความคืบหน้าและข้อมูลส่วนตัว (ชื่อ มหาวิทยาลัย เป้าหมาย) อยู่ในเบราว์เซอร์ของคุณเท่านั้น</li>
+          <li>ถ้าเข้าสู่ระบบ เซิร์ฟเวอร์ (Firebase) เก็บแค่รหัสสมาชิก วันที่สมัคร และจำนวนวันที่เข้ามาเรียน การยืนยันตัวตนทำโดย Google เราไม่เห็นรหัสผ่าน</li>
+          <li>ถ้าเชื่อม Notion แอปเขียนบันทึกการเรียนลงหน้า Notion ของคุณเองเท่านั้น โทเค็นของ Notion เก็บในเบราว์เซอร์ของคุณ ตัวกลาง (Cloudflare Worker) ส่งต่อคำขอให้ Notion โดยไม่เก็บอะไรไว้</li>
+          <li>ไม่ขาย ไม่แชร์ และไม่ใช้ข้อมูลเพื่อโฆษณา</li>
+        </ul>
+      </section>
+      <section className="acc-card">
+        <h2>📄 ข้อตกลงการใช้งาน</h2>
+        <ul className="acc-facts">
+          <li>Early Bird เป็นแอปฝึกภาษาอังกฤษด้วยตัวเอง ไม่ใช่เว็บไซต์ทางการของมหาวิทยาลัย และไม่รับรองผลสอบหรือผลการพิจารณาทุน</li>
+          <li>ยกเลิกการเชื่อม Notion ได้ทุกเมื่อในหน้าบัญชี หรือถอนสิทธิ์ได้ใน Notion → Settings → Connections</li>
+          <li>ลบข้อมูลในเครื่องได้ที่ ตั้งค่า → สำรองข้อมูล → ล้างข้อมูล</li>
+        </ul>
       </section>
     </div>
   );

@@ -8,7 +8,9 @@ import { CountUp, reducedMotion } from './motion';
 import { picsOf, marco, type Pic } from './pics';
 import { PATH, ICON } from './path';
 import { FREE_DAYS, useSignedIn } from './membership';
-import { LoginGate } from './Account';
+import { LoginGate, NotionAfterLesson } from './Account';
+import type { LogEntry } from './notion';
+import { studyDays, streaks } from './Portfolio';
 const TILT = [-4, 3, -2.5, 5, -3.5, 2];
 import { todayISO } from './dates';
 
@@ -327,6 +329,8 @@ export function EpisodePage({ id }: { id: string }) {
   const { p, update } = useStore();
   const [phase, setPhase] = useState<'watch' | 'quiz' | 'done'>('watch');
   const signed = useSignedIn();
+  const opened = useRef(Date.now());
+  const [logged, setLogged] = useState<LogEntry | null>(null);
   const [score, setScore] = useState<[number, number]>([0, 0]);
   const [key, setKey] = useState(false);
   const items = useMemo(() => ep?.quiz.map((q, i) => asMCQ(q, `${ep.id}-${i}`, ep.title_en)) ?? [], [ep]);
@@ -336,6 +340,8 @@ export function EpisodePage({ id }: { id: string }) {
   if (stop && stop.day > FREE_DAYS && signed !== true) return <LoginGate day={stop.day} checking={signed === null} />;
   const finish = (ok: number, n: number) => {
     setScore([ok, n]); setPhase('done'); celebrate(ok / Math.max(1, n) >= 0.8);
+    const today = todayISO();
+    setLogged({ lesson: ep.title_th, day: stop?.day ?? 0, level: ep.level, minutes: Math.round((Date.now() - opened.current) / 60000), score: Math.round((100 * ok) / Math.max(1, n)), streak: streaks([...new Set([...studyDays(p), today])].sort()).current });
     update((pp) => {
       const b = (pp.b2 ??= { start: todayISO(), eps: {} });
       const best = Math.round((100 * ok) / Math.max(1, n));
@@ -372,6 +378,7 @@ export function EpisodePage({ id }: { id: string }) {
       {phase === 'done' && <Card className="center finish">
         <ScoreReveal ok={score[0]} n={score[1]} />
         <p>{score[0] / Math.max(1, score[1]) >= 0.8 ? 'แน่นมาก ไปตอนถัดไปได้เลย' : 'ดูวิดีโอซ้ำอีกรอบตรงบทที่พลาด แล้วลองทำใหม่ จะจำได้ดีกว่าเดิม'}</p>
+        {logged && <NotionAfterLesson entry={logged} />}
         <TeachBack ep={ep} />
         <div className="row center"><SheetLink id={ep.id} label="เก็บชีทสรุป A4" /><button onClick={() => { setPhase('quiz'); }}>ทำอีกรอบ</button><button className="primary" onClick={() => go('/')}>กลับหน้าวันนี้ →</button></div>
       </Card>}

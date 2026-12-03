@@ -1631,3 +1631,15 @@ button, .button { min-height: 48px; }
 .gate-p { margin: 0 0 16px; font-size: 17px; }
 .gate .acc-google { background: var(--xred-fill); color: #fff; }
 @media (prefers-reduced-motion: reduce) { .wel-hero, .wel-marco { animation: none !important; } }
+
+/* Notion */
+.notion-btns { display: grid; gap: 8px; justify-items: center; }
+.notion-go { width: 100%; justify-content: center; min-height: 56px; background: var(--surface); font: 700 19px var(--font-display); box-shadow: 0 4px 0 var(--ink); }
+.notion-on p { margin: 0 0 6px; font-size: 17px; }
+.acc-notion { background: var(--sky); transform: rotate(-.3deg); }
+.notion-after { margin: 16px 0; padding: 14px; border: 2px dashed var(--sky-ink); border-radius: 12px; background: var(--sky); text-align: left; }
+.notion-status { margin: 0 0 8px; font: 700 17px/1.4 var(--font-display); color: var(--sky-ink); }
+.notion-q { margin: 6px 0; font: 700 16px var(--font-display); }
+.notion-feel { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.notion-feel button { background: var(--surface); font-size: 16px; }
+.notion-feel button.on { background: var(--butter); border-width: 3px; }

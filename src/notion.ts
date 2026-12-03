@@ -1,0 +1,59 @@
+// Optional Notion learning log. The app talks to Notion only through our Worker (worker/index.js), because
+// Notion's API cannot be called from a browser. The learner's Notion token stays in this browser.
+import { useEffect, useState } from 'react';
+
+const PROXY = (import.meta.env.VITE_NOTION_PROXY as string | undefined)?.replace(/\/$/, '');
+export const notionReady = !!PROXY;
+
+export type NotionLink = { t: string; db: string | null; ws: string };
+const KEY = 'eb-notion', EVENT = 'eb-notion';
+
+export const notionLink = (): NotionLink | null => { try { return JSON.parse(localStorage.getItem(KEY) ?? 'null'); } catch { return null; } };
+const setLink = (l: NotionLink | null) => { if (l) localStorage.setItem(KEY, JSON.stringify(l)); else localStorage.removeItem(KEY); dispatchEvent(new Event(EVENT)); };
+
+export function useNotion() {
+  const [link, set] = useState(notionLink);
+  useEffect(() => { const f = () => set(notionLink()); addEventListener(EVENT, f); return () => removeEventListener(EVENT, f); }, []);
+  return link;
+}
+
+/** Opens Notion's consent page; Notion copies the Learning Log template into the learner's workspace and comes back. */
+export function connectNotion() {
+  if (!PROXY) return;
+  location.href = `${PROXY}/start?return=${encodeURIComponent(location.origin + location.pathname)}`;
+}
+export const disconnectNotion = () => setLink(null);
+
+/** Reads the result the Worker put in the address after Notion's consent page; returns what happened. */
+export function finishNotion(payload: string): 'ok' | 'cancel' | 'error' | 'nodb' {
+  history.replaceState(null, '', `${location.pathname}#/`);
+  if (payload === 'cancel' || payload === 'error') return payload;
+  try {
+    const b64 = payload.replace(/-/g, '+').replace(/_/g, '/');
+    const l = JSON.parse(decodeURIComponent(escape(atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4))))) as NotionLink;
+    if (!l.t) return 'error';
+    setLink(l);
+    return l.db ? 'ok' : 'nodb';
+  } catch { return 'error'; }
+}
+
+export type LogEntry = { lesson: string; day: number; minutes: number; score: number; streak: number; level?: string };
+
+/** One row per lesson actually finished; the Worker stamps today's date and ticks it done. Returns the row id. */
+export async function logToNotion(entry: LogEntry): Promise<string | null> {
+  const l = notionLink();
+  if (!PROXY || !l?.db) return null;
+  const r = await fetch(`${PROXY}/log`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: l.t, db: l.db, entry }) });
+  if (r.status === 401) setLink(null);
+  if (!r.ok) throw new Error('notion');
+  return (await r.json()).page as string;
+}
+
+export const FEELINGS = ['😀 สนุก', '🙂 ดี', '😐 เฉย ๆ', '😣 ยาก'] as const;
+
+export async function noteToNotion(page: string, feeling: string, note: string) {
+  const l = notionLink();
+  if (!PROXY || !l) return;
+  const r = await fetch(`${PROXY}/note`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: l.t, page, feeling, note }) });
+  if (!r.ok) throw new Error('notion');
+}

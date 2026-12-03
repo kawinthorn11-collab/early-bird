@@ -1,0 +1,8 @@
+name = "early-bird-notion"
+main = "index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+APP_ORIGINS = "https://kawinthorn11-collab.github.io,http://127.0.0.1:5190"
+NOTION_CLIENT_ID = ""
+# secret, set with: npx wrangler secret put NOTION_CLIENT_SECRET
