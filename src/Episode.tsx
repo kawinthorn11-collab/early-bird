@@ -6,6 +6,7 @@ import { useStore, addXp, markDone, DAY } from './store';
 import { Back, Card, Icon, celebrate, go, rich } from './ui';
 import { CountUp, reducedMotion } from './motion';
 import { picsOf, marco, type Pic } from './pics';
+import { PATH, ICON } from './path';
 const TILT = [-4, 3, -2.5, 5, -3.5, 2];
 import { todayISO } from './dates';
 
@@ -285,7 +286,8 @@ function PreQuestion({ ep, reveal }: { ep: Episode; reveal: boolean }) {
   if (!q) return null;
   return (
     <Card className="pre-q">
-      <p className="eyebrow">เดาก่อนดู · ผิดได้ ไม่เสียคะแนน</p>
+      <span className="note-pin" aria-hidden="true" />
+      <p className="pre-q-h">🤔 เดาก่อนดู <span>ผิดได้ ไม่เสียคะแนน</span></p>
       <p lang="en" className="pre-q-stem">{rich(q.q.replace(/___/g, '_____'))}</p>
       <div className="pre-q-opts">{q.o.map((o, i) => (
         <button key={i} lang="en" className={pick === i ? 'picked' : ''} aria-pressed={pick === i} onClick={() => setPick(i)}
@@ -327,6 +329,7 @@ export function EpisodePage({ id }: { id: string }) {
   const items = useMemo(() => ep?.quiz.map((q, i) => asMCQ(q, `${ep.id}-${i}`, ep.title_en)) ?? [], [ep]);
   if (!ep) return <div className="card">ไม่พบตอนนี้ <Back to="/" /></div>;
   const prev = p.b2?.eps[ep.id];
+  const stop = PATH.find((x) => x.id === ep.id);
   const finish = (ok: number, n: number) => {
     setScore([ok, n]); setPhase('done'); celebrate(ok / Math.max(1, n) >= 0.8);
     update((pp) => {
@@ -343,9 +346,15 @@ export function EpisodePage({ id }: { id: string }) {
   return (
     <div className="ep-page">
       <Back to="/" />
-      <p className="eyebrow">สัปดาห์ที่ {ep.week} · {TRACKS[ep.track].th} · ระดับ {ep.level}{prev && <span className="done-tag">ผ่านแล้ว {prev.best}%</span>}</p>
-      <h1 className="ep-h1">{ep.title_th}</h1>
-      <p className="muted" lang="en">{ep.title_en}</p>
+      <header className={`ep-head tone-${ep.track}`}>
+        <p className="ep-tags">
+          {stop && <span className="ep-day">วันที่ <b>{stop.day}</b></span>}
+          <span className="sb-chip"><span aria-hidden="true">{ICON[ep.track]}</span>{TRACKS[ep.track].th} · {ep.level}</span>
+          {prev && <span className="ep-passed">✅ ผ่านแล้ว {prev.best}%</span>}
+        </p>
+        <h1 className="ep-h1">{ep.title_th}</h1>
+        <p className="ep-en" lang="en">{ep.title_en}</p>
+      </header>
       <PreQuestion ep={ep} reveal={phase !== 'watch'} />
       <EpisodePlayer ep={ep} onEnd={() => setPhase((x) => (x === 'watch' ? 'quiz' : x))} />
       <Card className="ep-goal"><b>ดูจบแล้วต้องทำได้:</b> {ep.goal_th}</Card>

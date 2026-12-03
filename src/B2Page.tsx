@@ -6,6 +6,7 @@ import { Pip } from './characters';
 import { studyDays, streaks } from './Portfolio';
 import { Quiz } from './Quiz';
 import { SheetLink } from './Episode';
+import { PATH } from './path';
 import { Back, Card, Icon, burst, celebrate, go, launch, rich } from './ui';
 import { CountUp } from './motion';
 import { thaiDate, todayISO } from './dates';
@@ -197,7 +198,8 @@ function ListenBox({ lines }: { lines: [string, string][] }) {
 
 export function MockPage({ id }: { id: string }) {
   const m = mockById(id);
-  const { update } = useStore();
+  const { p, update } = useStore();
+  const stop = PATH.find((x) => x.id === id);
   const [sec, setSec] = useState(-1);
   const [total, setTotal] = useState<[number, number]>([0, 0]);
   const [left, setLeft] = useState((m?.minutes ?? 0) * 60);
@@ -227,8 +229,14 @@ export function MockPage({ id }: { id: string }) {
   return (
     <div className="mock">
       <Back to="/" />
-      <p className="eyebrow">ข้อสอบจำลอง · สัปดาห์ที่ {m.week}</p>
-      <h1 className="ep-h1">{m.title_th}</h1>
+      <header className="ep-head tone-mock">
+        <p className="ep-tags">
+          {stop && <span className="ep-day">วันที่ <b>{stop.day}</b></span>}
+          <span className="sb-chip"><span aria-hidden="true">🏁</span>ข้อสอบจำลอง · {m.minutes} นาที</span>
+          {p.b2?.eps[m.id] && <span className="ep-passed">✅ ทำแล้ว {p.b2.eps[m.id].best}%</span>}
+        </p>
+        <h1 className="ep-h1">{m.title_th}</h1>
+      </header>
       {sec < 0 && <Card>
         <p>{m.intro_th}</p>
         <ul>{m.sections.map((x, i) => <li key={i}><b>{x.title}</b> · {x.task ? 'งานเขียน/พูด มีคำตอบตัวอย่าง' : `${x.qs.length} ข้อ`}</li>)}</ul>

@@ -116,6 +116,7 @@ export default function App() {
           {TABS.map((t) => <button key={t.path} className={tab === t ? 'on' : ''} aria-current={tab === t ? 'page' : undefined} onClick={() => go(`/${t.path}`)}><span aria-hidden="true">{t.icon}</span>{t.label}</button>)}
         </nav>
         <div className="top-tools">
+          <button className={`snow-toggle ${xmas ? 'on' : ''}`} aria-pressed={xmas} aria-label={xmas ? 'ปิดหิมะและไฟคริสต์มาส' : 'เปิดหิมะและไฟคริสต์มาส'} title={xmas ? 'ปิดหิมะและไฟคริสต์มาส' : 'เปิดหิมะและไฟคริสต์มาส'} onClick={() => setSettings({ season: xmas ? 'off' : 'on' })}><span aria-hidden="true">❄️</span></button>
           <span className="sound-spot">
             <button className={`sound-toggle ${s.music ? 'on' : ''}`} aria-pressed={s.music} title={s.music ? 'ปิดเสียงประกอบ' : 'เปิดเสียงประกอบ'} onClick={() => setSettings({ music: !s.music })}>
               <span className="eq" aria-hidden="true"><i /><i /><i /></span><span className="sr">เสียงประกอบ</span>
