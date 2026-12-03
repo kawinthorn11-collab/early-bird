@@ -5,8 +5,9 @@ W=${1:-0}; P=${2:-p1}
 sed -e "s/^const WORKER = 0, WORKERS = 3, PAGE = \"p1\";/const WORKER = $W, WORKERS = 3, PAGE = \"$P\";/" scripts/flow/batch.js > /tmp/eb-flow-batch-$W.js
 for i in {1..200}; do
   out=$(ego-browser nodejs < /tmp/eb-flow-batch-$W.js 2>&1)
-  echo "$out" | grep -E 'OK|TIMEOUT|ALL_DONE|Error' | tail -12
+  echo "$out" | grep -E 'OK|TIMEOUT|LIMIT|ALL_DONE|Error' | tail -12
   echo "$out" | grep -q ALL_DONE && break
+  echo "$out" | grep -q LIMIT && { echo "Flow usage limit: switch account in ego lite, then rerun"; break; }
   sleep 5
 done
 mkdir -p public/art
