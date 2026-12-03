@@ -6,6 +6,7 @@ import { logActivity, useNotion } from './notion';
 import { unlogged } from './notionActivity';
 import { AVATARS } from './avatars';
 import { studyDays, streaks } from './Portfolio';
+import { todayISO } from './dates';
 
 const BATCH = 12, GAP_MS = 450;
 export const NOTION_LOG_EVENT = 'eb-notion-log';
@@ -26,7 +27,8 @@ export function NotionAutoLog() {
         const streak = streaks(studyDays(latest.current)).current;
         let n = 0;
         for (const a of todo) {
-          if (!(await logActivity(a, streak).catch(() => false))) break;
+          // the streak today says nothing about a day in the past, so history rows leave it empty
+          if (!(await logActivity(a, a.date === todayISO() ? streak : undefined).catch(() => false))) break;
           update((pp) => { const set = new Set(pp.notionLogged); set.add(a.key); pp.notionLogged = [...set].sort(); });
           n++;
           await new Promise((r) => setTimeout(r, GAP_MS));

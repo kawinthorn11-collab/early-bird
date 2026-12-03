@@ -26,7 +26,7 @@ const yesterday = new Date(Date.now() + 7 * 3600e3 - 86400e3).toISOString().slic
 r = await post('/log', { token: 't', db: 'db1', entry: { lesson: 'แบบทดสอบวัดระดับ', kind: 'วัดระดับ', date: yesterday, detail: 'B1 · 47/100' } });
 let lb = JSON.parse(sent.at(-1).init.body);
 assert.equal(lb.properties['วันที่'].date.start, yesterday, 'activity from the app history keeps its own day');
-assert.match(lb.properties['รายละเอียด'].rich_text[0].text.content, /^📥 บันทึกจากประวัติในแอป · B1/, 'and says it came from history');
+assert.equal(lb.properties['รายละเอียด'].rich_text[0].text.content, '📥 บันทึกจากประวัติในแอป · B1 · 47/100', 'and says it came from history');
 assert.equal(lb.properties['ประเภท'].select.name, 'วัดระดับ'); assert.equal(lb.icon.emoji, '🏅');
 r = await post('/log', { token: 't', db: 'db1', entry: { lesson: 'x', kind: 'hack', date: '2999-01-01' } });
 lb = JSON.parse(sent.at(-1).init.body);

@@ -81,7 +81,7 @@ export default {
       const today = bangkokDay();
       const date = isDay(e.date) && e.date >= '2026-01-01' && e.date <= today ? e.date : today;
       const kind = KINDS[e.kind] ? e.kind : 'บทเรียน';
-      const detail = `${date < today ? '📥 บันทึกจากประวัติในแอป · ' : ''}${e.detail ?? ''}`.trim();
+      const detail = [date < today && '📥 บันทึกจากประวัติในแอป', e.detail].filter(Boolean).join(' · ');
       const props = {
         'บทที่เรียน': { title: text(e.lesson, 200) },
         'วันที่': { date: { start: date } },
