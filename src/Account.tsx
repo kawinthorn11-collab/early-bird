@@ -182,7 +182,7 @@ export function NotionCard({ onSkip }: { onSkip?: () => void }) {
   if (link) return (
     <div className="notion-on">
       <p>✅ เชื่อม Notion แล้ว{link.ws && <> · <b>{link.ws}</b></>}</p>
-      {!link.db && <p className="acc-note">ไม่พบตาราง "บันทึกรายวัน" ลองเชื่อมใหม่ แล้วเลือกใช้เทมเพลตของ Early Bird</p>}
+      {!link.db && <p className="acc-note">⏳ กำลังหาตาราง "บันทึกรายวัน" ที่ Notion คัดลอกให้ ถ้าไม่เจอ ลองยกเลิกแล้วเชื่อมใหม่ และเลือกใช้เทมเพลตของ Early Bird</p>}
       <button className="link" onClick={disconnectNotion}>ยกเลิกการเชื่อม</button>
     </div>
   );
@@ -219,11 +219,11 @@ export function NotionAfterLesson({ entry }: { entry: LogEntry }) {
   const [note, setNote] = useState('');
   const once = useRef(false);
   useEffect(() => {
-    if (!link?.db || once.current) return;
+    if (!link || once.current) return;
     once.current = true;
-    logToNotion(entry).then((id) => { setPage(id); setState('saved'); }).catch(() => setState('failed'));
-  }, [link?.db]);
-  if (!notionReady || !link?.db) return null;
+    logToNotion(entry).then((id) => { setPage(id); setState(id ? 'saved' : 'failed'); }).catch(() => setState('failed'));
+  }, [link?.t]);
+  if (!notionReady || !link) return null;
   return (
     <div className="notion-after">
       <p className="notion-status">{state === 'saving' ? '📒 กำลังบันทึกลง Notion…' : state === 'failed' ? '😕 บันทึกลง Notion ไม่สำเร็จ ความคืบหน้าในแอปยังอยู่ครบ' : '📒 บันทึกลง Notion แล้ว ✅'}</p>

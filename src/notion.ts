@@ -14,6 +14,7 @@ const setLink = (l: NotionLink | null) => { if (l) localStorage.setItem(KEY, JSO
 export function useNotion() {
   const [link, set] = useState(notionLink);
   useEffect(() => { const f = () => set(notionLink()); addEventListener(EVENT, f); return () => removeEventListener(EVENT, f); }, []);
+  useEffect(() => { if (link && !link.db) findNotionTable().catch(() => {}); }, [link?.t]);
   return link;
 }
 
@@ -37,12 +38,24 @@ export function finishNotion(payload: string): 'ok' | 'cancel' | 'error' | 'nodb
   } catch { return 'error'; }
 }
 
+/** Looks for the log table again when Notion finished copying the template after the learner came back. */
+export async function findNotionTable(): Promise<boolean> {
+  const l = notionLink();
+  if (!PROXY || !l) return false;
+  if (l.db) return true;
+  const r = await fetch(`${PROXY}/find`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: l.t }) });
+  if (r.status === 401) { setLink(null); return false; }
+  const db = r.ok ? ((await r.json()).db as string | null) : null;
+  if (db) setLink({ ...l, db });
+  return !!db;
+}
+
 export type LogEntry = { lesson: string; day: number; minutes: number; score: number; streak: number; level?: string };
 
 /** One row per lesson actually finished; the Worker stamps today's date and ticks it done. Returns the row id. */
 export async function logToNotion(entry: LogEntry): Promise<string | null> {
-  const l = notionLink();
-  if (!PROXY || !l?.db) return null;
+  if (!(await findNotionTable())) return null;
+  const l = notionLink()!;
   const r = await fetch(`${PROXY}/log`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: l.t, db: l.db, entry }) });
   if (r.status === 401) setLink(null);
   if (!r.ok) throw new Error('notion');

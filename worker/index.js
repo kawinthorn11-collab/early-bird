@@ -54,7 +54,9 @@ export default {
       });
       const t = await r.json();
       if (!r.ok) return Response.redirect(`${back}#/notion-done/error`, 302);
-      const db = await findLog(t.access_token, t.duplicated_template_id);
+      // Notion copies the template in the background, so the table may appear a few seconds after consent
+      let db = null;
+      for (let i = 0; i < 4 && !db; i++) { if (i) await new Promise((ok) => setTimeout(ok, 1500)); db = await findLog(t.access_token, t.duplicated_template_id); }
       const payload = btoa(unescape(encodeURIComponent(JSON.stringify({ t: t.access_token, db, ws: t.workspace_name ?? '' })))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       return Response.redirect(`${back}#/notion-done/${payload}`, 302);
     }
@@ -63,6 +65,8 @@ export default {
     if (req.method !== 'POST' || !h['Access-Control-Allow-Origin']) return json({ error: 'not allowed' }, 403, h);
     const body = await req.json().catch(() => ({}));
     if (!body.token) return json({ error: 'no token' }, 400, h);
+
+    if (url.pathname === '/find') return json({ db: await findLog(body.token, null) }, 200, h);
 
     if (url.pathname === '/log') {
       if (!body.db) return json({ error: 'no database' }, 400, h);

@@ -30,3 +30,12 @@ assert.equal(nb.properties['ความรู้สึก'], undefined, 'unknow
 assert.equal(nb.properties['หมายเหตุ'].rich_text[0].text.content, 'สนุกมาก');
 console.log('worker tests passed');
 globalThis.fetch = realFetch;
+{
+  const { default: w2 } = await import('../worker/index.js');
+  const prev = globalThis.fetch;
+  globalThis.fetch = async (u: unknown) => new Response(JSON.stringify(String(u).includes('/search') ? { results: [{ id: 'db-found' }] } : {}), { status: 200 });
+  const r = await w2.fetch(new Request('https://proxy.test/find', { method: 'POST', headers: { Origin: 'https://kawinthorn11-collab.github.io', 'Content-Type': 'application/json' }, body: JSON.stringify({ token: 't' }) }), { APP_ORIGINS: 'https://kawinthorn11-collab.github.io', NOTION_CLIENT_ID: 'c', NOTION_CLIENT_SECRET: 's' });
+  assert.equal((await r.json()).db, 'db-found', '/find locates the copied table later');
+  globalThis.fetch = prev;
+  console.log('worker find test passed');
+}
