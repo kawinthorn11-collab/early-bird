@@ -4,6 +4,7 @@ import { useStore, addXp, markDone } from './store';
 import { CLIPS, KINDS, clipById, clipDone, clipKey, mmss, type Clip, type ClipKind } from './clips';
 import { todayISO } from './dates';
 import { go } from './ui';
+import { FoodEarned } from './Pet';
 
 type YTPlayer = {
   playVideo(): void; pauseVideo(): void; seekTo(s: number, allow: boolean): void; getCurrentTime(): number;
@@ -102,6 +103,7 @@ function ClipView({ clip }: { clip: Clip }) {
           <p className={`clip-wait ${wait ? 'on' : ''}`} aria-live="polite">{wait ? <>🗣️ พูดตามเลย! เล่นต่อใน {wait.toFixed(0)} วินาที <button className="link" onClick={() => seek(cuts[line + 1] ?? t)}>ข้าม</button></> : <>ประโยคที่ {line + 1} / {cuts.length - 1} · {mmss(t)}</>}</p>
           <p className="clip-about">{clip.about_th}</p>
           {clip.tips_th.length > 0 && <ul className="clip-tips">{clip.tips_th.map((x) => <li key={x}>{x}</li>)}</ul>}
+          {doneToday && <FoodEarned emoji="🥛" th="นมคลิปฝึก" />}
           <button className={`clip-done ${doneToday ? 'is-done' : ''}`} onClick={finish} disabled={doneToday}>{doneToday ? '✅ วันนี้ฝึกคลิปนี้แล้ว' : `✔️ ${k.verb}ครบแล้ว (+30 XP)`}</button>
         </div>
 

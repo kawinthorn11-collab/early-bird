@@ -86,6 +86,8 @@ export type Progress = {
   b2?: { start: ISODate; eps: Record<string, { done: ISODate; best: number }> };
   /** Placement test results, oldest first. */
   placement?: import('./placementTest').PlacementResult[];
+  /** The pet: which earned dishes it has eaten, when, and its name. */
+  pet?: import('./petCare').PetState;
 };
 
 export type RecordingMeta = {

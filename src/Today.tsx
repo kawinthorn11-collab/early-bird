@@ -11,6 +11,7 @@ import { go } from './ui';
 import { FREE_DAYS, useSignedIn } from './membership';
 import { WelcomePage } from './Account';
 import { KINDS, clipDone, clipsForDay } from './clips';
+import { PetCard } from './Pet';
 
 const picOf = (st: Stop) => { const f = picsOf(st.id)[0]?.file; return f ? asset(f) : null; };
 const toneOf = (st: Stop) => (st.kind === 'mock' ? 'mock' : episodeById(st.id)?.track ?? 'grammar');
@@ -80,6 +81,7 @@ export function TodayPage() {
       {t.doneToday && t.next && <p className="sb-hint">ยังไหวอยู่? <button className="link" onClick={() => go(t.next!.to)}>เรียนวันที่ {t.next.day} ต่อเลย</button></p>}
       </div>
       <div className="sb-col">
+      <PetCard />
       <ul className="sb-stickers">
         <li className="sk sk-fire"><span className="sk-emoji" aria-hidden="true">🔥</span><b>{current}</b><small>วันติดกัน</small></li>
         <li className={`sk sk-today ${t.doneToday ? 'on' : ''}`}><span className="sk-emoji" aria-hidden="true">{t.doneToday ? '✅' : '⏳'}</span><b>{t.doneToday ? 'เสร็จ' : 'รอเรียน'}</b><small>วันนี้</small></li>
@@ -193,6 +195,7 @@ export function PathPage() {
 }
 
 const MORE: { to: string; icon: string; label: string; note: string }[] = [
+  { to: '/pet', icon: '🐾', label: 'สัตว์เลี้ยงของฉัน', note: 'ป้อนอาหารจากบทเรียน เลเวลและรางวัล' },
   { to: '/account', icon: '👤', label: 'บัญชีและข้อมูลส่วนตัว', note: 'เข้าสู่ระบบ ส่งออกไฟล์สำรอง' },
   { to: '/clips', icon: '🎬', label: 'คลิปฝึกจาก YouTube', note: 'shadowing คลิปสอน เพลงคริสต์มาส' },
   { to: '/portfolio', icon: '📄', label: 'แฟ้มผลงานยื่นทุน', note: 'วันที่เรียน คะแนน พิมพ์เป็น PDF' },
