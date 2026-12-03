@@ -5,19 +5,7 @@ import { Quiz } from './Quiz';
 import { useStore, addXp, markDone, DAY } from './store';
 import { Back, Card, Icon, celebrate, go, rich } from './ui';
 import { CountUp, reducedMotion } from './motion';
-import picsJson from '../content/b2/pics.json';
-
-type Pic = { file: string; title: string; creator: string; license: string; page: string };
-const PICS = picsJson as unknown as Record<string, (Pic | null)[]>;
-/** Photos for an episode, in scene order (scene n shows photo n mod count). */
-import artJson from '../content/b2/art.json';
-const ART = artJson as Record<string, string[]>;
-/** Scene images: the Google Flow statue art when it exists, otherwise the free-licensed photos. */
-const picsOf = (id: string): Pic[] => ART[id]?.length
-  ? ART[id].map((file) => ({ file, title: '', creator: 'Google Flow', license: 'AI', page: '' }))
-  : (PICS[id] ?? []).filter((x): x is Pic => !!x).map((x) => ({ ...x, file: `pics/${x.file}` }));
-/** Marco, the marble-statue host: one sticker per mood. */
-const marco = (mood: 'talk' | 'think' | 'wow' | 'calm') => asset(`art/marco-${mood}.png`);
+import { picsOf, marco, type Pic } from './pics';
 const TILT = [-4, 3, -2.5, 5, -3.5, 2];
 import { todayISO } from './dates';
 

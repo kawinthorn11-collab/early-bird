@@ -1,7 +1,6 @@
 import { createRoot } from 'react-dom/client';
-import '@fontsource/chonburi/400.css';
-import '@fontsource/prompt/500.css';
-import '@fontsource/prompt/700.css';
+import '@fontsource/mali/500.css';
+import '@fontsource/mali/700.css';
 import '@fontsource/sarabun/400.css';
 import '@fontsource/sarabun/600.css';
 import App from './App';

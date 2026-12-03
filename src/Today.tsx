@@ -1,42 +1,76 @@
-// Home, the full path and the "more" page: open the app and see one thing to do today.
-import { useMemo, useState } from 'react';
+// Home, the full path and the "more" page, laid out like a scrapbook: open the app and see one thing to do today.
+import { useMemo, useState, type CSSProperties } from 'react';
 import { useStore } from './store';
-import { PATH, todayOf } from './path';
+import { PATH, todayOf, type Stop } from './path';
+import { episodeById, mockById } from './b2';
 import { studyDays, streaks } from './Portfolio';
+import { picsOf, marco } from './pics';
+import { asset } from './audio';
+import { thaiDate, todayISO } from './dates';
 import { go } from './ui';
+
+const picOf = (st: Stop) => { const f = picsOf(st.id)[0]?.file; return f ? asset(f) : null; };
+const toneOf = (st: Stop) => (st.kind === 'mock' ? 'mock' : episodeById(st.id)?.track ?? 'grammar');
+const aboutOf = (st: Stop) => (st.kind === 'mock' ? mockById(st.id)?.intro_th : episodeById(st.id)?.goal_th) ?? '';
 
 export function TodayPage() {
   const { p, s } = useStore();
   const t = todayOf(p);
   const { current } = useMemo(() => streaks(studyDays(p)), [p.days]);
   const best = p.b2?.eps[t.now.id]?.best;
+  const pic = picOf(t.now);
+  const pct = Math.round((100 * t.doneCount) / PATH.length);
+  const trail = PATH.slice(Math.max(0, t.now.day - 2), Math.max(0, t.now.day - 2) + 6);
   return (
-    <div className="today">
-      {s.name && <p className="today-hi">สวัสดี {s.name}</p>}
-      <section className={`today-card ${t.doneToday ? 'is-done' : ''}`} aria-labelledby="today-h">
-        <p className="today-day">วันที่ {t.now.day} <span>จาก {PATH.length}</span></p>
-        <h1 id="today-h" className="today-title">{t.now.title}</h1>
-        <p className="today-note">{t.now.note}</p>
-        {t.doneToday
-          ? <p className="today-done">✅ วันนี้เรียนครบแล้ว{best != null && ` · ได้ ${best}%`}</p>
-          : <button className="today-go" onClick={() => go(t.now.to)}>เริ่มวันนี้ ▶</button>}
-      </section>
+    <div className="sb">
+      <p className="sb-hello">{s.name ? `สวัสดี ${s.name}` : 'สวัสดี'} <span>· {thaiDate(todayISO())}</span></p>
 
-      <ul className="today-stats">
-        <li><span aria-hidden="true">🔥</span><b>{current}</b> วันติดกัน</li>
-        <li><span aria-hidden="true">{t.doneToday ? '✅' : '⬜'}</span>วันนี้ {t.doneToday ? 'เสร็จแล้ว' : 'ยังไม่ได้เรียน'}</li>
-        <li><span aria-hidden="true">📚</span>เรียนแล้ว <b>{t.doneCount}</b> / {PATH.length} วัน</li>
+      <div className={`sb-hero-wrap tone-${toneOf(t.now)}`}>
+      <section className={`sb-hero ${t.doneToday ? 'is-done' : ''}`} aria-labelledby="today-h">
+        <span className="sb-tape sb-tape-l" aria-hidden="true" /><span className="sb-tape sb-tape-r" aria-hidden="true" />
+        <div className="sb-photo">
+          {pic ? <img src={pic} alt="" /> : <span className="sb-photo-empty" aria-hidden="true">{t.now.icon}</span>}
+          <span className="sb-stamp">วันที่<b>{t.now.day}</b></span>
+        </div>
+        <img className="sb-marco" src={marco(t.doneToday ? 'wow' : 'talk')} alt="" width={96} height={96} />
+        <div className="sb-body">
+          <p className="sb-chip"><span aria-hidden="true">{t.now.icon}</span>{t.now.note}</p>
+          <h1 id="today-h" className="sb-title">{t.now.title}</h1>
+          <p className="sb-about">{aboutOf(t.now)}</p>
+          {t.doneToday
+            ? <p className="sb-done"><span aria-hidden="true">✅</span>วันนี้เรียนครบแล้ว{best != null && ` · ได้ ${best}%`}</p>
+            : <button className="sb-go" onClick={() => go(t.now.to)}><span>เริ่มวันนี้</span><span className="sb-go-play" aria-hidden="true">▶</span></button>}
+        </div>
+      </section>
+      </div>
+
+      <ul className="sb-stickers">
+        <li className="sk sk-fire"><span className="sk-emoji" aria-hidden="true">🔥</span><b>{current}</b><small>วันติดกัน</small></li>
+        <li className={`sk sk-today ${t.doneToday ? 'on' : ''}`}><span className="sk-emoji" aria-hidden="true">{t.doneToday ? '✅' : '⏳'}</span><b>{t.doneToday ? 'เสร็จ' : 'รอเรียน'}</b><small>วันนี้</small></li>
+        <li className="sk sk-books"><span className="sk-emoji" aria-hidden="true">📚</span><b>{t.doneCount}</b><small>จาก {PATH.length} วัน</small></li>
       </ul>
 
+      <section className="sb-progress" aria-label={`เรียนแล้ว ${pct} เปอร์เซ็นต์`}>
+        <p className="sb-label">ทางที่เดินมา <span>{t.doneCount} / {PATH.length} วัน</span></p>
+        <div className="sb-bar"><i style={{ width: `${Math.max(2, pct)}%` }} /></div>
+        <ol className="sb-trail">
+          {trail.map((st) => {
+            const done = !!p.b2?.eps[st.id];
+            const now = st.id === t.now.id;
+            return <li key={st.id} className={`${done ? 'done' : ''} ${now ? 'now' : ''}`} title={st.title}><span aria-hidden="true">{done ? '✓' : now ? st.icon : st.day}</span><small>วัน {st.day}</small></li>;
+          })}
+        </ol>
+      </section>
+
       {t.next && (
-        <button className="today-next" onClick={() => go('/path')}>
-          <span aria-hidden="true">📅</span>
-          <span><small>พรุ่งนี้เรียน · วันที่ {t.next.day}</small><b>{t.next.title}</b></span>
+        <button className={`sb-postcard tone-${toneOf(t.next)}`} onClick={() => go('/path')}>
+          <span className="sb-postcard-pic">{picOf(t.next) ? <img src={picOf(t.next)!} alt="" /> : <span aria-hidden="true">{t.next.icon}</span>}</span>
+          <span className="sb-postcard-text"><small>📅 พรุ่งนี้ · วันที่ {t.next.day}</small><b>{t.next.title}</b><em>{t.next.icon} {t.next.note}</em></span>
         </button>
       )}
-      {t.doneToday && t.next && <p className="today-hint">อยากเรียนต่อเลยก็ได้ <button className="link" onClick={() => go(t.next!.to)}>เปิดวันที่ {t.next.day}</button></p>}
+      {t.doneToday && t.next && <p className="sb-hint">ยังไหวอยู่? <button className="link" onClick={() => go(t.next!.to)}>เรียนวันที่ {t.next.day} ต่อเลย</button></p>}
 
-      <button className="today-all" onClick={() => go('/path')}>ดูทั้งหมด</button>
+      <button className="sb-all" onClick={() => go('/path')}>📚 ดูทั้งหมด</button>
     </div>
   );
 }
@@ -46,27 +80,34 @@ export function PathPage() {
   const t = todayOf(p);
   const done = p.b2?.eps ?? {};
   const [shown, setShown] = useState(Math.max(30, t.now.day + 10));
+  const list = PATH.slice(0, shown);
   return (
-    <div className="path">
-      <h1 className="path-h">บทเรียนทั้งหมด</h1>
-      <p className="muted">เรียนตามลำดับ วันละ 1 บท บทที่ทำแล้วเปิดดูซ้ำได้</p>
-      <ol className="path-list">
-        {PATH.slice(0, shown).map((st) => {
+    <div className="trail">
+      <h1 className="sb-page-h">เส้นทางของฉัน</h1>
+      <p className="sb-page-sub">เดินทีละวัน วันละ 1 บท · บทที่ผ่านแล้วกลับมาดูซ้ำได้</p>
+      <ol className="trail-list">
+        {list.map((st, i) => {
           const isNow = st.id === t.now.id && !t.doneToday;
-          const open = !!done[st.id] || isNow;
-          const mark = done[st.id] ? '✅' : isNow ? '▶' : '🔒';
+          const ok = done[st.id];
+          const open = !!ok || isNow;
+          const pic = open ? picOf(st) : null;
           return (
-            <li key={st.id} className={`${done[st.id] ? 'done' : ''} ${isNow ? 'now' : ''}`}>
-              <button disabled={!open} onClick={() => go(st.to)} aria-current={isNow ? 'step' : undefined}>
-                <span className="path-mark" aria-hidden="true">{mark}</span>
-                <span className="path-text"><small>วันที่ {st.day} · {st.note}</small><b>{st.title}</b></span>
-                {done[st.id] && <span className="path-score">{done[st.id].best}%</span>}
+            <li key={st.id} className={`trail-stop ${i % 2 ? 'r' : 'l'} ${ok ? 'done' : ''} ${isNow ? 'now' : ''} ${open ? '' : 'locked'} tone-${toneOf(st)}`}>
+              {(i === 0 || list[i - 1].week !== st.week) && <p className="trail-week"><span>สัปดาห์ {st.week}</span></p>}
+              <button disabled={!open} onClick={() => go(st.to)} aria-current={isNow ? 'step' : undefined} aria-label={`วันที่ ${st.day} ${st.title}${ok ? ' ผ่านแล้ว' : isNow ? ' วันนี้' : ' ยังล็อกอยู่'}`}>
+                <span className="trail-dot" aria-hidden="true">{ok ? '✓' : isNow ? '▶' : st.day}</span>
+                <span className="trail-card">
+                  {pic && <img src={pic} alt="" loading="lazy" />}
+                  <span className="trail-text"><small>{st.icon} วันที่ {st.day} · {st.note}</small><b>{st.title}</b></span>
+                  {ok ? <span className="trail-score">{ok.best}%</span> : !open && <span className="trail-lock" aria-hidden="true">🔒</span>}
+                </span>
+                {isNow && <img className="trail-marco" src={marco('talk')} alt="" width={56} height={56} />}
               </button>
             </li>
           );
         })}
       </ol>
-      {shown < PATH.length && <button className="today-all" onClick={() => setShown((n) => n + 50)}>ดูเพิ่มอีก 50 วัน</button>}
+      {shown < PATH.length && <button className="sb-all" onClick={() => setShown((n) => n + 50)}>ดูเพิ่มอีก 50 วัน ↓</button>}
     </div>
   );
 }
@@ -83,10 +124,17 @@ const MORE: { to: string; icon: string; label: string; note: string }[] = [
 export function MorePage() {
   return (
     <div className="more">
-      <h1 className="path-h">เพิ่มเติม</h1>
-      <ul className="more-list">
-        {MORE.map((m) => (
-          <li key={m.to}><button onClick={() => go(m.to)}><span aria-hidden="true">{m.icon}</span><span><b>{m.label}</b><small>{m.note}</small></span></button></li>
+      <h1 className="sb-page-h">เพิ่มเติม</h1>
+      <p className="sb-page-sub">ของที่ไม่ต้องทำทุกวัน แต่มีไว้ช่วย</p>
+      <ul className="notes">
+        {MORE.map((m, i) => (
+          <li key={m.to} style={{ '--i': i } as CSSProperties}>
+            <button className={`note note-${i % 4}`} onClick={() => go(m.to)}>
+              <span className="note-pin" aria-hidden="true" />
+              <span className="note-icon" aria-hidden="true">{m.icon}</span>
+              <b>{m.label}</b><small>{m.note}</small>
+            </button>
+          </li>
         ))}
       </ul>
     </div>
