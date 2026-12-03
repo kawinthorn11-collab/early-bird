@@ -91,6 +91,8 @@ export type Progress = {
   placement?: import('./placementTest').PlacementResult[];
   /** The pet: which earned dishes it has eaten, when, and its name. */
   pet?: import('./petCare').PetState;
+  /** TOEIC mock results, oldest first. */
+  toeic?: import('./toeicTest').ToeicResult[];
 };
 
 export type RecordingMeta = {

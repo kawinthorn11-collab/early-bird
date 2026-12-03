@@ -13,7 +13,7 @@ export const DISH: Record<Track, [string, string]> = {
 };
 
 /** Everything the learner has earned: one dish per lesson (an extra point at 80% or more), a cake per mock test, milk per clip, pie per placement test. */
-export function earnedFood(p: Pick<Progress, 'b2' | 'days' | 'placement'>): Food[] {
+export function earnedFood(p: Pick<Progress, 'b2' | 'days' | 'placement' | 'toeic'>): Food[] {
   const out: Food[] = [];
   for (const [id, r] of Object.entries(p.b2?.eps ?? {})) {
     const ep = episodeById(id);
@@ -22,11 +22,12 @@ export function earnedFood(p: Pick<Progress, 'b2' | 'days' | 'placement'>): Food
   }
   for (const [date, d] of Object.entries(p.days)) for (const k of d.done) if (k.startsWith('clip-')) out.push({ id: `clip:${k.slice(5)}`, emoji: '🥛', th: 'นมคลิปฝึก', pts: 1, date });
   (p.placement ?? []).forEach((r, i) => out.push({ id: `test:${i}`, emoji: '🥧', th: 'พายวัดระดับ', pts: 3, date: r.date }));
+  (p.toeic ?? []).forEach((r, i) => out.push({ id: `toeic:${r.test}:${r.date}:${i}`, emoji: '🍱', th: 'ชุดใหญ่ข้อสอบ TOEIC', pts: r.mode === 'full' ? 10 : 5, date: r.date }));
   return [...new Map(out.map((f) => [f.id, f])).values()].sort((a, b) => a.date.localeCompare(b.date));
 }
 
-export const pantry = (p: Pick<Progress, 'b2' | 'days' | 'placement' | 'pet'>) => { const ate = new Set(p.pet?.ate); return earnedFood(p).filter((f) => !ate.has(f.id)); };
-export const grownPoints = (p: Pick<Progress, 'b2' | 'days' | 'placement' | 'pet'>) => { const ate = new Set(p.pet?.ate); return earnedFood(p).filter((f) => ate.has(f.id)).reduce((n, f) => n + f.pts, 0); };
+export const pantry = (p: Pick<Progress, 'b2' | 'days' | 'placement' | 'toeic' | 'pet'>) => { const ate = new Set(p.pet?.ate); return earnedFood(p).filter((f) => !ate.has(f.id)); };
+export const grownPoints = (p: Pick<Progress, 'b2' | 'days' | 'placement' | 'toeic' | 'pet'>) => { const ate = new Set(p.pet?.ate); return earnedFood(p).filter((f) => ate.has(f.id)).reduce((n, f) => n + f.pts, 0); };
 
 export type RewardKind = 'title' | 'frame' | 'sticker' | 'stage';
 export type PetLevel = { level: number; need: number; stage: string; reward: { kind: RewardKind; value: string; th: string } };

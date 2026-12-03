@@ -1,0 +1,228 @@
+[
+  {
+    "part": 3, "set": 1, "n": [32, 33, 34],
+    "lines": [
+      ["will", "Hi, this is Paul Okafor from the accounting office on the fourth floor. Our main printer keeps jamming, and we need to print the quarterly statements before noon."],
+      ["chris", "Sorry to hear that. Our technician is fixing a copier in the warehouse right now, but he should be free in about forty-five minutes."],
+      ["will", "That might be cutting it close. Is there another printer we could use in the meantime?"],
+      ["chris", "Sure. The one in the third-floor conference room is available. I'll send you its network name so you can connect to it."],
+      ["will", "Great, thanks. And could you ask the technician to call me before he comes up?"],
+      ["chris", "Of course. I'll pass that along."]
+    ],
+    "graphic": null,
+    "questions": [
+      { "q": "What problem does Mr. Okafor report?", "options": ["A printer is not working properly.", "Some statements contain errors.", "A delivery has not arrived yet.", "A conference room is double-booked."], "answer": 0, "why_th": "Mr. Okafor บอกว่า \"Our main printer keeps jamming\" คือเครื่องพิมพ์กระดาษติดอยู่เรื่อย ๆ ส่วน statements เป็นแค่เอกสารที่ต้องพิมพ์ ไม่ได้มีข้อผิดพลาด" },
+      { "q": "Why is the technician unavailable right now?", "options": ["He is attending a training session.", "He has already left for the day.", "He is repairing another machine.", "He is ordering some replacement parts."], "answer": 2, "why_th": "ผู้ชายคนที่สองบอกว่าช่าง \"is fixing a copier in the warehouse\" คือกำลังซ่อมเครื่องถ่ายเอกสารอีกเครื่องอยู่ ตัวเลือกอื่นไม่ได้พูดถึงเลย" },
+      { "q": "What does Mr. Okafor ask the other man to do?", "options": ["Send over a replacement printer", "Have the technician call him first", "Move the deadline to the afternoon", "Print the statements for his team"], "answer": 1, "why_th": "ท้ายบทสนทนา Mr. Okafor ขอว่า \"could you ask the technician to call me before he comes up?\" คือให้ช่างโทรหาก่อนขึ้นมา ส่วนการย้ายเดดไลน์ไม่ได้ขอ" }
+    ]
+  },
+  {
+    "part": 3, "set": 2, "n": [35, 36, 37],
+    "lines": [
+      ["brian", "Good afternoon, Harbor Grill. How can I help you?"],
+      ["george", "Hello. I'd like to book a table for twelve this Friday evening. It's a retirement dinner for one of my colleagues."],
+      ["brian", "Let me see. Our main dining room is fully booked on Friday, but our private room upstairs is open from seven o'clock. It seats up to fourteen people."],
+      ["george", "That sounds even better. Is there an extra charge for the room?"],
+      ["brian", "There's no room fee, but groups that size need to choose from our set menu. I can e-mail it to you today."],
+      ["george", "Perfect. Please send it over, and I'll confirm our choices by Wednesday."]
+    ],
+    "graphic": null,
+    "questions": [
+      { "q": "Why is the man calling the restaurant?", "options": ["To ask about a job opening", "To change a delivery order", "To complain about a meal", "To reserve a table for an event"], "answer": 3, "why_th": "ผู้ชายพูดว่า \"I'd like to book a table for twelve\" สำหรับงานเลี้ยงเกษียณ จึงเป็นการจองโต๊ะสำหรับงาน คำว่า book ในที่นี้แปลว่าจอง" },
+      { "q": "What does the restaurant employee say about the private room?", "options": ["It is currently being renovated.", "It can hold up to fourteen people.", "It costs extra on weekend nights.", "It is located on the ground floor."], "answer": 1, "why_th": "พนักงานบอกว่า \"It seats up to fourteen people\" ห้องจุได้ 14 คน ระวังกับดักเรื่องค่าห้อง เพราะเขาบอกว่า \"There's no room fee\" และห้องอยู่ชั้นบน (upstairs) ไม่ใช่ชั้นล่าง" },
+      { "q": "What will the restaurant employee send to the man?", "options": ["A set menu", "A discount coupon", "A floor plan", "A signed contract"], "answer": 0, "why_th": "พนักงานบอกว่ากลุ่มขนาดนี้ต้องเลือกจาก set menu และ \"I can e-mail it to you today\" คำว่า it หมายถึงเมนูชุด" }
+    ]
+  },
+  {
+    "part": 3, "set": 3, "n": [38, 39, 40],
+    "lines": [
+      ["eric", "Mr. Tanaka, I've gone through the applications for the sales coordinator position. Three of the candidates look very strong."],
+      ["will", "Good. Have you set up interviews with them yet?"],
+      ["eric", "Not yet. I was hoping to hold them next Tuesday, but you'll be at the trade show in Denver that day, won't you?"],
+      ["will", "Right, I don't fly back until Wednesday night. Why don't we do them by video call instead? I can join from my hotel."],
+      ["eric", "That works. I'll send the candidates a link and schedule forty minutes for each interview."],
+      ["will", "Sounds good. And please forward me their resumes before then so I can read them on the plane."]
+    ],
+    "graphic": null,
+    "questions": [
+      { "q": "What are the speakers mainly discussing?", "options": ["A monthly sales report", "A booth at a trade show", "Interviews for a job opening", "Expenses from a business trip"], "answer": 2, "why_th": "ทั้งบทพูดถึงผู้สมัครตำแหน่ง sales coordinator และการนัดสัมภาษณ์ คำว่า sales และ trade show ที่ได้ยินเป็นกับดักที่ซ้ำคำในบทสนทนา" },
+      { "q": "Why is Mr. Tanaka unavailable on Tuesday?", "options": ["He is meeting an important client.", "He will be on vacation abroad.", "He has to train some new staff.", "He will be attending a trade show."], "answer": 3, "why_th": "ผู้ชายอีกคนบอกว่า \"you'll be at the trade show in Denver that day\" และ Mr. Tanaka ยืนยันว่า \"Right\" จึงไม่ว่างเพราะไปงานแสดงสินค้า" },
+      { "q": "What does Mr. Tanaka ask the other man to do?", "options": ["Forward some resumes", "Book a hotel room", "Reserve a meeting room", "Phone each candidate"], "answer": 0, "why_th": "ประโยคสุดท้าย Mr. Tanaka ขอว่า \"please forward me their resumes\" ส่วนโรงแรมเป็นแค่สถานที่ที่เขาจะเข้าประชุมวิดีโอ ไม่ได้ขอให้จอง" }
+    ]
+  },
+  {
+    "part": 3, "set": 4, "n": [41, 42, 43],
+    "lines": [
+      ["chris", "Hi, I'm calling from Pinewood Furniture. We ordered two hundred chair frames from your factory, and they were supposed to arrive this morning, but nothing's here yet."],
+      ["george", "I'm very sorry about that. Let me look up the order. Yes, I see the problem. The truck was held at the border because some customs forms were missing."],
+      ["chris", "Our assembly line can't run without those frames. When can we expect them?"],
+      ["george", "The paperwork has been sorted out now, so the truck should reach you by three o'clock today. And to make up for the delay, we'll take ten percent off your next invoice."],
+      ["chris", "OK, I appreciate that."]
+    ],
+    "graphic": null,
+    "questions": [
+      { "q": "Where does the caller most likely work?", "options": ["At a customs office", "At a furniture company", "At a trucking firm", "At a hardware store"], "answer": 1, "why_th": "ผู้โทรแนะนำตัวว่า \"I'm calling from Pinewood Furniture\" และมีสายการประกอบที่ต้องใช้โครงเก้าอี้ จึงทำงานที่บริษัทเฟอร์นิเจอร์ ส่วน customs และ truck เป็นคำที่ได้ยินแต่ไม่ใช่ที่ทำงานของเขา" },
+      { "q": "What caused the delay?", "options": ["A delivery truck broke down.", "An order was entered incorrectly.", "Bad weather closed a highway.", "Some documents were missing."], "answer": 3, "why_th": "ผู้ชายจากโรงงานบอกว่า \"some customs forms were missing\" คือเอกสารศุลกากรหาย ซึ่งตรงกับ documents were missing ส่วนรถบรรทุกไม่ได้เสีย แค่ถูกกักไว้ที่ชายแดน" },
+      { "q": "What does the factory representative offer?", "options": ["Free express shipping on the next order", "A refund for the delayed items", "A discount on a future bill", "A visit from a sales manager"], "answer": 2, "why_th": "เขาบอกว่า \"we'll take ten percent off your next invoice\" คือลด 10% ในบิลครั้งถัดไป invoice ถูกถอดความเป็น bill ไม่ใช่การคืนเงิน (refund)" }
+    ]
+  },
+  {
+    "part": 3, "set": 5, "n": [44, 45, 46],
+    "lines": [
+      ["will", "Brian, Eric, thanks for coming. As you know, we're moving the marketing team to the new building on Elm Street next month."],
+      ["brian", "Right. I've already got a quote from the movers. They can do it on the weekend of the 14th."],
+      ["eric", "That's good timing, but the internet in the new building won't be installed until the 16th."],
+      ["will", "Hmm. Without internet, nobody can work there on Monday the 15th."],
+      ["brian", "Then maybe staff could just work from home that day."],
+      ["will", "That's a good idea. Eric, could you make sure everyone can access the company network remotely?"],
+      ["eric", "Sure. I'll test everyone's laptop connection this week."]
+    ],
+    "graphic": null,
+    "questions": [
+      { "q": "What is the conversation mainly about?", "options": ["Hiring new marketing staff", "Relocating a department", "Planning a weekend event", "Upgrading office laptops"], "answer": 1, "why_th": "ผู้ชายคนแรกบอกว่า \"we're moving the marketing team to the new building\" คือการย้ายแผนกไปตึกใหม่ คำว่า marketing และ laptop เป็นคำที่ได้ยินแต่ไม่ใช่ใจความหลัก" },
+      { "q": "What problem does Eric mention?", "options": ["The movers charge too much.", "Some laptops need repairs.", "Internet service will not be ready.", "The new building is too small."], "answer": 2, "why_th": "Eric บอกว่า \"the internet in the new building won't be installed until the 16th\" ซึ่งช้ากว่าวันย้าย ส่วนเรื่องราคาของบริษัทขนย้ายไม่มีใครบ่น" },
+      { "q": "What will Eric do this week?", "options": ["Test staff members' remote access", "Get a quote from another mover", "Visit the building on Elm Street", "Send the moving schedule to the team"], "answer": 0, "why_th": "Eric ตอบว่า \"I'll test everyone's laptop connection this week\" เพื่อให้ทุกคนเข้าเครือข่ายจากบ้านได้ ส่วนการขอใบเสนอราคาเป็นสิ่งที่ Brian ทำไปแล้ว" }
+    ]
+  },
+  {
+    "part": 3, "set": 6, "n": [47, 48, 49],
+    "lines": [
+      ["george", "Welcome to the Westbridge Hotel. Are you checking in?"],
+      ["chris", "Yes, the reservation is under Daniel Ruiz. I booked a room with a harbor view for three nights."],
+      ["george", "Thank you, Mr. Ruiz. I'm afraid all our harbor-view rooms are taken tonight because of the medical conference. One will be free tomorrow, though, and I can move you then."],
+      ["chris", "Well, I'm here for that conference myself, so I'll barely be in the room."],
+      ["george", "In that case, here's your key for tonight. Breakfast is served on the second floor from six to ten."],
+      ["chris", "Great. Is there a shuttle to the convention center?"],
+      ["george", "Yes, it leaves from the front entrance every twenty minutes."]
+    ],
+    "graphic": null,
+    "questions": [
+      { "q": "Where most likely are the speakers?", "options": ["At a convention center", "At a travel agency", "At a medical clinic", "At a hotel front desk"], "answer": 3, "why_th": "ประโยคแรก \"Welcome to the Westbridge Hotel. Are you checking in?\" บอกว่าอยู่ที่เคาน์เตอร์โรงแรม คำว่า medical และ convention center เป็นกับดักที่ได้ยินในบท" },
+      { "q": "What does Mr. Ruiz imply when he says, 'I'll barely be in the room'?", "options": ["He wants to cancel his booking.", "He does not mind staying in a different room.", "He plans to check out a day early.", "He would prefer a quieter room."], "answer": 1, "why_th": "เมื่อรู้ว่าห้องวิวท่าเรือเต็ม เขาบอกว่าแทบจะไม่ได้อยู่ในห้อง แปลว่าไม่ถือสาที่จะพักห้องอื่นคืนนี้ ไม่ได้หมายความว่าจะยกเลิกหรือออกก่อนกำหนด" },
+      { "q": "What does the hotel employee say about the shuttle?", "options": ["It must be booked a day in advance.", "It costs extra for hotel guests.", "It leaves from the front entrance.", "It runs only in the morning."], "answer": 2, "why_th": "พนักงานตอบว่า \"it leaves from the front entrance every twenty minutes\" ส่วนช่วงเวลา six to ten เป็นเวลาอาหารเช้า ไม่ใช่เวลารถรับส่ง" }
+    ]
+  },
+  {
+    "part": 3, "set": 7, "n": [50, 51, 52],
+    "lines": [
+      ["eric", "Technical support help desk, this is Marcus. How can I help you today?"],
+      ["brian", "Hi, Marcus. I just got back from vacation, and my password doesn't work anymore. I can't log into my e-mail."],
+      ["eric", "Passwords expire every ninety days, so yours probably ran out while you were away. I can reset it, but first I need to confirm your employee ID number."],
+      ["brian", "Sure, it's 4-7-2-0-9."],
+      ["eric", "Thanks. OK, I've sent a temporary password to your phone. You'll be asked to create a new one when you log in."],
+      ["brian", "Got it. Oh, and my monitor has been flickering all week, too."],
+      ["eric", "That's usually a loose cable. I'll stop by your desk after lunch to take a look."]
+    ],
+    "graphic": null,
+    "questions": [
+      { "q": "Why is the caller contacting the help desk?", "options": ["He cannot access his account.", "He has lost his ID badge.", "He needs a new laptop.", "He wants to request time off."], "answer": 0, "why_th": "ผู้โทรบอกว่ารหัสผ่านใช้ไม่ได้และ \"I can't log into my e-mail\" คือเข้าบัญชีไม่ได้ คำว่า vacation และ ID เป็นกับดักที่ได้ยินในบท" },
+      { "q": "What does Marcus ask for?", "options": ["A manager's approval", "A mobile phone number", "A computer serial number", "An employee ID number"], "answer": 3, "why_th": "Marcus บอกว่า \"I need to confirm your employee ID number\" ส่วนโทรศัพท์เป็นช่องทางที่เขาส่งรหัสชั่วคราวไปให้ ไม่ได้ขอเบอร์" },
+      { "q": "What will Marcus do after lunch?", "options": ["Replace a laptop battery", "Set up a new phone", "Check a computer monitor", "Install some new software"], "answer": 2, "why_th": "ผู้โทรแจ้งว่าจอกะพริบ Marcus ตอบว่า \"I'll stop by your desk after lunch to take a look\" คือจะมาตรวจจอ" }
+    ]
+  },
+  {
+    "part": 3, "set": 8, "n": [53, 54, 55],
+    "lines": [
+      ["will", "George, the spring jackets we ordered sold out in just four days. Customers really love the new design."],
+      ["george", "I know. At least ten people have asked me when we'll get more. Should we reorder?"],
+      ["will", "Definitely, but the supplier says the next batch won't be ready until late April."],
+      ["george", "That's a long wait. What if we put up a sign so customers can sign up for a text message when they're back in stock?"],
+      ["will", "Good idea. That way we won't lose those sales. Can you design the sign this afternoon?"],
+      ["george", "Sure. I'll print it out and put it on the stand right by the entrance, where everyone will see it."]
+    ],
+    "graphic": null,
+    "questions": [
+      { "q": "What are the speakers mainly discussing?", "options": ["A store renovation", "A popular product", "A new supplier contract", "A staff work schedule"], "answer": 1, "why_th": "ทั้งบทพูดถึงเสื้อแจ็กเก็ตที่ขายหมดใน 4 วันเพราะลูกค้าชอบมาก จึงเป็นสินค้าขายดี ส่วน supplier ถูกพูดถึงแค่เรื่องรอบผลิตถัดไป ไม่ได้คุยเรื่องสัญญาใหม่" },
+      { "q": "What does George suggest?", "options": ["Lowering the price of a product", "Contacting a different supplier", "Notifying customers by text message", "Offering customers a discount on other jackets"], "answer": 2, "why_th": "George เสนอว่า \"What if we put up a sign so customers can sign up for a text message\" คือแจ้งลูกค้าทางข้อความเมื่อของเข้า ส่วนการเปลี่ยนซัพพลายเออร์ไม่มีใครเสนอ" },
+      { "q": "What will George do this afternoon?", "options": ["Make a sign", "Call the supplier", "Count the inventory", "Update a website"], "answer": 0, "why_th": "เพื่อนร่วมงานขอว่า \"Can you design the sign this afternoon?\" และ George ตอบว่าจะพิมพ์แล้วนำไปติดที่ทางเข้า" }
+    ]
+  },
+  {
+    "part": 3, "set": 9, "n": [56, 57, 58],
+    "lines": [
+      ["chris", "Eric, George, the safety inspectors are coming to the factory on Thursday. Is everything ready?"],
+      ["eric", "Almost. We've repainted the worn floor markings in the loading area, and the new fire extinguishers were put in yesterday."],
+      ["george", "The only thing left is the training records. About fifteen workers still haven't finished the online safety course."],
+      ["chris", "Thursday is only two days away."],
+      ["george", "I know. I'll send them a reminder, and I'll let them do the course during their shift tomorrow."],
+      ["eric", "And I can cover the packing line while they're doing it."],
+      ["chris", "Great. Let's all meet on Wednesday afternoon for a final walk-through of the building."]
+    ],
+    "graphic": null,
+    "questions": [
+      { "q": "What will happen on Thursday?", "options": ["A new machine will be delivered.", "An online course will be launched.", "An inspection will take place.", "The shift schedule will change."], "answer": 2, "why_th": "ประโยคแรกบอกว่า \"the safety inspectors are coming to the factory on Thursday\" คือจะมีการตรวจความปลอดภัย ส่วน online course มีอยู่แล้ว ไม่ได้เพิ่งเปิดตัว" },
+      { "q": "Why does the first man say, 'Thursday is only two days away'?", "options": ["To suggest postponing a visit", "To express concern about a deadline", "To correct an error in the meeting schedule", "To explain why he will be absent"], "answer": 1, "why_th": "เขาพูดหลังจากรู้ว่าพนักงาน 15 คนยังเรียนไม่จบ จึงเป็นการแสดงความกังวลว่าเวลาเหลือน้อย ไม่ได้เสนอให้เลื่อนการตรวจ" },
+      { "q": "What does Eric offer to do?", "options": ["Lead a training session", "Install some equipment", "Send a reminder message", "Cover for some coworkers"], "answer": 3, "why_th": "Eric บอกว่า \"I can cover the packing line while they're doing it\" คือทำงานแทนคนที่ไปเรียนคอร์ส ส่วนการส่ง reminder เป็นสิ่งที่ George จะทำ" }
+    ]
+  },
+  {
+    "part": 3, "set": 10, "n": [59, 60, 61],
+    "lines": [
+      ["brian", "Hello, I'm calling about the office space for rent on Maple Avenue. Is it still available?"],
+      ["will", "Yes, it is. It's about two hundred square meters, on the second floor, with its own kitchen."],
+      ["brian", "That size would suit us. We're a small design firm with eight employees. Is parking included?"],
+      ["will", "The building has a garage, and the rent includes four spaces. Extra spaces are $80 a month each."],
+      ["brian", "That's reasonable. Could I see the space this week?"],
+      ["will", "I'm showing it to someone else on Thursday morning, but I'm free on Friday at ten."],
+      ["brian", "Friday at ten is fine. I'll bring one of my business partners with me."]
+    ],
+    "graphic": null,
+    "questions": [
+      { "q": "What type of business does the caller work for?", "options": ["A design firm", "A parking company", "A catering service", "A real estate agency"], "answer": 0, "why_th": "ผู้โทรบอกว่า \"We're a small design firm with eight employees\" ส่วน real estate agency คือธุรกิจของผู้รับสาย ไม่ใช่ของผู้โทร" },
+      { "q": "What does the agent say about parking?", "options": ["It is free on weekends.", "It is available in a lot across the street.", "It must be reserved online.", "Some spaces are included in the rent."], "answer": 3, "why_th": "นายหน้าบอกว่า \"the rent includes four spaces\" ค่าเช่ารวมที่จอดรถ 4 คันแล้ว และที่จอดอยู่ในอาคาร (garage) ไม่ใช่ฝั่งตรงข้าม" },
+      { "q": "When will the speakers meet?", "options": ["On Thursday morning", "On Friday morning", "On Friday afternoon", "On Thursday afternoon"], "answer": 1, "why_th": "นัดกันวันศุกร์ \"at ten\" คือ 10 โมงเช้า ส่วนวันพฤหัสเช้าเป็นเวลาที่นายหน้าพาคนอื่นดู จึงเป็นกับดัก" }
+    ]
+  },
+  {
+    "part": 3, "set": 11, "n": [62, 63, 64],
+    "lines": [
+      ["george", "Excuse me, I'm trying to get to Riverton for a meeting at eleven. Which train should I take?"],
+      ["chris", "Well, the 9:15 just left, I'm afraid. The next one to Riverton leaves at 10:05."],
+      ["george", "Will that get me there in time? The meeting is at the Carver Building, and I really can't be late for it."],
+      ["chris", "The trip takes about forty minutes, so you should be fine. The Carver Building is a five-minute walk from Riverton Station."],
+      ["george", "Good. Where can I buy a ticket?"],
+      ["chris", "The machines are by the main entrance, but you can also buy one on the train with a card."]
+    ],
+    "graphic": { "title": "Departures: Northfield Station", "kind": "table", "rows": [["Destination", "Departs", "Platform"], ["Riverton", "9:15", "2"], ["Lakeside", "9:40", "4"], ["Riverton", "10:05", "3"], ["Ashford", "10:20", "1"]] },
+    "questions": [
+      { "q": "Why is the man traveling to Riverton?", "options": ["To visit a relative", "To look at a building for sale", "To attend a meeting", "To start a new job"], "answer": 2, "why_th": "ผู้ชายบอกตั้งแต่ต้นว่า \"I'm trying to get to Riverton for a meeting at eleven\" ส่วน Carver Building เป็นสถานที่ประชุม ไม่ได้ไปดูตึกเพื่อซื้อ" },
+      { "q": "Look at the graphic. Which platform will the man's train leave from?", "options": ["Platform 3", "Platform 2", "Platform 4", "Platform 1"], "answer": 0, "why_th": "รถไฟเที่ยว 9:15 ออกไปแล้ว เขาต้องขึ้นเที่ยว 10:05 ไป Riverton ซึ่งตารางบอกว่าออกจากชานชาลา 3 ชานชาลา 2 เป็นของเที่ยว 9:15 ที่พลาดไปแล้ว" },
+      { "q": "What does the station employee say about tickets?", "options": ["They are cheaper if bought online in advance.", "They can be bought on the train.", "They include a free return trip.", "They must be printed before boarding."], "answer": 1, "why_th": "พนักงานบอกว่า \"you can also buy one on the train with a card\" ซื้อบนรถไฟได้ ส่วนเรื่องราคาถูกกว่าทางออนไลน์ไม่ได้พูดถึง" }
+    ]
+  },
+  {
+    "part": 3, "set": 12, "n": [65, 66, 67],
+    "lines": [
+      ["will", "Eric, are you going to the Green Business Conference on Saturday?"],
+      ["eric", "Yes. Our manager wants me to learn about cutting energy costs at our warehouses."],
+      ["will", "Then don't miss the session on solar power. I heard the speaker is excellent."],
+      ["eric", "That's the one I'm most interested in. By the way, it's not in Room 7 anymore. The projector there is broken, so it's been moved to the same room as the packaging design session."],
+      ["will", "Good to know. Could you take some notes for me? We could use a few ideas for our office building, too."],
+      ["eric", "Sure. I'll e-mail them to you on Monday."]
+    ],
+    "graphic": { "title": "Green Business Conference: Saturday Sessions", "kind": "table", "rows": [["Time", "Session", "Room"], ["9:00", "Opening Talk", "Hall A"], ["10:30", "Packaging Design", "Room 12"], ["1:00", "Solar Energy for Offices", "Room 7"], ["3:00", "Reducing Food Waste", "Room 15"]] },
+    "questions": [
+      { "q": "Why is Eric attending the conference?", "options": ["To give a presentation", "To meet a new client", "To find new suppliers for his company's warehouses", "To learn how to reduce energy costs"], "answer": 3, "why_th": "Eric บอกว่า \"Our manager wants me to learn about cutting energy costs\" ซึ่งตรงกับ reduce energy costs ส่วน warehouses เป็นคำที่ได้ยินแต่ไม่ได้ไปหาซัพพลายเออร์" },
+      { "q": "Look at the graphic. In which room will the solar energy session be held?", "options": ["Hall A", "Room 7", "Room 12", "Room 15"], "answer": 2, "why_th": "Eric บอกว่าย้ายไปห้องเดียวกับ session Packaging Design ซึ่งตารางระบุว่าเป็น Room 12 ส่วน Room 7 คือห้องเดิมที่โปรเจกเตอร์เสีย จึงเป็นกับดัก" },
+      { "q": "What does Eric agree to do?", "options": ["Share his notes", "Introduce a speaker", "Repair a projector", "Book a conference room"], "answer": 0, "why_th": "เพื่อนขอให้จดโน้ตให้ และ Eric ตอบว่า \"I'll e-mail them to you on Monday\" คือจะส่งโน้ตให้ ส่วนโปรเจกเตอร์เป็นเหตุผลที่ย้ายห้อง ไม่ได้รับปากจะซ่อม" }
+    ]
+  },
+  {
+    "part": 3, "set": 13, "n": [68, 69, 70],
+    "lines": [
+      ["brian", "Brightline Printing. How can I help you?"],
+      ["george", "Hi, I need business cards for three sales representatives who just joined our team. I was going to order two hundred fifty for each of them, but I'm not sure that's enough."],
+      ["brian", "Do they go to a lot of trade fairs?"],
+      ["george", "Yes, quite a few. Actually, let's make it five hundred each."],
+      ["brian", "All right. I'll need their names and job titles. Can you e-mail them to me?"],
+      ["george", "I'll send them this afternoon. How soon could the cards be ready?"],
+      ["brian", "Normally in three business days, but if you approve the design proof by tomorrow, we can deliver them on Thursday."]
+    ],
+    "graphic": { "title": "Brightline Printing: Business Card Prices", "kind": "table", "rows": [["Quantity", "Price"], ["250 cards", "$30"], ["500 cards", "$45"], ["1,000 cards", "$70"], ["2,000 cards", "$120"]] },
+    "questions": [
+      { "q": "Why does the man need business cards?", "options": ["His company has recently changed its logo design.", "Some employees have recently joined.", "He is opening a new branch office.", "His old cards contain an error."], "answer": 1, "why_th": "ผู้ชายบอกว่าต้องการนามบัตรให้ \"three sales representatives who just joined our team\" คือพนักงานใหม่เพิ่งเข้ามา ไม่ได้เปลี่ยนโลโก้หรือเปิดสาขา" },
+      { "q": "Look at the graphic. How much will the man pay for each employee's cards?", "options": ["$30", "$70", "$120", "$45"], "answer": 3, "why_th": "ตอนแรกจะสั่ง 250 ใบ ($30) แต่เปลี่ยนใจเป็น \"five hundred each\" ตารางบอกว่า 500 ใบราคา $45 กับดักคือ $30 ที่เป็นจำนวนเดิม" },
+      { "q": "What must the man do to receive the cards on Thursday?", "options": ["Pay an express delivery fee", "Pick them up at the shop", "Approve a design proof", "Send a company logo"], "answer": 2, "why_th": "พนักงานบอกว่า \"if you approve the design proof by tomorrow, we can deliver them on Thursday\" ไม่มีการพูดถึงค่าส่งด่วน" }
+    ]
+  }
+]

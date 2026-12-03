@@ -129,6 +129,7 @@ const WEEKDAYS = ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'];
 const TOOLS = [
   { to: '/clips', icon: '🎬', label: 'คลิปฝึก YouTube' },
   { to: '/friends', icon: '🤝', label: 'เพื่อนและอันดับ' },
+  { to: '/toeic', icon: '📝', label: 'สอบจำลอง TOEIC' },
   { to: '/run', icon: '⏱️', label: 'ฝึกเร็ว 2 นาที' },
   { to: '/speak', icon: '🎤', label: 'ฝึกพูด' },
   { to: '/portfolio', icon: '📄', label: 'แฟ้มผลงาน' },
@@ -198,6 +199,7 @@ export function PathPage() {
 }
 
 const MORE: { to: string; icon: string; label: string; note: string }[] = [
+  { to: '/toeic', icon: '📝', label: 'ข้อสอบจำลอง TOEIC', note: 'เต็มชุด 200 ข้อ จับเวลาเหมือนสอบจริง' },
   { to: '/friends', icon: '🤝', label: 'เพื่อน', note: 'แอดเพื่อนด้วยรหัส ดูอันดับสัปดาห์นี้' },
   { to: '/pet', icon: '🐾', label: 'สัตว์เลี้ยงของฉัน', note: 'ป้อนอาหารจากบทเรียน เลเวลและรางวัล' },
   { to: '/account', icon: '👤', label: 'บัญชีและข้อมูลส่วนตัว', note: 'เข้าสู่ระบบ ส่งออกไฟล์สำรอง' },

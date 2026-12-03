@@ -14,6 +14,8 @@ const NotionDonePage = lazy(() => import('./Account').then((m) => ({ default: m.
 const AdminPage = lazy(() => import('./Account').then((m) => ({ default: m.AdminPage })));
 const PrivacyPage = lazy(() => import('./Account').then((m) => ({ default: m.PrivacyPage })));
 import { MeBadge } from './MeBadge';
+const ToeicHome = lazy(() => import('./ToeicMock').then((m) => ({ default: m.ToeicHome })));
+const ToeicExam = lazy(() => import('./ToeicMock').then((m) => ({ default: m.ToeicExam })));
 const FriendsPage = lazy(() => import('./Friends').then((m) => ({ default: m.FriendsPage })));
 const PetPage = lazy(() => import('./Pet').then((m) => ({ default: m.PetPage })));
 const PlacementPage = lazy(() => import('./Placement').then((m) => ({ default: m.PlacementPage })));
@@ -76,7 +78,7 @@ function XpChip({ xp }: { xp: number }) {
 
 const TABS: { path: string; icon: string; label: string; match: string[] }[] = [
   { path: '', icon: '☀️', label: 'วันนี้', match: ['', 'ep', 'mock', 'clip'] },
-  { path: 'path', icon: '📚', label: 'บทเรียน', match: ['path', 'b2', 'clips'] },
+  { path: 'path', icon: '📚', label: 'บทเรียน', match: ['path', 'b2', 'clips', 'toeic'] },
   { path: 'more', icon: '☰', label: 'เพิ่มเติม', match: [] },
 ];
 
@@ -109,6 +111,7 @@ export default function App() {
     case 'placement': page = <PlacementPage />; break;
     case 'pet': page = <PetPage />; break;
     case 'friends': page = <FriendsPage />; break;
+    case 'toeic': page = b ? <ToeicExam key={`${b}/${c}`} id={b} mode={(c?.split('?')[0] ?? 'full') as never} /> : <ToeicHome />; break;
     case 'mock': page = <MockPage key={b} id={b} />; break;
     case 'plan': page = <PlanPage />; break;
     case 'advisor': page = <AdvisorPage />; break;

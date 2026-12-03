@@ -1,0 +1,102 @@
+[
+  {
+    "part": 4, "set": 1, "talk": "voicemail", "n": [71, 72, 73],
+    "lines": [["brian", "Hello, Mr. Pratt. This is Daniel Ferro from Lakeside Office Interiors, calling about the furniture order for your new branch on Harmon Street. The good news is that all 20 desks are ready and can be delivered next Tuesday. Unfortunately, the ergonomic chairs you selected are back-ordered until the end of the month, because the manufacturer had an equipment problem at its plant. Since I know your staff are moving in on the 14th, we can lend you standard chairs at no charge until the new ones arrive. If that works for you, please call me back by Thursday so I can reserve our delivery truck. One more thing: our installer will need to use the building's freight elevator, so could you arrange that with your property manager? You can reach me directly at 555-0182. Thanks."]],
+    "graphic": null,
+    "questions": [
+      { "q": "Who most likely is the speaker?", "options": ["A building manager", "A furniture supplier", "A delivery driver", "A factory supervisor"], "answer": 1, "why_th": "ผู้พูดโทรมาจาก Lakeside Office Interiors เรื่องออร์เดอร์โต๊ะและเก้าอี้ จึงเป็นผู้จำหน่ายเฟอร์นิเจอร์ ส่วน property manager และ manufacturer เป็นแค่คนที่ถูกกล่าวถึง" },
+      { "q": "What problem does the speaker mention?", "options": ["A delivery address is incorrect.", "A price has gone up.", "Some of the desks were damaged in transit.", "Some chairs are not available yet."], "answer": 3, "why_th": "เขาบอกว่าเก้าอี้ ergonomic ถูก back-ordered ถึงสิ้นเดือน แปลว่ายังไม่มีของ ส่วนโต๊ะ (desks) พร้อมส่งแล้ว จึงเป็นตัวลวง" },
+      { "q": "What does the speaker ask Mr. Pratt to arrange?", "options": ["Elevator access for an installer", "A parking space for a truck", "A meeting with the manufacturer", "A refund for the late items"], "answer": 0, "why_th": "ท้ายข้อความเขาขอให้คุยกับ property manager เรื่องให้ช่างใช้ freight elevator ส่วนรถส่งของ (truck) เป็นสิ่งที่ผู้พูดจองเอง" }
+    ]
+  },
+  {
+    "part": 4, "set": 2, "talk": "announcement", "n": [74, 75, 76],
+    "lines": [["george", "Good morning, passengers. This is an announcement for those travelling on the 9:40 service to Brackenford. Due to signal repairs between this station and Milton Junction, this morning's train will now depart from platform 6 instead of platform 2, and we expect a delay of approximately 15 minutes. Passengers who need to make a connection at Brackenford are advised to speak to a member of staff at the information desk, where we can arrange a later ticket at no extra cost. We would also like to remind you that the café on the main concourse is closed today for renovation work. However, hot drinks and sandwiches are available from the kiosk next to platform 4. We apologise for any inconvenience, and thank you for your patience."]],
+    "graphic": null,
+    "questions": [
+      { "q": "What is causing the delay?", "options": ["The train is overcrowded.", "Some staff members are absent today.", "Signals are being repaired.", "Bad weather is expected."], "answer": 2, "why_th": "ประกาศบอกว่า Due to signal repairs จึงล่าช้าและเปลี่ยนชานชาลา ตัวเลือกอื่นไม่ได้ถูกพูดถึงเลย" },
+      { "q": "What should passengers with connections do?", "options": ["Go to an information desk", "Board an earlier train", "Call a customer hotline", "Buy a new ticket online"], "answer": 0, "why_th": "ผู้ที่ต้องต่อรถให้ไปคุยกับเจ้าหน้าที่ที่ information desk ซึ่งจะออกตั๋วเที่ยวหลังให้ฟรี ไม่ต้องซื้อตั๋วใหม่เอง" },
+      { "q": "According to the speaker, where can passengers get refreshments?", "options": ["At the main concourse café", "On board the train", "At a nearby hotel", "At a kiosk by platform 4"], "answer": 3, "why_th": "คาเฟ่ที่ main concourse ปิดปรับปรุง (ตัวลวง) แต่มีเครื่องดื่มและแซนด์วิชที่ kiosk ข้างชานชาลา 4" }
+    ]
+  },
+  {
+    "part": 4, "set": 3, "talk": "advertisement", "n": [77, 78, 79],
+    "lines": [["chris", "Is your company getting ready for a trade show or a product launch? Let Brightmark Print Studio handle the details. We produce banners, brochures, and business cards, and most orders are ready within 48 hours. What makes us different is our design team. Before anything goes to print, one of our designers checks your files for spelling mistakes, color problems, and low-quality images, at no extra charge. And believe me, a typo on a five-meter banner is not something you want to discover at the show. This month, new customers who spend $200 or more on their first order will also receive free delivery anywhere in the city. Visit our website to upload your files, or stop by our shop on Delmar Avenue to see samples of our work."]],
+    "graphic": null,
+    "questions": [
+      { "q": "What kind of business is being advertised?", "options": ["An event planning firm", "A printing company", "A design school", "A delivery service"], "answer": 1, "why_th": "Brightmark Print Studio ผลิตป้าย โบรชัวร์ และนามบัตร จึงเป็นโรงพิมพ์ คำว่า trade show, design, delivery เป็นคำที่ได้ยินแต่ไม่ใช่ประเภทธุรกิจ" },
+      { "q": "What does the man imply when he says, \"a typo on a five-meter banner is not something you want to discover at the show\"?", "options": ["Large banners are costly to ship.", "Trade shows are difficult events to organize well.", "Checking files before printing is worthwhile.", "Customers should order smaller banners."], "answer": 2, "why_th": "เขาพูดต่อจากเรื่องที่ทีมออกแบบตรวจไฟล์ให้ฟรี เพื่อสื่อว่าการตรวจก่อนพิมพ์คุ้มค่า เพราะถ้าเจอคำผิดตอนอยู่ในงานจะแก้ไม่ทัน" },
+      { "q": "How can new customers receive free delivery?", "options": ["By spending at least $200", "By ordering 48 hours ahead", "By uploading files online", "By visiting the shop in person"], "answer": 0, "why_th": "ลูกค้าใหม่ที่ใช้จ่าย $200 ขึ้นไปในออร์เดอร์แรกจะได้ส่งฟรี ส่วน 48 hours คือเวลาผลิต และการอัปโหลดไฟล์หรือไปที่ร้านเป็นแค่ช่องทางสั่ง" }
+    ]
+  },
+  {
+    "part": 4, "set": 4, "talk": "news report", "n": [80, 81, 82],
+    "lines": [["eric", "In business news, Halverson Foods announced yesterday that it will open a new distribution center in Port Ellis next spring. The facility is expected to create about 300 jobs, from warehouse staff to truck drivers and office workers. A company spokesperson said Port Ellis was chosen mainly because of its location near both the coastal highway and the city's shipping port, which will allow Halverson to deliver products across the region more quickly. Construction is set to begin in March. Some residents have raised concerns about heavy truck traffic on Route 9, which runs past two schools. In response, Halverson has agreed to pay for a new access road that will keep its trucks away from residential streets. The company will hold a job fair at the Port Ellis Community Center on the 22nd."]],
+    "graphic": null,
+    "questions": [
+      { "q": "What is the news report mainly about?", "options": ["The election of a new mayor", "The expansion of a highway", "The merger of two companies", "The opening of a new facility"], "answer": 3, "why_th": "ใจความหลักคือ Halverson Foods จะเปิด distribution center แห่งใหม่ ส่วน highway เป็นแค่เหตุผลที่เลือกทำเล ไม่ใช่เรื่องหลัก" },
+      { "q": "Why did the company choose Port Ellis?", "options": ["The land there was inexpensive.", "It is close to major transport links.", "The city offered the company a tax reduction.", "Many skilled workers live there."], "answer": 1, "why_th": "โฆษกบอกว่าเลือกเพราะอยู่ใกล้ทั้งทางหลวงชายฝั่งและท่าเรือ คือใกล้เส้นทางขนส่งสำคัญ ตัวเลือกอื่นไม่ได้กล่าวถึง" },
+      { "q": "What has the company agreed to do?", "options": ["Limit its delivery hours", "Hire only local drivers", "Pay for a new road", "Relocate a warehouse"], "answer": 2, "why_th": "เพื่อตอบข้อกังวลเรื่องรถบรรทุกบน Route 9 บริษัทตกลงจ่ายค่าสร้าง access road ใหม่ ส่วน drivers ถูกพูดถึงในเรื่องตำแหน่งงานเท่านั้น" }
+    ]
+  },
+  {
+    "part": 4, "set": 5, "talk": "tour", "n": [83, 84, 85],
+    "lines": [["will", "Welcome to Orland Ceramics, everyone. My name is Gregory, and I'll be showing you around our factory this morning. We've been making plates, bowls, and vases here by hand for over 60 years. Before we step onto the production floor, please take a pair of safety glasses from the basket by the door, and keep them on for the entire tour. Our first stop will be the kiln room, where pieces are fired at temperatures above 1,200 degrees. After that, we'll visit the glazing room. You're welcome to take pictures anywhere else in the building, but photography isn't permitted in there, since our glaze recipes are a company secret. The tour finishes at our gift shop, where everyone on today's tour will receive 10% off any purchase."]],
+    "graphic": null,
+    "questions": [
+      { "q": "Where is the tour taking place?", "options": ["At a pottery factory", "At an art museum", "At a glass studio", "At a cooking school"], "answer": 0, "why_th": "Orland Ceramics ทำจาน ชาม แจกันด้วยมือ และมี kiln (เตาเผา) จึงเป็นโรงงานเครื่องปั้นดินเผา คำว่า glaze อาจทำให้นึกถึง glass ซึ่งเป็นตัวลวง" },
+      { "q": "What are the listeners asked to do first?", "options": ["Sign a visitor log", "Switch off their phones", "Put on safety glasses", "Leave their bags by the door"], "answer": 2, "why_th": "ก่อนเข้าพื้นที่ผลิตให้หยิบแว่นนิรภัยจากตะกร้าข้างประตูมาใส่ คำว่า by the door ในตัวเลือกสุดท้ายเป็นการทวนคำเพื่อหลอก" },
+      { "q": "Why is photography not allowed in the glazing room?", "options": ["The lighting is too dim.", "Some recipes are kept secret.", "The workers prefer privacy.", "Cameras could damage equipment."], "answer": 1, "why_th": "เขาบอกว่าห้ามถ่ายรูปเพราะสูตรเคลือบ (glaze recipes) เป็นความลับของบริษัท ตัวเลือกอื่นไม่มีในบทพูด" }
+    ]
+  },
+  {
+    "part": 4, "set": 6, "talk": "meeting excerpt", "n": [86, 87, 88],
+    "lines": [["brian", "Before we wrap up, I want to share the results of last quarter's guest survey. Overall satisfaction went up, which is great news, but a lot of guests said check-in was too slow on weekends, especially on Friday evenings. So, starting next month, we're installing two self-service kiosks in the lobby, where guests can check in and print their own room keys. Now, I know some of you remember the kiosk we tried a few years ago, the one that kept freezing. Well, this model has been running at our sister hotel in Dunmore for six months. Of course, it'll take some getting used to, so Paulo from our tech support team will lead a training session this Friday at 8:30. Everyone on the front desk team needs to attend."]],
+    "graphic": null,
+    "questions": [
+      { "q": "Where do the listeners most likely work?", "options": ["At a bank", "At an airport", "At a software firm", "At a hotel"], "answer": 3, "why_th": "มีคำว่า guest, check-in, room keys, sister hotel และ front desk จึงทำงานที่โรงแรม ส่วน kiosk กับ tech support อาจทำให้นึกถึงสนามบินหรือบริษัทซอฟต์แวร์" },
+      { "q": "What problem did guests report?", "options": ["Check-in took too long.", "Rooms were noisy at night.", "Bills contained errors.", "Parking was limited."], "answer": 0, "why_th": "แขกบ่นว่า check-in ช้าในวันหยุดสุดสัปดาห์ จึงเป็นที่มาของการติดตั้ง kiosk" },
+      { "q": "Why does the man say, \"this model has been running at our sister hotel in Dunmore for six months\"?", "options": ["To announce a staff transfer", "To request additional funding", "To reassure staff it is reliable", "To explain why the installation was delayed"], "answer": 2, "why_th": "เขาพูดต่อจากเรื่อง kiosk เก่าที่ค้างบ่อย เพื่อให้พนักงานมั่นใจว่ารุ่นใหม่ผ่านการใช้งานจริงมาแล้วและไว้ใจได้ ไม่ได้พูดถึงการย้ายงานหรืองบประมาณ" }
+    ]
+  },
+  {
+    "part": 4, "set": 7, "talk": "introduction", "n": [89, 90, 91],
+    "lines": [["chris", "Good afternoon, everyone, and welcome to the second day of the Regional Logistics Forum. It's my pleasure to introduce our keynote speaker, Samuel Okoro. Dr. Okoro spent 12 years managing supply chains for a major electronics maker before founding Corvel Analytics, a company that helps small shipping firms cut fuel costs with route-planning software. Today he'll be talking about how data can reduce the number of trucks that travel empty. After his talk, we'll have a 20-minute question period. You'll notice there are microphones in each aisle. Please use them when asking a question, because this session is being streamed live, and our online audience won't be able to hear you otherwise. Finally, Dr. Okoro's new book is on sale at the registration table, and he's kindly agreed to sign copies during the afternoon break."]],
+    "graphic": null,
+    "questions": [
+      { "q": "Who is Samuel Okoro?", "options": ["A forum organizer", "A company founder", "A truck driver", "An electronics engineer"], "answer": 1, "why_th": "Dr. Okoro ก่อตั้ง Corvel Analytics จึงเป็นผู้ก่อตั้งบริษัท เขาเคยทำงานบริหาร supply chain ให้บริษัทอิเล็กทรอนิกส์ ไม่ได้เป็นวิศวกร (ตัวลวง)" },
+      { "q": "Why are listeners asked to use the microphones?", "options": ["The room is very large.", "The talk will become a book.", "Questions must be kept short.", "People watching online must hear."], "answer": 3, "why_th": "ต้องใช้ไมค์เพราะเซสชันถ่ายทอดสด และผู้ชมออนไลน์จะไม่ได้ยินคำถาม เรื่องหนังสือเป็นข้อมูลอีกส่วนหนึ่ง" },
+      { "q": "What will Dr. Okoro do during the break?", "options": ["Sign copies of his book", "Lead a short workshop", "Meet with news reporters", "Demonstrate his software"], "answer": 0, "why_th": "เขาตกลงจะเซ็นหนังสือในช่วง afternoon break ส่วน software เป็นสิ่งที่บริษัทของเขาทำ ไม่ใช่กิจกรรมช่วงพัก" }
+    ]
+  },
+  {
+    "part": 4, "set": 8, "talk": "broadcast", "n": [92, 93, 94],
+    "lines": [["eric", "You're listening to Riverside Community Radio, and it's time for our local update. If you were planning to visit the Riverside Farmers' Market this week, there's been a change. The market is usually held every Tuesday in Elm Park, but with heavy rain expected that day, the organizers have decided to postpone it. They've told us the market will take place on the first day after Tuesday with no rain or storms in the forecast, so take a look at this week's forecast before you head out. More than 40 local farms and bakeries are expected to take part, and there'll be live music in the afternoon. Vendors who have questions about their booth assignments are encouraged to check the city's website, where updated information will be posted daily. Now, here's Marcus with sports."]],
+    "graphic": { "title": "This Week's Forecast", "kind": "table", "rows": [["Day", "Forecast"], ["Tuesday", "Heavy rain"], ["Wednesday", "Thunderstorms"], ["Thursday", "Cloudy"], ["Friday", "Sunny"]] },
+    "questions": [
+      { "q": "What event is being discussed?", "options": ["A jazz concert", "A sports match", "A farmers' market", "A charity run"], "answer": 2, "why_th": "ข่าวพูดถึง Riverside Farmers' Market ที่ต้องเลื่อนวัน ส่วน live music และ sports เป็นแค่คำที่ได้ยินในบทพูด" },
+      { "q": "Look at the graphic. On which day will the event most likely take place?", "options": ["Wednesday", "Thursday", "Friday", "Tuesday"], "answer": 1, "why_th": "งานจะจัดวันแรกหลังวันอังคารที่ไม่มีฝนหรือพายุ ตารางบอกว่าวันพุธมีพายุฝนฟ้าคะนอง วันพฤหัสฯ แค่ครึ้ม จึงเป็นวันพฤหัสฯ ส่วนวันศุกร์แดดดีแต่ไม่ใช่วันแรก" },
+      { "q": "What are vendors encouraged to do?", "options": ["Bring their own tents", "Arrive an hour early", "Pay their booth fees online in advance", "Check a website for updates"], "answer": 3, "why_th": "ผู้ขายที่มีคำถามเรื่องบูธให้ดูเว็บไซต์ของเมืองซึ่งอัปเดตทุกวัน ไม่ได้พูดถึงการจ่ายค่าบูธ" }
+    ]
+  },
+  {
+    "part": 4, "set": 9, "talk": "announcement", "n": [95, 96, 97],
+    "lines": [["will", "Attention, all Westbrook Tower employees. As you know, renovation work on the 6th floor begins this Monday and will last about three weeks. During that time, the teams that normally work on the 6th floor will be moved to other parts of the building. The accounting department will be sharing space with the legal department, and the sales team will be working from the large conference room on the 2nd floor. Movers will be packing up files and computers on Friday afternoon, so before you leave at noon on Friday, please label each of your boxes with your name and desk number. Also, please note that elevator B will be closed while the work is going on, so use elevator A or the stairs instead. Thank you for your cooperation."]],
+    "graphic": { "title": "Westbrook Tower Floor Directory", "kind": "table", "rows": [["Floor", "Department"], ["2", "Human Resources"], ["3", "Marketing"], ["4", "Legal"], ["5", "Customer Service"]] },
+    "questions": [
+      { "q": "What will begin on Monday?", "options": ["A renovation project", "A hiring campaign", "A safety inspection of the building", "A software upgrade"], "answer": 0, "why_th": "ประกาศบอกว่างาน renovation ชั้น 6 จะเริ่มวันจันทร์และใช้เวลาประมาณสามสัปดาห์" },
+      { "q": "Look at the graphic. Which floor will the accounting department use?", "options": ["Floor 2", "Floor 3", "Floor 5", "Floor 4"], "answer": 3, "why_th": "แผนกบัญชีจะใช้พื้นที่ร่วมกับแผนกกฎหมาย (Legal) ซึ่งตารางบอกว่าอยู่ชั้น 4 ส่วนชั้น 2 คือที่ที่ทีมขายย้ายไป (ตัวลวง)" },
+      { "q": "What are employees asked to do before noon on Friday?", "options": ["Return their office keys", "Label their boxes", "Back up their computers", "Reserve a meeting room"], "answer": 1, "why_th": "ก่อนออกจากออฟฟิศตอนเที่ยงวันศุกร์ ให้ติดชื่อและหมายเลขโต๊ะบนกล่องทุกใบ ส่วนการแพ็กคอมพิวเตอร์เป็นหน้าที่ของคนขนย้าย" }
+    ]
+  },
+  {
+    "part": 4, "set": 10, "talk": "voicemail", "n": [98, 99, 100],
+    "lines": [["george", "Hello, Mr. Lindqvist. This is Oliver from Corbin Catering, returning your call about lunch for your company's training day on the 9th. You asked about our hot buffet for 40 people. Unfortunately, our hot food team is already fully booked that day for a large wedding, so we won't be able to provide it. What I'd suggest instead is our deluxe sandwich package. It's very popular for business events, and it includes a green salad, fresh fruit, and a selection of desserts. Since this isn't what you originally wanted, we'd also be happy to provide coffee and tea for your whole group at no additional cost. If you'd like to go ahead, please give me a call back before Wednesday so I can confirm the order with our kitchen. My number is 555-0147. Thanks."]],
+    "graphic": { "title": "Corbin Catering Lunch Packages", "kind": "table", "rows": [["Package", "Price per person"], ["Basic sandwich", "$12"], ["Deluxe sandwich", "$16"], ["Hot buffet", "$22"], ["Premium buffet", "$28"]] },
+    "questions": [
+      { "q": "Why is the speaker calling?", "options": ["To confirm a delivery time", "To request a deposit", "To suggest a different option", "To apologize for a late order"], "answer": 2, "why_th": "บุฟเฟต์ร้อนที่ลูกค้าขอทำไม่ได้เพราะทีมไม่ว่าง เขาจึงโทรมาเสนอชุดแซนด์วิช deluxe แทน ไม่ได้โทรมาขอโทษเรื่องส่งของช้า" },
+      { "q": "Look at the graphic. How much per person will the lunch most likely cost?", "options": ["$16", "$12", "$22", "$28"], "answer": 0, "why_th": "เขาแนะนำ deluxe sandwich package ซึ่งตารางระบุราคา $16 ต่อคน ส่วน $22 คือราคา hot buffet ที่ลูกค้าขอตอนแรก (ตัวลวง)" },
+      { "q": "What does the speaker offer to do?", "options": ["Reduce the number of guests", "Send over a sample menu", "Deliver the meal a day early", "Provide drinks free of charge"], "answer": 3, "why_th": "เขาเสนอให้กาแฟและชาฟรีทั้งกลุ่ม (at no additional cost) เพื่อชดเชยที่ไม่ได้ตามที่ขอ" }
+    ]
+  }
+]

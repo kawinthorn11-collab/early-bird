@@ -59,6 +59,14 @@ for (const e of await readDir('episodes')) {
     if (s.k === 'dialogue') s.turns.forEach(([who, en]) => add(0, s.cast[who].v, en, true, MODEL_B2, e.week));
   }
 }
+// TOEIC mock tests: every line of the same listening timeline the app plays (src/toeicTest.ts), loaded through Vite
+if (onlyEps?.includes('TOEIC')) {
+  const { createServer } = await import('vite');
+  const v = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
+  const m = await v.ssrLoadModule('/src/toeicTest.ts');
+  m.toeicLines().forEach(([voice, text]) => add(0, voice, text, false, MODEL_B2, 0));
+  await v.close();
+}
 // placement test listening items
 if (!onlyEps || onlyEps.includes('PLACEMENT')) for (const it of JSON.parse(await readFile(path.join(b2dir, 'placement/listening.json'), 'utf8').catch(() => '[]'))) it.audio.forEach(([v, x]) => add(0, v, x, false, MODEL_B2, 0));
 if (!onlyEps || onlyEps.includes('MOCKS')) for (const m of await readDir('mocks')) for (const s of m.sections) (s.audio ?? []).forEach(([v, x]) => add(0, v, x, false, MODEL_B2, m.week));

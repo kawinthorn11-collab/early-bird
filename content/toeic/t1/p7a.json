@@ -1,0 +1,335 @@
+[
+  {
+    "part": 7,
+    "set": 1,
+    "texts": [
+      {
+        "kind": "text message chain",
+        "title": "Text messages",
+        "body": "[9:12 AM] Marco Lindqvist: Hi Paulo, I'm at the Harlow Street site, but the van with the floor tiles isn't here yet. Did the supplier call you?\n[9:14 AM] Paulo Brandt: They did. The van got stuck behind an accident on Route 9. They expect to arrive around 11:00.\n[9:15 AM] Marco Lindqvist: That's two hours of my crew standing around.\n[9:17 AM] Paulo Brandt: Could they start priming the walls in the back office in the meantime? The paint was dropped off yesterday.\n[9:18 AM] Marco Lindqvist: Good idea. I'll get them set up."
+      }
+    ],
+    "questions": [
+      {
+        "n": 147,
+        "q": "Why did Mr. Lindqvist contact Mr. Brandt?",
+        "options": ["To report that some tiles were damaged", "To ask about a delivery that is late", "To request additional workers for a job", "To change the location of a meeting"],
+        "answer": 1,
+        "why_th": "คุณ Lindqvist บอกว่ารถที่ขนกระเบื้องยังไม่มาถึงและถามว่าซัพพลายเออร์โทรมาหรือไม่ จึงเป็นการถามเรื่องของที่ส่งล่าช้า ส่วน tiles ในข้อ A เป็นกับดักคำซ้ำ เพราะไม่มีใครพูดว่าของเสียหาย"
+      },
+      {
+        "n": 148,
+        "q": "At 9:15 AM, what does Mr. Lindqvist most likely mean when he writes, “That's two hours of my crew standing around”?",
+        "options": ["His team finished the job ahead of schedule.", "He plans to send part of his crew home.", "He expects the supplier to cover the extra cost.", "He is worried his workers will be idle."],
+        "answer": 3,
+        "why_th": "standing around แปลว่ายืนอยู่เฉย ๆ ไม่มีงานทำ เขาจึงกังวลว่าคนงานจะว่างงานสองชั่วโมง คุณ Brandt จึงเสนอให้ไปทาสีรองพื้นก่อน ส่วนข้อ B และ C เป็นการเดาเกินกว่าที่ข้อความบอก"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 2,
+    "texts": [
+      {
+        "kind": "online chat discussion",
+        "title": "Online chat",
+        "body": "[2:03 PM] Hana Novak: Quick question for everyone. The client from Brightwell Foods moved our presentation from Thursday to Wednesday at 10:00. Can we still be ready?\n[2:05 PM] Dev Ramaswamy: The sales figures are done. I just need to put them into the slides.\n[2:06 PM] Oliver Grant: The product samples are the problem. The print shop said Thursday morning at the earliest.\n[2:08 PM] Hana Novak: Then let's show digital images of the samples instead and bring the real ones to the follow-up meeting.\n[2:09 PM] Oliver Grant: That works for me. I'll let the print shop know there's no rush.\n[2:10 PM] Dev Ramaswamy: Great. I'll send the finished slides to you both by Tuesday at noon."
+      }
+    ],
+    "questions": [
+      {
+        "n": 149,
+        "q": "What is the online chat mainly about?",
+        "options": ["Getting ready for a presentation that was moved", "Choosing a different shop to print samples", "Reviewing the results of last quarter's sales", "Planning a visit to a client's food factory"],
+        "answer": 0,
+        "why_th": "คุณ Novak เปิดประเด็นว่าลูกค้าเลื่อนการนำเสนอมาเป็นวันพุธ แล้วทุกคนคุยกันว่าจะเตรียมให้ทันอย่างไร ข้อ B ผิดเพราะไม่ได้เปลี่ยนร้านพิมพ์ และ sales figures ในข้อ C เป็นแค่รายละเอียดย่อย"
+      },
+      {
+        "n": 150,
+        "q": "At 2:09 PM, what does Mr. Grant mean when he writes, “I'll let the print shop know there's no rush”?",
+        "options": ["He will cancel the sample order completely today.", "He is unhappy with the print shop's service.", "The samples are no longer needed by Wednesday.", "The print shop has already finished the job."],
+        "answer": 2,
+        "why_th": "ทีมตกลงใช้รูปดิจิทัลแทนตัวอย่างจริงในวันพุธ ตัวอย่างจริงจึงไม่ต้องเสร็จทันวันพุธอีกแล้ว ร้านพิมพ์จึงไม่ต้องรีบ ข้อ A ผิดเพราะยังจะนำตัวอย่างจริงไปใช้ในการประชุมครั้งถัดไป ไม่ได้ยกเลิก"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 3,
+    "texts": [
+      {
+        "kind": "advertisement",
+        "title": "Greenleaf Office Plant Care",
+        "body": "Bring life to your workplace without the extra work!\n\nGreenleaf Office Plant Care supplies, installs, and maintains indoor plants for offices of every size in the Riverton area. Our trained technicians visit every two weeks to water and trim your plants, and we replace any plant that is not thriving at no extra charge. Choose from more than 60 varieties suited to low-light rooms.\n\nNew business customers who sign a one-year agreement before March 31 receive their first month of service free. Call 555-0148 or stop by our showroom at 22 Clement Avenue to book a free consultation."
+      }
+    ],
+    "questions": [
+      {
+        "n": 151,
+        "q": "What service is NOT mentioned in the advertisement?",
+        "options": ["Watering plants", "Replacing unhealthy plants", "Designing outdoor gardens", "Trimming plants"],
+        "answer": 2,
+        "why_th": "โฆษณาพูดถึงการรดน้ำ (water) การตัดแต่ง (trim) และการเปลี่ยนต้นที่ไม่แข็งแรง แต่ให้บริการเฉพาะต้นไม้ในอาคาร (indoor plants) ไม่ได้พูดถึงการออกแบบสวนกลางแจ้งเลย"
+      },
+      {
+        "n": 152,
+        "q": "How can a business receive a discount?",
+        "options": ["By signing a one-year agreement before March 31", "By purchasing more than sixty plants at one time", "By booking a consultation at the Clement Avenue showroom", "By recommending the service to another local company"],
+        "answer": 0,
+        "why_th": "ลูกค้าธุรกิจใหม่ที่เซ็นสัญญาหนึ่งปีก่อน 31 มีนาคมจะได้ใช้บริการเดือนแรกฟรี ข้อ B นำตัวเลข 60 ที่เป็นจำนวนพันธุ์ไม้มาหลอก ส่วนข้อ C ที่ฟรีคือการปรึกษา ไม่ใช่ส่วนลด"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 4,
+    "texts": [
+      {
+        "kind": "notice",
+        "title": "Notice to All Tenants, Parkview Tower",
+        "body": "Please be advised that the north elevators will be out of service from Monday, June 9, through Friday, June 13, while new control systems are installed. The south elevators will remain in operation during this period, but tenants should expect longer waiting times, especially between 8:00 and 9:30 A.M.\n\nDeliveries of large items must be scheduled through the building office at least 48 hours in advance so that the freight elevator can be reserved. We also ask that tenants on floors two through four use the stairs whenever possible.\n\nWe apologize for any inconvenience and thank you for your patience.\n\nParkview Tower Management"
+      }
+    ],
+    "questions": [
+      {
+        "n": 153,
+        "q": "Why was the notice written?",
+        "options": ["To introduce a new building management team", "To explain a change in the building's opening hours", "To remind tenants about an upcoming fire drill", "To inform tenants about work on the elevators"],
+        "answer": 3,
+        "why_th": "ประกาศแจ้งว่าลิฟต์ฝั่งเหนือจะปิดใช้ชั่วคราวเพื่อติดตั้งระบบควบคุมใหม่ จึงเป็นการแจ้งงานซ่อมบำรุงลิฟต์ ส่วนเวลา 8:00 ถึง 9:30 เป็นช่วงที่คนรอลิฟต์นาน ไม่ใช่เวลาเปิดอาคาร"
+      },
+      {
+        "n": 154,
+        "q": "What are tenants asked to do before receiving large deliveries?",
+        "options": ["Use the entrance on the south side", "Contact the building office in advance", "Pay a fee to reserve the freight elevator", "Let their neighbors know about the delivery"],
+        "answer": 1,
+        "why_th": "ประกาศบอกว่าต้องนัดการส่งของชิ้นใหญ่ผ่านสำนักงานอาคารล่วงหน้าอย่างน้อย 48 ชั่วโมง ข้อ C พูดถึง freight elevator ที่มีในประกาศ แต่ไม่มีการพูดถึงค่าธรรมเนียม"
+      },
+      {
+        "n": 155,
+        "q": "The word “remain” in paragraph 1, line 3, is closest in meaning to",
+        "options": ["continue", "wait", "stay behind", "be left over"],
+        "answer": 0,
+        "why_th": "remain in operation แปลว่ายังคงเปิดใช้งานต่อไป จึงตรงกับ continue ส่วน stay behind (อยู่ข้างหลัง) และ be left over (เหลือทิ้งไว้) เป็นความหมายอื่นของ remain ที่ไม่เข้ากับบริบท"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 5,
+    "texts": [
+      {
+        "kind": "invoice",
+        "title": "Castellan Printing Services, Invoice",
+        "body": "Castellan Printing Services\n418 Weller Road, Dunmore\n\nInvoice No. 7731\nDate: October 3\nBill to: Ms. Rita Delacroix, Fairmont Dental Clinic, 90 Ash Lane, Dunmore\n\nItem | Quantity | Unit price | Total\nAppointment reminder cards | 1,000 | $0.12 | $120.00\nLetterhead paper, two colors | 5 boxes | $34.00 | $170.00\nClinic brochures, folded | 500 | $0.45 | $225.00\nRush service fee | - | - | $40.00\n\nSubtotal: $555.00\nReturning customer discount (10%): -$55.50\nAmount due: $499.50\n\nPayment is due within 30 days. Please note that the rush fee applies because the brochures were requested for delivery in three business days instead of our standard seven. Questions? Contact our billing office at billing@castellanprint.example."
+      }
+    ],
+    "questions": [
+      {
+        "n": 156,
+        "q": "What type of business most likely is Fairmont?",
+        "options": ["A printing company", "A paper supplier", "A health care practice", "A graphic design studio"],
+        "answer": 2,
+        "why_th": "ชื่อคือ Fairmont Dental Clinic และสั่งการ์ดเตือนนัดหมายกับโบรชัวร์คลินิก จึงเป็นคลินิกทันตกรรม ข้อ A ผิดเพราะบริษัทงานพิมพ์คือ Castellan ซึ่งเป็นผู้ออกใบแจ้งหนี้"
+      },
+      {
+        "n": 157,
+        "q": "Why was an extra fee charged?",
+        "options": ["Ms. Delacroix asked for a two-color design.", "The payment was made after the deadline.", "The brochures had to be folded by hand.", "Part of the order was needed quickly."],
+        "answer": 3,
+        "why_th": "ใบแจ้งหนี้อธิบายว่าคิด rush fee เพราะขอให้ส่งโบรชัวร์ภายใน 3 วันทำการแทน 7 วันตามปกติ ข้อ A และ C ใช้คำ two colors และ folded ที่อยู่ในตารางมาหลอก แต่ไม่ใช่สาเหตุของค่าธรรมเนียม"
+      },
+      {
+        "n": 158,
+        "q": "What is indicated about Ms. Delacroix?",
+        "options": ["She will pick up the order in person.", "She has placed orders with Castellan before.", "She requested 1,000 brochures.", "She paid the invoice by credit card."],
+        "answer": 1,
+        "why_th": "มีส่วนลด Returning customer discount ซึ่งหมายถึงลูกค้าที่เคยสั่งมาก่อน ข้อ C ผิดเพราะ 1,000 คือจำนวนการ์ดเตือนนัด ส่วนโบรชัวร์มี 500 ชิ้น"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 6,
+    "texts": [
+      {
+        "kind": "letter",
+        "title": "Letter",
+        "body": "Harrow & Finch Property Group\n77 Lindley Square, Calloway\n\nNovember 14\n\nMr. Tomasz Ekwueme\nOwner, Bluebird Bakery\n15 Market Lane, Calloway\n\nDear Mr. Ekwueme,\n\nThank you for being a tenant at 15 Market Lane for the past five years. Your current lease will end on January 31, and we would be pleased to offer you a renewal for another three years.\n\nUnder the new agreement, the monthly rent would increase by 3 percent, which is below the average rise for commercial properties in the area. In recognition of your reliable payment history, we would also replace the shop's front awning and repaint the exterior at no cost to you before the new term begins.\n\nTo accept this offer, please sign the enclosed agreement and return it to our office by December 20. If you would prefer to discuss the terms in person, I am available most weekday afternoons.\n\nSincerely,\n\nAdaeze Moreau\nLeasing Manager"
+      }
+    ],
+    "questions": [
+      {
+        "n": 159,
+        "q": "What is the purpose of the letter?",
+        "options": ["To offer to extend a rental agreement", "To announce a change in building ownership", "To request a payment that is overdue", "To invite a business to a community event"],
+        "answer": 0,
+        "why_th": "จดหมายบอกว่าสัญญาเช่าจะหมดวันที่ 31 มกราคม และเสนอต่อสัญญาอีกสามปี ข้อ C ผิดเพราะจดหมายชมว่าผู้เช่าจ่ายเงินตรงเวลา (reliable payment history)"
+      },
+      {
+        "n": 160,
+        "q": "What does Harrow & Finch offer to do?",
+        "options": ["Lower the monthly rent by 3 percent", "Relocate the bakery to a larger unit on the square", "Make improvements to the outside of the shop", "Cover the cost of new baking equipment"],
+        "answer": 2,
+        "why_th": "บริษัทเสนอเปลี่ยนกันสาดหน้าร้านและทาสีภายนอกให้ฟรี จึงเป็นการปรับปรุงภายนอกร้าน ข้อ A เป็นกับดักเพราะค่าเช่าเพิ่มขึ้น 3 เปอร์เซ็นต์ ไม่ได้ลดลง"
+      },
+      {
+        "n": 161,
+        "q": "What is Mr. Ekwueme asked to do by December 20?",
+        "options": ["Pay a security deposit", "Attend a building inspection", "Choose a new paint color", "Return a signed document"],
+        "answer": 3,
+        "why_th": "จดหมายขอให้เซ็นสัญญาที่แนบมาและส่งกลับภายใน 20 ธันวาคม ข้อ C นำคำว่า repaint มาหลอก แต่ไม่ได้ขอให้เลือกสี"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 7,
+    "texts": [
+      {
+        "kind": "email",
+        "title": "Email",
+        "body": "From: Kenji Abara <k.abara@lowelleng.example>\nTo: All staff\nDate: August 4\nSubject: Move to the new file-sharing system\n\nHello everyone,\n\nAs announced at last month's staff meeting, Lowell Engineering will move from our current file server to the CloudVault file-sharing system. The switch will take place over the weekend of August 16. Starting Monday, August 18, all project files must be saved in CloudVault only.\n\nBefore the switch, please review the folders in your personal drive and delete any files you no longer need. Our old server holds nearly twice as much data as we expected, and removing outdated material will shorten the transfer considerably. Anything left in personal drives on August 15 will be copied automatically.\n\nShort training sessions will be held in Conference Room B on August 11, 12, and 13 at 3:00 P.M. Each session lasts about 40 minutes and covers the same material, so you only need to attend one. Please sign up on the sheet outside my office.\n\nIf you work at our Denton branch, a recording of the training will be posted on the intranet for you.\n\nThanks,\nKenji Abara\nIT Support"
+      }
+    ],
+    "questions": [
+      {
+        "n": 162,
+        "q": "What is the main purpose of the email?",
+        "options": ["To announce the date of a staff meeting", "To prepare employees for a system change", "To report a problem with the file server", "To introduce a new member of the IT team"],
+        "answer": 1,
+        "why_th": "อีเมลแจ้งการย้ายไปใช้ระบบ CloudVault พร้อมบอกสิ่งที่พนักงานต้องทำก่อนเปลี่ยนและตารางอบรม ข้อ A ผิดเพราะ staff meeting ถูกพูดถึงในฐานะการประชุมที่ผ่านไปแล้ว"
+      },
+      {
+        "n": 163,
+        "q": "Why are employees asked to delete unneeded files?",
+        "options": ["To protect confidential client data", "To free up space on their computers", "To make the data transfer faster", "To follow a new company policy"],
+        "answer": 2,
+        "why_th": "อีเมลบอกว่าการลบไฟล์เก่าจะ shorten the transfer considerably คือทำให้การย้ายข้อมูลเร็วขึ้นมาก ข้อ B ฟังดูสมเหตุสมผลแต่อีเมลพูดถึงข้อมูลบนเซิร์ฟเวอร์ ไม่ใช่พื้นที่ในคอมพิวเตอร์"
+      },
+      {
+        "n": 164,
+        "q": "What is suggested about employees at the Denton branch?",
+        "options": ["They are not expected to attend a session in person.", "They will begin using CloudVault a week after others.", "They have already completed the training.", "They must travel to the main office on August 11."],
+        "answer": 0,
+        "why_th": "พนักงานสาขา Denton จะได้ดูวิดีโอบันทึกการอบรมบนอินทราเน็ต จึงอนุมานได้ว่าไม่ต้องเข้าอบรมด้วยตัวเอง ข้อ B ผิดเพราะทุกคนเริ่มใช้ CloudVault พร้อมกันวันที่ 18 สิงหาคม"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 8,
+    "texts": [
+      {
+        "kind": "article",
+        "title": "Local Manufacturer Moves Into Electric Bicycles",
+        "body": "Westbridge (March 2) — Orvane Metalworks, a family-owned company that has produced bicycle frames in Westbridge for more than 40 years, announced on Monday that it will begin manufacturing its own line of electric bicycles. [1]\n\nUntil now, Orvane has supplied frames to larger brands, which add motors, wheels, and other parts at their own factories. “Our frames have always been well regarded, but other companies put their names on the final product,” said chief executive Lucia Ferraro. “We want customers to know where their bikes really come from.” [2]\n\nTo support the new line, the company will add a 3,000-square-meter assembly building next to its current plant on Dorsey Road. Construction is scheduled to begin in May and finish by the end of the year. Orvane expects to hire about 85 workers, most of them in assembly and quality testing. [3]\n\nThe first models will be aimed at commuters and will cost between $1,400 and $1,900. Ms. Ferraro said the company will initially sell the bicycles through independent shops in the region rather than online. [4] “Local shop owners know their customers, and they can provide the kind of service that an electric bike requires,” she explained.\n\nAnalysts say demand for electric bicycles has grown steadily as more cities build protected bike lanes. Still, Orvane will face strong competition from established brands with much larger marketing budgets."
+      }
+    ],
+    "questions": [
+      {
+        "n": 165,
+        "q": "What is the article mainly about?",
+        "options": ["A bicycle shop that is opening a second store", "A city's plan to build protected bike lanes", "A company's decision to sell frames overseas", "A manufacturer's plan to make a new product"],
+        "answer": 3,
+        "why_th": "บทความเล่าว่า Orvane ซึ่งเคยผลิตแค่เฟรมจะเริ่มผลิตจักรยานไฟฟ้าของตัวเอง ข้อ B ผิดเพราะเลนจักรยานถูกพูดถึงเพียงในย่อหน้าสุดท้ายเพื่ออธิบายความต้องการในตลาด"
+      },
+      {
+        "n": 166,
+        "q": "According to the article, what will happen in May?",
+        "options": ["New workers will begin their training.", "Work will start on a new building.", "The first bicycles will go on sale.", "Ms. Ferraro will meet with shop owners."],
+        "answer": 1,
+        "why_th": "บทความบอกว่าการก่อสร้างอาคารประกอบใหม่มีกำหนดเริ่มในเดือนพฤษภาคม ส่วนการจ้างคนงานและการวางขายไม่ได้ระบุว่าเป็นเดือนพฤษภาคม"
+      },
+      {
+        "n": 167,
+        "q": "Why will Orvane sell its bicycles through independent shops?",
+        "options": ["Shop staff can give customers proper support.", "Selling online would be too costly to set up.", "Larger brands control most online stores.", "The company lacks space to store its inventory."],
+        "answer": 0,
+        "why_th": "คุณ Ferraro บอกว่าเจ้าของร้านท้องถิ่นรู้จักลูกค้าและให้บริการที่จักรยานไฟฟ้าต้องการได้ ข้อ B และ C ฟังดูมีเหตุผล แต่บทความไม่ได้พูดถึงต้นทุนการขายออนไลน์หรือร้านค้าออนไลน์ของแบรนด์ใหญ่"
+      },
+      {
+        "n": 168,
+        "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “Applications for several of these positions are already being accepted.”",
+        "options": ["[1]", "[2]", "[3]", "[4]"],
+        "answer": 2,
+        "why_th": "คำว่า these positions ต้องอ้างถึงตำแหน่งงานที่เพิ่งพูดถึง ซึ่งก็คือประโยคที่บอกว่าจะจ้างคนงานประมาณ 85 คน ประโยคนี้จึงต้องอยู่ที่ตำแหน่ง [3] ต่อจากประโยคนั้นทันที"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 9,
+    "texts": [
+      {
+        "kind": "web page",
+        "title": "Pacific Rim Logistics Forum: Registration",
+        "body": "Pacific Rim Logistics Forum\nHalvorsen Convention Center, Port Ellis, September 14–16\n\nRegistration is now open for the region's largest gathering of shipping, warehousing, and supply chain professionals. This year's program features more than 40 sessions on topics ranging from cold-chain storage to customs software, as well as a two-day exhibition hall with over 120 vendors.\n\nRegistration options\n- Full pass (all three days, including the opening dinner): $640\n- Two-day pass (choose any two days): $480\n- Exhibition hall only: $95\n\nAttendees who register before July 31 save 15 percent on full and two-day passes. Groups of five or more from the same company receive an additional 10 percent off. Please contact our events team at least two weeks before the forum to arrange group billing.\n\nAccommodation\nA limited number of rooms have been reserved at the Harborline Hotel, which is connected to the convention center by a covered walkway. To receive the forum rate of $159 per night, book by August 15 and mention the code PRLF27. Rooms booked after that date will be charged the hotel's standard rate.\n\nPlease note that session seating is first come, first served. Workshops on September 15 tend to fill up quickly, so we recommend arriving early."
+      }
+    ],
+    "questions": [
+      {
+        "n": 169,
+        "q": "For whom is the forum most likely intended?",
+        "options": ["Owners of hotels and convention centers", "Professionals in shipping and storage", "Engineers who design customs software", "Suppliers of food to local restaurants"],
+        "answer": 1,
+        "why_th": "หน้าเว็บบอกว่าเป็นงานรวมตัวของผู้เชี่ยวชาญด้านการขนส่ง คลังสินค้า และซัพพลายเชน ข้อ C นำคำ customs software ที่เป็นแค่หัวข้อหนึ่งของการบรรยายมาหลอก"
+      },
+      {
+        "n": 170,
+        "q": "What is indicated about group registrations?",
+        "options": ["They are available only for exhibition hall passes.", "They include a free night at the Harborline Hotel.", "They require at least ten people from one company.", "They must be arranged ahead of time with organizers."],
+        "answer": 3,
+        "why_th": "กลุ่มต้องติดต่อทีมจัดงานอย่างน้อยสองสัปดาห์ก่อนงานเพื่อจัดการเรื่องการเรียกเก็บเงิน จึงต้องจัดการล่วงหน้า ข้อ C ผิดเพราะกลุ่มต้องมีอย่างน้อย 5 คน ส่วน 10 คือเปอร์เซ็นต์ส่วนลด"
+      },
+      {
+        "n": 171,
+        "q": "What is suggested about the workshops on September 15?",
+        "options": ["They may be full if attendees arrive late.", "They require a separate registration fee.", "They are held at the Harborline Hotel.", "They are open only to people with full passes."],
+        "answer": 0,
+        "why_th": "ที่นั่งเป็นแบบมาก่อนได้ก่อน และเวิร์กช็อปวันที่ 15 มักเต็มเร็ว จึงอนุมานได้ว่าถ้ามาสายอาจไม่มีที่นั่ง ข้อ C ผิดเพราะโรงแรมเป็นที่พัก ไม่ใช่สถานที่จัดเวิร์กช็อป"
+      }
+    ]
+  },
+  {
+    "part": 7,
+    "set": 10,
+    "texts": [
+      {
+        "kind": "memo",
+        "title": "Memo",
+        "body": "To: All warehouse staff, Kestrel Home Goods distribution center\nFrom: Samuel Achterberg, Operations Director\nDate: April 22\nSubject: Changes to the shift schedule\n\nOver the past year, our online orders have increased by almost 40 percent, and the current two-shift schedule no longer allows us to ship every order within one business day. [1] After several months of review, management has decided to introduce a third shift beginning on Monday, June 2.\n\nThe new schedule will be as follows: the morning shift will run from 6:00 A.M. to 2:00 P.M., the afternoon shift from 2:00 P.M. to 10:00 P.M., and the new overnight shift from 10:00 P.M. to 6:00 A.M. Employees who work the overnight shift will receive an additional $2.50 per hour. [2]\n\nWe would like to fill as many overnight positions as possible with current staff before hiring from outside. If you are interested, please submit a request form to your supervisor by May 9. [3] Requests will be considered based on length of service and attendance records.\n\nWe understand that a change in hours can affect family and other commitments. For that reason, no employee will be moved to the overnight shift without his or her agreement. [4] Supervisors will meet individually with team members during the week of May 12 to confirm schedules.\n\nFinally, the break room will be redesigned this summer to better serve three shifts, including the addition of hot food vending machines.\n\nThank you for your continued hard work."
+      }
+    ],
+    "questions": [
+      {
+        "n": 172,
+        "q": "Why is the company adding a shift?",
+        "options": ["To cut back on employee overtime costs", "To prepare for a new line of products", "To handle a large rise in online orders", "To take over work from a closed warehouse"],
+        "answer": 2,
+        "why_th": "บันทึกบอกว่าคำสั่งซื้อออนไลน์เพิ่มขึ้นเกือบ 40 เปอร์เซ็นต์ จนสองกะเดิมส่งของไม่ทันภายในหนึ่งวันทำการ ข้อ A ฟังดูเป็นเหตุผลทั่วไปของการเพิ่มกะ แต่ไม่มีการพูดถึงค่าล่วงเวลา"
+      },
+      {
+        "n": 173,
+        "q": "What is mentioned about the overnight shift?",
+        "options": ["It will begin during the week of May 12.", "Employees on it will earn a higher hourly wage.", "Only newly hired workers may apply for it.", "It will last fewer hours than the other shifts."],
+        "answer": 1,
+        "why_th": "พนักงานกะดึกจะได้เงินเพิ่มชั่วโมงละ $2.50 ข้อ A ผิดเพราะกะใหม่เริ่ม 2 มิถุนายน ส่วนสัปดาห์ของ 12 พฤษภาคมเป็นช่วงประชุมกับหัวหน้างาน และทุกกะยาว 8 ชั่วโมงเท่ากัน"
+      },
+      {
+        "n": 174,
+        "q": "The word “commitments” in paragraph 4, line 1, is closest in meaning to",
+        "options": ["agreements", "payments", "opinions", "duties"],
+        "answer": 3,
+        "why_th": "family and other commitments หมายถึงภาระหรือหน้าที่ที่ต้องทำ เช่น ดูแลครอบครัว จึงตรงกับ duties ส่วน agreements เป็นกับดักเพราะ commitment บางครั้งแปลว่าข้อตกลงหรือคำมั่น แต่ไม่เข้ากับบริบทนี้"
+      },
+      {
+        "n": 175,
+        "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “This rate will also apply to any overtime worked during those hours.”",
+        "options": ["[1]", "[2]", "[3]", "[4]"],
+        "answer": 1,
+        "why_th": "This rate ต้องอ้างถึงอัตราค่าจ้างที่เพิ่งกล่าวถึง คือเงินเพิ่ม $2.50 ต่อชั่วโมงของกะดึก และ those hours หมายถึงช่วงเวลาของกะดึก ประโยคนี้จึงต้องอยู่ที่ตำแหน่ง [2]"
+      }
+    ]
+  }
+]
