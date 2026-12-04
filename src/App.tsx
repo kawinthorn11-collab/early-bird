@@ -14,6 +14,8 @@ const NotionDonePage = lazy(() => import('./Account').then((m) => ({ default: m.
 const AdminPage = lazy(() => import('./Account').then((m) => ({ default: m.AdminPage })));
 const PrivacyPage = lazy(() => import('./Account').then((m) => ({ default: m.PrivacyPage })));
 import { MeBadge } from './MeBadge';
+import { Ticker, useSpotlight } from './fx';
+const Palette = lazy(() => import('./Palette'));
 import { NotionAutoLog } from './NotionAutoLog';
 const GamesHub = lazy(() => import('./Games').then((m) => ({ default: m.GamesHub })));
 const GamePage = lazy(() => import('./Games').then((m) => ({ default: m.GamePage })));
@@ -71,7 +73,7 @@ function XpChip({ xp }: { xp: number }) {
   }, [xp]);
   return (
     <>
-      <span className={`lv ${gain ? 'bump' : ''}`} key={`lv${gain?.id ?? ''}`}>Lv.{level(xp)} · {xp} XP</span>
+      <span className={`lv ${gain ? 'bump' : ''}`} key={`lv${gain?.id ?? ''}`}>Lv.{level(xp)} · <Ticker value={xp} id="xp" /> XP</span>
       {gain && <div className={`xp-toast ${gain.up ? 'level-up' : ''}`} key={gain.id} role="status">
         <span>+{gain.n} XP</span>{gain.up && <b>เลเวลอัป! Lv.{gain.up}</b>}
       </div>}
@@ -91,6 +93,15 @@ export default function App() {
   const xmas = useTheme();
   useStudyTimer();
   useEffect(startMemberSync, []);
+  useSpotlight();
+  const [pal, setPal] = useState(false);
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      const typing = (e.target as HTMLElement).closest?.('input, textarea, select, [contenteditable="true"]');
+      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); setPal((v) => !v); }
+    };
+    addEventListener('keydown', key); return () => removeEventListener('keydown', key);
+  }, []);
   const [, a = '', b, c] = h.split('/');
   const route = a.replace(/[^a-z-]/g, '') || 'home';
   useEffect(() => { document.documentElement.dataset.route = route; }, [route]);
@@ -144,6 +155,7 @@ export default function App() {
           {TABS.map((t) => <button key={t.path} className={tab === t ? 'on' : ''} aria-current={tab === t ? 'page' : undefined} onClick={() => go(`/${t.path}`)}><span aria-hidden="true">{t.icon}</span>{t.label}</button>)}
         </nav>
         <div className="top-tools">
+          <button className="find-btn" onClick={() => setPal(true)} aria-label="ค้นหาด่วน" title="ค้นหาด่วน (⌘K หรือ /)"><span aria-hidden="true">🔍</span><kbd>⌘K</kbd></button>
           <button className={`snow-toggle ${xmas ? 'on' : ''}`} aria-pressed={xmas} aria-label={xmas ? 'ปิดหิมะและไฟคริสต์มาส' : 'เปิดหิมะและไฟคริสต์มาส'} title={xmas ? 'ปิดหิมะและไฟคริสต์มาส' : 'เปิดหิมะและไฟคริสต์มาส'} onClick={() => setSettings({ season: xmas ? 'off' : 'on' })}><span aria-hidden="true">❄️</span></button>
           <span className="sound-spot">
             <button className={`sound-toggle ${s.music ? 'on' : ''}`} aria-pressed={s.music} title={s.music ? 'ปิดเสียงประกอบ' : 'เปิดเสียงประกอบ'} onClick={() => setSettings({ music: !s.music })}>
@@ -156,6 +168,8 @@ export default function App() {
         </div>
         {xmas && <Season />}
       </header>
+      <div className="fx-scroll" aria-hidden="true" />
+      {pal && <Suspense fallback={null}><Palette onClose={() => setPal(false)} /></Suspense>}
       <NotionAutoLog />
       <main className="wrap"><div className="page-in" key={h}><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></div></main>
       <footer className="foot">

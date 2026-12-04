@@ -6,6 +6,7 @@ import { AVATARS, avatarSrc } from './avatars';
 import { sfx } from './audio';
 import { todayISO } from './dates';
 import { celebrate, go } from './ui';
+import { Orbit } from './fx';
 
 const MOOD_TH = { happy: 'อิ่มแล้ว มีความสุขมาก 💕', ok: 'สบายดี รออาหารมื้อหน้า', hungry: 'หิวแล้ว… เรียนสักบทแล้วกลับมาป้อนหน่อยนะ' };
 
@@ -59,7 +60,7 @@ export function PetPage() {
       <div className="pet-layout">
         <section className={`pet-home mood-${mood}`}>
           <div className="pet-stage">
-            <PetView size={240} />
+            <Orbit items={food.slice(0, 8).map((f) => f.emoji)} radius={150}><PetView size={240} /></Orbit>
             {eating && <span className="pet-bite" aria-hidden="true">{eating.emoji}</span>}
           </div>
           <label className="pet-name">ชื่อ <input value={p.pet?.name ?? ''} placeholder={animal} maxLength={20} onChange={(e) => update((pp) => { (pp.pet ??= { ate: [] }).name = e.target.value; })} /></label>

@@ -12,6 +12,9 @@ import { FREE_DAYS, useAccountEmail, useSignedIn } from './membership';
 import { WelcomePage } from './Account';
 import { KINDS, clipDone, clipsForDay } from './clips';
 import { PetCard } from './Pet';
+import { Aurora, Beam, Marquee, Ring, Shine, WordRotate } from './fx';
+import { CountUp } from './motion';
+import { poolFor, shuffle } from './gamePool';
 
 const picOf = (st: Stop) => { const f = picsOf(st.id)[0]?.file; return f ? asset(f) : null; };
 const toneOf = (st: Stop) => (st.kind === 'mock' ? 'mock' : episodeById(st.id)?.track ?? 'grammar');
@@ -32,14 +35,20 @@ export function TodayPage() {
   const trail = PATH.slice(Math.max(0, t.now.day - 2), Math.max(0, t.now.day - 2) + 6);
   return (
     <div className="sb">
-      <p className="sb-hello">{s.name ? `สวัสดี ${s.name}` : 'สวัสดี'} <span>· {thaiDate(todayISO())}</span></p>
+      <p className="sb-hello">สวัสดี{s.name && <> <Aurora>{s.name}</Aurora></>} <span className="sb-hello-sub">· <WordRotate words={[
+        thaiDate(todayISO()),
+        current > 0 ? `🔥 เรียนติดกัน ${current} วัน` : '🌱 เริ่มนับวันติดกันได้วันนี้',
+        t.doneToday ? '✨ วันนี้เรียนครบแล้ว' : 'อีก 1 บท วันนี้ก็ครบ',
+        `🗺️ เดินมาแล้ว ${pct}% ของเส้นทาง`,
+      ]} /></span></p>
       {email && <button className="sb-cloud" onClick={() => go('/account')} title="ความคืบหน้าซิงก์กับบัญชีนี้ทุกเครื่อง">☁️ ซิงก์กับ {email}</button>}
 
-      {!p.placement?.length && <button className="sb-test" onClick={() => go('/placement')}><span aria-hidden="true">🏅</span><span><b>ยังไม่ได้วัดระดับภาษา</b><small>ทำแบบทดสอบ 40 ข้อ รู้เลยว่าตอนนี้อยู่ระดับไหน</small></span><span aria-hidden="true">→</span></button>}
+      {!p.placement?.length && <button className="sb-test" onClick={() => go('/placement')}><Beam /><span aria-hidden="true">🏅</span><span><b>ยังไม่ได้วัดระดับภาษา</b><small>ทำแบบทดสอบ 40 ข้อ รู้เลยว่าตอนนี้อยู่ระดับไหน</small></span><span aria-hidden="true">→</span></button>}
       <div className="sb-grid">
       <div className="sb-col">
       <div className={`sb-hero-wrap tone-${toneOf(t.now)}`}>
       <section className={`sb-hero ${t.doneToday ? 'is-done' : ''}`} aria-labelledby="today-h">
+        {!t.doneToday && <Beam slow />}
         <span className="sb-tape sb-tape-l" aria-hidden="true" /><span className="sb-tape sb-tape-r" aria-hidden="true" />
         <div className="sb-photo">
           {pic ? <img src={pic} alt="" /> : <span className="sb-photo-empty" aria-hidden="true">{t.now.icon}</span>}
@@ -54,13 +63,14 @@ export function TodayPage() {
             ? <p className="sb-done"><span aria-hidden="true">✅</span>วันนี้เรียนครบแล้ว{best != null && ` · ได้ ${best}%`}</p>
             : needSignIn
               ? <button className="sb-go" onClick={() => go(t.now.to)}><span>เข้าสู่ระบบเพื่อเรียนต่อ</span><span className="sb-go-play" aria-hidden="true">🔑</span></button>
-              : <button className="sb-go" onClick={() => go(t.now.to)}><span>เริ่มวันนี้</span><span className="sb-go-play" aria-hidden="true">▶</span></button>}
+              : <button className="sb-go" onClick={() => go(t.now.to)}><Shine /><span>เริ่มวันนี้</span><span className="sb-go-play" aria-hidden="true">▶</span></button>}
         </div>
       </section>
       </div>
 
 
       <DayPlan day={t.now.day} lessonDone={t.doneToday} />
+      <Phrases />
 
       <section className="sb-progress" aria-label={`เรียนแล้ว ${pct} เปอร์เซ็นต์`}>
         <p className="sb-label">ทางที่เดินมา <span>{t.doneCount} / {PATH.length} วัน</span></p>
@@ -85,9 +95,9 @@ export function TodayPage() {
       <div className="sb-col">
       <PetCard />
       <ul className="sb-stickers">
-        <li className="sk sk-fire"><span className="sk-emoji" aria-hidden="true">🔥</span><b>{current}</b><small>วันติดกัน</small></li>
-        <li className={`sk sk-today ${t.doneToday ? 'on' : ''}`}><span className="sk-emoji" aria-hidden="true">{t.doneToday ? '✅' : '⏳'}</span><b>{t.doneToday ? 'เสร็จ' : 'รอเรียน'}</b><small>วันนี้</small></li>
-        <li className="sk sk-books"><span className="sk-emoji" aria-hidden="true">📚</span><b>{t.doneCount}</b><small>จาก {PATH.length} วัน</small></li>
+        <li className="sk sk-fire fx-glow"><span className="sk-emoji" aria-hidden="true">🔥</span><b><CountUp to={current} id="streak" /></b><small>วันติดกัน</small></li>
+        <li className={`sk sk-today fx-glow ${t.doneToday ? 'on' : ''}`}><span className="sk-emoji" aria-hidden="true">{t.doneToday ? '✅' : '⏳'}</span><b>{t.doneToday ? 'เสร็จ' : 'รอเรียน'}</b><small>วันนี้</small></li>
+        <li className="sk sk-books fx-glow"><span className="sk-emoji" aria-hidden="true">📚</span><b><CountUp to={t.doneCount} id="days-done" /></b><small>จาก {PATH.length} วัน</small></li>
       </ul>
       <DeskSide now={t.now} />
       </div>
@@ -107,12 +117,12 @@ function DayPlan({ day, lessonDone }: { day: number; lessonDone: boolean }) {
   const done = [lessonDone, ...clips.map((c) => clipDone(p, c.id, today))];
   return (
     <section className="sb-plan" aria-labelledby="plan-h">
-      <h2 id="plan-h">แผนวันนี้ <span>{done.filter(Boolean).length}/{done.length}</span></h2>
+      <h2 id="plan-h">แผนวันนี้ <Ring value={done.filter(Boolean).length} max={done.length} label={`ทำแล้ว ${done.filter(Boolean).length} จาก ${done.length}`}>{done.filter(Boolean).length}/{done.length}</Ring></h2>
       <ol>
         <li className={lessonDone ? 'done' : ''}><div className="plan-row"><span className="plan-tick" aria-hidden="true">{lessonDone ? '✓' : '1'}</span><span><b>บทเรียนหลัก</b><small>ตามเส้นทาง วันที่ {day}</small></span></div></li>
         {clips.map((c, i) => (
           <li key={c.id} className={done[i + 1] ? 'done' : ''}>
-            <button className="plan-row" onClick={() => go(`/clip/${c.id}`)}>
+            <button className="plan-row fx-glow" onClick={() => go(`/clip/${c.id}`)}>
               <span className="plan-tick" aria-hidden="true">{done[i + 1] ? '✓' : i + 2}</span>
               <img src={`https://i.ytimg.com/vi/${c.id}/mqdefault.jpg`} alt="" loading="lazy" width={96} height={54} />
               <span><b>{KINDS[c.kind].icon} {c.title_th}</b><small>{KINDS[c.kind].th} · {c.minutes} นาที · {c.level}</small></span>
@@ -121,6 +131,21 @@ function DayPlan({ day, lessonDone }: { day: number; lessonDone: boolean }) {
         ))}
       </ol>
       <button className="link" onClick={() => go('/clips')}>ดูคลิปทั้งหมด →</button>
+    </section>
+  );
+}
+
+/** A ribbon of phrases from finished lessons (new learners see the first lessons'), tap one to practise in the games. */
+function Phrases() {
+  const { p } = useStore();
+  const rows = useMemo(() => { const xs = shuffle(poolFor(p, 24)).slice(0, 24); return [xs.slice(0, 12), xs.slice(12)]; }, [p.b2]);
+  if (rows[0].length < 6) return null;
+  const chip = (x: { en: string; th: string }) => <button key={x.en} className="phrase fx-glow" onClick={() => go('/games')} title="ไปฝึกในมินิเกม"><b>{x.en}</b><small>{x.th}</small></button>;
+  return (
+    <section className="sb-phrases" aria-labelledby="phr-h">
+      <h2 id="phr-h">วลีที่เคยเจอ <button className="link" onClick={() => go('/games')}>🎮 ฝึกในมินิเกม →</button></h2>
+      <Marquee label="วลีจากบทเรียน" seconds={60}>{rows[0].map(chip)}</Marquee>
+      {rows[1].length >= 6 && <Marquee label="วลีจากบทเรียน แถวสอง" reverse seconds={70}>{rows[1].map(chip)}</Marquee>}
     </section>
   );
 }
@@ -146,16 +171,16 @@ function DeskSide({ now }: { now: Stop }) {
   const soon = PATH.slice(now.day, now.day + 4);
   return (
     <aside className="sb-side" aria-label="สรุปสัปดาห์นี้">
-      <section className="side-card side-week">
+      <section className="side-card side-week fx-glow">
         <h2>สัปดาห์นี้ <span>{week.filter((w) => w.on).length}/7 วัน · {Math.round(minutes)} นาที</span></h2>
         <ol>{week.map((w) => <li key={w.d} className={`${w.on ? 'on' : ''} ${w.d === today ? 'today' : ''}`}><small>{w.label}</small><span aria-label={w.on ? 'เรียนแล้ว' : 'ยังไม่เรียน'}>{w.on ? '⭐' : w.d > today ? '' : '·'}</span></li>)}</ol>
       </section>
-      <section className="side-card side-soon">
+      <section className="side-card side-soon fx-glow">
         <h2>ต่อจากนี้</h2>
         <ol>{soon.map((st) => <li key={st.id} className={`tone-${toneOf(st)}`}><span aria-hidden="true">{st.icon}</span><b>{st.title}</b><small>วันที่ {st.day}</small></li>)}</ol>
       </section>
       <nav className="side-tools" aria-label="ทางลัด">
-        {TOOLS.map((x) => <button key={x.to} onClick={() => go(x.to)}><span aria-hidden="true">{x.icon}</span>{x.label}</button>)}
+        {TOOLS.map((x) => <button key={x.to} className="fx-glow" onClick={() => go(x.to)}><span aria-hidden="true">{x.icon}</span>{x.label}</button>)}
       </nav>
     </aside>
   );
@@ -199,7 +224,7 @@ export function PathPage() {
   );
 }
 
-const MORE: { to: string; icon: string; label: string; note: string }[] = [
+export const MORE: { to: string; icon: string; label: string; note: string }[] = [
   { to: '/games', icon: '🎮', label: 'มินิเกม', note: 'จับคู่ เรียงประโยค ฟังแล้วพิมพ์ แข่งเวลา' },
   { to: '/toeic', icon: '📝', label: 'ข้อสอบจำลอง TOEIC', note: 'เต็มชุด 200 ข้อ จับเวลาเหมือนสอบจริง' },
   { to: '/friends', icon: '🤝', label: 'เพื่อน', note: 'แอดเพื่อนด้วยรหัส ดูอันดับสัปดาห์นี้' },
@@ -222,7 +247,7 @@ export function MorePage() {
       <ul className="notes">
         {MORE.map((m, i) => (
           <li key={m.to} style={{ '--i': i } as CSSProperties}>
-            <button className={`note note-${i % 4}`} onClick={() => go(m.to)}>
+            <button className={`note note-${i % 4} fx-glow`} onClick={() => go(m.to)}>
               <span className="note-pin" aria-hidden="true" />
               <span className="note-icon" aria-hidden="true">{m.icon}</span>
               <b>{m.label}</b><small>{m.note}</small>
