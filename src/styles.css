@@ -89,7 +89,7 @@ code { background: var(--sunk); padding: 1px 6px; border-radius: 4px; font-size:
 :root[data-route="run"] .wrap { padding-bottom: 40px; }
 
 /* controls: ink outlines; things you press sit on a hard shadow and sink into it */
-button, .button { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 8px 16px; border: 2px solid var(--ink); border-radius: var(--r); background: var(--surface); color: var(--ink); font: 600 16px/1.4 var(--font-head); cursor: pointer; transition: background-color var(--dur-1), color var(--dur-1), transform var(--dur-1) var(--ease), outline-offset var(--dur-2) var(--ease); }
+button, .button { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 8px 16px; border: var(--btn-border, 2px solid var(--ink)); border-radius: var(--r); background: var(--surface); color: var(--ink); font: 600 16px/1.4 var(--font-head); cursor: pointer; transition: background-color var(--dur-1), color var(--dur-1), transform var(--dur-1) var(--ease), outline-offset var(--dur-2) var(--ease); }
 @media (hover: hover) { button:hover:not(:disabled), .button:hover { background: color-mix(in srgb, var(--yellow) 22%, var(--surface)); } }
 button:active:not(:disabled), .button:active { transform: translate(1px, 1px) scale(.98); transition-duration: 50ms; }
 button:disabled { opacity: .4; cursor: default; }
@@ -106,7 +106,7 @@ button.link:active { background: none; }
 button.icon-btn { padding: 2px 4px; vertical-align: -3px; text-decoration: none; }
 .back { min-height: 0; margin: 0 0 8px; padding: 4px 0; border: 0; background: none; font-size: 15px; box-shadow: none; color: var(--muted); }
 @media (hover: hover) { .back:hover:not(:disabled) { background: none; color: var(--ink); } }
-input, select, textarea { max-width: 100%; padding: 8px 12px; border: 2px solid var(--ink); border-radius: var(--r); background: var(--surface); color: var(--ink); font: inherit; }
+input, select, textarea { max-width: 100%; padding: 8px 12px; border: var(--field-border, 2px solid var(--ink)); border-radius: var(--r); background: var(--surface); color: var(--ink); font: inherit; }
 input:focus, select:focus, textarea:focus { outline: none; box-shadow: 3px 3px 0 var(--pink); }
 input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; accent-color: var(--blue); }
 input[type="range"] { padding: 0; border: 0; accent-color: var(--blue); }

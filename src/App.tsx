@@ -169,6 +169,7 @@ export default function App() {
         {xmas && <Season />}
       </header>
       <div className="fx-scroll" aria-hidden="true" />
+      <div className="fx-bg" aria-hidden="true"><i /><i /><i /></div>
       {pal && <Suspense fallback={null}><Palette onClose={() => setPal(false)} /></Suspense>}
       <NotionAutoLog />
       <main className="wrap"><div className="page-in" key={h}><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></div></main>

@@ -452,6 +452,7 @@ export function SettingsPage() {
         <Card>
           <h3>หน้าตาและเสียง</h3>
           <label className="field">ธีม <select value={s.theme} onChange={(e) => setSettings({ theme: e.target.value as never })}><option value="auto">ตามเครื่อง</option><option value="light">สว่าง</option><option value="dark">มืด</option></select></label>
+          <label className="field">หน้าตาแอป <select value={s.look ?? 'modern'} onChange={(e) => setSettings({ look: e.target.value as never })}><option value="modern">โมเดิร์น</option><option value="scrapbook">สมุดภาพ (แบบเดิม)</option></select></label>
           <label className="field">ธีมคริสต์มาส <select value={s.season} onChange={(e) => setSettings({ season: e.target.value as never })}><option value="auto">อัตโนมัติ (1 ธ.ค.–6 ม.ค.)</option><option value="on">เปิด</option><option value="off">ปิด</option></select></label>
           <label className="check"><input type="checkbox" checked={s.sfx} onChange={(e) => { setSettings({ sfx: e.target.checked }); setSfx(e.target.checked); }} /> เสียงเอฟเฟกต์</label>
           <label className="check"><input type="checkbox" checked={s.music} onChange={(e) => setSettings({ music: e.target.checked })} /> เสียงประกอบตอนเรียน</label>
@@ -497,6 +498,7 @@ export function useTheme() {
   const { setSettings, ready } = useStore();
   const xmas = christmasOn(s.season);
   useEffect(() => { document.documentElement.dataset.theme = s.theme; setSfx(s.sfx); }, [s.theme, s.sfx]);
+  useEffect(() => { document.documentElement.dataset.look = s.look ?? 'modern'; }, [s.look]);
   useEffect(() => {
     if (xmas) document.documentElement.dataset.season = 'christmas'; else delete document.documentElement.dataset.season;
     // only after saved settings load, or this write would replace them with defaults

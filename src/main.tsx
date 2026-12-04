@@ -5,7 +5,13 @@ import '@fontsource/sarabun/400.css';
 import '@fontsource/sarabun/600.css';
 import App from './App';
 import { StoreProvider } from './store';
+import '@fontsource/prompt/500.css';
+import '@fontsource/prompt/600.css';
+import '@fontsource/prompt/700.css';
 import './styles.css';
+import './modern.css';
+
+document.documentElement.dataset.look = 'modern';
 
 // GitHub Pages cannot send frame-blocking headers, so a page that finds itself inside another site's frame refuses to run
 // (stops clickjacking: another site overlaying invisible buttons on this one).
