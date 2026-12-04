@@ -10,8 +10,9 @@ import '@fontsource/prompt/600.css';
 import '@fontsource/prompt/700.css';
 import './styles.css';
 import './modern.css';
+import './look3d.css';
 
-document.documentElement.dataset.look = 'modern';
+document.documentElement.dataset.look = '3d';
 
 // GitHub Pages cannot send frame-blocking headers, so a page that finds itself inside another site's frame refuses to run
 // (stops clickjacking: another site overlaying invisible buttons on this one).

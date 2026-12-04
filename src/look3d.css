@@ -1,0 +1,125 @@
+/* The "3d" look (Settings → หน้าตาแอป): clay cards that tilt toward the pointer, keycap buttons, extruded titles,
+   glossy spheres over a moving perspective grid. Builds on modern.css (which also applies to data-look="3d"). */
+
+:root[data-look="3d"] {
+  --clay: #ffffff;
+  --clay-edge: rgb(124 58 237 / .14);
+  --clay-shadow: inset 0 2px 0 rgb(255 255 255 / .95), inset 0 -10px 18px -8px rgb(90 60 180 / .16), 0 6px 0 -1px var(--clay-edge), 0 22px 38px -16px rgb(70 40 160 / .42);
+  --clay-lift: inset 0 2px 0 rgb(255 255 255 / .95), inset 0 -10px 18px -8px rgb(90 60 180 / .16), 0 10px 0 -1px var(--clay-edge), 0 34px 50px -18px rgb(70 40 160 / .5);
+  --extrude: 0 1px 0 #ddd6fe, 0 2px 0 #c4b5fd, 0 3px 0 #a78bfa, 0 4px 0 #8b5cf6, 0 12px 16px rgb(80 40 170 / .3);
+  --key-edge: #4c1d95;
+  --sphere-hi: rgb(255 255 255 / .9);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-look="3d"]:not([data-theme="light"]) {
+    --clay: #1d1a2c; --clay-edge: rgb(0 0 0 / .5);
+    --clay-shadow: inset 0 1px 0 rgb(255 255 255 / .09), inset 0 -10px 18px -8px rgb(0 0 0 / .5), 0 6px 0 -1px var(--clay-edge), 0 22px 38px -16px rgb(0 0 0 / .9);
+    --clay-lift: inset 0 1px 0 rgb(255 255 255 / .12), inset 0 -10px 18px -8px rgb(0 0 0 / .5), 0 10px 0 -1px var(--clay-edge), 0 34px 50px -18px rgb(0 0 0 / .95);
+    --extrude: 0 1px 0 #4c1d95, 0 2px 0 #3b1578, 0 3px 0 #2e1060, 0 12px 16px rgb(0 0 0 / .6);
+    --sphere-hi: rgb(255 255 255 / .55);
+  }
+}
+:root[data-look="3d"][data-theme="dark"] {
+  --clay: #1d1a2c; --clay-edge: rgb(0 0 0 / .5);
+  --clay-shadow: inset 0 1px 0 rgb(255 255 255 / .09), inset 0 -10px 18px -8px rgb(0 0 0 / .5), 0 6px 0 -1px var(--clay-edge), 0 22px 38px -16px rgb(0 0 0 / .9);
+  --clay-lift: inset 0 1px 0 rgb(255 255 255 / .12), inset 0 -10px 18px -8px rgb(0 0 0 / .5), 0 10px 0 -1px var(--clay-edge), 0 34px 50px -18px rgb(0 0 0 / .95);
+  --extrude: 0 1px 0 #4c1d95, 0 2px 0 #3b1578, 0 3px 0 #2e1060, 0 12px 16px rgb(0 0 0 / .6);
+  --sphere-hi: rgb(255 255 255 / .55);
+}
+
+:root[data-look="3d"] {
+  /* background: glossy spheres instead of blurred blobs, and a perspective grid floor that scrolls toward you */
+  & .fx-bg { perspective: 420px; }
+  & .fx-bg i { width: 20vmax; height: 20vmax; filter: none; opacity: .55; animation: float3d 14s ease-in-out infinite alternate; }
+  & .fx-bg i:nth-child(1) { top: 12vh; left: -5vmax; background: radial-gradient(circle at 32% 28%, var(--sphere-hi), #a78bfa 30%, #5b21b6 80%); }
+  & .fx-bg i:nth-child(2) { top: 30vh; right: -6vmax; width: 26vmax; height: 26vmax; background: radial-gradient(circle at 32% 28%, var(--sphere-hi), #f9a8d4 30%, #be185d 82%); animation-duration: 18s; }
+  & .fx-bg i:nth-child(3) { bottom: 6vh; left: 38vw; width: 12vmax; height: 12vmax; background: radial-gradient(circle at 32% 28%, var(--sphere-hi), #fde68a 30%, #d97706 82%); opacity: .5; animation-duration: 11s; }
+  & .fx-bg::after { display: none; }
+  & .fx-bg::before {
+    content: ""; position: absolute; left: -50%; right: -50%; bottom: 0; height: 55vh; transform: rotateX(68deg); transform-origin: 50% 100%;
+    background-image: linear-gradient(to right, rgb(124 58 237 / .32) 1px, transparent 1px), linear-gradient(to bottom, rgb(124 58 237 / .32) 1px, transparent 1px);
+    background-size: 64px 64px; animation: grid-run 2.4s linear infinite;
+    -webkit-mask: linear-gradient(to top, #000 10%, transparent 90%); mask: linear-gradient(to top, #000 10%, transparent 90%);
+  }
+
+  /* clay cards: solid, inflated, tilting toward the pointer (--rx / --ry from useTilt) */
+  & :is(.card, .pt-card, .side-card, .sb-plan, .sb-progress, .sb-hero, .sb-postcard, .pet-card, .trail-card, .clip-card, .note, .phrase, .side-tools button, .sk, .plan-row, .ep-head) {
+    border: 0; border-radius: 26px; background-color: var(--clay); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: var(--clay-shadow);
+    transform: perspective(900px) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg)) translateY(var(--lift, 0px));
+    transition: transform .18s ease-out, box-shadow .25s var(--ease);
+  }
+  & .plan-row, & .phrase { border-radius: 18px; }
+  @media (hover: hover) {
+    & :is(.card.clickable, .sb-postcard, .pet-card, .trail-stop button:not(:disabled) .trail-card, .clip-card, .note, .phrase, .side-tools button, button.plan-row, .sk, .side-card, .sb-hero):hover {
+      --lift: -4px; box-shadow: var(--clay-lift); transform: perspective(900px) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg)) translateY(var(--lift));
+    }
+  }
+  & .sb-plan li.done .plan-row { background-color: color-mix(in srgb, var(--green) 12%, var(--clay)); }
+  & .trail-stop.locked .trail-card { box-shadow: none; background-color: transparent; border: 2px dashed var(--line-strong); }
+  & .trail-stop.now .trail-card { box-shadow: var(--clay-lift), 0 0 0 3px var(--violet); }
+
+  /* depth inside the hero: photo, mascot and the start button float above the card */
+  & .sb-hero { overflow: visible; transform-style: preserve-3d; }
+  & .sb-hero::before { border-radius: inherit; }
+  & .sb-photo { transform: translateZ(26px); box-shadow: 0 18px 30px -14px rgb(40 20 90 / .55); }
+  & .sb-marco { transform: translateZ(60px); }
+  & .sb-body { transform: translateZ(18px); }
+  & .sk { transform-style: preserve-3d; }
+  & .sk-emoji { display: inline-block; font-size: 32px; transform: translateZ(30px); filter: drop-shadow(0 8px 6px rgb(40 20 90 / .35)); }
+  & .note { transform-style: preserve-3d; }
+  & .note-icon, & .side-tools button span { transform: translateZ(28px); background: radial-gradient(circle at 30% 25%, #fff, #ede9fe 45%, #c4b5fd); box-shadow: inset 0 -4px 6px rgb(91 33 182 / .25), 0 8px 14px -6px rgb(91 33 182 / .5); border-radius: 16px; }
+
+  /* keycap buttons: a solid edge underneath that the button presses into */
+  & button.primary { box-shadow: 0 5px 0 var(--key-edge), 0 14px 22px -10px rgb(76 29 149 / .7); }
+  & button.primary:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 0 0 var(--key-edge); }
+  & .sb-go { border-radius: 22px; box-shadow: inset 0 2px 0 rgb(255 255 255 / .35), 0 9px 0 #831843, 0 24px 34px -12px rgb(190 24 93 / .75); animation: grad-pan 6s ease-in-out infinite alternate; }
+  & .sb-go:active:not(:disabled) { transform: translateY(9px); box-shadow: inset 0 2px 0 rgb(255 255 255 / .35), 0 0 0 #831843; }
+  & .sb-go-play { box-shadow: inset 0 -3px 0 rgb(0 0 0 / .12), 0 4px 0 rgb(0 0 0 / .18); }
+  & .sb-all { border: 0; background: var(--clay); box-shadow: var(--clay-shadow); }
+  & .sb-all:active { transform: translateY(5px); box-shadow: inset 0 2px 0 #fff; }
+  & .phrase:active, & .side-tools button:active, & .note:active { --lift: 3px; box-shadow: inset 0 2px 0 rgb(255 255 255 / .9), 0 1px 0 var(--clay-edge); }
+  & .lv, & .find-btn, & .sound-toggle, & .snow-toggle { border: 0; box-shadow: inset 0 -3px 0 rgb(0 0 0 / .08), 0 3px 0 var(--clay-edge), 0 8px 14px -8px rgb(70 40 160 / .5); background: var(--clay); }
+
+  /* desktop nav: three keycaps; the current one is pressed down */
+  & .tabs-nav { gap: 8px; padding: 0; background: none; }
+  & .tabs-nav button { background: var(--clay); box-shadow: inset 0 2px 0 rgb(255 255 255 / .9), 0 5px 0 var(--clay-edge), 0 12px 18px -10px rgb(70 40 160 / .5); transition: transform .12s, box-shadow .12s; }
+  & .tabs-nav button.on { transform: translateY(4px); background: var(--grad); color: #fff; box-shadow: inset 0 2px 0 rgb(255 255 255 / .3), 0 1px 0 var(--key-edge); }
+
+  /* extruded titles */
+  & .sb-page-h { filter: drop-shadow(0 1px 0 #ddd6fe) drop-shadow(0 2px 0 #c4b5fd) drop-shadow(0 2px 0 #a78bfa) drop-shadow(0 10px 10px rgb(80 40 170 / .3)); }
+  & .sb-title, & .ep-head .ep-h1, & .sb-hello { text-shadow: var(--extrude); }
+  & .sb-hello .fx-aurora { text-shadow: none; filter: drop-shadow(0 3px 0 #c4b5fd); }
+  & .sk b { filter: drop-shadow(0 2px 0 #ddd6fe) drop-shadow(0 6px 6px rgb(80 40 170 / .3)); }
+
+  /* spheres: path dots, week days and plan ticks */
+  & :is(.trail-dot, .sb-trail li span) { border: 0; background: radial-gradient(circle at 32% 26%, #fff, #ede9fe 40%, #c4b5fd); box-shadow: inset 0 -5px 8px rgb(91 33 182 / .22), 0 6px 12px -4px rgb(91 33 182 / .45), 0 0 0 5px var(--paper); color: #3b0764; }
+  & :is(.trail-stop.done .trail-dot, .sb-trail li.done span) { background: radial-gradient(circle at 32% 26%, #d1fae5, #34d399 40%, #047857); color: #fff; }
+  & :is(.trail-stop.now .trail-dot, .sb-trail li.now span) { background: radial-gradient(circle at 32% 26%, #fbcfe8, #db2777 45%, #6d28d9); color: #fff; }
+  & .side-week li { box-shadow: inset 0 -4px 0 rgb(0 0 0 / .06); }
+  & .side-week li.on { background: radial-gradient(circle at 30% 20%, #fff7d6, #fde68a 50%, #f9a8d4); box-shadow: inset 0 -4px 0 rgb(190 24 93 / .2), 0 6px 10px -6px rgb(190 24 93 / .5); }
+  & .plan-tick { box-shadow: inset 0 -3px 0 rgb(0 0 0 / .1); }
+  & .sb-bar { height: 16px; box-shadow: inset 0 3px 5px rgb(0 0 0 / .12); }
+  & .sb-bar i { box-shadow: inset 0 3px 0 rgb(255 255 255 / .4), inset 0 -3px 0 rgb(0 0 0 / .15); }
+  & .trail-week span { box-shadow: 0 4px 0 var(--key-edge), 0 10px 16px -8px rgb(76 29 149 / .7); }
+  & .fx-ring svg { filter: drop-shadow(0 3px 3px rgb(80 40 170 / .35)); }
+
+  /* quiz and game options as keycaps */
+  & :is(.choice, .opt, .option, .gm-tile, .gm-pair, .tile) { border: 0; background: var(--clay); box-shadow: inset 0 2px 0 rgb(255 255 255 / .9), 0 5px 0 var(--clay-edge), 0 12px 18px -10px rgb(70 40 160 / .45); }
+  & :is(.choice, .opt, .option, .gm-tile, .gm-pair, .tile):active:not(:disabled) { transform: translateY(5px); box-shadow: inset 0 2px 0 rgb(255 255 255 / .9), 0 0 0 var(--clay-edge); }
+}
+
+@media (max-width: 760px) {
+  :root[data-look="3d"] {
+    & .tabs-nav { gap: 6px; padding: 8px; background: var(--clay); box-shadow: var(--clay-lift); }
+    & .tabs-nav button { box-shadow: none; background: none; }
+    & .tabs-nav button.on { transform: translateY(2px); box-shadow: inset 0 2px 0 rgb(255 255 255 / .3), 0 3px 0 var(--key-edge); }
+    & .fx-bg::before { height: 40vh; }
+  }
+}
+
+@keyframes float3d { 0% { transform: translate3d(0, 0, 0) rotate(0deg); } 100% { transform: translate3d(2vw, -5vh, 0) rotate(25deg); } }
+@keyframes grid-run { to { background-position: 0 64px; } }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-look="3d"] .fx-bg::before, :root[data-look="3d"] .fx-bg i { animation: none; }
+}
+:root[data-look="3d"] .sb-hello-sub { text-shadow: none; }

@@ -1,7 +1,7 @@
 /* The "modern" look (Settings → หน้าตาแอป): glass cards over a slow aurora, Prompt headings, a floating dock.
-   Everything is scoped to :root[data-look="modern"], so the scrapbook look underneath stays intact. */
+   Everything is scoped to the modern and 3d looks (src/look3d.css builds on this one), so the scrapbook look underneath stays intact. */
 
-:root[data-look="modern"] {
+:root:is([data-look="modern"], [data-look="3d"]) {
   --paper: #f5f4fb; --surface: #ffffff; --sunk: #eeecf6;
   --ink: #16131f; --muted: #646078; --line: #e6e3f0; --line-strong: #c9c4da;
   --blue: #4f46e5; --pink: #ec4899; --pink-ink: #be185d; --yellow: #f59e0b; --green: #059669; --red: #e11d48;
@@ -23,7 +23,7 @@
   --grain: none;
 }
 @media (prefers-color-scheme: dark) {
-  :root[data-look="modern"]:not([data-theme="light"]) {
+  :root:is([data-look="modern"], [data-look="3d"]):not([data-theme="light"]) {
     --paper: #0b0a12; --surface: #16141f; --sunk: #1f1c2b;
     --ink: #f3f1fa; --muted: #a39fb8; --line: #2a2738; --line-strong: #444058;
     --blue: #818cf8; --pink: #f472b6; --pink-ink: #f9a8d4; --green: #34d399; --accent: #a78bfa; --on-accent: #0b0a12;
@@ -34,7 +34,7 @@
     --butter: #2a2210; --kraft: #1d1830; --hl: #4a3a0a; --hl-ink: #fde68a;
   }
 }
-:root[data-look="modern"][data-theme="dark"] {
+:root:is([data-look="modern"], [data-look="3d"])[data-theme="dark"] {
   --paper: #0b0a12; --surface: #16141f; --sunk: #1f1c2b;
   --ink: #f3f1fa; --muted: #a39fb8; --line: #2a2738; --line-strong: #444058;
   --blue: #818cf8; --pink: #f472b6; --pink-ink: #f9a8d4; --green: #34d399; --accent: #a78bfa; --on-accent: #0b0a12;
@@ -47,7 +47,7 @@
 
 .fx-bg { display: none; }
 
-:root[data-look="modern"] {
+:root:is([data-look="modern"], [data-look="3d"]) {
   & body { background: var(--paper); letter-spacing: .002em; }
   & h1, & h2, & h3 { letter-spacing: -.015em; }
 
@@ -198,7 +198,7 @@
 
 /* phone: the nav becomes a floating glass dock */
 @media (max-width: 760px) {
-  :root[data-look="modern"] {
+  :root:is([data-look="modern"], [data-look="3d"]) {
     /* a backdrop-filter here would make the header the containing block of the fixed dock */
     & .top { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--paper) 94%, transparent); }
     & .tabs-nav { inset: auto 12px max(10px, env(safe-area-inset-bottom)) 12px; padding: 6px; border: 1px solid var(--glass-line); border-radius: 24px; background: var(--glass); -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px); box-shadow: var(--shadow-lift); }
@@ -214,4 +214,5 @@
 
 @keyframes blob { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(6vw, 4vh) scale(1.12); } 100% { transform: translate(-4vw, 8vh) scale(.95); } }
 @keyframes grad-pan { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
-@media (prefers-reduced-motion: reduce) { :root[data-look="modern"] .fx-bg i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { :root:is([data-look="modern"], [data-look="3d"]) .fx-bg i { animation: none; } }
+:root:is([data-look="modern"], [data-look="3d"]) .trail-stop button:hover:not(:disabled) { background: none; }

@@ -239,11 +239,19 @@ export const MORE: { to: string; icon: string; label: string; note: string }[] =
   { to: '/settings', icon: '⚙️', label: 'ตั้งค่า', note: 'ชื่อ เสียง ธีม' },
 ];
 
+const LOOKS = [{ id: '3d', label: '🧊 3D' }, { id: 'modern', label: '✨ โมเดิร์น' }, { id: 'scrapbook', label: '📒 สมุดภาพ' }] as const;
+
 export function MorePage() {
+  const { s, setSettings } = useStore();
+  const look = s.look ?? '3d';
   return (
     <div className="more">
       <h1 className="sb-page-h">เพิ่มเติม</h1>
       <p className="sb-page-sub">ของที่ไม่ต้องทำทุกวัน แต่มีไว้ช่วย</p>
+      <div className="look-switch" role="radiogroup" aria-label="หน้าตาแอป">
+        <span>หน้าตาแอป</span>
+        {LOOKS.map((l) => <button key={l.id} role="radio" aria-checked={look === l.id} className={look === l.id ? 'on' : ''} onClick={() => setSettings({ look: l.id })}>{l.label}</button>)}
+      </div>
       <ul className="notes">
         {MORE.map((m, i) => (
           <li key={m.to} style={{ '--i': i } as CSSProperties}>

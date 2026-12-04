@@ -14,7 +14,7 @@ const NotionDonePage = lazy(() => import('./Account').then((m) => ({ default: m.
 const AdminPage = lazy(() => import('./Account').then((m) => ({ default: m.AdminPage })));
 const PrivacyPage = lazy(() => import('./Account').then((m) => ({ default: m.PrivacyPage })));
 import { MeBadge } from './MeBadge';
-import { Ticker, useSpotlight } from './fx';
+import { Ticker, useSpotlight, useTilt } from './fx';
 const Palette = lazy(() => import('./Palette'));
 import { NotionAutoLog } from './NotionAutoLog';
 const GamesHub = lazy(() => import('./Games').then((m) => ({ default: m.GamesHub })));
@@ -50,8 +50,10 @@ function useHash() {
       setH(location.hash.slice(1) || '/'); window.scrollTo(0, 0);
       const still = reducedMotion();
       document.querySelector('main.wrap')?.animate(
-        still ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
-        { duration: still ? 150 : 320, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+        still ? [{ opacity: 0 }, { opacity: 1 }]
+          : document.documentElement.dataset.look === '3d' ? [{ opacity: 0, transform: 'perspective(1200px) rotateX(-10deg) translateY(28px) scale(.97)' }, { opacity: 1, transform: 'none' }]
+          : [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
+        { duration: still ? 150 : 420, easing: 'cubic-bezier(.2, .8, .2, 1)' });
     };
     addEventListener('hashchange', f); return () => removeEventListener('hashchange', f);
   }, []);
@@ -94,6 +96,7 @@ export default function App() {
   useStudyTimer();
   useEffect(startMemberSync, []);
   useSpotlight();
+  useTilt();
   const [pal, setPal] = useState(false);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {

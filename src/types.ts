@@ -52,7 +52,7 @@ export type VideoFile = { topics: { id: string; name_th: string }[]; videos: Vid
 
 export type Settings = {
   profile: Profile; name: string;
-  theme: 'auto' | 'light' | 'dark'; look?: 'modern' | 'scrapbook'; music: boolean; musicTrack: TrackId; musicVol: number; sfx: boolean;
+  theme: 'auto' | 'light' | 'dark'; look?: '3d' | 'modern' | 'scrapbook'; music: boolean; musicTrack: TrackId; musicVol: number; sfx: boolean;
   season: SeasonPref; xmasYear?: number; xmasHintYear?: number;
   stt: 'auto' | 'local' | 'eleven' | 'webspeech'; aiModel: string;
   /** Personal details: kept in this browser only, never synced or sent to a server. */

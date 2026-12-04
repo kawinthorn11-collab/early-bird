@@ -101,3 +101,27 @@ export function useSpotlight() {
     return () => { removeEventListener('pointermove', move); document.removeEventListener('pointerleave', park); };
   }, []);
 }
+
+const TILT = '.card.clickable, .sb-hero, .sb-postcard, .pet-card, .trail-card, .clip-card, .note, .side-tools button, .sk, .side-card, .pt-card, .plan-row, .phrase';
+/** In the 3D look, the card under the pointer leans toward it (Magic UI "3D Card"). CSS reads --rx / --ry. */
+export function useTilt() {
+  useEffect(() => {
+    if (!matchMedia('(hover: hover)').matches || reducedMotion()) return;
+    let last: HTMLElement | null = null;
+    const flat = () => { last?.style.removeProperty('--rx'); last?.style.removeProperty('--ry'); last = null; };
+    const move = (e: PointerEvent) => {
+      if (document.documentElement.dataset.look !== '3d') { flat(); return; }
+      const el = (e.target as Element | null)?.closest?.<HTMLElement>(TILT) ?? null;
+      if (el !== last) flat();
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const k = Math.min(1, 380 / Math.max(r.width, r.height)) * 7;
+      el.style.setProperty('--rx', `${(((e.clientX - r.left) / r.width) - 0.5) * 2 * k}deg`);
+      el.style.setProperty('--ry', `${(0.5 - ((e.clientY - r.top) / r.height)) * 2 * k}deg`);
+      last = el;
+    };
+    addEventListener('pointermove', move, { passive: true });
+    document.addEventListener('pointerleave', flat);
+    return () => { removeEventListener('pointermove', move); document.removeEventListener('pointerleave', flat); };
+  }, []);
+}

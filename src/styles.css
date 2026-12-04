@@ -2101,3 +2101,12 @@ div.plan-row { grid-template-columns: 34px 1fr; }
   .fx-marquee { overflow-x: auto; } .fx-marquee-track + .fx-marquee-track { display: none; }
   .fx-scroll { display: none; }
 }
+
+/* look switch on the More page */
+.look-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0; }
+.look-switch > span { font: 600 15px var(--font-head); color: var(--muted); }
+.look-switch button { min-height: 38px; padding: 4px 14px; border-radius: 999px; font-size: 15px; }
+.look-switch button.on { background: var(--ink); color: var(--paper); }
+:root[data-look="3d"] .look-switch button { border: 0; background: var(--clay); box-shadow: inset 0 2px 0 rgb(255 255 255 / .9), 0 4px 0 var(--clay-edge), 0 10px 16px -8px rgb(70 40 160 / .5); }
+:root[data-look="3d"] .look-switch button.on { transform: translateY(3px); background: var(--grad); color: #fff; box-shadow: 0 1px 0 var(--key-edge); }
+:root[data-look="modern"] .look-switch button.on { border-color: transparent; background: var(--grad); color: #fff; }
