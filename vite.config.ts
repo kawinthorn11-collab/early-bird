@@ -10,13 +10,13 @@ function contentSecurityPolicy(mode: string) {
   const notion = origin(env.VITE_NOTION_PROXY), auth = origin(env.VITE_FIREBASE_AUTH_DOMAIN);
   return [
     "default-src 'self'",
-    "script-src 'self' https://www.youtube.com https://s.ytimg.com https://apis.google.com https://www.gstatic.com",
+    "script-src 'self' https://www.youtube.com https://s.ytimg.com https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://i.ytimg.com https://*.googleusercontent.com https://www.gstatic.com",
     "font-src 'self' data:",
     "media-src 'self' blob: data:",
-    `connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com ${notion}`.trim(),
-    `frame-src https://www.youtube-nocookie.com https://www.youtube.com https://accounts.google.com ${auth}`.trim(),
+    `connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com ${notion}`.trim(),
+    `frame-src https://www.youtube-nocookie.com https://www.youtube.com https://accounts.google.com https://www.google.com https://www.recaptcha.net ${auth}`.trim(),
     "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'",
   ].join('; ');
 }

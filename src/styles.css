@@ -1996,3 +1996,5 @@ div.plan-row { grid-template-columns: 34px 1fr; }
 .acc-del-open { color: var(--xred); }
 .acc-del-go { background: var(--xred); color: #fff; }
 .acc-del-go:disabled { opacity: .4; }
+/* the reCAPTCHA badge would cover the bottom tab bar; the footer carries the notice Google requires instead */
+.grecaptcha-badge { visibility: hidden; }
