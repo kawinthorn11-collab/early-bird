@@ -17,6 +17,20 @@ const num = (v, lo, hi) => (Number.isFinite(+v) ? Math.min(hi, Math.max(lo, Math
 const FEELINGS = ['😀 สนุก', '🙂 ดี', '😐 เฉย ๆ', '😣 ยาก'];
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const KINDS = { 'บทเรียน': '✅', 'ข้อสอบจำลอง': '🏁', 'คลิปฝึก': '🎬', 'วัดระดับ': '🏅', TOEIC: '📝', 'สัตว์เลี้ยง': '🐾' };
+const NONCE = /^[A-Za-z0-9_-]{16,64}$/;
+/** The OAuth state carries the app's one-time nonce and its return address, so the app can refuse a Notion link it did not start. */
+const packState = (nonce, back) => (NONCE.test(nonce ?? '') ? `${nonce}.${back}` : back);
+const unpackState = (s) => { const i = s.indexOf('.'); const n = s.slice(0, i); return i > 0 && NONCE.test(n) && s.slice(i + 1).startsWith('http') ? { nonce: n, back: s.slice(i + 1) } : { nonce: '', back: s }; };
+
+/** At most LIMIT data requests a minute from one address. Uses Cloudflare's rate-limit binding when the Worker has one,
+ * otherwise a counter in this isolate, which still stops a single script hammering the proxy. */
+const LIMIT = 60, seen = new Map();
+async function tooMany(env, ip) {
+  if (env.LIMITER) return !(await env.LIMITER.limit({ key: ip })).success;
+  const now = Date.now(), w = seen.get(ip);
+  if (!w || now - w.t > 60000) { seen.set(ip, { t: now, n: 1 }); if (seen.size > 5000) seen.clear(); return false; }
+  return ++w.n > LIMIT;
+}
 const isDay = (d) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
 
 /** Tables copied before activity types existed get the two newer columns added once. */
@@ -45,12 +59,12 @@ export default {
       const back = url.searchParams.get('return') ?? '';
       if (!allowed(env).some((o) => back.startsWith(o + '/'))) return new Response('unknown app address', { status: 400 });
       const go = new URL('https://api.notion.com/v1/oauth/authorize');
-      go.search = new URLSearchParams({ client_id: env.NOTION_CLIENT_ID, response_type: 'code', owner: 'user', redirect_uri: `${url.origin}/callback`, state: back }).toString();
+      go.search = new URLSearchParams({ client_id: env.NOTION_CLIENT_ID, response_type: 'code', owner: 'user', redirect_uri: `${url.origin}/callback`, state: packState(url.searchParams.get('nonce'), back) }).toString();
       return Response.redirect(go.toString(), 302);
     }
 
     if (url.pathname === '/callback') {
-      const back = url.searchParams.get('state') ?? '';
+      const { nonce, back } = unpackState(url.searchParams.get('state') ?? '');
       if (!allowed(env).some((o) => back.startsWith(o + '/'))) return new Response('unknown app address', { status: 400 });
       const code = url.searchParams.get('code');
       if (!code) return Response.redirect(`${back}#/notion-done/cancel`, 302);
@@ -65,11 +79,12 @@ export default {
       let db = null;
       for (let i = 0; i < 4 && !db; i++) { if (i) await new Promise((ok) => setTimeout(ok, 1500)); db = await findLog(t.access_token, t.duplicated_template_id); }
       const payload = btoa(unescape(encodeURIComponent(JSON.stringify({ t: t.access_token, db, ws: t.workspace_name ?? '' })))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-      return Response.redirect(`${back}#/notion-done/${payload}`, 302);
+      return Response.redirect(`${back}#/notion-done/${nonce ? `${nonce}~` : ''}${payload}`, 302);
     }
 
     const h = cors(env, origin);
     if (req.method !== 'POST' || !h['Access-Control-Allow-Origin']) return json({ error: 'not allowed' }, 403, h);
+    if (await tooMany(env, req.headers.get('CF-Connecting-IP') ?? 'unknown')) return json({ error: 'too many requests' }, 429, { ...h, 'Retry-After': '60' });
     const body = await req.json().catch(() => ({}));
     if (!body.token) return json({ error: 'no token' }, 400, h);
 

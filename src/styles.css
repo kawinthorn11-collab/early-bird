@@ -1992,3 +1992,7 @@ div.plan-row { grid-template-columns: 34px 1fr; }
 .gm-end { text-align: center; } .gm-end-h { font: 700 26px var(--font-display); margin: 0; } .gm-score b { font: 700 56px var(--font-display); }
 .gm-end .pt-row { justify-content: center; }
 @media (max-width: 520px) { .gm-opts, .gm-cols { grid-template-columns: 1fr; } .gm-cols { gap: 16px; } }
+.acc-delete { border: 2px dashed color-mix(in srgb, var(--xred) 50%, transparent); background: var(--surface); }
+.acc-del-open { color: var(--xred); }
+.acc-del-go { background: var(--xred); color: #fff; }
+.acc-del-go:disabled { opacity: .4; }

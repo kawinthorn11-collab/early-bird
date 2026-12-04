@@ -7,7 +7,7 @@ import { activitiesOf, unlogged } from './notionActivity';
 import { exportAll } from './db';
 import { todayISO } from './dates';
 import { memberStats, bangkokDay, type MemberRow } from './adminStats';
-import { accountReady, FREE_DAYS, loadMembers, finishSignInLink, sendSignInLink, signInWithGoogle, signOutNow, watchUser } from './membership';
+import { deleteMyAccount, useSignedIn, accountReady, FREE_DAYS, loadMembers, finishSignInLink, sendSignInLink, signInWithGoogle, signOutNow, watchUser } from './membership';
 import { Back, go } from './ui';
 import { marco } from './pics';
 import { PATH } from './path';
@@ -114,6 +114,8 @@ export function AccountPage() {
         <p className="acc-note">เก็บบันทึกว่าเรียนวันไหน ได้กี่คะแนน ไว้แนบตอนยื่นทุน ไม่เชื่อมก็ใช้แอปได้ครบ</p>
         <NotionCard />
       </section>
+
+      <DeleteAccount />
 
       <section className="acc-card acc-warn" role="note">
         <h2>💾 สำรองข้อมูลเป็นไฟล์</h2>
@@ -271,6 +273,39 @@ export function NotionAfterLesson({ entry, logKey }: { entry: LogEntry; logKey?:
   );
 }
 
+/** Erase the server copy of everything and the sign-in account; optionally this device's progress too. */
+function DeleteAccount() {
+  const { s } = useStore();
+  const signed = useSignedIn();
+  const [open, setOpen] = useState(false);
+  const [word, setWord] = useState('');
+  const [local, setLocal] = useState(false);
+  const [state, setState] = useState<'idle' | 'busy' | 'done' | 'error'>('idle');
+  if (!accountReady || signed !== true) return null;
+  const go2 = async () => {
+    setState('busy');
+    try {
+      await deleteMyAccount(s.friendCode);
+      if (local) { localStorage.clear(); sessionStorage.clear(); indexedDB.deleteDatabase('bu-english'); setTimeout(() => location.replace(location.pathname), 600); }
+      setState('done');
+    } catch { setState('error'); }
+  };
+  return (
+    <section className="acc-card acc-delete">
+      <h2>🗑️ ลบบัญชี</h2>
+      {state === 'done' ? <p>ลบบัญชีและข้อมูลบนเซิร์ฟเวอร์เรียบร้อยแล้ว{local ? ' กำลังล้างข้อมูลในเครื่อง…' : ' ความคืบหน้าในเครื่องนี้ยังอยู่ ใช้ต่อแบบไม่ล็อกอินได้'}</p>
+        : !open ? <button className="link acc-del-open" onClick={() => setOpen(true)}>ลบบัญชีและข้อมูลทั้งหมดบนเซิร์ฟเวอร์…</button>
+        : <>
+            <p className="acc-note">จะลบถาวร กู้คืนไม่ได้: ความคืบหน้าที่ซิงก์ไว้ โปรไฟล์และรหัสเพื่อน รายชื่อเพื่อนและคำขอ ข้อมูลสมาชิก และบัญชีล็อกอิน · บันทึกใน Notion เป็นของคุณ ไม่ถูกลบ</p>
+            <label className="check"><input type="checkbox" checked={local} onChange={(e) => setLocal(e.target.checked)} /> ลบความคืบหน้าในเครื่องนี้ด้วย</label>
+            <label className="acc-field">พิมพ์คำว่า <b>ลบบัญชี</b> เพื่อยืนยัน<input value={word} onChange={(e) => setWord(e.target.value)} /></label>
+            <div className="pt-row"><button className="acc-del-go" disabled={word.trim() !== 'ลบบัญชี' || state === 'busy'} onClick={go2}>{state === 'busy' ? 'กำลังลบ…' : 'ลบถาวร'}</button><button className="link" onClick={() => { setOpen(false); setWord(''); }}>ยกเลิก</button></div>
+            {state === 'error' && <p className="acc-note">ลบไม่สำเร็จ ลองกดอีกครั้ง ถ้าระบบให้ยืนยันด้วย Google ให้เลือกบัญชีเดิม</p>}
+          </>}
+    </section>
+  );
+}
+
 /** Privacy and terms, linked from the Notion integration settings. */
 export function PrivacyPage() {
   return (
@@ -284,6 +319,7 @@ export function PrivacyPage() {
           <li>ถ้าเข้าสู่ระบบ เซิร์ฟเวอร์ (Firebase) เก็บรหัสสมาชิก วันที่สมัคร จำนวนวันที่เข้ามาเรียน และสำเนาความคืบหน้าการเรียนเพื่อซิงก์ข้ามเครื่อง (บทที่เรียน คะแนน คำตอบแบบฝึก คำศัพท์ที่จด XP สัตว์เลี้ยง ผลวัดระดับ ชื่อเล่น อวาตาร์) อ่านได้เฉพาะบัญชีของคุณ การยืนยันตัวตนทำโดย Google เราไม่เห็นรหัสผ่าน ฟอร์มข้อมูลส่วนตัวไม่ขึ้นเซิร์ฟเวอร์</li>
           <li>ถ้าเปิดระบบเพื่อน (ไม่บังคับ) เซิร์ฟเวอร์เก็บเพิ่ม: ชื่อเล่น อวาตาร์ ระดับภาษา เลเวลและชื่อสัตว์เลี้ยง วันติดกัน จำนวนวันที่เรียนสัปดาห์นี้ XP รหัสเพื่อน คำขอเป็นเพื่อน และรายชื่อเพื่อน กฎของเซิร์ฟเวอร์ให้อ่านได้เฉพาะเพื่อนที่คุณกดรับ ปิดระบบเพื่อนแล้วโปรไฟล์และรหัสถูกลบ</li>
           <li>ถ้าเชื่อม Notion แอปเขียนบันทึกการเรียนลงหน้า Notion ของคุณเองเท่านั้น โทเค็นของ Notion เก็บในเบราว์เซอร์ของคุณ ตัวกลาง (Cloudflare Worker) ส่งต่อคำขอให้ Notion โดยไม่เก็บอะไรไว้</li>
+          <li>ลบบัญชีและข้อมูลทั้งหมดบนเซิร์ฟเวอร์ได้เองที่หน้าบัญชี (ลบถาวร) และส่งออกความคืบหน้าเป็นไฟล์ได้ก่อนลบ</li>
           <li>ไม่ขาย ไม่แชร์ และไม่ใช้ข้อมูลเพื่อโฆษณา</li>
         </ul>
       </section>

@@ -127,3 +127,33 @@ export async function loadMembers(): Promise<MemberRow[] | 'signedout' | 'denied
     throw e;
   }
 }
+
+/**
+ * Removes everything the server holds for the signed-in learner, then the sign-in account itself (PDPA: the right to erasure).
+ * Each step deletes what exists and skips what does not, so pressing the button again after a failure finishes the job.
+ * Friends' own lists may still name this learner, but with the profile gone they can no longer read anything.
+ */
+export async function deleteMyAccount(friendCode?: string): Promise<'done' | 'signedout'> {
+  const { auth, store, a, db } = await fb();
+  await (a as { authStateReady?: () => Promise<void> }).authStateReady?.();
+  const u = a.currentUser;
+  if (!u) return 'signedout';
+  const all = async (q: ReturnType<typeof store.query> | ReturnType<typeof store.collection>) => Promise.all((await store.getDocs(q)).docs.map((d) => store.deleteDoc(d.ref)));
+  const reqs = store.collection(db, 'requests');
+  await all(store.query(reqs, store.where('from', '==', u.uid)));
+  await all(store.query(reqs, store.where('to', '==', u.uid)));
+  await all(store.collection(db, 'friends', u.uid, 'list'));
+  await store.deleteDoc(store.doc(db, 'profiles', u.uid));
+  if (friendCode) await store.deleteDoc(store.doc(db, 'codes', friendCode)).catch(() => {});
+  await store.deleteDoc(store.doc(db, 'sync', u.uid));
+  await store.deleteDoc(store.doc(db, 'members', u.uid));
+  try { await auth.deleteUser(u); }
+  catch (e) {
+    if ((e as { code?: string }).code !== 'auth/requires-recent-login') throw e;
+    await auth.reauthenticateWithPopup(u, new auth.GoogleAuthProvider());
+    await auth.deleteUser(u);
+  }
+  for (const k of [SIGNED_IN, 'eb-sync-uid', 'eb-synced-at', 'eb-settings-at']) localStorage.removeItem(k);
+  dispatchEvent(new Event(AUTH_EVENT));
+  return 'done';
+}

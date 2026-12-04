@@ -7,7 +7,11 @@ import App from './App';
 import { StoreProvider } from './store';
 import './styles.css';
 
-createRoot(document.getElementById('root')!).render(<StoreProvider><App /></StoreProvider>);
+// GitHub Pages cannot send frame-blocking headers, so a page that finds itself inside another site's frame refuses to run
+// (stops clickjacking: another site overlaying invisible buttons on this one).
+const framed = (() => { try { return window.top !== window.self; } catch { return true; } })();
+if (framed) document.getElementById('root')!.textContent = 'Early Bird เปิดได้จากเว็บของตัวเองเท่านั้น';
+else createRoot(document.getElementById('root')!).render(<StoreProvider><App /></StoreProvider>);
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   addEventListener('load', () => navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { updateViaCache: 'none' })

@@ -24,7 +24,8 @@ service cloud.firestore {
         && request.resource.data.activeDays == resource.data.activeDays + 1
         && isDay(request.resource.data.lastActive)
         && request.resource.data.lastActive > resource.data.lastActive;
-      allow delete: if false;
+      // a learner can erase their own record (account deletion); nobody else can
+      allow delete: if request.auth != null && request.auth.uid == uid;
     }
 
     function signedIn() { return request.auth != null; }

@@ -19,9 +19,13 @@ export function useNotion() {
 }
 
 /** Opens Notion's consent page; Notion copies the Learning Log template into the learner's workspace and comes back. */
+/** One-time value for this tab's connect attempt: a Notion link someone else started (a forged return link) will not carry it. */
+const NONCE_KEY = 'eb-notion-nonce';
 export function connectNotion() {
   if (!PROXY) return;
-  location.href = `${PROXY}/start?return=${encodeURIComponent(location.origin + location.pathname)}`;
+  const nonce = Array.from(crypto.getRandomValues(new Uint8Array(18)), (b) => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'[b % 64]).join('');
+  sessionStorage.setItem(NONCE_KEY, nonce);
+  location.href = `${PROXY}/start?return=${encodeURIComponent(location.origin + location.pathname)}&nonce=${nonce}`;
 }
 export const disconnectNotion = () => setLink(null);
 
@@ -29,8 +33,12 @@ export const disconnectNotion = () => setLink(null);
 export function finishNotion(payload: string): 'ok' | 'cancel' | 'error' | 'nodb' {
   history.replaceState(null, '', `${location.pathname}#/`);
   if (payload === 'cancel' || payload === 'error') return payload;
+  const expected = sessionStorage.getItem(NONCE_KEY);
+  sessionStorage.removeItem(NONCE_KEY);
+  const [nonce, data] = payload.includes('~') ? payload.split('~', 2) : ['', payload];
+  if (!expected || nonce !== expected) return 'error';
   try {
-    const b64 = payload.replace(/-/g, '+').replace(/_/g, '/');
+    const b64 = data.replace(/-/g, '+').replace(/_/g, '/');
     const l = JSON.parse(decodeURIComponent(escape(atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4))))) as NotionLink;
     if (!l.t) return 'error';
     setLink(l);
