@@ -138,13 +138,14 @@ export async function tutor(req, res) {
     .slice(-12).map((m) => ({ role: m.role, content: m.content.slice(0, 2000) }));
   if (!msgs.length || msgs.at(-1).role !== 'user') return send(res, 400, { error: 'ask something first' });
   const context = typeof body.context === 'string' ? body.context.slice(0, 2500) : '';
+  const spoken = body.voice ? [{ role: 'system', content: 'This reply will be read aloud by a voice, as a spoken conversation. Answer in 2 to 4 short spoken sentences: no markdown, bullets, lists, emoji or symbols. Say an English example once, naturally. End with a short question back when it helps the conversation.' }] : [];
   const errors = [];
   for (const model of TUTOR_MODELS) {
     let sent = false;
     try {
       const r = await fetch(`${ROUTER}/chat/completions`, {
         method: 'POST', headers: routerHeaders(),
-        body: JSON.stringify({ model, stream: true, max_tokens: 900, temperature: 0.5, messages: [{ role: 'system', content: TUTOR_PROMPT }, ...(context ? [{ role: 'system', content: `Student progress (from the app):\n${context}` }] : []), ...msgs] }),
+        body: JSON.stringify({ model, stream: true, max_tokens: body.voice ? 300 : 900, temperature: 0.5, messages: [{ role: 'system', content: TUTOR_PROMPT }, ...(context ? [{ role: 'system', content: `Student progress (from the app):\n${context}` }] : []), ...spoken, ...msgs] }),
         signal: AbortSignal.timeout(45000),
       });
       if (!r.ok || !r.body) { errors.push(`${model} ${r.status}`); continue; }
@@ -171,6 +172,45 @@ export async function tutor(req, res) {
     }
   }
   return send(res, 503, { error: process.env.NINEROUTER_API_KEY ? `ทุกโมเดลไม่ตอบ (${errors.join('; ')})` : '9Router ต้องใช้ API key ใส่ NINEROUTER_API_KEY ใน .env' });
+}
+
+// Mr.Pete's voice: a Thai male voice on eleven_v4_turbo. multilingual_v2 does not list Thai and mangled it (Scribe heard back
+// 25-64% of a Thai test line); v4_turbo was heard back 100% for every Thai voice tried, with first audio in ~0.4 s.
+const PETE_VOICE = process.env.TUTOR_VOICE_ID || 'JTfQv1rq84UdcXVunY5m'; // Ake
+const forSpeech = (t) => String(t).replace(/```[\s\S]*?```/g, ' ').replace(/[*_#`>|~]/g, '').replace(/^\s*[-•]\s*/gm, '').replace(/https?:\/\/\S+/g, '').replace(/\s+\n/g, '\n').trim().slice(0, 1500);
+
+export async function tutorVoice(req, res) {
+  const key = process.env.ELEVENLABS_API_KEY;
+  if (!key) return send(res, 503, { error: 'no ElevenLabs key' });
+  const text = forSpeech(JSON.parse((await readBody(req, 2e4)).toString('utf8')).text ?? '');
+  if (!text) return send(res, 400, { error: 'nothing to say' });
+  const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${PETE_VOICE}/stream?output_format=mp3_44100_64`, {
+    method: 'POST', headers: { 'xi-api-key': key, 'content-type': 'application/json' },
+    body: JSON.stringify({ text, model_id: 'eleven_v4_turbo' }),
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!r.ok || !r.body) return send(res, 502, { error: `ElevenLabs TTS ${r.status}` });
+  res.statusCode = 200; res.setHeader('content-type', 'audio/mpeg');
+  for await (const c of r.body) res.write(c);
+  res.end();
+}
+
+/** Speech to text for questions to Mr.Pete. Set to Thai: Scribe then writes Thai in Thai script and English words in English,
+ * while auto-detect turns Thai with English mixed in into romanised Thai. */
+export async function tutorHear(req, res) {
+  const key = process.env.ELEVENLABS_API_KEY;
+  if (!key) return send(res, 503, { error: 'no ElevenLabs key' });
+  const buf = await readBody(req, 5e6);
+  if (buf.length < 800) return send(res, 200, { text: '' });
+  const fd = new FormData();
+  fd.append('model_id', 'scribe_v1');
+  fd.append('language_code', 'tha');
+  fd.append('tag_audio_events', 'false');
+  fd.append('file', new Blob([buf], { type: req.headers['content-type'] || 'audio/webm' }), 'question.webm');
+  const r = await fetch('https://api.elevenlabs.io/v1/speech-to-text', { method: 'POST', headers: { 'xi-api-key': key }, body: fd, signal: AbortSignal.timeout(30000) });
+  if (!r.ok) return send(res, 502, { error: `ElevenLabs STT ${r.status}` });
+  const d = await r.json();
+  return send(res, 200, { text: (d.text || '').trim() });
 }
 
 function readBody(req, limit = 25 * 1024 * 1024) {
@@ -236,6 +276,8 @@ export function apiMiddleware() {
       }
 
       if (url.pathname === '/api/tutor' && req.method === 'POST') return await tutor(req, res);
+      if (url.pathname === '/api/tutor-voice' && req.method === 'POST') return await tutorVoice(req, res);
+      if (url.pathname === '/api/tutor-hear' && req.method === 'POST') return await tutorHear(req, res);
 
       if (url.pathname === '/api/dream' && req.method === 'POST') {
         const body = JSON.parse((await readBody(req, 1e5)).toString('utf8'));

@@ -4,6 +4,9 @@ export const HAS_SERVER = import.meta.env.DEV;
 const PROXY = (import.meta.env.VITE_NOTION_PROXY as string | undefined)?.replace(/\/$/, '');
 /** Mr.Pete: the dev server locally, otherwise the Cloudflare Worker, which reaches 9Router on the owner's Mac. */
 export const TUTOR_API = HAS_SERVER ? '/api/tutor' : PROXY ? `${PROXY}/tutor` : '';
+/** Mr.Pete's voice (text → speech) and ears (speech → text). */
+export const TUTOR_VOICE = TUTOR_API && (HAS_SERVER ? '/api/tutor-voice' : `${PROXY}/tutor/voice`);
+export const TUTOR_HEAR = TUTOR_API && (HAS_SERVER ? '/api/tutor-hear' : `${PROXY}/tutor/hear`);
 export const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
 
 /** guide/ake speak Thai; the rest are English voices (see VOICES in scripts/generate-audio.mjs). */
@@ -38,6 +41,21 @@ let current: HTMLAudioElement | null = null;
 export function stopAll() {
   current?.pause(); current = null;
   if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+
+/** Play an audio blob on the shared (iOS-unlocked) element. Resolves when it ends or is stopped. */
+export function playBlob(b: Blob): Promise<void> {
+  stopAll();
+  if (!player) return Promise.resolve();
+  const a = player, url = URL.createObjectURL(b);
+  a.onended = a.onerror = a.onloadedmetadata = null;
+  a.src = url; a.defaultPlaybackRate = a.playbackRate = 1;
+  current = a;
+  return new Promise((res) => {
+    const done = () => { URL.revokeObjectURL(url); a.onpause = null; res(); };
+    a.onended = a.onerror = a.onpause = done;
+    a.play().catch(done);
+  });
 }
 
 export async function hasFile(voice: Voice, text: string, slow = false) {

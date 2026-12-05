@@ -2142,3 +2142,13 @@ div.plan-row { grid-template-columns: 34px 1fr; }
   .tutor-fab b { display: none; }
   .tutor-box { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 84px); }
 }
+.tutor-say { align-self: flex-end; padding: 4px 8px; border-radius: 999px; font-size: 16px; }
+.tutor-mic { flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: 20px; }
+.tutor-talk { position: sticky; bottom: 10px; z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 12px 14px; border-radius: 24px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-soft); }
+.tutor-talk p { margin: 0; text-align: center; }
+.tutor-orb { --lv: 0; position: relative; display: grid; place-items: center; width: 96px; height: 96px; padding: 0; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); font-size: 38px; box-shadow: 0 0 0 calc(6px + var(--lv) * 22px) color-mix(in srgb, var(--accent) 22%, transparent); transition: box-shadow 90ms linear, transform var(--dur-2) var(--ease); }
+.tutor-talk.hear .tutor-orb, .tutor-talk.think .tutor-orb { animation: tutor-breathe 1.4s ease-in-out infinite; background: var(--muted); }
+.tutor-talk.speak .tutor-orb { animation: tutor-breathe .9s ease-in-out infinite; }
+@keyframes tutor-breathe { 50% { transform: scale(1.07); } }
+.tutor-phase { min-height: 1.6em; font-weight: 600; }
+@media (max-width: 760px) { .tutor-talk { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 84px); } }
