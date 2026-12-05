@@ -179,7 +179,7 @@ export default function App() {
       {xmas && <Snow />}
       {pal && <Suspense fallback={null}><Palette onClose={() => setPal(false)} /></Suspense>}
       <NotionAutoLog />
-      {TUTOR_API && route !== 'tutor' && <button className="tutor-fab" onClick={() => go('/tutor')} title="ถาม Mr.Pete"><span aria-hidden="true">🎓</span><b>ถาม Mr.Pete</b></button>}
+      {TUTOR_API && route !== 'tutor' && <button className="tutor-fab" onClick={() => { sessionStorage.setItem('eb-tutor-from', location.hash); go('/tutor'); }} title="ถาม Mr.Pete"><span aria-hidden="true">🎓</span><b>ถาม Mr.Pete</b></button>}
       <main className="wrap"><div className="page-in" key={h}><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></div></main>
       <footer className="foot">
         <Disclaimer />

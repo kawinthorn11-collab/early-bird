@@ -2,6 +2,8 @@
 // or the Worker; the server side holds the key and the tutor's instructions. The chat stays in this browser only.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { TUTOR_API } from './audio';
+import { useStore } from './store';
+import { tutorContext } from './tutorContext';
 
 type Msg = { role: 'user' | 'assistant'; content: string };
 const KEY = 'eb-tutor';
@@ -11,6 +13,8 @@ const STARTERS = [
   'present perfect ใช้ตอนไหน',
   'ท่องศัพท์ยังไงให้จำได้นาน',
   'ช่วงนี้เครียดเรื่องเรียน ทำยังไงดี',
+  'ตอนนี้ผมเรียนถึงไหนแล้ว ควรทวนอะไร',
+  'สรุปบทเรียนวันนี้ให้หน่อย',
 ];
 
 const load = (): Msg[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]'); } catch { return []; } };
@@ -23,6 +27,7 @@ const inline = (line: string) => line.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/g).
 const fmt = (t: string): ReactNode => t.split('\n').map((line, i) => <span key={i}>{i > 0 && <br />}{inline(line)}</span>);
 
 export function TutorPage() {
+  const { p } = useStore();
   const [msgs, setMsgs] = useState<Msg[]>(load);
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState(false);
@@ -43,7 +48,7 @@ export function TutorPage() {
     const ac = new AbortController(); stop.current = ac;
     let out = '';
     try {
-      const r = await fetch(TUTOR_API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: next }), signal: ac.signal });
+      const r = await fetch(TUTOR_API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: next, context: tutorContext(p, sessionStorage.getItem('eb-tutor-from') ?? '') }), signal: ac.signal });
       if (!r.ok || !r.body) throw new Error((await r.json().catch(() => null))?.error ?? `HTTP ${r.status}`);
       const rd = r.body.getReader(); const dec = new TextDecoder();
       for (;;) {
