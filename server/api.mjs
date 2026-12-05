@@ -171,6 +171,7 @@ export async function tutor(req, res) {
       errors.push(`${model} ${err.message}`);
     }
   }
+  if (errors.length && errors.every((e) => / 429$/.test(e))) return send(res, 503, { error: 'วันนี้ Mr.Pete ตอบครบโควต้าฟรีของโมเดลแล้ว ลองใหม่อีกครั้งภายหลังนะครับ' });
   return send(res, 503, { error: process.env.NINEROUTER_API_KEY ? `ทุกโมเดลไม่ตอบ (${errors.join('; ')})` : '9Router ต้องใช้ API key ใส่ NINEROUTER_API_KEY ใน .env' });
 }
 
