@@ -5,4 +5,5 @@ compatibility_date = "2026-11-01"
 [vars]
 APP_ORIGINS = "https://kawinthorn11-collab.github.io,http://127.0.0.1:5190"
 NOTION_CLIENT_ID = ""
+FIREBASE_PROJECT_ID = "earlybu"
 # secret, set with: npx wrangler secret put NOTION_CLIENT_SECRET

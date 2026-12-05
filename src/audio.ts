@@ -4,9 +4,10 @@ export const HAS_SERVER = import.meta.env.DEV;
 const PROXY = (import.meta.env.VITE_NOTION_PROXY as string | undefined)?.replace(/\/$/, '');
 /** Mr.Pete: the dev server locally, otherwise the Cloudflare Worker, which reaches 9Router on the owner's Mac. */
 export const TUTOR_API = HAS_SERVER ? '/api/tutor' : PROXY ? `${PROXY}/tutor` : '';
-/** Mr.Pete's voice (text → speech) and ears (speech → text). */
-export const TUTOR_VOICE = TUTOR_API && (HAS_SERVER ? '/api/tutor-voice' : `${PROXY}/tutor/voice`);
-export const TUTOR_HEAR = TUTOR_API && (HAS_SERVER ? '/api/tutor-hear' : `${PROXY}/tutor/hear`);
+/** Mr.Pete's voice (text → speech) and ears (speech → text). Off: the ElevenLabs quota is used up and the owner chose
+ * not to use voice. Put back `HAS_SERVER ? '/api/tutor-voice' : ''` (and '/api/tutor-hear') to bring talk mode back on the dev server. */
+export const TUTOR_VOICE: string = '';
+export const TUTOR_HEAR: string = '';
 export const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
 
 /** guide/ake speak Thai; the rest are English voices (see VOICES in scripts/generate-audio.mjs). */

@@ -66,6 +66,14 @@ export async function signOutNow() {
   localStorage.removeItem(SIGNED_IN); dispatchEvent(new Event(AUTH_EVENT));
 }
 
+/** The signed-in learner's Firebase ID token, for services that must know who is asking (Mr.Pete); null when signed out. */
+export async function idToken(): Promise<string | null> {
+  if (!accountReady || !localStorage.getItem(SIGNED_IN)) return null;
+  const { auth, a } = await fb();
+  const u = a.currentUser ?? await new Promise<User | null>((ok) => { const off = auth.onAuthStateChanged(a, (x) => { off(); ok(x); }); });
+  return u ? u.getIdToken() : null;
+}
+
 export function watchUser(cb: (u: User | null) => void) {
   if (!accountReady) { cb(null); return () => {}; }
   let off = () => {};

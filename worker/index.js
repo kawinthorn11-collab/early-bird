@@ -7,7 +7,7 @@ const VERSION = '2022-06-28';
 
 const allowed = (env) => env.APP_ORIGINS.split(',').map((s) => s.trim());
 const cors = (env, origin) => (allowed(env).includes(origin)
-  ? { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', Vary: 'Origin' }
+  ? { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Authorization', Vary: 'Origin' }
   : {});
 const json = (body, status, headers) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...headers } });
 const notion = (token, path, init = {}) => fetch(`${NOTION}${path}`, { ...init, headers: { Authorization: `Bearer ${token}`, 'Notion-Version': VERSION, 'Content-Type': 'application/json', ...init.headers } });
@@ -50,17 +50,43 @@ async function findLog(token, templateId) {
 }
 
 /** Mr.Pete: passes the question to the tutor gateway on the owner's Mac (through its tunnel) and streams the answer back.
- * Also /tutor/voice (reply read aloud) and /tutor/hear (speech to text). The gateway checks TUTOR_TOKEN, so the tunnel address alone is not enough to use it. */
+ * The gateway checks TUTOR_TOKEN, so the tunnel address alone is not enough to use it. */
 const ASLEEP = 'Mr.Pete พักอยู่ตอนนี้ (Mac ที่รัน 9Router ปิดอยู่) ลองใหม่ทีหลังนะครับ';
-/** App path → gateway path and the largest body it takes (questions, text to read aloud, recorded speech). */
-const TUTOR = { '/tutor': ['/tutor', 60000], '/tutor/voice': ['/voice', 20000], '/tutor/hear': ['/hear', 5e6] };
-async function tutor(req, env, h, [path, max]) {
+/** Who is asking: the Firebase user id from a valid ID token (Authorization: Bearer …), or null.
+ * Checked against Google's published keys, this project, and the token's expiry, with WebCrypto only. */
+const JWKS = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
+let jwks = { keys: [], at: 0 };
+const b64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(s.length / 4) * 4, '=')), (c) => c.charCodeAt(0));
+async function firebaseUser(req, env) {
+  const m = (req.headers.get('Authorization') ?? '').match(/^Bearer ([\w-]+)\.([\w-]+)\.([\w-]+)$/);
+  const project = env.FIREBASE_PROJECT_ID;
+  if (!m || !project) return null;
+  let head, claims;
+  try { [head, claims] = [m[1], m[2]].map((x) => JSON.parse(new TextDecoder().decode(b64(x)))); } catch { return null; }
+  if (head.alg !== 'RS256') return null;
+  let jwk = jwks.keys.find((k) => k.kid === head.kid);
+  if (!jwk && Date.now() - jwks.at > 60000) {
+    jwks = { keys: (await (await fetch(JWKS)).json()).keys ?? [], at: Date.now() };
+    jwk = jwks.keys.find((k) => k.kid === head.kid);
+  }
+  if (!jwk) return null;
+  const key = await crypto.subtle.importKey('jwk', { kty: jwk.kty, n: jwk.n, e: jwk.e, alg: 'RS256', ext: true }, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+  const signed = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64(m[3]), new TextEncoder().encode(`${m[1]}.${m[2]}`));
+  const now = Date.now() / 1000;
+  const fresh = claims.exp > now && claims.iat <= now + 300 && (claims.auth_time ?? 0) <= now + 300;
+  return signed && fresh && claims.aud === project && claims.iss === `https://securetoken.google.com/${project}` && typeof claims.sub === 'string' && claims.sub ? claims.sub : null;
+}
+
+/** Only signed-in learners reach Mr.Pete; the gateway gets their user id to apply a daily limit per account. */
+async function tutor(req, env, h) {
   if (!env.TUTOR_URL || !env.TUTOR_TOKEN) return json({ error: ASLEEP }, 503, h);
+  const uid = await firebaseUser(req, env);
+  if (!uid) return json({ error: 'เข้าสู่ระบบก่อนนะครับ แล้วค่อยคุยกับ Mr.Pete', signin: true }, 401, h);
   const body = await req.arrayBuffer();
-  if (body.byteLength > max) return json({ error: 'too long' }, 413, h);
+  if (body.byteLength > 60000) return json({ error: 'too long' }, 413, h);
   let r;
   try {
-    r = await fetch(`${env.TUTOR_URL.replace(/\/$/, '')}${path}`, { method: 'POST', headers: { 'Content-Type': req.headers.get('Content-Type') ?? 'application/json', 'x-tutor-token': env.TUTOR_TOKEN }, body });
+    r = await fetch(`${env.TUTOR_URL.replace(/\/$/, '')}/tutor`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-tutor-token': env.TUTOR_TOKEN, 'x-tutor-uid': uid }, body });
   } catch { return json({ error: ASLEEP }, 503, h); }
   if (r.status >= 500 && !(r.headers.get('content-type') ?? '').includes('json')) return json({ error: ASLEEP }, 503, h);
   return new Response(r.body, { status: r.status, headers: { 'Content-Type': r.headers.get('content-type') ?? 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
@@ -102,7 +128,7 @@ export default {
     const h = cors(env, origin);
     if (req.method !== 'POST' || !h['Access-Control-Allow-Origin']) return json({ error: 'not allowed' }, 403, h);
     if (await tooMany(env, req.headers.get('CF-Connecting-IP') ?? 'unknown')) return json({ error: 'too many requests' }, 429, { ...h, 'Retry-After': '60' });
-    if (TUTOR[url.pathname]) return tutor(req, env, h, TUTOR[url.pathname]);
+    if (url.pathname === '/tutor') return tutor(req, env, h);
     const body = await req.json().catch(() => ({}));
     if (!body.token) return json({ error: 'no token' }, 400, h);
 

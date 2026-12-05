@@ -2,7 +2,9 @@
 // or the Worker; the server side holds the key and the tutor's instructions. The chat stays in this browser only.
 // Talk mode is a spoken conversation: listen until a pause, transcribe, answer briefly, read the answer aloud, listen again.
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { TUTOR_API, TUTOR_HEAR, TUTOR_VOICE, playBlob, stopAll } from './audio';
+import { HAS_SERVER, TUTOR_API, TUTOR_HEAR, TUTOR_VOICE, playBlob, stopAll } from './audio';
+import { idToken, useSignedIn } from './membership';
+import { go } from './ui';
 import { useRecorder } from './speech';
 import { useStore } from './store';
 import { tutorContext } from './tutorContext';
@@ -51,6 +53,9 @@ export function TutorPage() {
   const turnRef = useRef(0);
   const mark = useRef({ began: 0, heard: 0, quiet: 0 });
   const rec = useRecorder();
+  // the live site's Mr.Pete is for signed-in learners only (the Worker checks); the local dev server is not
+  const signedIn = useSignedIn();
+  const guest = !HAS_SERVER && signedIn === false;
   const to = (ph: Phase) => { phaseRef.current = ph; setPhase(ph); };
 
   useEffect(() => { if (!busy) localStorage.setItem(KEY, JSON.stringify(msgs.slice(-40))); }, [msgs, busy]);
@@ -66,7 +71,8 @@ export function TutorPage() {
     const ac = new AbortController(); stop.current = ac;
     let out = '';
     try {
-      const r = await fetch(TUTOR_API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: next, voice, context: tutorContext(p, sessionStorage.getItem('eb-tutor-from') ?? '') }), signal: ac.signal });
+      const token = HAS_SERVER ? null : await idToken();
+      const r = await fetch(TUTOR_API, { method: 'POST', headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify({ messages: next, voice, context: tutorContext(p, sessionStorage.getItem('eb-tutor-from') ?? '') }), signal: ac.signal });
       if (!r.ok || !r.body) throw new Error((await r.json().catch(() => null))?.error ?? `HTTP ${r.status}`);
       const rd = r.body.getReader(); const dec = new TextDecoder();
       for (;;) {
@@ -183,25 +189,26 @@ export function TutorPage() {
         <span className="tutor-face" aria-hidden="true">🎓</span>
         <div>
           <h1 className="sb-page-h">Mr.Pete</h1>
-          <p className="sb-page-sub">ติวเตอร์ส่วนตัว ถามได้ทั้งเรื่องเรียนและเรื่องที่หนักใจ พิมพ์หรือคุยด้วยเสียงก็ได้</p>
+          <p className="sb-page-sub">ติวเตอร์ส่วนตัว ถามได้ทั้งเรื่องเรียนและเรื่องที่หนักใจ</p>
         </div>
         {msgs.length > 0 && !busy && !talk && <button className="link" onClick={() => { setMsgs([]); setErr(''); }}>เริ่มคุยใหม่</button>}
       </div>
 
       {!TUTOR_API && <p className="tutor-off">แอปชุดนี้ยังไม่ได้เชื่อม Mr.Pete</p>}
+      {guest && <p className="tutor-off">Mr.Pete ใช้ได้เมื่อเข้าสู่ระบบ (ฟรี ใช้บัญชี Google ได้เลย) <button className="link" onClick={() => go('/account')}>เข้าสู่ระบบ →</button></p>}
 
       <div className="tutor-log" aria-live="polite">
         {!msgs.length && (
           <div className="tutor-hi">
-            <p>สวัสดีครับ ผม Mr.Pete ไม่เข้าใจตรงไหนถามได้เลย ทั้งแกรมมาร์ ศัพท์ การบ้าน หรืออยากปรึกษาเรื่องชีวิตก็ได้ครับ กด 🎤 เพื่อคุยกับผมด้วยเสียงได้ด้วย</p>
-            <div className="tutor-chips">{STARTERS.map((s) => <button key={s} onClick={() => ask(s)} disabled={!TUTOR_API}>{s}</button>)}</div>
+            <p>สวัสดีครับ ผม Mr.Pete ไม่เข้าใจตรงไหนถามได้เลย ทั้งแกรมมาร์ ศัพท์ การบ้าน หรืออยากปรึกษาเรื่องชีวิตก็ได้ครับ{TUTOR_HEAR ? ' กด 🎤 เพื่อคุยกับผมด้วยเสียงได้ด้วย' : ''}</p>
+            <div className="tutor-chips">{STARTERS.map((s) => <button key={s} onClick={() => ask(s)} disabled={!TUTOR_API || guest}>{s}</button>)}</div>
           </div>
         )}
         {msgs.map((m, i) => (
           <div key={i} className={`tutor-msg ${m.role}`}>
             {m.role === 'assistant' && <span className="tutor-av" aria-hidden="true">🎓</span>}
             <div className="tutor-bub">{m.content ? fmt(m.content) : <span className="tutor-dots" aria-label="กำลังคิด"><i /><i /><i /></span>}</div>
-            {m.role === 'assistant' && m.content && !talk && !(busy && i === msgs.length - 1) && <button className="tutor-say" onClick={() => say(m.content)} aria-label="ฟังคำตอบนี้" title="ฟังคำตอบนี้">🔊</button>}
+            {TUTOR_VOICE && m.role === 'assistant' && m.content && !talk && !(busy && i === msgs.length - 1) && <button className="tutor-say" onClick={() => say(m.content)} aria-label="ฟังคำตอบนี้" title="ฟังคำตอบนี้">🔊</button>}
           </div>
         ))}
         {err && <p className="tutor-err" role="alert">{err}</p>}
@@ -219,16 +226,16 @@ export function TutorPage() {
         </div>
       ) : (
         <form className="tutor-box" onSubmit={(e) => { e.preventDefault(); ask(q); }}>
-          <button type="button" className="tutor-mic" onClick={startTalk} disabled={!TUTOR_API || busy} aria-label="คุยกับ Mr.Pete ด้วยเสียง" title="คุยด้วยเสียง">🎤</button>
-          <textarea value={q} rows={2} placeholder="พิมพ์คำถาม… (Enter ส่ง, Shift+Enter ขึ้นบรรทัดใหม่)" aria-label="คำถามถึง Mr.Pete" maxLength={2000} disabled={!TUTOR_API}
+          {TUTOR_HEAR && <button type="button" className="tutor-mic" onClick={startTalk} disabled={!TUTOR_API || busy} aria-label="คุยกับ Mr.Pete ด้วยเสียง" title="คุยด้วยเสียง">🎤</button>}
+          <textarea value={q} rows={2} placeholder="พิมพ์คำถาม… (Enter ส่ง, Shift+Enter ขึ้นบรรทัดใหม่)" aria-label="คำถามถึง Mr.Pete" maxLength={2000} disabled={!TUTOR_API || guest}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); ask(q); } }} />
           {busy
             ? <button type="button" onClick={() => stop.current?.abort()}>หยุด</button>
-            : <button type="submit" className="primary" disabled={!q.trim() || !TUTOR_API}>ส่ง</button>}
+            : <button type="submit" className="primary" disabled={!q.trim() || !TUTOR_API || guest}>ส่ง</button>}
         </form>
       )}
-      <p className="small muted">Mr.Pete เป็น AI อาจตอบผิดได้ เรื่องสำคัญให้เช็กกับอาจารย์อีกครั้ง แชตเก็บไว้ในเครื่องนี้เท่านั้น เสียงพูดส่งไปถอดความแล้วไม่ได้เก็บไว้</p>
+      <p className="small muted">Mr.Pete เป็น AI อาจตอบผิดได้ เรื่องสำคัญให้เช็กกับอาจารย์อีกครั้ง แชตเก็บไว้ในเครื่องนี้ คำถามส่งไปให้ AI ภายนอกตอบ ดู<a href="#/privacy">ความเป็นส่วนตัว</a></p>
     </div>
   );
 }

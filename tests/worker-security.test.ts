@@ -29,17 +29,37 @@ assert.equal(r.status, 200);
 r = await w.fetch(new Request('https://proxy.test/find', { method: 'POST', headers: { Origin: APP, 'CF-Connecting-IP': '1.1.1.1', 'Content-Type': 'application/json' }, body: JSON.stringify({ token: 't' }) }), { ...env, LIMITER: { limit: async () => ({ success: ++bound < 2 }) } });
 assert.equal(r.status, 429, 'Cloudflare\'s rate-limit binding is used when present');
 
-const ask = (e: object, origin = APP) => w.fetch(new Request('https://proxy.test/tutor', { method: 'POST', headers: { Origin: origin, 'CF-Connecting-IP': '192.0.2.7', 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: [{ role: 'user', content: 'hi' }] }) }), e);
-r = await ask(env);
-assert.equal(r.status, 503, 'Mr.Pete is asleep when no tunnel is set');
+// Mr.Pete: only a valid Firebase sign-in for this project gets through, and the gateway learns who asked
+const kp = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
+const pub = { ...(await crypto.subtle.exportKey('jwk', kp.publicKey)), kid: 'k1' };
+const enc = (o: object | Uint8Array) => btoa(String.fromCharCode(...(o instanceof Uint8Array ? o : new TextEncoder().encode(JSON.stringify(o))))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const now = Math.floor(Date.now() / 1000);
+const jwt = async (claims: object, kid = 'k1', key = kp.privateKey) => {
+  const head = enc({ alg: 'RS256', kid }), body = enc({ aud: 'earlybu', iss: 'https://securetoken.google.com/earlybu', sub: 'user-1', iat: now - 10, exp: now + 3600, ...claims });
+  return `${head}.${body}.${enc(new Uint8Array(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(`${head}.${body}`))))}`;
+};
+const tEnv = { ...env, FIREBASE_PROJECT_ID: 'earlybu', TUTOR_URL: 'https://t.example/', TUTOR_TOKEN: 'x'.repeat(40) };
 let sent: Headers | null = null;
-globalThis.fetch = async (_u: unknown, init?: RequestInit) => { sent = new Headers(init?.headers); return new Response('Hello', { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8' } }); };
-r = await ask({ ...env, TUTOR_URL: 'https://t.example/', TUTOR_TOKEN: 'x'.repeat(40) });
-assert.equal(await r.text(), 'Hello', 'the answer streams back');
+globalThis.fetch = async (u: unknown, init?: RequestInit) => {
+  if (String(u).includes('securetoken@system')) return new Response(JSON.stringify({ keys: [pub] }));
+  sent = new Headers(init?.headers); return new Response('Hello', { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+};
+const ask = (e: object, token?: string, origin = APP) => w.fetch(new Request('https://proxy.test/tutor', { method: 'POST', headers: { Origin: origin, 'CF-Connecting-IP': '192.0.2.7', 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify({ messages: [{ role: 'user', content: 'hi' }] }) }), e);
+assert.equal((await ask(env, await jwt({}))).status, 503, 'Mr.Pete is asleep when no tunnel is set');
+assert.equal((await ask(tEnv)).status, 401, 'no sign-in, no Mr.Pete');
+const other = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
+assert.equal((await ask(tEnv, await jwt({}, 'k1', other.privateKey))).status, 401, 'a token signed by someone else is refused');
+assert.equal((await ask(tEnv, await jwt({ exp: now - 5 }))).status, 401, 'an expired token is refused');
+assert.equal((await ask(tEnv, await jwt({ aud: 'another-project', iss: 'https://securetoken.google.com/another-project' }))).status, 401, 'another Firebase project is refused');
+assert.equal((await ask(tEnv, await jwt({ sub: '' }))).status, 401, 'a token without a user is refused');
+r = await ask(tEnv, await jwt({}));
+assert.equal(await r.text(), 'Hello', 'a signed-in learner gets the answer streamed back');
 assert.equal(r.headers.get('Access-Control-Allow-Origin'), APP);
 assert.equal(sent!.get('x-tutor-token'), 'x'.repeat(40), 'the gateway token is added by the Worker');
-assert.equal((await ask({ ...env, TUTOR_URL: 'https://t.example/', TUTOR_TOKEN: 'x'.repeat(40) }, 'https://evil.example')).status, 403, 'other sites cannot use Mr.Pete');
-globalThis.fetch = async () => new Response('<html>tunnel gone</html>', { status: 530, headers: { 'content-type': 'text/html' } });
-assert.equal((await ask({ ...env, TUTOR_URL: 'https://t.example/', TUTOR_TOKEN: 'x'.repeat(40) })).status, 503, 'a dead tunnel reads as asleep');
+assert.equal(sent!.get('x-tutor-uid'), 'user-1', 'and the gateway learns which account asked');
+assert.equal((await ask(tEnv, await jwt({}), 'https://evil.example')).status, 403, 'other sites cannot use Mr.Pete');
+assert.equal((await w.fetch(new Request('https://proxy.test/tutor/voice', { method: 'POST', headers: { Origin: APP, 'CF-Connecting-IP': '192.0.2.8', Authorization: `Bearer ${await jwt({})}` }, body: '{}' }), tEnv)).status, 400, 'the voice routes are gone');
+globalThis.fetch = async (u: unknown) => (String(u).includes('securetoken@system') ? new Response(JSON.stringify({ keys: [pub] })) : new Response('<html>tunnel gone</html>', { status: 530, headers: { 'content-type': 'text/html' } }));
+assert.equal((await ask(tEnv, await jwt({}))).status, 503, 'a dead tunnel reads as asleep');
 globalThis.fetch = prev;
 console.log('worker security tests passed');
