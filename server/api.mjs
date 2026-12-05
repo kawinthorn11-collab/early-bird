@@ -110,8 +110,13 @@ async function translate(text, model) {
   return { engine: '9router', text: t.trim() };
 }
 
-// Mr.Pete, the in-app tutor. Fast non-Claude models first; the next one is tried only while nothing has been sent yet.
-const TUTOR_MODELS = (process.env.TUTOR_MODELS || 'gc/gemini-2.5-flash,oc/deepseek-v4.1-flash-free,oc/nemotron-3.5-super-vl-free,oc/mimo-v2.6-flash-free,oc/subq-savant-1.4-free').split(',');
+// Mr.Pete, the in-app tutor. Models are tried in order; the next one only while nothing has been sent yet.
+// NVIDIA nemotron-3.5-super (12B active of 120B) first: in tests it answered in under 1 s and was the one model that never
+// made things up (a non-word, an invented grammar rule, a book chapter it could not know). bolt-e4b and lightning were
+// faster but invented answers, so they are left out. Gemini and the free OpenCode models are fallbacks.
+const TUTOR_MODELS = (process.env.TUTOR_MODELS || 'nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b,gc/gemini-2.5-flash,oc/deepseek-v4.1-flash-free,oc/nemotron-3.5-super-vl-free').split(',');
+/** NVIDIA's Nemotron thinks out loud by default; that only adds delay for a tutor's short answers. */
+const noThinking = (model) => (model.startsWith('nvidia/') ? { chat_template_kwargs: { enable_thinking: false } } : {});
 const TUTOR_PROMPT = `You are Mr.Pete, the personal tutor inside Early Bird, an app for a Thai first-year university student learning English.
 You think like a university lecturer in English language and linguistics with C2 mastery: precise, warm, patient, never condescending.
 
@@ -148,7 +153,7 @@ export async function tutor(req, res) {
     try {
       const r = await fetch(`${ROUTER}/chat/completions`, {
         method: 'POST', headers: routerHeaders(),
-        body: JSON.stringify({ model, stream: true, max_tokens: body.voice ? 300 : 900, temperature: 0.5, messages: [{ role: 'system', content: TUTOR_PROMPT }, ...(context ? [{ role: 'system', content: `Student progress (from the app):\n${context}` }] : []), ...spoken, ...msgs] }),
+        body: JSON.stringify({ model, ...noThinking(model), stream: true, max_tokens: body.voice ? 300 : 900, temperature: 0.4, messages: [{ role: 'system', content: TUTOR_PROMPT }, ...(context ? [{ role: 'system', content: `Student progress (from the app):\n${context}` }] : []), ...spoken, ...msgs] }),
         signal: AbortSignal.any([ac.signal, AbortSignal.timeout(60000)]),
       });
       if (!r.ok || !r.body) { clearTimeout(slow); errors.push(`${model} ${r.status}`); continue; }
