@@ -38,7 +38,7 @@ import { QuickRun } from './QuickRun';
 import { Disclaimer, celebrate, go } from './ui';
 import { reducedMotion } from './motion';
 import { useStudyTimer } from './studyTimer';
-import { Season, SoundHint } from './SeasonDecor';
+import { Season, Snow, SoundHint } from './SeasonDecor';
 import { startMemberSync } from './membership';
 
 export const APP_NAME = 'Early Bird';
@@ -173,6 +173,7 @@ export default function App() {
       </header>
       <div className="fx-scroll" aria-hidden="true" />
       <div className="fx-bg" aria-hidden="true"><i /><i /><i /></div>
+      {xmas && <Snow />}
       {pal && <Suspense fallback={null}><Palette onClose={() => setPal(false)} /></Suspense>}
       <NotionAutoLog />
       <main className="wrap"><div className="page-in" key={h}><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></div></main>

@@ -16,7 +16,7 @@ const LIGHTS = Array.from({ length: 48 }, (_, i) => {
 const STRING = 'M0 1' + LIGHTS.map((l) => `Q${f1(l.cx)} ${f1(l.cy)} ${l.x1} 1`).join('');
 const GLASS = 'M-1.8 2.2C-3.6 3.7-2.9 7.1 0 9.3C2.9 7.1 3.6 3.7 1.8 2.2Z';
 
-const FLAKES = Array.from({ length: 26 }, (_, i) => {
+const FLAKES = Array.from({ length: 44 }, (_, i) => {
   const star = i % 5 === 2;
   return {
     star,
@@ -31,8 +31,26 @@ const FLAKES = Array.from({ length: 26 }, (_, i) => {
   };
 });
 
-/** December issue decoration: a string of printed lights under the header and slow snow behind the pages. */
+/** December issue decoration: a string of printed lights under the header. */
 export function Season() {
+  return (
+    <div className="xmas-garland" aria-hidden="true">
+      <svg width={LIGHTS.length * SPAN} height="17">
+        <path className="xmas-string" d={STRING} />
+        {LIGHTS.map((l, i) => (
+          <g key={i} className={`bulb b-${l.ink}`} transform={`translate(${f1(l.bx)} ${f1(l.by)}) rotate(${f1(l.tilt)})`}>
+            <path className="bulb-off" d={GLASS} transform="translate(1.2 0.9)" />
+            <path className="bulb-glass" d={GLASS} />
+            <rect className="bulb-cap" x="-1.8" y="-0.4" width="3.6" height="2.9" rx="0.7" />
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+/** Slow snow behind the pages. Rendered outside the header: a header with backdrop-filter would trap a fixed layer inside it. */
+export function Snow() {
   const [hidden, setHidden] = useState(document.hidden);
   useEffect(() => {
     const f = () => setHidden(document.hidden);
@@ -40,23 +58,9 @@ export function Season() {
     return () => document.removeEventListener('visibilitychange', f);
   }, []);
   return (
-    <>
-      <div className="xmas-garland" aria-hidden="true">
-        <svg width={LIGHTS.length * SPAN} height="17">
-          <path className="xmas-string" d={STRING} />
-          {LIGHTS.map((l, i) => (
-            <g key={i} className={`bulb b-${l.ink}`} transform={`translate(${f1(l.bx)} ${f1(l.by)}) rotate(${f1(l.tilt)})`}>
-              <path className="bulb-off" d={GLASS} transform="translate(1.2 0.9)" />
-              <path className="bulb-glass" d={GLASS} />
-              <rect className="bulb-cap" x="-1.8" y="-0.4" width="3.6" height="2.9" rx="0.7" />
-            </g>
-          ))}
-        </svg>
-      </div>
-      <div className={`snow ${hidden ? 'paused' : ''}`} aria-hidden="true">
-        {FLAKES.map((f, i) => <i key={i} className={f.star ? 'star' : undefined} style={f.style} />)}
-      </div>
-    </>
+    <div className={`snow ${hidden ? 'paused' : ''}`} aria-hidden="true">
+      {FLAKES.map((f, i) => <i key={i} className={f.star ? 'star' : undefined} style={f.style} />)}
+    </div>
   );
 }
 

@@ -11,6 +11,7 @@ import '@fontsource/prompt/700.css';
 import './styles.css';
 import './modern.css';
 import './look3d.css';
+import './xmas.css';
 
 document.documentElement.dataset.look = '3d';
 

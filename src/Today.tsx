@@ -15,6 +15,14 @@ import { PetCard } from './Pet';
 import { Aurora, Beam, Marquee, Ring, Shine, WordRotate } from './fx';
 import { CountUp } from './motion';
 import { poolFor, shuffle } from './gamePool';
+import { christmasOn } from './season';
+
+/** A countdown to Christmas in December, then a new-year greeting until the season ends. */
+function xmasLine(today: string) {
+  const left = Math.round((Date.parse(`${today.slice(0, 4)}-12-25`) - Date.parse(today)) / 864e5);
+  if (today.slice(5, 7) === '12' && left > 0) return `🎄 อีก ${left} วันถึงคริสต์มาส`;
+  return left === 0 ? '🎄 Merry Christmas!' : '🎆 สวัสดีปีใหม่ เรียนต่อกันนะ';
+}
 
 const picOf = (st: Stop) => { const f = picsOf(st.id)[0]?.file; return f ? asset(f) : null; };
 const toneOf = (st: Stop) => (st.kind === 'mock' ? 'mock' : episodeById(st.id)?.track ?? 'grammar');
@@ -37,6 +45,7 @@ export function TodayPage() {
     <div className="sb">
       <p className="sb-hello">สวัสดี{s.name && <> <Aurora>{s.name}</Aurora></>} <span className="sb-hello-sub">· <WordRotate words={[
         thaiDate(todayISO()),
+        ...(christmasOn(s.season) ? [xmasLine(todayISO())] : []),
         current > 0 ? `🔥 เรียนติดกัน ${current} วัน` : '🌱 เริ่มนับวันติดกันได้วันนี้',
         t.doneToday ? '✨ วันนี้เรียนครบแล้ว' : 'อีก 1 บท วันนี้ก็ครบ',
         `🗺️ เดินมาแล้ว ${pct}% ของเส้นทาง`,

@@ -1,0 +1,108 @@
+/* Christmas over the modern and 3D looks (data-season="christmas", toggled by ❄️ in the header):
+   red, pine and gold inks, hanging baubles, a snowy pine-tree skyline, snow on the cards, a candy-cane start button. */
+
+:root[data-season="christmas"]:is([data-look="modern"], [data-look="3d"]) {
+  --paper: #f3f8f4; --surface: #ffffff; --sunk: #e8f0ea;
+  --ink: #14201a; --muted: #56655c; --line: #dde8e0; --line-strong: #b9cbbf;
+  --blue: #15803d; --pink: #dc2626; --pink-ink: #b91c1c; --yellow: #f2b705; --green: #15803d; --red: #dc2626;
+  --accent: #be123c; --violet: #15803d;
+  --grad: linear-gradient(120deg, #9f1239, #dc2626 50%, #f59e0b);
+  --grad-soft: linear-gradient(135deg, rgb(220 38 38 / .10), rgb(21 128 61 / .10) 55%, rgb(242 183 5 / .10));
+  --clay-edge: rgb(127 29 29 / .16); --key-edge: #7f1d1d;
+  --extrude: 0 1px 0 #fee2e2, 0 2px 0 #fecaca, 0 3px 0 #fca5a5, 0 4px 0 #ef4444, 0 12px 16px rgb(127 29 29 / .28);
+  --sky: #dcfce7; --sky-ink: #14532d; --peach: #fee2e2; --peach-ink: #9f1239; --butter: #fef3c7; --sage: #dcfce7; --sage-ink: #166534;
+  --snow: #ffffff;
+  --shadow-soft: 0 1px 2px rgb(20 40 30 / .05), 0 14px 34px -16px rgb(20 80 50 / .3);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-season="christmas"]:is([data-look="modern"], [data-look="3d"]):not([data-theme="light"]) {
+    --paper: #06120d; --surface: #0f1f18; --sunk: #142a20; --ink: #f1f7f3; --muted: #9fb5a8; --line: #1d3529; --line-strong: #3a5a49;
+    --clay: #10231b; --glass: rgb(15 31 24 / .7);
+    --extrude: 0 1px 0 #7f1d1d, 0 2px 0 #6b1717, 0 3px 0 #561212, 0 12px 16px rgb(0 0 0 / .6);
+    --sky: #0d2a1b; --sky-ink: #bbf7d0; --peach: #2a0f12; --peach-ink: #fecaca; --butter: #2a2208; --sage: #0d2a1b; --sage-ink: #86efac;
+    --pink-ink: #fca5a5; --accent: #fda4af; --green: #4ade80; --blue: #4ade80;
+  }
+}
+:root[data-season="christmas"]:is([data-look="modern"], [data-look="3d"])[data-theme="dark"] {
+  --paper: #06120d; --surface: #0f1f18; --sunk: #142a20; --ink: #f1f7f3; --muted: #9fb5a8; --line: #1d3529; --line-strong: #3a5a49;
+  --clay: #10231b; --glass: rgb(15 31 24 / .7);
+  --extrude: 0 1px 0 #7f1d1d, 0 2px 0 #6b1717, 0 3px 0 #561212, 0 12px 16px rgb(0 0 0 / .6);
+  --sky: #0d2a1b; --sky-ink: #bbf7d0; --peach: #2a0f12; --peach-ink: #fecaca; --butter: #2a2208; --sage: #0d2a1b; --sage-ink: #86efac;
+  --pink-ink: #fca5a5; --accent: #fda4af; --green: #4ade80; --blue: #4ade80;
+}
+
+:root[data-season="christmas"]:is([data-look="modern"], [data-look="3d"]) {
+  & body { background: linear-gradient(180deg, color-mix(in srgb, #15803d 12%, var(--paper)), var(--paper) 70vh) fixed; }
+
+  /* baubles on strings instead of blobs and spheres */
+  & .fx-bg { perspective: none; }
+  & .fx-bg i { top: var(--y); bottom: auto; width: var(--d); height: var(--d); border-radius: 50%; filter: drop-shadow(0 10px 14px rgb(0 0 0 / .2)); opacity: .95;
+    transform-origin: 50% calc(-1 * var(--y)); animation: bauble 4.5s ease-in-out infinite alternate; }
+  & .fx-bg i::before { content: ""; position: absolute; left: 50%; top: -9%; width: 24%; height: 13%; translate: -50% 0; border-radius: 3px 3px 2px 2px; background: linear-gradient(90deg, #a16207, #fde68a, #a16207); }
+  & .fx-bg i::after { content: ""; position: absolute; left: 50%; bottom: 109%; width: 1.5px; height: var(--y); background: rgb(120 90 40 / .55); }
+  & .fx-bg i:nth-child(1) { --y: 16vh; --d: 7vmax; left: 3vw; right: auto; background: radial-gradient(circle at 32% 28%, #fff 0 5%, #ff8080 15%, #c1121f 55%, #5c0610); }
+  & .fx-bg i:nth-child(2) { --y: 34vh; --d: 9vmax; right: 3vw; left: auto; background: radial-gradient(circle at 32% 28%, #fff 0 5%, #86efac 15%, #15803d 55%, #052e16); animation-duration: 5.5s; animation-direction: alternate-reverse; }
+  & .fx-bg i:nth-child(3) { --y: 9vh; --d: 5vmax; left: 52vw; right: auto; background: radial-gradient(circle at 32% 28%, #fff 0 6%, #fde68a 16%, #e0a800 55%, #6b4400); animation-duration: 3.8s; }
+
+  /* snowy hills with pine trees along the bottom, replacing the grid floor and the dot grid */
+  & .fx-bg::before { display: none; }
+  & .fx-bg::after { display: block; content: ""; position: absolute; inset: auto 0 0 0; height: 190px; -webkit-mask: none; mask: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='190' viewBox='0 0 640 190'%3E%3Cg fill='%231f6f4a'%3E%3Cpath d='M90 40 58 92h16l-30 50h92l-30-50h16z'/%3E%3Cpath d='M300 6 256 78h22l-36 66h120l-36-66h22z'/%3E%3Cpath d='M500 60 476 100h12l-22 38h68l-22-38h12z'/%3E%3Cpath d='M590 84 574 112h8l-15 26h46l-15-26h8z'/%3E%3C/g%3E%3Cg fill='%237a4a22'%3E%3Crect x='84' y='140' width='12' height='14'/%3E%3Crect x='293' y='142' width='14' height='14'/%3E%3Crect x='494' y='136' width='12' height='14'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M90 40 78 60c6 3 18 3 24 0z'/%3E%3Cpath d='M300 6 284 32c8 4 24 4 32 0z'/%3E%3Cpath d='M500 60 490 78c5 2 15 2 20 0z'/%3E%3Cpath d='M0 150q160-34 320-6t320 6v40H0z'/%3E%3C/g%3E%3C/svg%3E") 0 100% / 640px 190px repeat-x; opacity: .95; }
+
+  /* snow: white flakes with a soft rim so they show on the pale background too */
+  & .snow { z-index: -1; }
+  & .snow i::before { background: #fff; box-shadow: 0 0 3px rgb(30 70 60 / .45); }
+
+  /* Santa hat on the brand mark */
+  & .brand-mark { overflow: visible; }
+  & .brand-mark::before { content: ""; position: absolute; left: 50%; top: -14px; width: 20px; height: 16px; translate: -35% 0; border: 0; border-radius: 0; background: #dc2626; clip-path: polygon(0 100%, 100% 100%, 78% 0); rotate: 16deg; }
+  & .brand-mark::after { display: block; content: ""; position: absolute; inset: -4px -3px auto -3px; height: 6px; border-radius: 4px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .25); transform: none; }
+
+  /* snow resting on the top edge of the main cards */
+  & :is(.sb-hero, .side-card, .sb-plan, .pet-card, .pt-card, .sb-progress, .note, .sk) { position: relative; }
+  & :is(.sb-hero, .side-card, .sb-plan, .pet-card, .pt-card, .sb-progress, .note, .sk)::after {
+    content: ""; position: absolute; z-index: 5; left: 14px; right: 14px; top: -7px; height: 15px; pointer-events: none;
+    background: radial-gradient(circle at 11px 11px, #fff 10px, transparent 10.5px) 0 0 / 22px 15px repeat-x, linear-gradient(#fff, #fff) 0 9px / 100% 6px no-repeat;
+    border-radius: 10px 10px 4px 4px; filter: drop-shadow(0 2px 1px rgb(20 60 40 / .15));
+  }
+  & .sk::after { left: 22%; right: 22%; }
+
+  & .sb-hero { overflow: visible; }
+  & .sb-hero::before { border-radius: inherit; }
+
+  /* a bow on today's lesson */
+  & .sb-hero-wrap::after { content: "🎀"; position: absolute; z-index: 7; top: -26px; left: -16px; font-size: 50px; rotate: -14deg; filter: drop-shadow(0 6px 6px rgb(0 0 0 / .25)); pointer-events: none; }
+
+  /* candy-cane start button */
+  & .sb-go, & .sb-go:hover:not(:disabled) { background: repeating-linear-gradient(-45deg, #dc2626 0 18px, #b91c1c 18px 30px, #fef2f2 30px 33px, #b91c1c 33px 36px); background-size: auto; filter: none; text-shadow: 0 2px 0 #7f1d1d; }
+  & .sb-go { box-shadow: inset 0 2px 0 rgb(255 255 255 / .35), 0 9px 0 #7f1d1d, 0 24px 34px -12px rgb(185 28 28 / .7); animation: candy 2.4s linear infinite; }
+  & .sb-go:active:not(:disabled) { box-shadow: inset 0 2px 0 rgb(255 255 255 / .35), 0 0 0 #7f1d1d; }
+  & .sb-go-play { color: #b91c1c; }
+
+  /* inks: titles, numbers, tiles */
+  & .sb-page-h { background: linear-gradient(100deg, #9f1239, #dc2626 45%, #15803d 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  & .fx-aurora { background-image: linear-gradient(90deg, #b91c1c, #15803d, #d97706, #b91c1c); }
+  & .sk-fire { background-image: linear-gradient(160deg, rgb(220 38 38 / .18), transparent 70%); }
+  & .sk-today, & .sk-today.on { background-image: linear-gradient(160deg, rgb(21 128 61 / .18), transparent 70%); }
+  & .sk-books { background-image: linear-gradient(160deg, rgb(242 183 5 / .22), transparent 70%); }
+  & .side-week li.on { background: radial-gradient(circle at 30% 20%, #fffbe6, #fde68a 55%, #f2b705); color: #3b2a00; }
+  & .side-week li.today { outline-color: #dc2626; }
+  & .fx-ring-fg { stroke: #15803d; } & .fx-ring.full .fx-ring-fg { stroke: #dc2626; }
+  & .trail-week span { background: linear-gradient(120deg, #166534, #15803d); }
+  & .tabs-nav button.on, & .look-switch button.on { background: var(--grad); color: #fff; }
+
+  /* tool icons sit on little red-and-white candy discs */
+  & :is(.note-icon, .side-tools button span) { background: radial-gradient(circle at 30% 25%, #fff, #fee2e2 45%, #fca5a5); box-shadow: inset 0 -4px 6px rgb(127 29 29 / .22), 0 8px 14px -6px rgb(127 29 29 / .45); }
+
+  /* path dots and the mini trail as baubles */
+  & :is(.trail-stop.done .trail-dot, .sb-trail li.done span) { background: radial-gradient(circle at 32% 26%, #dcfce7, #22c55e 40%, #14532d); color: #fff; }
+  & :is(.trail-stop.now .trail-dot, .sb-trail li.now span) { background: radial-gradient(circle at 32% 26%, #fee2e2, #ef4444 42%, #7f1d1d); color: #fff; box-shadow: 0 0 0 5px rgb(220 38 38 / .2), 0 8px 14px -4px rgb(127 29 29 / .5); }
+  & .trail-stop.now .trail-card { box-shadow: var(--shadow-soft), 0 0 0 3px #dc2626; }
+}
+:root[data-season="christmas"][data-look="3d"] .trail-stop.now .trail-card { box-shadow: var(--clay-lift), 0 0 0 3px #dc2626; }
+
+@keyframes bauble { from { rotate: -5deg; } to { rotate: 5deg; } }
+@keyframes candy { to { background-position: 51px 0; } }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-season="christmas"] .fx-bg i, :root[data-season="christmas"] .sb-go { animation: none; }
+}
