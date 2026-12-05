@@ -111,7 +111,7 @@ async function translate(text, model) {
 }
 
 // Mr.Pete, the in-app tutor. Fast non-Claude models first; the next one is tried only while nothing has been sent yet.
-const TUTOR_MODELS = (process.env.TUTOR_MODELS || 'oc/deepseek-v4.1-flash-free,oc/nemotron-3.5-super-vl-free,oc/mimo-v2.6-flash-free,oc/subq-savant-1.4-free').split(',');
+const TUTOR_MODELS = (process.env.TUTOR_MODELS || 'gc/gemini-2.5-flash,oc/deepseek-v4.1-flash-free,oc/nemotron-3.5-super-vl-free,oc/mimo-v2.6-flash-free,oc/subq-savant-1.4-free').split(',');
 const TUTOR_PROMPT = `You are Mr.Pete, the personal tutor inside Early Bird, an app for a Thai first-year university student learning English.
 You think like a university lecturer in English language and linguistics with C2 mastery: precise, warm, patient, never condescending.
 
@@ -142,13 +142,16 @@ export async function tutor(req, res) {
   const errors = [];
   for (const model of TUTOR_MODELS) {
     let sent = false;
+    // a model that has not started answering in 12 s is skipped, so a stuck account does not hold the learner up
+    const ac = new AbortController();
+    const slow = setTimeout(() => ac.abort(new Error('no answer in 12 s')), 12000);
     try {
       const r = await fetch(`${ROUTER}/chat/completions`, {
         method: 'POST', headers: routerHeaders(),
         body: JSON.stringify({ model, stream: true, max_tokens: body.voice ? 300 : 900, temperature: 0.5, messages: [{ role: 'system', content: TUTOR_PROMPT }, ...(context ? [{ role: 'system', content: `Student progress (from the app):\n${context}` }] : []), ...spoken, ...msgs] }),
-        signal: AbortSignal.timeout(45000),
+        signal: AbortSignal.any([ac.signal, AbortSignal.timeout(60000)]),
       });
-      if (!r.ok || !r.body) { errors.push(`${model} ${r.status}`); continue; }
+      if (!r.ok || !r.body) { clearTimeout(slow); errors.push(`${model} ${r.status}`); continue; }
       const dec = new TextDecoder();
       let buf = '';
       for await (const chunk of r.body) {
@@ -160,19 +163,23 @@ export async function tutor(req, res) {
           let piece = '';
           try { piece = JSON.parse(data).choices?.[0]?.delta?.content ?? ''; } catch { continue; }
           if (!piece) continue;
-          if (!sent) { res.statusCode = 200; res.setHeader('content-type', 'text/plain; charset=utf-8'); res.setHeader('x-tutor-model', model); sent = true; }
+          if (!sent) { clearTimeout(slow); res.statusCode = 200; res.setHeader('content-type', 'text/plain; charset=utf-8'); res.setHeader('x-tutor-model', model); sent = true; }
           res.write(piece);
         }
       }
       if (sent) return res.end();
       errors.push(`${model} empty`);
     } catch (err) {
+      clearTimeout(slow);
       if (sent) return res.end();
       errors.push(`${model} ${err.message}`);
     }
   }
-  if (errors.length && errors.every((e) => / 429$/.test(e))) return send(res, 503, { error: 'วันนี้ Mr.Pete ตอบครบโควต้าฟรีของโมเดลแล้ว ลองใหม่อีกครั้งภายหลังนะครับ' });
-  return send(res, 503, { error: process.env.NINEROUTER_API_KEY ? `ทุกโมเดลไม่ตอบ (${errors.join('; ')})` : '9Router ต้องใช้ API key ใส่ NINEROUTER_API_KEY ใน .env' });
+  console.warn(`[Mr.Pete] no model answered: ${errors.join('; ')}`);
+  if (!process.env.NINEROUTER_API_KEY) return send(res, 503, { error: '9Router ต้องใช้ API key ใส่ NINEROUTER_API_KEY ใน .env' });
+  return send(res, 503, { error: errors.every((e) => / 429$/.test(e))
+    ? 'วันนี้ Mr.Pete ตอบครบโควต้าฟรีของโมเดลแล้ว ลองใหม่อีกครั้งภายหลังนะครับ'
+    : 'ตอนนี้โมเดลของ Mr.Pete ไม่ว่างสักตัว ลองใหม่อีกสักพักนะครับ' });
 }
 
 // Mr.Pete's voice: a Thai male voice on eleven_v4_turbo. multilingual_v2 does not list Thai and mangled it (Scribe heard back
