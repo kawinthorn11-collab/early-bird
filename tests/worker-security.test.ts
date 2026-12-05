@@ -28,5 +28,18 @@ r = await w.fetch(new Request('https://proxy.test/find', { method: 'POST', heade
 assert.equal(r.status, 200);
 r = await w.fetch(new Request('https://proxy.test/find', { method: 'POST', headers: { Origin: APP, 'CF-Connecting-IP': '1.1.1.1', 'Content-Type': 'application/json' }, body: JSON.stringify({ token: 't' }) }), { ...env, LIMITER: { limit: async () => ({ success: ++bound < 2 }) } });
 assert.equal(r.status, 429, 'Cloudflare\'s rate-limit binding is used when present');
+
+const ask = (e: object, origin = APP) => w.fetch(new Request('https://proxy.test/tutor', { method: 'POST', headers: { Origin: origin, 'CF-Connecting-IP': '192.0.2.7', 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: [{ role: 'user', content: 'hi' }] }) }), e);
+r = await ask(env);
+assert.equal(r.status, 503, 'Mr.Pete is asleep when no tunnel is set');
+let sent: Headers | null = null;
+globalThis.fetch = async (_u: unknown, init?: RequestInit) => { sent = new Headers(init?.headers); return new Response('Hello', { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8' } }); };
+r = await ask({ ...env, TUTOR_URL: 'https://t.example/', TUTOR_TOKEN: 'x'.repeat(40) });
+assert.equal(await r.text(), 'Hello', 'the answer streams back');
+assert.equal(r.headers.get('Access-Control-Allow-Origin'), APP);
+assert.equal(sent!.get('x-tutor-token'), 'x'.repeat(40), 'the gateway token is added by the Worker');
+assert.equal((await ask({ ...env, TUTOR_URL: 'https://t.example/', TUTOR_TOKEN: 'x'.repeat(40) }, 'https://evil.example')).status, 403, 'other sites cannot use Mr.Pete');
+globalThis.fetch = async () => new Response('<html>tunnel gone</html>', { status: 530, headers: { 'content-type': 'text/html' } });
+assert.equal((await ask({ ...env, TUTOR_URL: 'https://t.example/', TUTOR_TOKEN: 'x'.repeat(40) })).status, 503, 'a dead tunnel reads as asleep');
 globalThis.fetch = prev;
 console.log('worker security tests passed');

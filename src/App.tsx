@@ -32,7 +32,7 @@ import { CoursePage, UnitPlayer } from './Course';
 import { LessonPlayer } from './Lesson';
 import { SpeakHub, Survival, Calm, VoiceProgress } from './Speak';
 import { InterviewRoom } from './Interview';
-import { HAS_SERVER } from './audio';
+import { TUTOR_API } from './audio';
 import { Builder } from './Builder';
 import { VideosPage, VideoPage, VocabPage } from './Videos';
 import { LearnPage } from './Learn';
@@ -179,7 +179,7 @@ export default function App() {
       {xmas && <Snow />}
       {pal && <Suspense fallback={null}><Palette onClose={() => setPal(false)} /></Suspense>}
       <NotionAutoLog />
-      {HAS_SERVER && route !== 'tutor' && <button className="tutor-fab" onClick={() => go('/tutor')} title="ถาม Mr.Pete"><span aria-hidden="true">🎓</span><b>ถาม Mr.Pete</b></button>}
+      {TUTOR_API && route !== 'tutor' && <button className="tutor-fab" onClick={() => go('/tutor')} title="ถาม Mr.Pete"><span aria-hidden="true">🎓</span><b>ถาม Mr.Pete</b></button>}
       <main className="wrap"><div className="page-in" key={h}><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></div></main>
       <footer className="foot">
         <Disclaimer />

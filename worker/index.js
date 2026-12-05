@@ -49,6 +49,21 @@ async function findLog(token, templateId) {
   return (await r.json()).results?.[0]?.id ?? null;
 }
 
+/** Mr.Pete: passes the question to the tutor gateway on the owner's Mac (through its tunnel) and streams the answer back.
+ * The gateway checks TUTOR_TOKEN, so the tunnel address alone is not enough to use it. */
+const ASLEEP = 'Mr.Pete พักอยู่ตอนนี้ (Mac ที่รัน 9Router ปิดอยู่) ลองใหม่ทีหลังนะครับ';
+async function tutor(req, env, h) {
+  if (!env.TUTOR_URL || !env.TUTOR_TOKEN) return json({ error: ASLEEP }, 503, h);
+  const body = await req.text();
+  if (body.length > 60000) return json({ error: 'too long' }, 413, h);
+  let r;
+  try {
+    r = await fetch(`${env.TUTOR_URL.replace(/\/$/, '')}/tutor`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-tutor-token': env.TUTOR_TOKEN }, body });
+  } catch { return json({ error: ASLEEP }, 503, h); }
+  if (r.status >= 500 && !(r.headers.get('content-type') ?? '').includes('json')) return json({ error: ASLEEP }, 503, h);
+  return new Response(r.body, { status: r.status, headers: { 'Content-Type': r.headers.get('content-type') ?? 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -85,6 +100,7 @@ export default {
     const h = cors(env, origin);
     if (req.method !== 'POST' || !h['Access-Control-Allow-Origin']) return json({ error: 'not allowed' }, 403, h);
     if (await tooMany(env, req.headers.get('CF-Connecting-IP') ?? 'unknown')) return json({ error: 'too many requests' }, 429, { ...h, 'Retry-After': '60' });
+    if (url.pathname === '/tutor') return tutor(req, env, h);
     const body = await req.json().catch(() => ({}));
     if (!body.token) return json({ error: 'no token' }, 400, h);
 

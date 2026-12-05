@@ -1,6 +1,9 @@
 // Voice playback: pre-generated ElevenLabs files when present, Web Speech otherwise. SFX are synthesized (no files). Background music lives in music.ts.
 /** Only the local dev server has /api (Whisper, 9Router, subtitles). The GitHub Pages build is static. */
 export const HAS_SERVER = import.meta.env.DEV;
+const PROXY = (import.meta.env.VITE_NOTION_PROXY as string | undefined)?.replace(/\/$/, '');
+/** Mr.Pete: the dev server locally, otherwise the Cloudflare Worker, which reaches 9Router on the owner's Mac. */
+export const TUTOR_API = HAS_SERVER ? '/api/tutor' : PROXY ? `${PROXY}/tutor` : '';
 export const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
 
 /** guide/ake speak Thai; the rest are English voices (see VOICES in scripts/generate-audio.mjs). */
