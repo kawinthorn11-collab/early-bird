@@ -234,6 +234,7 @@ export function PathPage() {
 }
 
 export const MORE: { to: string; icon: string; label: string; note: string }[] = [
+  { to: '/tutor', icon: '🎓', label: 'ถาม Mr.Pete', note: 'ติวเตอร์ AI ตอบเรื่องเรียนและปรึกษาเรื่องชีวิต' },
   { to: '/games', icon: '🎮', label: 'มินิเกม', note: 'จับคู่ เรียงประโยค ฟังแล้วพิมพ์ แข่งเวลา' },
   { to: '/toeic', icon: '📝', label: 'ข้อสอบจำลอง TOEIC', note: 'เต็มชุด 200 ข้อ จับเวลาเหมือนสอบจริง' },
   { to: '/friends', icon: '🤝', label: 'เพื่อน', note: 'แอดเพื่อนด้วยรหัส ดูอันดับสัปดาห์นี้' },

@@ -16,6 +16,7 @@ const PrivacyPage = lazy(() => import('./Account').then((m) => ({ default: m.Pri
 import { MeBadge } from './MeBadge';
 import { Ticker, useSpotlight, useTilt } from './fx';
 const Palette = lazy(() => import('./Palette'));
+const TutorPage = lazy(() => import('./Tutor').then((m) => ({ default: m.TutorPage })));
 import { NotionAutoLog } from './NotionAutoLog';
 const GamesHub = lazy(() => import('./Games').then((m) => ({ default: m.GamesHub })));
 const GamePage = lazy(() => import('./Games').then((m) => ({ default: m.GamePage })));
@@ -31,6 +32,7 @@ import { CoursePage, UnitPlayer } from './Course';
 import { LessonPlayer } from './Lesson';
 import { SpeakHub, Survival, Calm, VoiceProgress } from './Speak';
 import { InterviewRoom } from './Interview';
+import { HAS_SERVER } from './audio';
 import { Builder } from './Builder';
 import { VideosPage, VideoPage, VocabPage } from './Videos';
 import { LearnPage } from './Learn';
@@ -147,6 +149,7 @@ export default function App() {
     case 'vocab': page = <VocabPage />; break;
     case 'settings': page = <SettingsPage />; break;
     case 'learn': page = <LearnPage />; break;
+    case 'tutor': page = <TutorPage />; break;
     default: page = <TodayPage />;
   }
   const tab = TABS.find((t) => t.match.includes(a)) ?? TABS[2];
@@ -176,6 +179,7 @@ export default function App() {
       {xmas && <Snow />}
       {pal && <Suspense fallback={null}><Palette onClose={() => setPal(false)} /></Suspense>}
       <NotionAutoLog />
+      {HAS_SERVER && route !== 'tutor' && <button className="tutor-fab" onClick={() => go('/tutor')} title="ถาม Mr.Pete"><span aria-hidden="true">🎓</span><b>ถาม Mr.Pete</b></button>}
       <main className="wrap"><div className="page-in" key={h}><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></div></main>
       <footer className="foot">
         <Disclaimer />
