@@ -38,12 +38,13 @@ assert.equal(lb.properties['ประเภท'].select.name, 'บทเรี�
   let first = true;
   globalThis.fetch = async (u: unknown, init?: RequestInit) => {
     calls.push(`${init?.method} ${String(u).replace('https://api.notion.com/v1', '')}`);
+    if (init?.method==='GET') return Response.json({properties:{'บทที่เรียน':{},'วันที่':{},'เสร็จ':{},Streak:{}}});
     if (String(u).endsWith('/pages') && first) { first = false; return new Response(JSON.stringify({ message: 'ประเภท is not a property that exists.' }), { status: 400 }); }
     return new Response(JSON.stringify({ id: 'page-2' }), { status: 200 });
   };
   r = await post('/log', { token: 't', db: 'old-db', entry: { lesson: 'x', kind: 'TOEIC' } });
   assert.equal(r.status, 200, 'an older table is upgraded and the row still lands');
-  assert.deepEqual(calls, ['POST /pages', 'PATCH /databases/old-db', 'POST /pages']);
+  assert.deepEqual(calls, ['POST /pages', 'GET /databases/old-db', 'PATCH /databases/old-db', 'POST /pages']);
   globalThis.fetch = prev;
 }
 r = await post('/log', { token: 't', db: 'db1', entry: {} }, 'https://evil.example');

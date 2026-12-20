@@ -3,17 +3,21 @@ import { addXp, markDone, SRS_DAYS } from './store';
 import type { BookMark, BookWord, Progress } from './types';
 
 export const GENRES = {
+  service: 'งานบริการและโรงแรม', alaska: 'อะแลสกา', kitchen: 'อาหารและครัว', culture: 'วัฒนธรรมและประวัติศาสตร์',
+  flight: 'การบิน', money: 'เงินและการออม', space: 'อวกาศ', earth: 'โลกและภูมิประเทศ', weather: 'อากาศและฤดูกาล', ocean: 'น้ำและมหาสมุทร',
   food: 'อาหารและตลาด', travel: 'การเดินทาง', people: 'ชีวิตและอาชีพ', home: 'ชีวิตประจำวัน',
   nature: 'ธรรมชาติ', play: 'โรงเรียนและกีฬา', animals: 'เรื่องเล่าสัตว์', folklore: 'นิทานพื้นบ้าน',
 };
 export const STYLES = {
   dialogue: 'บทสนทนา', narrative: 'เรื่องเล่า', pattern: 'ประโยคซ้ำ', first: 'เล่าจากมุมฉัน',
+  guide: 'คู่มือ', recipe: 'ตำราอาหาร', magazine: 'นิตยสารภาพ', workbook: 'หนังสือกิจกรรม', report: 'รายงาน',
   facts: 'สารคดีสั้น', life: 'ชีวประวัติ', verse: 'บทกวี',
 };
 export type Book = {
   id: string; title: string; pages: number; words: number; level: string;
   category: keyof typeof GENRES; style: keyof typeof STYLES; sentence: number;
   hook: string; question: string; answer: string;
+  pdf?: { publisher: string; term: string; meaning: string; url: string; bytes: number; sha256: string };
 };
 export type Edition = {
   id: string; pages: string[]; senses?: Record<number, Record<string, string>>; author: string; illustrator: string; other: string;
@@ -74,6 +78,7 @@ export function reviewWord(p: Progress, word: string, remembered: boolean) {
   card.difficult = !remembered;
   card.due = addDays(today, card.stage ? SRS_DAYS[card.stage - 1] ?? 30 : 1);
   markDone(p, 'word-review');
+  markDone(p, 'rated:' + cardKey(card.word) + ':' + card.due);
   addXp(p, remembered ? 5 : 1);
 }
 
@@ -82,7 +87,7 @@ export function recordPractice(p: Progress, id: string, label: string, response:
   const records = p.practice ??= {};
   const key = id + '/' + today;
   if (!records[key]) addXp(p, 10);
-  records[key] = { label, date: today, at: Date.now(), response: response.trim().slice(0, 400), spoken };
+  records[key] = { ...records[key], label, date: today, at: Date.now(), response: response.trim().slice(0, 400), spoken };
   markDone(p, id);
 }
 

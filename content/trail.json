@@ -1,0 +1,292 @@
+[
+  {
+    "id": 1,
+    "title": "ต้อนรับลูกค้า",
+    "english": "First impressions",
+    "goal": "ฟังคำขอแล้วตอบให้ชัดด้วยประโยคสั้น ๆ",
+    "lessons": [
+      "welcome",
+      "menus",
+      "water",
+      "napkins",
+      "check"
+    ],
+    "mark": "coffee",
+    "line": "We need a table for three and one extra menu.",
+    "answer": "Sure, I'll get a table for three and an extra menu.",
+    "hint": "Remember the number of seats and the extra item.",
+    "chunks": [
+      "Sure,",
+      "I'll get",
+      "a table",
+      "for three",
+      "and",
+      "an extra menu."
+    ]
+  },
+  {
+    "id": 2,
+    "title": "ดูแลโต๊ะอาหาร",
+    "english": "Table service",
+    "goal": "ทวนรายการและเสนอความช่วยเหลือ",
+    "lessons": [
+      "ice",
+      "refill",
+      "clear",
+      "box",
+      "split"
+    ],
+    "mark": "cutlery",
+    "line": "Could we get two boxes and pay separately?",
+    "answer": "Of course, I'll bring two boxes and split the check.",
+    "hint": "Repeat both requests in one reply.",
+    "chunks": [
+      "Of course,",
+      "I'll bring",
+      "two boxes",
+      "and",
+      "split",
+      "the check."
+    ]
+  },
+  {
+    "id": 3,
+    "title": "จัดที่นั่งและการจอง",
+    "english": "Reservations",
+    "goal": "ถามรายละเอียดก่อนรับปากเรื่องที่นั่ง",
+    "lessons": [
+      "name",
+      "wait",
+      "view",
+      "highchair",
+      "patio"
+    ],
+    "mark": "calendar",
+    "line": "We booked a window table for six. Is it ready yet?",
+    "answer": "Let me check the reservation under your name.",
+    "hint": "Ask for the name on the booking.",
+    "chunks": [
+      "Let me",
+      "check",
+      "the reservation",
+      "under",
+      "your name."
+    ]
+  },
+  {
+    "id": 4,
+    "title": "รับออร์เดอร์พิเศษ",
+    "english": "Taking orders",
+    "goal": "จับสิ่งที่ขอเปลี่ยนและทวนให้ถูก",
+    "lessons": [
+      "onions",
+      "recommend",
+      "together",
+      "dressing",
+      "swap"
+    ],
+    "mark": "headset",
+    "line": "I'll have the salad without onions and the dressing on the side.",
+    "answer": "No onions, and I'll serve the dressing separately.",
+    "hint": "Say which item to leave out and how to serve the dressing.",
+    "chunks": [
+      "No onions,",
+      "and",
+      "I'll serve",
+      "the dressing",
+      "separately."
+    ]
+  },
+  {
+    "id": 5,
+    "title": "แก้ปัญหาหน้างาน",
+    "english": "Service recovery",
+    "goal": "ฟังปัญหาให้จบก่อนเสนอขั้นตอนถัดไป",
+    "lessons": [
+      "repeat",
+      "sold",
+      "late",
+      "wrong",
+      "bill"
+    ],
+    "mark": "speech",
+    "line": "My soup hasn't arrived, but it's already on the bill.",
+    "answer": "I'm sorry. I'll check your order right away.",
+    "hint": "Apologize and say what you will check.",
+    "chunks": [
+      "I'm sorry.",
+      "I'll check",
+      "your order",
+      "right away."
+    ]
+  },
+  {
+    "id": 6,
+    "title": "ร่วมมือกับทีม",
+    "english": "Teamwork",
+    "goal": "ยืนยันหน้าที่และขอความช่วยเหลือ",
+    "lessons": [
+      "tray",
+      "shift",
+      "cover",
+      "training",
+      "rush"
+    ],
+    "mark": "group",
+    "line": "Could you cover table five while I help the new server?",
+    "answer": "Sure, I'll look after table five until you're back.",
+    "hint": "Confirm the table number and the task.",
+    "chunks": [
+      "Sure,",
+      "I'll look after",
+      "table five",
+      "until",
+      "you're back."
+    ]
+  },
+  {
+    "id": 7,
+    "title": "ชวนคุยเรื่องอะแลสกา",
+    "english": "Small talk",
+    "goal": "ต่อบทสนทนาอย่างเป็นธรรมชาติ",
+    "lessons": [
+      "first",
+      "where",
+      "photo",
+      "hike",
+      "shuttle"
+    ],
+    "mark": "mountain",
+    "line": "It's our first trip here. Could you take a photo before our shuttle arrives?",
+    "answer": "Of course, where would you like to stand?",
+    "hint": "Acknowledge the request and ask where to take the photo.",
+    "chunks": [
+      "Of course,",
+      "where",
+      "would you",
+      "like to",
+      "stand?"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "อธิบายเมนู",
+    "english": "Menu questions",
+    "goal": "แยกความชอบกับสิ่งที่ต้องถามครัว",
+    "lessons": [
+      "allergy",
+      "vegan",
+      "menuchange",
+      "spicy",
+      "describe"
+    ],
+    "mark": "book",
+    "line": "Can you check whether this sauce contains milk?",
+    "answer": "I'll ask the chef about the ingredients before you order.",
+    "hint": "Explain who you will ask instead of guessing.",
+    "chunks": [
+      "I'll ask",
+      "the chef",
+      "about",
+      "the ingredients",
+      "before",
+      "you order."
+    ]
+  },
+  {
+    "id": 9,
+    "title": "เตรียมร้านและส่งต่องาน",
+    "english": "Shift handover",
+    "goal": "บอกสิ่งที่ทำแล้วและสิ่งที่ยังค้าง",
+    "lessons": [
+      "prep",
+      "stock",
+      "break",
+      "handoff",
+      "machine"
+    ],
+    "mark": "clock",
+    "line": "Are we ready to open, or are we still short on plates?",
+    "answer": "We're ready except for the plates, which are on their way.",
+    "hint": "Give an update about the remaining task.",
+    "chunks": [
+      "We're ready",
+      "except for",
+      "the plates,",
+      "which are",
+      "on their way."
+    ]
+  },
+  {
+    "id": 10,
+    "title": "เดินทางและใช้ชีวิต",
+    "english": "Getting around",
+    "goal": "ขอและให้ข้อมูลที่ใช้เดินทาง",
+    "lessons": [
+      "bus",
+      "luggage",
+      "directions",
+      "lost",
+      "ride"
+    ],
+    "mark": "pin",
+    "line": "I left a blue bag by the bus stop. Has anyone brought it in?",
+    "answer": "Let me check the lost and found for your blue bag.",
+    "hint": "Identify the item and offer to check.",
+    "chunks": [
+      "Let me",
+      "check",
+      "the lost and found",
+      "for",
+      "your blue bag."
+    ]
+  },
+  {
+    "id": 11,
+    "title": "รับมือข้อร้องเรียน",
+    "english": "Difficult conversations",
+    "goal": "รับฟังข้อกังวลและส่งต่ออย่างมืออาชีพ",
+    "lessons": [
+      "delay",
+      "cancel",
+      "complaint",
+      "refund",
+      "manager"
+    ],
+    "mark": "speak",
+    "line": "We've been waiting for a refund. Could you get someone to help?",
+    "answer": "I'm sorry about the wait. I'll ask my manager for an update.",
+    "hint": "Recognize the delay and explain your next step.",
+    "chunks": [
+      "I'm sorry",
+      "about the wait.",
+      "I'll ask",
+      "my manager",
+      "for an update."
+    ]
+  },
+  {
+    "id": 12,
+    "title": "ปิดกะอย่างมั่นใจ",
+    "english": "Your last shift",
+    "goal": "แนะนำ อธิบาย และปิดบทสนทนาอย่างสุภาพ",
+    "lessons": [
+      "event",
+      "local",
+      "tour",
+      "feedback",
+      "farewell"
+    ],
+    "mark": "reward",
+    "line": "Thanks for looking after our group. What would you suggest before we leave?",
+    "answer": "If I were you, I'd take one last group photo.",
+    "hint": "Thank the group and make a personal suggestion.",
+    "chunks": [
+      "If I",
+      "were you,",
+      "I'd take",
+      "one last",
+      "group photo."
+    ]
+  }
+]

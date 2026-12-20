@@ -1,6 +1,6 @@
 // Offline support: the page shell is network-first and skips the HTTP cache, so a new deploy shows up on the very next visit;
 // built assets, voice files and fonts are cache-first because their names never change.
-const CACHE = 'early-bird-v3';
+const CACHE = 'early-bird-v4';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './manifest.webmanifest'])).then(() => self.skipWaiting()));

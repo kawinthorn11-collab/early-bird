@@ -48,14 +48,14 @@ export function PetPage() {
     <div className="pet">
       <h1 className="sb-page-h">สัตว์เลี้ยงของฉัน</h1>
       <p className="pet-empty">ยังไม่ได้เลือกสัตว์ประจำตัว เลือกก่อนแล้วจะได้เลี้ยงด้วยอาหารจากบทเรียน</p>
-      <button className="primary" onClick={() => go('/account')}>🐾 ไปเลือกสัตว์</button>
+      <button className="primary" onClick={() => go('/account/pet')}>🐾 ไปเลือกสัตว์</button>
     </div>
   );
 
   return (
     <div className="pet">
       <h1 className="sb-page-h">สัตว์เลี้ยงของฉัน</h1>
-      <p className="sb-page-sub">เรียนจบแต่ละด่านได้อาหาร 1 จาน ป้อนแล้วน้องจะโตและได้รางวัลทุกเลเวล</p>
+      <p className="sb-page-sub">ให้อาหารจากการเรียนเพื่อช่วยให้น้องโตและรับรางวัล</p>
 
       <div className="pet-layout">
         <section className={`pet-home mood-${mood}`}>
@@ -83,12 +83,14 @@ export function PetPage() {
               <button className="pet-feed-all" onClick={() => feed(food)}>🍽️ ป้อนทั้งหมด (+{food.reduce((n, f) => n + f.pts, 0)} แต้ม)</button>
             </>
           ) : <p className="pet-empty">ตู้ว่าง ไปเรียนบทวันนี้หรือฝึกคลิปสักคลิปแล้วกลับมาป้อนนะ <button className="link" onClick={() => go('/')}>ไปเรียน →</button></p>}
+          {!p.days[today]?.done.includes('mini-snack') && <button className="eb-tool pet-mini" onClick={()=>go('/mini')}>🧁 ฝึก 3 นาที รับมัฟฟิน</button>}
           <details className="pet-menu">
             <summary>อาหารได้มาจากไหน</summary>
             <ul>
               <li>🍎🍪🥕🍓🍩🍱🍣 บทเรียนตามเส้นทาง 1 จาน = 1 แต้ม (ได้ 80% ขึ้นไป 2 แต้ม)</li>
               <li>🎂 ข้อสอบจำลอง 4 แต้ม (80% ขึ้นไป 6 แต้ม)</li>
               <li>🥛 ฝึกคลิป YouTube ครบ 1 คลิป 1 แต้ม</li>
+              <li>🧁 จบรอบฝึก 3 นาที ได้ 2 แต้ม วันละ 1 ชิ้น</li>
               <li>🍬 เล่นมินิเกม 1 แต้ม (วันละ 1 ชิ้นต่อเกม)</li>
               <li>🥧 ทำแบบทดสอบวัดระดับ 3 แต้ม</li>
               <li>🍱 สอบจำลอง TOEIC เต็มชุด 10 แต้ม (ครึ่งชุด 5 แต้ม)</li>

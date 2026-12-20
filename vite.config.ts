@@ -1,5 +1,7 @@
 import { defineConfig, loadEnv as viteEnv } from 'vite';
 import react from '@vitejs/plugin-react';
+import { cpSync } from 'node:fs';
+import editions from './content/editions.json';
 // @ts-ignore plain JS server module
 import { apiMiddleware, loadEnv } from './server/api.mjs';
 
@@ -8,6 +10,7 @@ function contentSecurityPolicy(mode: string) {
   const env = viteEnv(mode, process.cwd(), '');
   const origin = (u?: string) => { try { return u ? new URL(u.includes('://') ? u : `https://${u}`).origin : ''; } catch { return ''; } };
   const notion = origin(env.VITE_NOTION_PROXY), auth = origin(env.VITE_FIREBASE_AUTH_DOMAIN);
+  const publishers = [...new Set(editions.map(b => new URL(b.pdf.url).origin))].join(' ');
   return [
     "default-src 'self'",
     "script-src 'self' https://www.youtube.com https://s.ytimg.com https://apis.google.com https://www.gstatic.com https://www.google.com https://www.recaptcha.net",
@@ -15,7 +18,7 @@ function contentSecurityPolicy(mode: string) {
     "img-src 'self' data: blob: https://i.ytimg.com https://*.googleusercontent.com https://www.gstatic.com",
     "font-src 'self' data:",
     `media-src 'self' blob: data: ${notion}`.trim(),
-    `connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com ${notion}`.trim(),
+    `connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com ${notion} ${publishers}`.trim(),
     `frame-src https://www.youtube-nocookie.com https://www.youtube.com https://accounts.google.com https://www.google.com https://www.recaptcha.net ${auth}`.trim(),
     "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'",
   ].join('; ');
@@ -24,6 +27,15 @@ function contentSecurityPolicy(mode: string) {
 export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
+    {
+      name: 'pdf-fonts-and-decoders',
+      writeBundle({ dir }) {
+        // Local assets are fetched on demand by the PDF worker. No CDNs.
+        for (const item of ['standard_fonts', 'wasm', 'LICENSE']) {
+          cpSync(`node_modules/pdfjs-dist/${item}`, `${dir}/pdfjs/${item}`, { recursive: true });
+        }
+      },
+    },
     // Keep the planner and games independent of the full course payload.
     // Both views are derived from the same JSON as the lessons on every build.
     {

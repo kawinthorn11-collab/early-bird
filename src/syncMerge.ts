@@ -1,5 +1,6 @@
 // Merging progress from two devices of the same account. Pure and idempotent: merge(a, a) == a, and studying on
 // either device is never lost, because each field keeps the union or the better value rather than the newer copy.
+import { currentProgress } from './freshStart';
 import type { Progress, Settings } from './types';
 
 const maxBy = <T,>(a: T | undefined, b: T | undefined, score: (x: T) => number) => (a === undefined ? b : b === undefined ? a : score(b) > score(a) ? b : a);
@@ -16,11 +17,30 @@ const uniq = <T,>(list: T[], key: (x: T) => string) => [...new Map(list.map((x) 
 export const MAX_ATTEMPTS = 4000;
 
 export function mergeProgress(a: Progress, b: Progress): Progress {
+  a = currentProgress(a);
+  b = currentProgress(b);
   const days = byKey(a.days, b.days, (x, y) => (!x ? y : !y ? x : {
     xp: Math.max(x.xp, y.xp), done: [...new Set([...x.done, ...y.done])].sort(),
     ...((x.fresh || y.fresh) ? { fresh: true } : {}),
     ...((x.min ?? y.min) !== undefined ? { min: Math.max(x.min ?? 0, y.min ?? 0) } : {}),
   }));
+  // Every speaking or trail attempt has a stable exercise/day key and is worth
+  // ten points once. Two devices may finish different exercises while offline.
+  // Combine their sets, then use the previous maximum for non-itemised XP.
+  const practice = byKey(a.practice, b.practice, (x, y) => maxBy(x, y, v => v.at));
+  if (a.practice && b.practice) {
+    const credits = new Map<string,{a:number;b:number;all:number}>();
+    for (const [key,entry] of Object.entries(practice)) {
+      const tally=credits.get(entry.date) ?? {a:0,b:0,all:0};
+      if (a.practice[key]) tally.a+=10;
+      if (b.practice[key]) tally.b+=10;
+      tally.all+=10;
+      credits.set(entry.date,tally);
+    }
+    for (const [d,s] of credits) if (a.days[d] && b.days[d]) {
+      days[d].xp=s.all+Math.max(0,a.days[d].xp-s.a,b.days[d].xp-s.b);
+    }
+  }
   const dayXp = Object.values(days).reduce((n, d) => n + d.xp, 0);
   const b2 = a.b2 || b.b2 ? {
     start: earlier(a.b2?.start, b.b2?.start)!,
@@ -29,7 +49,12 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
   const placement = a.placement || b.placement
     ? uniq([...(a.placement ?? []), ...(b.placement ?? [])], (r) => `${r.date}|${r.score}|${r.n}|${r.minutes}`).sort((x, y) => x.date.localeCompare(y.date))
     : undefined;
+  const previous = new Map<string, import('./petCare').Food>();
+  for (const food of [...(a.pet?.keepsakes ?? []), ...(b.pet?.keepsakes ?? [])]) {
+    if ((previous.get(food.id)?.pts ?? -1) < food.pts) previous.set(food.id, food);
+  }
   const pet = a.pet || b.pet ? {
+    ...(previous.size ? { keepsakes: [...previous.values()].sort((x, y) => x.id.localeCompare(y.id)) } : {}),
     ate: [...new Set([...(a.pet?.ate ?? []), ...(b.pet?.ate ?? [])])].sort(),
     ...(later(a.pet?.lastFed, b.pet?.lastFed) ? { lastFed: later(a.pet?.lastFed, b.pet?.lastFed) } : {}),
     ...((a.pet?.name || b.pet?.name) ? { name: a.pet?.name || b.pet?.name } : {}),
@@ -73,7 +98,8 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     });
   }
   if (a.bookWords || b.bookWords) out.bookWords = byKey(a.bookWords, b.bookWords, (x, y) => maxBy(x, y, v => v.at));
-  if (a.practice || b.practice) out.practice = byKey(a.practice, b.practice, (x, y) => maxBy(x, y, v => v.at));
+  if (a.recall || b.recall) out.recall = byKey(a.recall, b.recall, (x, y) => maxBy(x, y, v => v.at));
+  if (a.practice || b.practice) out.practice = practice;
   const toeic = uniq([...(a.toeic ?? []), ...(b.toeic ?? [])], (r) => `${r.test}|${r.date}|${r.mode}|${r.total}|${r.listening}|${r.reading}|${r.minutes}`).sort((x, y) => x.date.localeCompare(y.date));
   if (toeic.length) out.toeic = toeic; else delete out.toeic;
   const logged = [...new Set([...(a.notionLogged ?? []), ...(b.notionLogged ?? [])])].sort();
@@ -91,7 +117,11 @@ export const pickSynced = (s: Settings): SyncedSettings =>
 
 /** The newer edit wins for synced settings; ties keep this device's. */
 export function mergeSettings(local: Settings, localAt: number, remote: SyncedSettings | undefined, remoteAt: number): Settings {
-  if (!remote || remoteAt <= localAt) return local;
+  if (!remote) return local;
+  // An account's animal must survive sign-in on a device that has never picked one.
+  if (remoteAt <= localAt) {
+    return !local.avatar && remote.avatar ? { ...local, avatar:remote.avatar } : local;
+  }
   return { ...local, ...remote };
 }
 

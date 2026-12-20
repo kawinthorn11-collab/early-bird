@@ -4,33 +4,35 @@ import { episodeById, mockById } from './studyOutline';
 import { PATH } from './path';
 import { clipById, KINDS } from './clips';
 import { PET_LEVELS, grownPoints, petLevel } from './petCare';
-import { todayISO, type ISODate } from './dates';
+import { todayISO, addDays, type ISODate } from './dates';
 import { findBook } from './bookCatalog';
-import scenes from '../content/shift.json';
+import { rounds, units, guideId, finalId, practicePath } from './microPractice';
 import type { Progress } from './types';
 
-export const ACTIVITY_KINDS = ['บทเรียน', 'ข้อสอบจำลอง', 'คลิปฝึก', 'วัดระดับ', 'TOEIC', 'สัตว์เลี้ยง', 'อ่านหนังสือ', 'คำศัพท์', 'ฝึกใช้ภาษา', 'ทวนศัพท์'] as const;
+export const ACTIVITY_KINDS = ['บทเรียน', 'ข้อสอบจำลอง', 'คลิปฝึก', 'วัดระดับ', 'TOEIC', 'สัตว์เลี้ยง', 'อ่านหนังสือ', 'คำศัพท์', 'ฝึกใช้ภาษา', 'ทวนศัพท์', 'ผ่านหน่วย'] as const;
 export type ActivityKind = (typeof ACTIVITY_KINDS)[number];
-export type Activity = { key: string; kind: ActivityKind; title: string; date: ISODate; score?: number; level?: string; day?: number; detail?: string; path?: string };
+export type Activity = { key: string; kind: ActivityKind; title: string; date: ISODate; score?: number; level?: string; day?: number; detail?: string; path?: string; next?:string; due?:ISODate; minutes?:number; at?:number };
 
 export function activitiesOf(p: Progress, animal?: string): Activity[] {
   const out: Activity[] = [];
   for (const [id, r] of Object.entries(p.b2?.eps ?? {})) {
     const ep = episodeById(id), mock = ep ? null : mockById(id), day = PATH.find((s) => s.id === id)?.day;
-    if (ep) out.push({ key: `ep:${id}`, kind: 'บทเรียน', title: ep.title_th, date: r.done, score: r.best, level: ep.level, day });
-    else if (mock) out.push({ key: `mock:${id}`, kind: 'ข้อสอบจำลอง', title: mock.title_th, date: r.done, score: r.best, day });
+    if (ep) out.push({ key: `ep:${id}`, kind: 'บทเรียน', title: ep.title_th, date: r.done, score: r.best, level: ep.level, day,
+      path:'/ep/'+id, due:addDays(r.done,r.best<80?1:3), next:'ปิดตัวอย่างแล้วแต่งประโยคใหม่ด้วยหลักที่เรียนหนึ่งประโยค' });
+    else if (mock) out.push({ key: `mock:${id}`, kind: 'ข้อสอบจำลอง', title: mock.title_th, date: r.done, score: r.best, day, path:'/mock/'+id,
+      due:addDays(r.done,1), next:'ทวนข้อที่พลาดแล้วอธิบายว่าทำไมตัวเลือกอื่นไม่เหมาะ' });
   }
   for (const [date, d] of Object.entries(p.days)) for (const k of d.done) {
     if (!k.startsWith('clip-')) continue;
     const c = clipById(k.slice(5));
-    if (c) out.push({ key: `clip:${c.id}`, kind: 'คลิปฝึก', title: c.title_th, date, level: c.level, detail: `${KINDS[c.kind].th} · ${c.channel} · ${c.minutes} นาที` });
+    if (c) out.push({ key: `clip:${c.id}`, kind: 'คลิปฝึก', title: c.title_th, date, level: c.level, path:'/clip/'+c.id, next:'ฟังอีกครั้งโดยปิดคำบรรยาย แล้วพูดตามหนึ่งช่วง', detail: `${KINDS[c.kind].th} · ${c.channel} · ${c.minutes} นาที` });
   }
   (p.placement ?? []).forEach((r, i) => out.push({
-    key: `test:${r.date}:${i}`, kind: 'วัดระดับ', title: `แบบทดสอบวัดระดับ ครั้งที่ ${i + 1}`, date: r.date, score: r.score, level: r.level,
+    key: `test:${r.date}:${i}`, kind: 'วัดระดับ', title: `แบบทดสอบวัดระดับ ครั้งที่ ${i + 1}`, date: r.date, score: r.score, level: r.level, minutes:r.minutes, path:'/path', next:'เลือกบทเรียนในทักษะที่ต้องฝึกเพิ่ม',
     detail: `${r.level} · ${r.score}/100 · ไวยากรณ์ ${r.skills.grammar} คำศัพท์ ${r.skills.vocab} อ่าน ${r.skills.reading} ฟัง ${r.skills.listening}`,
   }));
   (p.toeic ?? []).forEach((r, i) => out.push({
-    key: `toeic:${r.test}:${r.date}:${i}`, kind: 'TOEIC', date: r.date,
+    key: `toeic:${r.test}:${r.date}:${i}`, kind: 'TOEIC', date: r.date, minutes:r.minutes, path:'/toeic', next:'ทวนพาร์ตที่ยังทำได้ไม่คล่องครั้งละ 5 ข้อ',
     title: `TOEIC ${r.test.toUpperCase()} ${r.mode === 'full' ? 'เต็มชุด' : r.mode === 'listening' ? 'Listening' : 'Reading'}`,
     score: r.total != null ? Math.round(r.total / 9.9) : Math.round(((r.listening ?? r.reading ?? 0) / 495) * 100),
     detail: [r.listening != null && `Listening ${r.listening}`, r.reading != null && `Reading ${r.reading}`, r.total != null && `รวม ${r.total}/990`].filter(Boolean).join(' · '),
@@ -40,31 +42,55 @@ export function activitiesOf(p: Progress, animal?: string): Activity[] {
     const book = findBook(id);
     if (!mark.finished || !book) continue;
     out.push({ key: 'read:' + id, kind: 'อ่านหนังสือ', date: mark.finished, title: book.title, level: book.level,
-      detail: book.pages + ' หน้า · ' + book.words + ' คำ · ' + book.question, path: '/read/' + id });
+      detail: book.pages + ' หน้า · ' + (book.pdf ? 'ประมาณ ' : '') + book.words + ' คำ · ' + book.question, path: '/read/' + id, due:addDays(mark.finished,1), next:'ปิดหนังสือแล้วเล่าเรื่องเป็นภาษาอังกฤษสักสองประโยค' });
   }
   for (const [key, card] of Object.entries(p.bookWords ?? {})) {
     if (!('word' in card)) continue;
     const book = findBook(card.book);
     if (!book) continue;
-    out.push({ key: 'word:' + key, kind: 'คำศัพท์', title: card.word, date: todayISO(card.saved), level: book.level,
+    out.push({ key: 'word:' + key, kind: 'คำศัพท์', title: card.word, date: todayISO(card.saved), level: book.level, at:card.saved,
+      due: todayISO(card.saved), next:'ลองอธิบาย '+card.word+' เป็นภาษาอังกฤษ แล้วแต่งประโยคของตัวเอง',
       detail: book.title + ' · หน้า ' + card.page + ' · ' + card.sentence, path: '/read/' + card.book + '/' + card.page });
   }
   for (const [date, d] of Object.entries(p.days)) {
-    if (d.done.includes('word-review')) out.push({ key: 'review:' + date, kind: 'ทวนศัพท์', date, title: 'ทวนคำจากหนังสือ', detail: 'English → English', path: '/words' });
+    if (!d.done.includes('word-review')) continue;
+    const rated = d.done.filter(k=>k.startsWith('rated:en-'));
+    const due = rated.map(k=>k.split(':')[2]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort()[0];
+    out.push({ key: 'review:' + date, kind: 'ทวนศัพท์', date, title: 'ทวนคำจากหนังสือ',
+      next:'เริ่มจากคำที่ยังนึกไม่ออก แล้วลองยกตัวอย่างใหม่', due, detail: 'English → English', path: '/words/review' });
   }
   for (const [key, entry] of Object.entries(p.practice ?? {})) {
     const action = key.split('/')[0];
-    const scene = action.startsWith('shift-') ? scenes.find(x => x.id === action.slice(6)) : undefined;
+    const quick = action.startsWith('mini-');
+    const last = units.find(u=>finalId(u.id)===action);
+    const mode=entry.spoken?'พูด':'เขียน';
+    const guide=units.find(u=>guideId(u.id)===action);
+    if(guide) {
+      out.push({ key:'practice:'+key, kind:'ฝึกใช้ภาษา', title:'วลี · '+guide.guide.title, date:entry.date, at:entry.at,
+        level:guide.stages[0].level, detail:mode+' · '+guide.guide.phrase+' · '+guide.guide.meaning, due:entry.due,
+        path:practicePath(key), next:'ลองเปลี่ยนคำในประโยคตัวอย่าง · '+guide.guide.hint });
+      continue;
+    }
+    if (last) {
+      out.push({key:'practice:'+key,kind:'ผ่านหน่วย',title:'หน่วย '+last.id+' · '+last.title, date:entry.date, at:entry.at,
+        detail:mode+' · '+last.line, level:last.stages.at(-1)?.level, next:'ลองเปลี่ยนคำตอบเป็นอีกสำนวน · '+last.hint,
+        path:practicePath(key), due:entry.due ?? (p.recall?.[action]?.date===entry.date?p.recall[action].due:undefined)});
+      continue;
+    }
+    const scene = action.startsWith('shift-') || quick ? rounds.find(x => x.id === action.slice(quick ? 5 : 6)) : undefined;
     const book = action.startsWith('retell-') ? findBook(action.slice(7)) : undefined;
     if (!book && !scene) continue;
     out.push({ key: 'practice:' + key, kind: 'ฝึกใช้ภาษา', date: entry.date, title: scene ? 'Denali · ' + scene.goal : 'เล่าเรื่อง · ' + book!.title,
-      level: scene?.level ?? book?.level, detail: (entry.spoken ? 'พูด' : 'เขียน') + ' · ' + (scene?.line ?? book?.question),
-      path: scene ? '/shift/' + scene.id : '/read/' + book!.id });
+      level: scene?.level ?? book?.level, at:entry.at,
+      detail: [quick&&scene&&'หน่วย '+scene.unit,mode,scene?.line ?? book?.question].filter(Boolean).join(' · '),
+      path:practicePath(key), due:entry.due ?? (quick && scene && p.recall?.[scene.id]?.date===entry.date?p.recall[scene.id].due:undefined),
+      next:scene ? (p.days[entry.date]?.done.includes('miss-'+scene.id)?'ฟังช้า ๆ แล้วพูดตาม · ':'ลองตอบโดยไม่อ่าน · ')+scene.hint : 'เล่าอีกครั้งจากความจำโดยใช้คำที่เก็บไว้' });
   }
   const lv = petLevel(grownPoints(p));
   // only the level reached most recently: its date is the feeding that reached it, which earlier levels no longer have
-  if (p.pet?.lastFed && lv.level > 1) out.push({
-    key: `pet:L${lv.level}`, kind: 'สัตว์เลี้ยง', date: p.pet.lastFed, title: `${p.pet.name || animal || 'สัตว์เลี้ยง'} ขึ้นเลเวล ${lv.level}`, detail: `${lv.stage} · รางวัล: ${PET_LEVELS[lv.level - 1].reward.th}`,
+  const carriedLevel = p.pet?.keepsakes ? petLevel(grownPoints({ pet:p.pet, days:{} })).level : 1;
+  if (p.pet?.lastFed && lv.level > carriedLevel) out.push({
+    key: `pet:L${lv.level}`, kind: 'สัตว์เลี้ยง', date: p.pet.lastFed, path:'/pet', title: `${p.pet.name || animal || 'สัตว์เลี้ยง'} ขึ้นเลเวล ${lv.level}`, detail: `${lv.stage} · รางวัล: ${PET_LEVELS[lv.level - 1].reward.th}`,
   });
   // a clip redone on another day is one activity, dated the first time it was finished
   const first = new Map<string, Activity>();
@@ -72,5 +98,14 @@ export function activitiesOf(p: Progress, animal?: string): Activity[] {
   return [...first.values()];
 }
 
-/** What Notion does not have yet, oldest first. */
-export const unlogged = (p: Progress, animal?: string) => { const done = new Set(p.notionLogged); return activitiesOf(p, animal).filter((a) => !done.has(a.key)); };
+// Receipts follow a destination, so a new linked notebook gets its own backfill.
+// Store only a short suffix of each database id, never its URL or access token.
+export const receipt = (key:string,db?:string|null) => db ? db.replaceAll('-','').slice(-14).toLowerCase()+'|'+key : key;
+export function markLogged(p:Progress,key:string,db:string) {
+  const token=receipt(key,db);
+  if(!p.notionLogged?.includes(token)) p.notionLogged=[...(p.notionLogged ?? []),token].sort();
+}
+export const unlogged = (p: Progress, animal?: string, db?:string|null) => {
+  const done = new Set(p.notionLogged);
+  return activitiesOf(p, animal).filter(a=>!done.has(receipt(a.key,db)));
+};

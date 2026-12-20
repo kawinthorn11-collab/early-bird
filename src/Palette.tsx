@@ -6,20 +6,25 @@ import { MORE } from './Today';
 import { go } from './ui';
 import { BOOKS } from './bookCatalog';
 import { bookUrl, GENRES, STYLES } from './reading';
-import scenes from '../content/shift.json';
+import { guidePath, rounds, stagePath, unitPath, units } from './microPractice';
 
 type Hit = { to: string; icon: string; label: string; note: string };
 
 const PLACES: Hit[] = [
-  { to: '/', icon: '☀️', label: 'วันนี้', note: 'หน้าแรก บทเรียนของวันนี้' },
-  { to: '/path', icon: '📚', label: 'เส้นทางของฉัน', note: 'บทเรียนทุกวัน' },
+  { to: '/', icon: '☀️', label: 'เส้นทางเดนาลี', note: 'หน้าแรก ด่านของวันนี้' },
+  { to: '/path', icon: '📚', label: 'หลักสูตร BU', note: 'บทเรียนทุกวัน ฝึกสู่ B2' },
   ...MORE,
 ];
 const LIBRARY: Hit[] = BOOKS.map(book => ({
   to: bookUrl(book.id), icon: '📖', label: book.title,
   note: [GENRES[book.category], STYLES[book.style], book.level].join(' · '),
 }));
-const SHIFT: Hit[] = scenes.map(scene => ({
+const TRAIL: Hit[] = units.flatMap(u=>[
+  {to:unitPath(u.id),icon:'🏔️',label:'หน่วย '+u.id+' · '+u.title,note:'Denali · '+u.english},
+  {to:guidePath(u.id),icon:'📚',label:u.guide.phrase,note:'สอนวลี · '+u.guide.title},
+]);
+const SHORT: Hit[] = rounds.map(s=>({to:stagePath(s.id),icon:'🎧',label:s.goal,note:'ด่านฝึก · '+s.level+' · '+s.line}));
+const SHIFT: Hit[] = rounds.map(scene => ({
   to: '/shift/' + scene.id, icon: '💬', label: scene.line,
   note: ['Denali', scene.goal, scene.level].join(' · '),
 }));
@@ -33,7 +38,7 @@ export default function Palette({ onClose }: { onClose: () => void }) {
   const hits = useMemo(() => {
     const k = q.trim().toLowerCase();
     const lessons: Hit[] = PATH.map((st) => ({ to: st.to, icon: done[st.id] ? '✅' : st.icon, label: st.title, note: `วันที่ ${st.day} · ${st.note}` }));
-    const all = k ? [...PLACES, ...LIBRARY, ...SHIFT, ...lessons].filter((h) => `${h.label} ${h.note}`.toLowerCase().includes(k)) : PLACES;
+    const all = k ? [...PLACES, ...TRAIL, ...SHORT, ...SHIFT, ...lessons, ...LIBRARY].filter((h) => `${h.label} ${h.note}`.toLowerCase().includes(k)) : PLACES;
     return all.slice(0, 12);
   }, [q, done]);
   useEffect(() => { input.current?.focus(); }, []);

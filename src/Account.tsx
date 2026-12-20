@@ -1,9 +1,9 @@
-import { DenaliHome } from './Denali';
 // Account and personal details: sign-in is handled by Firebase (no password ever reaches us);
 // the personal form below is saved in this browser only.
 import { useEffect, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { useStore } from './store';
+import { activitiesOf, markLogged } from './notionActivity';
 import { LogPanel } from './LogPanel';
 import { exportAll } from './db';
 import { todayISO } from './dates';
@@ -12,9 +12,13 @@ import { deleteMyAccount, useSignedIn, accountReady, FREE_DAYS, loadMembers, fin
 import { Back, go } from './ui';
 import { marco } from './pics';
 import { PATH } from './path';
-import { connectNotion, finishNotion, FEELINGS, logToNotion, noteToNotion, notionReady, useNotion, type LogEntry } from './notion';
+import { asLog, sameLink, connectNotion, finishNotion, FEELINGS, logToNotion, noteToNotion, notionReady, useNotion, type LogEntry } from './notion';
 import type { Me } from './types';
 import { AvatarPicker, ResultCard } from './Placement';
+import { Icon } from './Icon';
+import { findBook } from './bookCatalog';
+import { bookUrl } from './reading';
+import { avatarSrc } from './avatars';
 
 const EMPTY_ME: Me = { university: '', major: '', year: '', goal: '' };
 
@@ -24,7 +28,7 @@ async function downloadBackup() {
   a.href = URL.createObjectURL(blob); a.download = `early-bird-backup-${todayISO()}.json`; a.click();
 }
 
-function SignIn() {
+function SignIn({ returnTo }: { returnTo?:string }) {
   const [user, setUser] = useState<User | null>(null);
   const [email, setEmail] = useState('');
   const [msg, setMsg] = useState('');
@@ -38,10 +42,10 @@ function SignIn() {
     try { await fn(); setMsg(ok); } catch { setMsg('ทำไม่สำเร็จ ลองอีกครั้ง'); } finally { setBusy(false); }
   };
 
-  if (!accountReady) return <p className="acc-note">🔧 ระบบล็อกอินยังไม่เปิด ผู้ดูแลต้องตั้งค่าก่อน ระหว่างนี้แอปใช้ได้ครบทุกอย่าง ความคืบหน้าเก็บในเครื่องนี้</p>;
+  if (!accountReady) return <p className="acc-note">ระบบเข้าสู่ระบบยังไม่เปิดบนเว็บนี้ ฝึกรอบสั้นและอ่านตัวอย่างได้ ความคืบหน้าเก็บในเครื่องนี้</p>;
   if (user) return (
     <div className="acc-in">
-      <p>✅ เข้าสู่ระบบแล้ว{user.email && <> ด้วย <b>{user.email}</b></>}</p>
+      <p><Icon name="check" size={18}/> เข้าสู่ระบบแล้ว{user.email && <> ด้วย <b>{user.email}</b></>}</p>
       <button onClick={() => run(signOutNow, 'ออกจากระบบแล้ว')} disabled={busy}>ออกจากระบบ</button>
       {msg && <p role="status">{msg}</p>}
     </div>
@@ -49,58 +53,85 @@ function SignIn() {
   return (
     <div className="acc-sign">
       <button className="acc-google" disabled={busy} onClick={() => run(signInWithGoogle, 'เข้าสู่ระบบแล้ว')}>
-        <span aria-hidden="true">🔑</span>เข้าสู่ระบบด้วย Google
+        <Icon name="user" size={19}/>เข้าสู่ระบบด้วย Google
       </button>
       <p className="acc-or">หรือรับลิงก์ทางอีเมล ไม่ต้องตั้งรหัสผ่าน</p>
-      <form className="acc-mail" onSubmit={(e) => { e.preventDefault(); if (email) run(() => sendSignInLink(email), `ส่งลิงก์ไปที่ ${email} แล้ว เปิดอีเมลแล้วกดลิงก์ได้เลย`); }}>
+      <form className="acc-mail" onSubmit={(e) => { e.preventDefault(); if (email) run(() => sendSignInLink(email, returnTo), `ส่งลิงก์ไปที่ ${email} แล้ว เปิดอีเมลแล้วกดลิงก์ได้เลย`); }}>
         <label htmlFor="acc-email" className="sr">อีเมล</label>
         <input id="acc-email" type="email" required autoComplete="email" placeholder="อีเมลของคุณ" value={email} onChange={(e) => setEmail(e.target.value)} />
-        <button type="submit" disabled={busy}>✉️ ส่งลิงก์</button>
+        <button type="submit" disabled={busy}>ส่งลิงก์</button>
       </form>
       {msg && <p role="status">{msg}</p>}
     </div>
   );
 }
 
-export function AccountPage() {
+export function AccountPage({ section,bookId }: { section?:string; bookId?:string }) {
+  const signed = useSignedIn();
+  const library = section === 'books';
+  const book = library && bookId ? findBook(bookId) : undefined;
+  const back = book ? bookUrl(book.id) : library ? '/books' : section === 'pet' ? '/pet' : '/more';
+  const emailPath = book ? '/account/books/'+book.id : library ? '/account/books' : '/account';
   const { s, p, setSettings } = useStore();
   const lastSync = Number(localStorage.getItem('eb-synced-at') ?? 0);
   const syncProblem = localStorage.getItem('eb-sync-problem');
   const me = { ...EMPTY_ME, ...s.me };
   const set = (patch: Partial<Me>) => setSettings({ me: { ...me, ...patch } });
   const [saved, setSaved] = useState(false);
+  const login = (
+      <section className="acc-card acc-login">
+        <h2><Icon name="cloud" size={21}/> {signed ? 'การซิงก์ข้ามเครื่อง' : 'เข้าสู่ระบบ'}</h2>
+        {signed === false && <p className="acc-note">{book ? 'เข้าสู่ระบบเพื่อยืม '+book.title : 'ยืมหนังสือและเรียนต่อจากเครื่องอื่นด้วยบัญชีเดียวกัน'}</p>}
+        <SignIn returnTo={emailPath}/>
+        {signed && library && <button className="eb-primary" onClick={()=>go(back)}>
+          {book ? 'กลับไปยืม '+book.title : 'กลับห้องสมุด'} <Icon name="arrow"/>
+        </button>}
+        {!!syncProblem && <p className="acc-note" role="status">{syncProblem === 'size' ? 'ข้อมูลมีขนาดใหญ่เกินพื้นที่ซิงก์ โปรดสำรองเป็นไฟล์ไว้ในเครื่อง' : 'ยังซิงก์ไม่สำเร็จ ข้อมูลในเครื่องยังอยู่ จะลองอีกครั้งเมื่อเชื่อมต่อ'}</p>}
+        <details className="sync-details">
+        <summary>ข้อมูลที่ซิงก์และความเป็นส่วนตัว</summary>
+        <ul className="acc-facts">
+          <li>🔒 เราไม่เห็นและไม่เก็บรหัสผ่าน Google หรือลิงก์อีเมลเป็นคนยืนยันตัวตนให้</li>
+          <li>☁️ ล็อกอินแล้ว ความคืบหน้าทั้งหมด (บทที่เรียน คะแนน XP สัตว์เลี้ยง ผลวัดระดับ ชื่อเล่น อวาตาร์) ซิงก์ข้ามเครื่องอัตโนมัติ ล็อกอินบัญชีเดียวกันที่โทรศัพท์หรือแมคก็เห็นเหมือนกัน{lastSync ? ` · ซิงก์ล่าสุด ${new Date(lastSync).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}` : ''}</li>
+          <li>🔒 ข้อมูลซิงก์อ่านได้เฉพาะบัญชีคุณเอง แม้แต่หน้าแอดมินก็อ่านไม่ได้ ส่วนฟอร์มข้อมูลส่วนตัว (มหาวิทยาลัย เป้าหมาย) อยู่ในเครื่องนี้เท่านั้น</li>
+          <li>🤝 ถ้าเปิด <button className="link" onClick={() => go('/friends')}>ระบบเพื่อน</button> จะเก็บชื่อเล่น อวาตาร์ ระดับภาษา เลเวลสัตว์เลี้ยง วันติดกัน และ XP ให้เฉพาะเพื่อนที่คุณรับเห็น ปิดเมื่อไหร่ลบทันที</li>
+          <li>เริ่มเรียนได้โดยไม่ต้องเข้าสู่ระบบ การยืมหนังสือ เส้นทาง BU ตั้งแต่วันที่ 4 และ Mr.Pete ต้องใช้บัญชี</li>
+        </ul>
+        </details>
+      </section>
+  );
   return (
     <div className="acc">
-      <Back to="/more" />
-      <h1 className="sb-page-h">บัญชีของฉัน</h1>
+      <button className="eb-link" onClick={()=>go(back)}><Icon name="left" size={17}/>{library ? 'กลับไปหน้าหนังสือ' : 'กลับ'}</button>
+      <h1 className="account-title">บัญชีของฉัน</h1>
 
+      {section==='pet' && <p className="acc-note">เลือกเพื่อนที่จะอยู่กับคุณทุกวัน เปลี่ยนได้ภายหลัง</p>}
+      {section!=='pet' && login}
       <section className="acc-card acc-me">
-        <h2>🐾 อวาตาร์ประจำตัว</h2>
-        <AvatarPicker />
+        <details open={section==='pet'} className="animal-pick">
+          <summary>{avatarSrc(s.avatar) ? <img width={47} height={47} src={avatarSrc(s.avatar)!} alt=""/> : <Icon name="paw" size={24}/>}
+            <span>{s.avatar ? 'สัตว์เลี้ยงของฉัน' : 'เลือกสัตว์เลี้ยง'}<small>ตั้งเป็นอวาตาร์และให้อาหารจากการเรียน</small></span>
+          </summary>
+          <AvatarPicker />
+          {s.avatar && <button className="eb-tool" onClick={()=>go('/pet')}>ไปหาน้อง <Icon name="arrow" size={16}/></button>}
+        </details>
+      </section>
+
+      {section==='pet' && login}
+      <section className="acc-card acc-notion">
+        <h2><Icon name="path"/> Notion</h2>
+        <p className="acc-note">เชื่อมเพื่อบันทึกบทเรียน คำศัพท์ และรอบฝึกพูดที่ทำเสร็จแล้ว ดูสรุปย้อนหลัง 7 วันได้ที่นี่</p>
+        <NotionCard />
       </section>
 
       <section className="acc-card">
-        <h2>🏅 ระดับภาษาอังกฤษ</h2>
+        <h2><Icon name="target"/> ระดับภาษาอังกฤษ</h2>
         {p.placement?.length
           ? <><ResultCard r={p.placement.at(-1)!} title="ผลวัดระดับล่าสุด" />{p.placement.length > 1 && <p className="acc-note">ทำไปแล้ว {p.placement.length} ครั้ง · ครั้งแรก {p.placement[0].level} ({p.placement[0].score}) → ล่าสุด {p.placement.at(-1)!.level} ({p.placement.at(-1)!.score})</p>}<button onClick={() => go('/placement')}>วัดระดับอีกครั้ง</button></>
           : <><p className="acc-note">ยังไม่ได้วัดระดับ ใช้เวลาราว 30 นาที ผลจะเก็บไว้เป็นผลงานในบัญชีนี้</p><button className="primary" onClick={() => go('/placement')}>เริ่มวัดระดับ</button></>}
       </section>
 
-      <section className="acc-card acc-login">
-        <h2>👤 เข้าสู่ระบบ</h2>
-        <SignIn />
-        {!!syncProblem && <p className="acc-note" role="status">{syncProblem === 'size' ? 'ข้อมูลมีขนาดใหญ่เกินพื้นที่ซิงก์ โปรดสำรองเป็นไฟล์ไว้ในเครื่อง' : 'ยังซิงก์ไม่สำเร็จ ข้อมูลในเครื่องยังอยู่ จะลองอีกครั้งเมื่อเชื่อมต่อ'}</p>}
-        <ul className="acc-facts">
-          <li>🔒 เราไม่เห็นและไม่เก็บรหัสผ่าน Google หรือลิงก์อีเมลเป็นคนยืนยันตัวตนให้</li>
-          <li>☁️ ล็อกอินแล้ว ความคืบหน้าทั้งหมด (บทที่เรียน คะแนน XP สัตว์เลี้ยง ผลวัดระดับ ชื่อเล่น อวาตาร์) ซิงก์ข้ามเครื่องอัตโนมัติ ล็อกอินบัญชีเดียวกันที่โทรศัพท์หรือแมคก็เห็นเหมือนกัน{lastSync ? ` · ซิงก์ล่าสุด ${new Date(lastSync).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}` : ''}</li>
-          <li>🔒 ข้อมูลซิงก์อ่านได้เฉพาะบัญชีคุณเอง แม้แต่หน้าแอดมินก็อ่านไม่ได้ ส่วนฟอร์มข้อมูลส่วนตัว (มหาวิทยาลัย เป้าหมาย) อยู่ในเครื่องนี้เท่านั้น</li>
-          <li>🤝 ถ้าเปิด <button className="link" onClick={() => go('/friends')}>ระบบเพื่อน</button> จะเก็บเพิ่ม: ชื่อเล่น อวาตาร์ ระดับภาษา เลเวลสัตว์เลี้ยง วันติดกัน และ XP ให้เฉพาะเพื่อนที่คุณรับเห็น ปิดเมื่อไหร่ลบทันที</li>
-          <li>เริ่มเรียนได้โดยไม่ต้องเข้าสู่ระบบ เส้นทาง BU ตั้งแต่วันที่ 4 และ Mr.Pete ต้องใช้บัญชี</li>
-        </ul>
-      </section>
-
       <section className="acc-card acc-me">
-        <h2>📝 ข้อมูลส่วนตัว</h2>
+        <h2><Icon name="user"/> ข้อมูลส่วนตัว</h2>
         <p className="acc-note">ชื่อเล่นซิงก์กับบัญชีเมื่อเข้าสู่ระบบ ข้อมูลอื่นในแบบฟอร์มนี้เก็บบนอุปกรณ์นี้</p>
         <form onSubmit={(e) => { e.preventDefault(); setSaved(true); setTimeout(() => setSaved(false), 2000); }}>
           <label className="acc-field">ชื่อเล่นหรือชื่อที่อยากให้เรียก<input value={s.name} autoComplete="nickname" onChange={(e) => setSettings({ name: e.target.value })} /></label>
@@ -110,12 +141,6 @@ export function AccountPage() {
           <label className="acc-field">เป้าหมาย<textarea rows={3} value={me.goal} placeholder="เช่น ได้ IELTS 6.5 ก่อนปิดเทอม" onChange={(e) => set({ goal: e.target.value })} /></label>
           <button type="submit" className="acc-save">{saved ? '✅ บันทึกในเครื่องแล้ว' : 'บันทึก'}</button>
         </form>
-      </section>
-
-      <section className="acc-card acc-notion">
-        <h2>📒 Notion</h2>
-        <p className="acc-note">เลือกเชื่อมเพื่อบันทึกสิ่งที่ทำเสร็จแล้วอัตโนมัติ รวมประวัติเดิม คำศัพท์จากหนังสือ และการฝึกพูด ดูสรุปย้อนหลัง 7 วันได้ที่นี่</p>
-        <NotionCard />
       </section>
 
       <DeleteAccount />
@@ -130,7 +155,7 @@ export function AccountPage() {
   );
 }
 
-function GoogleButton({ after }: { after?: () => void }) {
+export function GoogleButton({ after }: { after?: () => void }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   return (
@@ -138,43 +163,9 @@ function GoogleButton({ after }: { after?: () => void }) {
       <button className="acc-google" disabled={busy} onClick={async () => {
         setBusy(true); setErr('');
         try { await signInWithGoogle(); after?.(); } catch { setErr('ยังเข้าสู่ระบบไม่สำเร็จ ลองอีกครั้ง'); } finally { setBusy(false); }
-      }}><span aria-hidden="true">🔑</span>{busy ? 'กำลังเปิดหน้าต่าง Google…' : 'เข้าสู่ระบบด้วย Google'}</button>
+      }}><Icon name="user" size={19}/>{busy ? 'กำลังเปิดหน้าต่าง Google…' : 'เข้าสู่ระบบด้วย Google'}</button>
       {err && <p role="status" className="acc-err">{err}</p>}
     </>
-  );
-}
-
-/** First visit: invite sign-in and Notion before the first lesson; trying the free days first stays one tap away. */
-export function WelcomePage() {
-  const { setSettings } = useStore();
-  const done = () => setSettings({ welcomed: true });
-  return (
-    <div className="welcome">
-      <DenaliHome welcome />
-      <div className="eb-between welcome-start"><h2>เริ่มเรียนกับ Early Bird</h2>
-        <button className="eb-link" onClick={done}>ลองบทเรียน BU ฟรี {FREE_DAYS} วัน →</button></div>
-      <ol className="wel-steps">
-        <li className="wel-step wel-google">
-          <p className="wel-step-h"><span className="wel-num">1</span>เข้าสู่ระบบด้วย Google</p>
-          <p className="wel-step-p">เรียนครบทุกบท นับวันติดกันให้ ไม่ต้องตั้งรหัสผ่าน</p>
-          {accountReady ? <GoogleButton after={done} /> : <p className="acc-note">🔧 ระบบล็อกอินยังไม่เปิด</p>}
-          <button className="link wel-mail" onClick={() => { done(); go('/account'); }}>ใช้อีเมลแทน →</button>
-        </li>
-        <li className="wel-step">
-          <p className="wel-step-h"><span className="wel-num">2</span>วัดระดับภาษาก่อนเริ่ม</p>
-          <p className="wel-step-p">🏅 40 ข้อ ปรับความยากตามคำตอบ ได้ระดับ A1–C2 เก็บเป็นผลงานในบัญชี</p>
-          <button onClick={() => { done(); go('/placement'); }}>เริ่มวัดระดับ →</button>
-        </li>
-        <li className="wel-step wel-notion">
-          <p className="wel-step-h"><span className="wel-num">3</span>เชื่อม Notion <small>ไม่บังคับ</small></p>
-          <p className="wel-step-p">📒 เก็บบันทึกว่าเรียนวันไหน ได้กี่คะแนน ไว้แนบตอนยื่นทุน</p>
-          <NotionCard onSkip={done} />
-        </li>
-      </ol>
-
-      <button className="sb-all wel-try" onClick={done}>ลองเรียนก่อน {FREE_DAYS} วันแรก →</button>
-      <p className="wel-fine">บัญชีที่เข้าสู่ระบบจะซิงก์ความก้าวหน้าข้ามเครื่อง · <a href="#/privacy">ความเป็นส่วนตัว</a></p>
-    </div>
   );
 }
 
@@ -221,7 +212,7 @@ export function NotionDonePage({ payload }: { payload: string }) {
         <p className="gate-badge"><span aria-hidden="true">{say[0]}</span> Notion</p>
         <h1 className="gate-h">{say[1]}</h1>
         <p className="gate-p">{say[2]}</p>
-        <button className="acc-google" onClick={() => go('/')}>ไปหน้าวันนี้ →</button>
+        <button className="acc-google" onClick={() => go('/journal')}>ดูบันทึกการเรียน →</button>
       </section>
     </div>
   );
@@ -231,20 +222,25 @@ export function NotionDonePage({ payload }: { payload: string }) {
 /** `logKey`: the activity key (notionActivity.ts) this row records, so the automatic log does not write it again. */
 export function NotionAfterLesson({ entry, logKey }: { entry: LogEntry; logKey?: string }) {
   const link = useNotion();
-  const { update } = useStore();
+  const { p, update } = useStore();
   const [page, setPage] = useState<string | null>(null);
   const [state, setState] = useState<'saving' | 'saved' | 'failed' | 'noted'>('saving');
   const [feeling, setFeeling] = useState('');
   const [note, setNote] = useState('');
-  const once = useRef(false);
   useEffect(() => {
-    if (!link || link.paused || !link.db || once.current) return;
-    once.current = true;
-    logToNotion(entry).then((id) => {
-      setPage(id); setState(id ? 'saved' : 'failed');
-      if (id && logKey) update((pp) => { const set = new Set(pp.notionLogged); set.add(logKey); pp.notionLogged = [...set].sort(); });
-    }).catch(() => setState('failed'));
-  }, [link?.t, link?.db, link?.paused]);
+    if (!link?.db || link.paused) return;
+    const db=link.db;
+    const a=logKey ? activitiesOf(p).find(item=>item.key===logKey) : undefined;
+    let mounted=true;
+    setPage(null); setState('saving');
+    const data=a?{...asLog(a,entry.streak),minutes:entry.minutes}:{...entry,key:logKey};
+    logToNotion(data).then(id=>{
+      if (!sameLink(link)) return;
+      if (id && logKey) update(pp=>markLogged(pp,logKey,db));
+      if (mounted) { setPage(id); setState(id?'saved':'failed'); }
+    }).catch(() => { if(mounted) setState('failed'); });
+    return ()=>{mounted=false;};
+  }, [link?.t, link?.db, link?.paused,logKey]);
   if (!notionReady || !link?.db || link.paused) return null;
   return (
     <div className="notion-after">
@@ -285,7 +281,7 @@ function DeleteAccount() {
       {state === 'done' ? <p>ลบบัญชีและข้อมูลบนเซิร์ฟเวอร์เรียบร้อยแล้ว{local ? ' กำลังล้างข้อมูลในเครื่อง…' : ' ความคืบหน้าในเครื่องนี้ยังอยู่ ใช้ต่อแบบไม่ล็อกอินได้'}</p>
         : !open ? <button className="link acc-del-open" onClick={() => setOpen(true)}>ลบบัญชีและข้อมูลทั้งหมดบนเซิร์ฟเวอร์…</button>
         : <>
-            <p className="acc-note">จะลบถาวร กู้คืนไม่ได้: ความคืบหน้าที่ซิงก์ไว้ โปรไฟล์และรหัสเพื่อน รายชื่อเพื่อนและคำขอ ข้อมูลสมาชิก และบัญชีล็อกอิน · บันทึกใน Notion เป็นของคุณ ไม่ถูกลบ</p>
+            <p className="acc-note">จะลบถาวร กู้คืนไม่ได้: ความคืบหน้าที่ซิงก์ไว้ รายการยืมหนังสือ โปรไฟล์และรหัสเพื่อน รายชื่อเพื่อนและคำขอ ข้อมูลสมาชิก และบัญชีล็อกอิน · บันทึกใน Notion เป็นของคุณ ไม่ถูกลบ</p>
             <label className="check"><input type="checkbox" checked={local} onChange={(e) => setLocal(e.target.checked)} /> ลบความคืบหน้าในเครื่องนี้ด้วย</label>
             <label className="acc-field">พิมพ์คำว่า <b>ลบบัญชี</b> เพื่อยืนยัน<input value={word} onChange={(e) => setWord(e.target.value)} /></label>
             <div className="pt-row"><button className="acc-del-go" disabled={word.trim() !== 'ลบบัญชี' || state === 'busy'} onClick={go2}>{state === 'busy' ? 'กำลังลบ…' : 'ลบถาวร'}</button><button className="link" onClick={() => { setOpen(false); setWord(''); }}>ยกเลิก</button></div>
@@ -307,7 +303,9 @@ export function PrivacyPage() {
           <li>เมื่อใช้งานแบบผู้เยี่ยมชม ความคืบหน้าอยู่ในเบราว์เซอร์นี้ ถ้าใช้เครื่องร่วมกัน ผู้ใช้เครื่องเดียวกันอาจเปิดดูข้อมูลในเครื่องได้</li>
           <li>ถ้าเข้าสู่ระบบ เซิร์ฟเวอร์ (Firebase) เก็บรหัสสมาชิก วันที่สมัคร จำนวนวันที่เข้ามาเรียน และสำเนาความคืบหน้าการเรียนเพื่อซิงก์ข้ามเครื่อง (บทที่เรียน คะแนน คำตอบที่พิมพ์ ประวัติการฝึก หน้าที่อ่าน คำศัพท์และประโยคที่จด XP สัตว์เลี้ยง ผลวัดระดับ ชื่อเล่น อวาตาร์) อ่านได้เฉพาะบัญชีของคุณ การยืนยันตัวตนทำโดย Google เราไม่เห็นรหัสผ่าน มหาวิทยาลัย สาขา ชั้นปี และเป้าหมายในหน้าบัญชีเก็บในเครื่อง</li>
           <li>ถ้าเปิดระบบเพื่อน (ไม่บังคับ) เซิร์ฟเวอร์เก็บเพิ่ม: ชื่อเล่น อวาตาร์ ระดับภาษา เลเวลและชื่อสัตว์เลี้ยง วันติดกัน จำนวนวันที่เรียนสัปดาห์นี้ XP รหัสเพื่อน คำขอเป็นเพื่อน และรายชื่อเพื่อน กฎของเซิร์ฟเวอร์ให้อ่านได้เฉพาะเพื่อนที่คุณกดรับ ปิดระบบเพื่อนแล้วโปรไฟล์และรหัสถูกลบ</li>
-          <li>ถ้าเชื่อม Notion แอปเขียนประวัติกิจกรรมลงตารางที่เชื่อม รวมถึงหนังสือที่อ่านจบ คำและประโยคจากหนังสือ วันที่ทวน และชื่อสถานการณ์ฝึก โดยไม่ส่งคำตอบฝึกพูด เสียง หรือแชตไป Notion โทเค็นของ Notion เก็บในเบราว์เซอร์ของคุณ ตัวกลาง (Cloudflare Worker) ส่งต่อคำขอให้ Notion โดยไม่เก็บอะไรไว้</li>
+          <li>ถ้าเชื่อม Notion แอปเขียนประวัติกิจกรรมลงตารางที่เชื่อม รวมถึงหนังสือที่อ่านจบ คำและประโยคจากหนังสือ วันที่ทวน ชื่อสถานการณ์และหน่วยที่ผ่าน นัดทวนครั้งถัดไป และลิงก์กลับไปฝึก โดยไม่ส่งคำตอบฝึกพูด เสียง หรือแชตไป Notion โทเค็นของ Notion เก็บในเบราว์เซอร์ของคุณ ตัวกลาง (Cloudflare Worker) ส่งต่อคำขอให้ Notion โดยไม่เก็บอะไรไว้</li>
+          <li>ห้องสมุดบันทึกรหัสสมาชิก รหัสเล่ม เลขรายการ และเวลายืมคืนใน Cloudflare D1 เพื่อจำกัด 3 เล่มต่อบัญชี ระยะเวลา 7 วันต่อเล่ม คืนแล้วลบรายการทันที เมื่อครบกำหนดช่องยืมจะว่างอัตโนมัติและรายการหมดอายุจะถูกล้างเมื่อระบบรับคำขอถัดไป</li>
+          <li>เมื่อเปิด PDF จากสำนักพิมพ์ภายนอก เบราว์เซอร์อาจเชื่อมต่อกับเว็บไซต์ของผู้จัดทำโดยตรง เว็บไม่ส่งรหัสสมาชิกไปกับคำขอนั้น</li>
           <li>เมื่อกดถาม Mr.Pete หรือขอคำแนะนำ AI เว็บส่งข้อความของแบบฝึกหรือบทสนทนาล่าสุดไม่เกิน 12 ข้อความ สรุปการเรียน และความจำที่คุณตั้งไว้ เช่น ชื่อเล่น เป้าหมาย บันทึก และหัวข้อก่อนหน้า ผ่าน 9Router ไปยัง NVIDIA NIM ผู้ให้บริการมีนโยบายข้อมูลของตนเอง อย่าส่งข้อมูลลับ</li>
           <li>ข้อความแชต 40 ข้อความล่าสุดและความจำของ Mr.Pete อยู่ในเบราว์เซอร์ แยกตามบัญชี ปิดการจำหัวข้อหรือล้างได้ในหน้า Mr.Pete ถ้าเลือกซ้อมชั่วคราว เว็บจะส่งเฉพาะข้อความรอบนี้ให้ AI โดยไม่แนบความจำและไม่บันทึกไว้ในแชตหลัก ตัวกลางนับจำนวนคำถามรายวัน ไม่บันทึกแชตไว้ในฐานข้อมูลของแอป</li>
           <li>แบบฝึกเล่าเรื่องและตอบลูกค้าเก็บเสียงอัดไว้ชั่วคราวเฉพาะในหน้านั้น ไม่มีการส่งเสียงให้ AI การดูคำศัพท์พื้นฐานใช้พจนานุกรมที่มากับแอป ส่วนเสียงประกอบ Denali สตรีมจาก Google Drive ผ่านตัวกลางเมื่อเปิดใช้งาน</li>

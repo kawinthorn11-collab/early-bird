@@ -110,10 +110,10 @@ export function Coach({ task, mode = 'feedback', partner }: { task: string; mode
 
 type Exercise = {
   id: string; label: string; task: string; example: string; sound?: string; hint?: string; partner?: Partner;
-  onDone?: () => void; onRecording?: (active: boolean) => void;
+  minimumWords?: number; onRetry?: () => void; onDone?: () => void; onRecording?: (active: boolean) => void;
 };
 
-export function ResponseBox({ id, label, task, example, sound, hint, partner, onDone, onRecording }: Exercise) {
+export function ResponseBox({ id, label, task, example, sound, hint, partner, minimumWords = 1, onRetry, onDone, onRecording }: Exercise) {
   const { p, update } = useStore();
   const rec = useRecorder(false);
   const [waiting, setWaiting] = useState(false);
@@ -127,7 +127,7 @@ export function ResponseBox({ id, label, task, example, sound, hint, partner, on
     .sort(([, a], [, b]) => b.at - a.at)[0]?.[1];
   const previous = p.practice?.[id + '/' + today];
   const text = writing.trim();
-  const valid = /[a-z]/i.test(text) && !/[\u0E00-\u0E7F]/.test(text);
+  const valid = (text.match(/[a-z]+(?:['’][a-z]+)*/gi)?.length ?? 0) >= minimumWords && !/[\u0E00-\u0E7F]/.test(text);
   const ready = !rec.rec && !waiting && (valid || (!!clip && !text));
   const stopRecord = async () => {
     setWaiting(true);
@@ -160,7 +160,7 @@ export function ResponseBox({ id, label, task, example, sound, hint, partner, on
       <label className="eb-say">ตอบเป็นภาษาอังกฤษสั้น ๆ ก็ได้
         <textarea lang="en" placeholder="Type a reply or record your voice…" rows={2} disabled={rec.rec} value={writing} maxLength={400}
           onChange={e => setWriting(e.target.value)} /></label>
-      {text && !valid && <small>ลองใช้คำภาษาอังกฤษที่รู้ หรือกดอัดเสียงแล้วตอบได้เลย</small>}
+      {text && !valid && <small>ลองใช้ภาษาอังกฤษอย่างน้อย {minimumWords} คำ หรือกดอัดเสียงแล้วตอบได้เลย</small>}
       <div className="eb-actions">
         <button type="button" className="eb-tool" disabled={waiting} aria-pressed={rec.rec} onClick={async () => {
           if (rec.rec) return stopRecord();
@@ -184,7 +184,7 @@ export function ResponseBox({ id, label, task, example, sound, hint, partner, on
       {clip && <button className="eb-tool" onClick={() => playBlob(clip.blob)}>▶ ฟังเสียงฉัน</button>}
       <div><small>ตัวอย่างหนึ่งที่ใช้ได้</small><p lang="en">{example}</p></div>
       <div className="eb-actions"><Listen line={example} src={sound} title="ฟังแล้วพูดตาม" />
-        <button className="eb-link" onClick={() => { setFinished(false); setClip(undefined); setHelp(false); }}>ลองตอบอีกแบบ</button></div>
+        <button className="eb-link" onClick={() => { setFinished(false); setClip(undefined); setHelp(false); onRetry?.(); }}>ลองตอบอีกแบบ</button></div>
       {valid && <Coach partner={partner} task={`English practice. Situation or question: ${task}\nLearner's reply: ${text}\nOne possible model answer (other answers can be correct): ${example}`} />}
     </div>}
   </section>;

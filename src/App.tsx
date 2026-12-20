@@ -1,4 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Icon, type SymbolName } from './Icon';
+import { studyStreak } from './streak';
+import { LoanDesk } from './LoanDesk';
 import { useTheme } from './useTheme';
 import { useStore, level } from './store';
 const DailyPage = lazy(() => import('./pages').then((m) => ({ default: m.DailyPage })));
@@ -46,7 +49,7 @@ const VideoPage = lazy(() => import('./Videos').then((m) => ({ default: m.VideoP
 const VocabPage = lazy(() => import('./Videos').then((m) => ({ default: m.VocabPage })));
 const LearnPage = lazy(() => import('./Learn').then((m) => ({ default: m.LearnPage })));
 const QuickRun = lazy(() => import('./QuickRun').then((m) => ({ default: m.QuickRun })));
-import { Disclaimer, celebrate, go } from './ui';
+import { Disclaimer, celebrate, go, scrollStudy } from './ui';
 import { reducedMotion } from './motion';
 import { useStudyTimer } from './studyTimer';
 import { Season, Snow } from './SeasonDecor';
@@ -54,6 +57,10 @@ import { SoundStatus } from './FocusSound';
 const Library = lazy(() => import('./Library').then(m => ({ default: m.Library })));
 const Reader = lazy(() => import('./Reader').then(m => ({ default: m.Reader })));
 const Words = lazy(() => import('./Words').then(m => ({ default: m.Words })));
+const Guide = lazy(()=>import('./Guide').then(m=>({default:m.Guide})));
+const Checkpoint = lazy(() => import('./Checkpoint').then(m=>({default:m.Checkpoint})));
+const Journal = lazy(() => import('./Journal').then(m=>({default:m.Journal})));
+const Micro = lazy(() => import('./Micro').then(m => ({ default: m.Micro })));
 const Shift = lazy(() => import('./Shift').then(m => ({ default: m.Shift })));
 import { startMemberSync } from './membership';
 
@@ -63,13 +70,12 @@ function useHash() {
   const [h, setH] = useState(location.hash.slice(1) || '/');
   useEffect(() => {
     const f = () => {
-      setH(location.hash.slice(1) || '/'); window.scrollTo(0, 0);
+      setH(location.hash.slice(1) || '/'); scrollStudy();
       const still = reducedMotion();
       document.querySelector('main.wrap')?.animate(
-        still ? [{ opacity: 0 }, { opacity: 1 }]
-          : document.documentElement.dataset.look === '3d' ? [{ opacity: 0, transform: 'perspective(1200px) rotateX(-10deg) translateY(28px) scale(.97)' }, { opacity: 1, transform: 'none' }]
-          : [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
-        { duration: still ? 150 : 420, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+        still ? [{ opacity: 1 }, { opacity: 1 }]
+          : [{ opacity: .6, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+        { duration: still ? 0 : 190, easing: 'cubic-bezier(.2, .8, .2, 1)' });
     };
     addEventListener('hashchange', f); return () => removeEventListener('hashchange', f);
   }, []);
@@ -99,12 +105,13 @@ function XpChip({ xp }: { xp: number }) {
   );
 }
 
-const TABS: { path: string; icon: string; label: string; match: string[] }[] = [
-  { path: '', icon: '☀️', label: 'วันนี้', match: ['', 'ep', 'mock', 'clip'] },
-  { path: 'path', icon: '📚', label: 'บทเรียน', match: ['path', 'b2', 'clips', 'toeic', 'games'] },
-  { path: 'books', icon: '📖', label: 'ห้องสมุด', match: ['books', 'read', 'words'] },
-  { path: 'shift', icon: '💬', label: 'ฝึกพูด', match: ['shift'] },
-  { path: 'more', icon: '☰', label: 'เพิ่มเติม', match: [] },
+const TABS: { path: string; icon: SymbolName; label: string; match: string[] }[] = [
+  { path: '', icon: 'trail', label: 'เส้นทาง', match: ['', 'unit', 'mini', 'guide', 'check'] },
+  { path: 'path', icon: 'path', label: 'บทเรียน', match: ['path', 'b2', 'clips', 'toeic', 'games', 'ep', 'mock', 'clip'] },
+  { path: 'books', icon: 'book', label: 'ห้องสมุด', match: ['books', 'read', 'words'] },
+  { path: 'shift', icon: 'speech', label: 'ฝึกพูด', match: ['shift','speak','survival','interview','builder','tutor'] },
+  { path: 'journal', icon: 'journal', label: 'บันทึก', match: ['journal','portfolio','notion-done'] },
+  { path: 'more', icon: 'more', label: 'เพิ่มเติม', match: [] },
 ];
 
 export default function App() {
@@ -124,19 +131,24 @@ export default function App() {
     addEventListener('keydown', key); return () => removeEventListener('keydown', key);
   }, []);
   const [, a = '', b, c] = h.split('/');
-  const route = a.replace(/[^a-z-]/g, '') || 'home';
+  const route = a.replace(/[^a-z0-9-]/g, '') || 'home';
   useEffect(() => { document.documentElement.dataset.route = route; }, [route]);
   if (!ready) return <div className="center pad">กำลังโหลด…</div>;
   let page;
   switch (a) {
     case '': page = <TodayPage />; break;
+    case 'unit': page = <TodayPage unit={b}/>; break;
+    case 'guide': page = <Guide key={b} id={b}/>; break;
+    case 'check': page = <Checkpoint key={b} id={b}/>; break;
+    case 'journal': page = <Journal/>; break;
     case 'path': page = <PathPage />; break;
     case 'books': page = <Library />; break;
     case 'read': page = <Reader id={b} start={c} />; break;
-    case 'words': page = <Words />; break;
+    case 'words': page = <Words start={b} />; break;
+    case 'mini': page = <Micro key={b} id={b} />; break;
     case 'shift': page = <Shift id={b} />; break;
-    case 'more': page = <MorePage />; break;
-    case 'account': page = <AccountPage />; break;
+    case 'more': page = <MorePage find={() => setPal(true)} />; break;
+    case 'account': page = <AccountPage section={b} bookId={c} />; break;
     case 'notion-done': page = <NotionDonePage payload={h.slice('/notion-done/'.length)} />; break;
     case 'privacy': page = <PrivacyPage />; break;
     case 'admin': page = <AdminPage />; break;
@@ -173,16 +185,18 @@ export default function App() {
     default: page = <TodayPage />;
   }
   const tab = TABS.find((t) => t.match.includes(a)) ?? TABS[TABS.length - 1];
-  const practice = ['read', 'words', 'shift'].includes(route);
+  const docked = ['home','unit','path','journal','books','read','words','shift','mini','guide','check','more','account','pet'].includes(route);
+  const practice = ['read', 'words', 'shift', 'mini', 'guide', 'check'].includes(route);
   return (
     <>
+      <div className={docked?"app-shell docked":"app-shell"}>
       <header className="top">
-        <button className="brand" onClick={() => go('/')}><span className="brand-mark" aria-hidden="true" />{APP_NAME}<small className="brand-sub">เรียนล่วงหน้า เอกอังกฤษ</small></button>
-        <nav className="tabs-nav" aria-label="เมนูหลัก">
-          {TABS.map((t) => <button key={t.path} className={tab === t ? 'on' : ''} aria-current={tab === t ? 'page' : undefined} onClick={() => go(`/${t.path}`)}><span aria-hidden="true">{t.icon}</span>{t.label}</button>)}
-        </nav>
+        <button className="brand" onClick={() => go('/')}><span className="early-symbol" aria-hidden="true">
+          <svg width="37" height="37" viewBox="0 0 40 40" fill="none"><path d="M4 21Q6 9 18 13C21 2 35 6 34 17Q36 30 23 34Q10 37 4 21" fill="#c72f49" />
+          <path d="M2 17q9 5 21 4-4 11-14 6Z" fill="#f68d63"/><path d="m32 15 7 4-7 3Z" fill="#efa527"/><circle fill="#fff6de" cx="27" cy="15" r="4"/><circle fill="#44222a" cx="28" cy="15" r="2"/><path d="m15 33-1 4m10-4 1 4" stroke="#ae5c23" strokeWidth="2" strokeLinecap="round"/></svg>
+          </span>{APP_NAME}<small className="brand-sub">BU</small></button>
         <div className="top-tools">
-          <button className="find-btn" onClick={() => setPal(true)} aria-label="ค้นหาด่วน" title="ค้นหาด่วน (⌘K หรือ /)"><span aria-hidden="true">🔍</span><kbd>⌘K</kbd></button>
+          <button className="find-btn" onClick={() => setPal(true)} aria-label="ค้นหาด่วน" title="ค้นหาด่วน (⌘K หรือ /)"><Icon name="search" size={18}/><kbd>⌘K</kbd></button>
           <button className={`snow-toggle ${xmas ? 'on' : ''}`} aria-pressed={xmas} aria-label={xmas ? 'ปิดหิมะและไฟคริสต์มาส' : 'เปิดหิมะและไฟคริสต์มาส'} title={xmas ? 'ปิดหิมะและไฟคริสต์มาส' : 'เปิดหิมะและไฟคริสต์มาส'} onClick={() => setSettings({ season: xmas ? 'off' : 'on' })}><span aria-hidden="true">❄️</span></button>
           <span className="sound-spot">
             <button className={`sound-toggle ${s.music ? 'on' : ''}`} aria-pressed={s.music} title={s.music ? 'ปิดเสียงประกอบ' : 'เปิดเสียงประกอบ'} onClick={() => setSettings({ music: !s.music })}>
@@ -190,24 +204,31 @@ export default function App() {
             </button>
 
           </span>
-          <MeBadge />
+          <button className="tiny-streak" onClick={()=>go('/journal')} title="จำนวนวันที่เรียนติดต่อกัน"><Icon name="fire" size={17}/>{studyStreak(p).current} วัน</button>
           <XpChip xp={p.xp} />
+          <MeBadge />
         </div>
-        {xmas && <Season />}
+        {xmas && s.season === 'on' && <Season />}
       </header>
       <div className="fx-scroll" aria-hidden="true" />
       <div className="fx-bg" aria-hidden="true"><i /><i /><i /></div>
-      {xmas && !practice && route !== 'tutor' && <Snow />}
-      <SoundStatus practice={practice || route === 'home' || route === 'books'} />
+      {xmas && s.season === 'on' && !practice && route !== 'tutor' && <Snow />}
+      <SoundStatus practice={practice || route === 'home' || route === 'unit' || route === 'books'} />
       {pal && <Suspense fallback={null}><Palette onClose={() => setPal(false)} /></Suspense>}
       <NotionAutoLog />
-      {TUTOR_API && !practice && !['books','tutor','more','account','privacy'].includes(route) && <button className="tutor-fab" onClick={() => { sessionStorage.setItem('eb-tutor-from', location.hash); go('/tutor'); }} title="ถาม Mr.Pete"><span className={route === 'home' ? 'pete-icon' : ''} aria-hidden="true">{route === 'home' ? '' : '🎓'}</span><b>ถาม Mr.Pete</b></button>}
-      <main className="wrap"><div className="page-in" key={h}><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></div></main>
+      {TUTOR_API && !practice && !['home','unit','journal','books','tutor','more','account','privacy','path','pet','ep','mock'].includes(route) && <button className="tutor-fab" onClick={() => { sessionStorage.setItem('eb-tutor-from', location.hash); go('/tutor'); }} title="ถาม Mr.Pete"><span className={route === 'home' ? 'pete-icon' : ''} aria-hidden="true">{route === 'home' ? '' : '🎓'}</span><b>ถาม Mr.Pete</b></button>}
+      <div className="study-viewport">
+      <LoanDesk view={['home','unit','books','read'].includes(route) ? h : null}><main className="wrap"><div className="page-in" key={h}><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></div></main></LoanDesk>
       {!practice && <footer className="foot">
         <Disclaimer />
         <p>เตรียมตัวจากรายละเอียดหลักสูตร สาขาวิชาภาษาอังกฤษ (V.67.3), Year Plan 2570 และปฏิทินการศึกษา 2570 ที่มหาวิทยาลัยเผยแพร่ เนื้อหาจริงในห้องขึ้นกับอาจารย์ผู้สอน วันที่อาจเปลี่ยนตามประกาศของมหาวิทยาลัย</p>
         <p className="small">เว็บนี้ใช้ reCAPTCHA ป้องกันบอต ภายใต้<a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">นโยบายความเป็นส่วนตัว</a>และ<a href="https://policies.google.com/terms" target="_blank" rel="noreferrer">ข้อกำหนด</a>ของ Google</p>
       </footer>}
+      </div>
+        <nav className="study-dock" aria-label="เมนูหลัก">
+          {TABS.map((t) => <button key={t.path} className={tab === t ? 'on' : ''} aria-current={tab === t ? 'page' : undefined} onClick={() => go(`/${t.path}`)}><span aria-hidden="true"><Icon name={t.icon} size={23}/></span>{t.label}</button>)}
+        </nav>
+      </div>
     </>
   );
 }

@@ -1,8 +1,8 @@
 import { addDays, daysBetween, todayISO, type ISODate } from './dates';
 import type { Progress } from './types';
 
-// The reset is shared by guests, members and imported backups. Older activity stays
-// in the portfolio. On the first day only study recorded in this release counts.
+// The original first-day cutoff still applies within the current study round.
+// Accounts and imports from a previous round are migrated in freshStart.ts.
 export const FRESH_START = '2026-12-20';
 const RESET_TIME = Date.parse('2026-12-20T04:50:26Z');
 

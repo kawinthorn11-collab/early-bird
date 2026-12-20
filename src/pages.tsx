@@ -10,6 +10,7 @@ import { daysBetween, thaiDate, thaiRange, isISODate } from './dates';
 import type { TermStatus } from './schedule';
 import { Pip } from './characters';
 import { DailyQuestion } from './Speak';
+import { PROGRESS_KEY, emptyProgress } from './freshStart';
 import { exportAll, importAll, idbSet } from './db';
 import { Back, Card, Check, go } from './ui';
 import { setSfx, sfx, HAS_SERVER } from './audio';
@@ -483,7 +484,7 @@ export function SettingsPage() {
           <div className="row">
             <button onClick={async () => { const blob = new Blob([await exportAll()], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `early-bird-backup-${dateKey()}.json`; a.click(); }}>Export</button>
             <label className="button">Import <input type="file" accept=".json" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { await importAll(await f.text()); setMsg('นำเข้าแล้ว กำลังโหลดใหม่…'); setTimeout(() => location.reload(), 800); } catch (err) { setMsg((err as Error).message); } }} /></label>
-            <button className="danger" onClick={async () => { if (confirm('ล้างความคืบหน้าทั้งหมด? (export ไว้ก่อนนะ)')) { await idbSet('progress', undefined); await idbSet('settings', defaultSettings()); location.reload(); } }}>ล้างข้อมูล</button>
+            <button className="danger" onClick={async () => { if (confirm('ล้างความคืบหน้าทั้งหมด? (export ไว้ก่อนนะ)')) { await idbSet(PROGRESS_KEY, emptyProgress()); await idbSet('settings', defaultSettings()); location.reload(); } }}>ล้างข้อมูล</button>
           </div>
           {msg && <p>{msg}</p>}
         </Card>

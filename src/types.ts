@@ -87,10 +87,11 @@ export type BookWord = {
   own?: string;
 };
 export type PracticeEntry = {
-  label: string; date: ISODate; at: number; response: string; spoken: boolean;
+  label: string; date: ISODate; at: number; response: string; spoken: boolean; due?: ISODate;
 };
 
 export type Progress = {
+  round?: number;
   createdAt: number;
   xp: number;
   /** `min`: active study minutes that day (counted while the app is open and in use). */
@@ -106,6 +107,7 @@ export type Progress = {
   /** A tombstone prevents offline devices from bringing back a removed card. */
   bookWords?: Record<string, BookWord | { at: number; removed: true }>;
   practice?: Record<string, PracticeEntry>;
+  recall?: Record<string, import('./microPractice').Recall>;
   speak: { sessions: number[]; interviews: number };
   myAnswers: Record<string, { th: string; en: string }>;
   runs?: { t: number; xp: number; best: number; ok: number; n: number }[];

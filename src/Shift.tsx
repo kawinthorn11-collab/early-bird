@@ -1,42 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
+import { guidePath, practicePath, rounds, units } from './microPractice';
 import scenes from '../content/shift.json';
 import { todayISO, thaiDate, addDays } from './dates';
-import { go } from './ui';
+import { go, scrollStudy } from './ui';
 import { useStore } from './store';
 import { DenaliPhoto, scenariosForDay } from './Denali';
 import { Listen, ResponseBox } from './Response';
 import { FocusSound } from './FocusSound';
 import { stopAll } from './audio';
 
-export const methods = [
-  ['2DdnWrfiOak', 136, 'ใช้คำง่ายให้คนเข้าใจก่อน ค่อยฟังตัวอย่างแล้วแก้อีกครั้ง'],
-  ['87NSz9ieYVs', 430, 'เลือกเป้าเป็นจำนวนงานหรือเวลา เช่น ตอบครั้งเดียวหรือฝึก 5 นาที'],
-  ['is_uC2iekJs', 683, 'ปิดเรื่องที่อ่านแล้วเล่าเอง แยกคำที่ยังยากไว้ทวนวันถัดไป'],
-  ['2SYtN9Osr1Q', 537, 'นับถอยหลัง 3 วินาทีแล้วลงมือก่อนที่จะคิดเยอะ'],
-  ['Q1dd_L3Z6zg', 343, 'เริ่มจากคำถามเดียว ใช้คำใบ้ได้ถ้ายังนึกไม่ออก'],
-  ['Lq_t1qpF2CA', 467, 'จดสิ่งที่จะทำต่อไว้ก่อน แล้วกลับมาทำทีละอย่าง'],
-  ['5tMGKHXm5GU', 622, 'ตั้งเวลาฝึกที่ทำซ้ำได้ทุกวัน วางโทรศัพท์ที่ไม่ใช้ไกลมือ'],
-  ['WVN9iJt8GjU', 1307, 'พักสายตาเป็นช่วง เลือกพักหลังจบรอบได้เลย'],
-  ['yMLQOe95doM', 620, 'เทียบคำตอบกับครั้งก่อนของตัวเอง นึกถึงวันทำงานที่อะแลสกา'],
-  ['cAy-Uyx52Bw', 421, 'เลือกรางวัลและกำหนดเวลาพักไว้ก่อนเริ่ม'],
-  ['9NOnHb28a3U', 230, 'นับความสำเร็จเล็ก ๆ เช่น อ่านครบหน้า หรือตอบได้หนึ่งประโยค'],
-] as const;
-
-function StudyMethods() {
-  return <details className="eb-methods eb-paper">
-    <summary>วิธีฝึกจาก 11 คลิป</summary>
-    <p>เลือกลองครั้งละวิธีก็พอ แต่ละข้อเปิดคลิปต้นทางตรงช่วงที่เกี่ยวข้องได้</p>
-    <ol>{methods.map(([id, at, text]) => <li key={id}>
-      <a href={`https://www.youtube.com/watch?v=${id}&t=${at}s`} target="_blank" rel="noreferrer">{text} <span>↗</span></a>
-    </li>)}</ol>
-  </details>;
-}
+import { StudyMethods } from './StudyMethods';
 
 const phraseSound = (id: string, part: 'line' | 'answer') => `denali/shift/${id}-${part}.webm`;
 const clock = (s: number) => [Math.floor(s / 60), s % 60].map(n => String(n).padStart(2, '0')).join(':');
 const isGuest = (category: string) => category !== 'ทำงานเป็นทีม';
 
-function Routine() {
+export function Routine() {
   const { s, setSettings } = useStore();
   return <details className="eb-routine eb-paper"><summary>เวลาประจำกับรางวัลของฉัน</summary>
     <label className="eb-field">อยากฝึกทุกวันตอนกี่โมง
@@ -58,7 +37,7 @@ function ProgressLog() {
       <small>{thaiDate(r.date, false)} · {r.spoken ? 'พูด' : 'เขียน'}</small>
       <b>{r.label}</b>
       {r.response && <p lang="en">{r.response}</p>}
-      <button className="eb-link" onClick={() => go(key.startsWith('shift-') ? '/shift/' + key.slice(6).split('/')[0] : '/read/' + key.slice(7).split('/')[0])}>ลองอีกครั้ง →</button>
+      <button className="eb-link" onClick={() => go(practicePath(key))}>ลองอีกครั้ง →</button>
     </div>)}
     {log.length > 30 && <small>แสดง 30 ครั้งล่าสุด</small>}
   </details>;
@@ -84,6 +63,7 @@ export function Shift({ id }: { id?: string }) {
   const today = todayISO();
   const history = Object.entries(p.practice ?? {}).filter(([key]) => key.startsWith('shift-'));
   const count = new Set(history.map(([key]) => key.split('/')[0])).size;
+  const unit = units.find(u=>u.lessons.includes(scene.id))!;
   const completed = timed ? seconds === 0 : done;
   const trial = scene.id + '-' + round;
   const begin = () => {
@@ -96,11 +76,11 @@ export function Shift({ id }: { id?: string }) {
     if (!timed || !seconds) { time(minutes * 60); run(false); start(false); }
     choose(next);
     window.history.replaceState(window.history.state, '', '#/shift/' + next.id);
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    scrollStudy(0);
   };
   const next = () => {
-    const i = scenes.indexOf(scene);
-    const tail = scenes.slice(i + 1).concat(scenes.slice(0, i));
+    const i = rounds.findIndex(item=>item.id===scene.id);
+    const tail = rounds.slice(i+1).concat(rounds.slice(0,i));
     change(tail.find(x => !p.practice?.['shift-' + x.id + '/' + today]) ?? tail[0]);
   };
   useEffect(() => {
@@ -125,10 +105,10 @@ export function Shift({ id }: { id?: string }) {
   }, [minimal]);
   return <div className="eb-shift">
     <div className="eb-between shift-bar">
-      <button className="eb-link" onClick={() => go('/')}>← วันนี้</button>
+      <button className="eb-link" onClick={() => go('/')}>← เส้นทาง</button>
       <div className="eb-actions"><FocusSound /><button className="eb-tool" aria-pressed={minimal} onClick={() => setMinimal(!minimal)}>{minimal ? 'ออกจากโฟกัส' : 'โฟกัส'}</button></div>
     </div>
-    <header className="lib-heading"><h1>เข้ากะที่เดนาลี</h1><span className="eb-kicker">ผ่านแล้ว {count}/{scenes.length} สถานการณ์</span></header>
+    <header className="lib-heading"><h1>เข้ากะที่เดนาลี</h1><span className="eb-kicker">ฝึกอิสระ {count}/{scenes.length}</span></header>
     <div className="shift-layout">
       <aside className="shift-side">
         <DenaliPhoto />
@@ -158,7 +138,9 @@ export function Shift({ id }: { id?: string }) {
           </div>
           <select aria-label="เลือกสถานการณ์" className="shift-select" value={scene.id} disabled={recording || !!countdown || !!rest}
             onChange={e => change(scenes.find(x => x.id === e.target.value)!)}>
-            {scenes.map((item, i) => <option key={item.id} value={item.id}>{i+1}. {item.goal} · {item.level}{p.practice?.['shift-' + item.id + '/' + today] ? ' ✓' : ''}</option>)}
+            {units.map(u=><optgroup key={u.id} label={u.id+' · '+u.title}>
+              {u.stages.map((item,i)=><option key={item.id} value={item.id}>{u.id}.{i+1}  {item.goal} · {item.level}{p.practice?.['shift-'+item.id+'/'+today]?' ✓':''}</option>)}
+            </optgroup>)}
           </select>
           {rest > 0 && <div className="shift-rest" role="status">
             <span className="eb-kicker">พักสายตา</span><strong>{clock(rest)}</strong>
@@ -195,8 +177,17 @@ export function Shift({ id }: { id?: string }) {
             </div>
           </div>
         </section>
-        <div className="shift-extras"><Routine /><ProgressLog /><StudyMethods />
-          <p className="lib-credit">บทสนทนาสมมติสำหรับฝึกภาษา · รูปสถานที่จาก <a href="https://www.denalitourcompany.com/" target="_blank" rel="noreferrer">Denali Tour Company</a></p>
+        <div className="shift-extras">
+          <div className="eb-paper shift-connect">
+            <span className="eyeline">หน่วยที่ {unit.id} · {unit.title}</span>
+            <b lang="en">{unit.guide.phrase}</b>
+            <div className="eb-actions">
+              <button className="eb-tool" disabled={recording} onClick={()=>go(guidePath(unit.id))}>เรียนวิธีใช้วลี</button>
+              <button className="eb-link" disabled={recording} onClick={()=>go('/mini/'+scene.id)}>ฝึกเรื่องนี้ทีละขั้น →</button>
+            </div>
+          </div>
+          <Routine /><ProgressLog /><StudyMethods />
+          <p className="lib-credit">สถานการณ์สมมติสำหรับฝึกภาษา · ดูวิธีฝึกเพิ่มเติมใน <a href="#/journal">บันทึกการเรียน</a></p>
         </div>
       </div>
     </div>

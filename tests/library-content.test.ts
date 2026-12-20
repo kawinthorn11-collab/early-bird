@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
-import { BOOKS } from '../src/bookCatalog';
+import { PICTURE_BOOKS as BOOKS, BOOKS as ALL_BOOKS, PDF_BOOKS } from '../src/bookCatalog';
 import { GENRES, STYLES, inkTokens, wordKey, type Edition } from '../src/reading';
 import scenes from '../content/shift.json';
 const glossary = JSON.parse(readFileSync('public/books/meanings.json', 'utf8'));
@@ -12,8 +12,24 @@ assert.equal(BOOKS.length, 200);
 assert.equal(new Set(BOOKS.map(b => b.id)).size, BOOKS.length);
 assert.equal(new Set(BOOKS.map(b => b.title.toLowerCase())).size, BOOKS.length);
 assert.deepEqual([...new Set(BOOKS.map(b => b.level))].sort(), ['A1','A2','B1','B2']);
-assert.equal(new Set(BOOKS.map(b => b.category)).size, Object.keys(GENRES).length);
-assert.equal(new Set(BOOKS.map(b => b.style)).size, Object.keys(STYLES).length);
+assert.equal(new Set(BOOKS.map(b => b.category)).size, 8);
+assert.equal(new Set(ALL_BOOKS.map(b => b.category)).size, Object.keys(GENRES).length);
+assert.equal(new Set(BOOKS.map(b => b.style)).size, 7);
+assert.equal(new Set(ALL_BOOKS.map(b => b.style)).size, Object.keys(STYLES).length);
+assert.equal(PDF_BOOKS.length,50);
+assert.equal(new Set(ALL_BOOKS.map(b=>b.id)).size,250);
+assert.equal(new Set(ALL_BOOKS.map(b=>b.title.toLowerCase())).size,250);
+assert.equal(new Set(PDF_BOOKS.map(b=>b.pdf!.url)).size,50);
+assert.equal(new Set(PDF_BOOKS.map(b=>b.pdf!.sha256)).size,50);
+assert.equal(PDF_BOOKS.reduce((n,b)=>n+b.pages,0),1595);
+for (const b of PDF_BOOKS) {
+  const f = b.pdf!;
+  assert.ok(GENRES[b.category] && STYLES[b.style]);
+  assert.ok(b.question.endsWith('?') && b.answer.length > 10 && b.hook.toLowerCase().includes(f.term));
+  assert.match(f.sha256, /^[0-9a-f]{64}$/);
+  assert.ok(f.bytes > 10000 && b.words > 100 && b.pages > 2 && f.meaning.length > 8 && f.publisher);
+  assert.ok(f.url.startsWith('https://') && new URL(f.url).hostname.endsWith('.gov') && f.url.toLowerCase().endsWith('.pdf'));
+}
 const asset = (file: string) => assert.ok(statSync(file).size > 512, file);
 for (const book of BOOKS) {
   const row = catalog.find(row => row.includes('/#/read/' + book.id + ','));
@@ -53,9 +69,23 @@ assert.equal(Object.keys(glossary).length, words.size);
 asset('public/denali/Pete-Punch-Phone.png');
 asset('public/denali/interior.webp');
 asset('public/denali/pete-punch.webp');
-assert.equal(scenes.length, 31);
+assert.equal(scenes.length, 60);
 assert.equal(scenes.length, new Set(scenes.map(s => s.id)).size);
 for (const scene of scenes) {
   for (const key of ['line','answer']) asset('public/denali/shift/' + scene.id + '-' + key + '.webm');
 }
 console.log('library tests passed', stories.size, 'books', pages, 'pages', words.size, 'words', overrides, 'contextual meanings', scenes.length, 'scenarios');
+
+const more = JSON.parse(readFileSync('public/books/english-plus.json', 'utf8'));
+const fullCatalog = readFileSync('public/books/catalog-all.csv', 'utf8');
+assert.ok(Object.keys(more).length > 8000);
+for (const book of PDF_BOOKS) {
+  assert.ok(fullCatalog.includes(book.pdf!.url));
+  assert.equal(more[book.pdf!.term], book.pdf!.meaning);
+  for (const m of [book.hook,book.question,book.answer].join(' ').matchAll(inkTokens)) {
+    const w = wordKey(m[0]);
+    assert.ok(more[w] || glossary[w], w);
+  }
+}
+asset('public/denali/reading-pals.webp');
+console.log('external PDF catalogs, 1595 pages, and companion vocabulary passed');

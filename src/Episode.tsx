@@ -109,7 +109,7 @@ function SceneView({ s, reveal, step, ask }: { s: Scene; reveal: number; step?: 
 }
 
 /** The YouTube-style player: one stage, scenes in order, a voice line per step, chapters, speed and captions. */
-export function EpisodePlayer({ ep, onEnd }: { ep: Episode; onEnd?: () => void }) {
+export function EpisodePlayer({ ep, onEnd, pauseId }: { ep: Episode; onEnd?: () => void; pauseId?:number }) {
   const steps = useMemo(() => stepsOf(ep), [ep]);
   // playFrom runs across renders, so it reads the latest steps and speed from refs
   const live = useRef({ steps, rate: 1 });
@@ -155,6 +155,7 @@ export function EpisodePlayer({ ep, onEnd }: { ep: Episode; onEnd?: () => void }
     setPlaying(false); setK(steps.length - 1); sfx('win'); onEnd?.();
   }
   const pause = () => { run.current++; stopAll(); setPlaying(false); setAsking(false); };
+  useEffect(() => { if (pauseId) pause(); }, [pauseId]);
   const jumpScene = (scene: number) => { const i = steps.findIndex((s) => s.scene === scene); if (i >= 0) { pause(); setK(i); setStarted(true); playFrom(i); } };
   const step = steps[k];
   const scene = ep.scenes[step.scene];
@@ -331,6 +332,18 @@ export function EpisodePage({ id }: { id: string }) {
   const { p, update } = useStore();
   const [phase, setPhase] = useState<'watch' | 'quiz' | 'done'>('watch');
   const signed = useSignedIn();
+  const player = useRef<HTMLDivElement>(null);
+  const answers = useRef<HTMLDivElement>(null);
+  const [pauseId, setPauseId] = useState(0);
+  const jumpTo = (target: HTMLElement | null) => {
+    target?.focus({ preventScroll:true });
+    target?.scrollIntoView({ block:'start', behavior:reducedMotion()?'instant':'smooth' });
+  };
+  const startQuiz = () => {
+    setPauseId(n=>n+1);
+    if (phase === 'watch') setPhase('quiz');
+    requestAnimationFrame(()=>jumpTo(answers.current));
+  };
   const opened = useRef(Date.now());
   const [logged, setLogged] = useState<LogEntry | null>(null);
   const [score, setScore] = useState<[number, number]>([0, 0]);
@@ -359,7 +372,7 @@ export function EpisodePage({ id }: { id: string }) {
   };
   return (
     <div className="ep-page">
-      <Back to="/" />
+      <Back to="/path" />
       <header className={`ep-head tone-${ep.track}`}>
         <p className="ep-tags">
           {stop && <span className="ep-day">วันที่ <b>{stop.day}</b></span>}
@@ -369,15 +382,23 @@ export function EpisodePage({ id }: { id: string }) {
         <h1 className="ep-h1">{ep.title_th}</h1>
         <p className="ep-en" lang="en">{ep.title_en}</p>
       </header>
+      <nav className="episode-links" aria-label="ส่วนต่าง ๆ ของบทเรียน">
+        <button className="eb-tool" onClick={()=>jumpTo(player.current)}><Icon name="play"/> ดูบทเรียน</button>
+        <button className="eb-tool" onClick={startQuiz}>{phase==='done'?'ดูผล':'ทำแบบฝึก'}</button>
+        <SheetLink id={ep.id} label="สรุป A4"/>
+      </nav>
       <PreQuestion ep={ep} reveal={phase !== 'watch'} />
-      <EpisodePlayer ep={ep} onEnd={() => setPhase((x) => (x === 'watch' ? 'quiz' : x))} />
-      <Card className="ep-goal"><b>ดูจบแล้วต้องทำได้:</b> {ep.goal_th}</Card>
+      <div className="episode-stop" ref={player} tabIndex={-1}>
+        <EpisodePlayer ep={ep} pauseId={pauseId} onEnd={() => setPhase((x) => (x === 'watch' ? 'quiz' : x))} />
+      </div>
+      <Card className="ep-goal"><b>เป้าหมายของบทนี้ </b> {ep.goal_th}</Card>
       <ShadowList ep={ep} />
       <PicCredits id={ep.id} />
       <div className="row"><SheetLink id={ep.id} />
-        {phase === 'watch' && <button onClick={() => setPhase('quiz')}>ข้ามไปทำแบบฝึก →</button>}
+        {phase === 'watch' && <button onClick={startQuiz}>ข้ามไปทำแบบฝึก →</button>}
         <button className="ghost" onClick={() => setKey(!key)}>{key ? 'ซ่อนเฉลย' : 'ดูคีย์เฉลยทั้งหมด'}</button></div>
       {key && <Card className="answer-key"><h3>คีย์เฉลย</h3><ol>{ep.quiz.map((q, i) => <li key={i}><span lang="en">{rich(q.q)}</span> → <b lang="en">{q.o[q.a]}</b><br /><small className="muted">{q.why}</small></li>)}</ol></Card>}
+      <div ref={answers} tabIndex={-1} className="episode-stop">
       {phase === 'quiz' && <Card><Quiz items={items} title={`แบบฝึก ${ep.quiz.length} ข้อ`} onDone={finish} /></Card>}
       {phase === 'done' && <Card className="center finish">
         <ScoreReveal ok={score[0]} n={score[1]} />
@@ -387,6 +408,7 @@ export function EpisodePage({ id }: { id: string }) {
         <TeachBack ep={ep} />
         <div className="row center"><SheetLink id={ep.id} label="เก็บชีทสรุป A4" /><button onClick={() => { setPhase('quiz'); }}>ทำอีกรอบ</button><button className="primary" onClick={() => go('/')}>กลับหน้าวันนี้ →</button></div>
       </Card>}
+      </div>
     </div>
   );
 }

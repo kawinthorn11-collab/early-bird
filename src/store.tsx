@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { idbGet, idbSet } from './db';
+import { emptyProgress, PROGRESS_KEY } from './freshStart';
+import { idbGet, idbSet, loadProgress } from './db';
 import type { MCQ, Progress, Settings } from './types';
 import { defaultProfile } from './curriculum';
 import { todayISO } from './dates';
@@ -17,10 +18,7 @@ export const defaultSettings = (): Settings => ({
   stt: 'auto', aiModel: 'nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b',
 });
 
-export const emptyProgress = (): Progress => ({
-  createdAt: Date.now(), xp: 0, days: {}, attempts: [], lastSeen: {}, srs: {},
-  lessons: {}, units: {}, vocab: [], speak: { sessions: [0, 0, 0, 0, 0], interviews: 0 }, myAnswers: {},
-});
+export { emptyProgress };
 
 type Store = {
   p: Progress; s: Settings; ready: boolean;
@@ -37,8 +35,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
 
   useEffect(() => {
-    Promise.all([idbGet<Progress>('progress'), idbGet<Settings>('settings')]).then(([pp, ss]) => {
-      if (pp) setP({ ...emptyProgress(), ...pp });
+    Promise.all([loadProgress(), idbGet<Settings>('settings')]).then(([pp, ss]) => {
+      setP(pp);
       // Require a gesture before starting audio on every visit.
       if (ss) setS({ ...defaultSettings(), ...ss, music: false, profile: { ...defaultProfile(), ...ss.profile } });
       setReady(true);
@@ -46,7 +44,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // Persist the actual React state. A delayed local write must not overwrite a newer sync.
-  useEffect(() => { if (ready) void idbSet('progress', p); }, [ready, p]);
+  useEffect(() => { if (ready) void idbSet(PROGRESS_KEY, p); }, [ready, p]);
 
   const update = (fn: (p: Progress) => void) =>
     setP((old) => {
@@ -181,4 +179,4 @@ export function finishUnit(p: Progress, unitId: string, best: number) {
   markDone(p, `unit-${unitId}`);
 }
 
-export const level = (xp: number) => Math.floor(Math.sqrt(xp / 60)) + 1;
+export const level = (xp: number) => xp <= 0 ? 0 : Math.floor(Math.sqrt(xp / 60)) + 1;

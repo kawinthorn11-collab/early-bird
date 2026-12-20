@@ -14,7 +14,7 @@ const config = {
 };
 export const accountReady = Object.values(config).every(Boolean);
 
-/** The only server-side record: members/{uid}. Firestore rules (firestore.rules) allow nothing else. */
+/** Attendance metadata in members/{uid}, separate from progress and library loans. */
 export type Member = { createdAt: unknown; activeDays: number; lastActive: ISODate };
 
 const SIGNED_IN = 'eb-signed-in', LINK_EMAIL = 'eb-link-email', AUTH_EVENT = 'eb-auth';
@@ -41,9 +41,10 @@ export async function signInWithGoogle() {
 }
 
 /** Emails a one-time sign-in link that opens this page again. */
-export async function sendSignInLink(email: string) {
+export async function sendSignInLink(email: string, returnTo = '/account') {
+  if (!/^\/account(?:\/books(?:\/[a-z0-9-]+)?)?$/.test(returnTo)) returnTo='/account';
   const { auth, a } = await fb();
-  await auth.sendSignInLinkToEmail(a, email, { url: `${location.origin}${location.pathname}#/account`, handleCodeInApp: true });
+  await auth.sendSignInLinkToEmail(a, email, { url: `${location.origin}${location.pathname}#${returnTo}`, handleCodeInApp: true });
   localStorage.setItem(LINK_EMAIL, email);
 }
 
@@ -56,7 +57,7 @@ export async function finishSignInLink(askEmail: () => string | null) {
   if (!email) return false;
   await auth.signInWithEmailLink(a, email, location.href);
   localStorage.removeItem(LINK_EMAIL); localStorage.setItem(SIGNED_IN, '1'); dispatchEvent(new Event(AUTH_EVENT));
-  history.replaceState(null, '', `${location.pathname}#/account`);
+  history.replaceState(null, '', location.pathname + (location.hash || '#/account'));
   return true;
 }
 
@@ -118,6 +119,16 @@ export function useSignedIn(): boolean | null {
 }
 
 /** The signed-in email, so the learner can see which account a device syncs with. */
+export function useMemberKey() {
+  const signed = useSignedIn();
+  const [uid, set] = useState<string | null>(null);
+  useEffect(() => {
+    if (!signed) { set(null); return; }
+    return watchUser(user => set(user?.uid ?? null));
+  }, [signed]);
+  return signed === null || (signed && !uid) ? null : signed ? uid : 'guest';
+}
+
 export function useAccountEmail(): string | null {
   const signed = useSignedIn();
   const [email, setEmail] = useState<string | null>(null);
@@ -154,6 +165,8 @@ export async function deleteMyAccount(friendCode?: string): Promise<'done' | 'si
   await (a as { authStateReady?: () => Promise<void> }).authStateReady?.();
   const u = a.currentUser;
   if (!u) return 'signedout';
+  const { loanRequest } = await import('./loans');
+  await loanRequest(u.uid, { action: 'clear' });
   const all = async (q: ReturnType<typeof store.query> | ReturnType<typeof store.collection>) => Promise.all((await store.getDocs(q)).docs.map((d) => store.deleteDoc(d.ref)));
   const reqs = store.collection(db, 'requests');
   await all(store.query(reqs, store.where('from', '==', u.uid)));

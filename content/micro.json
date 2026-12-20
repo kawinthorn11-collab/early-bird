@@ -1,0 +1,902 @@
+[
+  {
+    "id": "welcome",
+    "intent": "They need two seats.",
+    "others": [
+      "They want two drinks.",
+      "They need two checks."
+    ],
+    "listenHint": "A table for two หมายถึงโต๊ะสำหรับสองคน ฟังจำนวนหลัง for",
+    "answer": "Would you like to",
+    "distractors": [
+      "Would you like for",
+      "Would you liking to"
+    ],
+    "explain": "หลัง would you like ถ้าตามด้วยกริยา ใช้ to ตามด้วยคำกริยา เช่น to sit"
+  },
+  {
+    "id": "menus",
+    "intent": "They need one more menu.",
+    "others": [
+      "They want the check.",
+      "They want to order right now."
+    ],
+    "listenHint": "another แปลว่าอีกหนึ่ง ฟังว่าต้องการอะไรเพิ่ม",
+    "answer": "right away",
+    "distractors": [
+      "right ago",
+      "right last"
+    ],
+    "explain": "right away เป็นวลีที่สื่อว่าจะไปจัดการให้ทันที"
+  },
+  {
+    "id": "name",
+    "intent": "They booked a table for 6:00.",
+    "others": [
+      "There are six people.",
+      "They need six menus."
+    ],
+    "listenHint": "six o’clock บอกเวลา ถ้าบอกจำนวนคนจะได้ยิน for six people",
+    "answer": "under",
+    "distractors": [
+      "below",
+      "down"
+    ],
+    "explain": "under a name ใช้ถามว่าการจองลงชื่อใครไว้"
+  },
+  {
+    "id": "wait",
+    "intent": "They want to know how long it will take.",
+    "others": [
+      "They want a new tablecloth.",
+      "They are ready to pay."
+    ],
+    "listenHint": "How long ถามระยะเวลาที่ต้องรอ",
+    "answer": "with",
+    "distractors": [
+      "from",
+      "into"
+    ],
+    "explain": "check with someone คือถามเจ้าตัวหรือผู้ที่รู้เพื่อยืนยันข้อมูล"
+  },
+  {
+    "id": "view",
+    "intent": "They want a seat near the window.",
+    "others": [
+      "They want the window closed.",
+      "They want to sit at the bar."
+    ],
+    "listenHint": "by the window หมายถึงข้างหน้าต่าง",
+    "answer": "taken",
+    "distractors": [
+      "take",
+      "took"
+    ],
+    "explain": "is taken บอกสถานะว่าที่นั่งนั้นมีคนใช้แล้ว"
+  },
+  {
+    "id": "water",
+    "intent": "They would like water for two.",
+    "others": [
+      "They want two more menus.",
+      "They would like hot tea."
+    ],
+    "listenHint": "two glasses of water ระบุทั้งจำนวนและเครื่องดื่ม",
+    "answer": "Would",
+    "distractors": [
+      "Are",
+      "Did"
+    ],
+    "explain": "Would you like ตามด้วยคำนามได้เลย ใช้ยื่นข้อเสนออย่างสุภาพ"
+  },
+  {
+    "id": "ice",
+    "intent": "They order two different drinks.",
+    "others": [
+      "They order two iced teas.",
+      "They only want lemonade."
+    ],
+    "listenHint": "ฟังคำว่า and ซึ่งเชื่อมเครื่องดื่มสองชนิด",
+    "answer": "else",
+    "distractors": [
+      "other",
+      "another"
+    ],
+    "explain": "Anything else? ใช้ถามว่ารับอะไรเพิ่มเติมอีกไหม"
+  },
+  {
+    "id": "onions",
+    "intent": "They want the burger with no onions.",
+    "others": [
+      "They want extra onions.",
+      "They want a different burger."
+    ],
+    "listenHint": "without หมายถึงไม่ใส่ ลองทวนสิ่งที่ต้องตัดออกจากออร์เดอร์ก่อน",
+    "answer": "no onions",
+    "distractors": [
+      "not onions",
+      "without of onions"
+    ],
+    "explain": "no ตามด้วยคำนาม เป็นวิธีทวนรายการแบบสั้นและชัดเจน"
+  },
+  {
+    "id": "recommend",
+    "intent": "They would like help choosing a dish.",
+    "others": [
+      "They have finished lunch.",
+      "They want to pay for lunch."
+    ],
+    "listenHint": "recommend คือแนะนำตัวเลือกให้คนอื่น",
+    "answer": "looking for",
+    "distractors": [
+      "looking at of",
+      "looking about to"
+    ],
+    "explain": "look for หมายถึงกำลังหา เมื่อถามความต้องการใช้ Are you looking for…?"
+  },
+  {
+    "id": "together",
+    "intent": "They need more time to decide.",
+    "others": [
+      "They want a faster meal.",
+      "They need another seat."
+    ],
+    "listenHint": "another minute เป็นการขอเวลาตัดสินใจอีกนิด",
+    "answer": "in a few minutes",
+    "distractors": [
+      "at a few minutes",
+      "on a few minutes"
+    ],
+    "explain": "ใช้ in กับระยะเวลานับจากตอนนี้ เช่น in a minute"
+  },
+  {
+    "id": "check",
+    "intent": "They are ready to pay.",
+    "others": [
+      "They are asking for directions.",
+      "They want a table."
+    ],
+    "listenHint": "ในร้านอาหารอเมริกัน the check คือใบเรียกเก็บเงิน",
+    "answer": "bring it",
+    "distractors": [
+      "bring its",
+      "bringing it"
+    ],
+    "explain": "หลัง I’ll ใช้กริยารูปเดิม และใช้ it แทน the check"
+  },
+  {
+    "id": "napkins",
+    "intent": "They need something to wipe their hands.",
+    "others": [
+      "They need new cutlery.",
+      "They need another plate."
+    ],
+    "listenHint": "napkins คือผ้าหรือกระดาษเช็ดปาก",
+    "answer": "those",
+    "distractors": [
+      "that",
+      "this"
+    ],
+    "explain": "napkins เป็นพหูพจน์ จึงใช้ those แทนของหลายชิ้น"
+  },
+  {
+    "id": "refill",
+    "intent": "Their glass is nearly empty.",
+    "others": [
+      "They have too much water.",
+      "They do not want a drink."
+    ],
+    "listenHint": "almost out of คือใกล้หมด เป็นจังหวะที่เสนอเติมน้ำได้",
+    "answer": "some more",
+    "distractors": [
+      "many more",
+      "a few more"
+    ],
+    "explain": "water นับเป็นปริมาณ ใช้ some more เพื่อเสนอเพิ่มได้"
+  },
+  {
+    "id": "clear",
+    "intent": "One person has finished eating.",
+    "others": [
+      "Both people have finished.",
+      "Both people are waiting for food."
+    ],
+    "listenHint": "ฟังประโยคหลัง but เพื่อนของเขายังกินอยู่",
+    "answer": "your friend’s",
+    "distractors": [
+      "you friend",
+      "yours friend"
+    ],
+    "explain": "friend’s ใช้แทนจานของเพื่อนได้เมื่อพูดถึง plate ไปแล้ว"
+  },
+  {
+    "id": "box",
+    "intent": "They want to take food home.",
+    "others": [
+      "They want a second meal.",
+      "They want a bigger table."
+    ],
+    "listenHint": "the rest of this หมายถึงอาหารส่วนที่เหลือ",
+    "answer": "a bag",
+    "distractors": [
+      "bag a",
+      "one a bag"
+    ],
+    "explain": "ใช้ a นำหน้าคำนามนับได้เอกพจน์เมื่อพูดถึงถุงหนึ่งใบ"
+  },
+  {
+    "id": "split",
+    "intent": "They want to share the cost among three people.",
+    "others": [
+      "They want to order three more dishes.",
+      "They want one person to pay."
+    ],
+    "listenHint": "split the check คือแบ่งกันจ่าย three ways ระบุจำนวนส่วน",
+    "answer": "evenly",
+    "distractors": [
+      "evening",
+      "evenness"
+    ],
+    "explain": "ใช้ evenly ขยายกริยา split เพื่อถามว่าต้องการแบ่งเท่า ๆ กันไหม"
+  },
+  {
+    "id": "repeat",
+    "intent": "Some details of the order are unclear.",
+    "others": [
+      "They want to know the time.",
+      "They are asking for a receipt."
+    ],
+    "listenHint": "those และ these ต้องอาศัยสิ่งที่ผู้พูดกำลังชี้ ถ้าไม่ชัดให้ถามซ้ำ",
+    "answer": "more slowly",
+    "distractors": [
+      "more slowest",
+      "most slower"
+    ],
+    "explain": "say something more slowly ใช้ขอให้คนพูดช้าลงกว่าเดิม"
+  },
+  {
+    "id": "sold",
+    "intent": "They would like today’s soup.",
+    "others": [
+      "They want to cancel the soup.",
+      "They want two desserts."
+    ],
+    "listenHint": "soup of the day หมายถึงซุปพิเศษประจำวัน",
+    "answer": "out of",
+    "distractors": [
+      "out by",
+      "out at"
+    ],
+    "explain": "be out of something ใช้บอกว่าสินค้าหรืออาหารหมด"
+  },
+  {
+    "id": "late",
+    "intent": "They have waited a long time for food.",
+    "others": [
+      "They want to order later.",
+      "They are late for a booking."
+    ],
+    "listenHint": "have been waiting เน้นว่ารอต่อเนื่องมาจนถึงตอนนี้",
+    "answer": "about",
+    "distractors": [
+      "to wait",
+      "because on"
+    ],
+    "explain": "I’m sorry about ตามด้วยเรื่องที่ขอโทษ เช่น the wait"
+  },
+  {
+    "id": "allergy",
+    "intent": "They need to check an ingredient.",
+    "others": [
+      "They want extra nuts.",
+      "They need a larger serving."
+    ],
+    "listenHint": "allergy หมายถึงอาการแพ้ เมื่อได้ยินคำนี้อย่าเดาว่าอาหารปลอดภัย ให้สอบถามทีมที่รับผิดชอบ",
+    "answer": "telling",
+    "distractors": [
+      "tell",
+      "told"
+    ],
+    "explain": "หลัง Thank you for ใช้คำนามหรือกริยารูป -ing"
+  },
+  {
+    "id": "wrong",
+    "intent": "They may have received the wrong meal.",
+    "others": [
+      "They want another identical meal.",
+      "They want to place a new order."
+    ],
+    "listenHint": "someone else’s หมายถึงของคนอื่น",
+    "answer": "what you ordered",
+    "distractors": [
+      "what did you order",
+      "what you did ordered"
+    ],
+    "explain": "ในคำถามซ้อนหลัง Could you tell me ให้เรียงประธานก่อนกริยา"
+  },
+  {
+    "id": "bill",
+    "intent": "They may have paid twice for one drink.",
+    "others": [
+      "They ordered the same drink twice.",
+      "They want another round."
+    ],
+    "listenHint": "charged twice คือถูกคิดเงินสองครั้ง",
+    "answer": "go over",
+    "distractors": [
+      "go under",
+      "go above"
+    ],
+    "explain": "go over the check ใช้ชวนตรวจบิลทีละรายการ"
+  },
+  {
+    "id": "tray",
+    "intent": "A coworker needs help carrying something.",
+    "others": [
+      "A guest needs more food.",
+      "A coworker wants a break."
+    ],
+    "listenHint": "carry this tray คือช่วยถือถาด ไม่ได้บอกว่าต้องนำไปโต๊ะไหน",
+    "answer": "for",
+    "distractors": [
+      "of",
+      "into"
+    ],
+    "explain": "Which table is it for? ถามว่าของนี้เตรียมไว้สำหรับโต๊ะไหน"
+  },
+  {
+    "id": "shift",
+    "intent": "They need you to arrive earlier tomorrow.",
+    "others": [
+      "They want you to stay later today.",
+      "They are asking for a day off."
+    ],
+    "listenHint": "early tomorrow บอกเวลา พยายามจับให้ได้ว่าเปลี่ยนเวลาเริ่มกี่นาที",
+    "answer": "should",
+    "distractors": [
+      "am",
+      "have"
+    ],
+    "explain": "What time should I…? ใช้ถามเวลาที่เหมาะสม ตามด้วยกริยารูปเดิม"
+  },
+  {
+    "id": "cover",
+    "intent": "They want you to look after their tables.",
+    "others": [
+      "They want to take your shift tomorrow.",
+      "They need help carrying a plate."
+    ],
+    "listenHint": "watch my section ในร้านอาหารคือช่วยดูแลโซนโต๊ะแทน",
+    "answer": "waiting",
+    "distractors": [
+      "wait",
+      "waits"
+    ],
+    "explain": "Is anyone waiting…? ใช้ถามสิ่งที่กำลังเกิดขึ้นตอนนี้"
+  },
+  {
+    "id": "training",
+    "intent": "They ask if you know how to enter an order.",
+    "others": [
+      "They want to cancel a delivery.",
+      "They want you to eat outside."
+    ],
+    "listenHint": "takeout order คือออร์เดอร์ที่ลูกค้าซื้อกลับไปกินที่อื่น",
+    "answer": "show",
+    "distractors": [
+      "showed",
+      "showing"
+    ],
+    "explain": "หลัง Could you ใช้กริยารูปเดิมเพื่อขอให้ช่วยทำบางอย่าง"
+  },
+  {
+    "id": "rush",
+    "intent": "They need help removing dishes.",
+    "others": [
+      "They need another menu.",
+      "They want to leave early."
+    ],
+    "listenHint": "clear the tables หมายถึงเก็บของออกจากโต๊ะ",
+    "answer": "if you can",
+    "distractors": [
+      "if can you",
+      "if you could to"
+    ],
+    "explain": "หลัง if เรียงประธานก่อนกริยาแม้มีคำว่า can"
+  },
+  {
+    "id": "first",
+    "intent": "They ask about your previous summers in Alaska.",
+    "others": [
+      "They ask when you leave Alaska.",
+      "They ask what time you work."
+    ],
+    "listenHint": "first summer ถามว่าเคยมาใช้ช่วงหน้าร้อนที่นี่มาก่อนหรือยัง",
+    "answer": "on",
+    "distractors": [
+      "into",
+      "by"
+    ],
+    "explain": "ใช้ on a program เมื่อบอกว่ามาในโครงการที่จัดไว้"
+  },
+  {
+    "id": "where",
+    "intent": "They want to know your home country or town.",
+    "others": [
+      "They want your table number.",
+      "They want to know your workplace."
+    ],
+    "listenHint": "Where are you from? ถามถึงถิ่นที่มา ตอบสั้น ๆ แล้วถามกลับได้",
+    "answer": "been",
+    "distractors": [
+      "being",
+      "went"
+    ],
+    "explain": "Have you ever been…? ใช้ถามประสบการณ์ว่าเคยไปหรือไม่"
+  },
+  {
+    "id": "hike",
+    "intent": "They returned from a long walk in the park.",
+    "others": [
+      "They are planning tomorrow’s trip.",
+      "They need directions to the park."
+    ],
+    "listenHint": "just got back หมายถึงเพิ่งกลับมา",
+    "answer": "was",
+    "distractors": [
+      "were",
+      "did"
+    ],
+    "explain": "favorite part เป็นเอกพจน์และถามถึงทริปที่จบแล้ว จึงใช้ was"
+  },
+  {
+    "id": "photo",
+    "intent": "They would like you to take a photo.",
+    "others": [
+      "They want to see your photo.",
+      "They want you to be in a photo."
+    ],
+    "listenHint": "Would you mind…? เป็นการขอให้ช่วยอย่างสุภาพ ตอบ Not at all เพื่อบอกว่ายินดี",
+    "answer": "at all",
+    "distractors": [
+      "in all",
+      "from all"
+    ],
+    "explain": "Not at all เป็นวลีตอบรับเมื่ออีกฝ่ายถามว่าจะรบกวนไหม"
+  },
+  {
+    "id": "highchair",
+    "intent": "The child needs a special chair.",
+    "others": [
+      "They need a higher table.",
+      "The child wants to leave."
+    ],
+    "listenHint": "high chair คือเก้าอี้สำหรับเด็กเล็ก ฟังคำว่า little one ที่บอกว่าใครจะใช้",
+    "answer": "in a moment",
+    "distractors": [
+      "on a moment",
+      "at a moment"
+    ],
+    "explain": "ใช้ in a moment เมื่อต้องการบอกว่าจะทำให้ในอีกสักครู่"
+  },
+  {
+    "id": "patio",
+    "intent": "They want to know the rules for dogs.",
+    "others": [
+      "They need water for a dog.",
+      "They have already taken a seat."
+    ],
+    "listenHint": "ฟัง Are … allowed เพื่อแยกคำถามเรื่องกฎออกจากคำขอบริการ อย่าเดากฎของร้าน",
+    "answer": "check with",
+    "distractors": [
+      "check to",
+      "checking with"
+    ],
+    "explain": "Let me ตามด้วยกริยารูปปกติ ใช้ check with someone เมื่อจะถามคนที่รู้"
+  },
+  {
+    "id": "dressing",
+    "intent": "They want the dressing served separately.",
+    "others": [
+      "They want an extra salad.",
+      "They want a seat on the side."
+    ],
+    "listenHint": "ในร้านอาหาร on the side หมายถึงขอให้แยกของบางอย่างมาให้",
+    "answer": "a separate cup",
+    "distractors": [
+      "a separately cup",
+      "separate a cup"
+    ],
+    "explain": "วางคำคุณศัพท์ separate หน้าคำนาม cup เพื่อบอกว่าเป็นถ้วยแยก"
+  },
+  {
+    "id": "swap",
+    "intent": "They prefer a salad to fries.",
+    "others": [
+      "They would like both sides.",
+      "They want fries instead of salad."
+    ],
+    "listenHint": "ฟังสิ่งที่ต้องการก่อน instead of ส่วนคำที่ตามมาคือสิ่งที่ขอเปลี่ยนออก",
+    "answer": "swap the fries for",
+    "distractors": [
+      "swap the fries of",
+      "swaps the fries to"
+    ],
+    "explain": "swap A for B คือเปลี่ยนจาก A เป็น B ทวนทั้งคู่ให้ลูกค้าตรวจได้"
+  },
+  {
+    "id": "shuttle",
+    "intent": "They are asking about the final departure.",
+    "others": [
+      "They need help finding a seat.",
+      "They are asking when dinner ends."
+    ],
+    "listenHint": "last shuttle คือรถรับส่งเที่ยวสุดท้าย ถ้าไม่แน่ใจเรื่องเวลาให้เสนอว่าจะตรวจให้",
+    "answer": "check the schedule",
+    "distractors": [
+      "checking the schedule",
+      "checks the schedule"
+    ],
+    "explain": "หลัง can ใช้กริยารูปพื้นฐาน เช่น I can check ไม่ต้องเติม s หรือ ing"
+  },
+  {
+    "id": "vegan",
+    "intent": "They need information about ingredients.",
+    "others": [
+      "They want extra cheese.",
+      "They are asking about dessert prices."
+    ],
+    "listenHint": "ฟัง without หรือ doesn't contain ให้ครบ เมื่อไม่รู้ส่วนผสมให้สอบถามครัวก่อน",
+    "answer": "are made",
+    "distractors": [
+      "are make",
+      "is made"
+    ],
+    "explain": "dishes เป็นพหูพจน์ ใช้ are made เพื่อบอกวิธีทำอาหารในรูป passive"
+  },
+  {
+    "id": "menuchange",
+    "intent": "They want to know if a previous item is available.",
+    "others": [
+      "They want to order a whole summer menu.",
+      "They want to change their reservation."
+    ],
+    "listenHint": "still บอกว่าลูกค้าอยากรู้ว่าสิ่งที่เคยมีนั้นยังมีอยู่หรือเปล่า",
+    "answer": "whether we have",
+    "distractors": [
+      "whether do we have",
+      "whether have we"
+    ],
+    "explain": "คำถามที่ตามหลัง I'll check whether ใช้ลำดับประธานแล้วกริยาเหมือนประโยคบอกเล่า"
+  },
+  {
+    "id": "spicy",
+    "intent": "The guest wants a milder dish.",
+    "others": [
+      "The guest wants extra spice.",
+      "The guest wants a smaller portion."
+    ],
+    "listenHint": "less spicy เป็นการขอลดความเผ็ด ส่วน milder เป็นอีกวิธีที่ใช้ทวนความต้องการ",
+    "answer": "make it milder",
+    "distractors": [
+      "make milder it",
+      "make it more milder"
+    ],
+    "explain": "ใช้ make + สิ่งที่อยากปรับ + คำคุณศัพท์ เช่น make it milder โดยไม่เติม more ซ้ำ"
+  },
+  {
+    "id": "describe",
+    "intent": "They want a description of the flavor.",
+    "others": [
+      "They need to know the cooking time.",
+      "They want a second serving."
+    ],
+    "listenHint": "What does it taste like ชวนให้บอกรสชาติ ลองพูดถึงรสหลักแล้วตามด้วยรสที่อ่อนกว่า",
+    "answer": "a hint of",
+    "distractors": [
+      "a hint for",
+      "a hints of"
+    ],
+    "explain": "a hint of ตามด้วยคำนาม ใช้บอกว่ามีสิ่งนั้นเพียงเล็กน้อย เช่น a hint of sweetness"
+  },
+  {
+    "id": "prep",
+    "intent": "They want the tables ready before opening.",
+    "others": [
+      "They want you to close the restaurant.",
+      "They want you to wash the tables after closing."
+    ],
+    "listenHint": "set the tables คือจัดโต๊ะให้พร้อม ฟัง before we open เพื่อจับเวลาที่ต้องเสร็จ",
+    "answer": "Where can I find",
+    "distractors": [
+      "Where I can find",
+      "Where can I finding"
+    ],
+    "explain": "คำถามตรงขึ้นต้นด้วย Where ตามด้วย can แล้วจึงเป็นประธาน I และกริยา find"
+  },
+  {
+    "id": "stock",
+    "intent": "They are checking the supply of glasses.",
+    "others": [
+      "They are asking how you are feeling.",
+      "They want a glass of water."
+    ],
+    "listenHint": "How are we doing on … เป็นการถามสถานะของสิ่งนั้น ในที่นี้คือแก้วสะอาดที่ยังมีเหลือ",
+    "answer": "running low",
+    "distractors": [
+      "run lowing",
+      "running lowerly"
+    ],
+    "explain": "We're running low หมายถึงเหลือน้อยแล้ว ถ้าบอกสิ่งที่เหลือให้ต่อด้วย on เช่น on glasses"
+  },
+  {
+    "id": "break",
+    "intent": "You should return no later than three.",
+    "others": [
+      "Your break starts at three.",
+      "You have three hours off."
+    ],
+    "listenHint": "ฟัง by three หมายถึงกลับมาไม่เกินสามโมง คำว่า by บอกเส้นตาย",
+    "answer": "be back by",
+    "distractors": [
+      "be back since",
+      "being back until"
+    ],
+    "explain": "I'll ตามด้วย be ใช้ by เมื่อต้องกลับมาไม่เกินเวลาที่กำหนด"
+  },
+  {
+    "id": "handoff",
+    "intent": "They want an update on an unfinished task.",
+    "others": [
+      "They are assigning you a new table.",
+      "They are asking for your schedule."
+    ],
+    "listenHint": "still need ชี้ไปที่งานที่ยังไม่เสร็จ บอกแยกว่าทำอะไรไปแล้วและลูกค้ายังรออะไร",
+    "answer": "they're still waiting",
+    "distractors": [
+      "they still waiting",
+      "they're still wait"
+    ],
+    "explain": "ใช้ be + still + กริยาเติม ing เพื่อเน้นว่ายังทำสิ่งนั้นอยู่"
+  },
+  {
+    "id": "machine",
+    "intent": "They are asking whether the problem came back.",
+    "others": [
+      "They want to print the menu.",
+      "They are asking when the shift ends."
+    ],
+    "listenHint": "again แสดงว่าเป็นปัญหาที่เคยเกิดแล้ว ตอบปัญหาและบอกว่าแจ้งใครไปแล้ว",
+    "answer": "I've already told",
+    "distractors": [
+      "I've already tell",
+      "I already telling"
+    ],
+    "explain": "ใช้ have + already + กริยาช่องสามเพื่อบอกสิ่งที่ทำเรียบร้อยแล้ว กริยา tell เปลี่ยนเป็น told"
+  },
+  {
+    "id": "bus",
+    "intent": "They want a stop they can walk to.",
+    "others": [
+      "They want to buy a bus.",
+      "They are asking for a parking spot."
+    ],
+    "listenHint": "within walking distance คือระยะที่เดินไปถึงได้ ฟังว่าเขาถามถึงสถานที่ไหน",
+    "answer": "the nearest stop",
+    "distractors": [
+      "a most nearest stop",
+      "the stop nearestest"
+    ],
+    "explain": "near เปลี่ยนเป็น nearest เพื่อบอกว่าใกล้ที่สุด ใช้ the เมื่อระบุป้ายที่ใกล้ที่สุด"
+  },
+  {
+    "id": "luggage",
+    "intent": "The guest needs temporary storage.",
+    "others": [
+      "The guest wants a bag for food.",
+      "The guest is looking for a lost phone."
+    ],
+    "listenHint": "leave my bags here คู่กับ while I eat หมายถึงขอฝากไว้ชั่วคราว",
+    "answer": "to store them",
+    "distractors": [
+      "for store them",
+      "to store it"
+    ],
+    "explain": "ใช้ to + กริยาเพื่อบอกจุดประสงค์ ส่วน bags เป็นพหูพจน์ ใช้ them แทน"
+  },
+  {
+    "id": "directions",
+    "intent": "They need a meeting place.",
+    "others": [
+      "They need a new tour guide.",
+      "They need to change the tour time."
+    ],
+    "listenHint": "แยก Where ที่ถามสถานที่ออกจาก after the tour ที่บอกช่วงเวลา",
+    "answer": "just past",
+    "distractors": [
+      "just passed",
+      "just passing of"
+    ],
+    "explain": "ใช้ just past ตามด้วยจุดสังเกตเพื่อบอกว่าเลยไปนิดเดียว ส่วน passed เป็นกริยาอดีต"
+  },
+  {
+    "id": "lost",
+    "intent": "They want to know if someone handed in their jacket.",
+    "others": [
+      "They want to return a jacket they bought.",
+      "They are asking about today's weather."
+    ],
+    "listenHint": "turned it in ในสถานการณ์ของหายคือมีคนนำของมาส่งคืนหรือฝากไว้",
+    "answer": "Could you describe",
+    "distractors": [
+      "Could you describing",
+      "Could you to describe"
+    ],
+    "explain": "Could you ใช้ขอให้ช่วยทำอะไรอย่างสุภาพ ตามด้วยกริยารูปปกติ"
+  },
+  {
+    "id": "ride",
+    "intent": "Your coworker is offering a ride.",
+    "others": [
+      "Your coworker is asking for a room.",
+      "Your coworker wants you to drive a shuttle."
+    ],
+    "listenHint": "a ride ในที่นี้หมายถึงมีคนพาไป ฟังว่าคนพูดเสนอตัวช่วยหรือขอความช่วยเหลือ",
+    "answer": "are you heading",
+    "distractors": [
+      "you are heading",
+      "are you head"
+    ],
+    "explain": "ใช้ present continuous ถามถึงแผนที่นัดไว้แล้ว เช่น What time are you heading out?"
+  },
+  {
+    "id": "delay",
+    "intent": "They need a realistic estimate before leaving.",
+    "others": [
+      "They are asking when the bus leaves.",
+      "They want to wait twenty more minutes."
+    ],
+    "listenHint": "จับคำว่า only และ before เพื่อเข้าใจว่ามีเวลาจำกัด ลูกค้าต้องการข้อมูลที่เชื่อถือได้",
+    "answer": "so I can",
+    "distractors": [
+      "so can I",
+      "so I could to"
+    ],
+    "explain": "ใช้ so I can + กริยา เพื่ออธิบายว่าทำสิ่งแรกไปเพื่ออะไร"
+  },
+  {
+    "id": "cancel",
+    "intent": "They want to cancel only if cooking has not started.",
+    "others": [
+      "They want to cancel every dish.",
+      "They want to order another appetizer."
+    ],
+    "listenHint": "อย่าข้ามเงื่อนไขหลัง if เพราะลูกค้าอาจยังรับอาหารหากเริ่มทำไปแล้ว",
+    "answer": "has started",
+    "distractors": [
+      "have started",
+      "has start"
+    ],
+    "explain": "the kitchen ในที่นี้เป็นหน่วยงานเดียว ใช้ has ตามด้วยกริยาช่องสาม"
+  },
+  {
+    "id": "complaint",
+    "intent": "The seating does not match their request.",
+    "others": [
+      "They want to turn the music up.",
+      "They want to speak at an event."
+    ],
+    "listenHint": "ฟังส่วนที่ขัดกันก่อนและหลัง but แล้วตอบรับปัญหาก่อนเสนอทางออก",
+    "answer": "Would you like me to",
+    "distractors": [
+      "Would you like I to",
+      "Would you like me for"
+    ],
+    "explain": "Would you like me to + กริยา เป็นการถามว่าต้องการให้เราช่วยทำสิ่งนั้นไหม"
+  },
+  {
+    "id": "refund",
+    "intent": "The guest reports a duplicate charge.",
+    "others": [
+      "The guest wants separate checks.",
+      "The guest would like a second receipt."
+    ],
+    "listenHint": "charged twice หมายถึงมีการเรียกเก็บเงินสองครั้ง ทวนข้อกังวลโดยยังไม่รับปากผล",
+    "answer": "to look into",
+    "distractors": [
+      "to look about of",
+      "looking into to"
+    ],
+    "explain": "ask someone to do something ใช้ขอให้คนช่วยทำ ส่วน look into หมายถึงตรวจสอบเรื่องนั้น"
+  },
+  {
+    "id": "manager",
+    "intent": "They prefer a manager and want to avoid repeating the story.",
+    "others": [
+      "They want to explain the issue a second time.",
+      "They are looking for a management job."
+    ],
+    "listenHint": "would rather … than … บอกความต้องการที่สำคัญกว่า ตอบรับทั้งสองความกังวล",
+    "answer": "won't have to",
+    "distractors": [
+      "won't must",
+      "don't will need to"
+    ],
+    "explain": "ใช้ won't have to เมื่อต้องการบอกว่าในอนาคตจะไม่จำเป็นต้องทำเรื่องนั้น"
+  },
+  {
+    "id": "event",
+    "intent": "They need seating for twelve in total.",
+    "others": [
+      "They need two tables of twelve.",
+      "They have reduced their group to ten."
+    ],
+    "listenHint": "although บอกข้อมูลเสริมที่ไม่ได้เปลี่ยนจำนวนทั้งหมด ฟังให้ครบก่อนทวนเลข",
+    "answer": "even if",
+    "distractors": [
+      "even despite",
+      "even unless if"
+    ],
+    "explain": "ใช้ even if ตามด้วยประโยคเพื่อเผื่อว่าเหตุการณ์นั้นอาจเกิดขึ้น"
+  },
+  {
+    "id": "local",
+    "intent": "The guest wants to know where ingredients are sourced.",
+    "others": [
+      "The guest wants directions to a farm.",
+      "The guest is asking how much a dish costs."
+    ],
+    "listenHint": "which of these ingredients ถามเฉพาะวัตถุดิบแต่ละชนิด อย่าเหมารวมว่าทั้งจานเป็นของท้องถิ่น",
+    "answer": "rather confirm",
+    "distractors": [
+      "rather to confirm",
+      "rather confirming"
+    ],
+    "explain": "would rather ตามด้วยกริยารูปปกติ ถ้าเปรียบเทียบสองทางเลือกให้ใช้ than และกริยารูปเดียวกัน"
+  },
+  {
+    "id": "tour",
+    "intent": "They want an idea that fits into an hour.",
+    "others": [
+      "They want to miss the next tour.",
+      "They want a full day of activities."
+    ],
+    "listenHint": "ฟังขอบเขตเวลา just an hour ก่อนตอบคำถามสมมติว่าเราจะเลือกอะไร",
+    "answer": "If I were you",
+    "distractors": [
+      "If I would you",
+      "If I am being you"
+    ],
+    "explain": "ใช้ If I were you, I'd … เมื่อเสนอคำแนะนำในสถานการณ์สมมติ"
+  },
+  {
+    "id": "feedback",
+    "intent": "Your coworker is inviting you to choose a skill to improve.",
+    "others": [
+      "Your coworker is asking you to work another shift.",
+      "Your coworker needs a customer review."
+    ],
+    "listenHint": "หลังคำชมมีคำถามขอให้เราเลือกเรื่องที่ต้องการคำแนะนำ ตอบให้เจาะจงเพียงเรื่องเดียว",
+    "answer": "some advice",
+    "distractors": [
+      "an advice",
+      "a few advices"
+    ],
+    "explain": "advice เป็นนามนับไม่ได้ ใช้ some advice หรือ a piece of advice หากต้องการนับเป็นข้อ"
+  },
+  {
+    "id": "farewell",
+    "intent": "They are thanking you at the end of their trip.",
+    "others": [
+      "They want a ticket for a show.",
+      "They are making a reservation for tomorrow."
+    ],
+    "listenHint": "last night ในบริบทนี้หมายถึงคืนสุดท้ายของทริป รับคำขอบคุณแล้วอวยพรให้เดินทางกลับโดยสวัสดิภาพ",
+    "answer": "a pleasure having",
+    "distractors": [
+      "a pleasure have",
+      "a pleasure had"
+    ],
+    "explain": "It was a pleasure having you here เป็นสำนวนสุภาพที่ใช้กล่าวลาหลังต้อนรับแขก"
+  }
+]

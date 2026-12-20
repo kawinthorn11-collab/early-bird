@@ -1,17 +1,22 @@
-// Queue completed activities only. Keep a failed item pending for the next retry.
+// A failed write stays in progress, including after an offline reload.
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from './store';
-import { logActivity, notionLink, useNotion } from './notion';
-import { unlogged } from './notionActivity';
+import { logActivity, notionLink, NotionFailure, sameLink, useNotion } from './notion';
+import { markLogged, receipt, unlogged } from './notionActivity';
 import { AVATARS } from './avatars';
 import { studyStreak } from './streak';
 import { todayISO } from './dates';
 
-const BATCH = 12, GAP_MS = 500;
+const BATCH = 12, GAP_MS = 1000;
 export const NOTION_LOG_EVENT = 'eb-notion-log';
 export const NOTION_NOW = 'eb-notion-now';
 export type LogStatus = 'syncing' | 'failed' | 'ready';
-const report = (state: LogStatus) => dispatchEvent(new CustomEvent(NOTION_LOG_EVENT, { detail: state }));
+let state:LogStatus='ready';
+export const logStatus=()=>state;
+const report=(value:LogStatus)=>{
+  state=value;
+  dispatchEvent(new CustomEvent(NOTION_LOG_EVENT,{detail:value}));
+};
 
 export function NotionAutoLog() {
   const { p, s, ready, update } = useStore();
@@ -20,40 +25,57 @@ export function NotionAutoLog() {
   const busy = useRef(false);
   const [retry, setRetry] = useState(0);
   const expedite = useRef(false);
+  const attempts=useRef(0);
+  const retryAt=useRef(0);
+  const rateLimit=useRef(0);
   useEffect(() => {
-    const now = () => { expedite.current = true; setRetry(n => n + 1); };
+    const now = () => { expedite.current=true; retryAt.current=0; setRetry(n=>n+1); };
     addEventListener(NOTION_NOW, now); addEventListener('online', now);
     return () => { removeEventListener(NOTION_NOW, now); removeEventListener('online', now); };
   }, []);
+  useEffect(()=>{
+    attempts.current=0; retryAt.current=0;
+    report('ready');
+  },[link?.t,link?.db,link?.paused]);
   useEffect(() => {
-    if (!ready || !link?.t || !link.db || link.paused) return;
-    const t = setTimeout(async () => {
-      if (busy.current) return;
-      expedite.current = false;
-      const animal = AVATARS.find(([id]) => id === s.avatar)?.[1];
-      const todo = unlogged(latest.current, animal).slice(0, BATCH);
-      if (!todo.length) return;
-      busy.current = true;
+    if (!ready || !link?.db || link.paused || busy.current) return;
+    const db=link.db;
+    const delay=Math.max(expedite.current?30:6000,retryAt.current-Date.now(),rateLimit.current-Date.now());
+    const timer=setTimeout(async()=>{
+      if(busy.current || !sameLink(link)) return;
+      expedite.current=false;
+      const animal = AVATARS.find(([id])=>id===s.avatar)?.[1];
+      const todo = unlogged(latest.current,animal,db).slice(0,BATCH);
+      if(!todo.length) { report('ready'); return; }
+      if (!navigator.onLine) { report('failed'); return; }
+      busy.current=true;
       report('syncing');
-      let failed = false;
+      let failed=false;
       try {
-        for (const a of todo) {
-          const active = notionLink();
-          if (active?.t !== link.t || active?.db !== link.db || active.paused) break;
-          if (latest.current.notionLogged?.includes(a.key)) continue;
-          const streak = a.date === todayISO() ? studyStreak(latest.current).current : undefined;
-          if (!(await logActivity(a, streak).catch(() => false))) { failed = true; break; }
-          if (notionLink()?.t !== link.t) break;
-          update(pp => { pp.notionLogged = [...new Set([...(pp.notionLogged ?? []), a.key])].sort(); });
-          await new Promise(resolve => setTimeout(resolve, GAP_MS));
+        for(const a of todo) {
+          if(!sameLink(link) || notionLink()?.paused) break;
+          if(latest.current.notionLogged?.includes(receipt(a.key,db))) continue;
+          const streak = a.date===todayISO() ? studyStreak(latest.current).current : undefined;
+          if(!(await logActivity(a,streak))) break;
+          if(!sameLink(link)) break;
+          update(pp=>markLogged(pp,a.key,db));
+          attempts.current=0;
+          retryAt.current=0;
+          await new Promise(resolve=>setTimeout(resolve,GAP_MS));
         }
+      } catch(e) {
+        failed=true;
+        const after=e instanceof NotionFailure?e.retryAfter:0;
+        if(e instanceof NotionFailure && e.status===429) rateLimit.current=Date.now()+Math.max(1,after||60)*1000;
+        retryAt.current=Date.now()+1000*Math.max(after,Math.min(15*2**attempts.current++,300));
       } finally {
-        busy.current = false;
-        report(failed ? 'failed' : 'ready');
-        if (!failed && unlogged(latest.current).length) setRetry(n => n + 1);
+        busy.current=false;
+        const active=sameLink(link) && !notionLink()?.paused;
+        report(active && failed ? 'failed' : 'ready');
+        if(!active || unlogged(latest.current,animal,db).length) setRetry(n=>n+1);
       }
-    }, expedite.current ? 30 : 6000);
-    return () => clearTimeout(t);
-  }, [ready, link?.t, link?.db, link?.paused, p, retry]);
+    },delay);
+    return ()=>clearTimeout(timer);
+  },[ready,link?.t,link?.db,link?.paused,p,retry,s.avatar]);
   return null;
 }

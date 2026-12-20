@@ -3,7 +3,15 @@ import confetti from 'canvas-confetti';
 import { reducedMotion } from './motion';
 import { sfx } from './audio';
 
-export const go = (path: string) => { location.hash = path; };
+export const go = (path: string) => {
+  if (location.hash==='#'+path) scrollStudy();
+  else location.hash=path;
+};
+export const scrollStudy = (top=0) => {
+  const view=document.querySelector<HTMLElement>('.docked .study-viewport');
+  (view ?? window).scrollTo({top,behavior:'instant'});
+};
+export const studyY = () => document.querySelector<HTMLElement>('.docked .study-viewport')?.scrollTop ?? window.scrollY;
 
 type Tap = MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement>;
 const PAPER = ['var(--pink)', 'var(--blue)', 'var(--yellow)', 'var(--green)'];

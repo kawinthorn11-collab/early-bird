@@ -20,4 +20,14 @@ assert.match(done, /quiz 90%/);
 assert.match(done, /opened Mr.Pete from this lesson page: day 4/, 'the page the learner came from is named');
 assert.match(done, /Weakest skills: vocab 40, listening 44; strongest: grammar 52/);
 assert.doesNotMatch(tutorContext(p, '#/settings', D), /opened Mr.Pete from/, 'only lesson pages count');
+const trial = { ...base,
+  recall: { welcome: { date:'2027-01-09', due:D, difficult:true, at:1, stage:0 } },
+  practice: { ['mini-welcome/2027-01-09']: { label:'Welcome', response:'My private text', spoken:false, at:1, date:'2027-01-09' } },
+};
+const summary = tutorContext(trial, '#/mini/welcome', D);
+assert.match(summary, /Denali restaurant English: 1\/60 stages, 0\/12 unit medals/);
+assert.match(summary, /Due to review: 1\./);
+assert.match(summary, /Target phrase: Would you like/);
+assert.doesNotMatch(summary, /private text/);
+assert.doesNotMatch(tutorContext(trial, '#/guide/invalid-title', D), /invalid-title|Current Denali unit/);
 console.log('tutor context tests passed');

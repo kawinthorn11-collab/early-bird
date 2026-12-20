@@ -3,6 +3,7 @@
 import { episodeById, mocks, TRACKS } from './studyOutline';
 import { PATH, todayOf, type Stop } from './path';
 import { studyStreak } from './streak';
+import { dueStages, earned, rounds, units } from './microPractice';
 import { todayISO, type ISODate } from './dates';
 import type { Progress } from './types';
 
@@ -23,6 +24,20 @@ export function tutorContext(p: Progress, from = '', date: ISODate = todayISO())
       ? `Today's lesson is finished: ${describe(t.now)}.${t.next ? ` Next (tomorrow): ${describe(t.next)}.` : ''}`
       : `Today's lesson, not finished yet: ${describe(t.now)}.${t.next ? ` After it: ${describe(t.next)}.` : ''}`,
   ];
+  const completed = rounds.filter(s => p.recall?.[s.id]).length;
+  const due = dueStages(p, date);
+  const medals = units.filter(u => earned(p,u)).length;
+  if (completed || due.length || Object.keys(p.recall ?? {}).length) {
+    lines.push('Denali restaurant English: ' + completed + '/' + rounds.length + ' stages, ' + medals + '/' + units.length + ' unit medals.');
+    if (due.length) lines.push('Due to review: ' + due.length + '. First: ' + due[0].title + ' (unit ' + due[0].unit + ').');
+  }
+  const onTrail = from.match(/^#\/(unit|guide|check|mini|shift)\/([a-z0-9-]+)$/);
+  if (onTrail) {
+    const section = ['unit','guide','check'].includes(onTrail[1])
+      ? units.find(u=>String(u.id)===onTrail[2])
+      : units.find(u=>u.lessons.includes(onTrail[2]));
+    if(section) lines.push('Current Denali unit: ' + section.english + '. Target phrase: ' + section.guide.phrase);
+  }
   const recent = PATH.filter((s) => eps[s.id]).sort((a, b) => eps[b.id].done.localeCompare(eps[a.id].done) || b.day - a.day).slice(0, 3);
   if (recent.length) lines.push(`Recently finished: ${recent.map((s) => `"${s.title}" (${eps[s.id].done}, quiz ${eps[s.id].best}%)`).join('; ')}.`);
   const opened = from.match(/^#\/(ep|mock)\/([\w-]+)/);

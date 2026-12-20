@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import { useSignedIn, watchUser } from './membership';
+export { useMemberKey as useCoachId } from './membership';
 import type { Progress } from './types';
 import { tutorContext } from './tutorContext';
 
@@ -7,17 +6,6 @@ export type ChatLine = { role: 'assistant' | 'user'; content: string };
 export type Memory = { nickname: string; goal: string; notes: string; english: boolean; recent: string; remember: boolean };
 export const blankMemory = (): Memory => ({ nickname: '', goal: '', notes: '', english: false, recent: '', remember: true });
 const prefix = (uid: string) => 'eb-coach-2/' + uid + '/';
-
-export function useCoachId() {
-  const signed = useSignedIn();
-  const [uid, set] = useState<string | null>(null);
-  useEffect(() => {
-    if (!signed) { set(null); return; }
-    return watchUser(user => set(user?.uid ?? null));
-  }, [signed]);
-  // The old unscoped chat has no verifiable owner. Never move it into a member's memory.
-  return signed === null || (signed && !uid) ? null : signed ? uid : 'guest';
-}
 
 export function conversation(uid: string, temporary: boolean) {
   if (temporary) return { memory: { ...blankMemory(), english: true, remember: false }, messages: [] as ChatLine[] };

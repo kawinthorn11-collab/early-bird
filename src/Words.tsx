@@ -81,14 +81,14 @@ function Recall({ card, count, onRated }: { card: BookWord; count: number; onRat
   </div>;
 }
 
-export function Words() {
+export function Words({ start }: {start?:string}) {
   const { p } = useStore();
   const all = savedWords(p);
   const today = todayISO();
   const due = all.filter(w => w.due <= today).sort((a, b) => a.due.localeCompare(b.due));
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState('all');
-  const [review, setReview] = useState(false);
+  const [review, setReview] = useState(start==='review' && !!due.length);
   const [rated, setRated] = useState(0);
   const [known, setKnown] = useState(0);
   const [max, setMax] = useState(24);

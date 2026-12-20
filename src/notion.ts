@@ -1,6 +1,8 @@
 // Optional Notion learning log. The app talks to Notion only through our Worker (worker/index.js), because
 // Notion's API cannot be called from a browser. The learner's Notion token stays in this browser.
 import { useEffect, useState } from 'react';
+import { STUDY_ROUND } from './freshStart';
+import type { Activity } from './notionActivity';
 import { useSignedIn, watchUser } from './membership';
 
 const PROXY = (import.meta.env.VITE_NOTION_PROXY as string | undefined)?.replace(/\/$/, '');
@@ -96,17 +98,77 @@ export async function findNotionTable(): Promise<boolean> {
   return !!db;
 }
 
-export type LogEntry = { lesson: string; day: number; minutes: number; score: number; streak: number; level?: string; kind?: string };
+export type LogEntry = { lesson:string; day?:number; minutes?:number; score?:number; streak?:number; level?:string; kind?:string;
+  key?:string; date?:string; detail?:string; path?:string; due?:string; next?:string };
+export class NotionFailure extends Error {
+  constructor(public retryAfter:number, public status:number) { super('notion'); }
+}
 
-/** One row per lesson actually finished; the Worker stamps today's date and ticks it done. Returns the row id. */
+export function asLog(a:Activity, streak?:number):LogEntry {
+  // Keep this a whitelist. Learner replies, definitions, recordings and chat stay out of the log.
+  return {lesson:a.title, key:a.key, date:a.date, kind:a.kind, level:a.level, detail:a.detail,
+    path:a.path, next:a.next, due:a.due, minutes:a.minutes, day:a.day, score:a.score, streak};
+}
+
+export function sameLink(a:NotionLink, b=notionLink()) {
+  return !!b && a.t===b.t && a.owner===b.owner && a.db===b.db;
+}
+
+export async function checkLog(link: NotionLink):Promise<string> {
+  if (!PROXY || !link.db || !sameLink(link)) return '';
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),15000);
+  try {
+    const r=await fetch(PROXY+'/log-status',{
+      method:'POST', headers:{'Content-Type':'application/json'}, cache:'no-store', signal:ctrl.signal,
+      body:JSON.stringify({token:link.t,db:link.db}),
+    });
+    if (r.status===401) return 'สิทธิ์หมดอายุแล้ว กรุณาเชื่อม Notion อีกครั้ง';
+    if (r.status===403 || r.status===404) return 'เปิดตารางไม่ได้ ตรวจสิทธิ์ของ Early Bird ใน Notion หรือเชื่อมอีกครั้ง';
+    if (r.status===429) return 'Notion รับคำขอหลายรายการ ลองตรวจอีกครั้งในอีกสักครู่';
+    if (!r.ok) throw new Error('status');
+    const {state}=await r.json();
+    if(state==='ready') return 'เปิดตารางและค้นหารหัสกิจกรรมได้ มีช่องนัดทวนครบ';
+    if(state==='legacy') return 'พบตารางเดิม ระบบจะลองเพิ่มช่องที่ขาดเมื่อส่งกิจกรรมครั้งถัดไป';
+    if(state==='template') return 'รูปแบบตารางไม่ตรงกับสมุด Early Bird ตรวจชื่อและชนิดของคอลัมน์ใน Notion';
+    throw new Error('unknown status');
+  } finally { clearTimeout(timer); }
+}
+
+// The completion panel and the background queue can finish the same lesson together.
+// Share one request, serialize tabs when available, and let the server find lost receipts.
+const sending = new Map<string,Promise<string|null>>();
 export async function logToNotion(entry: LogEntry): Promise<string | null> {
-  if (!(await findNotionTable())) return null;
-  const l = notionLink();
-  if (!l?.db || l.paused) return null;
-  const r = await fetch(`${PROXY}/log`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: l.t, db: l.db, entry }) });
-  if (r.status === 401) setLink(null);
-  if (!r.ok) throw new Error('notion');
-  return (await r.json()).page as string;
+  const start=notionLink();
+  if (!PROXY || !start || start.paused) return null;
+  if (!start.db && !(await findNotionTable())) return null;
+  const link=notionLink();
+  if (!link?.db || link.paused || link.t!==start.t || link.owner!==start.owner) return null;
+  const target=link.db;
+  const key=entry.key ? JSON.stringify([link.owner,link.t,target,entry.key]) : '';
+  const waiting=key && sending.get(key);
+  if (waiting) return waiting;
+  const post=async () => {
+    if (!sameLink(link) || notionLink()?.paused) return null;
+    const ctrl=new AbortController();
+    const timer=setTimeout(()=>ctrl.abort(),30000);
+    try {
+      const r = await fetch(PROXY+'/log', {
+        method:'POST', headers:{'Content-Type':'application/json'}, signal:ctrl.signal,
+        body:JSON.stringify({token:link.t,db:target,entry:{...entry,round:entry.key?STUDY_ROUND:undefined}}),
+      });
+      if (!sameLink(link)) return null;
+      if (r.status===401) setLink(null);
+      if (!r.ok) throw new NotionFailure(Math.max(0,Number(r.headers.get('Retry-After'))||0),r.status);
+      const {page}=await r.json();
+      if (!page || typeof page!=='string') throw new NotionFailure(30,502);
+      return page;
+    } finally { clearTimeout(timer); }
+  };
+  const req=navigator.locks?.request ? navigator.locks.request('early-bird-learning-log',post) : post();
+  if (key) sending.set(key,req);
+  try { return await req; }
+  finally { if (key) sending.delete(key); }
 }
 
 export const FEELINGS = ['😀 สนุก', '🙂 ดี', '😐 เฉย ๆ', '😣 ยาก'] as const;
@@ -118,12 +180,6 @@ export async function noteToNotion(page: string, feeling: string, note: string) 
   if (!r.ok) throw new Error('notion');
 }
 
-/** Writes one finished activity (notionActivity.ts) as a row; the Worker keeps its day only if it is not in the future. */
-export async function logActivity(a: import('./notionActivity').Activity, streak?: number): Promise<boolean> {
-  if (!(await findNotionTable())) return false;
-  const l = notionLink();
-  if (!l?.db || l.paused) return false;
-  const r = await fetch(`${PROXY}/log`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: l.t, db: l.db, entry: { lesson: a.title, kind: a.kind, date: a.date, detail: a.detail, path: a.path, score: a.score, level: a.level, day: a.day, streak } }) });
-  if (r.status === 401) setLink(null);
-  return r.ok;
+export async function logActivity(a:Activity,streak?:number) {
+  return !!(await logToNotion(asLog(a,streak)));
 }

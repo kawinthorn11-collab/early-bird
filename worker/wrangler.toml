@@ -7,3 +7,8 @@ APP_ORIGINS = "https://kawinthorn11-collab.github.io,http://127.0.0.1:5190"
 NOTION_CLIENT_ID = ""
 FIREBASE_PROJECT_ID = "earlybu"
 # secret, set with: npx wrangler secret put NOTION_CLIENT_SECRET
+
+[[d1_databases]]
+binding = "LIBRARY"
+database_name = "early-bird-library"
+database_id = "540b2680-da0e-40b1-98e1-aa170b893933"

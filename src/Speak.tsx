@@ -10,10 +10,10 @@ import type { RecordingMeta } from './types';
 import { Interviewer, INTERVIEWERS } from './characters';
 
 export async function saveRecording(blob: Blob, meta: RecordingMeta) {
-  await idbSet(`rec:${meta.id}`, blob);
-  const list = (await idbGet<RecordingMeta[]>('recmeta')) ?? [];
+  await idbSet(`rec2:${meta.id}`, blob);
+  const list = (await idbGet<RecordingMeta[]>('recmeta:2')) ?? [];
   list.push(meta);
-  await idbSet('recmeta', list);
+  await idbSet('recmeta:2', list);
 }
 
 /** -70..0 dB → 0..1 */
@@ -281,7 +281,7 @@ const BREATH_SEC: Record<string, number> = { 'หายใจเข้า': 4, '
 export function Calm() {
   const [phase, setPhase] = useState<null | { name: string; left: number; round: number }>(null);
   const [checked, setChecked] = useState<Record<number, boolean>>({});
-  useEffect(() => { idbGet<Record<number, boolean>>('checklist').then((c) => c && setChecked(c)); }, []);
+  useEffect(() => { idbGet<Record<number, boolean>>('checklist:2').then((c) => c && setChecked(c)); }, []);
   useEffect(() => {
     if (!phase) return;
     const t = setTimeout(() => {
@@ -322,7 +322,7 @@ export function Calm() {
       </Card>
       <Card>
         <h3>เช็กลิสต์วันพูดหน้าห้อง</h3>
-        {CHECK.map((c, i) => <label key={i} className="check"><input type="checkbox" checked={!!checked[i]} onChange={(e) => { const n = { ...checked, [i]: e.target.checked }; setChecked(n); idbSet('checklist', n); }} /> {c}</label>)}
+        {CHECK.map((c, i) => <label key={i} className="check"><input type="checkbox" checked={!!checked[i]} onChange={(e) => { const n = { ...checked, [i]: e.target.checked }; setChecked(n); idbSet('checklist:2', n); }} /> {c}</label>)}
       </Card>
     </div>
   );
@@ -331,7 +331,7 @@ export function Calm() {
 export function VoiceProgress() {
   const [list, setList] = useState<RecordingMeta[]>([]);
   const [url, setUrl] = useState<Record<string, string>>({});
-  useEffect(() => { idbGet<RecordingMeta[]>('recmeta').then((l) => setList(l ?? [])); }, []);
+  useEffect(() => { idbGet<RecordingMeta[]>('recmeta:2').then((l) => setList(l ?? [])); }, []);
   const weeks = useMemo(() => {
     const m: Record<string, RecordingMeta[]> = {};
     list.forEach((r) => { const d = new Date(r.t); const mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)); (m[dateKey(mon)] ??= []).push(r); });
@@ -340,7 +340,7 @@ export function VoiceProgress() {
       return { w, wpm: Math.round(rs.reduce((a, r) => a + r.wpm, 0) / rs.length), fillers: +(rs.reduce((a, r) => a + r.fillers, 0) / mins).toFixed(1), pauses: +(rs.reduce((a, r) => a + r.pauses, 0) / mins).toFixed(1), loud: Math.round((100 * rs.reduce((a, r) => a + r.loudOk, 0)) / rs.length) };
     });
   }, [list]);
-  const play = async (id: string) => { if (url[id]) return new Audio(url[id]).play(); const b = await idbGet<Blob>(`rec:${id}`); if (b) { const u = URL.createObjectURL(b); setUrl({ ...url, [id]: u }); new Audio(u).play(); } };
+  const play = async (id: string) => { if (url[id]) return new Audio(url[id]).play(); const b = await idbGet<Blob>(`rec2:${id}`); if (b) { const u = URL.createObjectURL(b); setUrl({ ...url, [id]: u }); new Audio(u).play(); } };
   const firstWeek = weeks[0]?.w; const firsts = list.filter((r) => r.kind !== 'interview').slice(0, 3); const lasts = list.slice(-3);
   return (
     <div>

@@ -1,11 +1,11 @@
 // The learner's pet (their avatar animal) grows on food earned by finishing real study.
-// Food is derived from progress every time, so it cannot be earned twice or lost; the pet only remembers what it ate.
+// Food is derived from progress every time, so it cannot be earned twice or lost; older rounds keep a snapshot of their food.
 import { episodeById, mockById, type Track } from './studyOutline';
 import { daysBetween, type ISODate } from './dates';
 import type { Progress } from './types';
 
 export type Food = { id: string; emoji: string; th: string; pts: number; date: ISODate };
-export type PetState = { ate: string[]; lastFed?: ISODate; name?: string };
+export type PetState = { ate: string[]; keepsakes?: Food[]; lastFed?: ISODate; name?: string };
 
 export const DISH: Record<Track, [string, string]> = {
   grammar: ['🍎', 'แอปเปิลไวยากรณ์'], talk: ['🍪', 'คุกกี้คุยเก่ง'], toeic: ['🍱', 'ข้าวกล่อง TOEIC'], ielts: ['🍣', 'ซูชิ IELTS'],
@@ -13,15 +13,16 @@ export const DISH: Record<Track, [string, string]> = {
 };
 
 /** Everything the learner has earned: one dish per lesson (an extra point at 80% or more), a cake per mock test, milk per clip, pie per placement test. */
-export function earnedFood(p: Pick<Progress, 'b2' | 'days' | 'placement' | 'toeic'>): Food[] {
-  const out: Food[] = [];
+export function earnedFood(p: Pick<Progress, 'b2' | 'days' | 'placement' | 'toeic' | 'pet'>): Food[] {
+  const out: Food[] = [...(p.pet?.keepsakes ?? [])];
   for (const [id, r] of Object.entries(p.b2?.eps ?? {})) {
     const ep = episodeById(id);
     if (ep) { const [emoji, th] = DISH[ep.track]; out.push({ id: `ep:${id}`, emoji, th, pts: r.best >= 80 ? 2 : 1, date: r.done }); }
     else if (mockById(id)) out.push({ id: `mock:${id}`, emoji: '🎂', th: 'เค้กข้อสอบจำลอง', pts: r.best >= 80 ? 6 : 4, date: r.done });
   }
   for (const [date, d] of Object.entries(p.days)) for (const k of d.done) {
-    if (k.startsWith('clip-')) out.push({ id: `clip:${k.slice(5)}`, emoji: '🥛', th: 'นมคลิปฝึก', pts: 1, date });
+    if (k === 'mini-snack') out.push({ id: `mini:${date}`, emoji:'🧁', th:'มัฟฟินเดนาลี', pts:2, date });
+    else if (k.startsWith('clip-')) out.push({ id: `clip:${k.slice(5)}`, emoji: '🥛', th: 'นมคลิปฝึก', pts: 1, date });
     // one sweet per game per day, so playing all day does not outgrow real lessons
     else if (k.startsWith('game-')) out.push({ id: `${k}:${date}`, emoji: '🍬', th: 'ขนมมินิเกม', pts: 1, date });
   }

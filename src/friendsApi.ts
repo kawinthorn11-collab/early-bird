@@ -5,6 +5,13 @@ import { fb } from './membership';
 import { displayedStreak } from './streak';
 
 export type Profile = { name: string; avatar: string; cefr: string; petLevel: number; petName: string; streak: number; week: number; xp: number; code: string };
+// A member who has not yet reopened the site still has a summary from
+// the previous round. Their pet and friend code remain visible to friends.
+export const ROUND_LAUNCH = Date.parse('2026-12-20T19:48:04Z');
+export function visibleProfile(profile: Profile, updatedAt: number): Profile {
+  if (!(updatedAt >= ROUND_LAUNCH)) return { ...profile, streak: 0, week: 0, xp: 0, cefr: '' };
+  return { ...profile, streak: displayedStreak(profile.streak, updatedAt) };
+}
 export type Request = { id: string; from: string; to: string; name: string; avatar: string; accepted: boolean };
 export type Friend = { uid: string; profile: Profile | null };
 
@@ -80,8 +87,7 @@ export async function loadFriends(): Promise<{ incoming: Request[]; outgoing: Re
     const snap = await store.getDoc(store.doc(db, 'profiles', d.id)).catch(() => null);
     if (!snap?.exists()) return { uid: d.id, profile: null };
     const profile = snap.data() as Profile & { updatedAt?: { toMillis(): number } };
-    const streak = displayedStreak(profile.streak, profile.updatedAt?.toMillis() ?? 0);
-    return { uid: d.id, profile: { ...profile, streak } };
+    return { uid: d.id, profile: visibleProfile(profile, profile.updatedAt?.toMillis() ?? 0) };
   }));
   return { incoming: incoming.filter((r) => !r.accepted), outgoing: outgoing.filter((r) => !r.accepted), friends };
 }

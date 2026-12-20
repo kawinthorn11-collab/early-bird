@@ -277,5 +277,266 @@
     "line": "Would you mind taking a picture of us?",
     "answer": "Not at all. Are you ready? Say cheese!",
     "hint": "“Not at all” is a friendly way to agree."
+  },
+  {
+    "id": "highchair",
+    "category": "ต้อนรับ",
+    "goal": "เก้าอี้สำหรับเด็ก",
+    "level": "A2",
+    "line": "Could we get a high chair for our little one?",
+    "answer": "Absolutely. I'll bring one over in a moment.",
+    "hint": "Try saying when you will bring the chair."
+  },
+  {
+    "id": "patio",
+    "category": "ต้อนรับ",
+    "goal": "นั่งข้างนอกพร้อมสุนัข",
+    "level": "A2",
+    "line": "Are dogs allowed on the patio?",
+    "answer": "Let me check with the host before I seat you.",
+    "hint": "Ask the host about the policy first."
+  },
+  {
+    "id": "dressing",
+    "category": "รับออร์เดอร์",
+    "goal": "แยกน้ำสลัด",
+    "level": "A2",
+    "line": "Can I have the dressing on the side, please?",
+    "answer": "Sure. I'll put the dressing in a separate cup.",
+    "hint": "Use separate to describe the cup."
+  },
+  {
+    "id": "swap",
+    "category": "รับออร์เดอร์",
+    "goal": "เปลี่ยนเครื่องเคียง",
+    "level": "A2",
+    "line": "Could I get a salad instead of fries?",
+    "answer": "Let me see if we can swap the fries for a salad.",
+    "hint": "Repeat both items, putting the old item first."
+  },
+  {
+    "id": "shuttle",
+    "category": "คุยสั้น ๆ",
+    "goal": "ถามเวลารถรับส่ง",
+    "level": "B1",
+    "line": "Do you know when the last shuttle leaves?",
+    "answer": "I'm not sure. I can check the schedule for you.",
+    "hint": "Be honest and offer to check a timetable."
+  },
+  {
+    "id": "vegan",
+    "category": "รับออร์เดอร์",
+    "goal": "ถามหาตัวเลือกวีแกน",
+    "level": "B1",
+    "line": "Is there a vegan option that doesn't contain dairy?",
+    "answer": "I'll ask the kitchen which dishes are made without dairy.",
+    "hint": "Offer to ask the kitchen before recommending a dish."
+  },
+  {
+    "id": "menuchange",
+    "category": "รับออร์เดอร์",
+    "goal": "เมนูที่เปลี่ยนตามฤดูกาล",
+    "level": "B1",
+    "line": "I had a berry pie here last summer. Is it still on the menu?",
+    "answer": "Our menu changes with the seasons. I'll check whether we have it today.",
+    "hint": "Explain that the menu changes and offer to check."
+  },
+  {
+    "id": "spicy",
+    "category": "รับออร์เดอร์",
+    "goal": "ปรับระดับความเผ็ด",
+    "level": "B1",
+    "line": "Could you make it a little less spicy than usual?",
+    "answer": "I'll ask if the kitchen can make it milder for you.",
+    "hint": "Use a softer word for less spicy."
+  },
+  {
+    "id": "describe",
+    "category": "คุยสั้น ๆ",
+    "goal": "อธิบายรสชาติให้เห็นภาพ",
+    "level": "B1",
+    "line": "I've never tried this dessert. What does it taste like?",
+    "answer": "It's a little tart, with a hint of sweetness.",
+    "hint": "Name a main flavor and then a second, lighter flavor."
+  },
+  {
+    "id": "prep",
+    "category": "ทำงานเป็นทีม",
+    "goal": "ขอเช็กรายการเตรียมร้าน",
+    "level": "A2",
+    "line": "Could you set the tables before we open?",
+    "answer": "Sure. Where can I find the clean napkins?",
+    "hint": "Accept the task, then ask where to find one item."
+  },
+  {
+    "id": "stock",
+    "category": "ทำงานเป็นทีม",
+    "goal": "แจ้งของใกล้หมด",
+    "level": "B1",
+    "line": "How are we doing on clean glasses?",
+    "answer": "We're running low. Could you bring another rack?",
+    "hint": "Say that only a few glasses are left."
+  },
+  {
+    "id": "break",
+    "category": "ทำงานเป็นทีม",
+    "goal": "ตกลงเวลากลับจากพัก",
+    "level": "A2",
+    "line": "Can you take your break now and be back by three?",
+    "answer": "Sure. I'll be back by three.",
+    "hint": "Confirm the time you need to return."
+  },
+  {
+    "id": "handoff",
+    "category": "ทำงานเป็นทีม",
+    "goal": "ส่งต่องานก่อนเลิกกะ",
+    "level": "B1",
+    "line": "What does table six still need before you leave?",
+    "answer": "They've ordered dessert, but they're still waiting for coffee.",
+    "hint": "Distinguish an order from something that has not arrived."
+  },
+  {
+    "id": "machine",
+    "category": "ทำงานเป็นทีม",
+    "goal": "รายงานเครื่องขัดข้อง",
+    "level": "B1",
+    "line": "Did the receipt printer stop working again?",
+    "answer": "Yes. I've already told the shift lead about it.",
+    "hint": "Say who has already been informed."
+  },
+  {
+    "id": "bus",
+    "category": "คุยสั้น ๆ",
+    "goal": "ถามทางไปป้ายรถ",
+    "level": "A2",
+    "line": "Is there a bus stop within walking distance?",
+    "answer": "Let me show you the nearest stop on the map.",
+    "hint": "Offer to point out the closest stop."
+  },
+  {
+    "id": "luggage",
+    "category": "คุยสั้น ๆ",
+    "goal": "ฝากกระเป๋าระหว่างรอ",
+    "level": "B1",
+    "line": "Would it be possible to leave my bags here while I eat?",
+    "answer": "I'll find out whether we have space to store them.",
+    "hint": "Check for available space before agreeing."
+  },
+  {
+    "id": "directions",
+    "category": "คุยสั้น ๆ",
+    "goal": "บอกจุดนัดพบ",
+    "level": "B1",
+    "line": "Where should I meet my group after the tour?",
+    "answer": "You could meet by the entrance, just past the front desk.",
+    "hint": "Suggest one recognizable meeting point."
+  },
+  {
+    "id": "lost",
+    "category": "แก้ปัญหา",
+    "goal": "แจ้งของหาย",
+    "level": "B1",
+    "line": "I think I left my jacket here yesterday. Has anyone turned it in?",
+    "answer": "I can check the lost and found. Could you describe it?",
+    "hint": "Ask for a description before looking for the item."
+  },
+  {
+    "id": "ride",
+    "category": "ทำงานเป็นทีม",
+    "goal": "ขอติดรถกลับที่พัก",
+    "level": "B1",
+    "line": "Do you need a ride back to the staff housing tonight?",
+    "answer": "That would be great. What time are you heading out?",
+    "hint": "Accept the offer and ask about departure time."
+  },
+  {
+    "id": "delay",
+    "category": "แก้ปัญหา",
+    "goal": "แจ้งความล่าช้าอย่างชัดเจน",
+    "level": "B1",
+    "line": "We've only got twenty minutes before our bus. Will the food be ready?",
+    "answer": "Let me check with the kitchen so I can give you an accurate estimate.",
+    "hint": "Acknowledge the time limit without promising a result."
+  },
+  {
+    "id": "cancel",
+    "category": "แก้ปัญหา",
+    "goal": "ตรวจสอบคำขอยกเลิก",
+    "level": "B1",
+    "line": "Can we cancel the appetizer if it hasn't been prepared yet?",
+    "answer": "I'll check whether the kitchen has started it and let you know.",
+    "hint": "Say what you need to confirm first."
+  },
+  {
+    "id": "complaint",
+    "category": "แก้ปัญหา",
+    "goal": "รับฟังเมื่อบริการไม่เป็นไปตามที่ขอ",
+    "level": "B2",
+    "line": "We specifically asked for a quiet table, but we're right by the speakers.",
+    "answer": "I'm sorry about the noise. Would you like me to look for another table?",
+    "hint": "Acknowledge the problem before offering an option."
+  },
+  {
+    "id": "refund",
+    "category": "แก้ปัญหา",
+    "goal": "ส่งต่อคำถามเรื่องคืนเงิน",
+    "level": "B2",
+    "line": "I was charged twice. Can you reverse one of the charges?",
+    "answer": "I'll ask my manager to look into the duplicate charge right away.",
+    "hint": "Offer to have the charge checked before promising a refund."
+  },
+  {
+    "id": "manager",
+    "category": "แก้ปัญหา",
+    "goal": "ส่งเรื่องให้ผู้จัดการรับช่วง",
+    "level": "B2",
+    "line": "I'd rather speak to the manager than explain this all over again.",
+    "answer": "Of course. I'll brief the manager so you won't have to repeat yourself.",
+    "hint": "Make it clear you will pass on the details."
+  },
+  {
+    "id": "event",
+    "category": "ต้อนรับ",
+    "goal": "จัดโต๊ะให้กลุ่มใหญ่",
+    "level": "B2",
+    "line": "We're expecting twelve people, although two might arrive late. Can we sit together?",
+    "answer": "I'll check whether we can seat all twelve together, even if two arrive later.",
+    "hint": "Repeat the total and acknowledge the late arrivals."
+  },
+  {
+    "id": "local",
+    "category": "คุยสั้น ๆ",
+    "goal": "เล่าเรื่องวัตถุดิบท้องถิ่น",
+    "level": "B2",
+    "line": "Do you know which of these ingredients come from local farms?",
+    "answer": "I'd rather confirm that with the chef than give you the wrong information.",
+    "hint": "Explain why you want to check the source."
+  },
+  {
+    "id": "tour",
+    "category": "คุยสั้น ๆ",
+    "goal": "แนะนำกิจกรรมตามเวลาที่มี",
+    "level": "B2",
+    "line": "If you had just an hour before the next tour, what would you do?",
+    "answer": "If I were you, I'd take a short walk and leave time to get back.",
+    "hint": "Use an imaginary situation to make a personal suggestion."
+  },
+  {
+    "id": "feedback",
+    "category": "ทำงานเป็นทีม",
+    "goal": "ขอความคิดเห็นหลังจบกะ",
+    "level": "B2",
+    "line": "You handled that busy shift well. Is there anything you'd like feedback on?",
+    "answer": "I'd appreciate some advice on how to explain delays more clearly.",
+    "hint": "Ask for feedback on one specific skill."
+  },
+  {
+    "id": "farewell",
+    "category": "คุยสั้น ๆ",
+    "goal": "ปิดบทสนทนาอย่างอบอุ่น",
+    "level": "B2",
+    "line": "This was our last night in Alaska. Thanks for making it special.",
+    "answer": "It was a pleasure having you here. I hope you have a wonderful trip home.",
+    "hint": "Thank the guests and wish them well on their journey."
   }
 ]

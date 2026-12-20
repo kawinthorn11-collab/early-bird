@@ -2,15 +2,26 @@ import { useEffect, useState } from 'react';
 import { activitiesOf, unlogged } from './notionActivity';
 import { useStore } from './store';
 import { addDays, thaiDate, todayISO } from './dates';
-import { chooseTable, disconnectNotion, findNotionTable, pauseNotion, tableLink, type NotionLink } from './notion';
-import { NOTION_LOG_EVENT, NOTION_NOW, type LogStatus } from './NotionAutoLog';
+import { checkLog, sameLink, chooseTable, disconnectNotion, findNotionTable, pauseNotion, tableLink, type NotionLink } from './notion';
+import { logStatus, NOTION_LOG_EVENT, NOTION_NOW, type LogStatus } from './NotionAutoLog';
 
 export function LogPanel({ link }: { link: NotionLink }) {
   const { p } = useStore();
-  const [state, status] = useState<LogStatus>('ready');
+  const [state, status] = useState<LogStatus>(logStatus);
   const [looking, setLooking] = useState(false);
+  const [feedback, setFeedback] = useState('');
+  useEffect(()=>{ setFeedback(''); },[link.t,link.db]);
+  const inspect=async()=>{
+    setLooking(true); setFeedback('');
+    try {
+      const text=await checkLog(link);
+      if(sameLink(link)) setFeedback(text);
+    } catch {
+      if(sameLink(link)) setFeedback('ตรวจไม่ได้ในตอนนี้ เช็กอินเทอร์เน็ตแล้วลองอีกครั้ง');
+    } finally { setLooking(false); }
+  };
   const all = activitiesOf(p);
-  const todo = unlogged(p);
+  const todo = unlogged(p,undefined,link.db);
   const today = todayISO();
   const week = all.filter(a => a.date >= addDays(today, -6) && a.date <= today);
   const kinds = new Set(week.map(x => x.kind));
@@ -27,7 +38,7 @@ export function LogPanel({ link }: { link: NotionLink }) {
         <span>ส่งแล้ว {all.length - todo.length}/{all.length}</span></div>
       <progress max={Math.max(1, all.length)} value={all.length - todo.length} aria-label="กิจกรรมที่บันทึกใน Notion แล้ว" />
       <p className="acc-note" role="status">{link.paused ? 'พักการส่งอยู่' : !todo.length ? 'อัปเดตครบแล้ว' :
-        state === 'failed' ? 'ยังส่งไม่สำเร็จ ความคืบหน้ายังอยู่ในแอป' : busy ? 'กำลังส่งกิจกรรม…' : 'รอส่ง ' + todo.length + ' รายการ'}</p>
+        state === 'failed' ? 'ยังส่งไม่สำเร็จ ระบบจะลองใหม่เมื่อออนไลน์ ความคืบหน้ายังอยู่ในแอป' : busy ? 'กำลังส่งกิจกรรม…' : 'รอส่ง ' + todo.length + ' รายการ'}</p>
       {!!week.length && <div className="eb-log-week">
         <b>7 วันล่าสุด · {new Set(week.map(a => a.date)).size} วันที่มีกิจกรรม</b>
         <div>{[...kinds].map(k => <span key={k}>{k} {week.filter(a => a.kind === k).length}</span>)}</div>
@@ -37,11 +48,13 @@ export function LogPanel({ link }: { link: NotionLink }) {
         {todo.slice(0, 20).map(a => <p key={a.key}>{thaiDate(a.date, false)} · {a.kind} · {a.title}</p>)}
         {todo.length > 20 && <small>แสดง 20 รายการแรก</small>}
       </details>}
-      <p className="acc-note">บันทึกบทเรียน ผลสอบ คลิป เลเวลสัตว์เลี้ยง หนังสือที่อ่านจบ คำที่เก็บพร้อมประโยคต้นฉบับ วันที่ทวน และโจทย์ที่ฝึกตอบ เก็บคำตอบส่วนตัว เสียง และแชตไว้นอก Notion</p>
+      <p className="acc-note">บันทึกกิจกรรมที่ทำจบ คำพร้อมประโยคในหนังสือ และโจทย์ฝึก พร้อมนัดทวนและลิงก์กลับเมื่อมี เก็บคำตอบส่วนตัว เสียง และแชตไว้นอก Notion</p>
       <div className="eb-actions">
+        <button className="eb-tool" disabled={looking || busy} onClick={inspect}>{looking?'กำลังตรวจ…':'ตรวจการเชื่อมต่อ'}</button>
         {!link.paused && !!todo.length && <button className="eb-tool" disabled={busy} onClick={() => dispatchEvent(new Event(NOTION_NOW))}>ส่งตอนนี้</button>}
         <button className="eb-link" onClick={() => pauseNotion(!link.paused)}>{link.paused ? 'ส่งอัตโนมัติต่อ' : 'พักส่งอัตโนมัติ'}</button>
       </div>
+      {!!feedback && <p className="acc-note log-result" role="status">{feedback}</p>}
     </> : link.choices?.length ? <>
       <p>พบสมุดบันทึกมากกว่าหนึ่งชุด เปิดดูแล้วเลือกเล่มที่จะใช้ก่อนเริ่มส่ง</p>
       {link.choices.map((choice, i) => <div className="eb-between" key={choice.id}>

@@ -4,7 +4,7 @@ import { activeDay, useStore } from './store';
 /** Browsing a menu or leaving the home screen open never creates a study streak. */
 export function isPracticeRoute(hash: string) {
   if (/^#\/tutor\/quick(?:\/|$)/.test(hash)) return false;
-  return /^#\/(ep|mock|run|daily|lesson|shift|read|speak|interview|survival|builder|video|tutor|placement|clip|words|learn|toeic\/[^/]+|games\/[^/]+|course\/[^/]+\/[^/]+)(?:\/|$)/.test(hash);
+  return /^#\/(ep|mock|run|daily|lesson|mini|guide|check|shift|read|speak|interview|survival|builder|video|tutor|placement|clip|words|learn|toeic\/[^/]+|games\/[^/]+|course\/[^/]+\/[^/]+)(?:\/|$)/.test(hash);
 }
 
 export function useStudyTimer() {
@@ -18,7 +18,7 @@ export function useStudyTimer() {
     evs.forEach(e => addEventListener(e, poke, { passive: true }));
     const t = setInterval(() => {
       if (document.visibilityState !== 'visible' || Date.now() - last > 120000 || !isPracticeRoute(location.hash)) return;
-      if (document.querySelector('.shift-rest')) return;
+      if (document.querySelector('.shift-rest, .check-locked') || (location.hash.startsWith('#/read/') && !document.querySelector('.eb-reader:not([data-preview])'))) return;
       if (++seconds < 60) return;
       seconds = 0;
       update(pp => { const d = activeDay(pp); d.min = (d.min ?? 0) + 1; });

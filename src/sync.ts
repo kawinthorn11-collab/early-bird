@@ -2,7 +2,8 @@
 // this device's copy (syncMerge.ts) and writes the result back in one transaction, so two devices saving at once lose nothing.
 import { fb } from './membership';
 import { fingerprint, mergeProgress, mergeSettings, pickSynced, type SyncedSettings } from './syncMerge';
-import { emptyProgress } from './store';
+import { currentProgress, emptyProgress, ROUND_PREFIX } from './freshStart';
+import { defaultSettings } from './store';
 import { packSync, unpackSync } from './syncFormat';
 import type { Progress, Settings } from './types';
 
@@ -25,14 +26,18 @@ export async function syncNow(local: Local, adopt: () => boolean = () => false):
   const ref = store.doc(db, 'sync', uid);
   const next = await store.runTransaction(db, async (tx) => {
     const snap = await tx.get(ref);
-    const remote = snap.exists() ? await unpackSync<Stored>((snap.data() as { data: string }).data) : null;
-    const mine = foreign ? { p: emptyProgress(), s: local.s, sAt: 0 } : local;
-    const p = remote ? mergeProgress(mine.p, remote.p) : mine.p;
+    const raw: string = snap.data()?.data ?? '';
+    const upgraded = raw.startsWith(ROUND_PREFIX);
+    const remote = snap.exists() ? await unpackSync<Stored>(upgraded ? raw.slice(ROUND_PREFIX.length) : raw) : null;
+    const mine = foreign ? { p: emptyProgress(), s: defaultSettings(), sAt: 0 } : local;
+    const p = remote ? mergeProgress(mine.p, remote.p) : currentProgress(mine.p);
     const s = mergeSettings(mine.s, mine.sAt, remote?.s, remote?.sAt ?? 0);
     const sAt = Math.max(mine.sAt, remote?.sAt ?? 0);
     const stored: Stored = { p, s: pickSynced(s), sAt };
-    if (!remote || fingerprint(stored) !== fingerprint(remote)) {
-      const data = await packSync(stored);
+    if (!upgraded || !remote || fingerprint(stored) !== fingerprint(remote)) {
+      // Previous app builds cannot parse this envelope, so an old open tab
+      // cannot union its pre-reset scores back into this round.
+      const data = ROUND_PREFIX + await packSync(stored);
       if (new Blob([data]).size >= 1_000_000) throw new Error('sync-size');
       tx.set(ref, { data, updatedAt: store.serverTimestamp() });
     }
