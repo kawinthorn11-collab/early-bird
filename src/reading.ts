@@ -1,0 +1,113 @@
+import { addDays, todayISO } from './dates';
+import { addXp, markDone, SRS_DAYS } from './store';
+import type { BookMark, BookWord, Progress } from './types';
+
+export const GENRES = {
+  food: 'อาหารและตลาด', travel: 'การเดินทาง', people: 'ชีวิตและอาชีพ', home: 'ชีวิตประจำวัน',
+  nature: 'ธรรมชาติ', play: 'โรงเรียนและกีฬา', animals: 'เรื่องเล่าสัตว์', folklore: 'นิทานพื้นบ้าน',
+};
+export const STYLES = {
+  dialogue: 'บทสนทนา', narrative: 'เรื่องเล่า', pattern: 'ประโยคซ้ำ', first: 'เล่าจากมุมฉัน',
+  facts: 'สารคดีสั้น', life: 'ชีวประวัติ', verse: 'บทกวี',
+};
+export type Book = {
+  id: string; title: string; pages: number; words: number; level: string;
+  category: keyof typeof GENRES; style: keyof typeof STYLES; sentence: number;
+  hook: string; question: string; answer: string;
+};
+export type Edition = {
+  id: string; pages: string[]; senses?: Record<number, Record<string, string>>; author: string; illustrator: string; other: string;
+  rights: string; file: string; asp: number;
+};
+
+export function bookMark(p: Progress, id: string): BookMark {
+  const shelf = p.books ??= {};
+  return shelf[id] ??= { page: 1, read: [], at: 0 };
+}
+
+export function openPage(p: Progress, id: string, page: number) {
+  const mark = bookMark(p, id);
+  mark.page = page;
+  mark.at = Date.now();
+}
+
+/** Only a page the reader completed counts. Jumping to the end never finishes a book. */
+export function readPage(p: Progress, b: Book, page: number) {
+  const mark = bookMark(p, b.id);
+  markDone(p, 'reading');
+  if (!mark.read.includes(page)) {
+    mark.read.push(page);
+    mark.read.sort((x, y) => x - y);
+    addXp(p, 2);
+  }
+  if (mark.read.length === b.pages && !mark.finished) {
+    mark.finished = todayISO();
+    markDone(p, 'book-' + b.id);
+    addXp(p, 15);
+  }
+}
+
+export function savedWords(p: Progress) {
+  return Object.values(p.bookWords ?? {}).filter((w): w is BookWord => 'word' in w)
+    .sort((a, b) => b.saved - a.saved);
+}
+export const wordKey = (word: string) => word.toLowerCase().replaceAll('’', "'");
+// A prefix also distinguishes vocabulary such as "constructor" from Object properties.
+export const cardKey = (word: string) => 'en-' + wordKey(word);
+
+export function saveWord(p: Progress, entry: Pick<BookWord, 'word' | 'meaning' | 'book' | 'page' | 'sentence'>) {
+  const cards = p.bookWords ??= {};
+  const key = cardKey(entry.word);
+  const prior = cards[key];
+  if (prior && 'word' in prior) return;
+  const at = Date.now();
+  cards[key] = { ...entry, word: wordKey(entry.word), at, saved: at, stage: 0, due: todayISO() };
+  markDone(p, 'book-word');
+}
+
+export function reviewWord(p: Progress, word: string, remembered: boolean) {
+  const card = p.bookWords?.[cardKey(word)];
+  const today = todayISO();
+  if (!card || !('word' in card) || card.due > today) return;
+  card.at = Date.now();
+  card.stage = remembered ? Math.min(card.stage + 1, SRS_DAYS.length + 1) : 0;
+  card.difficult = !remembered;
+  card.due = addDays(today, card.stage ? SRS_DAYS[card.stage - 1] ?? 30 : 1);
+  markDone(p, 'word-review');
+  addXp(p, remembered ? 5 : 1);
+}
+
+export function recordPractice(p: Progress, id: string, label: string, response: string, spoken: boolean) {
+  const today = todayISO();
+  const records = p.practice ??= {};
+  const key = id + '/' + today;
+  if (!records[key]) addXp(p, 10);
+  records[key] = { label, date: today, at: Date.now(), response: response.trim().slice(0, 400), spoken };
+  markDone(p, id);
+}
+
+export function lastBook(p: Progress) {
+  return Object.entries(p.books ?? {}).filter(([, m]) => m.at > 0 && !m.finished)
+    .sort(([, a], [, b]) => b.at - a.at)[0]?.[0];
+}
+
+export const firstUnread = (mark: BookMark, total: number) =>
+  Array.from({ length: total }, (_, i) => i + 1).find(n => !mark.read.includes(n));
+
+export function readingChoice(books: Book[], p: Progress) {
+  const last = lastBook(p);
+  const level = p.placement?.at(-1)?.level ?? 'A2';
+  const options = books.filter(b => b.level === level && !p.books?.[b.id]?.finished);
+  return books.find(b => b.id === last) ?? options[0] ?? books.find(b => !p.books?.[b.id]?.finished) ?? books[0];
+}
+
+export const bookUrl = (id: string, page?: number) => '/read/' + id + (page ? '/' + page : '');
+export const inkTokens = /[a-zA-Z]+(?:['’][a-zA-Z]+)*/g;
+
+export function sentenceAt(text: string, offset: number) {
+  const parts = text.matchAll(/[^.!?]+[.!?]*["”]?/g);
+  for (const match of parts) {
+    if (offset >= match.index! && offset < match.index! + match[0].length) return match[0].trim();
+  }
+  return text;
+}

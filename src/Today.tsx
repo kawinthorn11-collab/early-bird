@@ -2,14 +2,15 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useStore } from './store';
 import { PATH, todayOf, type Stop } from './path';
-import { episodeById, mockById } from './b2';
-import { studyDays, streaks } from './Portfolio';
+import { episodeById, mockById } from './studyOutline';
+import { studyStreak } from './streak';
 import { picsOf, marco } from './pics';
 import { asset } from './audio';
 import { addDays, thaiDate, todayISO } from './dates';
 import { go } from './ui';
 import { FREE_DAYS, useAccountEmail, useSignedIn } from './membership';
 import { WelcomePage } from './Account';
+import { DenaliHome } from './Denali';
 import { KINDS, clipDone, clipsForDay } from './clips';
 import { PetCard } from './Pet';
 import { Aurora, Beam, Marquee, Ring, Shine, WordRotate } from './fx';
@@ -31,11 +32,12 @@ const aboutOf = (st: Stop) => (st.kind === 'mock' ? mockById(st.id)?.intro_th : 
 export function TodayPage() {
   const { p, s, setSettings } = useStore();
   const t = todayOf(p);
-  const { current } = useMemo(() => streaks(studyDays(p)), [p.days]);
+  const { current } = useMemo(() => studyStreak(p), [p.days]);
   const signed = useSignedIn();
   const email = useAccountEmail();
   useEffect(() => { if (signed && !s.welcomed) setSettings({ welcomed: true }); }, [signed]);
-  if (!s.welcomed && signed === false && t.doneCount === 0) return <WelcomePage />;
+  if (!s.welcomed && signed === false && t.doneCount === 0 &&
+      !Object.values(p.books ?? {}).some(book => book.at) && !Object.keys(p.practice ?? {}).length) return <WelcomePage />;
   const needSignIn = t.now.day > FREE_DAYS && signed !== true;
   const best = p.b2?.eps[t.now.id]?.best;
   const pic = picOf(t.now);
@@ -52,6 +54,7 @@ export function TodayPage() {
       ]} /></span></p>
       {email && <button className="sb-cloud" onClick={() => go('/account')} title="ความคืบหน้าซิงก์กับบัญชีนี้ทุกเครื่อง">☁️ ซิงก์กับ {email}</button>}
 
+      <DenaliHome />
       {!p.placement?.length && <button className="sb-test" onClick={() => go('/placement')}><Beam /><span aria-hidden="true">🏅</span><span><b>ยังไม่ได้วัดระดับภาษา</b><small>ทำแบบทดสอบ 40 ข้อ รู้เลยว่าตอนนี้อยู่ระดับไหน</small></span><span aria-hidden="true">→</span></button>}
       <div className="sb-grid">
       <div className="sb-col">
@@ -234,16 +237,19 @@ export function PathPage() {
 }
 
 export const MORE: { to: string; icon: string; label: string; note: string }[] = [
+  { to: '/books', icon: '📖', label: 'ห้องสมุด', note: 'หนังสือภาพ 200 เล่ม ระดับ A1–B2' },
+  { to: '/words', icon: '🔖', label: 'สมุดคำศัพท์', note: 'ความหมายภาษาอังกฤษและรอบทวน' },
+  { to: '/shift', icon: '💬', label: 'เดนาลี', note: 'ฟัง พูด พิมพ์ตอบลูกค้าในร้าน' },
   { to: '/tutor', icon: '🎓', label: 'ถาม Mr.Pete', note: 'ติวเตอร์ AI ตอบเรื่องเรียนและปรึกษาเรื่องชีวิต' },
   { to: '/games', icon: '🎮', label: 'มินิเกม', note: 'จับคู่ เรียงประโยค ฟังแล้วพิมพ์ แข่งเวลา' },
   { to: '/toeic', icon: '📝', label: 'ข้อสอบจำลอง TOEIC', note: 'เต็มชุด 200 ข้อ จับเวลาเหมือนสอบจริง' },
   { to: '/friends', icon: '🤝', label: 'เพื่อน', note: 'แอดเพื่อนด้วยรหัส ดูอันดับสัปดาห์นี้' },
   { to: '/pet', icon: '🐾', label: 'สัตว์เลี้ยงของฉัน', note: 'ป้อนอาหารจากบทเรียน เลเวลและรางวัล' },
-  { to: '/account', icon: '👤', label: 'บัญชีและข้อมูลส่วนตัว', note: 'เข้าสู่ระบบ ส่งออกไฟล์สำรอง' },
+  { to: '/account', icon: '👤', label: 'บัญชีและข้อมูลส่วนตัว', note: 'เข้าสู่ระบบ เชื่อม Notion และสำรองข้อมูล' },
   { to: '/clips', icon: '🎬', label: 'คลิปฝึกจาก YouTube', note: 'shadowing คลิปสอน เพลงคริสต์มาส' },
   { to: '/portfolio', icon: '📄', label: 'แฟ้มผลงานยื่นทุน', note: 'วันที่เรียน คะแนน พิมพ์เป็น PDF' },
   { to: '/run', icon: '⏱️', label: 'ฝึกเร็ว 2 นาที', note: 'โจทย์ไว ๆ กับพูด 1 ประโยค' },
-  { to: '/speak', icon: '🎤', label: 'ฝึกพูด', note: 'ซ้อมสำหรับคลาส EN101 · ENL111' },
+  { to: '/speak', icon: '🎤', label: 'ฝึกพูดในคลาส', note: 'ซ้อมสำหรับคลาส EN101 · ENL111' },
   { to: '/plan', icon: '🗺️', label: 'แผน 4 ปี', note: 'วิชาที่ต้องลงแต่ละเทอม' },
   { to: '/calendar', icon: '📆', label: 'ปฏิทินการศึกษา', note: 'วันลงทะเบียน วันเปิดภาค' },
   { to: '/settings', icon: '⚙️', label: 'ตั้งค่า', note: 'ชื่อ เสียง ธีม' },
@@ -257,13 +263,20 @@ export function MorePage() {
   return (
     <div className="more">
       <h1 className="sb-page-h">เพิ่มเติม</h1>
-      <p className="sb-page-sub">ของที่ไม่ต้องทำทุกวัน แต่มีไว้ช่วย</p>
+      <p className="sb-page-sub">เลือกวิธีฝึกให้เหมาะกับเวลาที่มีวันนี้</p>
       <div className="look-switch" role="radiogroup" aria-label="หน้าตาแอป">
         <span>หน้าตาแอป</span>
         {LOOKS.map((l) => <button key={l.id} role="radio" aria-checked={look === l.id} className={look === l.id ? 'on' : ''} onClick={() => setSettings({ look: l.id })}>{l.label}</button>)}
       </div>
+      {Object.entries({
+        'อ่านและฝึกใช้': ['/books', '/words', '/shift', '/tutor'],
+        'ฝึกทักษะ': ['/run', '/clips', '/speak', '/games', '/toeic'],
+        'ชีวิตที่ BU': ['/plan', '/calendar', '/portfolio', '/friends', '/pet'],
+        'บัญชีและการตั้งค่า': ['/account', '/settings'],
+      }).map(([name, routes]) => <section className="more-section" key={name}>
+      <h2>{name}</h2>
       <ul className="notes">
-        {MORE.map((m, i) => (
+        {MORE.filter(m => routes.includes(m.to)).map((m, i) => (
           <li key={m.to} style={{ '--i': i } as CSSProperties}>
             <button className={`note note-${i % 4} fx-glow`} onClick={() => go(m.to)}>
               <span className="note-pin" aria-hidden="true" />
@@ -273,6 +286,7 @@ export function MorePage() {
           </li>
         ))}
       </ul>
+      </section>)}
     </div>
   );
 }

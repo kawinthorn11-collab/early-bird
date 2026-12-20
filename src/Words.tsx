@@ -1,0 +1,140 @@
+import { useEffect, useState } from 'react';
+import { useStore } from './store';
+import { todayISO, thaiDate } from './dates';
+import { bookUrl, cardKey, reviewWord, savedWords } from './reading';
+import { findBook } from './bookCatalog';
+import { Coach, Listen } from './Response';
+import { stopAll } from './audio';
+import { go } from './ui';
+import type { BookWord } from './types';
+
+function Source({ card }: { card: BookWord }) {
+  return <button className="eb-link word-source" onClick={() => go(bookUrl(card.book, card.page))}>
+    {findBook(card.book)?.title} · หน้า {card.page} ↗
+  </button>;
+}
+
+function WordNotes({ card }: { card: BookWord }) {
+  const { update } = useStore();
+  const [own, setOwn] = useState(card.own ?? '');
+  const [meaning, setMeaning] = useState(card.meaning);
+  const changed = (card.own ?? '') !== own || card.meaning !== meaning;
+  const english = (t: string) => /[a-z]/i.test(t) && !/[\u0E00-\u0E7F]/.test(t);
+  const valid = english(meaning) && (!own.trim() || english(own));
+  return <>
+    <label className="eb-field">Meaning in your own words
+      <input lang="en" maxLength={180} value={meaning} onChange={e => setMeaning(e.target.value)} />
+    </label>
+    <blockquote lang="en">{card.sentence}</blockquote>
+    <div className="eb-actions"><Listen line={card.sentence} title="ฟังประโยค" /><Source card={card} /></div>
+    <label className="eb-field">My sentence
+      <textarea lang="en" value={own} maxLength={280} onChange={e => setOwn(e.target.value)} rows={2}
+        placeholder={`Use “${card.word}” in your own sentence…`} />
+    </label>
+    {!valid && <small>เขียนเป็นภาษาอังกฤษง่าย ๆ ได้เลย</small>}
+    <div className="eb-actions"><button className="eb-tool" disabled={!valid || !changed} onClick={() => {
+      update(pp => {
+        const saved = pp.bookWords?.[cardKey(card.word)];
+        if (!saved || !('word' in saved)) return;
+        saved.own = own.trim(); saved.meaning = meaning.trim(); saved.at = Date.now();
+      });
+      setMeaning(meaning.trim()); setOwn(own.trim());
+    }}>{changed ? 'เก็บประโยคและความหมาย' : 'บันทึกแล้ว ✓'}</button>
+      <button className="eb-link" onClick={() => update(pp => {
+        const saved = pp.bookWords?.[cardKey(card.word)];
+        if (saved && 'word' in saved) { saved.difficult = !saved.difficult; saved.at = Date.now(); }
+      })}>{card.difficult ? 'เอาออกจากคำยาก' : 'จัดเป็นคำยาก'}</button>
+      <button className="eb-link" onClick={() => {
+        if (confirm(`ลบ “${card.word}” พร้อมประโยคที่เขียนไว้จากสมุด?`)) {
+          update(pp => { pp.bookWords![cardKey(card.word)] = { removed: true, at: Date.now() }; });
+        }
+      }}>ลบคำนี้</button></div>
+    {card.own && !changed && <Coach key={card.own} task={`Can I use "${card.word}" this way? My sentence: ${card.own}`} />}
+  </>;
+}
+
+function Recall({ card, count, onRated }: { card: BookWord; count: number; onRated: (known: boolean) => void }) {
+  const [show, reveal] = useState(false);
+  const [guess, setGuess] = useState('');
+  const { update } = useStore();
+  const rate = (known: boolean) => {
+    stopAll();
+    update(pp => reviewWord(pp, card.word, known));
+    onRated(known);
+  };
+  return <div className="eb-paper word-recall">
+    <span className="eb-kicker">เหลือ {count} คำ · ลองนึกเป็นภาษาอังกฤษก่อน</span>
+    <h2 lang="en">{card.word}</h2>
+    <Listen line={card.word} title="ฟังคำ" />
+    {!show ? <form onSubmit={e => { e.preventDefault(); reveal(true); }}>
+      <input lang="en" aria-label="ลองเขียนความหมาย" maxLength={160} placeholder="It means… (or say it out loud)" value={guess} onChange={e => setGuess(e.target.value)} />
+      <button className="eb-primary">ดูความหมาย →</button>
+    </form> : <>
+      {guess && <p lang="en" className="muted">My guess · {guess}</p>}
+      <p className="ink-meaning" lang="en">{card.meaning}</p>
+      <blockquote lang="en">{card.sentence}</blockquote>
+      {card.own && <p lang="en">My sentence · {card.own}</p>}
+      <div className="eb-actions"><Listen line={card.sentence} title="ฟังประโยค" /><Source card={card} /></div>
+      <div className="eb-actions"><button className="eb-tool" onClick={() => rate(false)}>ยังยาก · พรุ่งนี้</button>
+        <button className="eb-primary" onClick={() => rate(true)}>นึกออก ✓</button></div>
+    </>}
+  </div>;
+}
+
+export function Words() {
+  const { p } = useStore();
+  const all = savedWords(p);
+  const today = todayISO();
+  const due = all.filter(w => w.due <= today).sort((a, b) => a.due.localeCompare(b.due));
+  const [q, setQ] = useState('');
+  const [filter, setFilter] = useState('all');
+  const [review, setReview] = useState(false);
+  const [rated, setRated] = useState(0);
+  const [known, setKnown] = useState(0);
+  const [max, setMax] = useState(24);
+  const [open, setOpen] = useState('');
+  const search = q.trim().toLowerCase();
+  const shown = all.filter(w => (filter === 'all' || (filter === 'hard' ? w.difficult : w.due <= today))
+    && [w.word, w.meaning, w.sentence, w.own, findBook(w.book)?.title].join(' ').toLowerCase().includes(search));
+  const next = all.map(w => w.due).sort()[0];
+  useEffect(() => () => stopAll(), []);
+  return <div className="eb-words">
+    <button className="eb-link" onClick={() => go('/books')}>← ห้องสมุด</button>
+    <header className="lib-heading"><h1>สมุดคำศัพท์ <small>{all.length} คำ</small></h1>
+      <span className="eb-kicker">English → English</span></header>
+    {!all.length ? <section className="eb-paper eb-empty">
+      <h2>เริ่มจากคำเดียวในเรื่องที่ชอบ</h2>
+      <p>แตะคำระหว่างอ่าน ดูความหมายภาษาอังกฤษ แล้วกด “เก็บคำนี้”</p>
+      <button className="eb-primary" onClick={() => go('/books')}>เลือกหนังสือ →</button>
+    </section> : <>
+      {review && due.length ? <>
+        <Recall key={due[0].word} card={due[0]} count={due.length} onRated={ok => {
+          setRated(v => v + 1); if (ok) setKnown(v => v + 1);
+        }} />
+        <button className="eb-link" onClick={() => setReview(false)}>พักก่อน · กลับสมุด</button>
+      </> : <>
+        <div className="eb-paper word-summary">
+          <div><h2>{due.length ? `ถึงเวลาทวน ${due.length} คำ` : rated ? `ทวนครบ ${rated} คำแล้ว` : 'วันนี้ทวนครบแล้ว'}</h2>
+            {!due.length && !!rated && <p role="status">นึกออก {known} คำ{known < rated && <> · อีก {rated - known} คำค่อยลองใหม่พรุ่งนี้</>}</p>}
+            <small>{due.length ? 'คำที่นึกออกจะกลับมาใน 1, 3, 7, 16 และ 30 วัน' : 'พบกันรอบถัดไป ' + thaiDate(next, false)}</small></div>
+          {due.length ? <button className="eb-primary" onClick={() => { setOpen(''); setReview(true); }}>ทวนตอนนี้ →</button> :
+            <button className="eb-primary" onClick={() => go('/shift')}>ฝึกตอบลูกค้า →</button>}
+        </div>
+        <div className="word-filters"><input type="search" aria-label="ค้นหาคำศัพท์" placeholder="ค้นหาคำ ความหมาย หรือชื่อเรื่อง" value={q} onChange={e => { setQ(e.target.value); setMax(24); }} />
+          <select aria-label="แสดงคำศัพท์" value={filter} onChange={e => { setFilter(e.target.value); setMax(24); }}>
+            <option value="all">ทุกคำ</option><option value="hard">คำที่ยังยาก</option><option value="due">ถึงเวลาทวน</option></select></div>
+        {!shown.length && <p>ยังไม่มีคำในกลุ่มนี้</p>}
+        <div className="word-list">{shown.slice(0, max).map(card => <article className="eb-paper" key={card.word}>
+          <button className="word-title" aria-expanded={open === card.word} onClick={() => { stopAll(); setOpen(card.word === open ? '' : card.word); }}>
+            <strong lang="en">{card.word}</strong><span lang="en">{card.meaning}</span>
+            <small>{card.difficult && 'คำยาก · '}{card.due <= today ? 'ทวนวันนี้' : thaiDate(card.due, false)}</small>
+            <span aria-hidden="true">{open === card.word ? '−' : '＋'}</span>
+          </button>
+          {open === card.word && <div className="word-notes"><WordNotes card={card} /></div>}
+        </article>)}</div>
+        {shown.length > max && <button className="sb-all" onClick={() => setMax(max + 24)}>ดูเพิ่ม</button>}
+      </>}
+    </>}
+    <p className="lib-credit">คำจากบทเรียนและวิดีโออยู่ใน <button className="eb-link" onClick={() => go('/vocab')}>คลังคำเดิม ↗</button></p>
+  </div>;
+}

@@ -64,17 +64,37 @@ export type Settings = {
   /** Friends turned on, and this learner's friend code. */
   friendsOn?: boolean;
   friendCode?: string;
+  readingSize?: number;
+  focusNext?: string;
+  focusAuto?: boolean;
+  focusMinutes?: number;
+  focusGoal?: 'one' | 'timer';
+  focusReward?: string;
+  focusRoutine?: string;
 };
 export type Me = { university: string; major: string; year: string; goal: string };
 
 export type Attempt = { q: string; s: string; ok: boolean; t: number };
 export type SrsItem = { skill: string; qid: string; stage: number; due: number };
 
+export type BookMark = {
+  page: number; read: number[]; at: number; finished?: ISODate;
+  favorite?: boolean; favoriteAt?: number;
+};
+export type BookWord = {
+  word: string; meaning: string; sentence: string; book: string; page: number;
+  saved: number; at: number; due: ISODate; stage: number; difficult?: boolean;
+  own?: string;
+};
+export type PracticeEntry = {
+  label: string; date: ISODate; at: number; response: string; spoken: boolean;
+};
+
 export type Progress = {
   createdAt: number;
   xp: number;
   /** `min`: active study minutes that day (counted while the app is open and in use). */
-  days: Record<string, { xp: number; done: string[]; min?: number }>;
+  days: Record<string, { xp: number; done: string[]; min?: number; fresh?: boolean }>;
   attempts: Attempt[];
   lastSeen: Record<string, number>;
   srs: Record<string, SrsItem>;
@@ -82,6 +102,10 @@ export type Progress = {
   /** Course units finished, with the day they were finished (drives the pre-study schedule). */
   units: Record<string, { done: ISODate; best?: number }>;
   vocab: { word: string; th?: string; src?: string; t: number }[];
+  books?: Record<string, BookMark>;
+  /** A tombstone prevents offline devices from bringing back a removed card. */
+  bookWords?: Record<string, BookWord | { at: number; removed: true }>;
+  practice?: Record<string, PracticeEntry>;
   speak: { sessions: number[]; interviews: number };
   myAnswers: Record<string, { th: string; en: string }>;
   runs?: { t: number; xp: number; best: number; ok: number; n: number }[];

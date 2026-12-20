@@ -5,7 +5,7 @@ import { useSignedIn, accountReady } from './membership';
 import { answerRequest, deleteProfile, isCode, loadFriends, ranked, removeFriend, saveProfile, sendRequest, type Friend, type Profile, type Request } from './friendsApi';
 import { AVATARS, avatarSrc } from './avatars';
 import { grownPoints, petLevel } from './petCare';
-import { studyDays, streaks } from './Portfolio';
+import { studyDays, studyStreak } from './streak';
 import { addDays, todayISO } from './dates';
 import { go } from './ui';
 
@@ -17,7 +17,7 @@ function useMyProfile(): Omit<Profile, 'code'> {
     return {
       name: (s.name || 'นักเรียน').slice(0, 20), avatar: s.avatar ?? '', cefr: p.placement?.at(-1)?.level ?? '',
       petLevel: petLevel(grownPoints(p)).level, petName: (p.pet?.name || AVATARS.find(([id]) => id === s.avatar)?.[1] || '').slice(0, 20),
-      streak: streaks(days).current, week: days.filter((d) => d >= monday && d <= today).length, xp: Math.max(0, Math.round(p.xp)),
+      streak: studyStreak(p).current, week: days.filter((d) => d >= monday && d <= today).length, xp: Math.max(0, Math.round(p.xp)),
     };
   }, [p, s.name, s.avatar]);
 }

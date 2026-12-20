@@ -77,8 +77,9 @@ export async function idToken(): Promise<string | null> {
 export function watchUser(cb: (u: User | null) => void) {
   if (!accountReady) { cb(null); return () => {}; }
   let off = () => {};
-  fb().then(({ auth, a }) => { off = auth.onAuthStateChanged(a, cb); });
-  return () => off();
+  let active = true;
+  fb().then(({ auth, a }) => { if (active) off = auth.onAuthStateChanged(a, cb); });
+  return () => { active = false; off(); };
 }
 
 /** Counts today as an active day for this member, once per day; creates the record on the first visit. */

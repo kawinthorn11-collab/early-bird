@@ -3,6 +3,7 @@
 import { fb } from './membership';
 import { fingerprint, mergeProgress, mergeSettings, pickSynced, type SyncedSettings } from './syncMerge';
 import { emptyProgress } from './store';
+import { packSync, unpackSync } from './syncFormat';
 import type { Progress, Settings } from './types';
 
 type Stored = { p: Progress; s?: SyncedSettings; sAt: number };
@@ -13,26 +14,33 @@ const OWNER = 'eb-sync-uid', LAST = 'eb-synced-at';
 export const lastSynced = () => Number(localStorage.getItem(LAST) ?? 0);
 
 /** `adopt` is asked only when this device holds progress from a different account: true merges it into the signed-in one. */
-export async function syncNow(local: Local, adopt: () => boolean = () => false): Promise<Local | null> {
+export async function syncNow(local: Local, adopt: () => boolean = () => false): Promise<(Local & { switched: boolean }) | null> {
   const { store, db, a } = await fb();
   await (a as { authStateReady?: () => Promise<void> }).authStateReady?.();
   const uid = a.currentUser?.uid;
   if (!uid) return null;
   const owner = localStorage.getItem(OWNER);
-  const foreign = !!owner && owner !== uid && Object.keys(local.p.days).length > 0 && !adopt();
+  const hasHistory = !!(Object.keys(local.p.days).length || local.p.bookWords || local.p.books || local.p.practice || local.p.xp);
+  const foreign = !!owner && owner !== uid && (!hasHistory || !adopt());
   const ref = store.doc(db, 'sync', uid);
   const next = await store.runTransaction(db, async (tx) => {
     const snap = await tx.get(ref);
-    const remote = snap.exists() ? (JSON.parse((snap.data() as { data: string }).data) as Stored) : null;
+    const remote = snap.exists() ? await unpackSync<Stored>((snap.data() as { data: string }).data) : null;
     const mine = foreign ? { p: emptyProgress(), s: local.s, sAt: 0 } : local;
     const p = remote ? mergeProgress(mine.p, remote.p) : mine.p;
     const s = mergeSettings(mine.s, mine.sAt, remote?.s, remote?.sAt ?? 0);
     const sAt = Math.max(mine.sAt, remote?.sAt ?? 0);
     const stored: Stored = { p, s: pickSynced(s), sAt };
-    if (!remote || fingerprint(stored) !== fingerprint(remote)) tx.set(ref, { data: JSON.stringify(stored), updatedAt: store.serverTimestamp() });
+    if (!remote || fingerprint(stored) !== fingerprint(remote)) {
+      const data = await packSync(stored);
+      if (new Blob([data]).size >= 1_000_000) throw new Error('sync-size');
+      tx.set(ref, { data, updatedAt: store.serverTimestamp() });
+    }
     return { p, s, sAt };
   });
+  if (a.currentUser?.uid !== uid) return null;
   localStorage.setItem(OWNER, uid);
+  if (owner !== uid) dispatchEvent(new Event('eb-notion'));
   localStorage.setItem(LAST, String(Date.now()));
-  return next;
+  return { ...next, switched: foreign };
 }

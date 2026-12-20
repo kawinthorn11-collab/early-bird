@@ -1,0 +1,147 @@
+/* The scene is a real photograph behind a transparent original illustration. */
+.denali { display: grid; gap: 22px; margin: 2px 0 34px; text-align: left; }
+.den-feature {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr);
+  gap: clamp(22px, 3.2vw, 48px); align-items: center; padding: clamp(18px, 2.4vw, 32px);
+  background-image: linear-gradient(120deg, color-mix(in srgb, var(--sage) 60%, transparent), transparent 74%);
+}
+:root .den-feature.eb-paper, :root .lib-feature.eb-paper {
+  background: linear-gradient(120deg, color-mix(in srgb, var(--sage) 70%, transparent), transparent 58%), var(--eb-panel);
+}
+.den-photo { position: relative; margin: 0; min-width: 0; padding: 9px 9px 0; border-radius: 6px; transform: rotate(-1.2deg); background: #fffcf5; box-shadow: 0 1px 3px #28210920, 0 14px 26px -14px #14190966; }
+.den-photo::before {
+  content: ""; position: absolute; z-index: 3; left: 38%; top: -9px; width: 24%; height: 24px;
+  background: repeating-linear-gradient(90deg, #fff2af8a, #fce399b5 4px, #f5dea69e 7px);
+  border-inline: 1px dashed #e3b43c70; transform: rotate(-4deg); pointer-events: none;
+}
+.den-view { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.63; border-radius: 2px; background: #d8c5a9; }
+.den-view img { position: absolute; display: block; pointer-events: none; }
+.den-venue { inset: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; }
+.den-team { width: 68%; height: auto; left: 16%; bottom: 3%; filter: drop-shadow(0 3px 1px #281b187a) drop-shadow(0 8px 5px #24100863); }
+.den-photo figcaption { padding: 7px 6px 8px; color: #202a28; display: flex; align-items: center; justify-content: space-between; gap: 6px; font: 700 clamp(14px, 1.5vw, 20px)/1.4 "Mali", var(--font-body); }
+.den-credit { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 10px; min-width: 0; }
+.den-photo figcaption span:first-child { flex-shrink: 0; }
+.den-photo figcaption a { font: 600 clamp(12px, 1.1vw, 14px)/1.4 var(--font-body); color: #47594e; text-decoration: none; }
+.den-photo figcaption a:hover { text-decoration: underline; }
+.den-copy { min-width: 0; padding: 10px 0; }
+.den-kicker { display: flex; align-items: center; gap: 8px; letter-spacing: .04em; }
+.den-kicker i { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 14%, transparent); }
+.den-copy :is(h1,h2) { font: 700 clamp(36px, 4.2vw, 58px)/1.25 var(--font-display); letter-spacing: -.025em; margin: 8px 0 1px; color: var(--ink); text-align: left; }
+.den-place { color: var(--muted); text-decoration: none; font: 600 15px/1.4 var(--font-body); }
+.den-place:hover { text-decoration: underline; }
+.den-copy blockquote { font: 600 clamp(21px, 2.3vw, 31px)/1.27 var(--font-body); margin: 24px 0 6px; color: var(--ink); text-wrap: balance; }
+.den-copy p { color: var(--muted); font-size: 16px; margin: 4px 0 18px; }
+.den-copy .eb-actions { gap: 12px; }
+.den-foot { display:flex; align-items:center; gap:12px; margin-top: 18px; color: var(--muted); flex-wrap:wrap; }
+:root .den-foot .eb-focus-sound { min-height: 36px; box-shadow: none; border-radius: 18px; }
+.den-foot small { font: 400 14px/1.35 var(--font-body); }
+.den-today { display: grid; align-items: stretch; grid-template-columns: 1fr 1.15fr; gap: 20px; }
+:root .den-continue, .den-steps { min-width: 0; display: flex; padding: 16px 20px; align-items: center; justify-content: flex-start; gap: 16px; text-align: left; }
+.den-continue img { width: 70px; height: 81px; object-fit: cover; flex-shrink: 0; border-radius: 3px 9px 9px 3px; box-shadow: -3px 0 var(--sage-ink), 0 5px 8px #22160420; }
+.den-continue > span { display: grid; gap: 3px; min-width: 0; }
+.den-continue > b { font-size: 22px; color: var(--accent); margin-left: auto; }
+.den-continue strong { font: 600 clamp(18px, 1.8vw, 22px)/1.35 var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.den-continue small { font: 600 14px/1.4 var(--font-head); color: var(--sage-ink); }
+.den-continue span span { font: 400 14px/1.35 var(--font-body); color: var(--muted); }
+.den-steps { flex-direction: column; justify-content: center; gap: 8px; }
+.den-steps > div { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 6px; }
+.den-steps strong { font: 600 19px/1.45 var(--font-head); }
+.den-steps b { color: var(--sage-ink); font: 600 17px var(--font-head); }
+:root .den-steps button { padding: 7px 5px; min-height: 42px; background: transparent; color: var(--ink); border: 0; box-shadow:none; font-size: 14px; gap: 7px; justify-content: center; }
+.den-steps button > span:first-child { flex-shrink: 0; display: inline-grid; place-items: center; border-radius: 50%; border: 2px solid var(--line-strong); width: 21px; height: 21px; }
+.den-steps button.checked span:first-child { background: var(--sage); color: var(--sage-ink); border-color: var(--sage-ink); }
+:root .den-steps button:hover { background: var(--sage); color: var(--sage-ink); }
+:root .den-continue:hover { border-color: var(--accent); }
+.welcome-start h2, .more-section h2 { font: 600 23px/1.4 var(--font-head); margin: 0; }
+:root .welcome .wel-steps { margin-top:14px; }
+:root .welcome .wel-step { border: 1px solid var(--eb-stroke); border-radius: var(--r-lg); padding: 20px; }
+:root .welcome .wel-step-h { font-size: 18px; flex-wrap: wrap; }
+:root .welcome .wel-step-p { color: var(--muted); }
+:root .sb .sb-hello { font-size: 21px; margin: 0 0 17px; }
+:root .more-section { margin: 32px 0; }
+:root .more-section .notes { margin-top: 14px; }
+:root .more-section .note { min-height: 158px; }
+:root .more-section .note small { font-size: 14px; }
+@media (min-width: 900px) {
+  .wel-steps { grid-template-columns: 1.12fr 1fr 1fr; }
+  :root .more-section .notes { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  :root .more-section:last-of-type .notes { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (min-width: 650px) and (max-width: 899px) {
+  :root .more-section .notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.shift-layout { display: grid; grid-template-columns: minmax(285px, .78fr) minmax(0, 1.35fr); gap: clamp(22px, 3vw, 36px); align-items: start; }
+.shift-side, .shift-extras { display: grid; gap: 24px; min-width: 0; }
+.shift-side .den-photo { margin: 4px 3px 0; }
+.shift-main { min-width:0; }
+.shift-clock { display: flex; align-items: center; gap: 10px; color: var(--accent); }
+.shift-clock b { font:600 23px/1.4 var(--font-head); font-variant-numeric: tabular-nums; }
+.shift-turn { padding: clamp(17px, 2.4vw, 32px); }
+.shift-turn > .eb-between { min-height: 39px; }
+:root .shift-turn .shift-select { margin: 8px 0 18px; font-family: var(--font-head); font-size: 16px; }
+.shift-input { background: var(--sage); color: var(--sage-ink); padding: 12px 20px 20px; border-radius: var(--r-lg) var(--r-lg) var(--r-lg) 4px; }
+.shift-input .eb-between { font: 600 14px/1.4 var(--font-head); }
+:root .shift-input .eb-link, :root .shift-input small { color: var(--sage-ink); }
+.shift-input blockquote { margin: 4px 0 18px; font:600 clamp(24px, 2.7vw, 34px)/1.33 var(--font-body); text-wrap:balance; }
+.shift-input .eb-tool { font-size:14px; }
+.shift-321 { margin: 12px 0 -12px; }
+.shift-321 strong { font: 700 24px/1 var(--font-head); color: var(--accent); }
+.shift-next { padding-top:16px; border-top: 1px solid var(--line); margin-top:12px; }
+.shift-plan, .eb-routine, .eb-methods { padding: 20px; min-width: 0; }
+.shift-plan h2 { margin: 0; font: 600 19px/1.35 var(--font-head); }
+.shift-plan p { margin: 14px 0 6px; overflow-wrap: anywhere; }
+.shift-plan .lib-rail { margin-bottom: 10px; }
+.shift-extras { margin-top: 22px; gap: 15px; }
+.shift-extras details { padding: 10px 20px; }
+.shift-extras details[open] { padding-bottom: 18px; }
+.eb-methods ol { margin: 12px 0; padding-inline-start: 26px; }
+.eb-methods li { padding: 7px 0; }
+.eb-methods a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+.eb-methods a:hover, .eb-methods a span { color: var(--accent); }
+.shift-log { padding: 12px 0; border-top: 1px solid var(--line); display: grid; justify-items:start; gap: 5px; }
+.shift-log p { margin: 0; }
+.shift-reward, .shift-rest { padding: 18px; display:grid; gap:5px; border-radius:var(--r); color:var(--sage-ink); background:var(--sage); }
+.shift-rest { text-align:center; justify-items:center; min-height:320px; align-content:center; }
+.shift-rest strong { font:700 50px/1.35 var(--font-head); font-variant-numeric:tabular-nums; }
+@media (max-width: 930px) {
+  .den-feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+  .den-copy blockquote { margin-top: 14px; }
+  .den-copy .eb-actions { gap: 10px; }
+  :root .den-copy :is(.eb-primary,.eb-tool) { font-size: 14px; padding-inline: 12px; }
+  .den-steps { padding: 15px; }
+  .den-steps > div:last-child button { flex-direction: column; }
+}
+@media (max-width: 760px) {
+  .denali { gap: 16px; margin-bottom: 26px; }
+  .den-feature { grid-template-columns: minmax(0, 1fr); padding: 19px 16px 13px; gap: 16px; }
+  .den-photo { max-width: 500px; padding: 6px 6px 0; width: 100%; margin-inline: auto; }
+  .den-photo figcaption { padding-block: 5px; }
+  .den-copy { padding: 3px; }
+  .den-copy :is(h1,h2) { margin-top: 3px; font-size: clamp(30px, 7.4vw, 40px); }
+  .den-copy .eb-kicker { font-size: 13px; }
+  .den-copy blockquote { margin: 14px 0 4px; font-size: 23px; }
+  .den-copy p { margin-bottom: 12px; font-size: 15px; }
+  .den-foot { margin-top: 15px; gap: 8px; }
+  .den-foot small { font-size: 13px; }
+  :root .den-copy .eb-actions :is(.eb-primary,.eb-tool) { flex: 1 0 auto; padding-inline: 10px; font-size: 14px; }
+  .den-today { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .den-steps > div:last-child button { flex-direction: row; font-size: 13px; gap: 4px; padding-inline: 2px; }
+  .den-steps button > span:first-child { width: 17px; height: 17px; }
+  .shift-layout { display: flex; flex-direction: column; gap: 14px; }
+  .shift-side, .shift-main { width: 100%; }
+  .shift-side .den-photo { display:none; }
+  .shift-plan { display:flex; align-items: center; gap: 8px; flex-wrap: wrap; padding:12px 15px; }
+  .shift-plan h2, .shift-plan p, .shift-plan small { display:none; }
+  .shift-plan .lib-rail { margin: 0; }
+  :root .shift-plan select { flex: 1; width: auto; min-width: 86px; margin: 0; }
+  .shift-input { padding: 8px 14px 16px; }
+  .shift-input blockquote { font-size: 23px; }
+  .shift-reward { padding: 14px; }
+  .shift-bar, .ink-bar { margin: 0 -4px; }
+}
+@media (max-width: 375px) {
+  .den-steps > div:last-child button { flex-direction: column; }
+  .den-copy .eb-actions { gap: 10px; }
+  :root .den-continue { padding: 12px; gap: 9px; }
+  .shift-input .eb-actions .eb-tool { font-size: 13px; }
+}

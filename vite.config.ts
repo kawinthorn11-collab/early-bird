@@ -14,7 +14,7 @@ function contentSecurityPolicy(mode: string) {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://i.ytimg.com https://*.googleusercontent.com https://www.gstatic.com",
     "font-src 'self' data:",
-    "media-src 'self' blob: data:",
+    `media-src 'self' blob: data: ${notion}`.trim(),
     `connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com ${notion}`.trim(),
     `frame-src https://www.youtube-nocookie.com https://www.youtube.com https://accounts.google.com https://www.google.com https://www.recaptcha.net ${auth}`.trim(),
     "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'",
@@ -24,6 +24,23 @@ function contentSecurityPolicy(mode: string) {
 export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
+    // Keep the planner and games independent of the full course payload.
+    // Both views are derived from the same JSON as the lessons on every build.
+    {
+      name: 'lesson-outlines',
+      enforce: 'pre',
+      transform(source, id) {
+        if (!id.endsWith('.json?outline') && !id.endsWith('.json?examples')) return;
+        const data = JSON.parse(source);
+        if (id.endsWith('?examples')) {
+          const scenes = data.scenes.filter((s: { k: string }) => s.k === 'examples')
+            .map(({ items, v }: { items: string[][]; v?: string }) => ({ items, v }));
+          return JSON.stringify({ id: data.id, week: data.week, scenes });
+        }
+        const { scenes, notes, quiz, sections, ...outline } = data;
+        return JSON.stringify(outline);
+      },
+    },
     {
       name: 'content-security-policy',
       apply: 'build',

@@ -3,6 +3,7 @@ import { idbGet, idbSet } from './db';
 import type { MCQ, Progress, Settings } from './types';
 import { defaultProfile } from './curriculum';
 import { todayISO } from './dates';
+import { FRESH_START } from './streak';
 import { useSignedIn } from './membership';
 import { SYNCED_SETTINGS, fingerprint } from './syncMerge';
 
@@ -12,8 +13,8 @@ export const SRS_DAYS = [1, 3, 7, 16];
 export const dateKey = todayISO;
 
 export const defaultSettings = (): Settings => ({
-  profile: defaultProfile(), name: '', theme: 'auto', music: false, musicTrack: 'xmas', musicVol: 0.4, sfx: true, season: 'auto',
-  stt: 'auto', aiModel: 'cx/gpt-6.1-terra',
+  profile: defaultProfile(), name: '', theme: 'auto', music: false, musicTrack: 'focus', musicVol: 0.4, sfx: true, season: 'auto',
+  stt: 'auto', aiModel: 'nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b',
 });
 
 export const emptyProgress = (): Progress => ({
@@ -33,28 +34,32 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [p, setP] = useState<Progress>(emptyProgress);
   const [s, setS] = useState<Settings>(defaultSettings);
   const [ready, setReady] = useState(false);
-  const saveTimer = useRef<number>();
+
 
   useEffect(() => {
     Promise.all([idbGet<Progress>('progress'), idbGet<Settings>('settings')]).then(([pp, ss]) => {
       if (pp) setP({ ...emptyProgress(), ...pp });
-      if (ss) setS({ ...defaultSettings(), ...ss, profile: { ...defaultProfile(), ...ss.profile } });
+      // Require a gesture before starting audio on every visit.
+      if (ss) setS({ ...defaultSettings(), ...ss, music: false, profile: { ...defaultProfile(), ...ss.profile } });
       setReady(true);
     });
   }, []);
+
+  // Persist the actual React state. A delayed local write must not overwrite a newer sync.
+  useEffect(() => { if (ready) void idbSet('progress', p); }, [ready, p]);
 
   const update = (fn: (p: Progress) => void) =>
     setP((old) => {
       const next: Progress = structuredClone(old);
       fn(next);
-      clearTimeout(saveTimer.current);
-      saveTimer.current = window.setTimeout(() => idbSet('progress', next), 300);
       return next;
     });
 
   const setSettings = (patch: Partial<Settings>) => {
     if (SYNCED_SETTINGS.some((k) => k in patch)) localStorage.setItem(S_AT, String(Date.now()));
-    setS((old) => { const next = { ...old, ...patch }; idbSet('settings', next); return next; });
+    setS((old) => { const next = { ...old, ...patch };
+      if ('music' in patch) next.focusAuto = !!patch.music && next.musicTrack === 'focus';
+      idbSet('settings', next); return next; });
   };
 
   useAccountSync(ready, p, s, setP, setS);
@@ -75,23 +80,32 @@ function useAccountSync(ready: boolean, p: Progress, s: Settings, setP: (p: Prog
   const run = () => {
     if (!ready || signed !== true || running.current) return;
     const { p: lp, s: ls } = latest.current;
+    const editTime = localStorage.getItem(S_AT);
     let merged: { p: Progress; s: Settings } | null = null;
     running.current = import('./sync')
-      .then(({ syncNow }) => syncNow({ p: lp, s: ls, sAt: Number(localStorage.getItem(S_AT) ?? 0) },
+      .then(({ syncNow }) => syncNow({ p: lp, s: ls, sAt: Number(editTime ?? 0) },
         () => confirm('เครื่องนี้มีความคืบหน้าของอีกบัญชีที่เคยล็อกอินไว้\n\nถ้าเป็นบัญชีของคนอื่น (เช่น เพื่อนหรือแฟนยืมเครื่อง) กด “ยกเลิก” ข้อมูลของเขาปลอดภัยอยู่ในบัญชีเขาแล้ว\n\nถ้าเป็นคุณเองที่เคยใช้อีกบัญชี และอยากย้ายมารวมที่บัญชีนี้ กด “ตกลง”')))
       .then((r) => {
         if (!r) return;
         merged = r;
-        localStorage.setItem(S_AT, String(r.sAt));
-        if (fingerprint(r.p) !== fingerprint(latest.current.p)) { setP(r.p); idbSet('progress', r.p); }
-        if (fingerprint(r.s) !== fingerprint(latest.current.s)) { setS(r.s); idbSet('settings', r.s); }
+        // A reply, page turn or edit made during a network request gets another pass.
+        if ((r.switched || latest.current.p === lp) && fingerprint(r.p) !== fingerprint(latest.current.p)) setP(r.p);
+        if (r.switched || (latest.current.s === ls && localStorage.getItem(S_AT) === editTime)) {
+          localStorage.setItem(S_AT, String(r.sAt));
+          if (fingerprint(r.s) !== fingerprint(latest.current.s)) { setS(r.s); idbSet('settings', r.s); }
+        }
+        localStorage.removeItem('eb-sync-problem');
       })
-      .catch(() => {})
+      .catch(e => {
+        localStorage.setItem('eb-sync-problem', e?.message === 'sync-size' ? 'size' : 'retry');
+      })
       .finally(() => {
         running.current = null;
-        // something changed on this device while syncing: sync again so that change is not left behind
         const now = latest.current;
-        if (merged && (now.p !== lp && fingerprint(now.p) !== fingerprint((merged as { p: Progress }).p))) timer.current = window.setTimeout(run, 1000);
+        if (merged && (now.p !== lp || now.s !== ls)) {
+          clearTimeout(timer.current);
+          timer.current = window.setTimeout(run, 1000);
+        }
       });
   };
 
@@ -105,7 +119,8 @@ function useAccountSync(ready: boolean, p: Progress, s: Settings, setP: (p: Prog
   useEffect(() => {
     const onVis = () => run();
     document.addEventListener('visibilitychange', onVis);
-    return () => document.removeEventListener('visibilitychange', onVis);
+    addEventListener('online', onVis);
+    return () => { document.removeEventListener('visibilitychange', onVis); removeEventListener('online', onVis); };
   }, [ready, signed]);
 }
 
@@ -117,9 +132,15 @@ export function addXp(p: Progress, n: number) {
   d.xp += n;
 }
 
+export function activeDay(p: Progress, date = dateKey()) {
+  const day = (p.days[date] ??= { xp: 0, done: [] });
+  if (date === FRESH_START) day.fresh = true;
+  return day;
+}
+
 export function markDone(p: Progress, blockId: string) {
-  const d = (p.days[dateKey()] ??= { xp: 0, done: [] });
-  if (!d.done.includes(blockId)) d.done.push(blockId);
+  const d = activeDay(p);
+  if (!d.done.includes(blockId)) { d.done.push(blockId); d.done.sort(); }
 }
 
 /** Record one answer: stats, 7-day no-repeat, spaced repetition (1, 3, 7, 16 days). */

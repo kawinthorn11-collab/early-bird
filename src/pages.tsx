@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
 // Home teaser for the A2→B2 course, kept out of the first download
 const B2Teaser = lazy(() => import('./B2Page').then((m) => ({ default: m.B2Teaser })));
 import { useStore, dateKey, defaultSettings } from './store';
-import { christmasOn, seasonYear } from './season';
 import { usePlan, readiness } from './usePlan';
 import { COHORTS, TRACKS, ESTIMATE_NOTE, SLOTS, SLOT_RULE_TH, calendar, courseByCode, defaultTermDates, itemCode, slotOptions, termOfCourse, totalCredits, type Cohort, type PlanItem, type Term, type Track } from './curriculum';
 import { unitById } from './courses';
@@ -14,7 +13,7 @@ import { DailyQuestion } from './Speak';
 import { exportAll, importAll, idbSet } from './db';
 import { Back, Card, Check, go } from './ui';
 import { setSfx, sfx, HAS_SERVER } from './audio';
-import { TRACKS as SOUNDS, playMusic, setMusicVolume, type TrackId } from './music';
+import { TRACKS as SOUNDS, type TrackId } from './music';
 import { reducedMotion } from './motion';
 
 const PIP_LINES = ['วันนี้ไม่ต้องเก่ง แค่เริ่ม', 'เตรียมโจทย์ไว้ 6 ข้อแล้ว', 'มีข้อพูดด้วย 1 ประโยค'];
@@ -480,7 +479,7 @@ export function SettingsPage() {
         )}
         <Card>
           <h3>สำรองข้อมูล</h3>
-          <p className="small muted">ความคืบหน้าเก็บในเครื่องนี้เท่านั้น Export ไว้ก่อนเปลี่ยนเครื่องหรือล้างเบราว์เซอร์</p>
+          <p className="small muted">ความคืบหน้าเก็บในเครื่องนี้และซิงก์เมื่อเข้าสู่ระบบ ควร Export สำรองก่อนเปลี่ยนเครื่องหรือล้างเบราว์เซอร์</p>
           <div className="row">
             <button onClick={async () => { const blob = new Blob([await exportAll()], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `early-bird-backup-${dateKey()}.json`; a.click(); }}>Export</button>
             <label className="button">Import <input type="file" accept=".json" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { await importAll(await f.text()); setMsg('นำเข้าแล้ว กำลังโหลดใหม่…'); setTimeout(() => location.reload(), 800); } catch (err) { setMsg((err as Error).message); } }} /></label>
@@ -492,25 +491,3 @@ export function SettingsPage() {
     </div>
   );
 }
-
-export function useTheme() {
-  const { s } = useStore();
-  const { setSettings, ready } = useStore();
-  const xmas = christmasOn(s.season);
-  useEffect(() => { document.documentElement.dataset.theme = s.theme; setSfx(s.sfx); }, [s.theme, s.sfx]);
-  useEffect(() => { document.documentElement.dataset.look = s.look ?? '3d'; }, [s.look]);
-  useEffect(() => {
-    if (xmas) document.documentElement.dataset.season = 'christmas'; else delete document.documentElement.dataset.season;
-    // only after saved settings load, or this write would replace them with defaults
-    if (ready && xmas && s.xmasYear !== seasonYear()) setSettings({ musicTrack: 'xmas', xmasYear: seasonYear() });
-    // a track saved before the list was trimmed to music boxes plays as the waltz
-    if (ready && !SOUNDS[s.musicTrack]) setSettings({ musicTrack: 'xmas' });
-  }, [ready, xmas, s.xmasYear, s.musicTrack]);
-  // never starts by itself: a saved "on" from last visit is cleared, so music plays only after a tap this visit
-  useEffect(() => { if (ready && s.music) setSettings({ music: false }); }, [ready]);
-  useEffect(() => { playMusic(s.music ? (SOUNDS[s.musicTrack] ? s.musicTrack : 'xmas') : null, s.musicVol); }, [s.music, s.musicTrack]);
-  // a volume change alone must not restart the piece from bar 1
-  useEffect(() => { setMusicVolume(s.musicVol); }, [s.musicVol]);
-  return xmas;
-}
-

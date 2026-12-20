@@ -3,21 +3,11 @@
 import { useMemo } from 'react';
 import { episodes, mocks, TRACKS } from './b2';
 import { useStore, dateKey } from './store';
-import { addDays, daysBetween, thaiDate, todayISO, type ISODate } from './dates';
+import { addDays, daysBetween, thaiDate, todayISO } from './dates';
 import type { Progress } from './types';
 import { Back, Card } from './ui';
 
-/** Days with real study: something finished or at least one active minute. */
-export const studyDays = (p: Progress) => Object.entries(p.days).filter(([, d]) => d.done.length > 0 || (d.min ?? 0) > 0).map(([k]) => k).sort();
-
-export function streaks(days: ISODate[], today: ISODate = todayISO()) {
-  const set = new Set(days);
-  let best = 0, run = 0, prev: ISODate | null = null;
-  for (const d of days) { run = prev && daysBetween(prev, d) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = d; }
-  let cur = 0, d = set.has(today) ? today : addDays(today, -1);
-  while (set.has(d)) { cur++; d = addDays(d, -1); }
-  return { current: cur, best };
-}
+import { studyDays, studyStreak } from './streak';
 
 /** BU scholarship, English Language Stream: what to submit, and which part Early Bird can show. */
 const CRITERIA: { no: string; th: string; app?: string }[] = [
@@ -56,7 +46,7 @@ const LEVEL_BY_SHARE: [number, string][] = [[0.85, 'B2 (ตามแผน)'], [
 export function PortfolioPage() {
   const { p, s } = useStore();
   const days = useMemo(() => studyDays(p), [p.days]);
-  const { current, best } = streaks(days);
+  const { current, best } = studyStreak(p);
   const minutes = Object.values(p.days).reduce((a, d) => a + (d.min ?? 0), 0);
   const done = p.b2?.eps ?? {};
   const eps = episodes.filter((e) => done[e.id]).sort((a, b) => done[a.id].done.localeCompare(done[b.id].done));

@@ -1,0 +1,191 @@
+import { useEffect, useRef, useState } from 'react';
+import { HAS_SERVER, playBlob, speak, stopAll, TUTOR_API } from './audio';
+import { type ChatLine, coachContext, getMemory, useCoachId } from './coachMemory';
+import { idToken } from './membership';
+import { useStore } from './store';
+import { useRecorder } from './speech';
+import { recordPractice } from './reading';
+import { go } from './ui';
+import { todayISO } from './dates';
+
+export function Listen({ line, src, slow = false, title, onListen }: {
+  line: string; src?: string; slow?: boolean; title?: string; onListen?: () => void;
+}) {
+  const [playing, set] = useState(false);
+  const run = useRef(0);
+  useEffect(() => {
+    const reset = () => { run.current++; set(false); };
+    addEventListener('eb-listen', reset);
+    return () => { removeEventListener('eb-listen', reset); run.current++; };
+  }, [line]);
+  return <button type="button" className="eb-tool eb-play" aria-pressed={playing} onClick={async () => {
+    dispatchEvent(new Event('eb-listen'));
+    stopAll();
+    if (playing) return;
+    onListen?.();
+    const id = ++run.current;
+    set(true);
+    try { await speak(line, 'will', { slow, src }); }
+    finally { if (run.current === id) set(false); }
+  }}><span aria-hidden="true">{playing ? '■' : '▶'}</span>{playing ? 'หยุด' : title ?? (slow ? 'ฟังช้า ๆ' : 'ฟัง')}</button>;
+}
+
+type Partner = 'guest' | 'coworker';
+
+export function Coach({ task, mode = 'feedback', partner }: { task: string; mode?: 'meaning' | 'feedback'; partner?: Partner }) {
+  const uid = useCoachId();
+  const { p } = useStore();
+  const [answer, set] = useState('');
+  const [chat, setChat] = useState<ChatLine[]>([]);
+  const [reply, setReply] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const controller = useRef<AbortController>();
+  useEffect(() => () => controller.current?.abort(), []);
+  if (!TUTOR_API || !uid) return null;
+  if (!HAS_SERVER && uid === 'guest') return <div className="eb-coach"><button className="eb-link" onClick={() => go('/account')}>เข้าสู่ระบบเพื่อถาม Mr.Pete</button></div>;
+  const ask = async (message = '') => {
+    if (busy) return;
+    const follow = message.trim();
+    const turns: ChatLine[] = follow ? [...chat, { role: 'user', content: follow }] : [{ role: 'user', content: task.slice(0, 1900) }];
+    if (follow && (!/[a-z]/i.test(follow) || /[\u0E00-\u0E7F]/.test(follow))) {
+      setError('ลองตอบเป็นภาษาอังกฤษสั้น ๆ'); return;
+    }
+    const aborter = new AbortController();
+    controller.current = aborter;
+    const timeout = setTimeout(() => aborter.abort(), 45000);
+    setError(''); setBusy(true); set('');
+    try {
+      const token = HAS_SERVER ? null : await idToken();
+      const res = await fetch(TUTOR_API, {
+        method: 'POST', signal: aborter.signal,
+        headers: { 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}) },
+        body: JSON.stringify({ mode: follow ? 'continue' : mode, partner, context: coachContext(p, getMemory(uid)),
+          messages: turns.length > 9 ? [turns[0], ...turns.slice(-8)] : turns }),
+      });
+      if (!res.ok) {
+        setError(res.status === 429 ? 'ครบจำนวนคำถามวันนี้แล้ว ลองใหม่พรุ่งนี้' :
+          res.status === 401 ? 'กรุณาเข้าสู่ระบบอีกครั้ง' : 'ตอนนี้ Mr.Pete ไม่ออนไลน์ ลองอีกครั้งได้ภายหลัง');
+        return;
+      }
+      if (!res.body) throw new Error();
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let result = '';
+      for (;;) {
+        const part = await reader.read();
+        result += decoder.decode(part.value, { stream: !part.done });
+        if (part.done) break;
+        set(result);
+      }
+      if (!result.trim()) throw new Error();
+      setChat([...turns, { role: 'assistant', content: result }]);
+      set(''); setReply('');
+    } catch {
+      setError('เชื่อมต่อไม่ได้ ลองอีกครั้งได้เมื่อพร้อม');
+    } finally {
+      clearTimeout(timeout); setBusy(false);
+    }
+  };
+  return <div className="eb-coach">
+    {!chat.length && !answer && <button className="eb-link" disabled={busy} onClick={() => ask()}>
+      {busy ? 'Mr.Pete กำลังคิด…' : mode === 'meaning' ? 'ถาม AI ว่าคำนี้ใช้ในประโยคนี้ยังไง' : 'ให้ Mr.Pete ช่วยปรับประโยค'}
+    </button>}
+    {chat.slice(1).map((m, i) => <div key={i} className={'eb-coach-text ' + m.role}>
+      <b>{m.role === 'user' ? 'คำตอบของฉัน' : !partner || !i ? 'Mr.Pete · AI' : partner === 'guest' ? 'ลูกค้า · AI' : 'เพื่อนร่วมงาน · AI'}</b>
+      <p lang="en">{m.content}</p>{m.role === 'assistant' && <Listen line={m.content} title="ฟังคำแนะนำ" />}
+    </div>)}
+    {answer && <div className="eb-coach-text" role="status"><b>Mr.Pete · AI</b><p lang="en">{answer}</p></div>}
+    {mode === 'feedback' && chat.length > 0 && <form className="eb-follow" onSubmit={e => { e.preventDefault(); void ask(reply); }}>
+      <label className="eb-field">{partner === 'guest' ? 'ตอบลูกค้าต่อเป็นภาษาอังกฤษ' : partner === 'coworker' ? 'ตอบเพื่อนร่วมงานต่อเป็นภาษาอังกฤษ' : 'คุยต่อในสถานการณ์เดิม'}
+        <textarea value={reply} maxLength={400} rows={2} lang="en" placeholder="Your next reply…" disabled={busy} onChange={e => setReply(e.target.value)} />
+      </label>
+      <div className="eb-between"><small>แชตรอบนี้อยู่ในหน้านี้เท่านั้น</small>
+        <button className="eb-tool" disabled={busy || !reply.trim()}>{busy ? 'กำลังตอบ…' : 'ตอบ Mr.Pete →'}</button></div>
+    </form>}
+    {error && <p role="alert">{error}</p>}
+    {!chat.length && !answer && <small>ส่งข้อความกับบริบทการเรียนให้ AI เมื่อกดเท่านั้น</small>}
+  </div>;
+}
+
+type Exercise = {
+  id: string; label: string; task: string; example: string; sound?: string; hint?: string; partner?: Partner;
+  onDone?: () => void; onRecording?: (active: boolean) => void;
+};
+
+export function ResponseBox({ id, label, task, example, sound, hint, partner, onDone, onRecording }: Exercise) {
+  const { p, update } = useStore();
+  const rec = useRecorder(false);
+  const [waiting, setWaiting] = useState(false);
+  const [writing, setWriting] = useState('');
+  const [clip, setClip] = useState<{ blob: Blob; seconds: number }>();
+  const [note, setNote] = useState('');
+  const [finished, setFinished] = useState(false);
+  const [help, setHelp] = useState(false);
+  const today = todayISO();
+  const earlier = Object.entries(p.practice ?? {}).filter(([key, r]) => key.startsWith(id + '/') && r.response && r.date < today)
+    .sort(([, a], [, b]) => b.at - a.at)[0]?.[1];
+  const previous = p.practice?.[id + '/' + today];
+  const text = writing.trim();
+  const valid = /[a-z]/i.test(text) && !/[\u0E00-\u0E7F]/.test(text);
+  const ready = !rec.rec && !waiting && (valid || (!!clip && !text));
+  const stopRecord = async () => {
+    setWaiting(true);
+    try {
+      const result = await rec.stop();
+      if (result.seconds < 0.5 || !result.blob.size || !result.timeline.some(n => n > -55)) {
+        setNote('ยังไม่ได้ยินเสียง ลองพูดใกล้ไมค์ขึ้นหรือพิมพ์แทนได้');
+      } else {
+        setClip(result); setNote('');
+      }
+    } finally { setWaiting(false); onRecording?.(false); }
+  };
+  useEffect(() => {
+    if (!rec.rec) return;
+    onRecording?.(true);
+    const timer = setTimeout(stopRecord, 60000);
+    const hide = () => { if (document.hidden) void stopRecord(); };
+    document.addEventListener('visibilitychange', hide);
+    return () => { clearTimeout(timer); document.removeEventListener('visibilitychange', hide); };
+  }, [rec.rec]);
+  useEffect(() => () => { stopAll(); onRecording?.(false); }, []);
+  const finish = () => {
+    if (!ready || finished) return;
+    stopAll();
+    update(pp => recordPractice(pp, id, label, text, !!clip));
+    setFinished(true); onDone?.();
+  };
+  return <section className="eb-response">
+    {!finished && <>
+      <label className="eb-say">ตอบเป็นภาษาอังกฤษสั้น ๆ ก็ได้
+        <textarea lang="en" placeholder="Type a reply or record your voice…" rows={2} disabled={rec.rec} value={writing} maxLength={400}
+          onChange={e => setWriting(e.target.value)} /></label>
+      {text && !valid && <small>ลองใช้คำภาษาอังกฤษที่รู้ หรือกดอัดเสียงแล้วตอบได้เลย</small>}
+      <div className="eb-actions">
+        <button type="button" className="eb-tool" disabled={waiting} aria-pressed={rec.rec} onClick={async () => {
+          if (rec.rec) return stopRecord();
+          dispatchEvent(new Event('eb-listen')); stopAll(); setNote(''); setWaiting(true);
+          try { await rec.start(); } finally { setWaiting(false); }
+        }}>{rec.rec ? '■ หยุดอัด' : waiting ? 'รอสักครู่…' : clip ? '● อัดใหม่' : '● อัดเสียง'}</button>
+        {rec.rec && <meter aria-label="ความดัง" min="-70" max="0" value={Math.max(-70, rec.db)} />}
+        {clip && !rec.rec && <button className="eb-link" onClick={() => playBlob(clip.blob)}>ฟังตัวเอง · {clip.seconds.toFixed(1)} วิ</button>}
+        {hint && !rec.rec && <button className="eb-link" aria-expanded={help} onClick={() => setHelp(!help)}>ขอคำใบ้</button>}
+        <button className="eb-primary" disabled={!ready} onClick={finish}>ส่งคำตอบ →</button>
+      </div>
+      {help && <p lang="en" className="eb-note">{hint}</p>}
+      {(rec.err || note) && <p role="alert">{rec.err ? 'ใช้ไมค์ไม่ได้ ลองตรวจสิทธิ์ไมโครโฟนหรือพิมพ์แทน' : note}</p>}
+      <small>เสียงอยู่แค่หน้านี้ อัดได้ 60 วินาที · เก็บคำตอบที่พิมพ์ในประวัติการฝึก</small>
+      {previous && !rec.rec && <details><summary>ดูที่ตอบไปวันนี้</summary><p lang="en">{previous.response || 'บันทึกว่าฝึกด้วยเสียงแล้ว'}</p></details>}
+    </>}
+    {finished && <div className="eb-compare">
+      <span className="eb-kicker" role="status">✓ ฝึกจบอีกหนึ่งรอบ</span>
+      {earlier && <div><small>ครั้งก่อน · {earlier.date}</small><p lang="en">{earlier.response}</p></div>}
+      {text && <div><small>คำตอบของฉัน</small><p lang="en">{text}</p></div>}
+      {clip && <button className="eb-tool" onClick={() => playBlob(clip.blob)}>▶ ฟังเสียงฉัน</button>}
+      <div><small>ตัวอย่างหนึ่งที่ใช้ได้</small><p lang="en">{example}</p></div>
+      <div className="eb-actions"><Listen line={example} src={sound} title="ฟังแล้วพูดตาม" />
+        <button className="eb-link" onClick={() => { setFinished(false); setClip(undefined); setHelp(false); }}>ลองตอบอีกแบบ</button></div>
+      {valid && <Coach partner={partner} task={`English practice. Situation or question: ${task}\nLearner's reply: ${text}\nOne possible model answer (other answers can be correct): ${example}`} />}
+    </div>}
+  </section>;
+}

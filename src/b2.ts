@@ -4,16 +4,8 @@ import type { Voice } from './audio';
 import type { MCQ } from './types';
 import { addDays, daysBetween, todayISO, type ISODate } from './dates';
 
-export type Track = 'grammar' | 'talk' | 'toeic' | 'ielts' | 'vocab' | 'sound' | 'slang';
-export const TRACKS: Record<Track, { th: string; en: string }> = {
-  grammar: { th: 'แกรมมาร์', en: 'Grammar' },
-  talk: { th: 'พูดคุย', en: 'Conversation' },
-  toeic: { th: 'TOEIC', en: 'TOEIC' },
-  ielts: { th: 'IELTS', en: 'IELTS' },
-  vocab: { th: 'คำศัพท์', en: 'Vocabulary' },
-  sound: { th: 'ออกเสียงแบบอเมริกัน', en: 'American Pronunciation' },
-  slang: { th: 'ภาษาวัยรุ่นอเมริกัน', en: 'Casual American English' },
-};
+import type { Track } from './lessonTracks';
+export { TRACKS, type Track } from './lessonTracks';
 export type Level = 'A2' | 'B1' | 'B2' | 'C1';
 
 /** One question with its answer key. `a` is the index of the right option. */
@@ -58,7 +50,7 @@ export type MockSection = {
 export type Mock = { id: string; week: number; exam: 'checkpoint' | 'toeic' | 'ielts' | 'final'; title_th: string; minutes: number; intro_th: string; sections: MockSection[] };
 
 const pick = <T,>(mods: Record<string, unknown>) => Object.keys(mods).sort().map((k) => (mods[k] as { default: T }).default);
-// shortcut: every episode is bundled eagerly (~0.4 MB raw, ~0.1 MB gzip); split per route if the course grows much past 52 weeks
+// Only course screens need the complete scripts and quizzes. Other pages import studyOutline.
 // some weeks hold two episodes (a main lesson plus a pronunciation or casual-English one)
 export const episodes: Episode[] = pick<Episode>(import.meta.glob('../content/b2/episodes/*.json', { eager: true })).sort((a, b) => a.week - b.week || a.id.localeCompare(b.id));
 export const mocks: Mock[] = pick<Mock>(import.meta.glob('../content/b2/mocks/*.json', { eager: true })).sort((a, b) => a.week - b.week);

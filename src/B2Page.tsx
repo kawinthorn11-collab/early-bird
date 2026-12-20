@@ -3,7 +3,7 @@ import { episodes, mocks, mockById, PHASES, TRACKS, weekOf, weekStart, asMCQ, ty
 import { useStore, addXp, markDone } from './store';
 import { speak, stopAll, asset } from './audio';
 import { Pip } from './characters';
-import { studyDays, streaks } from './Portfolio';
+import { studyDays, studyStreak } from './streak';
 import { Quiz } from './Quiz';
 import { SheetLink } from './Episode';
 import { PATH } from './path';
@@ -132,7 +132,7 @@ export function B2Page() {
 function StreakCard() {
   const { p } = useStore();
   const days = studyDays(p);
-  const { current, best } = streaks(days);
+  const { current, best } = studyStreak(p);
   const min = Object.values(p.days).reduce((a, d) => a + (d.min ?? 0), 0);
   const today = p.days[todayISO()]?.min ?? 0;
   return (
@@ -219,7 +219,7 @@ export function MockPage({ id }: { id: string }) {
   const s = m.sections[sec];
   const finishAll = (ok: number, n: number) => {
     celebrate();
-    setLogged({ kind: 'ข้อสอบจำลอง', lesson: m.title_th, day: stop?.day ?? 0, minutes: Math.round((Date.now() - opened.current) / 60000), score: Math.round((100 * ok) / Math.max(1, n)), streak: streaks([...new Set([...studyDays(p), todayISO()])].sort()).current });
+    setLogged({ kind: 'ข้อสอบจำลอง', lesson: m.title_th, day: stop?.day ?? 0, minutes: Math.round((Date.now() - opened.current) / 60000), score: Math.round((100 * ok) / Math.max(1, n)), streak: studyStreak(p, todayISO(), true).current });
     update((pp) => {
       const b = (pp.b2 ??= { start: todayISO(), eps: {} });
       if (!b.eps[m.id]) addXp(pp, 150);

@@ -1,17 +1,21 @@
 // Mini-game material: the example phrases from the course's lessons (English, Thai, and the voice that recorded them),
 // lessons the learner has finished first. Plus the pure helpers the games use for shuffling and checking typed answers.
-import { episodes } from './b2';
 import { PATH } from './path';
 import type { Progress } from './types';
+import type { Episode, Scene } from './b2';
+
+type Examples = Pick<Episode, 'id' | 'week'> & { scenes: Pick<Extract<Scene, { k: 'examples' }>, 'items' | 'v'>[] };
+const episodes = Object.values(import.meta.glob<Examples>('../content/b2/episodes/*.json',
+  { eager: true, query: '?examples', import: 'default' })).sort((a, b) => a.week - b.week || a.id.localeCompare(b.id));
 
 export type Pair = { en: string; th: string; voice: string; ep: string };
 
 const clean = (s: string) => s.replace(/\*\*/g, '').trim();
 // Some lessons put a symbol or a grammar note where the meaning goes (an intonation arrow, "buy→bought", "luggage นับไม่ได้"); only plain Thai meanings make a fair question.
 const THAI = /[\u0E00-\u0E7F]/;
-export const ALL_PAIRS: Pair[] = [...new Map(episodes.flatMap((e) => e.scenes.flatMap((s) => (s.k === 'examples'
-  ? s.items.map(([en, th]) => ({ en: clean(en), th: clean(th), voice: s.v && s.v !== 'will' ? s.v : 'will', ep: e.id }))
-  : []))).filter((x) => THAI.test(x.th) && !/[a-z]/i.test(x.th) && /[a-z]/i.test(x.en)).map((x) => [x.en.toLowerCase(), x])).values()];
+export const ALL_PAIRS: Pair[] = [...new Map(episodes.flatMap((e) => e.scenes.flatMap((s) =>
+  s.items.map(([en, th]) => ({ en: clean(en), th: clean(th), voice: s.v && s.v !== 'will' ? s.v : 'will', ep: e.id }))
+)).filter((x) => THAI.test(x.th) && !/[a-z]/i.test(x.th) && /[a-z]/i.test(x.en)).map((x) => [x.en.toLowerCase(), x])).values()];
 
 /** Phrases from finished lessons; topped up from the start of the path so a new learner still has enough to play. */
 export function poolFor(p: Pick<Progress, 'b2'>, min = 40): Pair[] {

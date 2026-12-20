@@ -12,7 +12,7 @@ import { LoginGate, NotionAfterLesson } from './Account';
 import { FoodEarned } from './Pet';
 import { DISH } from './petCare';
 import type { LogEntry } from './notion';
-import { studyDays, streaks } from './Portfolio';
+import { studyStreak } from './streak';
 const TILT = [-4, 3, -2.5, 5, -3.5, 2];
 import { todayISO } from './dates';
 
@@ -345,7 +345,7 @@ export function EpisodePage({ id }: { id: string }) {
     setFirst(!p.b2?.eps[ep.id]);
     setScore([ok, n]); setPhase('done'); celebrate(ok / Math.max(1, n) >= 0.8);
     const today = todayISO();
-    setLogged({ lesson: ep.title_th, day: stop?.day ?? 0, level: ep.level, minutes: Math.round((Date.now() - opened.current) / 60000), score: Math.round((100 * ok) / Math.max(1, n)), streak: streaks([...new Set([...studyDays(p), today])].sort()).current });
+    setLogged({ lesson: ep.title_th, day: stop?.day ?? 0, level: ep.level, minutes: Math.round((Date.now() - opened.current) / 60000), score: Math.round((100 * ok) / Math.max(1, n)), streak: studyStreak(p, today, true).current });
     update((pp) => {
       const b = (pp.b2 ??= { start: todayISO(), eps: {} });
       const best = Math.round((100 * ok) / Math.max(1, n));

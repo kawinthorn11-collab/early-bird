@@ -21,10 +21,10 @@ export function audioKey(voice: string, text: string, slow = false) {
   return h.toString(36);
 }
 
-let manifest: Record<string, string> | null = null;
-const loadManifest = (): Promise<Record<string, string>> =>
-  manifest ? Promise.resolve(manifest) : fetch(asset('audio/manifest.json')).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((m: Record<string, string>) => (manifest = m));
-loadManifest();
+let manifest: Promise<Record<string, string>> | undefined;
+const loadManifest = () => manifest ??= fetch(asset('audio/manifest.json'))
+  .then(r => { if (!r.ok) throw new Error(); return r.json() as Promise<Record<string, string>>; })
+  .catch(() => { manifest = undefined; return {} as Record<string, string>; });
 
 // One shared element for every clip: iOS Safari lets an element play without a fresh tap only after a tap has started it once.
 const player = typeof Audio === 'undefined' ? null : new Audio();
@@ -39,7 +39,10 @@ export function unlockAudio() {
 if (typeof window !== 'undefined') for (const ev of ['click', 'touchend']) addEventListener(ev, unlockAudio, { capture: true });
 
 let current: HTMLAudioElement | null = null;
+let audioEpoch = 0;
+let releaseAudio: (() => void) | null = null;
 export function stopAll() {
+  audioEpoch++; releaseAudio?.(); releaseAudio = null;
   current?.pause(); current = null;
   if ('speechSynthesis' in window) speechSynthesis.cancel();
 }
@@ -65,10 +68,33 @@ export async function hasFile(voice: Voice, text: string, slow = false) {
 
 /** Speak text. Resolves when playback ends. */
 /** `alt`: another voice whose recorded file may be used when `voice` has none (before falling back to the browser voice). */
-type SpeakOpts = { slow?: boolean; lang?: 'en' | 'th'; rate?: number; onStart?: (seconds: number) => void; alt?: Voice };
+type SpeakOpts = { src?: string; slow?: boolean; lang?: 'en' | 'th'; rate?: number; onStart?: (seconds: number) => void; alt?: Voice };
 export async function speak(text: string, voice: Voice = 'reader', opts: SpeakOpts = {}): Promise<void> {
   stopAll();
+  const epoch = audioEpoch;
+  if (opts.src && player?.canPlayType('audio/webm; codecs="opus"')) {
+    const a = player;
+    current = a;
+    a.onpause = a.onended = a.onerror = a.onloadedmetadata = null;
+    a.src = asset(opts.src);
+    a.defaultPlaybackRate = a.playbackRate = opts.slow ? 0.76 : 1;
+    const played = await new Promise<boolean>(resolve => {
+      const done = (ok: boolean) => {
+        if (releaseAudio !== cancelled) return;
+        releaseAudio = null;
+        a.onended = a.onerror = null;
+        resolve(ok);
+      };
+      const cancelled = () => done(true);
+      releaseAudio = cancelled;
+      a.onended = () => done(true);
+      a.onerror = () => done(false);
+      a.play().catch(() => done(false));
+    });
+    if (played || epoch !== audioEpoch) return;
+  }
   const m = await loadManifest();
+  if (epoch !== audioEpoch) return;
   const has = (v: Voice) => m[audioKey(v, text, opts.slow)] ?? (opts.slow ? m[audioKey(v, text)] : undefined);
   if (!has(voice) && opts.alt && has(opts.alt)) voice = opts.alt;
   const file = has(voice);

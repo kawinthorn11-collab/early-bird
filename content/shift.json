@@ -1,0 +1,281 @@
+[
+  {
+    "id": "welcome",
+    "category": "ต้อนรับ",
+    "goal": "ขอโต๊ะสำหรับสองคน",
+    "level": "A1",
+    "line": "Could we get a table for two?",
+    "answer": "Of course. Would you like to sit inside or outside?",
+    "hint": "Start with “Of course” and ask where they want to sit."
+  },
+  {
+    "id": "menus",
+    "category": "ต้อนรับ",
+    "goal": "ขอเมนูเพิ่ม",
+    "level": "A1",
+    "line": "Could I have another menu, please?",
+    "answer": "Sure. I’ll bring you one right away.",
+    "hint": "Use “I’ll bring…” to offer help."
+  },
+  {
+    "id": "name",
+    "category": "ต้อนรับ",
+    "goal": "เช็กชื่อจองโต๊ะ",
+    "level": "A2",
+    "line": "Hi, we have a reservation for six o’clock.",
+    "answer": "Welcome! What name is the reservation under?",
+    "hint": "Ask for the name on the reservation."
+  },
+  {
+    "id": "wait",
+    "category": "ต้อนรับ",
+    "goal": "โต๊ะยังไม่ว่าง",
+    "level": "A2",
+    "line": "How long is the wait for a table?",
+    "answer": "Let me check with the host and get back to you.",
+    "hint": "You do not know the time yet. Offer to check."
+  },
+  {
+    "id": "view",
+    "category": "ต้อนรับ",
+    "goal": "อยากได้นั่งริมหน้าต่าง",
+    "level": "A2",
+    "line": "Is there a table by the window?",
+    "answer": "I’ll check. Is a table inside okay if that one is taken?",
+    "hint": "Check first. Ask about a second choice."
+  },
+  {
+    "id": "water",
+    "category": "รับออร์เดอร์",
+    "goal": "น้ำเปล่าสองแก้ว",
+    "level": "A1",
+    "line": "Two glasses of water, please.",
+    "answer": "Of course. Would you like ice?",
+    "hint": "Ask a short question about ice."
+  },
+  {
+    "id": "ice",
+    "category": "รับออร์เดอร์",
+    "goal": "ทวนเครื่องดื่ม",
+    "level": "A1",
+    "line": "One iced tea and one lemonade, please.",
+    "answer": "One iced tea and one lemonade. Anything else?",
+    "hint": "Repeat both drinks, then ask if they need more."
+  },
+  {
+    "id": "onions",
+    "category": "รับออร์เดอร์",
+    "goal": "เอาหัวหอมออก",
+    "level": "A2",
+    "line": "Can I have the burger without onions?",
+    "answer": "One burger, no onions. Would you like anything else?",
+    "hint": "Repeat the special request so the guest can check it."
+  },
+  {
+    "id": "recommend",
+    "category": "รับออร์เดอร์",
+    "goal": "ช่วยเลือกอาหาร",
+    "level": "A2",
+    "line": "What would you recommend for lunch?",
+    "answer": "What do you like? Are you looking for something light or filling?",
+    "hint": "Ask about the kind of food they like."
+  },
+  {
+    "id": "together",
+    "category": "รับออร์เดอร์",
+    "goal": "ลูกค้ายังเลือกไม่ได้",
+    "level": "A2",
+    "line": "Could you give us another minute?",
+    "answer": "Take your time. I’ll come back in a few minutes.",
+    "hint": "“Take your time” tells them there is no rush."
+  },
+  {
+    "id": "check",
+    "category": "ดูแลโต๊ะ",
+    "goal": "ขอเช็กบิล",
+    "level": "A1",
+    "line": "Can we get the check, please?",
+    "answer": "Sure. I’ll bring it right over.",
+    "hint": "Use “I’ll…” and say what you will do next."
+  },
+  {
+    "id": "napkins",
+    "category": "ดูแลโต๊ะ",
+    "goal": "ขอกระดาษเช็ดปาก",
+    "level": "A1",
+    "line": "Could we get some more napkins?",
+    "answer": "Absolutely. I’ll get those for you.",
+    "hint": "Say yes, then offer to get them."
+  },
+  {
+    "id": "refill",
+    "category": "ดูแลโต๊ะ",
+    "goal": "เติมน้ำ",
+    "level": "A1",
+    "line": "I’m almost out of water.",
+    "answer": "Would you like some more water?",
+    "hint": "Offer a refill with “Would you like…?”"
+  },
+  {
+    "id": "clear",
+    "category": "ดูแลโต๊ะ",
+    "goal": "เก็บจาน",
+    "level": "A2",
+    "line": "I’m done, but my friend is still eating.",
+    "answer": "May I take your plate and leave your friend’s for now?",
+    "hint": "Ask before you take a plate."
+  },
+  {
+    "id": "box",
+    "category": "ดูแลโต๊ะ",
+    "goal": "ขอกล่องกลับบ้าน",
+    "level": "A2",
+    "line": "Could I get a box for the rest of this?",
+    "answer": "Of course. Would you like a bag too?",
+    "hint": "Offer a bag as well as a box."
+  },
+  {
+    "id": "split",
+    "category": "แก้ปัญหา",
+    "goal": "แยกบิล",
+    "level": "A2",
+    "line": "Can we split the check three ways?",
+    "answer": "Let me check. Would you like to split it evenly?",
+    "hint": "Ask whether everyone is paying the same amount."
+  },
+  {
+    "id": "repeat",
+    "category": "แก้ปัญหา",
+    "goal": "ฟังไม่ทัน",
+    "level": "A2",
+    "line": "We’ll have two of those, one of these, and the usual.",
+    "answer": "Sorry, could you say that a little more slowly?",
+    "hint": "It is okay to ask someone to repeat an order."
+  },
+  {
+    "id": "sold",
+    "category": "แก้ปัญหา",
+    "goal": "อาหารหมด",
+    "level": "A2",
+    "line": "I’d love the soup of the day.",
+    "answer": "I’m sorry, we’re out of soup today. Can I help you choose something else?",
+    "hint": "The soup is sold out. Apologize and offer another choice."
+  },
+  {
+    "id": "late",
+    "category": "แก้ปัญหา",
+    "goal": "อาหารมาช้า",
+    "level": "B1",
+    "line": "We’ve been waiting for our food for quite a while.",
+    "answer": "I’m sorry about the wait. I’ll check with the kitchen right now.",
+    "hint": "Acknowledge the wait and tell the guest your next step."
+  },
+  {
+    "id": "allergy",
+    "category": "แก้ปัญหา",
+    "goal": "ถามส่วนผสม",
+    "level": "B1",
+    "line": "I have a nut allergy. Is this dish safe for me?",
+    "answer": "Thank you for telling me. Let me check with the kitchen and my manager first.",
+    "hint": "Do not guess or make a promise. Ask the kitchen and your manager."
+  },
+  {
+    "id": "wrong",
+    "category": "แก้ปัญหา",
+    "goal": "ได้อาหารผิด",
+    "level": "B1",
+    "line": "I think this is someone else’s order.",
+    "answer": "I’m sorry about that. Could you tell me what you ordered so I can fix it?",
+    "hint": "Say sorry, then check the order."
+  },
+  {
+    "id": "bill",
+    "category": "แก้ปัญหา",
+    "goal": "รายการบนบิลเกิน",
+    "level": "B1",
+    "line": "I think we were charged twice for the same drink.",
+    "answer": "Thanks for letting me know. Let me go over the check with you.",
+    "hint": "Thank them for pointing it out and offer to check together."
+  },
+  {
+    "id": "tray",
+    "category": "ทำงานเป็นทีม",
+    "goal": "ช่วยถือถาด",
+    "level": "A1",
+    "line": "Can you carry this tray for me?",
+    "answer": "Sure. Which table is it for?",
+    "hint": "Ask for the table number."
+  },
+  {
+    "id": "shift",
+    "category": "ทำงานเป็นทีม",
+    "goal": "เวลาเริ่มกะ",
+    "level": "A2",
+    "line": "Can you start your shift thirty minutes early tomorrow?",
+    "answer": "Yes, I can. What time should I be here?",
+    "hint": "Confirm that you can come and check the exact time."
+  },
+  {
+    "id": "cover",
+    "category": "ทำงานเป็นทีม",
+    "goal": "สลับหน้าที่",
+    "level": "A2",
+    "line": "Can you watch my section while I take a break?",
+    "answer": "Sure. Is anyone waiting for their food?",
+    "hint": "Ask your coworker what still needs to be done."
+  },
+  {
+    "id": "training",
+    "category": "ทำงานเป็นทีม",
+    "goal": "ขอให้สอนอีกรอบ",
+    "level": "B1",
+    "line": "Do you remember how to enter a takeout order?",
+    "answer": "Could you show me one more time? I want to make sure I get it right.",
+    "hint": "You are still learning. Ask for another demonstration."
+  },
+  {
+    "id": "rush",
+    "category": "ทำงานเป็นทีม",
+    "goal": "ลูกค้าเข้าพร้อมกัน",
+    "level": "B1",
+    "line": "We’re getting busy. Can you help me clear those tables?",
+    "answer": "Of course. I’ll take the plates if you can wipe the tables.",
+    "hint": "Suggest how to share the work."
+  },
+  {
+    "id": "first",
+    "category": "คุยสั้น ๆ",
+    "goal": "มาอะแลสกาครั้งแรก",
+    "level": "A2",
+    "line": "Is this your first summer in Alaska?",
+    "answer": "Yes, it is. I’m here on a Work and Travel program.",
+    "hint": "Say whether it is your first summer and why you are here."
+  },
+  {
+    "id": "where",
+    "category": "คุยสั้น ๆ",
+    "goal": "แนะนำบ้านเกิด",
+    "level": "A1",
+    "line": "Where are you from?",
+    "answer": "I’m from Thailand. Have you ever been there?",
+    "hint": "Say the name of your country. Ask a question back."
+  },
+  {
+    "id": "hike",
+    "category": "คุยสั้น ๆ",
+    "goal": "ถามถึงทริปเดนาลี",
+    "level": "B1",
+    "line": "We just got back from a long hike in Denali.",
+    "answer": "That sounds amazing. What was your favorite part of the hike?",
+    "hint": "Show interest. Ask an open question about the trip."
+  },
+  {
+    "id": "photo",
+    "category": "คุยสั้น ๆ",
+    "goal": "ช่วยถ่ายรูป",
+    "level": "A1",
+    "line": "Would you mind taking a picture of us?",
+    "answer": "Not at all. Are you ready? Say cheese!",
+    "hint": "“Not at all” is a friendly way to agree."
+  }
+]

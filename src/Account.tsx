@@ -1,9 +1,10 @@
+import { DenaliHome } from './Denali';
 // Account and personal details: sign-in is handled by Firebase (no password ever reaches us);
 // the personal form below is saved in this browser only.
 import { useEffect, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { useStore } from './store';
-import { activitiesOf, unlogged } from './notionActivity';
+import { LogPanel } from './LogPanel';
 import { exportAll } from './db';
 import { todayISO } from './dates';
 import { memberStats, bangkokDay, type MemberRow } from './adminStats';
@@ -11,7 +12,7 @@ import { deleteMyAccount, useSignedIn, accountReady, FREE_DAYS, loadMembers, fin
 import { Back, go } from './ui';
 import { marco } from './pics';
 import { PATH } from './path';
-import { connectNotion, disconnectNotion, finishNotion, FEELINGS, logToNotion, noteToNotion, notionReady, useNotion, type LogEntry } from './notion';
+import { connectNotion, finishNotion, FEELINGS, logToNotion, noteToNotion, notionReady, useNotion, type LogEntry } from './notion';
 import type { Me } from './types';
 import { AvatarPicker, ResultCard } from './Placement';
 
@@ -64,6 +65,7 @@ function SignIn() {
 export function AccountPage() {
   const { s, p, setSettings } = useStore();
   const lastSync = Number(localStorage.getItem('eb-synced-at') ?? 0);
+  const syncProblem = localStorage.getItem('eb-sync-problem');
   const me = { ...EMPTY_ME, ...s.me };
   const set = (patch: Partial<Me>) => setSettings({ me: { ...me, ...patch } });
   const [saved, setSaved] = useState(false);
@@ -87,18 +89,19 @@ export function AccountPage() {
       <section className="acc-card acc-login">
         <h2>👤 เข้าสู่ระบบ</h2>
         <SignIn />
+        {!!syncProblem && <p className="acc-note" role="status">{syncProblem === 'size' ? 'ข้อมูลมีขนาดใหญ่เกินพื้นที่ซิงก์ โปรดสำรองเป็นไฟล์ไว้ในเครื่อง' : 'ยังซิงก์ไม่สำเร็จ ข้อมูลในเครื่องยังอยู่ จะลองอีกครั้งเมื่อเชื่อมต่อ'}</p>}
         <ul className="acc-facts">
           <li>🔒 เราไม่เห็นและไม่เก็บรหัสผ่าน Google หรือลิงก์อีเมลเป็นคนยืนยันตัวตนให้</li>
           <li>☁️ ล็อกอินแล้ว ความคืบหน้าทั้งหมด (บทที่เรียน คะแนน XP สัตว์เลี้ยง ผลวัดระดับ ชื่อเล่น อวาตาร์) ซิงก์ข้ามเครื่องอัตโนมัติ ล็อกอินบัญชีเดียวกันที่โทรศัพท์หรือแมคก็เห็นเหมือนกัน{lastSync ? ` · ซิงก์ล่าสุด ${new Date(lastSync).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}` : ''}</li>
           <li>🔒 ข้อมูลซิงก์อ่านได้เฉพาะบัญชีคุณเอง แม้แต่หน้าแอดมินก็อ่านไม่ได้ ส่วนฟอร์มข้อมูลส่วนตัว (มหาวิทยาลัย เป้าหมาย) อยู่ในเครื่องนี้เท่านั้น</li>
           <li>🤝 ถ้าเปิด <button className="link" onClick={() => go('/friends')}>ระบบเพื่อน</button> จะเก็บเพิ่ม: ชื่อเล่น อวาตาร์ ระดับภาษา เลเวลสัตว์เลี้ยง วันติดกัน และ XP ให้เฉพาะเพื่อนที่คุณรับเห็น ปิดเมื่อไหร่ลบทันที</li>
-          <li>🙈 ไม่ต้องล็อกอินก็เรียนได้ครบทุกบท</li>
+          <li>เริ่มเรียนได้โดยไม่ต้องเข้าสู่ระบบ เส้นทาง BU ตั้งแต่วันที่ 4 และ Mr.Pete ต้องใช้บัญชี</li>
         </ul>
       </section>
 
       <section className="acc-card acc-me">
         <h2>📝 ข้อมูลส่วนตัว</h2>
-        <p className="acc-note">เก็บในเบราว์เซอร์เครื่องนี้เท่านั้น ไม่ส่งขึ้นเซิร์ฟเวอร์</p>
+        <p className="acc-note">ชื่อเล่นซิงก์กับบัญชีเมื่อเข้าสู่ระบบ ข้อมูลอื่นในแบบฟอร์มนี้เก็บบนอุปกรณ์นี้</p>
         <form onSubmit={(e) => { e.preventDefault(); setSaved(true); setTimeout(() => setSaved(false), 2000); }}>
           <label className="acc-field">ชื่อเล่นหรือชื่อที่อยากให้เรียก<input value={s.name} autoComplete="nickname" onChange={(e) => setSettings({ name: e.target.value })} /></label>
           <label className="acc-field">มหาวิทยาลัย<input value={me.university} autoComplete="organization" onChange={(e) => set({ university: e.target.value })} /></label>
@@ -111,7 +114,7 @@ export function AccountPage() {
 
       <section className="acc-card acc-notion">
         <h2>📒 Notion</h2>
-        <p className="acc-note">เก็บบันทึกว่าเรียนวันไหน ได้กี่คะแนน ไว้แนบตอนยื่นทุน ไม่เชื่อมก็ใช้แอปได้ครบ</p>
+        <p className="acc-note">เลือกเชื่อมเพื่อบันทึกสิ่งที่ทำเสร็จแล้วอัตโนมัติ รวมประวัติเดิม คำศัพท์จากหนังสือ และการฝึกพูด ดูสรุปย้อนหลัง 7 วันได้ที่นี่</p>
         <NotionCard />
       </section>
 
@@ -147,14 +150,9 @@ export function WelcomePage() {
   const done = () => setSettings({ welcomed: true });
   return (
     <div className="welcome">
-      <section className="wel-hero">
-        <span className="sb-tape sb-tape-l" aria-hidden="true" /><span className="sb-tape sb-tape-r" aria-hidden="true" />
-        <img className="wel-marco" src={marco('wow')} alt="" width={120} height={120} />
-        <p className="wel-kicker">ยินดีต้อนรับ 👋</p>
-        <h1 className="wel-title">เรียนอังกฤษ<br />วันละ 1 บท</h1>
-        <p className="wel-sub">{PATH.length} วัน ไล่จาก A2 ถึง C1 · ไม่ต้องเลือกเอง เปิดมาแล้วรู้เลยว่าวันนี้เรียนอะไร</p>
-      </section>
-
+      <DenaliHome welcome />
+      <div className="eb-between welcome-start"><h2>เริ่มเรียนกับ Early Bird</h2>
+        <button className="eb-link" onClick={done}>ลองบทเรียน BU ฟรี {FREE_DAYS} วัน →</button></div>
       <ol className="wel-steps">
         <li className="wel-step wel-google">
           <p className="wel-step-h"><span className="wel-num">1</span>เข้าสู่ระบบด้วย Google</p>
@@ -175,7 +173,7 @@ export function WelcomePage() {
       </ol>
 
       <button className="sb-all wel-try" onClick={done}>ลองเรียนก่อน {FREE_DAYS} วันแรก →</button>
-      <p className="wel-fine">🔒 เราไม่เห็นและไม่เก็บรหัสผ่าน · ข้อมูลส่วนตัวเก็บในเครื่องคุณเท่านั้น</p>
+      <p className="wel-fine">บัญชีที่เข้าสู่ระบบจะซิงก์ความก้าวหน้าข้ามเครื่อง · <a href="#/privacy">ความเป็นส่วนตัว</a></p>
     </div>
   );
 }
@@ -203,17 +201,8 @@ export function LoginGate({ day, checking }: { day: number; checking: boolean })
 /** Notion connect / status, used on the welcome page and the account page. */
 export function NotionCard({ onSkip }: { onSkip?: () => void }) {
   const link = useNotion();
-  const { p } = useStore();
-  const total = activitiesOf(p).length, waiting = unlogged(p).length;
-  if (!notionReady) return <button className="wel-soon" disabled>🛠️ ยังไม่เปิด เร็ว ๆ นี้</button>;
-  if (link) return (
-    <div className="notion-on">
-      <p>✅ เชื่อม Notion แล้ว{link.ws && <> · <b>{link.ws}</b></>}</p>
-      {link.db && <p className="acc-note">📒 Notion บันทึกให้อัตโนมัติทุกอย่างที่ทำเสร็จ: บทเรียน ข้อสอบจำลอง คลิป วัดระดับ TOEIC และเลเวลสัตว์เลี้ยง · บันทึกแล้ว {total - waiting}/{total}{waiting ? ` · กำลังส่งอีก ${waiting} รายการ` : ' ✅ ครบ'}</p>}
-      {!link.db && <p className="acc-note">⏳ กำลังหาตาราง "บันทึกรายวัน" ที่ Notion คัดลอกให้ ถ้าไม่เจอ ลองยกเลิกแล้วเชื่อมใหม่ และเลือกใช้เทมเพลตของ Early Bird</p>}
-      <button className="link" onClick={disconnectNotion}>ยกเลิกการเชื่อม</button>
-    </div>
-  );
+  if (!notionReady) return <button className="wel-soon" disabled>ยังไม่เปิดระบบเชื่อม Notion</button>;
+  if (link) return <LogPanel link={link} />;
   return (
     <div className="notion-btns">
       <button className="notion-go" onClick={connectNotion}><span aria-hidden="true">📒</span>เชื่อม Notion</button>
@@ -249,14 +238,14 @@ export function NotionAfterLesson({ entry, logKey }: { entry: LogEntry; logKey?:
   const [note, setNote] = useState('');
   const once = useRef(false);
   useEffect(() => {
-    if (!link || once.current) return;
+    if (!link || link.paused || !link.db || once.current) return;
     once.current = true;
     logToNotion(entry).then((id) => {
       setPage(id); setState(id ? 'saved' : 'failed');
       if (id && logKey) update((pp) => { const set = new Set(pp.notionLogged); set.add(logKey); pp.notionLogged = [...set].sort(); });
     }).catch(() => setState('failed'));
-  }, [link?.t]);
-  if (!notionReady || !link) return null;
+  }, [link?.t, link?.db, link?.paused]);
+  if (!notionReady || !link?.db || link.paused) return null;
   return (
     <div className="notion-after">
       <p className="notion-status">{state === 'saving' ? '📒 กำลังบันทึกลง Notion…' : state === 'failed' ? '😕 บันทึกลง Notion ไม่สำเร็จ ความคืบหน้าในแอปยังอยู่ครบ' : '📒 บันทึกลง Notion แล้ว ✅'}</p>
@@ -315,11 +304,13 @@ export function PrivacyPage() {
       <section className="acc-card">
         <h2>🔒 เก็บอะไรบ้าง</h2>
         <ul className="acc-facts">
-          <li>ความคืบหน้าและข้อมูลส่วนตัว (ชื่อ มหาวิทยาลัย เป้าหมาย) อยู่ในเบราว์เซอร์ของคุณเท่านั้น</li>
-          <li>ถ้าเข้าสู่ระบบ เซิร์ฟเวอร์ (Firebase) เก็บรหัสสมาชิก วันที่สมัคร จำนวนวันที่เข้ามาเรียน และสำเนาความคืบหน้าการเรียนเพื่อซิงก์ข้ามเครื่อง (บทที่เรียน คะแนน คำตอบแบบฝึก คำศัพท์ที่จด XP สัตว์เลี้ยง ผลวัดระดับ ชื่อเล่น อวาตาร์) อ่านได้เฉพาะบัญชีของคุณ การยืนยันตัวตนทำโดย Google เราไม่เห็นรหัสผ่าน ฟอร์มข้อมูลส่วนตัวไม่ขึ้นเซิร์ฟเวอร์</li>
+          <li>เมื่อใช้งานแบบผู้เยี่ยมชม ความคืบหน้าอยู่ในเบราว์เซอร์นี้ ถ้าใช้เครื่องร่วมกัน ผู้ใช้เครื่องเดียวกันอาจเปิดดูข้อมูลในเครื่องได้</li>
+          <li>ถ้าเข้าสู่ระบบ เซิร์ฟเวอร์ (Firebase) เก็บรหัสสมาชิก วันที่สมัคร จำนวนวันที่เข้ามาเรียน และสำเนาความคืบหน้าการเรียนเพื่อซิงก์ข้ามเครื่อง (บทที่เรียน คะแนน คำตอบที่พิมพ์ ประวัติการฝึก หน้าที่อ่าน คำศัพท์และประโยคที่จด XP สัตว์เลี้ยง ผลวัดระดับ ชื่อเล่น อวาตาร์) อ่านได้เฉพาะบัญชีของคุณ การยืนยันตัวตนทำโดย Google เราไม่เห็นรหัสผ่าน มหาวิทยาลัย สาขา ชั้นปี และเป้าหมายในหน้าบัญชีเก็บในเครื่อง</li>
           <li>ถ้าเปิดระบบเพื่อน (ไม่บังคับ) เซิร์ฟเวอร์เก็บเพิ่ม: ชื่อเล่น อวาตาร์ ระดับภาษา เลเวลและชื่อสัตว์เลี้ยง วันติดกัน จำนวนวันที่เรียนสัปดาห์นี้ XP รหัสเพื่อน คำขอเป็นเพื่อน และรายชื่อเพื่อน กฎของเซิร์ฟเวอร์ให้อ่านได้เฉพาะเพื่อนที่คุณกดรับ ปิดระบบเพื่อนแล้วโปรไฟล์และรหัสถูกลบ</li>
-          <li>ถ้าเชื่อม Notion แอปเขียนบันทึกการเรียนลงหน้า Notion ของคุณเองเท่านั้น โทเค็นของ Notion เก็บในเบราว์เซอร์ของคุณ ตัวกลาง (Cloudflare Worker) ส่งต่อคำขอให้ Notion โดยไม่เก็บอะไรไว้</li>
-          <li>ถ้าถาม Mr.Pete (ติวเตอร์ AI ต้องเข้าสู่ระบบ) ข้อความที่คุณพิมพ์ แชตก่อนหน้าไม่เกิน 12 ข้อความ และสรุปความคืบหน้า (บทที่เรียน คะแนน ระดับ วันติดกัน คำศัพท์ที่จดล่าสุด ไม่มีชื่อหรืออีเมล) ถูกส่งผ่านตัวกลางของผู้พัฒนาไปให้ผู้ให้บริการ AI ตอบ ได้แก่ NVIDIA และตัวสำรอง Google Gemini หรือ OpenCode ซึ่งมีนโยบายข้อมูลของตัวเอง ตัวกลางนับแค่จำนวนคำถามต่อวันของแต่ละบัญชี ไม่เก็บข้อความ ประวัติแชตเก็บในเบราว์เซอร์ของคุณเท่านั้น อย่าพิมพ์ข้อมูลส่วนตัวที่ไม่อยากส่งออกไป</li>
+          <li>ถ้าเชื่อม Notion แอปเขียนประวัติกิจกรรมลงตารางที่เชื่อม รวมถึงหนังสือที่อ่านจบ คำและประโยคจากหนังสือ วันที่ทวน และชื่อสถานการณ์ฝึก โดยไม่ส่งคำตอบฝึกพูด เสียง หรือแชตไป Notion โทเค็นของ Notion เก็บในเบราว์เซอร์ของคุณ ตัวกลาง (Cloudflare Worker) ส่งต่อคำขอให้ Notion โดยไม่เก็บอะไรไว้</li>
+          <li>เมื่อกดถาม Mr.Pete หรือขอคำแนะนำ AI เว็บส่งข้อความของแบบฝึกหรือบทสนทนาล่าสุดไม่เกิน 12 ข้อความ สรุปการเรียน และความจำที่คุณตั้งไว้ เช่น ชื่อเล่น เป้าหมาย บันทึก และหัวข้อก่อนหน้า ผ่าน 9Router ไปยัง NVIDIA NIM ผู้ให้บริการมีนโยบายข้อมูลของตนเอง อย่าส่งข้อมูลลับ</li>
+          <li>ข้อความแชต 40 ข้อความล่าสุดและความจำของ Mr.Pete อยู่ในเบราว์เซอร์ แยกตามบัญชี ปิดการจำหัวข้อหรือล้างได้ในหน้า Mr.Pete ตัวกลางนับจำนวนคำถามรายวัน ไม่บันทึกแชตไว้ในฐานข้อมูลของแอป</li>
+          <li>แบบฝึกเล่าเรื่องและตอบลูกค้าเก็บเสียงอัดไว้ชั่วคราวเฉพาะในหน้านั้น ไม่มีการส่งเสียงให้ AI การดูคำศัพท์พื้นฐานใช้พจนานุกรมที่มากับแอป ส่วนเสียงประกอบ Denali สตรีมจาก Google Drive ผ่านตัวกลางเมื่อเปิดใช้งาน</li>
           <li>ลบบัญชีและข้อมูลทั้งหมดบนเซิร์ฟเวอร์ได้เองที่หน้าบัญชี (ลบถาวร) และส่งออกความคืบหน้าเป็นไฟล์ได้ก่อนลบ</li>
           <li>ไม่ขาย ไม่แชร์ และไม่ใช้ข้อมูลเพื่อโฆษณา</li>
         </ul>

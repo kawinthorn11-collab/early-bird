@@ -1,5 +1,5 @@
 // One fixed learning path: every lesson and mock test in course order, one stop per study day.
-import { episodes, mocks, TRACKS, type Track } from './b2';
+import { episodes, mocks, TRACKS, type Track } from './studyOutline';
 import { todayISO, type ISODate } from './dates';
 import type { Progress } from './types';
 

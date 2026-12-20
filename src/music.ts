@@ -1,7 +1,7 @@
-// Focus sound, synthesized in the browser so it works offline and costs nothing.
+// The focus MP3 streams from the same Worker as the learning log. Other tracks are synthesized locally.
 // Every track is wordless on purpose: lyrics are what interferes with reading (Vasilev et al. 2018 meta-regression).
 
-export type TrackId = 'xmas' | 'snow' | 'fireside' | 'hearth' | 'silent' | 'green' | 'candle' | 'star' | 'flakes' | 'alpha' | 'theta' | 'breathe';
+export type TrackId = 'focus' | 'xmas' | 'snow' | 'fireside' | 'hearth' | 'silent' | 'green' | 'candle' | 'star' | 'flakes' | 'alpha' | 'theta' | 'breathe';
 type Stop = () => void;
 /** `bpm`: quarter notes per minute for the composed pieces. */
 type Track = { name_th: string; note_th: string; start: (c: AudioContext, out: AudioNode) => Stop; bpm?: number };
@@ -309,7 +309,46 @@ function breathe(c: AudioContext, out: AudioNode): Stop {
   return () => { stop(); stopBed(); drone.forEach((o) => o.stop()); fade.gain.setTargetAtTime(0, c.currentTime, 0.08); setTimeout(() => fade.disconnect(), 1000); };
 }
 
+export const FOCUS_EVENT = 'eb-focus-sound';
+export const FOCUS_GAIN = 0.075; // 1.5% amplitude at the ordinary 0.4 setting, 3.75% maximum.
+function quietStream(c: AudioContext, out: AudioNode): Stop {
+  const proxy = (import.meta.env.VITE_NOTION_PROXY as string | undefined)?.replace(/\/$/, '');
+  let disposed = false;
+  const fail = () => { if (!disposed) dispatchEvent(new Event(FOCUS_EVENT)); };
+  if (!proxy) { queueMicrotask(fail); return () => { disposed = true; }; }
+  const audio = new Audio();
+  audio.crossOrigin = 'anonymous';
+  audio.preload = 'none'; audio.loop = true;
+  const soft = c.createGain();
+  soft.gain.value = FOCUS_GAIN;
+  const src = c.createMediaElementSource(audio);
+  src.connect(soft).connect(out);
+  audio.src = proxy + '/focus';
+  const start = () => {
+    if (disposed) return;
+    c.resume().catch(() => {});
+    audio.play().catch(e => {
+      if (disposed) return;
+      if (e.name === 'NotAllowedError') window.addEventListener('click', start, { once: true });
+      else fail();
+    });
+  };
+  audio.onerror = fail;
+  start();
+  return () => {
+    disposed = true;
+    window.removeEventListener('click', start);
+    audio.onerror = null; audio.pause(); audio.removeAttribute('src'); audio.load();
+    src.disconnect(); soft.disconnect();
+  };
+}
+
 export const TRACKS: Record<TrackId, Track> = {
+  focus: {
+    name_th: '🎧 Denali · เสียงพื้นหลังเบามาก',
+    note_th: 'สตรีมเสียงโฟกัสจากไฟล์ MP3 ใช้อินเทอร์เน็ต และเงียบลงเมื่อเปิดไมค์',
+    start: quietStream,
+  },
   xmas: {
     name_th: '🎄 วอลซ์กล่องดนตรี',
     note_th: 'กล่องดนตรีกับกระดิ่งเบา ๆ จังหวะช้า แต่งใหม่สำหรับแอปนี้ ไม่มีเนื้อร้อง ช่วยให้ผ่อนคลาย',
@@ -389,12 +428,14 @@ export function playMusic(track: TrackId | null, vol = volume) {
   volume = vol;
   stopCurrent?.(); stopCurrent = null;
   if (!track) return;
+  if (typeof AudioContext === 'undefined') { queueMicrotask(() => dispatchEvent(new Event(FOCUS_EVENT))); return; }
   ctx ??= new AudioContext();
   if (!master) { master = ctx.createGain(); master.gain.value = level(); master.connect(ctx.destination); }
   apply();
-  stopCurrent = TRACKS[track].start(ctx, master);
+  try { stopCurrent = TRACKS[track].start(ctx, master); }
+  catch { queueMicrotask(() => dispatchEvent(new Event(FOCUS_EVENT))); }
   // browsers keep audio suspended until the first tap
-  if (ctx.state === 'suspended') addEventListener('pointerdown', () => ctx?.resume(), { once: true });
+  if (ctx.state === 'suspended') { ctx.resume().catch(() => {}); addEventListener('pointerdown', () => ctx?.resume(), { once: true }); }
 }
 
 export function setMusicVolume(v: number) { volume = v; apply(); }

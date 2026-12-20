@@ -1,0 +1,230 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { asset, stopAll } from './audio';
+import { useStore } from './store';
+import { go } from './ui';
+import { bookFile, findBook, pdfUrl } from './bookCatalog';
+import { bookUrl, cardKey, firstUnread, GENRES, inkTokens, openPage, readPage, savedWords, saveWord, sentenceAt, STYLES, wordKey, type Book, type Edition } from './reading';
+import { Favorite } from './Library';
+import { Coach, Listen, ResponseBox } from './Response';
+import { FocusSound } from './FocusSound';
+
+type Selection = { word: string; sentence: string };
+type Gloss = Record<string, string>;
+let dictionary: Gloss | null = null;
+
+async function getFile<T,>(path: string): Promise<T> {
+  const r = await fetch(path);
+  if (!r.ok) throw new Error('File unavailable');
+  return r.json();
+}
+
+function WordPopup({ pick, meaning, book, page, close }: {
+  pick: Selection; meaning: string; book: Book; page: number; close: () => void;
+}) {
+  const { p, update } = useStore();
+  const ref = useRef<HTMLDialogElement>(null);
+  const saved = p.bookWords?.[cardKey(pick.word)];
+  const exists = saved && 'word' in saved;
+  const [custom, set] = useState('');
+  const [edit, setEdit] = useState(false);
+  const definition = edit ? custom.trim() : meaning;
+  useEffect(() => {
+    dispatchEvent(new Event('eb-listen')); stopAll();
+    ref.current?.showModal();
+    return () => stopAll();
+  }, []);
+  const hide = () => ref.current?.close();
+  return <dialog ref={ref} className="eb-dialog" aria-labelledby="word-heading" onClose={close} onClick={e => {
+    if (e.target === ref.current) hide();
+  }}>
+    <div>
+      <div className="eb-between"><span className="eb-kicker">English → English</span>
+        <button type="button" className="eb-close" aria-label="ปิดคำศัพท์" onClick={hide}>×</button></div>
+      <div className="eb-actions"><h2 id="word-heading" lang="en">{pick.word}</h2><Listen line={pick.word} title="ฟังคำ" /></div>
+      {meaning ? <p className="ink-meaning" lang="en">{meaning}</p> :
+        <p role="status">กำลังหาความหมาย ถ้าออฟไลน์อยู่ เขียนความหมายเองได้</p>}
+      <blockquote lang="en">{pick.sentence}</blockquote>
+      <Listen line={pick.sentence} title="ฟังทั้งประโยค" slow />
+      {!exists && <button className="eb-link" onClick={() => { setEdit(!edit); if (!custom) set(meaning); }}>
+        {edit ? 'ใช้ความหมายเดิม' : 'เขียนความหมายเอง'}</button>}
+      {edit && !exists && <label className="eb-field">My definition
+        <textarea lang="en" maxLength={180} rows={2} value={custom} onChange={e => set(e.target.value)} />
+      </label>}
+      <div className="eb-actions">
+        {exists ? <><b role="status" className="eb-kicker">✓ อยู่ในสมุดแล้ว</b><button className="eb-tool" onClick={hide}>อ่านต่อ →</button></> :
+          <button className="eb-primary" disabled={!/[A-Za-z]/.test(definition) || /[\u0E00-\u0E7F]/.test(definition)}
+            onClick={() => update(pp => saveWord(pp, { ...pick, meaning: definition, book: book.id, page }))}>＋ เก็บคำนี้</button>}
+        <button className="eb-link" onClick={() => go('/words')}>สมุดคำศัพท์</button>
+      </div>
+      <Coach mode="meaning" task={`Word: ${pick.word}\nSentence: ${pick.sentence}`} />
+      <small>ความหมายสั้น ๆ ช่วยเดาคำ อาจไม่ตรงกับทุกบริบท</small>
+    </div>
+  </dialog>;
+}
+
+function Ink({ text, onWord }: { text: string; onWord: (pick: Selection) => void }) {
+  const { p } = useStore();
+  const parts: ReactNode[] = [];
+  let end = 0;
+  for (const match of text.matchAll(inkTokens)) {
+    const index = match.index!;
+    const word = match[0];
+    const card = p.bookWords?.[cardKey(word)];
+    parts.push(text.slice(end, index), <button key={index} type="button" className={card && 'word' in card ? 'ink-saved' : ''}
+      onClick={() => onWord({ word, sentence: sentenceAt(text, index) })}>{word}</button>);
+    end = index + word.length;
+  }
+  return <>{parts}{text.slice(end)}</>;
+}
+
+function Credits({ detail, book }: { detail: Edition; book: Book }) {
+  return <details className="ink-credit"><summary>ผู้สร้างหนังสือ · {detail.author} · {book.words.toLocaleString()} คำ</summary>
+    <p>เขียนโดย {detail.author} · ภาพโดย {detail.illustrator} {detail.other && ' · ' + detail.other}</p>
+    <p>{detail.rights} · <a href={'https://github.com/global-asp/asp-source/blob/master/en/' + encodeURIComponent(detail.file)} target="_blank" rel="noreferrer">ต้นฉบับภาษาอังกฤษ</a>
+      {' · '}<a href={`https://github.com/global-asp/asp-imagebank/tree/master/medium/${book.id}`} target="_blank" rel="noreferrer">ภาพประกอบ</a>
+      {' · '}<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a></p>
+    <p>Early Bird นำเรื่องและภาพของ African Storybook มาจัดหน้าใหม่ ปรับปก เพิ่มเสียงสังเคราะห์ คำถามและความหมายคำศัพท์ ระดับ {book.level} โดยประมาณ · เฉลี่ย {book.sentence} คำต่อประโยค</p>
+  </details>;
+}
+
+function Missing({ retry }: { retry?: () => void }) {
+  return <div className="eb-paper eb-empty"><h2>{retry ? 'ยังโหลดหนังสือไม่ได้' : 'ไม่พบหนังสือเล่มนี้'}</h2>
+    {retry && <button className="eb-primary" onClick={retry}>ลองอีกครั้ง</button>}
+    <button className="eb-tool" onClick={() => go('/books')}>กลับห้องสมุด</button></div>;
+}
+
+export function Reader({ id, start }: { id: string; start?: string }) {
+  const book = findBook(id);
+  const [detail, set] = useState<Edition>();
+  const [failed, fail] = useState(false);
+  const [attempt, retry] = useState(0);
+  useEffect(() => {
+    if (!book) return;
+    let live = true;
+    getFile<Edition>(bookFile(id, 'pages.json')).then(d => {
+      if (d.id !== id || d.pages.length !== book.pages) throw new Error();
+      if (live) set(d);
+    }).catch(() => live && fail(true));
+    return () => { live = false; };
+  }, [book, attempt, id]);
+  if (!book) return <Missing />;
+  if (failed) return <Missing retry={() => { fail(false); retry(attempt + 1); }} />;
+  if (!detail) return <p role="status" className="center pad">กำลังเปิด {book.title}…</p>;
+  return <OpenBook book={book} detail={detail} start={Number(start)} />;
+}
+
+function OpenBook({ book, detail, start }: { book: Book; detail: Edition; start: number }) {
+  const { p, update, s, setSettings } = useStore();
+  const { id, pages } = book;
+  const mark = p.books?.[id];
+  const initial = Number.isInteger(start) && start > 0 && start <= pages ? start : mark?.page ?? 1;
+  const [page, setPage] = useState(Math.max(1, Math.min(initial, pages)));
+  const [pick, setPick] = useState<Selection>();
+  const [gloss, setGloss] = useState(dictionary);
+  const [end, setEnd] = useState(false);
+  const [quiet, setQuiet] = useState(false);
+  const [blind, setBlind] = useState(false);
+  const [broken, setBroken] = useState(false);
+  const top = useRef<HTMLDivElement>(null);
+  const text = detail.pages[page - 1];
+  const count = mark?.read.length ?? 0;
+  const words = savedWords(p);
+  const mine = words.filter(w => w.book === id);
+  const total = pages;
+  const scale = s.readingSize ?? 1;
+  const sound = `books/${id}/${page}.webm`;
+  useEffect(() => {
+    if (dictionary) return;
+    getFile<Gloss>(asset('books/meanings.json')).then(d => { dictionary = d; setGloss(d); }).catch(() => {});
+  }, [page]);
+  useEffect(() => {
+    update(pp => openPage(pp, id, page));
+    return () => stopAll();
+  }, [page, id]);
+  useEffect(() => {
+    document.documentElement.classList.toggle('ink-quiet', quiet);
+    return () => document.documentElement.classList.remove('ink-quiet');
+  }, [quiet]);
+  const move = (n: number) => {
+    stopAll(); setPick(undefined); setEnd(false); setBroken(false);
+    if (n > 0 && n <= total) {
+      setPage(n);
+      // Keep deep links in step with the visible page without adding a Back entry per page.
+      if (Number.isInteger(start)) history.replaceState(history.state, '', '#' + bookUrl(id, n));
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    top.current?.focus({ preventScroll: true });
+  };
+  const next = () => {
+    const missing = firstUnread({ page, at: 0, read: [...(mark?.read ?? []), page] }, pages);
+    update(pp => readPage(pp, book, page));
+    if (page < pages) move(page + 1);
+    else if (missing) move(missing);
+    else { stopAll(); setEnd(true); window.scrollTo(0, 0); }
+  };
+  useEffect(() => {
+    const keys = (e: KeyboardEvent) => {
+      if (pick || end || e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement).closest('input,select,textarea,dialog')) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+      if (e.key === 'ArrowLeft' && page > 1) { e.preventDefault(); move(page - 1); }
+    };
+    addEventListener('keydown', keys);
+    return () => removeEventListener('keydown', keys);
+  });
+  const missing = firstUnread({ page, at: 0, read: [...(mark?.read ?? []), page] }, pages);
+  const definition = pick && wordKey(pick.word);
+  const meaning = definition ? detail.senses?.[page]?.[definition] ?? gloss?.[definition] : '';
+  return <div className="eb-reader" tabIndex={-1} ref={top}>
+    <header className="eb-between ink-bar">
+      <button className="eb-link" onClick={() => go('/books')}>← ห้องสมุด</button>
+      <div className="eb-actions"><FocusSound /><button className="eb-tool" onClick={() => go('/words')}>ศัพท์ {words.length}</button>
+        <button className="eb-tool" aria-pressed={quiet} onClick={() => setQuiet(!quiet)}>{quiet ? 'ออกจากโฟกัส' : 'โฟกัส'}</button></div>
+    </header>
+    <div className="ink-heading">
+      <div><span className="eb-kicker">{book.level} · {GENRES[book.category]} · {STYLES[book.style]}</span>
+        <h1 lang="en">{book.title}</h1></div>
+      <Favorite book={book} />
+    </div>
+    {end ? <section className="eb-paper ink-done">
+      <span className="eb-kicker">✓ อ่านจบ {pages} หน้า · เก็บ {mine.length} คำ</span>
+      <h2>ลองเล่าโดยไม่เปิดหนังสือ</h2>
+      <p className="ink-question" lang="en">{book.question}</p>
+      <Listen line={book.question} title="ฟังคำถาม" />
+      <ResponseBox id={'retell-' + id} label={book.title} task={book.question} example={book.answer} hint={mine.length ? 'Try using ' + mine[0].word + ' in your answer.' : 'Think about who was there and what happened.'} />
+      <div className="eb-actions"><button className="eb-tool" onClick={() => move(1)}>อ่านอีกครั้ง</button>
+        <button className="eb-tool" onClick={() => go('/words')}>ทวนคำศัพท์</button>
+        <button className="eb-tool" onClick={() => go('/shift')}>ลองตอบลูกค้า</button></div>
+    </section> : <>
+      <div className="ink-spread eb-paper">
+        <div className="ink-art">{broken ? <a href={pdfUrl(id)} target="_blank" rel="noreferrer">ดูภาพใน PDF ↗</a> :
+          <img key={page} src={bookFile(id, page + '.jpg')} alt={`${book.title} · ภาพประกอบหน้า ${page}`} onError={() => setBroken(true)} />}</div>
+        <div className="ink-right">
+          <div className="ink-tools">
+            <Listen key={sound} line={text} src={sound} title="ฟังหน้านี้" />
+            <Listen key={'slow-' + sound} line={text} src={sound} slow />
+            <button className="eb-link" aria-pressed={blind} onClick={() => setBlind(!blind)}>{blind ? 'ดูข้อความ' : 'ซ่อนข้อความ'}</button>
+          </div>
+          {blind ? <button className="ink-blind" onClick={() => setBlind(false)}>ฟังแล้วลองนึกคำที่ได้ยิน<br /><b>แตะเพื่อดูข้อความ</b></button> :
+            <p lang="en" key={page} className="ink-line" style={{ fontSize: `calc(${scale} * clamp(${text.length > 280 ? 18 : 21}px, 2.4vw, ${text.length > 280 ? 21 : 29}px))` }}>
+              <Ink text={text} onWord={setPick} />
+            </p>}
+          <div className="eb-between ink-type"><small>แตะคำเพื่อดูความหมายภาษาอังกฤษ</small><div>
+            <button className="eb-link" disabled={scale <= 0.85} onClick={() => setSettings({ readingSize: +(scale - 0.15).toFixed(2) })} aria-label="ย่อตัวอักษร">A−</button>
+            <button className="eb-link" disabled={scale >= 1.45} onClick={() => setSettings({ readingSize: +(scale + 0.15).toFixed(2) })} aria-label="ขยายตัวอักษร">A+</button>
+          </div></div>
+        </div>
+      </div>
+      <nav className="ink-nav" aria-label="เปลี่ยนหน้า">
+        <button className="eb-tool" disabled={page === 1} onClick={() => move(page - 1)}>← ก่อนหน้า</button>
+        <select aria-label="ไปที่หน้า" value={page} onChange={e => move(+e.target.value)}>{detail.pages.map((_, i) =>
+          <option value={i + 1} key={i}>{i + 1} / {total}{mark?.read.includes(i + 1) ? ' ✓' : ''}</option>)}</select>
+        <button className="eb-primary" onClick={next}>{page === total ? missing ? 'หน้าที่ข้าม' : 'อ่านจบ' : 'ถัดไป'} →</button>
+      </nav>
+      <progress aria-label="หน้าที่อ่านแล้ว" max={pages} value={count} />
+      <div className="eb-between ink-bottom"><small role="status">อ่านแล้ว {count} จาก {pages} หน้า · เก็บ {mine.length} คำ</small>
+        <a className="eb-link" href={pdfUrl(id) + '#page=' + (page + 1)} target="_blank" rel="noreferrer">เปิด PDF ↗</a></div>
+    </>}
+    <Credits book={book} detail={detail} />
+    {pick && <WordPopup pick={pick} meaning={typeof meaning === 'string' ? meaning : ''} page={page} book={book} close={() => setPick(undefined)} />}
+  </div>;
+}

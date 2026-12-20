@@ -1,6 +1,6 @@
 // The learner's pet (their avatar animal) grows on food earned by finishing real study.
 // Food is derived from progress every time, so it cannot be earned twice or lost; the pet only remembers what it ate.
-import { episodeById, mockById, type Track } from './b2';
+import { episodeById, mockById, type Track } from './studyOutline';
 import { daysBetween, type ISODate } from './dates';
 import type { Progress } from './types';
 

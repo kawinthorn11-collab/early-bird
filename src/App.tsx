@@ -1,8 +1,11 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useTheme } from './useTheme';
 import { useStore, level } from './store';
-import { DailyPage, PlanPage, CalendarPage, SettingsPage, useTheme } from './pages';
-import { AdvisorPage } from './AdvisorPage';
-// the A2→B2 course (~0.6 MB of lessons) loads only when one of its pages is opened
+const DailyPage = lazy(() => import('./pages').then((m) => ({ default: m.DailyPage })));
+const PlanPage = lazy(() => import('./pages').then((m) => ({ default: m.PlanPage })));
+const CalendarPage = lazy(() => import('./pages').then((m) => ({ default: m.CalendarPage })));
+const SettingsPage = lazy(() => import('./pages').then((m) => ({ default: m.SettingsPage })));
+const AdvisorPage = lazy(() => import('./AdvisorPage').then((m) => ({ default: m.AdvisorPage })));
 const B2Page = lazy(() => import('./B2Page').then((m) => ({ default: m.B2Page })));
 const MockPage = lazy(() => import('./B2Page').then((m) => ({ default: m.MockPage })));
 const PortfolioPage = lazy(() => import('./Portfolio').then((m) => ({ default: m.PortfolioPage })));
@@ -28,19 +31,30 @@ const PlacementPage = lazy(() => import('./Placement').then((m) => ({ default: m
 const ClipPage = lazy(() => import('./Clip').then((m) => ({ default: m.ClipPage })));
 const ClipsPage = lazy(() => import('./Clip').then((m) => ({ default: m.ClipsPage })));
 const EpisodePage = lazy(() => import('./Episode').then((m) => ({ default: m.EpisodePage })));
-import { CoursePage, UnitPlayer } from './Course';
-import { LessonPlayer } from './Lesson';
-import { SpeakHub, Survival, Calm, VoiceProgress } from './Speak';
-import { InterviewRoom } from './Interview';
+const CoursePage = lazy(() => import('./Course').then((m) => ({ default: m.CoursePage })));
+const UnitPlayer = lazy(() => import('./Course').then((m) => ({ default: m.UnitPlayer })));
+const LessonPlayer = lazy(() => import('./Lesson').then((m) => ({ default: m.LessonPlayer })));
+const SpeakHub = lazy(() => import('./Speak').then((m) => ({ default: m.SpeakHub })));
+const Survival = lazy(() => import('./Speak').then((m) => ({ default: m.Survival })));
+const Calm = lazy(() => import('./Speak').then((m) => ({ default: m.Calm })));
+const VoiceProgress = lazy(() => import('./Speak').then((m) => ({ default: m.VoiceProgress })));
+const InterviewRoom = lazy(() => import('./Interview').then((m) => ({ default: m.InterviewRoom })));
 import { TUTOR_API } from './audio';
-import { Builder } from './Builder';
-import { VideosPage, VideoPage, VocabPage } from './Videos';
-import { LearnPage } from './Learn';
-import { QuickRun } from './QuickRun';
+const Builder = lazy(() => import('./Builder').then((m) => ({ default: m.Builder })));
+const VideosPage = lazy(() => import('./Videos').then((m) => ({ default: m.VideosPage })));
+const VideoPage = lazy(() => import('./Videos').then((m) => ({ default: m.VideoPage })));
+const VocabPage = lazy(() => import('./Videos').then((m) => ({ default: m.VocabPage })));
+const LearnPage = lazy(() => import('./Learn').then((m) => ({ default: m.LearnPage })));
+const QuickRun = lazy(() => import('./QuickRun').then((m) => ({ default: m.QuickRun })));
 import { Disclaimer, celebrate, go } from './ui';
 import { reducedMotion } from './motion';
 import { useStudyTimer } from './studyTimer';
-import { Season, Snow, SoundHint } from './SeasonDecor';
+import { Season, Snow } from './SeasonDecor';
+import { SoundStatus } from './FocusSound';
+const Library = lazy(() => import('./Library').then(m => ({ default: m.Library })));
+const Reader = lazy(() => import('./Reader').then(m => ({ default: m.Reader })));
+const Words = lazy(() => import('./Words').then(m => ({ default: m.Words })));
+const Shift = lazy(() => import('./Shift').then(m => ({ default: m.Shift })));
 import { startMemberSync } from './membership';
 
 export const APP_NAME = 'Early Bird';
@@ -88,6 +102,8 @@ function XpChip({ xp }: { xp: number }) {
 const TABS: { path: string; icon: string; label: string; match: string[] }[] = [
   { path: '', icon: '☀️', label: 'วันนี้', match: ['', 'ep', 'mock', 'clip'] },
   { path: 'path', icon: '📚', label: 'บทเรียน', match: ['path', 'b2', 'clips', 'toeic', 'games'] },
+  { path: 'books', icon: '📖', label: 'ห้องสมุด', match: ['books', 'read', 'words'] },
+  { path: 'shift', icon: '💬', label: 'ฝึกพูด', match: ['shift'] },
   { path: 'more', icon: '☰', label: 'เพิ่มเติม', match: [] },
 ];
 
@@ -115,6 +131,10 @@ export default function App() {
   switch (a) {
     case '': page = <TodayPage />; break;
     case 'path': page = <PathPage />; break;
+    case 'books': page = <Library />; break;
+    case 'read': page = <Reader id={b} start={c} />; break;
+    case 'words': page = <Words />; break;
+    case 'shift': page = <Shift id={b} />; break;
     case 'more': page = <MorePage />; break;
     case 'account': page = <AccountPage />; break;
     case 'notion-done': page = <NotionDonePage payload={h.slice('/notion-done/'.length)} />; break;
@@ -152,7 +172,8 @@ export default function App() {
     case 'tutor': page = <TutorPage />; break;
     default: page = <TodayPage />;
   }
-  const tab = TABS.find((t) => t.match.includes(a)) ?? TABS[2];
+  const tab = TABS.find((t) => t.match.includes(a)) ?? TABS[TABS.length - 1];
+  const practice = ['read', 'words', 'shift'].includes(route);
   return (
     <>
       <header className="top">
@@ -167,7 +188,7 @@ export default function App() {
             <button className={`sound-toggle ${s.music ? 'on' : ''}`} aria-pressed={s.music} title={s.music ? 'ปิดเสียงประกอบ' : 'เปิดเสียงประกอบ'} onClick={() => setSettings({ music: !s.music })}>
               <span className="eq" aria-hidden="true"><i /><i /><i /></span><span className="sr">เสียงประกอบ</span>
             </button>
-            {xmas && route === 'home' && <SoundHint />}
+
           </span>
           <MeBadge />
           <XpChip xp={p.xp} />
@@ -176,16 +197,17 @@ export default function App() {
       </header>
       <div className="fx-scroll" aria-hidden="true" />
       <div className="fx-bg" aria-hidden="true"><i /><i /><i /></div>
-      {xmas && <Snow />}
+      {xmas && !practice && <Snow />}
+      <SoundStatus practice={practice || route === 'home' || route === 'books'} />
       {pal && <Suspense fallback={null}><Palette onClose={() => setPal(false)} /></Suspense>}
       <NotionAutoLog />
-      {TUTOR_API && route !== 'tutor' && <button className="tutor-fab" onClick={() => { sessionStorage.setItem('eb-tutor-from', location.hash); go('/tutor'); }} title="ถาม Mr.Pete"><span aria-hidden="true">🎓</span><b>ถาม Mr.Pete</b></button>}
+      {TUTOR_API && !practice && !['books','tutor','more','account','privacy'].includes(route) && <button className="tutor-fab" onClick={() => { sessionStorage.setItem('eb-tutor-from', location.hash); go('/tutor'); }} title="ถาม Mr.Pete"><span aria-hidden="true">🎓</span><b>ถาม Mr.Pete</b></button>}
       <main className="wrap"><div className="page-in" key={h}><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></div></main>
-      <footer className="foot">
+      {!practice && <footer className="foot">
         <Disclaimer />
         <p>เตรียมตัวจากรายละเอียดหลักสูตร สาขาวิชาภาษาอังกฤษ (V.67.3), Year Plan 2570 และปฏิทินการศึกษา 2570 ที่มหาวิทยาลัยเผยแพร่ เนื้อหาจริงในห้องขึ้นกับอาจารย์ผู้สอน วันที่อาจเปลี่ยนตามประกาศของมหาวิทยาลัย</p>
         <p className="small">เว็บนี้ใช้ reCAPTCHA ป้องกันบอต ภายใต้<a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">นโยบายความเป็นส่วนตัว</a>และ<a href="https://policies.google.com/terms" target="_blank" rel="noreferrer">ข้อกำหนด</a>ของ Google</p>
-      </footer>
+      </footer>}
     </>
   );
 }

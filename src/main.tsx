@@ -12,6 +12,7 @@ import './styles.css';
 import './modern.css';
 import './look3d.css';
 import './xmas.css';
+import './reading.css';
 
 document.documentElement.dataset.look = '3d';
 

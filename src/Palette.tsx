@@ -4,6 +4,9 @@ import { useStore } from './store';
 import { PATH } from './path';
 import { MORE } from './Today';
 import { go } from './ui';
+import { BOOKS } from './bookCatalog';
+import { bookUrl, GENRES, STYLES } from './reading';
+import scenes from '../content/shift.json';
 
 type Hit = { to: string; icon: string; label: string; note: string };
 
@@ -12,6 +15,14 @@ const PLACES: Hit[] = [
   { to: '/path', icon: '📚', label: 'เส้นทางของฉัน', note: 'บทเรียนทุกวัน' },
   ...MORE,
 ];
+const LIBRARY: Hit[] = BOOKS.map(book => ({
+  to: bookUrl(book.id), icon: '📖', label: book.title,
+  note: [GENRES[book.category], STYLES[book.style], book.level].join(' · '),
+}));
+const SHIFT: Hit[] = scenes.map(scene => ({
+  to: '/shift/' + scene.id, icon: '💬', label: scene.line,
+  note: ['Denali', scene.goal, scene.level].join(' · '),
+}));
 
 export default function Palette({ onClose }: { onClose: () => void }) {
   const { p } = useStore();
@@ -22,7 +33,7 @@ export default function Palette({ onClose }: { onClose: () => void }) {
   const hits = useMemo(() => {
     const k = q.trim().toLowerCase();
     const lessons: Hit[] = PATH.map((st) => ({ to: st.to, icon: done[st.id] ? '✅' : st.icon, label: st.title, note: `วันที่ ${st.day} · ${st.note}` }));
-    const all = k ? [...PLACES, ...lessons].filter((h) => `${h.label} ${h.note}`.toLowerCase().includes(k)) : PLACES;
+    const all = k ? [...PLACES, ...LIBRARY, ...SHIFT, ...lessons].filter((h) => `${h.label} ${h.note}`.toLowerCase().includes(k)) : PLACES;
     return all.slice(0, 12);
   }, [q, done]);
   useEffect(() => { input.current?.focus(); }, []);
@@ -31,7 +42,7 @@ export default function Palette({ onClose }: { onClose: () => void }) {
   return (
     <div className="pal-back" onClick={onClose}>
       <div className="pal" role="dialog" aria-modal="true" aria-label="ค้นหาด่วน" onClick={(e) => e.stopPropagation()}>
-        <input ref={input} value={q} placeholder="ค้นหาหน้า หรือชื่อบทเรียน…" aria-label="ค้นหา" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-activedescendant={hits[at] ? `pal-${at}` : undefined}
+        <input ref={input} value={q} placeholder="ค้นหาหนังสือ บทสนทนา หรือบทเรียน…" aria-label="ค้นหา" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-activedescendant={hits[at] ? `pal-${at}` : undefined}
           onChange={(e) => setQ(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === 'Escape') onClose();

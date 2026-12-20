@@ -2,6 +2,7 @@
 // Friendship is two one-sided grants: each person adds the other to their own list, which is what lets the other read their profile.
 import type { User } from 'firebase/auth';
 import { fb } from './membership';
+import { displayedStreak } from './streak';
 
 export type Profile = { name: string; avatar: string; cefr: string; petLevel: number; petName: string; streak: number; week: number; xp: number; code: string };
 export type Request = { id: string; from: string; to: string; name: string; avatar: string; accepted: boolean };
@@ -77,7 +78,10 @@ export async function loadFriends(): Promise<{ incoming: Request[]; outgoing: Re
   const list = await store.getDocs(store.collection(db, 'friends', user.uid, 'list'));
   const friends = await Promise.all(list.docs.map(async (d) => {
     const snap = await store.getDoc(store.doc(db, 'profiles', d.id)).catch(() => null);
-    return { uid: d.id, profile: snap?.exists() ? (snap.data() as Profile) : null };
+    if (!snap?.exists()) return { uid: d.id, profile: null };
+    const profile = snap.data() as Profile & { updatedAt?: { toMillis(): number } };
+    const streak = displayedStreak(profile.streak, profile.updatedAt?.toMillis() ?? 0);
+    return { uid: d.id, profile: { ...profile, streak } };
   }));
   return { incoming: incoming.filter((r) => !r.accepted), outgoing: outgoing.filter((r) => !r.accepted), friends };
 }

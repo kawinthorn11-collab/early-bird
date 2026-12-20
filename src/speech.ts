@@ -7,7 +7,7 @@ export const GREEN = { lo: -32, hi: -10 }; // dBFS window that reads as "clear a
 const SILENCE_DB = -45;
 
 /** Microphone recorder with a live loudness meter (Web Audio) and a loudness timeline for pause analysis. */
-export function useRecorder() {
+export function useRecorder(recognize = true) {
   const [rec, setRec] = useState(false);
   const [db, setDb] = useState(-90);
   const [err, setErr] = useState('');
@@ -20,7 +20,12 @@ export function useRecorder() {
   const startT = useRef(0);
   const asr = useRef<{ text: string; stop: () => void } | null>(null);
 
-  useEffect(() => () => stopTracks(), []);
+  const mounted = useRef(true);
+  const starting = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; asr.current?.stop(); stopTracks(); };
+  }, []);
 
   function stopTracks() {
     cancelAnimationFrame(raf.current);
@@ -31,9 +36,12 @@ export function useRecorder() {
   }
 
   async function start() {
+    if (!mounted.current || starting.current || stream.current) return;
+    starting.current = true;
     setErr('');
     try {
       const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      if (!mounted.current) { s.getTracks().forEach(t => t.stop()); return; }
       stream.current = s;
       duckMusic(true);
       const c = new AudioContext(); ctx.current = c;
@@ -55,18 +63,19 @@ export function useRecorder() {
       parts.current = [];
       m.ondataavailable = (e) => e.data.size && parts.current.push(e.data);
       m.start(250); mr.current = m; startT.current = Date.now();
-      asr.current = webSpeechListen();
+      asr.current = recognize ? webSpeechListen() : null;
       setRec(true);
     } catch (e) {
+      stopTracks();
       setErr(location.protocol === 'http:' && location.hostname !== 'localhost' ? 'มือถือต้องเปิดผ่าน https หรือ localhost ถึงจะใช้ไมค์ได้ (ดู README)' : 'เปิดไมค์ไม่ได้: ' + (e as Error).message);
-    }
+    } finally { starting.current = false; }
   }
 
   function stop(): Promise<{ blob: Blob; seconds: number; timeline: number[]; webText: string }> {
     return new Promise((resolve) => {
       const m = mr.current;
       const webText = asr.current?.text ?? ''; asr.current?.stop();
-      if (!m) return resolve({ blob: new Blob(), seconds: 0, timeline: [], webText });
+      if (!m || m.state === 'inactive') return resolve({ blob: new Blob(), seconds: 0, timeline: [], webText });
       m.onstop = () => {
         stopTracks(); setRec(false); setDb(-90);
         resolve({ blob: new Blob(parts.current, { type: m.mimeType }), seconds: (Date.now() - startT.current) / 1000, timeline: [...timeline.current], webText: asr.current?.text || webText });
