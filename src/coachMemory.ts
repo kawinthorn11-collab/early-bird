@@ -14,6 +14,17 @@ export function conversation(uid: string, temporary: boolean) {
 
 export const GUEST_PRACTICE = 'You are the customer. I am your server. Ask for one thing in simple English.';
 
+// A trailing unanswered question can be retried, or replaced by a new one.
+// Do not include it as another instruction when asking for something else.
+export function nextQuestion(history: ChatLine[], text: string, retry = false): ChatLine[] {
+  const tail = history.at(-1);
+  if (tail?.role === 'user') {
+    if (retry && tail.content === text) return history;
+    history = history.slice(0,-1);
+  }
+  return [...history, {role:'user', content:text}];
+}
+
 export function chatRequest(lines: ChatLine[], voice: boolean, personal?: { progress: Progress; memory: Memory; from: string }) {
   return {
     messages: lines.slice(-12).map(m => ({ role: m.role, content: m.content.slice(0, 2000) })),

@@ -31,3 +31,13 @@ assert.match(summary, /Target phrase: Would you like/);
 assert.doesNotMatch(summary, /private text/);
 assert.doesNotMatch(tutorContext(trial, '#/guide/invalid-title', D), /invalid-title|Current Denali unit/);
 console.log('tutor context tests passed');
+
+const { nextQuestion } = await import('../src/coachMemory');
+const prompt = nextQuestion([], 'Water, please.');
+const secondTry = nextQuestion(prompt, 'Water, please.', true);
+assert.deepEqual(secondTry,prompt);
+assert.equal(nextQuestion(secondTry,'Soup, please.').length,1);
+assert.equal(nextQuestion(secondTry,'Soup, please.')[0].content,'Soup, please.');
+const chat = [...prompt,{role:'assistant' as const,content:'Certainly.'}];
+assert.equal(nextQuestion(chat,'Can I get ice?').length,3);
+assert.equal(chat.length,2);

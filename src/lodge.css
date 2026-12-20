@@ -18,19 +18,19 @@
   --l-paper:#10221d; --l-card:#192f28; --l-red:#ff9dae; --l-shadow:0 3px 0 #0002,0 12px 25px -17px #0004;
  }
 }
-:root[data-look]:is([data-route="home"],[data-route="unit"],[data-route="journal"],[data-route="check"],[data-route="guide"],[data-route="path"],[data-route="books"],[data-route="read"],[data-route="words"],[data-route="mini"],[data-route="shift"],[data-route="pet"],[data-route="ep"],[data-route="mock"],[data-route="b2"],[data-route="account"],[data-route="more"]) {
+:root[data-look]:is([data-route="home"],[data-route="unit"],[data-route="journal"],[data-route="check"],[data-route="guide"],[data-route="path"],[data-route="books"],[data-route="read"],[data-route="words"],[data-route="mini"],[data-route="shift"],[data-route="pet"],[data-route="ep"],[data-route="mock"],[data-route="b2"],[data-route="account"],[data-route="tutor"],[data-route="more"]) {
   --ink:var(--l-ink); --muted:var(--l-muted); --surface:var(--l-card); --paper:var(--l-paper);
   --eb-panel:var(--l-card); --eb-stroke:var(--l-line); --eb-action:var(--l-accent); --eb-lift:var(--l-shadow);
   --sage-ink:var(--l-green); --sage:var(--l-tag); --key-edge:#8c1833;
 }
 :root[data-look="scrapbook"] { --l-line:var(--l-ink); --l-shadow:3px 3px var(--ink); }
-:root[data-look]:is([data-route="home"],[data-route="unit"],[data-route="journal"],[data-route="check"],[data-route="guide"],[data-route="path"],[data-route="books"],[data-route="read"],[data-route="words"],[data-route="mini"],[data-route="shift"],[data-route="pet"],[data-route="ep"],[data-route="mock"],[data-route="b2"],[data-route="account"],[data-route="more"]) body {
+:root[data-look]:is([data-route="home"],[data-route="unit"],[data-route="journal"],[data-route="check"],[data-route="guide"],[data-route="path"],[data-route="books"],[data-route="read"],[data-route="words"],[data-route="mini"],[data-route="shift"],[data-route="pet"],[data-route="ep"],[data-route="mock"],[data-route="b2"],[data-route="account"],[data-route="tutor"],[data-route="more"]) body {
   background:var(--paper); color:var(--ink);
 }
-:root[data-look]:is([data-route="home"],[data-route="unit"],[data-route="journal"],[data-route="check"],[data-route="guide"],[data-route="path"],[data-route="books"],[data-route="read"],[data-route="words"],[data-route="mini"],[data-route="shift"],[data-route="pet"],[data-route="ep"],[data-route="mock"],[data-route="b2"],[data-route="account"],[data-route="more"]) :is(.fx-bg,.fx-scroll) { display:none; }
-:root[data-look] :is(.lodge,.journal-page,.path-lodge,.micro,.eb-library,.checkout,.eb-reader,.acc,.study-map,.eb-words,.eb-shift) :focus-visible { outline:3px solid var(--l-green); outline-offset:3px; }
-:root[data-look] :is(.lodge,.journal-page,.path-lodge,.micro,.eb-library,.checkout,.eb-reader,.acc,.study-map,.eb-words,.eb-shift) .eb-primary { border-radius:14px; }
-:root[data-look] :is(.lodge,.journal-page,.path-lodge,.micro,.eb-library,.checkout,.eb-reader,.acc,.study-map,.eb-words,.eb-shift) .eb-link { color:var(--l-green); }
+:root[data-look]:is([data-route="home"],[data-route="unit"],[data-route="journal"],[data-route="check"],[data-route="guide"],[data-route="path"],[data-route="books"],[data-route="read"],[data-route="words"],[data-route="mini"],[data-route="shift"],[data-route="pet"],[data-route="ep"],[data-route="mock"],[data-route="b2"],[data-route="account"],[data-route="tutor"],[data-route="more"]) :is(.fx-bg,.fx-scroll) { display:none; }
+:root[data-look] :is(.lodge,.journal-page,.path-lodge,.micro,.eb-library,.checkout,.eb-reader,.acc,.study-map,.eb-words,.eb-shift,.tutor) :focus-visible { outline:3px solid var(--l-green); outline-offset:3px; }
+:root[data-look] :is(.lodge,.journal-page,.path-lodge,.micro,.eb-library,.checkout,.eb-reader,.acc,.study-map,.eb-words,.eb-shift,.tutor) .eb-primary { border-radius:14px; }
+:root[data-look] :is(.lodge,.journal-page,.path-lodge,.micro,.eb-library,.checkout,.eb-reader,.acc,.study-map,.eb-words,.eb-shift,.tutor) .eb-link { color:var(--l-green); }
 .eb-icon { display:inline-block; flex:none; vertical-align:middle; }
 :root[data-look] .top { border-bottom:1px solid var(--l-line); min-height:72px; gap:13px; background:var(--l-card); box-shadow:none; padding-block:12px; }
 :root[data-look] .top button { -webkit-tap-highlight-color:transparent; }

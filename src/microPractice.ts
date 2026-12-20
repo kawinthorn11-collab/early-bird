@@ -80,11 +80,11 @@ export function optionsFor(id: string, values: string[], day = todayISO()) {
   return options;
 }
 
-export function finishMicro(p: Progress, id: string, day = todayISO()) {
+export function finishMicro(p: Progress, id: string, day = todayISO(), again = false) {
   const history = p.recall ??= {};
   const prior = history[id];
   if (prior?.date === day) return;
-  const difficult = p.days[day]?.done?.includes('miss-' + id) ?? false;
+  const difficult = again || !!p.days[day]?.done?.includes('miss-' + id);
   const intervals = [1,3,7,14,30];
   const stage = difficult ? 0 : Math.min((prior?.stage ?? 0) + 1, intervals.length-1);
   history[id] = { date:day, at:Date.now(), stage, difficult, due:addDays(day, intervals[stage]) };

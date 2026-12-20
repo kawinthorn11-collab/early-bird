@@ -85,8 +85,8 @@ export function LoanStrip({ loan }: { loan: Loan }) {
 
 export function LoanShelf({ onReturn }: { onReturn?: (title:string) => void } = {}) {
   const { p } = useStore();
-  const { loans, now, status } = useLoans();
-  const [returned,setReturned] = useState('');
+  const { loans, now, status, returned: lastId } = useLoans();
+  const returned = lastId && !onReturn && findBook(lastId)?.title;
   return <section className="loan-shelf" id="loans" aria-label="ชั้นยืมของฉัน">
     <div className="loan-line">
       <span className="loan-title"><Icon name="book"/> ชั้นยืมของฉัน</span>
@@ -110,7 +110,7 @@ export function LoanShelf({ onReturn }: { onReturn?: (title:string) => void } = 
             <strong>{mark?.finished ? 'อ่านอีกครั้ง' : mark?.at ? 'อ่านต่อหน้า ' + mark.page : 'เปิดอ่าน'} <Icon name="arrow" size={14}/></strong>
           </span>
         </button>
-        <ReturnBook loan={loan} onReturn={() => (onReturn ?? setReturned)(book?.title ?? loan.book)} />
+        <ReturnBook loan={loan} onReturn={() => onReturn?.(book?.title ?? loan.book)} />
       </article>;
     })}</div>}
   </section>;

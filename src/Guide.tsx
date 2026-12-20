@@ -86,9 +86,9 @@ export function Guide({ id }: {id?:string}) {
         <ResponseBox id={key} label={'วลี · '+lesson.title} example={lesson.answer} task={lesson.line+' Try using '+lesson.phrase}
           hint={lesson.hint} sound={sound+'answer.webm'} partner={[6,9,12].includes(unit.id)?'coworker':'guest'} minimumWords={3}
           onRetry={()=>{setLapsed(false);move(2);}}
-          onDone={()=>{
+          reviewId={key} onDone={again=>{
             reward(!p.practice?.[key+'/'+day]);
-            update(pp=>finishMicro(pp,key));
+            update(pp=>finishMicro(pp,key,todayISO(),again));
             move(3);
           }}/>
         {stage===3 && <div className="micro-after">

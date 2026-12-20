@@ -185,8 +185,8 @@ export default function App() {
     default: page = <TodayPage />;
   }
   const tab = TABS.find((t) => t.match.includes(a)) ?? TABS[TABS.length - 1];
-  const docked = ['home','unit','path','journal','books','read','words','shift','mini','guide','check','more','account','pet'].includes(route);
-  const practice = ['read', 'words', 'shift', 'mini', 'guide', 'check'].includes(route);
+  const docked = ['home','unit','path','journal','books','read','words','shift','mini','guide','check','more','account','pet','tutor'].includes(route);
+  const practice = ['read', 'words', 'shift', 'mini', 'guide', 'check', 'tutor'].includes(route);
   return (
     <>
       <div className={docked?"app-shell docked":"app-shell"}>

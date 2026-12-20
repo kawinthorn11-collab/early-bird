@@ -5,10 +5,11 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { HAS_SERVER, TUTOR_API, TUTOR_HEAR, TUTOR_VOICE, playBlob, stopAll } from './audio';
 import { idToken } from './membership';
 import { go } from './ui';
+import { Icon } from './Icon';
 import { useRecorder } from './speech';
 import { useStore } from './store';
 import { Listen } from './Response';
-import { GUEST_PRACTICE, blankMemory, chatRequest, conversation, previousTopic, setChat, setMemory, useCoachId, type ChatLine as Msg, type Memory } from './coachMemory';
+import { GUEST_PRACTICE, nextQuestion, blankMemory, chatRequest, conversation, previousTopic, setChat, setMemory, useCoachId, type ChatLine as Msg, type Memory } from './coachMemory';
 
 
 const QUICK_STARTERS = [
@@ -65,6 +66,7 @@ function Chat({ uid, temporary }: { uid: string; temporary: boolean }) {
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  const [slow, setSlow] = useState(false);
   const [talk, setTalk] = useState(false);
   const [phase, setPhase] = useState<Phase>('idle');
   const end = useRef<HTMLDivElement>(null);
@@ -81,15 +83,23 @@ function Chat({ uid, temporary }: { uid: string; temporary: boolean }) {
   const to = (ph: Phase) => { phaseRef.current = ph; setPhase(ph); };
 
   useEffect(() => { if (!busy && !temporary) setChat(uid, msgs); }, [msgs, busy, temporary, uid]);
-  useEffect(() => { if (msgs.length) end.current?.scrollIntoView({ block: 'end' }); }, [msgs]);
+  useEffect(() => { if (msgs.length) end.current?.scrollIntoView({ block: 'end' }); }, [msgs,err,slow]);
+  const awaiting = busy && msgs.at(-1)?.role === 'assistant' && !msgs.at(-1)?.content;
+  useEffect(() => {
+    if (!awaiting) { setSlow(false); return; }
+    const timer = setTimeout(() => setSlow(true), 5000);
+    return () => clearTimeout(timer);
+  }, [awaiting]);
   useEffect(() => () => { stop.current?.abort(); talkRef.current = false; stopAll(); }, []);
 
-  async function ask(text: string, voice = false, onText?: (sofar: string) => void): Promise<string> {
+  async function ask(text: string, voice = false, onText?: (sofar: string) => void, retry = false): Promise<string> {
     const t = text.trim();
     if (!t || guest || busyRef.current) return '';
-    const next: Msg[] = [...msgsRef.current, { role: 'user', content: t }];
+    // A failed turn stays visible. Reuse that turn on a retry without clearing a new draft.
+    const next = nextQuestion(msgsRef.current, t, retry);
     setMsgs([...next, { role: 'assistant', content: '' }]);
-    setQ(''); setErr(''); setBusy(true); busyRef.current = true;
+    if (!retry) setQ('');
+    setErr(''); setBusy(true); busyRef.current = true;
     const ac = new AbortController(); stop.current = ac;
     let out = '';
     try {
@@ -104,9 +114,13 @@ function Chat({ uid, temporary }: { uid: string; temporary: boolean }) {
         setMsgs([...next, { role: 'assistant', content: out }]);
         onText?.(out);
       }
+      if (!out.trim()) throw new Error('ยังไม่ได้รับคำตอบจาก Mr.Pete');
     } catch (e) {
-      if ((e as Error).name !== 'AbortError') setErr(`Mr.Pete ตอบไม่ได้ตอนนี้: ${(e as Error).message}`);
-      if (!out) setMsgs(next);
+      if ((e as Error).name !== 'AbortError') {
+        const reason=(e as Error).message;
+        setErr(/[ก-๙]/.test(reason) ? reason : 'ติดต่อ Mr.Pete ไม่ได้ในตอนนี้ ลองตรวจอินเทอร์เน็ตแล้วส่งอีกครั้ง');
+      }
+      if (!out.trim()) setMsgs(next);
     } finally { setBusy(false); busyRef.current = false; stop.current = null; }
     return out;
   }
@@ -207,65 +221,76 @@ function Chat({ uid, temporary }: { uid: string; temporary: boolean }) {
   const level = Math.max(0, Math.min(1, (rec.db + 60) / 45));
   return (
     <div className="tutor">
-      <div className="tutor-head">
-        <span className="tutor-face pete-icon" aria-hidden="true" />
-        <div>
-          <h1 className="sb-page-h">Mr.Pete</h1>
-          <p className="sb-page-sub">{temporary ? 'ซ้อมชั่วคราว · English only' : 'ติวเตอร์ส่วนตัว ถามได้ทั้งเรื่องเรียนและเรื่องที่หนักใจ'}</p>
+      <div className="tutor-thread" role="region" aria-label="บทสนทนากับ Mr.Pete">
+        <div className="tutor-head">
+          <span className="tutor-face pete-icon" aria-hidden="true" />
+          <div>
+            <h1 className="sb-page-h">Mr.Pete</h1>
+            <p className="sb-page-sub">{temporary ? 'ซ้อมชั่วคราว · English only' : 'ติวเตอร์ภาษาอังกฤษส่วนตัว'}</p>
+          </div>
+          {msgs.length > 0 && !busy && !talk && <button className="link" onClick={() => { remember({ recent: memory.remember ? previousTopic(msgs) : '' }); setMsgs([]); setErr(''); setQ(''); }}>เริ่มคุยใหม่</button>}
         </div>
-        {msgs.length > 0 && !busy && !talk && <button className="link" onClick={() => { remember({ recent: memory.remember ? previousTopic(msgs) : '' }); setMsgs([]); setErr(''); setQ(''); }}>เริ่มคุยใหม่</button>}
-      </div>
 
-      {!guest && <div className="tutor-mode">
-        <a aria-current={!temporary ? 'page' : undefined} href="#/tutor">แชตหลัก</a>
-        <a aria-current={temporary ? 'page' : undefined} href="#/tutor/quick">ซ้อมชั่วคราว</a>
-      </div>}
-      {!guest && temporary && <p className="eb-note">ส่งเฉพาะบทสนทนารอบนี้ให้ AI ไม่แนบประวัติหรือความจำ ไม่นับเวลาและวันเรียน ออกจากหน้านี้แล้วแชตซ้อมจะหายไป ใช้โควตาคำถามตามปกติ</p>}
-      {!guest && !temporary && <details className="eb-memory eb-paper">
-        <summary>ความจำของ Mr.Pete{memory.nickname ? ' · ' + memory.nickname : ''}{memory.english ? ' · English only' : ''}</summary>
-        <p>แชต 40 ข้อความล่าสุดและบันทึกอยู่ในเบราว์เซอร์นี้ แยกตามบัญชี เมื่อถาม AI จะใช้ 12 ข้อความล่าสุด พร้อมบันทึกและสรุปการเรียน ใช้ชื่อเล่นได้และไม่ควรใส่ข้อมูลลับ</p>
-        <label>ให้เรียกว่าอะไร<input maxLength={32} value={memory.nickname} onChange={e => remember({ nickname: e.target.value })} placeholder="ชื่อเล่น" /></label>
-        <label>เป้าหมาย<input value={memory.goal} maxLength={180} onChange={e => remember({ goal: e.target.value })} placeholder="Work and Travel at a restaurant in Denali" /></label>
-        <label>สิ่งที่อยากให้จำ<textarea rows={3} value={memory.notes} maxLength={480} onChange={e => remember({ notes: e.target.value })} placeholder="ฉันอยากให้ถามทีละคำถาม ช่วยแก้ทีละจุด" /></label>
-        <label><input type="checkbox" checked={memory.english} onChange={e => remember({ english: e.target.checked })} /> ใช้ภาษาอังกฤษง่าย ๆ ทั้งแชต</label>
-        <label><input type="checkbox" checked={memory.remember} onChange={e => remember({ remember: e.target.checked, recent: '' })} /> จำหัวข้อจาก 3 คำถามล่าสุดเมื่อเริ่มแชตใหม่</label>
-        {memory.recent && <p>คุยครั้งก่อน · {memory.recent}</p>}
-        <div className="eb-actions"><small>บันทึกอัตโนมัติในเครื่องนี้</small>
-          <button className="eb-link" disabled={busy || talk} onClick={() => {
-            if (!confirm('ล้างทั้งแชตและบันทึกความจำของบัญชีนี้บนอุปกรณ์นี้?')) return;
-            remember(blankMemory()); setMsgs([]); setQ(''); setErr(''); setChat(uid, []);
-          }}>ล้างแชตและความจำ</button></div>
-      </details>}
-      {saved && <p role="status" className="eb-note">{saved}</p>}
-      {!TUTOR_API && <p className="tutor-off">แอปชุดนี้ยังไม่ได้เชื่อม Mr.Pete</p>}
-      {guest && <p className="tutor-off">Mr.Pete ใช้ได้เมื่อเข้าสู่ระบบ (ฟรี ใช้บัญชี Google ได้เลย) <button className="link" onClick={() => go('/account')}>เข้าสู่ระบบ →</button></p>}
+        {!guest && <div className="tutor-mode">
+          <a aria-current={!temporary ? 'page' : undefined} href="#/tutor">แชตหลัก</a>
+          <a aria-current={temporary ? 'page' : undefined} href="#/tutor/quick">ซ้อมชั่วคราว</a>
+        </div>}
+        {!guest && temporary && <p className="eb-note">AI เห็นเฉพาะแชตนี้ ออกจากหน้าแล้วข้อความจะหายไป ไม่นับเวลาและวันเรียน ใช้โควตาตามปกติ</p>}
+        {!guest && !temporary && <details className="eb-memory eb-paper">
+          <summary>ความจำของ Mr.Pete{memory.nickname ? ' · ' + memory.nickname : ''}{memory.english ? ' · English only' : ''}</summary>
+          <p>แชต 40 ข้อความล่าสุดและบันทึกอยู่ในเบราว์เซอร์นี้ แยกตามบัญชี เมื่อถาม AI จะใช้ 12 ข้อความล่าสุด พร้อมบันทึกและสรุปการเรียน ใช้ชื่อเล่นได้และไม่ควรใส่ข้อมูลลับ</p>
+          <label>ให้เรียกว่าอะไร<input maxLength={32} value={memory.nickname} onChange={e => remember({ nickname: e.target.value })} placeholder="ชื่อเล่น" /></label>
+          <label>เป้าหมาย<input value={memory.goal} maxLength={180} onChange={e => remember({ goal: e.target.value })} placeholder="Work and Travel at a restaurant in Denali" /></label>
+          <label>สิ่งที่อยากให้จำ<textarea rows={3} value={memory.notes} maxLength={480} onChange={e => remember({ notes: e.target.value })} placeholder="ฉันอยากให้ถามทีละคำถาม ช่วยแก้ทีละจุด" /></label>
+          <label><input type="checkbox" checked={memory.english} onChange={e => remember({ english: e.target.checked })} /> ใช้ภาษาอังกฤษง่าย ๆ ทั้งแชต</label>
+          <label><input type="checkbox" checked={memory.remember} onChange={e => remember({ remember: e.target.checked, recent: '' })} /> จำหัวข้อจาก 3 คำถามล่าสุดเมื่อเริ่มแชตใหม่</label>
+          {memory.recent && <p>คุยครั้งก่อน · {memory.recent}</p>}
+          <div className="eb-actions"><small>บันทึกอัตโนมัติในเครื่องนี้</small>
+            <button className="eb-link" disabled={busy || talk} onClick={() => {
+              if (!confirm('ล้างทั้งแชตและบันทึกความจำของบัญชีนี้บนอุปกรณ์นี้?')) return;
+              remember(blankMemory()); setMsgs([]); setQ(''); setErr(''); setChat(uid, []);
+            }}>ล้างแชตและความจำ</button></div>
+        </details>}
+        {saved && <p role="status" className="eb-note">{saved}</p>}
+        {!TUTOR_API && <p className="tutor-off">แอปชุดนี้ยังไม่ได้เชื่อม Mr.Pete</p>}
+        {guest && <p className="tutor-off">Mr.Pete ใช้ได้เมื่อเข้าสู่ระบบ (ฟรี ใช้บัญชี Google ได้เลย) <button className="link" onClick={() => go('/account')}>เข้าสู่ระบบ →</button></p>}
 
-      <div className="tutor-log" aria-live="polite">
-        {!msgs.length && (
-          <div className="tutor-hi">
-            {temporary ? <p>เริ่มจากประโยคเดียว พิมพ์เองหรือเลือกคำถามด้านล่างได้เลย</p> : <p>สวัสดีครับ ผม Mr.Pete ไม่เข้าใจตรงไหนถามได้เลย ทั้งแกรมมาร์ ศัพท์ การบ้าน หรืออยากปรึกษาเรื่องชีวิตก็ได้ครับ{TUTOR_HEAR ? ' กด 🎤 เพื่อคุยกับผมด้วยเสียงได้ด้วย' : ''}</p>}
-            <div className="tutor-chips">{(temporary ? QUICK_STARTERS : STARTERS).map((s) => <button key={s} onClick={() => ask(s)} disabled={!TUTOR_API || guest}>{s}</button>)}</div>
-          </div>
-        )}
-        {msgs.map((m, i) => (
-          <div key={i} className={`tutor-msg ${m.role}`}>
-            {m.role === 'assistant' && <span className="tutor-av pete-icon" aria-hidden="true" />}
-            <div className="tutor-bub">{m.content ? fmt(m.content) : <span className="tutor-dots" aria-label="กำลังคิด"><i /><i /><i /></span>}
-              {m.role === 'assistant' && m.content && !busy && !talk && /[a-z]/i.test(m.content) && !/[\u0E00-\u0E7F]/.test(m.content) &&
-                <div className="eb-actions"><Listen line={m.content.replace(/\*/g, '')} title="ฟังประโยค" /><Listen line={m.content.replace(/\*/g, '')} slow /></div>}
-              {m.content && !busy && !guest && !temporary && <button className="eb-remember" onClick={() => {
-                const more = [memory.notes, m.content].filter(Boolean).join('\n');
-                if (more.length > 480) return setSaved('ข้อความยาวเกินพื้นที่บันทึก เลือกพิมพ์เฉพาะส่วนสำคัญในช่องความจำได้เลย');
-                remember({ notes: more }); setSaved('เก็บข้อความนี้ในความจำแล้ว แก้ไขได้ที่ความจำของ Mr.Pete');
-              }}>＋ ให้จำ</button>}
+        <div className="tutor-log" aria-live="polite">
+          {!msgs.length && (
+            <div className="tutor-hi">
+              <p>{temporary ? 'ลองคุยเป็นภาษาอังกฤษสักรอบ' : 'วันนี้อยากฝึกเรื่องไหนครับ'}</p>
+              <div className="tutor-chips">{(temporary ? QUICK_STARTERS : STARTERS).map((s,i) =>
+                <button key={s} onClick={() => ask(s)} disabled={!TUTOR_API || guest}>
+                  <Icon name={i===0?'cutlery':i===1?'book':'speech'} size={18}/>
+                  <span lang={/[ก-๙]/.test(s)?'th':'en'}>{s}</span><Icon name="next" size={15}/>
+                </button>)}</div>
             </div>
-            {TUTOR_VOICE && m.role === 'assistant' && m.content && !talk && !(busy && i === msgs.length - 1) && <button className="tutor-say" onClick={() => say(m.content)} aria-label="ฟังคำตอบนี้" title="ฟังคำตอบนี้">🔊</button>}
-          </div>
-        ))}
-        {err && <p className="tutor-err" role="alert">{err}</p>}
-        <div ref={end} />
-      </div>
+          )}
+          {msgs.map((m, i) => (
+            <div key={i} className={`tutor-msg ${m.role}`}>
+              {m.role === 'assistant' && <span className="tutor-av pete-icon" aria-hidden="true" />}
+              <div className="tutor-bub">{m.content ? fmt(m.content) : <span className="tutor-dots" aria-label="กำลังคิด"><i /><i /><i /></span>}
+                {m.role === 'assistant' && m.content && !busy && !talk && /[a-z]/i.test(m.content) && !/[\u0E00-\u0E7F]/.test(m.content) &&
+                  <div className="eb-actions"><Listen line={m.content.replace(/\*/g, '')} title="ฟังประโยค" /><Listen line={m.content.replace(/\*/g, '')} slow /></div>}
+                {m.content && !busy && !guest && !temporary && <button className="eb-remember" onClick={() => {
+                  const more = [memory.notes, m.content].filter(Boolean).join('\n');
+                  if (more.length > 480) return setSaved('ข้อความยาวเกินพื้นที่บันทึก เลือกพิมพ์เฉพาะส่วนสำคัญในช่องความจำได้เลย');
+                  remember({ notes: more }); setSaved('เก็บข้อความนี้ในความจำแล้ว แก้ไขได้ที่ความจำของ Mr.Pete');
+                }}>＋ ให้จำ</button>}
+              </div>
+              {TUTOR_VOICE && m.role === 'assistant' && m.content && !talk && !(busy && i === msgs.length - 1) && <button className="tutor-say" onClick={() => say(m.content)} aria-label="ฟังคำตอบนี้" title="ฟังคำตอบนี้">🔊</button>}
+            </div>
+          ))}
+          {slow && awaiting && <p role="status" className="tutor-wait">กำลังรอคำตอบจาก Mr.Pete · พิมพ์คำถามถัดไปไว้ก่อนได้</p>}
+          {err && <p className="tutor-err" role="alert">{err}</p>}
+          {!talk && !busy && msgs.at(-1)?.role==='user' && <div className="eb-actions tutor-again">
+            <button className="eb-tool" onClick={()=>ask(msgs.at(-1)!.content,false,undefined,true)}>ลองส่งคำถามเดิมอีกครั้ง</button>
+            <small>ใช้โควตาเมื่อกดส่งอีกครั้ง</small>
+          </div>}
+          <div ref={end} />
+        </div>
 
+      </div>
       {talk ? (
         <div className={`tutor-talk ${phase}`}>
           <button className="tutor-orb" style={{ '--lv': phase === 'listen' ? level : 0 } as CSSProperties} onClick={tapOrb} aria-label={phase === 'listen' ? 'ส่งเลย' : phase === 'speak' ? 'พูดแทรก' : PHASE[phase]}>
@@ -278,7 +303,7 @@ function Chat({ uid, temporary }: { uid: string; temporary: boolean }) {
       ) : (
         <form className="tutor-box" onSubmit={(e) => { e.preventDefault(); ask(q); }}>
           {TUTOR_HEAR && <button type="button" className="tutor-mic" onClick={startTalk} disabled={!TUTOR_API || busy} aria-label="คุยกับ Mr.Pete ด้วยเสียง" title="คุยด้วยเสียง">🎤</button>}
-          <textarea value={q} rows={2} placeholder="พิมพ์คำถาม… (Enter ส่ง, Shift+Enter ขึ้นบรรทัดใหม่)" aria-label="คำถามถึง Mr.Pete" maxLength={2000} disabled={!TUTOR_API || guest}
+          <textarea value={q} rows={2} placeholder={temporary ? 'Type a reply…' : 'พิมพ์คำถามถึง Mr.Pete…'} aria-label="คำถามถึง Mr.Pete" maxLength={2000} disabled={!TUTOR_API || guest}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); ask(q); } }} />
           {busy
@@ -286,7 +311,7 @@ function Chat({ uid, temporary }: { uid: string; temporary: boolean }) {
             : <button type="submit" className="primary" disabled={!q.trim() || !TUTOR_API || guest}>ส่ง</button>}
         </form>
       )}
-      <p className="small muted">Mr.Pete เป็น AI อาจตอบผิดได้ เรื่องสำคัญให้เช็กกับอาจารย์อีกครั้ง {temporary ? 'แอปไม่เก็บแชตซ้อมลงเครื่อง' : 'แชตเก็บไว้ในเครื่องนี้'} คำถามส่งไปให้ AI ภายนอกตอบ ดู<a href="#/privacy">ความเป็นส่วนตัว</a></p>
+      <p className="small muted tutor-terms">คำถามส่งให้ AI ภายนอกซึ่งอาจตอบผิดได้ · <a href="#/privacy">ความเป็นส่วนตัว</a></p>
     </div>
   );
 }

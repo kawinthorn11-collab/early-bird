@@ -40,6 +40,7 @@ function ShelfBook({ book, eager }: { book: Book; eager: boolean }) {
 
 export function Library() {
   const { p } = useStore();
+  const { returned } = useLoans();
   const [f, set] = useState(lastFilter);
   const [filtersOpen, toggleFilters] = useState(false);
   const applied = [f.level,f.style,f.genre,f.sort !== 'pick'].filter(Boolean).length;
@@ -49,7 +50,7 @@ export function Library() {
     set(lastFilter);
   };
   useEffect(() => {
-    const y = backY;
+    const y = returned ? 0 : backY;
     backY = 0;
     if (!y) return;
     const raf = requestAnimationFrame(() => scrollStudy(y));

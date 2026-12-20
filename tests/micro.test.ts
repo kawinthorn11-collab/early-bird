@@ -73,6 +73,14 @@ for (const interval of [3,7,14,30,30]) {
   assert.equal(onPhone.recall![b.id].due,addDays(due,interval));
 }
 assert.equal(pantry(onPhone).length,6);
+const early=emptyProgress();
+recordPractice(early,sessionId(c.id),c.goal,'Another example',false);
+finishMicro(early,c.id,today,true);
+assert.equal(early.recall![c.id].due,addDays(today,1),'a learner can ask for an earlier review despite correct answers');
+assert.equal(early.days[today].done.includes('miss-'+c.id),false);
+assert.equal(activitiesOf(early).find(x=>x.path==='/mini/'+c.id)?.due,addDays(today,1));
+finishMicro(early,c.id,today,false);
+assert.equal(early.recall![c.id].due,addDays(today,1),'another attempt today leaves the original plan alone');
 assert.ok(isPracticeRoute('#/mini/'+a.id));
 assert.equal(isPracticeRoute('#/books'),false);
 console.log('60 listening and speaking rounds, resume, retakes, daily pet reward, spaced recall and private Notion activity passed');

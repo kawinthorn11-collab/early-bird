@@ -150,9 +150,9 @@ export function Micro({ id }: { id?:string }) {
           </>}
           <ResponseBox id={sessionId(scene.id)} task={scene.line} label={scene.goal} example={scene.answer}
             hint={scene.hint} sound={prefix+'-answer.webm'} partner={coworker?'coworker':'guest'} minimumWords={2}
-            onDone={()=>{
+            reviewId={scene.id} onDone={again=>{
               setReward({xp:!completeToday(p,scene.id), snack:!p.days[today]?.done.includes('mini-snack')});
-              update(pp=>finishMicro(pp,scene.id));
+              update(pp=>finishMicro(pp,scene.id,todayISO(),again));
               setFinished(true);
             }} onRetry={()=>setFinished(false)}/>
           {finished && <div className="micro-after">

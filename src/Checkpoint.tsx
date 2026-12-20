@@ -106,9 +106,9 @@ function FinalRound({ unit }: { unit:Unit }) {
         <ResponseBox id={id} label={'พิชิตหน่วย '+unit.id+' · '+unit.title} task={unit.line} example={unit.answer} hint={unit.hint}
           minimumWords={3} sound={file+'answer.webm'} partner={[6,9].includes(unit.id)?'coworker':'guest'}
           onRetry={()=>advance(2)}
-          onDone={()=>{
+          reviewId={id} onDone={again=>{
             gained(!p.practice?.[id+'/'+today]);
-            update(pp=>finishMicro(pp,id));
+            update(pp=>finishMicro(pp,id,todayISO(),again));
             changeStep(3);
           }}/>
         {stage===3 && <div className="micro-after">

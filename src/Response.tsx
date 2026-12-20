@@ -65,7 +65,7 @@ export function Coach({ task, mode = 'feedback', partner }: { task: string; mode
       });
       if (!res.ok) {
         setError(res.status === 429 ? 'ครบจำนวนคำถามวันนี้แล้ว ลองใหม่พรุ่งนี้' :
-          res.status === 401 ? 'กรุณาเข้าสู่ระบบอีกครั้ง' : 'ตอนนี้ Mr.Pete ไม่ออนไลน์ ลองอีกครั้งได้ภายหลัง');
+          res.status === 401 ? 'กรุณาเข้าสู่ระบบอีกครั้ง' : 'Mr.Pete ยังตอบไม่ได้ ลองกดอีกครั้งได้โดยไม่ต้องพิมพ์ใหม่');
         return;
       }
       if (!res.body) throw new Error();
@@ -82,6 +82,7 @@ export function Coach({ task, mode = 'feedback', partner }: { task: string; mode
       setChat([...turns, { role: 'assistant', content: result }]);
       set(''); setReply('');
     } catch {
+      set('');
       setError('เชื่อมต่อไม่ได้ ลองอีกครั้งได้เมื่อพร้อม');
     } finally {
       clearTimeout(timeout); setBusy(false);
@@ -110,10 +111,10 @@ export function Coach({ task, mode = 'feedback', partner }: { task: string; mode
 
 type Exercise = {
   id: string; label: string; task: string; example: string; sound?: string; hint?: string; partner?: Partner;
-  minimumWords?: number; onRetry?: () => void; onDone?: () => void; onRecording?: (active: boolean) => void;
+  minimumWords?: number; reviewId?: string; onRetry?: () => void; onDone?: (again:boolean) => void; onRecording?: (active: boolean) => void;
 };
 
-export function ResponseBox({ id, label, task, example, sound, hint, partner, minimumWords = 1, onRetry, onDone, onRecording }: Exercise) {
+export function ResponseBox({ id, label, task, example, sound, hint, partner, minimumWords = 1, reviewId, onRetry, onDone, onRecording }: Exercise) {
   const { p, update } = useStore();
   const rec = useRecorder(false);
   const [waiting, setWaiting] = useState(false);
@@ -122,10 +123,13 @@ export function ResponseBox({ id, label, task, example, sound, hint, partner, mi
   const [note, setNote] = useState('');
   const [finished, setFinished] = useState(false);
   const [help, setHelp] = useState(false);
+  const [again, setAgain] = useState(false);
   const today = todayISO();
   const earlier = Object.entries(p.practice ?? {}).filter(([key, r]) => key.startsWith(id + '/') && r.response && r.date < today)
     .sort(([, a], [, b]) => b.at - a.at)[0]?.[1];
   const previous = p.practice?.[id + '/' + today];
+  const canPlan = reviewId && p.recall?.[reviewId]?.date !== today;
+  const autoReview = reviewId && p.days[today]?.done.includes('miss-'+reviewId);
   const text = writing.trim();
   const valid = (text.match(/[a-z]+(?:['’][a-z]+)*/gi)?.length ?? 0) >= minimumWords && !/[\u0E00-\u0E7F]/.test(text);
   const ready = !rec.rec && !waiting && (valid || (!!clip && !text));
@@ -153,13 +157,17 @@ export function ResponseBox({ id, label, task, example, sound, hint, partner, mi
     if (!ready || finished) return;
     stopAll();
     update(pp => recordPractice(pp, id, label, text, !!clip));
-    setFinished(true); onDone?.();
+    setFinished(true); onDone?.(again);
   };
   return <section className="eb-response">
     {!finished && <>
       <label className="eb-say">ตอบเป็นภาษาอังกฤษสั้น ๆ ก็ได้
         <textarea lang="en" placeholder="Type a reply or record your voice…" rows={2} disabled={rec.rec} value={writing} maxLength={400}
           onChange={e => setWriting(e.target.value)} /></label>
+      {canPlan && (autoReview ? <small className="planned-review">ระบบจะนัดทวนพรุ่งนี้เมื่อส่งคำตอบ</small> :
+        <label className="review-choice"><input type="checkbox" checked={again} onChange={e=>setAgain(e.currentTarget.checked)}/>
+          ยังไม่คล่อง ขอทวนพรุ่งนี้
+        </label>)}
       {text && !valid && <small>ลองใช้ภาษาอังกฤษอย่างน้อย {minimumWords} คำ หรือกดอัดเสียงแล้วตอบได้เลย</small>}
       <div className="eb-actions">
         <button type="button" className="eb-tool" disabled={waiting} aria-pressed={rec.rec} onClick={async () => {

@@ -5,7 +5,7 @@ import { activeLoans, loanRequest, type Loan, type Request } from './loans';
 type Shelf = { owner: string; loans: Loan[]; now: number; checked: number; view:string | null };
 type Desk = {
   member: string | null; loans: Loan[]; now: number; status: 'loading' | 'visitor' | 'ready' | 'error';
-  busy: boolean; message: string; refresh: () => void;
+  busy: boolean; message: string; returned: string; refresh: () => void;
   borrow: (book: string) => Promise<boolean>; giveBack: (loan: Loan) => Promise<boolean>;
 };
 const Context = createContext<Desk | null>(null);
@@ -20,6 +20,12 @@ export function LoanDesk({ children, view }: { children: ReactNode; view: string
   const member = useMemberKey();
   const [shelf, setShelf] = useState<Shelf>();
   const [message, say] = useState('');
+  const [notice, setNotice] = useState<{ owner: string; book: string }>();
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => setNotice(undefined), 8000);
+    return () => clearTimeout(timer);
+  }, [notice]);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [tick, setTick] = useState(0);
@@ -43,7 +49,10 @@ export function LoanDesk({ children, view }: { children: ReactNode; view: string
       setFailed(false);
       say(result.error === 'full' ? 'ยืมครบ 3 เล่มแล้ว คืนสักเล่มก่อนนะ' :
         result.error === 'reborrowed' ? 'มีการยืมเล่มนี้ใหม่แล้ว ตรวจสอบวันคืนอีกครั้ง' : '');
-      if (action) channel.current?.postMessage('changed');
+      if (action) {
+        setNotice(!result.error && data.action === 'return' ? { owner: member, book: data.book } : undefined);
+        channel.current?.postMessage('changed');
+      }
       return !result.error;
     } catch (e) {
       if (valid()) {
@@ -59,7 +68,7 @@ export function LoanDesk({ children, view }: { children: ReactNode; view: string
   useEffect(() => {
     sequence.current++;
     writing.current = false;
-    setShelf(undefined); setBusy(false); setFailed(false); say('');
+    setNotice(undefined); setShelf(undefined); setBusy(false); setFailed(false); say('');
   }, [member]);
   useEffect(() => {
     if (!active || !member || member === 'guest') return;
@@ -97,6 +106,7 @@ export function LoanDesk({ children, view }: { children: ReactNode; view: string
   const status = member === 'guest' ? 'visitor' : failed ? 'error' : checked ? 'ready' : 'loading';
   return <Context.Provider value={{
     member, loans, now, status, busy, message, refresh,
+    returned: notice && notice.owner === member && !loans.some(l=>l.book===notice.book) ? notice.book : '',
     borrow: book => run({ action: 'borrow', book }),
     giveBack: ({ book, receipt }) => run({ action: 'return', book, receipt }),
   }}>{children}</Context.Provider>;

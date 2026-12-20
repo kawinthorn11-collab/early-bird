@@ -70,6 +70,6 @@ export function Meadow() {
       <ellipse cx="55" cy="133" rx="43" ry="6" fill="#85b699" opacity=".36"/>
       <Fir x={33} y={130} s={1.55} color="#70a78b"/><Fir x={63} y={134} s={1.12} color="#38765c"/><Fir x={88} y={136} s={.62} color="#93bc9a"/>
     </svg>
-    {[[19,9],[14,49],[75,51],[91,92],[85,12],[90,8],[24,94]].map(([x,y],i)=><i key={i} style={{left:x+'%',top:y+'%'}}/>)}
+    {[[19,9],[14,49],[75,51],[91,92],[90,8],[24,94]].map(([x,y],i)=><i key={i} style={{left:x+'%',top:y+'%'}}/>)}
   </div>;
 }

@@ -350,3 +350,46 @@
 :root[data-look] .shift-connect { display:grid; gap:11px; padding:20px; }
 :root[data-look] .shift-connect .eyeline { letter-spacing:0; font-size:14px; }
 .shift-connect b { font:600 22px/1.4 var(--font-head); }
+
+/* A separate conversation scroll area prevents the composer covering a starter
+   on small screens or covering the latest reply when the keyboard opens. */
+@media screen {
+  :root[data-route=tutor] .docked .study-viewport main.wrap { height:100%; max-width:810px; padding:0 18px 10px; margin-inline:auto; }
+  .docked .page-in:has(>.tutor) { height:100%; }
+  .docked .tutor { width:100%; min-width:0; height:100%; color:var(--l-ink); gap:9px; }
+  .tutor-thread { flex:1; overflow:auto; min-height:0; display:flex; flex-direction:column; gap:14px; padding:20px 6px 10px; scroll-padding:12px; }
+  .tutor-thread>* { flex:none; }
+  .docked .tutor-log { min-height:0; }
+  .docked .tutor-terms { margin:0; font-size:13px; line-height:1.4; text-align:center; }
+  :root[data-look] .docked :is(.tutor-box,.tutor-talk) { position:static; flex:none; background:var(--l-card); border:1px solid var(--l-line); box-shadow:0 5px 22px #0e352017; }
+  .docked .tutor-box textarea { width:100%; min-width:0; align-self:center; font-size:16px; padding:8px; line-height:1.4; }
+  .docked .tutor-wait,.docked .tutor-again small { color:var(--l-muted); font:400 14px/1.5 var(--font-body); margin:0; }
+  :root[data-look] .docked .tutor-msg.user .tutor-bub { background:#205e49; color:white; }
+  :root[data-look] .docked .tutor-msg.assistant .tutor-bub { background:var(--l-card); border-color:var(--l-line); color:var(--l-ink); }
+  .docked .tutor-mode { background:var(--l-tag); border:1px solid var(--l-line); }
+  .docked .tutor-mode a[aria-current=page] { background:var(--l-green); color:var(--l-card); }
+  .docked .tutor-chips { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .docked .tutor-chips button:first-child { grid-column:1/-1; }
+  :root[data-look] .docked .tutor-chips button { display:grid; align-items:center; grid-template-columns:auto 1fr auto; gap:10px; text-align:start; padding:13px 15px; font:500 15px/1.5 var(--font-head); border-radius:16px; color:var(--l-green); background:var(--l-card); border:1px solid var(--l-line); box-shadow:var(--l-shadow); }
+  :root[data-look] .docked .tutor-chips button:hover { background:var(--l-tag); }
+  .docked .tutor-hi p { font:600 20px/1.5 var(--font-head); }
+  :root[data-look] .docked .tutor-head button { flex:none; }
+  :root[data-look] .docked .tutor-box button.primary { background:var(--l-accent); color:white; }
+}
+@media(max-width:600px) {
+  :root[data-route=tutor] .docked .study-viewport main.wrap { padding-inline:10px; }
+  .docked .tutor-head { gap:9px; flex-wrap:wrap; }
+  :root[data-look] .docked .tutor-head h1 { font-size:23px; }
+  .docked .tutor-face { width:42px; height:42px; }
+  .docked .tutor .tutor-bub { max-width:87%; }
+  .docked .tutor-chips { grid-template-columns:minmax(0,1fr); }
+  .docked .tutor-terms {font-size:12px;}
+  .docked .tutor-mode a { padding:9px 14px; }
+  .docked .tutor-thread { padding-top:14px; gap:10px; }
+}
+@media(max-height:520px) {
+  :root[data-route=tutor] .docked .top,
+  :root[data-route=tutor] .docked:has(textarea:focus) .study-dock {display:none;}
+  .docked .tutor .tutor-terms {display:none;}
+  .docked .tutor-box textarea { height:43px; }
+}

@@ -52,7 +52,7 @@ function ReviewPlan() {
     {!!total && <div className="review-items">
       {!!due.length && <button onClick={()=>go('/words/review')}><Icon name="book"/><span>คำศัพท์ที่เก็บไว้ · {due.length} คำ</span><Icon name="next" size={16}/></button>}
       {reviews.slice(0,more?reviews.length:3).map(r=><button key={r.id} onClick={()=>go(r.path)}>
-        <Icon name={r.difficult?'repeat':'headset'}/><span>{r.title}<small>หน่วย {r.unit} · {r.difficult?'เคยพลาด · ':''}นัดไว้ {thaiDate(r.due,false)}</small></span><Icon name="next" size={16}/>
+        <Icon name={r.difficult?'repeat':'headset'}/><span>{r.title}<small>หน่วย {r.unit} · {r.difficult?'เน้นทวน · ':''}นัดไว้ {thaiDate(r.due,false)}</small></span><Icon name="next" size={16}/>
       </button>)}
       {reviews.length>3 && <button className="eb-link" onClick={()=>toggle(!more)}>{more?'ย่อรายการ':'ดูอีก '+(reviews.length-3)+' ด่าน'}</button>}
     </div>}
