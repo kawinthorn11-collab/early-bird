@@ -3,6 +3,7 @@ import { activeDay, useStore } from './store';
 
 /** Browsing a menu or leaving the home screen open never creates a study streak. */
 export function isPracticeRoute(hash: string) {
+  if (/^#\/tutor\/quick(?:\/|$)/.test(hash)) return false;
   return /^#\/(ep|mock|run|daily|lesson|shift|read|speak|interview|survival|builder|video|tutor|placement|clip|words|learn|toeic\/[^/]+|games\/[^/]+|course\/[^/]+\/[^/]+)(?:\/|$)/.test(hash);
 }
 

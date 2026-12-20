@@ -8,7 +8,7 @@ import { studyStreak, studyDays, FRESH_START, displayedStreak } from '../src/str
 import { isPracticeRoute } from '../src/studyTimer';
 import { mergeProgress, fingerprint } from '../src/syncMerge';
 import { tutorContext } from '../src/tutorContext';
-import { blankMemory, coachContext, previousTopic } from '../src/coachMemory';
+import { blankMemory, coachContext, previousTopic, chatRequest, conversation, GUEST_PRACTICE } from '../src/coachMemory';
 import { packSync, unpackSync } from '../src/syncFormat';
 
 const p = emptyProgress(), book = BOOKS.find(b => b.id === '0296')!;
@@ -82,10 +82,18 @@ assert.equal(displayedStreak(1, Date.parse('2026-12-01T10:00:00Z'), FRESH_START)
 assert.equal(displayedStreak(21, Date.parse(FRESH_START + 'T15:00:00Z'), FRESH_START), 0);
 const today = emptyProgress(); markDone(today, 'english');
 assert.equal(studyStreak(today).current, 1);
-for (const route of ['#/more','#/settings','#/books','#/account','#/']) assert.ok(!isPracticeRoute(route));
+for (const route of ['#/more','#/settings','#/books','#/account','#/','#/tutor/quick']) assert.ok(!isPracticeRoute(route));
 for (const route of ['#/shift','#/read/0296/1','#/ep/G01','#/words']) assert.ok(isPracticeRoute(route));
 
 const profile = { ...blankMemory(), nickname: 'Reader', goal: 'Alaska', recent: 'old-chat' };
+const prompt = [{ role: 'user' as const, content: 'Hello!' }];
+assert.deepEqual(conversation('member', true).messages, []);
+assert.deepEqual(chatRequest(prompt, false), { messages: prompt, mode: 'english', voice: false });
+const customerRound = chatRequest([{ role: 'user', content: GUEST_PRACTICE }, ...Array(15).fill(prompt[0])], false);
+assert.equal(customerRound.messages.length, 12);
+assert.equal(customerRound.mode, 'customer');
+assert.equal(Object.hasOwn(customerRound, 'context'), false);
+assert.match(chatRequest(prompt, false, { progress: p, memory: profile, from: '' }).context!, /old-chat/);
 assert.doesNotMatch(coachContext(p, profile), /old-chat/);
 assert.match(coachContext(p, profile, '', true), /old-chat/);
 assert.doesNotMatch(coachContext(p, { ...profile, remember: false }, '', true), /old-chat/);

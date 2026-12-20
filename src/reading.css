@@ -19,7 +19,7 @@
 :root:is([data-route="read"],[data-route="shift"],[data-route="words"]) .fx-scroll { display:none; }
 :root[data-route="words"] main.wrap { max-width: 860px; }
 @media (max-width: 354px) { :root .eb-library > .lib-rail { display: grid; grid-template-columns: 1fr 1fr; } }
-:root:is([data-route=books],[data-route=words],[data-route=read],[data-route=shift]) .fx-bg { display:none; }
+:root:is([data-route=books],[data-route=words],[data-route=read],[data-route=shift],[data-route=tutor]) .fx-bg { display:none; }
 :root[data-season=christmas]:is([data-route=home],[data-route=more]) .fx-bg i { opacity:.35; }
 :root[data-season=christmas] .fx-bg::after { opacity:.45; }
 :root .top button.sound-toggle { width:40px; min-height:40px; padding:0; justify-content:center; border-radius:50%; }
@@ -128,6 +128,18 @@
 .eb-compare p, .eb-coach-text p { margin: 4px 0; font: 400 20px/1.55 var(--font-body); white-space: pre-line; }
 .eb-coach { margin-top: 16px; padding-top: 8px; border-top: 1px dashed var(--line-strong); }
 .eb-coach > small { display: block; }
+.pete-icon { flex: none; display: inline-block; background: #feecd1 url('/denali/pete-punch.webp') no-repeat 0 0 / 187% auto; border-radius: 50%; }
+.tutor-av.pete-icon, .tutor-fab .pete-icon { width:34px; height:34px; }
+.tutor-fab:has(.pete-icon) { padding:6px; }
+.tutor .tutor-bub .eb-actions { gap:7px; margin:10px 0 0; }
+:root .tutor .tutor-bub .eb-play { font-size:13px; min-height:38px; padding:6px 10px; }
+@media (min-width:761px) { .tutor-fab:has(.pete-icon) { padding-inline-end: 14px; } }
+@media (max-width:390px) { .tutor-head .tutor-face { width:46px; height:46px; } }
+.tutor-mode { display: flex; flex-wrap: wrap; align-self: flex-start; padding: 4px; border-radius: 20px; background: var(--eb-tint); border: 1px solid var(--line); }
+.tutor-mode a { color: var(--ink); text-decoration: none; font: 600 14px/1.45 var(--font-head); padding: 10px 18px; border-radius: 16px; }
+.tutor-mode a[aria-current=page] { color: var(--surface); background: var(--ink); }
+.tutor-mode a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tutor .eb-note { margin: 0; }
 .eb-memory { padding: 8px 20px; margin: 8px 0; }
 .eb-memory[open] { padding-bottom: 16px; }
 .eb-memory p { color: var(--muted); font-size: 15px; }

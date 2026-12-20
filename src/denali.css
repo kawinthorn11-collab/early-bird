@@ -20,7 +20,8 @@
 .den-team { width: 68%; height: auto; left: 16%; bottom: 3%; filter: drop-shadow(0 3px 1px #281b187a) drop-shadow(0 8px 5px #24100863); }
 .den-photo figcaption { padding: 7px 6px 8px; color: #202a28; display: flex; align-items: center; justify-content: space-between; gap: 6px; font: 700 clamp(14px, 1.5vw, 20px)/1.4 "Mali", var(--font-body); }
 .den-credit { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 10px; min-width: 0; }
-.den-photo figcaption span:first-child { flex-shrink: 0; }
+.den-photo figcaption a.den-wallpaper { font:inherit; color:inherit; flex-shrink:0; display:flex; align-items:center; min-height:34px; gap:4px; }
+.den-wallpaper svg { color:#42624f; flex:none; }
 .den-photo figcaption a { font: 600 clamp(12px, 1.1vw, 14px)/1.4 var(--font-body); color: #47594e; text-decoration: none; }
 .den-photo figcaption a:hover { text-decoration: underline; }
 .den-copy { min-width: 0; padding: 10px 0; }

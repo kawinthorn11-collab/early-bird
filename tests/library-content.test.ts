@@ -50,6 +50,7 @@ for (const book of BOOKS) {
   }
 }
 assert.equal(Object.keys(glossary).length, words.size);
+asset('public/denali/Pete-Punch-Phone.png');
 asset('public/denali/interior.webp');
 asset('public/denali/pete-punch.webp');
 assert.equal(scenes.length, 31);

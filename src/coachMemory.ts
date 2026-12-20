@@ -19,6 +19,22 @@ export function useCoachId() {
   return signed === null || (signed && !uid) ? null : signed ? uid : 'guest';
 }
 
+export function conversation(uid: string, temporary: boolean) {
+  if (temporary) return { memory: { ...blankMemory(), english: true, remember: false }, messages: [] as ChatLine[] };
+  return { memory: getMemory(uid), messages: getChat(uid) };
+}
+
+export const GUEST_PRACTICE = 'You are the customer. I am your server. Ask for one thing in simple English.';
+
+export function chatRequest(lines: ChatLine[], voice: boolean, personal?: { progress: Progress; memory: Memory; from: string }) {
+  return {
+    messages: lines.slice(-12).map(m => ({ role: m.role, content: m.content.slice(0, 2000) })),
+    voice,
+    mode: lines[0]?.content === GUEST_PRACTICE ? 'customer' : !personal || personal.memory.english ? 'english' : 'chat',
+    ...(personal ? { context: coachContext(personal.progress, personal.memory, personal.from, true) } : {}),
+  };
+}
+
 export function getMemory(uid: string): Memory {
   try { return { ...blankMemory(), ...JSON.parse(localStorage.getItem(prefix(uid) + 'profile') ?? '{}') }; }
   catch { return blankMemory(); }

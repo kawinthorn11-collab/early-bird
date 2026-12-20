@@ -169,7 +169,7 @@ export default function App() {
     case 'vocab': page = <VocabPage />; break;
     case 'settings': page = <SettingsPage />; break;
     case 'learn': page = <LearnPage />; break;
-    case 'tutor': page = <TutorPage />; break;
+    case 'tutor': page = <TutorPage temporary={b === 'quick'} />; break;
     default: page = <TodayPage />;
   }
   const tab = TABS.find((t) => t.match.includes(a)) ?? TABS[TABS.length - 1];
@@ -197,11 +197,11 @@ export default function App() {
       </header>
       <div className="fx-scroll" aria-hidden="true" />
       <div className="fx-bg" aria-hidden="true"><i /><i /><i /></div>
-      {xmas && !practice && <Snow />}
+      {xmas && !practice && route !== 'tutor' && <Snow />}
       <SoundStatus practice={practice || route === 'home' || route === 'books'} />
       {pal && <Suspense fallback={null}><Palette onClose={() => setPal(false)} /></Suspense>}
       <NotionAutoLog />
-      {TUTOR_API && !practice && !['books','tutor','more','account','privacy'].includes(route) && <button className="tutor-fab" onClick={() => { sessionStorage.setItem('eb-tutor-from', location.hash); go('/tutor'); }} title="ถาม Mr.Pete"><span aria-hidden="true">🎓</span><b>ถาม Mr.Pete</b></button>}
+      {TUTOR_API && !practice && !['books','tutor','more','account','privacy'].includes(route) && <button className="tutor-fab" onClick={() => { sessionStorage.setItem('eb-tutor-from', location.hash); go('/tutor'); }} title="ถาม Mr.Pete"><span className={route === 'home' ? 'pete-icon' : ''} aria-hidden="true">{route === 'home' ? '' : '🎓'}</span><b>ถาม Mr.Pete</b></button>}
       <main className="wrap"><div className="page-in" key={h}><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></div></main>
       {!practice && <footer className="foot">
         <Disclaimer />
