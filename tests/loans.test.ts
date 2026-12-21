@@ -80,6 +80,12 @@ try {
 } finally { globalThis.fetch=originalFetch; }
 await circulation(db,'alice',{action:'return',book:pdf.id,receipt:item.loans[0].receipt});
 assert.equal((await publisherPdf(db,'alice',pdf.id,headers)).status,403);
+const direct = PDF_BOOKS.find(b => b.id === 'pdf-attention')!;
+const example = await circulation(db,'anna',{action:'borrow',book:direct.id});
+assert.equal(example.loans[0].book, direct.id);
+assert.equal((await publisherPdf(db,'anna',direct.id,headers)).status,404, 'personal workbooks never pass through our server');
+const textbook = PDF_BOOKS.find(b => b.id === 'pdf-home-school')!;
+assert.equal((await publisherPdf(db,'anna',textbook.id,headers)).status,403, 'new textbooks also require an active loan');
 sqlite.close();
 
 const origin = 'https://kawinthorn11-collab.github.io';

@@ -14,7 +14,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET' || url.origin !== location.origin || req.headers.has('Range')) return;
   if (!url.href.startsWith(self.registration.scope)) return;
   if (url.pathname.endsWith('.pdf') || url.pathname.endsWith('.webm')) return;
-  const shell = req.mode === 'navigate' || req.url.endsWith('/audio/manifest.json') || url.pathname.endsWith('.json');
+  const shell = req.mode === 'navigate' || req.url.endsWith('/audio/manifest.json') || url.pathname.endsWith('.json') || url.pathname.endsWith('.csv');
   e.respondWith(shell ? networkFirst(req) : cacheFirst(req));
 });
 async function networkFirst(req) {

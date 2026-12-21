@@ -257,3 +257,50 @@
  .loan-item { padding:7px; }
  :root .loan-item .loan-turn :is(.lib-cover,.bound-cover) { display:none; }
 }
+
+/* One tap to open the new collections. Keep all three visible on a phone. */
+.stacks-subjects { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:16px 0 0; }
+:root[data-look] .stacks-subjects button {
+  display:flex; gap:10px; align-items:center; justify-content:flex-start; padding:10px 16px;
+  border:1px solid var(--l-line); border-radius:15px; background:var(--l-card); color:var(--l-ink);
+  font:600 16px/1.35 var(--font-head); box-shadow:none; --accent:var(--l-green);
+}
+:root[data-look] .stacks-subjects button[data-topic="psychology"] { --accent:#a87092; }
+:root[data-look] .stacks-subjects button[data-topic="money"] { --accent:#a47c31; }
+.stacks-subjects button svg { color:var(--accent); }
+.stacks-subjects button small { margin-left:auto; font:500 14px/1.4 var(--font-body); color:var(--l-muted); }
+:root[data-look] .stacks-subjects button:is(:hover,[aria-pressed="true"]) { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+:root[data-look] .stacks-subjects button[aria-pressed="true"] { background:color-mix(in srgb, var(--accent) 13%, var(--l-card)); }
+.bound-cover.bound-english { --cloth:#2e536a; --gold:#f4dfaa; }
+.bound-cover.bound-psychology { --cloth:#713d59; --gold:#f6cebe; }
+.bound-cover.bound-career { --cloth:#325d54; --gold:#f0dba9; }
+.bound-cover.bound-learning { --cloth:#4c4976; --gold:#d9d1f1; }
+.bound-cover.bound-writing { --cloth:#894839; --gold:#ffd79e; }
+.bound-cover.bound-tint-0:is(.bound-psychology,.bound-english,.bound-career,.bound-money) { --cloth: #494975; }
+.bound-cover.bound-tint-1.bound-psychology { --cloth:#854953; }
+.bound-cover.bound-tint-1.bound-english { --cloth:#205d65; }
+.bound-cover>span.bound-longer { font-size:6.9cqw; letter-spacing:-.01em; }
+.bound-cover>span:is(.bound-long,.bound-longer)+.bound-emblem { width:25cqw; height:25cqw; margin-bottom:10cqw; }
+.bound-cover>span:is(.bound-long,.bound-longer)+.bound-emblem svg { width:16cqw; height:16cqw; }
+:root[data-look] .book-stage {
+ display:flex; gap:10px; min-height:46px; margin-top:12px; padding-top:10px; border-top:1px solid var(--l-line);
+ align-items:center; font:500 15px/1.45 var(--font-head); color:var(--l-green); text-decoration:none;
+}
+.book-stage svg { flex:none; }
+:root .book-stage span { flex:1; font:inherit; color:inherit; }
+:root .book-stage:hover { text-decoration:underline; text-underline-offset:4px; }
+.read-start { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; font-size:15px; gap:3px 12px; margin:0 0 10px; }
+.read-start span { display:inline-flex; align-items:center; gap:5px; color:var(--l-green); }
+:root .read-start .eb-link { min-height:40px; font-size:14px; }
+:root.ink-quiet .read-start { display:none; }
+.pdf-load progress { accent-color:var(--l-green); max-width:100%; height:8px; }
+@media(max-width:720px) {
+ .stacks-subjects { gap:6px; margin-top:12px; }
+ :root[data-look] .stacks-subjects button { display:grid; justify-items:center; gap:3px; justify-content:center; padding:10px 2px; font-size:14px; }
+ .stacks-subjects button small { font-size:12px; margin:0; }
+}
+@media(max-width:355px) {
+ :root[data-look] .stacks-subjects button { font-size:12px; }
+}
+
+.eb-library .stacks { scroll-margin-block-start:18px; }

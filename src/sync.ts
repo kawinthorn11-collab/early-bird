@@ -21,7 +21,7 @@ export async function syncNow(local: Local, adopt: () => boolean = () => false):
   const uid = a.currentUser?.uid;
   if (!uid) return null;
   const owner = localStorage.getItem(OWNER);
-  const hasHistory = !!(Object.keys(local.p.days).length || local.p.bookWords || local.p.books || local.p.practice || local.p.xp);
+  const hasHistory = !!(Object.keys(local.p.days).length || local.p.courseRuns || local.p.bookWords || local.p.books || local.p.practice || local.p.xp);
   const foreign = !!owner && owner !== uid && (!hasHistory || !adopt());
   const ref = store.doc(db, 'sync', uid);
   const next = await store.runTransaction(db, async (tx) => {

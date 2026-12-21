@@ -1,12 +1,14 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { episodeById, stepsOf, exampleVoice, asMCQ, TRACKS, type Episode, type Scene, type Step } from './b2';
 import { speak, stopAll, sfx, asset, type Voice } from './audio';
-import { Quiz } from './Quiz';
+import { QuestionCard } from './Quiz';
+import { CourseStage } from './CourseStage';
+import { courseDraft, freshRun, saveRun, stepTo } from './courseProgress';
 import { useStore, addXp, markDone, DAY } from './store';
-import { Back, Card, Icon, celebrate, go, rich } from './ui';
+import { Back, Card, Icon, celebrate, go, rich, scrollStudy } from './ui';
 import { CountUp, reducedMotion } from './motion';
 import { picsOf, marco, type Pic } from './pics';
-import { PATH, ICON } from './path';
+import { PATH, ICON, weekRoute, stageTitle } from './path';
 import { FREE_DAYS, useSignedIn } from './membership';
 import { LoginGate, NotionAfterLesson } from './Account';
 import { FoodEarned } from './Pet';
@@ -330,36 +332,40 @@ export function SheetLink({ id, label = 'ดาวน์โหลดชีทส
 export function EpisodePage({ id }: { id: string }) {
   const ep = episodeById(id);
   const { p, update } = useStore();
-  const [phase, setPhase] = useState<'watch' | 'quiz' | 'done'>('watch');
-  const signed = useSignedIn();
-  const player = useRef<HTMLDivElement>(null);
-  const answers = useRef<HTMLDivElement>(null);
-  const [pauseId, setPauseId] = useState(0);
-  const jumpTo = (target: HTMLElement | null) => {
-    target?.focus({ preventScroll:true });
-    target?.scrollIntoView({ block:'start', behavior:reducedMotion()?'instant':'smooth' });
-  };
-  const startQuiz = () => {
-    setPauseId(n=>n+1);
-    if (phase === 'watch') setPhase('quiz');
-    requestAnimationFrame(()=>jumpTo(answers.current));
-  };
+  const [phase, setPhase] = useState<'stage' | 'watch' | 'done'>('stage');
+  const [missed, setMissed] = useState<number[]>([]);
+  const [review, setReview] = useState(0);
+  const signed=useSignedIn();
+  useLayoutEffect(() => { scrollStudy(); return () => stopAll(); },[phase]);
   const opened = useRef(Date.now());
   const [logged, setLogged] = useState<LogEntry | null>(null);
   const [score, setScore] = useState<[number, number]>([0, 0]);
   const [first, setFirst] = useState(false);
   const [key, setKey] = useState(false);
+  const [watched, setWatched] = useState(false);
   const items = useMemo(() => ep?.quiz.map((q, i) => asMCQ(q, `${ep.id}-${i}`, ep.title_en)) ?? [], [ep]);
   if (!ep) return <div className="card">ไม่พบตอนนี้ <Back to="/" /></div>;
   const prev = p.b2?.eps[ep.id];
   const stop = PATH.find((x) => x.id === ep.id);
   if (stop && stop.day > FREE_DAYS && signed !== true) return <LoginGate day={stop.day} checking={signed === null} />;
+  const back=weekRoute(ep.week);
+  const following = PATH.find(x=>x.day>(stop?.day ?? 0) && !p.b2?.eps[x.id])
+    ?? PATH.find(x=>x.id!==id && !p.b2?.eps[x.id]);
+  const startQuiz=()=>{
+    update(pp=>saveRun(pp,id,stepTo(courseDraft(pp,id)??freshRun(),4)));
+    setPhase('stage');
+  };
+  const showFull=()=>{ setKey(false); setPhase('watch'); };
   const finish = (ok: number, n: number) => {
+    const picks=courseDraft(p,id)?.picks ?? [];
+    setMissed(picks.flatMap((answer,i)=>items[i]?.answer===answer?[]:[i]));
+    setReview(0);
     setFirst(!p.b2?.eps[ep.id]);
     setScore([ok, n]); setPhase('done'); celebrate(ok / Math.max(1, n) >= 0.8);
     const today = todayISO();
     setLogged({ lesson: ep.title_th, day: stop?.day ?? 0, level: ep.level, minutes: Math.round((Date.now() - opened.current) / 60000), score: Math.round((100 * ok) / Math.max(1, n)), streak: studyStreak(p, today, true).current });
     update((pp) => {
+      saveRun(pp,id,null);
       const b = (pp.b2 ??= { start: todayISO(), eps: {} });
       const best = Math.round((100 * ok) / Math.max(1, n));
       if (!b.eps[ep.id]) addXp(pp, 60 + ok * 5);
@@ -370,47 +376,65 @@ export function EpisodePage({ id }: { id: string }) {
       items.filter((q) => !pp.srs[q.id]).slice(0, 2).forEach((q) => { pp.srs[q.id] = { skill: q.skill, qid: q.id, stage: 0, due: now + DAY }; });
     });
   };
-  return (
-    <div className="ep-page">
-      <Back to="/path" />
-      <header className={`ep-head tone-${ep.track}`}>
-        <p className="ep-tags">
-          {stop && <span className="ep-day">วันที่ <b>{stop.day}</b></span>}
-          <span className="sb-chip"><span aria-hidden="true">{ICON[ep.track]}</span>{TRACKS[ep.track].th} · {ep.level}</span>
-          {prev && <span className="ep-passed">✅ ผ่านแล้ว {prev.best}%</span>}
-        </p>
-        <h1 className="ep-h1">{ep.title_th}</h1>
-        <p className="ep-en" lang="en">{ep.title_en}</p>
-      </header>
-      <nav className="episode-links" aria-label="ส่วนต่าง ๆ ของบทเรียน">
-        <button className="eb-tool" onClick={()=>jumpTo(player.current)}><Icon name="play"/> ดูบทเรียน</button>
-        <button className="eb-tool" onClick={startQuiz}>{phase==='done'?'ดูผล':'ทำแบบฝึก'}</button>
-        <SheetLink id={ep.id} label="สรุป A4"/>
-      </nav>
-      <PreQuestion ep={ep} reveal={phase !== 'watch'} />
-      <div className="episode-stop" ref={player} tabIndex={-1}>
-        <EpisodePlayer ep={ep} pauseId={pauseId} onEnd={() => setPhase((x) => (x === 'watch' ? 'quiz' : x))} />
+  if (phase === 'stage') return <CourseStage ep={ep} items={items} openClass={showFull}
+    sheet={<SheetLink id={id} label="ชีท A4"/>} finish={finish}/>;
+  if (phase === 'done') return <div className="ep-page cw-finished">
+    <Back to={back}/>
+    <Card className="center finish">
+      <span className="eb-kicker">{stop && stageTitle(stop)} · {ep.level}</span>
+      <h1>{ep.title_th}</h1>
+      <ScoreReveal ok={score[0]} n={score[1]} />
+      <p>{!missed.length?'ถูกครบทุกข้อ เก็บวลีที่ชอบไปใช้สักประโยค': 'เก็บข้อที่พลาดไว้ทวนแล้ว ลองอีกครั้งได้โดยไม่เปลี่ยนคะแนนด่านนี้'}</p>
+      {first && <FoodEarned emoji={DISH[ep.track][0]} th={DISH[ep.track][1]} />}
+      <div className="row center">
+        {following && <button className="eb-primary" onClick={()=>go(following.to)}>ไป{stageTitle(following)} →</button>}
+        <button className="eb-tool" onClick={()=>go(back)}>กลับแผนที่</button>
       </div>
-      <Card className="ep-goal"><b>เป้าหมายของบทนี้ </b> {ep.goal_th}</Card>
-      <ShadowList ep={ep} />
-      <PicCredits id={ep.id} />
-      <div className="row"><SheetLink id={ep.id} />
-        {phase === 'watch' && <button onClick={startQuiz}>ข้ามไปทำแบบฝึก →</button>}
-        <button className="ghost" onClick={() => setKey(!key)}>{key ? 'ซ่อนเฉลย' : 'ดูคีย์เฉลยทั้งหมด'}</button></div>
-      {key && <Card className="answer-key"><h3>คีย์เฉลย</h3><ol>{ep.quiz.map((q, i) => <li key={i}><span lang="en">{rich(q.q)}</span> → <b lang="en">{q.o[q.a]}</b><br /><small className="muted">{q.why}</small></li>)}</ol></Card>}
-      <div ref={answers} tabIndex={-1} className="episode-stop">
-      {phase === 'quiz' && <Card><Quiz items={items} title={`แบบฝึก ${ep.quiz.length} ข้อ`} onDone={finish} /></Card>}
-      {phase === 'done' && <Card className="center finish">
-        <ScoreReveal ok={score[0]} n={score[1]} />
-        <p>{score[0] / Math.max(1, score[1]) >= 0.8 ? 'แน่นมาก ไปตอนถัดไปได้เลย' : 'ดูวิดีโอซ้ำอีกรอบตรงบทที่พลาด แล้วลองทำใหม่ จะจำได้ดีกว่าเดิม'}</p>
-        {first && <FoodEarned emoji={DISH[ep.track][0]} th={DISH[ep.track][1]} />}
-        {logged && <NotionAfterLesson entry={logged} logKey={`ep:${ep.id}`} />}
-        <TeachBack ep={ep} />
-        <div className="row center"><SheetLink id={ep.id} label="เก็บชีทสรุป A4" /><button onClick={() => { setPhase('quiz'); }}>ทำอีกรอบ</button><button className="primary" onClick={() => go('/')}>กลับหน้าวันนี้ →</button></div>
-      </Card>}
+      {logged && <NotionAfterLesson entry={logged} logKey={'ep:'+ep.id}/>}
+      {missed.length>0 && <details className="cw-revise">
+        <summary>{review===missed.length?'ทวนครบแล้ว':'ลองข้อที่พลาดอีกครั้ง'} · {review}/{missed.length}</summary>
+        {review<missed.length && <Retry key={review} item={items[missed[review]]} next={()=>setReview(review+1)}/>}
+      </details>}
+      <TeachBack ep={ep} />
+      <div className="row center"><SheetLink id={ep.id} label="เก็บชีทสรุป A4"/>
+        <button onClick={()=>{opened.current=Date.now();startQuiz();}}>ทำแบบฝึกซ้ำ</button>
+        <button onClick={()=>setPhase('stage')}>ฟังฉากแรกอีกครั้ง</button>
       </div>
+    </Card>
+  </div>;
+  return <div className="ep-page cw-full">
+    <nav className="episode-links" aria-label="บทสอนเต็ม">
+      <button className="eb-tool" onClick={()=>setPhase('stage')}>← กลับเข้าด่าน</button>
+      <button className="eb-tool" onClick={startQuiz}>ไปแบบฝึก</button>
+      <SheetLink id={id} label="สรุป A4"/>
+    </nav>
+    <header className={'ep-head tone-'+ep.track}>
+      <p className="ep-tags"><span className="sb-chip">{ICON[ep.track]} {TRACKS[ep.track].th} · {ep.level}</span>
+        {prev && <span className="ep-passed">ผ่านแล้ว {prev.best}%</span>}</p>
+      <h1 className="ep-h1">{ep.title_th}</h1>
+      <p className="ep-en" lang="en">{ep.title_en}</p>
+    </header>
+    <PreQuestion ep={ep} reveal={watched || key}/>
+    <EpisodePlayer ep={ep} onEnd={()=>setWatched(true)} />
+    <Card className="ep-goal"><b>เป้าหมายของบทนี้ </b>{ep.goal_th}</Card>
+    <ShadowList ep={ep} />
+    <PicCredits id={ep.id}/>
+    <div className="row">
+      <button className="eb-primary" onClick={()=>setPhase('stage')}>กลับเข้าด่าน</button>
+      <button onClick={startQuiz}>ไปแบบฝึก →</button>
+      <button className="ghost" onClick={()=>setKey(!key)}>{key?'ซ่อนเฉลย':'ดูเฉลยทั้งหมด'}</button>
     </div>
-  );
+    {key && <Card className="answer-key"><h3>เฉลยแบบฝึก</h3><ol>{ep.quiz.map((q,i)=><li key={i}>
+      <span lang="en">{rich(q.q)}</span> → <b lang="en">{q.o[q.a]}</b><br/><small className="muted">{q.why}</small>
+    </li>)}</ol></Card>}
+  </div>;
+}
+
+function Retry({item,next}:{item:ReturnType<typeof asMCQ>;next:()=>void}) {
+  const [answered,choose]=useState(false);
+  return <div><QuestionCard q={item} onAnswered={()=>choose(true)}/>
+    {answered && <button className="eb-tool" onClick={next}>ทวนข้อนี้แล้ว →</button>}
+  </div>;
 }
 
 /** Lesson result: a ring fills while the score counts up, then a grade stamp lands. */

@@ -8,29 +8,51 @@ import { postLibrary } from './loans';
 import { useLoans } from './LoanDesk';
 import type { Book } from './reading';
 import { pdfUrl } from './bookCatalog';
+import { readingBlocks } from './pdfText';
+import { readPublisherPdf } from './pdfStream';
+import { RelatedStage } from './BookControls';
 
 GlobalWorkerOptions.workerSrc = worker;
 const resources = new URL(import.meta.env.DEV ? '/node_modules/pdfjs-dist/' : asset('pdfjs/'), document.baseURI);
-const direct = new Set(['assets.science.nasa.gov','www.nps.gov','www.fdic.gov','www.nasa.gov']);
+const direct = new Set(['assets.science.nasa.gov','www.nps.gov','www.fdic.gov','www.nasa.gov','files.consumerfinance.gov']);
 
 // Publisher URLs and the per-book relay only come from our reviewed catalog.
 // The Firestore token is only ever sent to our own library service.
-export async function publisherBytes(book: Book, member: string, signal: AbortSignal) {
-  const url = book.pdf!.url;
-  const source = () => fetch(url, { referrerPolicy: 'no-referrer', credentials: 'omit', signal });
-  const relay = () => postLibrary(member, { action:'pdf', book:book.id }, signal);
-  const order = direct.has(new URL(url).hostname) ? [source, relay] : [relay, source];
+export async function publisherBytes(book: Book, member: string, outer: AbortSignal, progress: (percent:number) => void) {
+  const { url, bytes } = book.pdf!;
+  const host = new URL(url).hostname;
+  const source = (signal: AbortSignal) => fetch(url, { referrerPolicy: 'no-referrer', credentials: 'omit', signal });
+  const relay = (signal: AbortSignal) => postLibrary(member, { action:'pdf', book:book.id }, signal);
+  const order = host === 'www.cci.health.wa.gov.au' ? [source] : direct.has(host) ? [source, relay] : [relay, source];
   for (const get of order) {
+    if (outer.aborted) throw new Error('aborted');
+    const controller = new AbortController();
+    const stop = () => controller.abort();
+    outer.addEventListener('abort', stop, { once: true });
+    // Large textbooks may take minutes. Only give up if the connection stalls.
+    let idle = setTimeout(stop, 50000);
+    let last = 0;
+    progress(0);
     try {
-      const response = await get();
+      const response = await get(controller.signal);
       if (!response.ok) {
+        void response.body?.cancel().catch(() => {});
         if (get === relay && [401,403].includes(response.status)) throw new Error('loan');
         continue;
       }
-      const buffer = await response.arrayBuffer();
-      if (buffer.byteLength <= 18_000_000 && new TextDecoder().decode(buffer.slice(0, 5)) === '%PDF-') return buffer;
+      const buffer = await readPublisherPdf(response, bytes, n => {
+        clearTimeout(idle);
+        idle = setTimeout(stop, 50000);
+        const percent = Math.min(99, Math.floor(100 * n / bytes));
+        if (percent !== last) { last = percent; progress(percent); }
+      });
+      progress(100);
+      return buffer;
     } catch (err) {
-      if (signal.aborted || (err as Error)?.message === 'loan') throw err;
+      if (outer.aborted || (err as Error)?.message === 'loan') throw err;
+    } finally {
+      clearTimeout(idle);
+      outer.removeEventListener('abort', stop);
     }
   }
   throw new Error('source');
@@ -41,23 +63,12 @@ type Props = {
   renderText: (s:string) => ReactNode; changeSize: ReactNode;
 };
 
-function splitParagraphs(lines: string) {
-  const blocks: string[] = [];
-  for (const segment of lines.replace(/([a-z])-\s*\n\s*([a-z])/gi,'$1$2').replace(/\s+/g,' ').trim().match(/[^.!?]+[.!?]*/g) ?? []) {
-    const s = segment.trim();
-    if (!s) continue;
-    const end = blocks.length - 1;
-    if (end >= 0 && blocks[end].length + s.length < 440) blocks[end] += ' ' + s;
-    else blocks.push(s);
-  }
-  return blocks;
-}
-
 export default function PdfSpread({ book, page, scale, onReady, renderText, changeSize }: Props) {
   const { member, refresh } = useLoans();
   const [doc, setDoc] = useState<PDFDocumentProxy>();
   const [error, fail] = useState(false);
   const [retry, restart] = useState(0);
+  const [percent, report] = useState(0);
   const [shown, show] = useState<{ page:number; blocks:string[] }>();
   const [paragraph, setParagraph] = useState(0);
   const [zoom, setZoom] = useState(false);
@@ -72,8 +83,7 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
     const abort = new AbortController();
     let task: ReturnType<typeof getDocument> | undefined;
     let mounted = true;
-    const timeout = setTimeout(() => abort.abort(), 50000);
-    publisherBytes(book,member,abort.signal).then(data => {
+    publisherBytes(book,member,abort.signal,n => { if (mounted) report(n); }).then(data => {
       if (!mounted) return;
       task = getDocument({
         data, useWasm: false,
@@ -88,9 +98,9 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
       }
     }).catch(e => {
       if (mounted) { fail(true); if (e?.message === 'loan') refresh(); }
-    }).finally(() => clearTimeout(timeout));
+    });
     return () => {
-      mounted = false; clearTimeout(timeout); abort.abort();
+      mounted = false; abort.abort();
       if (task) void task.destroy();
     };
   }, [member, book, retry]);
@@ -117,13 +127,13 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
       const text = await source.getTextContent().catch(() => null);
       if (!live) return;
       const plain = text?.items.map(x => 'str' in x ? x.str + (x.hasEOL ? '\n' : ' ') : '').join('') ?? '';
-      show({page, blocks: splitParagraphs(plain)});
+      show({page, blocks: readingBlocks(plain,book.id)});
       source.cleanup();
       onReady(page);
     };
     run().catch(() => { if (live) fail(true); });
     return () => { live = false; drawing?.cancel(); stopAll(); };
-  }, [doc,page,zoom,onReady]);
+  }, [doc,page,zoom,onReady,book.id]);
 
   return <section className={'pdf-spread eb-paper' + (zoom ? ' pdf-wide' : '')}>
     <div className="pdf-left">
@@ -132,7 +142,12 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
         <button className="eb-link" aria-pressed={zoom} onClick={() => setZoom(!zoom)}><Icon name="expand" size={15}/>{zoom ? 'ย่อกลับ' : 'ขยายหน้า'}</button>
       </div>
       <div className="pdf-frame">
-        {!loaded && !error && <div className="pdf-load" role="status"><Icon name="pdf" size={28}/>{doc ? 'กำลังเปิดหน้า ' + page : 'กำลังโหลด PDF ' + (pdf.bytes / 1e6).toFixed(1) + ' MB…'}</div>}
+        {!loaded && !error && <div className="pdf-load">
+          <Icon name="pdf" size={28}/>
+          <span role="status">{doc || percent === 100 ? 'กำลังเปิดหน้า ' + page : 'กำลังโหลด PDF ' + (pdf.bytes / 1e6).toFixed(1) + ' MB'}</span>
+          {!doc && percent < 100 && <><progress aria-label="กำลังดาวน์โหลดหนังสือ" value={percent || undefined} max={100} />
+            <small>{percent ? percent + '%' : 'กำลังเชื่อมต่อกับผู้จัดทำ…'}</small></>}
+        </div>}
         {error && <div className="pdf-load" role="alert"><p>ยังแสดง PDF หน้านี้ไม่ได้</p>
           <button className="eb-tool" onClick={() => { setDoc(undefined); show(undefined); fail(false); restart(n=>n+1); }}>โหลดใหม่</button>
           <a className="eb-link" rel="noreferrer" target="_blank" href={pdfUrl(book.id)+'#page='+page}>เปิด PDF จากผู้จัดทำ ↗</a></div>}
@@ -174,6 +189,7 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
             <Listen line={book.answer} title="ฟังแล้วพูดตาม"/>
           </details>
         </details>
+        <RelatedStage book={book} />
       </div>
     </div>
   </section>;

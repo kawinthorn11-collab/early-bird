@@ -1,8 +1,9 @@
 import { addDays, todayISO } from './dates';
 import { addXp, markDone, SRS_DAYS } from './store';
-import type { BookMark, BookWord, Progress } from './types';
+import type { BookMark, BookWord, Progress, WordExample } from './types';
 
 export const GENRES = {
+  english: 'เรียนภาษาอังกฤษ', psychology: 'จิตวิทยา', career: 'ภาษาอังกฤษในที่ทำงาน', writing: 'การเขียน', learning: 'ทักษะการเรียน',
   service: 'งานบริการและโรงแรม', alaska: 'อะแลสกา', kitchen: 'อาหารและครัว', culture: 'วัฒนธรรมและประวัติศาสตร์',
   flight: 'การบิน', money: 'เงินและการออม', space: 'อวกาศ', earth: 'โลกและภูมิประเทศ', weather: 'อากาศและฤดูกาล', ocean: 'น้ำและมหาสมุทร',
   food: 'อาหารและตลาด', travel: 'การเดินทาง', people: 'ชีวิตและอาชีพ', home: 'ชีวิตประจำวัน',
@@ -10,19 +11,24 @@ export const GENRES = {
 };
 export const STYLES = {
   dialogue: 'บทสนทนา', narrative: 'เรื่องเล่า', pattern: 'ประโยคซ้ำ', first: 'เล่าจากมุมฉัน',
-  guide: 'คู่มือ', recipe: 'ตำราอาหาร', magazine: 'นิตยสารภาพ', workbook: 'หนังสือกิจกรรม', report: 'รายงาน',
+  textbook: 'ตำราเรียน', guide: 'คู่มือ', recipe: 'ตำราอาหาร', magazine: 'นิตยสารภาพ', workbook: 'หนังสือกิจกรรม', report: 'รายงาน',
   facts: 'สารคดีสั้น', life: 'ชีวประวัติ', verse: 'บทกวี',
 };
 export type Book = {
   id: string; title: string; pages: number; words: number; level: string;
   category: keyof typeof GENRES; style: keyof typeof STYLES; sentence: number;
   hook: string; question: string; answer: string;
-  pdf?: { publisher: string; term: string; meaning: string; url: string; bytes: number; sha256: string };
+  pdf?: { publisher: string; term: string; meaning: string; url: string; bytes: number; sha256: string; start?: number; lesson?: string };
 };
 export type Edition = {
   id: string; pages: string[]; senses?: Record<number, Record<string, string>>; author: string; illustrator: string; other: string;
   rights: string; file: string; asp: number;
 };
+
+export function initialPage(book: Book, mark?: BookMark, requested?: number) {
+  if (requested && Number.isInteger(requested) && requested > 0 && requested <= book.pages) return requested;
+  return mark?.at ? Math.max(1, Math.min(book.pages, mark.page)) : book.pdf?.start ?? 1;
+}
 
 export function bookMark(p: Progress, id: string): BookMark {
   const shelf = p.books ??= {};
@@ -57,20 +63,21 @@ export function savedWords(p: Progress) {
 }
 export const wordKey = (word: string) => word.toLowerCase().replaceAll('’', "'");
 // A prefix also distinguishes vocabulary such as "constructor" from Object properties.
-export const cardKey = (word: string) => 'en-' + wordKey(word);
+// The same word can have a different meaning in a story and in a lesson.
+export const cardKey = (word: string, lesson?: string) => lesson ? 'en-stage-' + lesson : 'en-' + wordKey(word);
 
-export function saveWord(p: Progress, entry: Pick<BookWord, 'word' | 'meaning' | 'book' | 'page' | 'sentence'>) {
+export function saveWord(p: Progress, entry: WordExample) {
   const cards = p.bookWords ??= {};
-  const key = cardKey(entry.word);
+  const key = cardKey(entry.word, entry.lesson);
   const prior = cards[key];
   if (prior && 'word' in prior) return;
   const at = Date.now();
-  cards[key] = { ...entry, word: wordKey(entry.word), at, saved: at, stage: 0, due: todayISO() };
+  cards[key] = { ...entry, word: entry.lesson ? entry.word : wordKey(entry.word), at, saved: at, stage: 0, due: todayISO() };
   markDone(p, 'book-word');
 }
 
-export function reviewWord(p: Progress, word: string, remembered: boolean) {
-  const card = p.bookWords?.[cardKey(word)];
+export function reviewWord(p: Progress, word: string, remembered: boolean, lesson?: string) {
+  const card = p.bookWords?.[cardKey(word, lesson)];
   const today = todayISO();
   if (!card || !('word' in card) || card.due > today) return;
   card.at = Date.now();
@@ -78,7 +85,7 @@ export function reviewWord(p: Progress, word: string, remembered: boolean) {
   card.difficult = !remembered;
   card.due = addDays(today, card.stage ? SRS_DAYS[card.stage - 1] ?? 30 : 1);
   markDone(p, 'word-review');
-  markDone(p, 'rated:' + cardKey(card.word) + ':' + card.due);
+  markDone(p, 'rated:' + cardKey(card.word, card.lesson) + ':' + card.due);
   addXp(p, remembered ? 5 : 1);
 }
 

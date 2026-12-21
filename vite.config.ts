@@ -10,6 +10,7 @@ function contentSecurityPolicy(mode: string) {
   const env = viteEnv(mode, process.cwd(), '');
   const origin = (u?: string) => { try { return u ? new URL(u.includes('://') ? u : `https://${u}`).origin : ''; } catch { return ''; } };
   const notion = origin(env.VITE_NOTION_PROXY), auth = origin(env.VITE_FIREBASE_AUTH_DOMAIN);
+  const video = 'https://voa-video-ns.akamaized.net https://voa-video.voanews.eu';
   const publishers = [...new Set(editions.map(b => new URL(b.pdf.url).origin))].join(' ');
   return [
     "default-src 'self'",
@@ -17,8 +18,8 @@ function contentSecurityPolicy(mode: string) {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://i.ytimg.com https://*.googleusercontent.com https://www.gstatic.com",
     "font-src 'self' data:",
-    `media-src 'self' blob: data: ${notion}`.trim(),
-    `connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com ${notion} ${publishers}`.trim(),
+    `media-src 'self' blob: data: ${notion} ${video}`.trim(),
+    `connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com ${notion} ${publishers} ${video}`.trim(),
     `frame-src https://www.youtube-nocookie.com https://www.youtube.com https://accounts.google.com https://www.google.com https://www.recaptcha.net ${auth}`.trim(),
     "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'",
   ].join('; ');

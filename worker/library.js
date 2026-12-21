@@ -38,7 +38,9 @@ export async function circulation(db, uid, request, now = Date.now()) {
 // Some public education hosts serve PDFs without CORS. Only the exact
 // publisher URL for a checked-out title can be streamed. Forward no headers,
 // user data, tokens, cookies, or query parameters from the incoming request.
-const sources = new Map(pdfBooks.map(b => [b.id, b.pdf.url]));
+// CCI workbooks are for personal use and open directly from their publisher.
+const sources = new Map(pdfBooks.filter(b => new URL(b.pdf.url).hostname !== 'www.cci.health.wa.gov.au')
+  .map(b => [b.id, b.pdf.url]));
 export async function publisherPdf(db, uid, book, headers) {
   const status = code => new Response(null, { status: code, headers });
   const url = sources.get(book);

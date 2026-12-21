@@ -10,8 +10,8 @@ import { todayISO } from './dates';
 import { memberStats, bangkokDay, type MemberRow } from './adminStats';
 import { deleteMyAccount, useSignedIn, accountReady, FREE_DAYS, loadMembers, finishSignInLink, sendSignInLink, signInWithGoogle, signOutNow, watchUser } from './membership';
 import { Back, go } from './ui';
-import { marco } from './pics';
-import { PATH } from './path';
+import { asset } from './audio';
+import { PATH, LESSON_STOPS, stageTitle } from './path';
 import { asLog, sameLink, connectNotion, finishNotion, FEELINGS, logToNotion, noteToNotion, notionReady, useNotion, type LogEntry } from './notion';
 import type { Me } from './types';
 import { AvatarPicker, ResultCard } from './Placement';
@@ -170,17 +170,18 @@ export function GoogleButton({ after }: { after?: () => void }) {
 }
 
 /** Shown in place of a lesson past the free days until the learner signs in. */
-export function LoginGate({ day, checking }: { day: number; checking: boolean }) {
+export function LoginGate({ day, checking, back }: { day: number; checking: boolean; back?: string }) {
+  const stop = PATH.find(s=>s.day===day);
   return (
     <div className="gate">
-      <Back to="/" />
+      <Back to={back ?? (stop ? '/path/' + stop.week : '/path')} />
       <section className="gate-card">
         <span className="sb-tape sb-tape-l" aria-hidden="true" />
-        <img className="gate-marco" src={marco('calm')} alt="" width={96} height={96} />
+        <img className="gate-pals" src={asset('denali/pete-punch.webp')} alt="" width={180} height={120} />
         {checking ? <p className="gate-h">กำลังตรวจสอบการเข้าสู่ระบบ…</p> : <>
-          <p className="gate-badge">🎉 เรียนฟรีครบ {FREE_DAYS} วันแล้ว</p>
-          <h1 className="gate-h">วันที่ {day} ต้องเข้าสู่ระบบก่อน</h1>
-          <p className="gate-p">เข้าสู่ระบบครั้งเดียว แล้วเรียนต่อได้ครบ {PATH.length} วัน ความคืบหน้าเดิมยังอยู่ครบ</p>
+          <p className="gate-badge">ทดลองเรียนได้ {FREE_DAYS} ด่านแรก</p>
+          <h1 className="gate-h">เข้าสู่ระบบเพื่อเปิด{stop ? stageTitle(stop) : 'บทเรียน'}</h1>
+          <p className="gate-p">เรียนได้ครบ {LESSON_STOPS.length} ด่านและข้อสอบจำลอง {PATH.length - LESSON_STOPS.length} ชุด บันทึกจุดที่พักไว้เพื่อเรียนต่อบนอุปกรณ์อื่น</p>
           {accountReady ? <GoogleButton /> : <p className="acc-note">🔧 ระบบล็อกอินยังไม่เปิด</p>}
           <button className="link wel-mail" onClick={() => go('/account')}>ใช้อีเมลแทน →</button>
         </>}

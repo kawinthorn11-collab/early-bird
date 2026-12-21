@@ -13,7 +13,8 @@ const B2Page = lazy(() => import('./B2Page').then((m) => ({ default: m.B2Page })
 const MockPage = lazy(() => import('./B2Page').then((m) => ({ default: m.MockPage })));
 const PortfolioPage = lazy(() => import('./Portfolio').then((m) => ({ default: m.PortfolioPage })));
 const TodayPage = lazy(() => import('./Today').then((m) => ({ default: m.TodayPage })));
-const PathPage = lazy(() => import('./Today').then((m) => ({ default: m.PathPage })));
+const PathPage = lazy(() => import('./CourseMap').then((m) => ({ default: m.PathPage })));
+const VideoShelf = lazy(() => import('./VideoShelf'));
 const MorePage = lazy(() => import('./Today').then((m) => ({ default: m.MorePage })));
 const AccountPage = lazy(() => import('./Account').then((m) => ({ default: m.AccountPage })));
 const NotionDonePage = lazy(() => import('./Account').then((m) => ({ default: m.NotionDonePage })));
@@ -141,8 +142,8 @@ export default function App() {
     case 'guide': page = <Guide key={b} id={b}/>; break;
     case 'check': page = <Checkpoint key={b} id={b}/>; break;
     case 'journal': page = <Journal/>; break;
-    case 'path': page = <PathPage />; break;
-    case 'books': page = <Library />; break;
+    case 'path': page = b==='videos' ? <VideoShelf selected={c} /> : <PathPage key={b} weekParam={Number(b)} />; break;
+    case 'books': page = <Library subject={b} />; break;
     case 'read': page = <Reader id={b} start={c} />; break;
     case 'words': page = <Words start={b} />; break;
     case 'mini': page = <Micro key={b} id={b} />; break;
@@ -185,8 +186,8 @@ export default function App() {
     default: page = <TodayPage />;
   }
   const tab = TABS.find((t) => t.match.includes(a)) ?? TABS[TABS.length - 1];
-  const docked = ['home','unit','path','journal','books','read','words','shift','mini','guide','check','more','account','pet','tutor'].includes(route);
-  const practice = ['read', 'words', 'shift', 'mini', 'guide', 'check', 'tutor'].includes(route);
+  const docked = ['home','unit','path','ep','journal','books','read','words','shift','mini','guide','check','more','account','pet','tutor'].includes(route);
+  const practice = ['ep', 'read', 'words', 'shift', 'mini', 'guide', 'check', 'tutor'].includes(route);
   return (
     <>
       <div className={docked?"app-shell docked":"app-shell"}>

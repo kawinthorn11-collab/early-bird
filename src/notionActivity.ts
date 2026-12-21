@@ -46,6 +46,14 @@ export function activitiesOf(p: Progress, animal?: string): Activity[] {
   }
   for (const [key, card] of Object.entries(p.bookWords ?? {})) {
     if (!('word' in card)) continue;
+    if (card.lesson !== undefined) {
+      const ep = episodeById(card.lesson);
+      if (!ep) continue;
+      out.push({ key: 'word:' + key, kind:'คำศัพท์', title:card.word, date:todayISO(card.saved), level:ep.level, at:card.saved,
+        due:todayISO(card.saved), next:'เปิดฟังอีกครั้งแล้วลองใช้วลีนี้ในสถานการณ์ใหม่',
+        detail:ep.title_th + ' · ' + card.sentence, path:'/ep/' + ep.id });
+      continue;
+    }
     const book = findBook(card.book);
     if (!book) continue;
     out.push({ key: 'word:' + key, kind: 'คำศัพท์', title: card.word, date: todayISO(card.saved), level: book.level, at:card.saved,
@@ -56,7 +64,7 @@ export function activitiesOf(p: Progress, animal?: string): Activity[] {
     if (!d.done.includes('word-review')) continue;
     const rated = d.done.filter(k=>k.startsWith('rated:en-'));
     const due = rated.map(k=>k.split(':')[2]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort()[0];
-    out.push({ key: 'review:' + date, kind: 'ทวนศัพท์', date, title: 'ทวนคำจากหนังสือ',
+    out.push({ key: 'review:' + date, kind: 'ทวนศัพท์', date, title: 'ทวนคำและวลี',
       next:'เริ่มจากคำที่ยังนึกไม่ออก แล้วลองยกตัวอย่างใหม่', due, detail: 'English → English', path: '/words/review' });
   }
   for (const [key, entry] of Object.entries(p.practice ?? {})) {

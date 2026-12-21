@@ -9,16 +9,30 @@ import { Icon, type SymbolName } from './Icon';
 import { GoogleButton } from './Account';
 import { accountReady } from './membership';
 import { Listen } from './Response';
+import { LESSON_STOPS, stageTitle } from './path';
 
 const emblems: Partial<Record<Book['category'],SymbolName>> = {
+  psychology: 'heart', career: 'speech', english: 'book', writing: 'journal', learning: 'target',
   alaska: 'mountain', service: 'coffee', kitchen: 'cutlery', money: 'coin', culture: 'book',
   space: 'rocket', earth: 'mountain', weather: 'sun', ocean: 'wave', nature: 'paw', flight: 'rocket', people: 'user',
 };
 
+const spines: Partial<Record<Book['category'], string>> = {
+  english: 'ENGLISH', psychology: 'MIND', money: 'FINANCE', writing: 'WRITING', learning: 'STUDY',
+  career: 'CAREER', alaska: 'ALASKA', service: 'SERVICE',
+};
+
+export function RelatedStage({ book }: { book: Book }) {
+  const stop = LESSON_STOPS.find(s => s.id === book.pdf?.lesson);
+  return stop ? <a className="book-stage" href={'#' + stop.to}>
+    <Icon name="trail" size={20}/><span>ฝึกต่อใน{stageTitle(stop)} · {stop.title}</span><Icon name="next" size={16}/>
+  </a> : null;
+}
+
 export function Cover({ book, eager = false }: { book: Book; eager?: boolean }) {
-  if (book.pdf) return <span className={`bound-cover bound-${book.category} bound-tint-${book.id.length % 3}`} lang="en">
-    <span className="bound-line" /><span className="bound-imprint">{book.category === 'alaska' ? 'ALASKA' : book.pdf.publisher.includes('NASA') ? 'NASA' : 'ENGLISH'} · PDF</span>
-    <span className={book.title.length > 37 ? 'bound-long' : ''}>{book.title}</span>
+  if (book.pdf) return <span className={`bound-cover bound-${book.category} bound-tint-${parseInt(book.pdf.sha256.slice(0, 2), 16) % 3}`} lang="en">
+    <span className="bound-line" /><span className="bound-imprint">{spines[book.category] ?? (book.pdf.publisher.includes('NASA') ? 'NASA' : 'ENGLISH')} · PDF</span>
+    <span className={book.title.length > 56 ? 'bound-longer' : book.title.length > 35 ? 'bound-long' : ''}>{book.title}</span>
     <span className="bound-emblem"><Icon name={emblems[book.category] ?? 'book'} size={46} /></span>
     <span className="bound-line" />
   </span>;
@@ -162,9 +176,11 @@ export function Checkout({ book, preview }: { book: Book; preview?: React.ReactN
           ? <button className="eb-primary" onClick={() => go('/books')}>ยืมครบแล้ว ไปคืนหนังสือ <Icon name="arrow" /></button>
           : <button className="eb-primary borrow-button" disabled={busy} onClick={() => { void borrow(book.id); }}>
             <Icon name="book" />{busy ? 'กำลังยืม…' : mark?.at && !mark.finished ? `ยืมและอ่านต่อหน้า ${mark.page}` : 'ยืมและอ่าน'} <Icon name="arrow"/></button>)}
-        {book.pdf && <div className="desk-sample"><span>คำศัพท์ประจำเล่ม</span>
+        {book.pdf && <div className="desk-sample">
+          <span>{book.pdf.start && <>หน้าแนะนำ {book.pdf.start} · </>}คำศัพท์ประจำเล่ม</span>
           <p lang="en"><b>{book.pdf.term}</b> · {book.pdf.meaning}</p>
-          <small lang="en">{book.question}</small></div>}
+          <small lang="en">{book.question}</small>
+          <RelatedStage book={book} /></div>}
       </div>
     </section>
     {show && <div className="checkout-preview"><h2 tabIndex={-1} ref={sample}>ตัวอย่างหน้าแรก</h2>{preview}

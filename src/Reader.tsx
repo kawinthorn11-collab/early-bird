@@ -3,7 +3,8 @@ import { asset, stopAll } from './audio';
 import { useStore } from './store';
 import { go, scrollStudy } from './ui';
 import { bookFile, findBook, pdfUrl } from './bookCatalog';
-import { bookUrl, cardKey, firstUnread, GENRES, inkTokens, openPage, readPage, savedWords, saveWord, sentenceAt, STYLES, wordKey, type Book, type Edition } from './reading';
+import { bookUrl, cardKey, firstUnread, initialPage, GENRES, inkTokens, openPage, readPage, savedWords, saveWord, sentenceAt, STYLES, wordKey, type Book, type Edition } from './reading';
+import { Icon } from './Icon';
 import { Checkout, Cover, DeskNotice, Favorite, LoanStrip } from './BookControls';
 import { useLoans } from './LoanDesk';
 import type { Loan } from './loans';
@@ -133,8 +134,7 @@ function OpenBook({ book, detail, start, loan, preview }: { book: Book; detail?:
   const { p, update, s, setSettings } = useStore();
   const { id, pages } = book;
   const mark = p.books?.[id];
-  const initial = Number.isInteger(start) && start > 0 && start <= pages ? start : mark?.page ?? 1;
-  const [page, setPage] = useState(Math.max(1, Math.min(initial, pages)));
+  const [page, setPage] = useState(() => initialPage(book, mark, start));
   const [pick, setPick] = useState<Selection>();
   const [gloss, setGloss] = useState(dictionary);
   const [end, setEnd] = useState(false);
@@ -228,6 +228,12 @@ function OpenBook({ book, detail, start, loan, preview }: { book: Book; detail?:
         <button className="eb-tool" onClick={() => go('/words')}>ทวนคำศัพท์</button>
         <button className="eb-tool" onClick={() => go('/shift')}>ลองตอบลูกค้า</button></div>
     </section> : <>
+      {book.pdf?.start && <nav className="read-start" aria-label="ทางลัดในหนังสือ">
+        {page === book.pdf.start
+          ? <span><Icon name="save" size={16} /> หน้าแนะนำ {page} · <b lang="en">{book.pdf.term}</b></span>
+          : <button className="eb-link" onClick={() => move(book.pdf!.start!)}>หน้าแนะนำ {book.pdf.start}</button>}
+        {page > 1 && <button className="eb-link" onClick={() => move(1)}>ดูหน้าปก</button>}
+      </nav>}
       {book.pdf ? <Suspense fallback={<div className="pad center" role="status">เปิดตัวอ่าน PDF…</div>}>
         <PdfSpread book={book} page={page} scale={scale} onReady={setReady} renderText={renderText} changeSize={typeSize} />
       </Suspense> : <div className="ink-spread eb-paper">

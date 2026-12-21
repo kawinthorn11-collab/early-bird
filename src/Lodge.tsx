@@ -3,7 +3,7 @@ import { DenaliPhoto } from './Denali';
 import { Trail } from './Trail';
 import { Icon } from './Icon';
 import { useSignedIn } from './membership';
-import { todayOf, PATH } from './path';
+import { continueAt, stageTitle, PATH } from './path';
 import { episodeById } from './studyOutline';
 import { go } from './ui';
 import { thaiDate, todayISO, addDays } from './dates';
@@ -54,7 +54,8 @@ export function Lodge({ extras, unitId }: { extras:ReactNode; unitId?:string }) 
   const [expanded,expand]=useState(false);
   const { loans, now, status } = useLoans();
   const day = todayISO();
-  const t = todayOf(p);
+  const core = continueAt(p);
+  const doneCount = PATH.filter(s=>p.b2?.eps[s.id]).length;
   const done = p.days[day]?.done ?? [];
   const unit = units.find(u=>String(u.id)===unitId) ?? recommendedUnit(p,day);
   const next = nextInUnit(p,unit,day);
@@ -64,8 +65,8 @@ export function Lodge({ extras, unitId }: { extras:ReactNode; unitId?:string }) 
   const learned = done.includes('book-word') || done.includes('word-review');
   const words = savedWords(p);
   const due = words.filter(w=>w.due<=day).length;
-  const {level} = episodeById(t.now.id) ?? { level:'' };
-  const photo = picsOf(t.now.id)[0]?.file;
+  const {level} = episodeById(core.id) ?? { level:'' };
+  const photo = picsOf(core.id)[0]?.file;
   const loan = [...loans].sort((a,b)=>(p.books?.[b.book]?.at ?? 0)-(p.books?.[a.book]?.at ?? 0))[0];
   const reading = (loan && findBook(loan.book)) || readingChoice(PICTURE_BOOKS,p);
   const page = p.books?.[reading.id]?.page;
@@ -112,10 +113,10 @@ export function Lodge({ extras, unitId }: { extras:ReactNode; unitId?:string }) 
       <div className="lodge-section-title"><h2 id="today-topics">เลือกฝึกต่อ</h2>
         <button className="eb-link" onClick={()=>go('/more')}>ดูทั้งหมด <Icon name="arrow" size={16}/></button></div>
       <div className="lodge-cards">
-        <button className="home-tile eb-paper" onClick={()=>go(t.now.to)}>
+        <button className="home-tile eb-paper" onClick={()=>go(core.to)}>
           <i className="tile-image">{photo?<img src={asset(photo)} alt="" loading="lazy"/>:<Icon name="path" size={33}/>}</i>
-          <span><small>บทเรียนที่ {t.now.day}{level?' · '+level:''}</small><b>{t.now.title}</b>
-            <em>{t.doneToday?'ทบทวนบทนี้':'เรียนตามแผน'} <Icon name="arrow" size={15}/></em></span>
+          <span><small>{stageTitle(core)}{level?' · '+level:''}</small><b>{core.title}</b>
+            <em>{p.courseRuns?.[core.id]?.draft?'ฝึกต่อจากจุดเดิม':p.b2?.eps[core.id]?'ทบทวนบทนี้':'เริ่มด่านนี้'} <Icon name="arrow" size={15}/></em></span>
         </button>
         <button className="home-tile eb-paper tile-library" onClick={()=>go(loan ? bookUrl(reading.id) : '/books')}>
           <i className="tile-image">{loan?<Cover book={reading} eager/>:<img src={asset('denali/reading-pals.webp')} alt="" loading="lazy"/>}</i>
@@ -138,10 +139,10 @@ export function Lodge({ extras, unitId }: { extras:ReactNode; unitId?:string }) 
         </div>
       </div>
       <div className="lodge-path eb-paper">
-        <div className="eb-between"><h2>เส้นทางสู่ B2</h2><small>{t.doneCount} / {PATH.length} บท</small></div>
-        <progress aria-label="ความคืบหน้าบทเรียน" max={PATH.length} value={t.doneCount}/>
+        <div className="eb-between"><h2>เส้นทางภาษาอังกฤษ</h2><small>{doneCount} / {PATH.length} บท</small></div>
+        <progress aria-label="ความคืบหน้าบทเรียน" max={PATH.length} value={doneCount}/>
         <div className="lodge-path-links">
-          <button onClick={()=>go('/path')}><Icon name="path"/><span><small>สัปดาห์ที่ {t.now.week} · หลักสูตร 52 สัปดาห์</small><b>ดูบทเรียนและข้อสอบ</b></span><Icon name="next"/></button>
+          <button onClick={()=>go('/path')}><Icon name="path"/><span><small>สัปดาห์ที่ {core.week} · หลักสูตร 52 สัปดาห์</small><b>ดูบทเรียนและข้อสอบ</b></span><Icon name="next"/></button>
           <button onClick={()=>go('/placement')}><Icon name="target"/><span><small>{p.placement?.length?'ล่าสุด '+p.placement.at(-1)?.level:'ประเมิน 4 ทักษะ · 40 ข้อ'}</small><b>วัดระดับภาษา</b></span><Icon name="next"/></button>
         </div>
       </div>

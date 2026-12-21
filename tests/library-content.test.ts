@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
-import { PICTURE_BOOKS as BOOKS, BOOKS as ALL_BOOKS, PDF_BOOKS } from '../src/bookCatalog';
+import { PICTURE_BOOKS as BOOKS, BOOKS as ALL_BOOKS, PDF_BOOKS, SHELF_ORDER, TOPIC_SHORTCUTS } from '../src/bookCatalog';
 import { GENRES, STYLES, inkTokens, wordKey, type Edition } from '../src/reading';
+import { LESSON_STOPS } from '../src/path';
+import { MAX_PDF_BYTES } from '../src/pdfStream';
 import scenes from '../content/shift.json';
 const glossary = JSON.parse(readFileSync('public/books/meanings.json', 'utf8'));
 const words = new Set<string>(), stories = new Set<string>();
@@ -16,19 +18,35 @@ assert.equal(new Set(BOOKS.map(b => b.category)).size, 8);
 assert.equal(new Set(ALL_BOOKS.map(b => b.category)).size, Object.keys(GENRES).length);
 assert.equal(new Set(BOOKS.map(b => b.style)).size, 7);
 assert.equal(new Set(ALL_BOOKS.map(b => b.style)).size, Object.keys(STYLES).length);
-assert.equal(PDF_BOOKS.length,50);
-assert.equal(new Set(ALL_BOOKS.map(b=>b.id)).size,250);
-assert.equal(new Set(ALL_BOOKS.map(b=>b.title.toLowerCase())).size,250);
-assert.equal(new Set(PDF_BOOKS.map(b=>b.pdf!.url)).size,50);
-assert.equal(new Set(PDF_BOOKS.map(b=>b.pdf!.sha256)).size,50);
-assert.equal(PDF_BOOKS.reduce((n,b)=>n+b.pages,0),1595);
+assert.equal(PDF_BOOKS.length,125);
+assert.equal(SHELF_ORDER.length, ALL_BOOKS.length);
+assert.deepEqual(new Set(SHELF_ORDER),new Set(ALL_BOOKS));
+assert.deepEqual(TOPIC_SHORTCUTS.map(t => ALL_BOOKS.filter(b => b.category === t.key).length), [18, 19, 16]);
+const guided = PDF_BOOKS.filter(b => b.pdf?.start);
+assert.equal(guided.length,75);
+assert.equal(guided.reduce((n,b)=>n+b.pages,0),18803);
+for (const b of guided) {
+  assert.ok(b.pdf!.start! > 1 && b.pdf!.start! <= b.pages);
+  assert.ok(LESSON_STOPS.some(s => s.id === b.pdf!.lesson));
+  assert.ok(b.pdf!.bytes <= MAX_PDF_BYTES);
+  assert.match(b.level,/^(A[12]|B[12]|C1)$/);
+}
+assert.equal(new Set(ALL_BOOKS.map(b=>b.id)).size,325);
+assert.equal(new Set(ALL_BOOKS.map(b=>b.title.toLowerCase())).size,325);
+assert.equal(new Set(PDF_BOOKS.map(b=>b.pdf!.url)).size,125);
+assert.equal(new Set(PDF_BOOKS.map(b=>b.pdf!.sha256)).size,125);
+assert.equal(PDF_BOOKS.reduce((n,b)=>n+b.pages,0),20398);
 for (const b of PDF_BOOKS) {
   const f = b.pdf!;
   assert.ok(GENRES[b.category] && STYLES[b.style]);
   assert.ok(b.question.endsWith('?') && b.answer.length > 10 && b.hook.toLowerCase().includes(f.term));
   assert.match(f.sha256, /^[0-9a-f]{64}$/);
   assert.ok(f.bytes > 10000 && b.words > 100 && b.pages > 2 && f.meaning.length > 8 && f.publisher);
-  assert.ok(f.url.startsWith('https://') && new URL(f.url).hostname.endsWith('.gov') && f.url.toLowerCase().endsWith('.pdf'));
+  const { hostname, protocol, pathname, searchParams } = new URL(f.url);
+  assert.equal(protocol, 'https:');
+  assert.ok(hostname.endsWith('.gov') || ['openlibrary-repo.ecampusontario.ca','www.cci.health.wa.gov.au'].includes(hostname));
+  assert.ok(pathname.toLowerCase().endsWith('.pdf') ||
+    (hostname === 'irma.nps.gov' && searchParams.get('filename')?.toLowerCase().endsWith('.pdf')), b.id);
 }
 const asset = (file: string) => assert.ok(statSync(file).size > 512, file);
 for (const book of BOOKS) {
@@ -88,4 +106,4 @@ for (const book of PDF_BOOKS) {
   }
 }
 asset('public/denali/reading-pals.webp');
-console.log('external PDF catalogs, 1595 pages, and companion vocabulary passed');
+console.log('external PDF catalogs, 20398 pages, and companion vocabulary passed');

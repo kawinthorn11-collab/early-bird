@@ -28,11 +28,13 @@ export function Explain({ q, picked }: { q: MCQ; picked: number }) {
   );
 }
 
-export function QuestionCard({ q, onAnswered, context }: { q: MCQ; onAnswered: (ok: boolean, picked: number) => void; context?: ReactNode }) {
-  const [picked, setPicked] = useState<number | null>(null);
+export function QuestionCard({ q, onAnswered, context, selected }: { q: MCQ; selected?: number | null; onAnswered: (ok: boolean, picked: number) => void; context?: ReactNode }) {
+  const [ownPick, setPicked] = useState<number | null>(null);
+  // Course practice owns the selection so another device can restore it while a question is open.
+  const picked = selected === undefined ? ownPick : selected;
   const choose = (i: number, e: MouseEvent<HTMLElement>) => {
     if (picked !== null) return;
-    setPicked(i);
+    if (selected === undefined) setPicked(i);
     sfx(i === q.answer ? 'ok' : 'no');
     if (i === q.answer) burst(e, 'var(--green)');
     flash(i === q.answer);

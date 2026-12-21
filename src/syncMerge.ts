@@ -97,6 +97,12 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
       };
     });
   }
+  if (a.courseRuns || b.courseRuns) out.courseRuns = byKey(a.courseRuns, b.courseRuns, (x, y) => {
+    if (!x || !y || x.at !== y.at) return maxBy(x, y, v => v.at);
+    if (!x.draft || !y.draft) return x.draft ? y : x;
+    if (x.draft.picks.length !== y.draft.picks.length) return x.draft.picks.length > y.draft.picks.length ? x : y;
+    return JSON.stringify(x) >= JSON.stringify(y) ? x : y;
+  });
   if (a.bookWords || b.bookWords) out.bookWords = byKey(a.bookWords, b.bookWords, (x, y) => maxBy(x, y, v => v.at));
   if (a.recall || b.recall) out.recall = byKey(a.recall, b.recall, (x, y) => maxBy(x, y, v => v.at));
   if (a.practice || b.practice) out.practice = practice;

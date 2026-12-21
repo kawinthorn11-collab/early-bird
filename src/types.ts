@@ -81,8 +81,11 @@ export type BookMark = {
   page: number; read: number[]; at: number; finished?: ISODate;
   favorite?: boolean; favoriteAt?: number;
 };
-export type BookWord = {
-  word: string; meaning: string; sentence: string; book: string; page: number;
+export type WordExample = { word: string; meaning: string; sentence: string } & (
+  | { book: string; page: number; lesson?: never }
+  | { lesson: string; book?: never; page?: never }
+);
+export type BookWord = WordExample & {
   saved: number; at: number; due: ISODate; stage: number; difficult?: boolean;
   own?: string;
 };
@@ -112,6 +115,8 @@ export type Progress = {
   myAnswers: Record<string, { th: string; en: string }>;
   runs?: { t: number; xp: number; best: number; ok: number; n: number }[];
   /** Road to B2: the day the 52-week course started, and finished episodes / mock tests with their best score (%). */
+  /** One checkpoint per lesson. A completed run leaves a small tombstone for offline devices. */
+  courseRuns?: Record<string, import('./courseProgress').CourseRun>;
   b2?: { start: ISODate; eps: Record<string, { done: ISODate; best: number }> };
   /** Placement test results, oldest first. */
   placement?: import('./placementTest').PlacementResult[];

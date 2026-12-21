@@ -17,6 +17,7 @@ import './lodge.css';
 import './study-room.css';
 import './stacks.css';
 import './trail.css';
+import './course-stages.css';
 
 document.documentElement.dataset.look = '3d';
 

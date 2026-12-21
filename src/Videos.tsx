@@ -116,7 +116,7 @@ export function VocabPage() {
     <div>
       <Back />
       <h1 className="page-title">คลังศัพท์ของฉัน ({p.vocab.length})</h1>
-      <button className="eb-tool" onClick={() => go('/words')}>สมุดคำศัพท์จากหนังสือ · English → English</button>
+      <button className="eb-tool" onClick={() => go('/words')}>สมุดคำจากหนังสือและด่าน · English → English</button>
       {!p.vocab.length && <p className="muted">แตะคำในซับของคลิปเพื่อเก็บคำ</p>}
       <ul className="phrase-list">
         {p.vocab.map((x) => <li key={x.word}><span><b lang="en">{x.word}</b> = {x.th}</span><button className="link" onClick={() => update((pp) => { pp.vocab = pp.vocab.filter((y) => y.word !== x.word); })}>ลบ</button></li>)}
