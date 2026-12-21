@@ -320,5 +320,30 @@
    "why": "applicable = ใช้บังคับได้",
    "hear": "The rule is not applicable to part-time staff."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "A reliable teammate",
+   "cast": [
+    {
+     "name": "Jake",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Who do you rely on when a shift gets busy?",
+    "Sam. He's the most reliable person I know.",
+    "What does reliability look like to you?",
+    "If he says he'll cover a shift, I know he'll be there on time."
+   ],
+   "goal": "เปลี่ยน rely เป็น reliable และ reliability เพื่อพูดถึงเพื่อนคนเดียวกัน",
+   "extra": "Describe a person you can rely on and explain why.",
+   "answer": "I can rely on my friend Sam. When he makes a promise, he follows through."
+  }
  ]
 }

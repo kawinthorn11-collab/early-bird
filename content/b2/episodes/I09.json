@@ -347,5 +347,30 @@
     "Furthermore, … / In addition, …"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Taking a position",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Should students be required to do volunteer work?",
+    "I'd encourage it, but I'd stop short of making it compulsory.",
+    "Can you give a reason for that distinction?",
+    "Students with paid jobs may have little spare time. A flexible program would let them contribute when they can."
+   ],
+   "goal": "ยืนยันจุดยืนก่อนยกตัวอย่าง แล้วโยงกลับไปหาประเด็นเดิม",
+   "extra": "What is the strongest argument against your position?",
+   "answer": "A requirement could help students discover new interests outside their usual routine."
+  }
  ]
 }

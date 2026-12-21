@@ -376,5 +376,30 @@
     "แทนตัวเลือกลงในประโยค แล้วอ่านในใจทั้งประโยค"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "Reading a notice",
+   "cast": [
+    {
+     "name": "Clerk",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Why did the office send this notice?",
+    "It's reminding staff to renew their parking passes.",
+    "Does the word valid mean expensive here?",
+    "No. A valid pass is one you can still use."
+   ],
+   "goal": "แปลความหมายคำจากบริบท และแยกจุดประสงค์ของประกาศจากรายละเอียด",
+   "extra": "Explain what it means if a parking pass is no longer valid.",
+   "answer": "It means you can no longer use that pass to park here."
+  }
  ]
 }

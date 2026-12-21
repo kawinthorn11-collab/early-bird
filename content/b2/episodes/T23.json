@@ -310,5 +310,30 @@
    "hear": "Our campus needs a safer way to get home at night.",
    "coach": "ลองพับกระดาษให้เหลือย่อหน้าแรก ถ้าเพื่อนยังบอกได้ว่าคุณสนับสนุนอะไร แปลว่าแสดงจุดยืนชัดตั้งแต่ต้น"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "A letter to the editor",
+   "cast": [
+    {
+     "name": "Editor",
+     "v": "liam"
+    },
+    {
+     "name": "Pete",
+     "v": "will"
+    }
+   ],
+   "lines": [
+    "What do you want the town to change?",
+    "The last bus should leave an hour later.",
+    "Some readers will say the buses are already empty.",
+    "That's because the last one leaves before the evening shift ends. Let's try a later service on Fridays."
+   ],
+   "goal": "วางจุดยืนก่อน แล้วตอบข้อกังวลของผู้อ่านด้วยตัวอย่างสั้น ๆ",
+   "extra": "Give me a one-sentence opening for your article.",
+   "answer": "When a shift ends at ten and the last bus leaves at nine, who gets left behind?"
+  }
  ]
 }

@@ -374,5 +374,30 @@
     "nearly doubled / tripled / fell by half / a quarter of"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "A chart in one breath",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What stands out in the chart of weekly journeys?",
+    "Bus travel increased, while the number of car journeys remained stable.",
+    "Which numbers best illustrate the change?",
+    "Bus journeys rose from thirty to fifty per week. Car journeys stayed at forty."
+   ],
+   "goal": "สรุปภาพรวมของกราฟก่อนยกตัวเลขจากสองหมวดมาเปรียบเทียบ",
+   "extra": "Which form of transport was more popular at the start, and which at the end?",
+   "answer": "Cars were more popular at first, but buses were more popular by the end."
+  }
  ]
 }

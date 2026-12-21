@@ -336,5 +336,30 @@
    "a": 2,
    "why": "ให้แรงจูงใจ"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "A town hall debate",
+   "cast": [
+    {
+     "name": "Host",
+     "v": "eric"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Has the council adopted a new parking policy?",
+    "Not yet. It's still a proposal.",
+    "How can residents share their views?",
+    "They can attend the public consultation at the town hall."
+   ],
+   "goal": "แยก proposal, policy และ public consultation ระหว่างซ้อมประชุมชุมชนสมมติ",
+   "extra": "How would you invite a neighbor to comment on a local proposal?",
+   "answer": "The town is asking for comments on parking. Would you like to join me at the meeting?"
+  }
  ]
 }

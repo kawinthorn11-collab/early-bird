@@ -374,5 +374,30 @@
     "แบบกระดาษ: เขียนคำตอบลงกระดาษคำตอบระหว่างทำ ไม่มีเวลาเพิ่มให้ลอก"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Stuck on a passage",
+   "cast": [
+    {
+     "name": "Coach",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What did you do when you couldn't find the answer?",
+    "I marked the question and moved to one with a date I could scan for.",
+    "How did that help with the first question?",
+    "The date led me to a paragraph that also mentioned the event I was looking for."
+   ],
+   "goal": "ฝึกอ่านเพื่อหาเบาะแสก่อนตัดสินใจว่าจะข้ามคำถามไหนแล้วค่อยกลับมา",
+   "extra": "Which clue would you scan for in a passage about the opening of a museum?",
+   "answer": "I'd look for a year or a phrase like first opened."
+  }
  ]
 }

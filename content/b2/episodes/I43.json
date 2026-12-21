@@ -298,5 +298,30 @@
    "a": 2,
    "why": "อ่านซ้ำสองรอบ"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "A deliberate reading pace",
+   "cast": [
+    {
+     "name": "Coach",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Why did you slow down halfway through that paragraph?",
+    "The word however signaled a change in the argument.",
+    "How did you make up the time?",
+    "I moved quickly through the next two examples because they supported the same point."
+   ],
+   "goal": "สลับการอ่านเร็วกับช้าเมื่อเจอคำที่อาจเปลี่ยนข้อสรุปของผู้เขียน",
+   "extra": "Name another word that would make you pause and check the writer's meaning.",
+   "answer": "The word although makes me check for a contrast."
+  }
  ]
 }

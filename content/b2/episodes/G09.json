@@ -299,5 +299,30 @@
    "why": "ในหมู่บ้าน → in",
    "hear": "She grew up in a small village in Isan."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "A change of plans",
+   "cast": [
+    {
+     "name": "Ryan",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Are we still meeting on Friday?",
+    "Yes, at six in the lobby.",
+    "The lobby closes early. How about the bus stop?",
+    "Good idea. See you at the bus stop at six."
+   ],
+   "goal": "นัดเพื่อนให้ชัดทั้งวัน เวลา และจุดนัดพบ แล้วเปลี่ยนแค่จุดนัด",
+   "extra": "Where and when can we meet on Saturday?",
+   "answer": "Let's meet at the front desk at ten on Saturday."
+  }
  ]
 }

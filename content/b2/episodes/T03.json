@@ -328,5 +328,19 @@
    "why": "What do you recommend?",
    "hear": "What do you recommend?"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "goal": "สั่งเครื่องดื่ม เลือกว่าจะรับกลับหรือทานที่ร้าน แล้วถามวิธีจ่ายเงิน",
+   "extra": "Order a drink to go and ask whether you can pay by card.",
+   "answer": "Could I have an iced tea to go, please? Can I pay by card?"
+  },
+  {
+   "topic": "work",
+   "goal": "แจ้งสิ่งที่สั่งและสิ่งที่ได้รับ แล้วขอให้ช่วยเปลี่ยนอย่างสุภาพ",
+   "extra": "You ordered soup but received a salad. How would you ask for the right dish?",
+   "answer": "Excuse me, I ordered soup, but this is a salad. Could I get the soup instead?"
+  }
  ]
 }

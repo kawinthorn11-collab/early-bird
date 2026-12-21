@@ -332,5 +332,30 @@
     "use → utilise / make use of · reduce → cut / lower · increase → rise / grow"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Same meaning, new words",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "The report says half the visitors arrived by train. Can you rephrase that?",
+    "One in two visitors traveled here by rail.",
+    "Could you say that most visitors took the train?",
+    "No. Most would mean more than half."
+   ],
+   "goal": "ถอดความโดยรักษาตัวเลข กลุ่มคน และระดับความมั่นใจของต้นฉบับ",
+   "extra": "Say this another way. A quarter of the guests stayed for two nights.",
+   "answer": "One in four guests spent two nights here."
+  }
  ]
 }

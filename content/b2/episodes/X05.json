@@ -314,5 +314,30 @@
     "In addition, Moreover (นอกจากนี้) · For instance (ตัวอย่าง) · Meanwhile (ในขณะเดียวกัน)"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "Two messages, one order",
+   "cast": [
+    {
+     "name": "Clerk",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "The first message says the blue shirts are sold out. What follows?",
+    "A suggestion to order the green ones instead.",
+    "Does the customer accept in the reply?",
+    "Yes, but they ask us to keep the original delivery date."
+   ],
+   "goal": "อ่านใจความต่อเนื่องจากคำเชื่อมแล้วฟังคำขอที่เพิ่มมาในอีเมลถัดไป",
+   "extra": "In one sentence, tell the warehouse what changed and what stayed the same.",
+   "answer": "Send green shirts instead of blue ones, but keep the original delivery date."
+  }
  ]
 }

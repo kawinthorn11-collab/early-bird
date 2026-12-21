@@ -305,5 +305,30 @@
    "a": 2,
    "why": "สูงแล้วลง"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "A surprise on the trail",
+   "cast": [
+    {
+     "name": "Jake",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Why did you stop in the middle of the trail?",
+    "I heard a strange noise behind me. Then the bushes moved.",
+    "What was it? A bear?",
+    "No. A tiny squirrel with a huge mushroom!"
+   ],
+   "goal": "สังเกตจังหวะเว้นก่อนเฉลย แล้วเล่าเรื่องซ้ำให้คนฟังอยากรู้ว่าคืออะไร",
+   "extra": "Tell me a story with a surprising ending in two sentences.",
+   "answer": "The tent started shaking. It was my dog trying to get in!"
+  }
  ]
 }

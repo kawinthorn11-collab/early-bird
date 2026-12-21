@@ -319,5 +319,30 @@
    "why": "otherwise",
    "hear": "Leave now; otherwise, you'll miss the bus."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "One more booking",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Could we accommodate another party of eight?",
+    "We might, provided that they're willing to wait until nine.",
+    "What if the earlier group were to stay longer?",
+    "In that case, we'd have to offer a table on the patio."
+   ],
+   "goal": "ต่อรองโดยตั้งเงื่อนไขและเลือกคำแสดงความเป็นไปได้ให้พอดี",
+   "extra": "Offer another option if the guests would prefer to sit indoors.",
+   "answer": "If you prefer to sit inside, we could offer two smaller tables."
+  }
  ]
 }

@@ -15,6 +15,7 @@ const PortfolioPage = lazy(() => import('./Portfolio').then((m) => ({ default: m
 const TodayPage = lazy(() => import('./Today').then((m) => ({ default: m.TodayPage })));
 const PathPage = lazy(() => import('./CourseMap').then((m) => ({ default: m.PathPage })));
 const CourseReview = lazy(() => import('./CourseReview'));
+const RoleShelf = lazy(() => import('./RoleShelf'));
 const VideoShelf = lazy(() => import('./VideoShelf'));
 const MorePage = lazy(() => import('./Today').then((m) => ({ default: m.MorePage })));
 const AccountPage = lazy(() => import('./Account').then((m) => ({ default: m.AccountPage })));
@@ -148,7 +149,7 @@ export default function App() {
     case 'guide': page = <Guide key={b} id={b}/>; break;
     case 'check': page = <Checkpoint key={b} id={b}/>; break;
     case 'journal': page = <Journal/>; break;
-    case 'path': page = b==='review' ? <CourseReview/> : b==='videos' ? <VideoShelf selected={c} /> : <PathPage key={b} listing={b==='find'} weekParam={Number(b==='find'?c:b)} />; break;
+    case 'path': page = b==='review' ? <CourseReview/> : b==='roles' ? <RoleShelf selected={c}/> : b==='videos' ? <VideoShelf selected={c} /> : <PathPage key={b} listing={b==='find'} weekParam={Number(b==='find'?c:b)} />; break;
     case 'books': page = <Library subject={b} />; break;
     case 'read': page = <Reader id={b} start={c} />; break;
     case 'words': page = <Words start={b} />; break;
@@ -193,7 +194,7 @@ export default function App() {
   }
   const tab = TABS.find((t) => t.match.includes(a)) ?? TABS[TABS.length - 1];
   const docked = ['home','unit','path','ep','journal','books','read','words','shift','mini','guide','check','more','account','pet','tutor'].includes(route);
-  const practice = ['ep', 'read', 'words', 'shift', 'mini', 'guide', 'check', 'tutor'].includes(route);
+  const practice = (route==='path' && b==='roles' && !!c) || ['ep', 'read', 'words', 'shift', 'mini', 'guide', 'check', 'tutor'].includes(route);
   return (
     <>
       <div className={docked?"app-shell docked":"app-shell"}>

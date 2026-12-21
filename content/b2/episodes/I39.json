@@ -308,5 +308,30 @@
    "a": 2,
    "why": "รู้ว่าข้อมูลอยู่ตรงไหน"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Finding the sample size",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "How did you work out what the article was about?",
+    "I skimmed the abstract and the section headings.",
+    "And how did you find the number of participants?",
+    "I scanned for numbers in the methods section, then checked the sentence around each one."
+   ],
+   "goal": "แยกการกวาดดูภาพรวมกับการไล่หาตัวเลขเฉพาะจุดในบทความ",
+   "extra": "Where would you look first for a brief summary of the findings?",
+   "answer": "I'd start with the abstract and then check the conclusion."
+  }
  ]
 }

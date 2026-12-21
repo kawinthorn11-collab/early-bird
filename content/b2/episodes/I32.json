@@ -325,5 +325,30 @@
    "a": 2,
    "why": "อ่านรอบชื่อ"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Who said what?",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Lee supports a longer school day, while Hill questions its benefits. Whose view is more cautious?",
+    "Hill's. She doubts whether the extra hours would help.",
+    "Lee appears again in the next paragraph. Would you match it to him automatically?",
+    "No. I'd check whose argument is actually being described."
+   ],
+   "goal": "จับคู่ชื่อกับความเห็นโดยระวังคนหนึ่งถูกกล่าวถึงในย่อหน้าของอีกคน",
+   "extra": "Which person would you match to a statement in favor of extra lessons?",
+   "answer": "I'd choose Lee because he supports a longer school day."
+  }
  ]
 }

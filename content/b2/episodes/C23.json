@@ -302,5 +302,30 @@
    "a": 2,
    "why": "แหล่งอ้างอิง"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "From post to paper",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What did your post say about the new app?",
+    "Everyone's obsessed with it. That's what I wrote.",
+    "How would you put that in your paper?",
+    "Most students in our survey reported using the app daily."
+   ],
+   "goal": "เปลี่ยนข้อความสั้นบนโซเชียลเป็นคำรายงานที่ระบุกลุ่มและขอบเขตชัดเจน",
+   "extra": "Make this sentence more precise. Nobody likes early classes.",
+   "answer": "Only three students in our class said they preferred an early start."
+  }
  ]
 }

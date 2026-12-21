@@ -346,5 +346,30 @@
    "why": "opposite = ตรงข้าม",
    "hear": "The café is opposite the bank."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "A changing waterfront",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "How has the area east of the harbor changed?",
+    "The old warehouses have been converted into cafés and small shops.",
+    "What has remained in the same place?",
+    "The footbridge still crosses the river just north of the market."
+   ],
+   "goal": "เล่าแผนที่เก่าและใหม่โดยบอกทั้งตำแหน่งและการเปลี่ยนการใช้งาน",
+   "extra": "Give an overview of the waterfront without listing every building.",
+   "answer": "The eastern waterfront has shifted from storage to shops and cafés, while the footbridge remains."
+  }
  ]
 }

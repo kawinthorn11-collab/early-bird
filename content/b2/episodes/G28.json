@@ -409,5 +409,30 @@
     "ห้ามผสม: which caused หรือ causing ไม่ใช่ which causing"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "After the storm",
+   "cast": [
+    {
+     "name": "Reporter",
+     "v": "george"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What did you do after the rain stopped?",
+    "Having checked the map, we headed back to the bridge.",
+    "Why didn't you cross it?",
+    "Not knowing how deep the water was, we decided to turn back."
+   ],
+   "goal": "ใช้วลีขึ้นต้นประโยคเล่าลำดับการกระทำ โดยให้คนทำเป็นคนเดียวกัน",
+   "extra": "What did you do after checking the weather?",
+   "answer": "Having checked the weather, I put a raincoat in my bag."
+  }
  ]
 }

@@ -347,5 +347,30 @@
    "why": "furniture นับไม่ได้",
    "hear": "The new furniture arrived yesterday, including desks and chairs."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "Before breakfast",
+   "cast": [
+    {
+     "name": "Cook",
+     "v": "eric"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Do we have any milk left?",
+    "Yes, but not much. We have some eggs, too.",
+    "How many eggs do we have?",
+    "Six. That's enough for two omelets."
+   ],
+   "goal": "เช็กนมกับไข่ในครัว เลือกใช้ much หรือ many ให้เข้ากับของที่นับ",
+   "extra": "How much milk do you need for your coffee?",
+   "answer": "Just a little, please. About two spoonfuls."
+  }
  ]
 }

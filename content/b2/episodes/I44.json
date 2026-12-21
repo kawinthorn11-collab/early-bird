@@ -300,5 +300,30 @@
    "a": 2,
    "why": "จุดยืนอ่อน"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "A forty-minute rehearsal",
+   "cast": [
+    {
+     "name": "Coach",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "How will you divide forty minutes for this essay practice?",
+    "I'll spend five minutes planning, thirty writing and five checking.",
+    "Suppose your plan takes eight minutes. What happens then?",
+    "I'll allow twenty-seven minutes for writing so I still have five to review the essay."
+   ],
+   "goal": "แบ่งเวลาซ้อมเขียนและตรวจว่ามีเวลาตอบโจทย์ครบทุกส่วนก่อนหมดเวลา",
+   "extra": "What will you check first in the final five minutes?",
+   "answer": "I'd reread the question and check that I've answered every part."
+  }
  ]
 }

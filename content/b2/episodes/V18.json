@@ -338,5 +338,30 @@
    "why": "draw conclusions",
    "hear": "Researchers draw conclusions from the data."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Testing the idea",
+   "cast": [
+    {
+     "name": "Lecturer",
+     "v": "george"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What's your hypothesis about background music?",
+    "I think students will recall more words in silence.",
+    "Which variable will you change?",
+    "I'll change the sound in the room and keep the word list and study time the same."
+   ],
+   "goal": "อธิบายสมมติฐาน ตัวแปร และสิ่งที่ตั้งใจควบคุมในการทดลองจำลอง",
+   "extra": "What would you measure to test that hypothesis?",
+   "answer": "I'd count how many words each person remembered after the same amount of time."
+  }
  ]
 }

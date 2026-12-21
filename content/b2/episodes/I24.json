@@ -368,5 +368,30 @@
     "percentage points ≠ percent"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "A precise comparison",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "The share rose from twenty percent to thirty percent. How would you report that?",
+    "It rose by ten percentage points.",
+    "How large was the increase relative to the original share?",
+    "Ten is half of twenty, so the relative increase was fifty percent."
+   ],
+   "goal": "แยกการเปลี่ยนเป็นจุดเปอร์เซ็นต์ออกจากเปอร์เซ็นต์ที่เทียบกับค่าเดิม",
+   "extra": "A figure rises from forty percent to fifty percent. How many percentage points is that?",
+   "answer": "It rose by ten percentage points."
+  }
  ]
 }

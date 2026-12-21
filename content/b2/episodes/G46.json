@@ -341,5 +341,30 @@
    "why": "a way + to-infinitive",
    "hear": "We need to find a way to save money."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Reading a research brief",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What exactly did the team measure?",
+    "They measured changes in demand.",
+    "Can you narrow that down for the title?",
+    "Long-term changes in demand for late-night transport among students."
+   ],
+   "goal": "หาคำนามหลักก่อน แล้วขยายทั้งข้างหน้าและข้างหลังให้ตรงประเด็น",
+   "extra": "What is the main noun in that title?",
+   "answer": "The main noun is changes. The rest tells us what kind of changes."
+  }
  ]
 }

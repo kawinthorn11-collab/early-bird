@@ -360,5 +360,30 @@
     "shipment, deliver, warehouse, inventory, supplier"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "The missing word",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Which word follows written here, confirm or confirmation?",
+    "We need a noun after written. Use confirmation.",
+    "And what if I start with please?",
+    "Then use the verb. Please confirm your booking by Friday."
+   ],
+   "goal": "เติมคำตระกูล confirm ในข้อความแจ้งลูกค้า โดยดูชนิดคำที่อยู่ข้างหน้า",
+   "extra": "Ask a guest to confirm a reservation and mention the confirmation email.",
+   "answer": "Could you confirm your reservation today? We'll send you a confirmation email."
+  }
  ]
 }

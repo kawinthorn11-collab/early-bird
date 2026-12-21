@@ -1,7 +1,25 @@
-import type { Scene } from './lessonScript';
+import type { Episode, Rehearsal, Scene } from './lessonScript';
 
 export type Conversation = Extract<Scene,{k:'dialogue'}>;
 export const isDialogue = (s: Scene): s is Conversation => s.k === 'dialogue';
+
+export type Round = {
+  key:string;
+  scene:Conversation;
+  brief:Rehearsal;
+};
+export const rolePath=(key:string)=>'/path/roles/'+key;
+export const roleVoice=(key:string,part:'answer'|'extra'|number)=>'denali/partners/'+key+'-'+part+'.mp3';
+export function roleRounds(ep:Episode):Round[] {
+  const original=ep.scenes.filter(isDialogue);
+  return (ep.rehearsals??[]).map((brief,i)=>{
+    const scene:Conversation=brief.lines ? {
+      k:'dialogue', head:brief.head, say:[], cast:brief.cast,
+      turns:brief.lines.map((line,n)=>[n%2,line,'']),
+    } : original[i];
+    return {key:ep.id+'-'+(i+1),scene,brief};
+  });
+}
 
 export type Turn =
   | { kind:'listen'|'speak'; index:number }

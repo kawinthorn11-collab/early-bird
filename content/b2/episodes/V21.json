@@ -344,5 +344,30 @@
    "a": 2,
    "why": "but → however"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "A more formal request",
+   "cast": [
+    {
+     "name": "Pete",
+     "v": "liam"
+    },
+    {
+     "name": "Manager",
+     "v": "brian"
+    }
+   ],
+   "lines": [
+    "Can you give me a hand with the report?",
+    "Sure. How would you ask the regional office for the same thing?",
+    "I'd write, could you please assist us with the report?",
+    "That works. With me, a quick message is fine."
+   ],
+   "goal": "เปลี่ยนคำขอแบบกันเองเป็นทางการ แล้วลองพูดกลับให้เป็นธรรมชาติ",
+   "extra": "Ask a close friend to help you move a table.",
+   "answer": "Can you give me a hand moving this table?"
+  }
  ]
 }

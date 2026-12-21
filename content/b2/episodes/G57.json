@@ -330,5 +330,30 @@
    "a": 2,
    "why": "หา , however"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "A busy list",
+   "cast": [
+    {
+     "name": "Editor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Which cities are you listing in your article?",
+    "Portland, Oregon, and Portland, Maine. The names look confusing together.",
+    "What would you use between the two entries?",
+    "A semicolon. Each city is already separated from its state by a comma."
+   ],
+   "goal": "อ่านรายการที่มีจุลภาคอยู่ในแต่ละกลุ่ม แล้วเลือกเครื่องหมายแยกกลุ่มไม่ให้สับสน",
+   "extra": "Explain when you would use a colon before a list.",
+   "answer": "I use a colon after a complete statement to introduce its list of examples."
+  }
  ]
 }

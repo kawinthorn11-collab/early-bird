@@ -390,5 +390,30 @@
     "One effective measure would be to… · This would directly address…"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Two sides of a problem",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What would you do with a question asking you to discuss both views?",
+    "I'd explain the strongest reason for each view and give my opinion if requested.",
+    "What if it asked about problems and solutions instead?",
+    "I would describe a specific problem and explain how the proposed solution would address it."
+   ],
+   "goal": "ฟังว่าโจทย์ให้เปรียบเทียบสองมุมมองหรือให้เสนอวิธีแก้ปัญหา",
+   "extra": "Name a problem caused by traffic and a solution that targets that problem.",
+   "answer": "Traffic can make workers late. A dedicated bus lane could make journey times more predictable."
+  }
  ]
 }

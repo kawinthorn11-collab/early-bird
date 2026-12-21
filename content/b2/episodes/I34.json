@@ -358,5 +358,30 @@
     1
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "A convincing example",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "The writer argues that evening buses improve access to work. Is the example convincing?",
+    "It names a worker who finishes at ten, but it doesn't give a bus time.",
+    "What would make the example stronger?",
+    "Showing that the new bus leaves at ten fifteen would connect the timetable directly to the worker's needs."
+   ],
+   "goal": "ประเมินว่าย่อหน้าสนับสนุนข้อเสนอได้จริงแค่ไหน และเติมสิ่งที่ยังขาด",
+   "extra": "What further evidence would make that argument convincing for a whole town?",
+   "answer": "I'd look for shift schedules and passenger numbers from several parts of town."
+  }
  ]
 }

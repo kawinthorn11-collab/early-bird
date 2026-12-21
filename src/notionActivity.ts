@@ -1,6 +1,7 @@
 // Everything the learner has finished, as rows for the Notion log. Derived from progress every time, so nothing done
 // in the app is missed and each activity has one stable key; progress remembers which keys Notion already has.
 import { episodeById, mockById } from './studyOutline';
+import { rolePath } from './dialoguePractice';
 import { minutePath, PATH } from './path';
 import { clipById, KINDS } from './clipIndex';
 import { PET_LEVELS, grownPoints, petLevel } from './petCare';
@@ -85,6 +86,14 @@ export function activitiesOf(p: Progress, animal?: string): Activity[] {
     const last = units.find(u=>finalId(u.id)===action);
     const mode=entry.spoken?'พูด':'เขียน';
     const guide=units.find(u=>guideId(u.id)===action);
+    if (action.startsWith('role-')) {
+      const turn=/^role-([A-Z]\d\d)-([1-3])$/.exec(action);
+      const ep=turn && episodeById(turn[1]);
+      if (ep && turn) out.push({key:'practice:'+key, kind:'ฝึกใช้ภาษา', date:entry.date, at:entry.at,
+        title:'สวมบท · '+ep.title_th+' · ฉาก '+turn[2], level:ep.level, detail:'ฟังคู่สนทนา · '+mode+'ตอบนอกบท',
+        path:rolePath(action.slice(5)), next:'ลองสลับตัวละครแล้วตอบโดยไม่เปิดบทพูด'});
+      continue;
+    }
     if (action.startsWith('minute-')) {
       const ep=episodeById(action.slice(7));
       if (ep) out.push({ key:'practice:'+key, kind:'ฝึกใช้ภาษา', title:'ฝึก 1 นาที · '+ep.title_th, date:entry.date,

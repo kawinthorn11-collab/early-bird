@@ -26,7 +26,7 @@ const course = episodes.sort((a,b)=>a.week-b.week || a.id.localeCompare(b.id)).m
   const note = notes[id];
   if(minute[id]?.chunks.join(' ')!==note.line) throw Error('Check minute task for '+id);
   return { n, id, day, week, level, track:tracks[track], title, english, ...note, minute:minute[id],
-    count:ep.quiz.length,talk:ep.scenes.some(s=>s.k==='dialogue'),
+    count:ep.quiz.length,talk:ep.rehearsals.length>0,
     lesson:base+'#/ep/'+id, watch:'https://www.youtube.com/watch?v='+note.video.id };
 });
 const fields = ['ด่าน','รหัส','สัปดาห์','วันเรียน','ระดับ','หมวด','ชื่อบทเรียน','หัวข้อภาษาอังกฤษ','เปิดด่านใน Early Bird','โจทย์ก่อนฟัง','ชื่อคลิป','ช่อง YouTube','ความยาววินาที','เปิดใน YouTube','หน้าบทเรียนของ VOA','ไฟล์ MP4 จาก VOA','เวลาไฟล์ VOA เป็นวินาที','ขนาดไฟล์เป็นไบต์'];

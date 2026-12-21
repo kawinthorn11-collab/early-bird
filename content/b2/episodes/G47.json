@@ -335,5 +335,30 @@
    "why": "could + V1",
    "hear": "I was hoping you could send me the notes."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "Asking for a day off",
+   "cast": [
+    {
+     "name": "Pete",
+     "v": "liam"
+    },
+    {
+     "name": "Manager",
+     "v": "brian"
+    }
+   ],
+   "lines": [
+    "I was wondering if I could swap my Friday shift.",
+    "Friday is our busiest night. Did you have someone in mind?",
+    "I'd hoped to trade with Ben. He's happy to cover dinner.",
+    "That sounds workable. Could you both confirm by tomorrow?"
+   ],
+   "goal": "ขอเปลี่ยนกะด้วยรูปอดีตที่ช่วยให้คำขอฟังนุ่มขึ้น แล้วเสนอทางออก",
+   "extra": "How would you ask a colleague to cover your shift politely?",
+   "answer": "I was wondering if you could cover my shift on Friday."
+  }
  ]
 }

@@ -36,7 +36,7 @@ export function ListenFirst({file,line,question,children,speaker,recording,onLis
     dispatchEvent(new Event('eb-listen'));
     stopAll();
     if (running || recording) return;
-    onListen?.();
+    let notified=false;
     const controller=session.current=new AbortController();
     const {signal}=controller;
     try {
@@ -44,12 +44,15 @@ export function ListenFirst({file,line,question,children,speaker,recording,onLis
         show(cue);
         hide(cue.hidden);
         let started=false;
-        await speak(line,'will',{src:file,slow:cue.slow,onStart:()=>{started=true;}});
+        await speak(line,'will',{src:file,slow:cue.slow,onStart:()=>{
+          started=true;
+          if(!notified && !signal.aborted) { notified=true; onListen?.(); }
+        },onUnavailable:()=>{started=false;}});
         if (!signal.aborted && !started) throw new Error('No audio');
       });
       if (!signal.aborted) show('done');
     } catch {
-      if (!signal.aborted) { hide(false); show('error'); }
+      if (!signal.aborted) { hide(false); if(!notified)onRead?.(); show('error'); }
     } finally {
       if (controller===session.current) session.current=undefined;
     }

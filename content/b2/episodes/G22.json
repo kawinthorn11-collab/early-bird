@@ -382,5 +382,30 @@
     "said, believed, thought, reported, expected, estimated, known, claimed"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "A stubborn leak",
+   "cast": [
+    {
+     "name": "Pete",
+     "v": "liam"
+    },
+    {
+     "name": "Manager",
+     "v": "brian"
+    }
+   ],
+   "lines": [
+    "Are we fixing the sink ourselves?",
+    "No, we're having it repaired this afternoon.",
+    "Has the water been turned off yet?",
+    "Yes. I've also had the floor dried so nobody slips."
+   ],
+   "goal": "บอกว่าจ้างใครมาจัดการงานที่ร้าน และผลลัพธ์ตอนนี้เป็นอย่างไร",
+   "extra": "What else should we get checked before we reopen?",
+   "answer": "We should get the pipes checked for leaks."
+  }
  ]
 }

@@ -363,5 +363,30 @@
     "cost ↔ expense · benefit ↔ advantage"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Choosing a heading",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "The paragraph lists three reasons visitors stopped coming. What heading fits?",
+    "Causes of the decline in visitor numbers.",
+    "The summary says visitors complained about high prices and limited space. Which word follows limited?",
+    "Space. It completes the phrase and comes directly from the passage."
+   ],
+   "goal": "จับหน้าที่ของย่อหน้าก่อนเลือกหัวข้อ แล้วดูว่าช่องว่างต้องการคำชนิดไหน",
+   "extra": "What heading would fit a paragraph about ways to bring visitors back?",
+   "answer": "Ways to attract visitors again."
+  }
  ]
 }

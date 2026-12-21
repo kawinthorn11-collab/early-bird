@@ -424,5 +424,30 @@
     "I am writing to follow up on my email of …, to which I have not yet received a reply."
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "A missing item",
+   "cast": [
+    {
+     "name": "Clerk",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What seems to be the problem with your order?",
+    "I'm writing about a delivery that arrived this morning.",
+    "Could you tell me what was missing?",
+    "We ordered six aprons but received only five. Could you send the remaining one by Friday?"
+   ],
+   "goal": "ฝึกพูดร่างอีเมลให้มีเหตุที่ติดต่อ สิ่งที่เกิดขึ้น และคำขอชัดเจน",
+   "extra": "How would you close that email politely?",
+   "answer": "Thanks for your help. I look forward to hearing from you."
+  }
  ]
 }

@@ -308,5 +308,30 @@
    "a": 2,
    "why": "ไม่หักคะแนน เดาเสมอ"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "An exception in the fine print",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "The notice says everyone except evening staff should attend. Are you going?",
+    "No. I work evenings this week.",
+    "Does that mean the meeting was canceled?",
+    "It's still on. Only the evening team is excused."
+   ],
+   "goal": "จับคำยกเว้นในประกาศก่อนสรุปว่าเงื่อนไขนั้นใช้กับใคร",
+   "extra": "Explain the rule to someone who works in the morning.",
+   "answer": "If you're working in the morning, you're expected to attend the meeting."
+  }
  ]
 }

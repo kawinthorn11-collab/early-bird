@@ -410,5 +410,30 @@
     "เสียงพูดเร็ว: must've, should've, couldn't've"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "Too many boxes",
+   "cast": [
+    {
+     "name": "Pete",
+     "v": "liam"
+    },
+    {
+     "name": "Manager",
+     "v": "brian"
+    }
+   ],
+   "lines": [
+    "We must have ordered twice. Look at all these cups.",
+    "I should have checked the order history.",
+    "I drove across town to buy more, too.",
+    "Oh, you needn't have done that. We had plenty in storage."
+   ],
+   "goal": "แยกความหมายของสิ่งที่น่าจะเกิด สิ่งที่ควรทำ และสิ่งที่ทำเกินจำเป็น",
+   "extra": "What should we have done before placing the second order?",
+   "answer": "We should have counted the cups in storage first."
+  }
  ]
 }

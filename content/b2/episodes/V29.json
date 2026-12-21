@@ -311,5 +311,30 @@
    "a": 2,
    "why": "close the gap"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "A budget for books",
+   "cast": [
+    {
+     "name": "Lecturer",
+     "v": "george"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "How should the school allocate the extra funding?",
+    "I'd set up a lending library for course books.",
+    "Why give that priority over new computers?",
+    "Students who can't afford the books would have equal access to the reading material."
+   ],
+   "goal": "อภิปรายการจัดสรรทรัพยากรโดยบอกว่าใครจะเข้าถึงหนังสือได้มากขึ้น",
+   "extra": "What information would help you decide which books to buy?",
+   "answer": "I'd check which textbooks students need most and how many copies we already have."
+  }
  ]
 }

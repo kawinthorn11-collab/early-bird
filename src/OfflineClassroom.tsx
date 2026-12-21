@@ -8,8 +8,8 @@ import { rich } from './ui';
 import FullLesson from './FullLesson';
 import { PracticeMaterial, PracticeFeedback } from './PracticeNotes';
 import { AnswerOptions } from './AnswerOptions';
-import { Dialogue } from './Dialogue';
-import { isDialogue } from './dialoguePractice';
+import { PracticePair } from './PracticePair';
+import { roleRounds } from './dialoguePractice';
 import { Icon } from './Icon';
 import '@fontsource/prompt/thai-600.css';
 import '@fontsource/prompt/latin-600.css';
@@ -36,7 +36,7 @@ type View='lesson'|'talk'|'quiz';
 function address() {
   const [id, tab]=location.hash.slice(1).split('/');
   const ep=courses.get(id)??books[0];
-  const mode:View=tab==='quiz'?'quiz':tab==='talk' && ep.scenes.some(isDialogue)?'talk':'lesson';
+  const mode:View=tab==='quiz'?'quiz':tab==='talk' && ep.rehearsals?.length?'talk':'lesson';
   return {ep,mode};
 }
 
@@ -98,7 +98,7 @@ function Workout({ep,visible}:{ep:Episode;visible:boolean}) {
 
 function Lesson({ep,mode}:{ep:Episode;mode:View}){
   const [viewed,finish]=useState(false);
-  const talks=ep.scenes.filter(isDialogue);
+  const talks=roleRounds(ep);
   const ordinal=books.indexOf(ep);
   const next=books[ordinal+1];
   useLayoutEffect(()=>{
@@ -118,7 +118,7 @@ function Lesson({ep,mode}:{ep:Episode;mode:View}){
       <a href={'#'+ep.id+'/quiz'} aria-current={mode==='quiz'?'page':undefined}>แบบฝึก {ep.quiz.length} ข้อ</a>
     </nav>
     {mode==='lesson' && <FullLesson ep={ep} reveal={viewed} onEnd={()=>finish(true)}/>}
-    {mode==='talk' && talks.map((s,i)=><div key={i} className="dialogue-room"><Dialogue scene={s} rehearse/></div>)}
+    {mode==='talk' && talks.map(round=><PracticePair key={round.key} round={round}/>)}
     <Workout ep={ep} visible={mode==='quiz'}/>
     <div className="portable-footer">
       <a href={'index.html#'+ep.id+'/minute'}>ฝึก 1 นาที</a>

@@ -328,5 +328,30 @@
    "a": 2,
    "why": "พูดเกินจริง = หนักมาก"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "The tired bicycle",
+   "cast": [
+    {
+     "name": "Jake",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Why did the bicycle lie down?",
+    "I give up. Why?",
+    "Because it was two-tired!",
+    "Oh, I get it. Two tires on a bike, and too tired to stand."
+   ],
+   "goal": "ฟังคำที่เสียงเกือบเหมือนกันในมุกจักรยาน แล้วลองอธิบายว่าทำไมขำเป็นภาษาอังกฤษ",
+   "extra": "Can you explain that joke to someone who missed the wordplay?",
+   "answer": "A bicycle has two tires. That sounds a bit like saying it's too tired to stand."
+  }
  ]
 }

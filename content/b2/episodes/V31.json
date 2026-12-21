@@ -306,5 +306,30 @@
    "a": 2,
    "why": "สร้างเนื้อหา"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "A question about consent",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Could we train a speech tool on these class recordings?",
+    "Did the students agree to that particular use?",
+    "They agreed to record their presentations for feedback.",
+    "Then we should explain the new purpose and ask them separately."
+   ],
+   "goal": "ถามให้ชัดว่าใครรับรู้และยินยอมให้ใช้ข้อมูลในโครงการจำลอง",
+   "extra": "What would you want to know before sharing a voice recording?",
+   "answer": "I'd ask who could listen to it, how long it would be kept and whether I could delete it."
+  }
  ]
 }

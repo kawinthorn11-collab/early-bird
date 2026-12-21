@@ -384,5 +384,30 @@
     "สระที่ไม่เน้นมักกลายเป็นเสียง เออะ (schwa): deMOCracy, poLITical"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "A photography course",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Who took this photograph?",
+    "A photographer I met on a trip to Alaska.",
+    "Did he teach you anything about photography?",
+    "Yes. He showed me how to use the light from a window."
+   ],
+   "goal": "ฟังพยางค์ที่เด่นเมื่อเปลี่ยนจาก photograph เป็น photographer และ photography",
+   "extra": "Tell me who took your favorite photograph.",
+   "answer": "My brother took my favorite photograph on a rainy afternoon in Alaska."
+  }
  ]
 }

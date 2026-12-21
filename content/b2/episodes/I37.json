@@ -297,5 +297,30 @@
    "a": 2,
    "why": "ความยาว แหล่งอ้างอิง ความลึก"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "A claim you can defend",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Your title says flexible schedules help everyone. Can you narrow the claim?",
+    "Flexible start times may help students who work evening shifts attend morning classes more regularly.",
+    "What evidence would be relevant?",
+    "Attendance records before and after the change, together with interviews about work schedules."
+   ],
+   "goal": "จำกัดขอบเขตข้อเสนอให้พิสูจน์ได้ แล้วเลือกหลักฐานที่ตรงกับขอบเขตนั้น",
+   "extra": "Which group is your revised argument about?",
+   "answer": "It's about students with evening jobs who need to attend morning classes."
+  }
  ]
 }

@@ -389,5 +389,30 @@
     "imply (ผู้พูด) / infer (ผู้ฟัง)"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Making sense of interviews",
+   "cast": [
+    {
+     "name": "Lecturer",
+     "v": "george"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "How did you analyze the interviews?",
+    "I grouped similar comments and looked for patterns.",
+    "What theme emerged from that analysis?",
+    "A lack of time. I interpreted it as a barrier to attending evening classes."
+   ],
+   "goal": "แยกขั้นวิเคราะห์ข้อมูล ตีความผล และสังเกตประเด็นที่ปรากฏซ้ำ",
+   "extra": "How else might you interpret the same comments?",
+   "answer": "People might have had enough free time, but the classes could have started too early."
+  }
  ]
 }

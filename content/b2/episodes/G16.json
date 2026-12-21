@@ -387,5 +387,30 @@
     "explained, mentioned, admitted, promised, suggested, warned, reminded"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "A message from the chef",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What did the chef say about dinner?",
+    "He said the soup was ready.",
+    "Did he ask us to do anything?",
+    "Yes. He told me to bring the bowls and asked if you could help."
+   ],
+   "goal": "ส่งต่อคำพูดและคำถามของเชฟให้ผู้จัดการฟังโดยเปลี่ยนสรรพนาม",
+   "extra": "The chef says he's running late. How would you tell a guest?",
+   "answer": "The chef said he was running late. Thanks for your patience."
+  }
  ]
 }

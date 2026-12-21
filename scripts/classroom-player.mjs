@@ -26,7 +26,11 @@ export async function buildClassroomPlayer(folder,episodes) {
     files[key]=file;
     lines++;
   };
-  for(const {id,scenes} of episodes){
+  for(const {id,scenes,rehearsals} of episodes){
+    for(const [i,r] of rehearsals.entries()) {
+      const parts=r.lines ? [1,2,3,4,'extra','answer'] : ['extra','answer'];
+      for(const part of parts) copy('denali/partners/'+id+'-'+(i+1)+'-'+part+'.mp3');
+    }
     for(const scene of scenes){
       for(const phrase of scene.say)voice(/[ก-๙]/.test(phrase)?'ake':'liam',phrase);
       if(scene.k==='examples')for(const [line] of scene.items)voice(scene.v??'will',line.replace(/\*\*/g,''));

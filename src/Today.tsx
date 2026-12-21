@@ -48,7 +48,7 @@ function DayPlan({ stop, lessonDone }: { stop: Stop; lessonDone: boolean }) {
 const LOOKS = [{ id: '3d', label: '3D' }, { id: 'modern', label: 'โมเดิร์น' }, { id: 'scrapbook', label: 'สมุดภาพ' }] as const;
 const groups = [
   {name:'อ่านและฝึกใช้',short:'ฝึกใช้',icon:'speech',routes:['/mini','/books','/words','/shift','/tutor','/placement']},
-  {name:'ฝึกทักษะ',short:'ฝึกทักษะ',icon:'headset',routes:['/path/videos','/run','/clips','/speak','/games','/toeic']},
+  {name:'ฝึกทักษะ',short:'ฝึกทักษะ',icon:'headset',routes:['/path/roles','/path/videos','/run','/clips','/speak','/games','/toeic']},
   {name:'ชีวิตที่ BU',short:'ชีวิต BU',icon:'group',routes:['/pet','/friends','/plan','/calendar','/portfolio']},
   {name:'บัญชีและการตั้งค่า',short:'ตั้งค่า',icon:'filter',routes:['/account','/settings','/journal']},
 ] as const;

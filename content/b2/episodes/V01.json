@@ -385,5 +385,30 @@
     "run out of (หมด), turn down (ปฏิเสธ), take over (เข้าควบคุม)"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "The first reservation",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Did someone just call to make a reservation?",
+    "Yes, I took down their name and number.",
+    "Did they give you a time?",
+    "They asked for seven, but we managed to fit them in at eight."
+   ],
+   "goal": "ฝึกคู่คำ make a reservation และ take down เมื่อต้องรับสายจองโต๊ะ",
+   "extra": "How would you ask a caller if you could take down their number?",
+   "answer": "Could I take down your phone number in case we need to reach you?"
+  }
  ]
 }

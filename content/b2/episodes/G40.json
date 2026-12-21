@@ -392,5 +392,30 @@
     "If so, … / If not, …"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "Two spare jackets",
+   "cast": [
+    {
+     "name": "Ryan",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Can I borrow a jacket? The green one looks warm.",
+    "I think so, but check the pockets first.",
+    "Are you planning to wear the other one?",
+    "I might. If I do, I'll pick it up later."
+   ],
+   "goal": "หลีกเลี่ยงการพูดคำเดิมซ้ำโดยใช้ one, so และละคำที่เข้าใจตรงกัน",
+   "extra": "Would you like a large cup or a small one?",
+   "answer": "A small one would be great, thanks."
+  }
  ]
 }

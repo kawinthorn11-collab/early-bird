@@ -314,5 +314,30 @@
    "a": 2,
    "why": "ลดคะแนน"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "Keeping your place",
+   "cast": [
+    {
+     "name": "Examiner",
+     "v": "george"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "How do you keep a conversation going when you forget a word?",
+    "I describe what the thing does. For example, I might say the tool you use to open a can.",
+    "Does that ever change the direction of the conversation?",
+    "Sometimes, but once the other person understands, I can go back to what I was saying."
+   ],
+   "goal": "ฝึกเปลี่ยนวิธีอธิบายเมื่อหาคำที่ต้องการไม่เจอ แล้วกลับเข้าประเด็นเดิม",
+   "extra": "Describe a familiar kitchen tool without naming it.",
+   "answer": "It's a flat tool with a handle. You slide it under a pancake to turn it over."
+  }
  ]
 }

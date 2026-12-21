@@ -327,5 +327,30 @@
    "hear": "It was Mai who found the mistake.",
    "coach": "ลองตัด It was กับ who ออก จะได้ Mai found the mistake. พอใส่กลับ ประโยคจะเน้นว่าคนที่พบคือใคร"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "A difficult suggestion",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Are you saying the whole system needs replacing?",
+    "No. What concerns me is the delay between orders.",
+    "What would you suggest we try first?",
+    "If we were to label each tray, the kitchen might find it easier to keep track."
+   ],
+   "goal": "เริ่มจากจุดที่ควรเปลี่ยน แล้วเสนอทางแก้แบบสมมติโดยไม่กล่าวโทษ",
+   "extra": "How could you disagree politely with a manager who wants to cancel the trial?",
+   "answer": "I understand the concern. Could we try one more week before we decide?"
+  }
  ]
 }

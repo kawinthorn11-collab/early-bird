@@ -395,5 +395,30 @@
     "in the centre of · on the edge of · on the other side of"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "From beans to coffee",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What happens to the beans after they're dried?",
+    "They're roasted and then left to cool.",
+    "What are the final two stages in this diagram?",
+    "The beans are ground, and the ground coffee is packed into bags."
+   ],
+   "goal": "เรียงกระบวนการตามลำดับและใช้รูปถูกกระทำเมื่อไม่รู้ว่าใครเป็นคนทำ",
+   "extra": "Describe those stages in order without looking at the script.",
+   "answer": "First the dried beans are roasted. After cooling, they're ground and packed into bags."
+  }
  ]
 }

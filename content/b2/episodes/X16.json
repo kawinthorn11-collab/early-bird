@@ -397,5 +397,30 @@
     "รูรั่วจากความรู้ → ดูคลิปซ้ำ + ฝึกวันละสิบข้อ · รูรั่วจากเวลา → เร่ง Part 5 และทำข้อง่ายก่อน"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "After a timed practice",
+   "cast": [
+    {
+     "name": "Coach",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "How many answers did you miss in the last section?",
+    "Eight. Three involved unfamiliar words. I ran out of time on the rest.",
+    "What will you change in the next practice round?",
+    "I'll check my pace halfway through and spend less time on questions I'm unsure about."
+   ],
+   "goal": "แยกข้อที่ผิดเพราะเวลาออกจากข้อที่ไม่รู้คำศัพท์ แล้วเลือกสิ่งที่จะลองรอบหน้า",
+   "extra": "How many of those eight questions were vocabulary problems?",
+   "answer": "Three questions involved unfamiliar words."
+  }
  ]
 }

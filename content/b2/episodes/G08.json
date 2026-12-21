@@ -365,5 +365,30 @@
    "why": "ห้ามสูบ",
    "hear": "Visitors mustn't smoke anywhere in the hospital."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "On your first day",
+   "cast": [
+    {
+     "name": "Pete",
+     "v": "liam"
+    },
+    {
+     "name": "Manager",
+     "v": "brian"
+    }
+   ],
+   "lines": [
+    "Do I have to bring my own apron?",
+    "No, you don't have to. We have one for you.",
+    "What should I bring, then?",
+    "Bring a pen. And you must wear closed shoes in the kitchen."
+   ],
+   "goal": "แยกสิ่งที่ต้องทำออกจากสิ่งที่ทำก็ได้ในวันเริ่มงาน",
+   "extra": "What do you have to wear at work?",
+   "answer": "I have to wear an apron and closed shoes in the kitchen."
+  }
  ]
 }

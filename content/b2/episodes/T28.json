@@ -302,5 +302,30 @@
    "a": 2,
    "why": "วิธีแก้"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "A restaurant interview",
+   "cast": [
+    {
+     "name": "Interviewer",
+     "v": "liam"
+    },
+    {
+     "name": "Pete",
+     "v": "will"
+    }
+   ],
+   "lines": [
+    "Tell me about a time you dealt with an unhappy customer.",
+    "A guest was still waiting after half an hour. His order hadn't reached the kitchen.",
+    "What did you do about it?",
+    "I apologized and took the order straight to the chef. Then I updated the guest. They thanked me for keeping them informed."
+   ],
+   "goal": "เล่าเหตุการณ์ที่เคยจัดการกับลูกค้า บอกสิ่งที่ทำเองและผลลัพธ์",
+   "extra": "If you were starting here tomorrow, what would you want to learn first?",
+   "answer": "I'd like to learn how the team passes orders from the dining room to the kitchen."
+  }
  ]
 }

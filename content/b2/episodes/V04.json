@@ -439,5 +439,30 @@
     "น้อย: slightly, marginally"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "An honest summary",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What happened to demand over the winter?",
+    "It declined in December and then leveled off.",
+    "Does the author explain why?",
+    "She suggests that shorter opening hours may have affected sales."
+   ],
+   "goal": "แยกคำบอกแนวโน้มในข้อมูลออกจากคำที่ใช้อ้างความเห็นของผู้เขียน",
+   "extra": "Report a small rise in demand and give a possible explanation.",
+   "answer": "Demand rose slightly in April, possibly because the café stayed open later."
+  }
  ]
 }

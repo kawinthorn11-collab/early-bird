@@ -11,8 +11,8 @@ import { COURSE_STEPS, courseDraft, freshRun, saveRun, stepTo, type CourseStep }
 import { clipTime, courseVoice, fieldNotes, type FieldNote } from './lessonMedia';
 import { ListenFirst } from './ListenFirst';
 import { listenAgain } from './lessonExamples';
-import { isDialogue } from './dialoguePractice';
-import { Dialogue } from './Dialogue';
+import { roleRounds } from './dialoguePractice';
+import { RolePractice } from './RolePractice';
 import { CoursePractice } from './CoursePractice';
 import { StudyFocus } from './StudyFocus';
 import { CourseVideo } from './CourseVideo';
@@ -50,7 +50,7 @@ function ReplayExample({row, number}:{row:Step; number:number}) {
 
 function Decode({ep,note}:{ep:Episode; note:FieldNote}) {
   const lines=useMemo(()=>listenAgain(ep),[ep]);
-  const conversations=ep.scenes.filter(isDialogue);
+  const conversations=roleRounds(ep);
   return <>
     <p className="cw-focus"><Emphasis note={note}/></p>
     <Replay ep={ep} note={note}/>
@@ -58,7 +58,7 @@ function Decode({ep,note}:{ep:Episode; note:FieldNote}) {
     <div className="cw-teach"><span><Icon name="sun" size={20}/> ลองสังเกต</span><p>{note.tip}</p></div>
     {conversations.length>0 && <>
       <h3>ฟังแล้วลองสวมบท</h3>
-      {conversations.map((s,i)=><div className="dialogue-room" key={i}><Dialogue scene={s} rehearse/></div>)}
+      {conversations.map(round=><RolePractice key={round.key} round={round}/>)}
     </>}
     {lines[0]?.who===undefined && <>
       <h3>ฟังเพิ่มจากบทเรียน</h3>

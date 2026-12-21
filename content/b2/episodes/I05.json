@@ -360,5 +360,30 @@
     "education, technology, environment, health, work, cities, crime, globalisation, media"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Reading the instruction",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "The question asks how far you agree with free public transport. What does it require?",
+    "A clear opinion and reasons for it.",
+    "How would you organize the main paragraphs?",
+    "I'd explain the benefits first and then discuss the cost before restating my view."
+   ],
+   "goal": "แยกสิ่งที่โจทย์ถามออกจากหัวเรื่อง แล้วเลือกโครงย่อหน้าให้ตอบครบ",
+   "extra": "What is your own position on free public transport?",
+   "answer": "I support free transport for students because it makes getting to class more affordable."
+  }
  ]
 }

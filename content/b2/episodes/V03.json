@@ -393,5 +393,30 @@
     "widely available · readily accessible · heavily dependent on"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "Choosing a supplier",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Have you done any research on the new supplier?",
+    "Yes, but we still need to make a decision about the price.",
+    "Who will take responsibility for the first order?",
+    "I will. Can we have a quick chat before I call them?"
+   ],
+   "goal": "จับคู่กริยาให้ถูกกับ research, decision และ responsibility ในที่ประชุม",
+   "extra": "Tell me about a decision you made after doing some research.",
+   "answer": "I read reviews of three backpacks before I decided which one to buy."
+  }
  ]
 }

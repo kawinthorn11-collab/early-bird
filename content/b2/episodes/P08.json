@@ -290,5 +290,30 @@
    "a": 2,
    "why": "ดูลิ้นและปาก"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "Finding the right road",
+   "cast": [
+    {
+     "name": "Pete",
+     "v": "liam"
+    },
+    {
+     "name": "Guide",
+     "v": "will"
+    }
+   ],
+   "lines": [
+    "Is the road to the river very wet?",
+    "Yes, it is. Walk past the three white vans.",
+    "Then do I turn left or right?",
+    "Turn right at the light. The river is on your left."
+   ],
+   "goal": "เทียบเสียง v กับ w ใน very และ wet แล้วสังเกต right กับ left",
+   "extra": "Give directions using the words three, right and left.",
+   "answer": "Walk past three shops, turn right at the corner and look to your left."
+  }
  ]
 }

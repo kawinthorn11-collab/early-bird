@@ -112,6 +112,7 @@ export function EpisodePlayer({ ep, onEnd, pauseId }: { ep: Episode; onEnd?: () 
   const [cc, setCc] = useState(true);
   const [focus, setFocus] = useState(false);
   const [dur, setDur] = useState(4);
+  const [silent, warn] = useState(false);
   // in-clip exam: the clip stops before the answer so the learner commits to one first (retrieval beats re-reading)
   const [picks, setPicks] = useState<Record<number, number>>({});
   const [asking, setAsking] = useState(false);
@@ -141,7 +142,7 @@ export function EpisodePlayer({ ep, onEnd, pauseId }: { ep: Episode; onEnd?: () 
     dispatchEvent(new Event('eb-listen'));
     const id = ++run.current;
     stage.current?.scrollIntoView({block:'nearest'});
-    setPlaying(true); setStarted(true);
+    warn(false); setPlaying(true); setStarted(true);
     for (let i = from; i < live.current.steps.length; i++) {
       if (run.current !== id) return;
       const { steps: st, rate: r } = live.current;
@@ -156,8 +157,14 @@ export function EpisodePlayer({ ep, onEnd, pauseId }: { ep: Episode; onEnd?: () 
       }
       if (sc.k === 'exam' && s.reveal === 1 && picked.current[s.scene] != null) sfx(picked.current[s.scene] === sc.a ? 'ok' : 'no');
       setK(i); setDur(Math.max(1.5, s.t.length / (s.lang === 'th' ? 13 : 14) / r));
-      await speak(s.t, s.v, { lang: s.lang, rate: r, alt: s.alt, onStart: (d) => run.current === id && isFinite(d) && setDur(d) });
+      let heard = false;
+      await speak(s.t, s.v, {
+        lang: s.lang, rate: r, alt: s.alt,
+        onStart: d => { heard = true; if (run.current === id && isFinite(d)) setDur(d); },
+        onUnavailable: () => { heard = false; },
+      });
       if (run.current !== id) return;
+      if (!heard) { setPlaying(false); warn(true); return; }
       await wait(st[i + 1]?.scene !== s.scene ? 700 : 260);
     }
     if (run.current !== id) return;
@@ -205,9 +212,9 @@ export function EpisodePlayer({ ep, onEnd, pauseId }: { ep: Episode; onEnd?: () 
           <img src={marco(!started ? 'calm' : scene.k === 'exam' ? 'think' : scene.k === 'tip' || scene.k === 'fix' || scene.k === 'title' ? 'wow' : 'talk')} alt="Marco" width={110} />
         </div>
         {cc && started && !asking && <Caption key={`c${k}`} step={step} dur={dur} paused={!playing} />}
-        {!playing && !focus && <button className="ep-big" onClick={() => playFrom(started && k < steps.length - 1 ? k : 0)} aria-label={started ? 'เล่นต่อ' : 'เล่น'}>
+        {!playing && !focus && <button className="ep-big" onClick={() => playFrom(silent || (started && k < steps.length - 1) ? k : 0)} aria-label={started ? 'เล่นต่อ' : 'เล่น'}>
           <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor" /></svg>
-          <span>{!started ? 'เล่นตอนนี้' : k >= steps.length - 1 ? 'ดูอีกรอบ' : 'เล่นต่อ'}</span></button>}
+          <span>{silent ? 'ลองฟังอีกครั้ง' : !started ? 'เล่นตอนนี้' : k >= steps.length - 1 ? 'ดูอีกรอบ' : 'เล่นต่อ'}</span></button>}
         {!playing && !started && !focus && <button className="ep-focus-btn" onClick={() => {
           dispatchEvent(new Event('eb-listen'));
           setFocus(true);
@@ -219,9 +226,10 @@ export function EpisodePlayer({ ep, onEnd, pauseId }: { ep: Episode; onEnd?: () 
         <div className="ep-fill" style={{ transform: `scaleX(${(k + (playing ? 1 : 0)) / steps.length})` }} />
         {chapters.map((c) => <button key={c.i} className="ep-tick" style={{ left: `${c.at * 100}%` }} title={c.name} aria-label={`ไปที่ ${c.name}`} onClick={() => jumpScene(c.i)} />)}
       </div>
+      {silent && <p className="eb-audio-error" role="alert">เล่นเสียงไม่ได้ กดเล่นเพื่อลองประโยคเดิมอีกครั้ง หรือเปิด CC เพื่ออ่านตาม</p>}
       <div className="ep-ctrl" hidden={focus}>
         <button onClick={() => jumpScene(Math.max(0, step.scene - 1))} aria-label="ฉากก่อนหน้า"><Icon name="prev" /></button>
-        <button className="primary" onClick={() => (playing ? pause() : playFrom(k >= steps.length - 1 ? 0 : k))}>{playing ? <><Icon name="pause" />หยุด</> : <><Icon name="play" />เล่น</>}</button>
+        <button className="primary" onClick={() => (playing ? pause() : playFrom(!silent && k >= steps.length - 1 ? 0 : k))}>{playing ? <><Icon name="pause" />หยุด</> : <><Icon name="play" />เล่น</>}</button>
         <button onClick={() => jumpScene(Math.min(ep.scenes.length - 1, step.scene + 1))} aria-label="ฉากถัดไป"><Icon name="next" /></button>
         <span className="ep-pos">{step.scene + 1}/{ep.scenes.length}</span>
         <span className="sp" />

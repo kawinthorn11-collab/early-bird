@@ -316,5 +316,30 @@
    "a": 2,
    "why": "ลดคะแนน"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Choosing the right trend word",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Attendance went from two hundred to two hundred and four. Would you say it soared?",
+    "No. It rose slightly.",
+    "Can you express that as a noun phrase?",
+    "There was a small increase in attendance, from two hundred to two hundred and four."
+   ],
+   "goal": "เปลี่ยนคำบอกแนวโน้มโดยไม่ทำให้การเพิ่มเล็กน้อยฟังดูรุนแรงเกินจริง",
+   "extra": "Describe a fall from one hundred to ninety-nine without exaggerating it.",
+   "answer": "The figure fell slightly, from one hundred to ninety-nine."
+  }
  ]
 }

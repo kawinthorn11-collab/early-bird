@@ -346,5 +346,30 @@
     "ข้อมูลรูปแบบข้อสอบตรวจจากหน้าเว็บ ETS ณ พ.ย. 2569 ควรเช็กซ้ำก่อนสอบ"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Reading the score report",
+   "cast": [
+    {
+     "name": "Coach",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Which section gave you more trouble in the practice test?",
+    "Reading. I got four hundred in listening and three hundred in reading.",
+    "What slowed you down?",
+    "I kept reading the entire passage again for each question."
+   ],
+   "goal": "ฟังคะแนนฟังและอ่านแยกกัน แล้วเลือกฝึกส่วนที่ต้องการมากกว่าพร้อมเหตุผล",
+   "extra": "Which skill would you work on first, and how would you practice it?",
+   "answer": "I'd practice reading first by timing myself on a short passage."
+  }
  ]
 }

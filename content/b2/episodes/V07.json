@@ -428,5 +428,30 @@
     "pollutions / make pollution → pollution / cause pollution"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "A quieter route",
+   "cast": [
+    {
+     "name": "Sam",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Why do you walk along the river now?",
+    "There's less traffic noise, and I spend less time near exhaust fumes.",
+    "Did the town change anything there?",
+    "Yes, they turned an old parking lot into a public green space."
+   ],
+   "goal": "ใช้คำบอกมลพิษและการสัมผัสสภาพแวดล้อมเมื่อเปรียบเทียบทางเดิน",
+   "extra": "What changes would make your neighborhood more pleasant to walk through?",
+   "answer": "I'd like wider sidewalks and a few more trees along the road."
+  }
  ]
 }

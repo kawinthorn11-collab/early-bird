@@ -937,6 +937,7 @@ a.button { text-decoration: none; }
 .ep-bar { position: relative; height: 10px; margin: 12px 0 6px; border: 2px solid var(--ink); border-radius: 99px; background: var(--sunk); overflow: visible; }
 .ep-fill { position: absolute; inset: 0; border-radius: 99px; background: var(--tk); transform-origin: left; transition: transform .6s var(--ease); }
 .ep-tick { position: absolute; top: 50%; width: 14px; height: 14px; min-height: 0; padding: 0; transform: translate(-50%, -50%); border: 2px solid var(--ink); border-radius: 50%; background: var(--surface); }
+.eb-audio-error { display: block; flex-basis: 100%; font-size: .94rem; line-height: 1.55; color: var(--pink-ink); }
 .ep-ctrl { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .ep-ctrl button { padding: 8px 10px; }
 .ep-ctrl .sp { flex: 1; } .ep-ctrl .on { color: var(--ink); text-decoration: underline; }

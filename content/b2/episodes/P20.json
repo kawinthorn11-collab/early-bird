@@ -302,5 +302,30 @@
    "a": 2,
    "why": "world = หนึ่งพยางค์"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "A few last tasks",
+   "cast": [
+    {
+     "name": "Chef",
+     "v": "eric"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What tasks are left before the guests arrive?",
+    "I've checked the lists and moved the desks.",
+    "Have you fixed the lights by the front steps?",
+    "Yes. I tested both lights a few minutes ago."
+   ],
+   "goal": "ฟังพยัญชนะติดกันท้ายคำอย่าง tasks, guests และ desks แล้วพูดให้ครบแม้ตอนเร็ว",
+   "extra": "Name two tasks you finished before your guests arrived.",
+   "answer": "I fixed a broken light and washed all the cups."
+  }
  ]
 }

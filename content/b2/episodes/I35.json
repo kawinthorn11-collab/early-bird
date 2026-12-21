@@ -304,5 +304,30 @@
    "a": 2,
    "why": "สุดโต่งเกินหลักฐาน"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "An assumption about readers",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "A writer says book sales fell, so people must be reading less. What is the hidden assumption?",
+    "That buying new books is the only way people get something to read.",
+    "What evidence might challenge that?",
+    "A rise in library loans or the use of free digital books could tell a different story."
+   ],
+   "goal": "หาข้อสันนิษฐานที่ผู้เขียนไม่ได้บอกตรง ๆ แล้วตั้งคำถามตรวจหลักฐาน",
+   "extra": "What would you measure to find out how much people actually read?",
+   "answer": "I'd ask people how much time they spent reading across print and digital formats."
+  }
  ]
 }

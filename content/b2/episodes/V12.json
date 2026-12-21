@@ -355,5 +355,30 @@
     "suggest < indicate < show < demonstrate < prove"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Too much certainty",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Can we say the new schedule is definitely better for everyone?",
+    "No. It appears to suit most of the people we interviewed.",
+    "Is there anything we can state with confidence?",
+    "Yes. All twelve participants attended the second meeting."
+   ],
+   "goal": "ลดคำกล่าวกว้างเกินจริง แล้วเน้นเฉพาะข้อที่ตรวจนับได้",
+   "extra": "Give me one cautious conclusion and one fact about the meeting.",
+   "answer": "All twelve people attended. That may mean the new time suited them better."
+  }
  ]
 }

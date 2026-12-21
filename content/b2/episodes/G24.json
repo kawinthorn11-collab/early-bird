@@ -347,5 +347,30 @@
     "Should you need help, please call. (= If you need help)"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "Who saved dinner?",
+   "cast": [
+    {
+     "name": "Sam",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "I heard the manager saved our dinner service.",
+    "Actually, it was the dishwasher who spotted the problem.",
+    "Was the oven broken?",
+    "No. What we needed was a fresh supply of clean plates."
+   ],
+   "goal": "แก้ความเข้าใจผิดโดยย้ายคนหรือสิ่งที่สำคัญไปยังจุดเน้น",
+   "extra": "Who really deserves the credit, and why?",
+   "answer": "It was the dishwasher who noticed we were running out of clean plates."
+  }
  ]
 }

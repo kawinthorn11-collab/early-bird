@@ -306,5 +306,30 @@
    "a": 2,
    "why": "ราวเจ็ดนาที"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Questions from the floor",
+   "cast": [
+    {
+     "name": "Lecturer",
+     "v": "george"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What is the main finding of your project?",
+    "Students with evening jobs found the new library hours more convenient.",
+    "Can you apply that finding to the whole university?",
+    "I'd be cautious. We interviewed just one class, so we'd need a wider sample first."
+   ],
+   "goal": "สรุปผลนำเสนอแล้วตอบคำถามยากด้วยการยอมรับขอบเขตของงาน",
+   "extra": "What would you change if you could repeat the project?",
+   "answer": "I'd include students from different courses and compare their work schedules."
+  }
  ]
 }

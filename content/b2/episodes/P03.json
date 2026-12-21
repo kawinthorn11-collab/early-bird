@@ -231,5 +231,30 @@
    "a": 2,
    "why": "มีจังหวะ"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "The wrong number",
+   "cast": [
+    {
+     "name": "Cook",
+     "v": "eric"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Did you say we need fifteen plates?",
+    "No, fifty plates. We have a big group coming.",
+    "Fifty bowls as well?",
+    "Just the plates. We have enough bowls."
+   ],
+   "goal": "จับคำสำคัญเวลาแก้ตัวเลขที่ได้ยินผิด แล้วเน้นตัวเลขใหม่ให้ชัด",
+   "extra": "I heard you need six cups. Correct me and ask for sixteen.",
+   "answer": "Actually, we need sixteen cups, please."
+  }
  ]
 }

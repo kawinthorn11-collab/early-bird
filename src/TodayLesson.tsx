@@ -20,7 +20,7 @@ function Preview({id}:{id:string}) {
         const {fieldNotes, courseVoice}=await import('./lessonMedia');
         if(!active)return;
         let started=false;
-        await speak(fieldNotes[id].line,'will',{src:courseVoice(id),onStart:()=>{started=true;}});
+        await speak(fieldNotes[id].line,'will',{src:courseVoice(id),onStart:()=>{started=true;},onUnavailable:()=>{started=false;}});
         if(active&&!started)warn(true);
       } catch {if(active)warn(true);}
       finally {if(active)play(false);}

@@ -337,5 +337,30 @@
    "a": 2,
    "why": "not ideal = ค่อนข้างแย่ (understatement)"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "Sharing difficult news",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "How did the interview go?",
+    "I'm afraid they decided to go with another candidate.",
+    "Did they say what held you back?",
+    "They were looking for someone with a little more experience."
+   ],
+   "goal": "ส่งข่าวร้ายตรงประเด็นโดยยังรักษาน้ำใจ หลีกเลี่ยงการโยนความผิดให้ใคร",
+   "extra": "Tell a colleague that their proposal was unsuccessful without blaming them.",
+   "answer": "I'm afraid the team decided to try a different proposal this time."
+  }
  ]
 }

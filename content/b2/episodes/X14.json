@@ -368,5 +368,30 @@
     "registered April 24 → deadline April 20 → no lunch voucher"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "The latest gate change",
+   "cast": [
+    {
+     "name": "Traveler",
+     "v": "eric"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "My ticket says gate two. Is that still right?",
+    "The message from this morning changed it to gate five.",
+    "I just heard an announcement for gate seven. Did they change the time, too?",
+    "No, the latest announcement only changed the gate. Boarding still starts at noon."
+   ],
+   "goal": "รวมข้อมูลจากตั๋ว ข้อความ และประกาศ เลือกข้อมูลล่าสุดโดยไม่ทิ้งเวลาขึ้นเครื่อง",
+   "extra": "Give a passenger the final gate and boarding time in one sentence.",
+   "answer": "Please go to gate seven. Boarding begins at noon."
+  }
  ]
 }

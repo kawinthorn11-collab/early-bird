@@ -389,5 +389,30 @@
     "Once I have finished, I'll call you."
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "Before the doors open",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "The group is due to arrive at noon. Will we be ready?",
+    "I'll have set all the tables by eleven thirty.",
+    "Where will you be when they arrive?",
+    "I'll be waiting at the entrance with the menus."
+   ],
+   "goal": "กำหนดเส้นตายและบอกว่าตอนลูกค้ามาถึงจะกำลังทำอะไรอยู่",
+   "extra": "What will you have finished by the end of your shift?",
+   "answer": "I'll have cleaned the tables and restocked the cups."
+  }
  ]
 }

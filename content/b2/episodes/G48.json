@@ -346,5 +346,30 @@
    "why": "both + พหูพจน์",
    "hear": "Both options are expensive."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "Almost sold out",
+   "cast": [
+    {
+     "name": "Cook",
+     "v": "eric"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Do we have enough rolls for the next group?",
+    "There are a few left, but only six.",
+    "And how many people are coming?",
+    "Twenty. With so few rolls, we'd better offer rice as well."
+   ],
+   "goal": "แยก a few ที่ยังพอมี กับ few ที่แทบไม่เหลือ แล้วเสนอทางแก้",
+   "extra": "Tell a guest that there is a little soup left, but hardly any bread.",
+   "answer": "There's a little soup left, but we have hardly any bread."
+  }
  ]
 }

@@ -341,5 +341,30 @@
     "a person you admire, a place, an object, an event, a skill you learned, a time you helped someone, a book/film"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "A place to unwind",
+   "cast": [
+    {
+     "name": "Examiner",
+     "v": "george"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Where do you usually go to relax?",
+    "I go to a small park near my apartment because it's quiet.",
+    "Can you tell me more about a memorable visit?",
+    "Last Sunday I watched a child teaching his grandfather to fly a kite. They were both laughing so hard that I started laughing, too."
+   ],
+   "goal": "ตอบสั้นพร้อมเหตุผลหนึ่งข้อ ก่อนขยายเป็นภาพสถานที่และความทรงจำ",
+   "extra": "Describe a place you enjoy visiting and explain why it matters to you.",
+   "answer": "I like the little café near campus. It's where I met my closest friend."
+  }
  ]
 }

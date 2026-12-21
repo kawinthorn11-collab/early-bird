@@ -361,5 +361,30 @@
     "There is said to be…"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "A rumor in the archive",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Do we know who took this photograph?",
+    "It's thought to have been taken by a visiting engineer.",
+    "Is there any record of the date?",
+    "It's generally believed that the picture dates from the late twenties."
+   ],
+   "goal": "รายงานข้อสันนิษฐานเกี่ยวกับภาพถ่ายเก่าโดยไม่ยืนยันเกินหลักฐาน",
+   "extra": "How could you report an uncertain claim about an old photograph?",
+   "answer": "The photograph is thought to have been taken in the early thirties."
+  }
  ]
 }

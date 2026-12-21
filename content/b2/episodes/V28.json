@@ -308,5 +308,30 @@
    "why": "access to",
    "hear": "All students need access to the internet."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "Taking responsibility",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Who's responsible for the weekly schedule?",
+    "I am, but I depend on the team to send me their availability.",
+    "Are you familiar with the new booking system?",
+    "Mostly. I'd appreciate some help with the calendar."
+   ],
+   "goal": "จับคู่ responsible, depend และ familiar กับบุพบทที่เหมาะในงานทีม",
+   "extra": "What part of your job do you depend on other people for?",
+   "answer": "I depend on the kitchen team for updates when a dish sells out."
+  }
  ]
 }

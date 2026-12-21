@@ -415,5 +415,30 @@
     "Were + ประธาน + to + V1, … (ทางการ ไม่มี if)"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "Booking the last cabin",
+   "cast": [
+    {
+     "name": "Clerk",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "We can hold the cabin provided that you call before five.",
+    "So unless I call by five, you'll give it to someone else?",
+    "That's right. We can only guarantee your room until five.",
+    "Understood. I'll call as soon as my flight lands."
+   ],
+   "goal": "ฟังเงื่อนไขข้อเดียวกันแบบใช้ unless กับ provided แล้วทวนให้ตรงกัน",
+   "extra": "What will happen if you don't confirm the booking?",
+   "answer": "Unless I confirm by five, the clerk may offer the cabin to another guest."
+  }
  ]
 }

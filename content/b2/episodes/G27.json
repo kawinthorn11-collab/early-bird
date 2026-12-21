@@ -401,5 +401,30 @@
     "หลังลูกน้ำและหลังบุพบท ห้ามใช้ that"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "A bike for sale",
+   "cast": [
+    {
+     "name": "Sam",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Who's selling a bike around here?",
+    "My neighbor, whose son just moved away, is selling one.",
+    "Is it the one parked by the stairs?",
+    "No, it's the blue one leaning against the fence."
+   ],
+   "goal": "ขยายความด้วย whose แล้วใช้วลีสั้นเพื่อชี้ว่าพูดถึงจักรยานคันไหน",
+   "extra": "Describe an object in the room using a phrase that tells me where it is.",
+   "answer": "The jacket hanging beside the door belongs to my brother."
+  }
  ]
 }

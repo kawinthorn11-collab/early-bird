@@ -312,5 +312,30 @@
    "a": 2,
    "why": "อัดเสียงฟัง"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "Getting the order right",
+   "cast": [
+    {
+     "name": "Guest",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Could we have three bowls of rice, please?",
+    "Three bowls of rice. Would you like anything else?",
+    "Yes, two glasses of water with ice.",
+    "Of course. Three bowls of rice and two glasses of ice water."
+   ],
+   "goal": "ทวนจำนวนและของที่สั่ง เน้นเสียงท้ายคำพหูพจน์และเสียงต้นคำ rice",
+   "extra": "Take my order and read it back. I'd like two rolls and three glasses of water.",
+   "answer": "That's two rolls and three glasses of water. Is that right?"
+  }
  ]
 }

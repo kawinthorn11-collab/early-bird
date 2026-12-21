@@ -345,5 +345,30 @@
    "why": "head = number",
    "hear": "The number of students who use the gym is increasing."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Measuring progress",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Has the number of late arrivals changed?",
+    "The number has fallen since the new timetable was introduced.",
+    "Is everyone happy with it?",
+    "Not quite. A number of students still have trouble getting here by eight."
+   ],
+   "goal": "สังเกตกริยาหลัง the number of กับ a number of เมื่อสรุปผลสำรวจ",
+   "extra": "Report one change in the number of people using the library.",
+   "answer": "The number of people using the library has doubled since May."
+  }
  ]
 }

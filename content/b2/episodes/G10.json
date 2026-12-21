@@ -305,5 +305,30 @@
    "why": "the government",
    "hear": "The government should improve public transport."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "Found on the bus",
+   "cast": [
+    {
+     "name": "Driver",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Did anyone leave a bag on the bus?",
+    "I found a blue bag and an umbrella.",
+    "Is there a name on the bag?",
+    "Yes, the name on the tag is Lee."
+   ],
+   "goal": "พูดถึงของที่เพิ่งเจอด้วย a หรือ an แล้วใช้ the เมื่อทั้งคู่รู้ว่าชิ้นไหน",
+   "extra": "You found a phone on your seat. How would you describe it to the driver?",
+   "answer": "I found a phone in a green case. The phone was on the back seat."
+  }
  ]
 }

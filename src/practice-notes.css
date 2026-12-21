@@ -126,3 +126,36 @@
   :root[data-look] .ep-focus .focus-say { font-size:18px; }
   :root[data-look] .ep-focus-btn { font-size:13px; padding:6px 10px; white-space:nowrap; }
 }
+
+:root[data-look] .scene-round .dialogue-room { min-inline-size:0; margin-inline:0; }
+:root[data-look] .scene-round .scene-goal { font:400 16px/1.53 var(--font-body); color:var(--l-ink); margin:0 0 4px; }
+.scene-round { margin:12px 0; }
+.scene-take { display:flex; flex-wrap:wrap; gap:7px; margin-top:6px; }
+.scene-take b,.scene-take small { width:100%; }
+.scene-take button { flex:1 1 auto; }
+.scene-round :is(.scene-prompt,.scene-take,.scene-reply) { scroll-margin-block:13px; }
+.scene-free { margin:12px 0; }
+.scene-prompt,.scene-compare {
+  text-align:left; border-radius:18px; padding:15px 16px; color:var(--l-ink); background:var(--l-tag);
+  font:400 16px/1.55 var(--font-body);
+}
+.scene-prompt b { display:flex; align-items:center; gap:6px; font:500 16px var(--font-head); color:var(--l-green); }
+:root[data-look] .scene-prompt p,.scene-compare p { margin:5px 0 10px; }
+.scene-prompt summary { cursor:pointer; padding:9px 0 0; font-weight:600; }
+.scene-prompt [lang=en],.scene-compare p { font-size:18px; }
+.scene-compare { margin-top:10px; background:var(--l-card); border:1px solid var(--l-line); }
+.scene-compare textarea { display:block; width:100%; margin-top:8px; }
+.scene-compare small { display:block; margin:8px 0; color:var(--l-muted); }
+.scene-free .eb-response { margin-top:12px; }
+:root[data-look] .scene-free .cw-actions .eb-tool { min-height:43px; }
+@media(max-width:420px) {
+  .scene-prompt,.scene-compare { padding:12px; }
+  :root[data-look] .scene-prompt .cw-actions .eb-tool { font-size:14px; padding-inline:10px; }
+}
+
+.scene-beats { display:flex; gap:4px; margin:0 0 12px; }
+.scene-beats i { flex:1; height:5px; background:var(--l-line); border-radius:6px; }
+.scene-beats [data-mine=true] { background:color-mix(in srgb,var(--l-red) 33%,var(--l-line)); }
+.scene-beats [data-past=true] { background:var(--l-green); }
+.scene-beats [data-current=true] { background:var(--l-accent); box-shadow:0 0 0 2px var(--l-card); }
+.scene-prompt:focus:not(:focus-visible) { outline:0; }

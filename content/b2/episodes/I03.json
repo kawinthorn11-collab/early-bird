@@ -317,5 +317,30 @@
     "Yes/No/Not Given = เหมือน T/F/NG แต่ถามความเห็นผู้เขียน"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "What the passage says",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "The text says the shop opened in May. Did it open in June?",
+    "No. That statement is false because the month is different.",
+    "Does it say the owner was born in May?",
+    "No, that's not given. The opening date tells us nothing about the owner's birthday."
+   ],
+   "goal": "แยกข้อมูลที่ขัดกับบทอ่านออกจากข้อมูลที่บทอ่านไม่ได้บอก",
+   "extra": "If the text says only that the shop opened in May, what do we know about the exact day?",
+   "answer": "The exact day isn't given. We only know the month."
+  }
  ]
 }

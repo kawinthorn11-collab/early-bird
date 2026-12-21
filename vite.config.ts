@@ -56,6 +56,17 @@ export default defineConfig(({ mode }) => ({
           const course = JSON.parse(source);
           return JSON.stringify(course.units.map((unit: { id:string; title_th:string }) => [unit.id, unit.title_th]));
         }
+        if (id.endsWith('.json?roles')) {
+          // Names and learning goals are searchable. Keep the script and follow-up answers in the lesson chunk.
+          const lesson = JSON.parse(source);
+          type Cast = { head:string; cast:{name:string}[]; turns:unknown[] };
+          const scenes = lesson.scenes.filter((s:{k:string})=>s.k==='dialogue');
+          const items = (lesson.rehearsals ?? []).map((r:Cast & {topic:string;goal:string;lines?:string[]},i:number)=>{
+            const scene:Cast = r.lines ? r : scenes[i];
+            return {head:scene.head,topic:r.topic,goal:r.goal,names:scene.cast.map(c=>c.name),count:r.lines?.length ?? scene.turns.length};
+          });
+          return JSON.stringify({id:lesson.id,items});
+        }
         if (!id.endsWith('.json?outline') && !id.endsWith('.json?examples')) return;
         const data = JSON.parse(source);
         if (id.endsWith('?examples')) {
@@ -63,7 +74,7 @@ export default defineConfig(({ mode }) => ({
             .map(({ items, v }: { items: string[][]; v?: string }) => ({ items, v }));
           return JSON.stringify({ id: data.id, week: data.week, scenes });
         }
-        const { scenes, notes, quiz, sections, ...outline } = data;
+        const { scenes, notes, quiz, sections, rehearsals, ...outline } = data;
         return JSON.stringify(quiz ? { ...outline, questionCount: quiz.length } : outline);
       },
     },

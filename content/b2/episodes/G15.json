@@ -346,5 +346,30 @@
     "ลดรูป: The man standing there = The man who is standing there"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "Whose gloves are these?",
+   "cast": [
+    {
+     "name": "Jay",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Do you know the guy who left these gloves?",
+    "Is he the one who fixed your bike?",
+    "Yes. He's looking for the gloves that have red stripes.",
+    "Those are the ones that I saw by the door."
+   ],
+   "goal": "ใช้ who ระบุคนและ that ระบุของให้เพื่อนตามหาคนถูก",
+   "extra": "Can you describe a friend who helped you recently?",
+   "answer": "I have a friend who helped me prepare for my first interview."
+  }
  ]
 }

@@ -426,5 +426,30 @@
     "เศษส่วน: just over a fifth (22%) · more than a quarter (28%) · almost two-fifths (38%) · roughly one in eight (12%)"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Two charts, one message",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "The line chart shows visitor numbers rising. What do the bars show?",
+    "The proportion of overnight guests fell over the same period.",
+    "Can we say fewer people stayed overnight?",
+    "We can't tell from the proportion alone. The total number of visitors grew."
+   ],
+   "goal": "เชื่อมภาพรวมจากกราฟจำนวนผู้มาเยือนกับสัดส่วนคนพักค้างคืน",
+   "extra": "Summarize the two trends without guessing the reason.",
+   "answer": "Visitor numbers rose overall, but a smaller share of visitors stayed overnight."
+  }
  ]
 }

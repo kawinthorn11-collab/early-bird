@@ -316,5 +316,30 @@
    "a": 2,
    "why": "เลิกผลิต"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "A bill and a receipt",
+   "cast": [
+    {
+     "name": "Clerk",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Could I have a receipt for this order?",
+    "I can send an invoice now. Have you already paid?",
+    "No. I thought they were the same thing.",
+    "The invoice asks for payment. The receipt shows that you've paid."
+   ],
+   "goal": "แยกเอกสารเรียกเก็บเงินกับหลักฐานชำระแล้ว โดยอธิบายหน้าที่เป็นอังกฤษ",
+   "extra": "Which document would you ask for after paying, and why?",
+   "answer": "I'd ask for a receipt because it shows that I've paid."
+  }
  ]
 }

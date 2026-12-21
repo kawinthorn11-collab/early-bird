@@ -350,5 +350,30 @@
     "You shouldn't have said that. = ไม่น่าพูดแบบนั้นเลย"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "Where is the shuttle?",
+   "cast": [
+    {
+     "name": "Jake",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "The parking lot is empty. We must have missed the shuttle.",
+    "It can't have left yet. There are no tire tracks in the snow.",
+    "Then why isn't it here?",
+    "It might be waiting at the other entrance."
+   ],
+   "goal": "เดาจากหลักฐานบนหิมะ แล้วลดความมั่นใจเมื่อมีข้อมูลใหม่",
+   "extra": "Why might the shuttle be late today?",
+   "answer": "It might be stuck in traffic near the station."
+  }
  ]
 }

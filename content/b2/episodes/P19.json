@@ -324,5 +324,30 @@
    "a": 2,
    "why": "ไม่ต้องพูดทั้งหมด แต่ต้องฟังออก"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "Picking up a package",
+   "cast": [
+    {
+     "name": "Jay",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Can you pick it up on your way back?",
+    "Sure. Should I drop it off at the front desk?",
+    "That would be great. Just give them my name.",
+    "All right. I'll let you know when I've dropped it off."
+   ],
+   "goal": "พูดตามติดเสียงสั้น ๆ ทีละช่วง โดยเชื่อมคำใน pick it up กับ drop it off",
+   "extra": "Tell a friend where to pick up a parcel and where to leave it.",
+   "answer": "Pick it up at the station and drop it off at the front desk."
+  }
  ]
 }

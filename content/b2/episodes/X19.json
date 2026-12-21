@@ -332,5 +332,30 @@
    "a": 2,
    "why": "เช็กที่จุดเช็ก ไม่ใช่ทุกข้อ"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Protecting reading time",
+   "cast": [
+    {
+     "name": "Coach",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Suppose you spend twenty minutes on the first two reading parts. How much time is left?",
+    "Fifty-five minutes for the remaining passages and a final check.",
+    "What if you want five minutes to check your answers?",
+    "Then I have fifty minutes to work through the passages."
+   ],
+   "goal": "คำนวณเวลาที่เหลือจากแผนอ่าน 75 นาที แล้วเผื่อช่วงตรวจคำตอบ",
+   "extra": "What would you change if the first two parts took five minutes longer?",
+   "answer": "I'd leave forty-five minutes for the passages and keep five minutes for checking."
+  }
  ]
 }

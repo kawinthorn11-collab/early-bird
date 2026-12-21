@@ -327,5 +327,30 @@
    "why": "was introduced",
    "hear": "The new policy was introduced to all staff last week."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "The wooden sign",
+   "cast": [
+    {
+     "name": "Guest",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Is that sign made of wood?",
+    "Yes, it's made of local pine.",
+    "Was it carved here, too?",
+    "No, it was carved in town and brought here by truck."
+   ],
+   "goal": "เพ่งที่ตัวป้าย วัสดุ และเวลาที่ทำ โดยไม่ต้องรู้ชื่อคนทำ",
+   "extra": "How was the sign brought here?",
+   "answer": "It was brought here by truck."
+  }
  ]
 }

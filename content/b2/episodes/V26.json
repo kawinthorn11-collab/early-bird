@@ -312,5 +312,30 @@
    "a": 2,
    "why": "ผู้เช่า"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "Choosing a neighborhood",
+   "cast": [
+    {
+     "name": "Jake",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Why are you considering an apartment outside the center?",
+    "The rent is more affordable, and there's a bus stop nearby.",
+    "How long is the commute to work?",
+    "It takes forty minutes, so I'm weighing the lower rent against the extra travel time."
+   ],
+   "goal": "เปรียบเทียบราคาที่พัก ระยะทาง และการเข้าถึงรถสาธารณะก่อนตัดสินใจ",
+   "extra": "Which would matter more to you, lower rent or a shorter commute?",
+   "answer": "I'd choose a shorter commute because I want to spend less time on the bus."
+  }
  ]
 }

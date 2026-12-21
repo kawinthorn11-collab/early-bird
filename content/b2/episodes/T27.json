@@ -314,5 +314,30 @@
    "hear": "Does anyone want to build on that?",
    "coach": "คำว่า build on ชวนให้เก็บความคิดเดิมไว้แล้วต่อยอดด้วยรายละเอียดหรือตัวอย่างอีกชิ้น"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Getting beyond yes or no",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "I think all lectures should be recorded.",
+    "What makes recordings particularly useful to you?",
+    "I can replay the difficult parts at my own pace.",
+    "How might a classmate who worries about privacy see that differently?"
+   ],
+   "goal": "ถามต่อจากความคิดเห็นเพื่อดึงเหตุผลและชวนให้มองอีกด้าน",
+   "extra": "Ask a follow-up question that invites someone to give an example.",
+   "answer": "Could you give us an example of a time that worked for you?"
+  }
  ]
 }

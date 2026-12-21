@@ -308,5 +308,30 @@
    "a": 2,
    "why": "ข้อความเดียวที่จำได้"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "An opening that sticks",
+   "cast": [
+    {
+     "name": "Coach",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "How are you going to start your talk?",
+    "Imagine finishing work at midnight and finding the bus stop empty.",
+    "Good. Where will you take the audience next?",
+    "I'll explain why that happens, who it affects and how a later bus could help."
+   ],
+   "goal": "เปิดสุนทรพจน์ด้วยภาพเหตุการณ์ แล้วบอกผู้ฟังว่าจะได้อะไรจากการฟังต่อ",
+   "extra": "How would you bring the audience back to that opening image at the end?",
+   "answer": "Imagine walking out at midnight and seeing the bus waiting for you this time."
+  }
  ]
 }

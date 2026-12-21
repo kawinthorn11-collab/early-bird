@@ -338,5 +338,30 @@
    "a": 2,
    "why": "notwithstanding + คำนาม"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "A qualified recommendation",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Why do you favor extending the trial?",
+    "Given that only ten people took part, we need more evidence.",
+    "Did the first trial show any benefit?",
+    "It produced an improvement, albeit a modest one."
+   ],
+   "goal": "ชี้เหตุผลด้วย given that และยอมรับข้อจำกัดสั้น ๆ ด้วย albeit",
+   "extra": "Recommend a change while acknowledging one drawback.",
+   "answer": "I'd extend the opening hours, albeit only on weekends for now."
+  }
  ]
 }

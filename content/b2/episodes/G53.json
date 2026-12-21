@@ -312,5 +312,30 @@
    "a": 2,
    "why": "แค่ข้อมูล ไม่ประเมินค่า"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "How strong is the claim?",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Do these interviews prove that everyone prefers flexible hours?",
+    "No. They suggest that some workers value flexibility.",
+    "Why are you cautious about that finding?",
+    "The sample was small, and most participants worked in the same shop."
+   ],
+   "goal": "ลดน้ำหนักคำกล่าวให้เหมาะกับหลักฐานจากกลุ่มเล็ก",
+   "extra": "How would you soften the claim that all students learn better at night?",
+   "answer": "Some students may find it easier to study at night."
+  }
  ]
 }

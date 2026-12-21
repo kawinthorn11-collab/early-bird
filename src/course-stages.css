@@ -401,17 +401,20 @@
   .cinema-filters { gap:5px; }
   :root[data-look] .cinema-filters button { font-size:13px; padding:7px 10px; min-height:39px; justify-content:center; flex-grow:1; }
 }
-@media(max-width:490px) {
+@media(max-width:665px) {
   .way-header:has(.way-toggle) { flex-direction:column; align-items:stretch; }
-  .way-toggle { display:grid; grid-template-columns:1fr 1fr 1fr; }
+  .way-toggle { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
   :root[data-look] .way-toggle button { justify-content:center; min-height:39px; font-size:14px; gap:6px; }
   .way-toggle svg { display:block; }
+}
+@media(max-width:490px) {
+  :root[data-look] .way-toggle button { padding-inline:3px; min-height:43px; gap:4px; }
   .cinema-spot { gap:9px; padding:9px 11px; }
   :root[data-look] .cinema-spot h2 { font-size:16px; }
   .cinema-spot p { font-size:12px; }
 }
 @media(max-width:374px){
-  .cinema-spot img { display:none; }
+  .way-toggle svg,.cinema-spot img { display:none; }
   .cinema-filters { gap:3px; }
   :root[data-look] .cinema-filters button { font-size:12px; padding:6px 7px; }
   .cinema-text strong svg { display:none; }

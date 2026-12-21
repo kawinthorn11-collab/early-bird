@@ -395,5 +395,30 @@
     "hypothesis → hypotheses"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Introducing a researcher",
+   "cast": [
+    {
+     "name": "Host",
+     "v": "eric"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Who is our next speaker?",
+    "Professor Emily Carter, a researcher in environmental psychology.",
+    "What will she be discussing?",
+    "Her work on the relationship between urban design and human behavior."
+   ],
+   "goal": "ฟังจังหวะชื่อบุคคลกับศัพท์วิชาการ แล้วลองแนะนำตัวผู้พูดให้จบในสองช่วง",
+   "extra": "Introduce a speaker and name their area of research.",
+   "answer": "Please welcome Doctor Sam Hill, who studies how children learn languages."
+  }
  ]
 }

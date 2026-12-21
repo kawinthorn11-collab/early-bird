@@ -332,5 +332,30 @@
    "a": 2,
    "why": "เปลี่ยนโครงสร้างเป็น passive"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Whose idea was it?",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Where did you get the idea about quiet study areas?",
+    "The campus survey found that students wanted fewer distractions.",
+    "Is the proposed reading room in the survey, too?",
+    "No. That's my suggestion based on their responses."
+   ],
+   "goal": "ระบุเจ้าของความคิดก่อนถอดความ และแยกความคิดเห็นของตัวเองไว้ชัดเจน",
+   "extra": "Explain the difference between the original finding and your proposal.",
+   "answer": "The survey found that students wanted fewer distractions. I proposed a quiet reading room."
+  }
  ]
 }

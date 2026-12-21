@@ -423,5 +423,30 @@
     "information · knowledge · homework · research · equipment · software · feedback"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Learning after hours",
+   "cast": [
+    {
+     "name": "Lecturer",
+     "v": "george"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What helps you study after a late shift?",
+    "I have access to recorded lessons on my phone.",
+    "Do those digital resources replace your tutor?",
+    "No. I still need feedback on the mistakes I can't spot myself."
+   ],
+   "goal": "อธิบายการเรียนที่บ้านโดยใช้ access to, digital resources และ feedback",
+   "extra": "Which learning resource would you keep if you could choose only one?",
+   "answer": "I'd keep the recordings because I can listen again whenever I miss a word."
+  }
  ]
 }

@@ -1,11 +1,13 @@
-# Apply the target pitch contour to Kokoro's uncompressed speech in the six
-# contrastive exercises. Timings are seconds at am_puck speed 0.95 with 150 ms padding.
+# Apply the target pitch contour to Kokoro's uncompressed speech in the
+# contrastive exercises. Timings are seconds at speed 0.95 with 150 ms padding.
 # If the wording or voice changes, retime the targets and audition before rebuilding.
 # pip install praat-parselmouth
 import numpy as np, parselmouth as pm
 from parselmouth.praat import call
 
 curves={
+ # Are you leaving soon? (am_michael, rehearsal P01)
+ 'partner-P01-1-1':[(.94,148),(1.05,112),(1.15,104),(1.31,108),(1.37,111),(1.43,130),(1.5,163),(1.56,177),(1.63,178)],
  'P01-2':[(0.54,141),(.68,131),(.79,118),(.85,126),(.95,164),(1.05,184),(1.17,185)],
  'P01-3':[(0.4,130),(.62,153),(.73,122),(.8,121),(.9,160),(1.02,192),(1.10,190)],
  'P01-4':[(.5,129),(.74,119),(.84,130),(1.05,165),(1.18,170),(1.28,125),(1.36,121),(1.57,164),(1.66,162),(1.8,133),(2.05,92),(2.25,90)],

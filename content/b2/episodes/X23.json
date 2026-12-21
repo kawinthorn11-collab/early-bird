@@ -305,5 +305,30 @@
    "a": 2,
    "why": "ไม่สนใจ"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "The final rehearsal",
+   "cast": [
+    {
+     "name": "Coach",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What do you do if you miss the end of a question?",
+    "I use what I heard, choose an answer and focus on the next question.",
+    "How do you stop thinking about the last one?",
+    "I take a breath and listen for the first words of the new speaker."
+   ],
+   "goal": "วางแผนรับมือเมื่อหลุดฟังไปหนึ่งข้อ แล้วกลับมาโฟกัสข้อถัดไป",
+   "extra": "What short reminder would help you refocus during a difficult section?",
+   "answer": "One question at a time. Listen for the next voice."
+  }
  ]
 }

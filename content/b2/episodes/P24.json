@@ -322,5 +322,30 @@
    "a": 2,
    "why": "อัดเสียง"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "One last recording",
+   "cast": [
+    {
+     "name": "Coach",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "When you listen to yourself, what do you check first?",
+    "I listen for the final sounds in words like worked and asked.",
+    "What about the rhythm of the whole sentence?",
+    "I check that on the next pass. I try to make the important words stand out."
+   ],
+   "goal": "เลือกตรวจเสียงท้าย จังหวะ หรือการเน้นคำเพียงอย่างเดียวก่อนลองพูดรอบใหม่",
+   "extra": "Say one sentence about yesterday, then repeat it with clearer endings.",
+   "answer": "Yesterday I helped three guests find their seats."
+  }
  ]
 }

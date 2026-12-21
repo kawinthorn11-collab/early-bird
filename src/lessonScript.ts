@@ -33,10 +33,21 @@ export type Scene = SceneBase & (
   | { k: 'tip'; text: string }
 );
 
+export type SceneTopic = 'work'|'life'|'travel'|'study';
+type ScriptedRole = {
+  head:string;
+  cast:[{name:string;v:Voice},{name:string;v:Voice}];
+  lines:[string,string,string,string];
+};
+/** An added conversation is a drill only. With no lines, use the corresponding original dialogue. */
+export type Rehearsal = {topic:SceneTopic; goal:string; extra:string; answer:string} &
+  (ScriptedRole | {lines?:never;head?:never;cast?:never});
+
 export type Episode = {
   id: string; week: number; level: Level; track: Track;
   title_th: string; title_en: string; goal_th: string;
   scenes: Scene[];
+  rehearsals?: Rehearsal[];
   quiz: Q[];
   /** Extra notes printed on the A4 sheet only. */
   notes?: { h: string; items: string[] }[];

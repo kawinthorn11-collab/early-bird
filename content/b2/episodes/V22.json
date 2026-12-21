@@ -314,5 +314,30 @@
    "a": 2,
    "why": "การประชุมติดตามผล"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "A late check-in",
+   "cast": [
+    {
+     "name": "Clerk",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What time would you like to check in?",
+    "Around ten tonight. Is there a fee for late check-in?",
+    "No. Do you need a pickup from the station?",
+    "Yes, please. Could someone pick us up at nine thirty?"
+   ],
+   "goal": "ฟังน้ำหนัก check in เมื่อใช้เป็นกริยา เทียบกับ check-in ที่เป็นคำนาม",
+   "extra": "Use the words pick up to ask a friend for a ride.",
+   "answer": "Could you pick me up at the station at nine?"
+  }
  ]
 }

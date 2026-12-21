@@ -390,5 +390,30 @@
     "If it hadn't been for → Had it not been for"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "The last departure",
+   "cast": [
+    {
+     "name": "Clerk",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "The last boat left ten minutes ago.",
+    "Had I known the schedule had changed, I'd have come earlier.",
+    "Should you need a room, the hotel next door has vacancies.",
+    "Thanks. Were it not for my luggage, I'd walk into town."
+   ],
+   "goal": "ลองกลับคำหลัง Had และ Should ในสถานการณ์ที่ต้องเจรจาอย่างสุภาพ",
+   "extra": "How would you offer help to a guest using the word should?",
+   "answer": "Should you need directions, I'll be at the front desk."
+  }
  ]
 }

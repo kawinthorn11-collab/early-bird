@@ -339,5 +339,30 @@
    "why": "significantly + ขั้นกว่า (TOEIC)",
    "hear": "Our new model is significantly more efficient than the old one."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "Picking a hike",
+   "cast": [
+    {
+     "name": "Pete",
+     "v": "liam"
+    },
+    {
+     "name": "Guide",
+     "v": "will"
+    }
+   ],
+   "lines": [
+    "Which trail is shorter, the lake trail or the hill trail?",
+    "The lake trail is shorter, but the hill trail is quieter.",
+    "Which one has the best view?",
+    "The hill trail. You can see the whole valley."
+   ],
+   "goal": "เลือกเส้นทางโดยเปรียบเทียบสองทาง แล้วถามถึงจุดชมวิวที่ดีที่สุด",
+   "extra": "Which trail would you take on a rainy day, and why?",
+   "answer": "I would take the shorter trail so I could get back before the next shower."
+  }
  ]
 }

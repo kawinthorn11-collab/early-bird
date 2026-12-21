@@ -342,5 +342,30 @@
    "why": "cost-effective",
    "hear": "The project is cost-effective and saves money."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "A new way to order",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Should I send you a message when the order arrives?",
+    "Yes, just message me when the driver gets here.",
+    "Do we still use the whiteboard for deliveries?",
+    "We do. Write the delivery time next to the order number."
+   ],
+   "goal": "สังเกตคำเดิมเมื่อเปลี่ยนหน้าที่จากนามเป็นกริยา แล้วลองสร้างประโยคเอง",
+   "extra": "Use the word email once as a noun and once as a verb.",
+   "answer": "I got your email. I'll email you the schedule tonight."
+  }
  ]
 }

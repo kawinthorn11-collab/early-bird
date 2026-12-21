@@ -298,5 +298,30 @@
    "a": 2,
    "why": "ประธานแทน"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Saving the surprise",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Is that opening sentence hard to follow?",
+    "Yes, the subject takes up almost the entire line.",
+    "How could you move the heavy part to the end?",
+    "It was surprising that so many guests chose to walk back through the snow."
+   ],
+   "goal": "ย้ายข้อมูลที่ยาวไปท้ายประโยคเพื่อให้จับประเด็นหลักก่อน",
+   "extra": "Start with the words it was a relief and add a reason.",
+   "answer": "It was a relief that everyone made it back before the road closed."
+  }
  ]
 }

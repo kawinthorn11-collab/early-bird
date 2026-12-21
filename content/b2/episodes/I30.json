@@ -329,5 +329,30 @@
    "why": "the ___ of = คำนาม",
    "hear": "The price of honey has dropped."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Following the lecture",
+   "cast": [
+    {
+     "name": "Lecturer",
+     "v": "george"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "We've covered the original design. Turning now to the results, the main difficulty was transport rather than funding.",
+    "So the talk moves from the design to the results, and transport was the problem.",
+    "Right. What made you leave funding out of your notes?",
+    "The contrast showed that it was an alternative explanation the speaker was ruling out."
+   ],
+   "goal": "จับคำเปลี่ยนประเด็นและคำแก้ความเข้าใจเดิมในตอนฟังที่พูดต่อเนื่อง",
+   "extra": "Which phrase signaled that the speaker was changing topics?",
+   "answer": "The words turning now to the results signaled the change."
+  }
  ]
 }

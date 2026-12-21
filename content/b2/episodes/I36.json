@@ -303,5 +303,30 @@
    "hear": "Overall, more people chose to cycle to work.",
    "coach": "ลองเอาตัวเลขออกแล้วอ่านซ้ำ ถ้าประเด็นหลักยังครบและตัวเลขมีไว้แค่ประกอบภาพ ก็ย่อส่วนนั้นได้"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Two sources in one sentence",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Both studies found faster journeys, but only one found lower costs. How would you summarize that?",
+    "The studies agree on travel time but differ on the financial benefit.",
+    "Does the second study say costs went up?",
+    "No. It just doesn't show that they fell."
+   ],
+   "goal": "รวมผลจากสองแหล่งโดยเก็บทั้งส่วนที่ตรงกันและจุดที่เห็นต่าง",
+   "extra": "Retell both findings without using the words faster or lower.",
+   "answer": "Both studies showed a reduction in journey time. Only one also reported savings."
+  }
  ]
 }

@@ -418,5 +418,30 @@
     "noun + that: the claim / idea / belief that…"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "A quiet room",
+   "cast": [
+    {
+     "name": "Caller",
+     "v": "will"
+    },
+    {
+     "name": "Clerk",
+     "v": "eric"
+    }
+   ],
+   "lines": [
+    "Do you know whether the study room is free tonight?",
+    "Let me see what the calendar says.",
+    "Could you also tell me how much it costs?",
+    "It's free. The only condition is that you leave by eight."
+   ],
+   "goal": "ถามทางอ้อมเกี่ยวกับห้องว่างและราคาโดยเรียงคำแบบประโยคบอกเล่า",
+   "extra": "Ask me politely whether you can bring a friend.",
+   "answer": "Could you tell me whether I can bring a friend?"
+  }
  ]
 }

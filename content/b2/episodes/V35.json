@@ -316,5 +316,30 @@
    "a": 2,
    "why": "นิสัยตลอดชีวิต"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "Your most useful phrase",
+   "cast": [
+    {
+     "name": "Coach",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Which phrase from this year do you use the most?",
+    "Probably the phrase run out of. I use it almost every day.",
+    "How would you explain it to a new learner?",
+    "It means there's none left. For example, we've run out of clean mugs."
+   ],
+   "goal": "เลือกวลีที่ใช้จริง อธิบายความหมายเป็นอังกฤษ แล้วลองยกตัวอย่างใหม่",
+   "extra": "Choose another expression and teach it to me with your own example.",
+   "answer": "To fill in for someone means to do their job for a while. I filled in for Sam on Monday."
+  }
  ]
 }

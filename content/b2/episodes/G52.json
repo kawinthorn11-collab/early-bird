@@ -315,5 +315,30 @@
    "a": 2,
    "why": "สุภาพอบอุ่น"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "The perfect lookout",
+   "cast": [
+    {
+     "name": "Guide",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Is this the view you came all this way to see?",
+    "Yes. It's by far the best view I've had on this trip.",
+    "So you don't mind the long walk?",
+    "I do mind the cold, but the walk was worth it."
+   ],
+   "goal": "ย้ำความรู้สึกด้วย by far และ do ให้คนฟังจับได้ว่าเน้นอะไร",
+   "extra": "What's by far the most memorable place you've visited?",
+   "answer": "The view from the ridge was by far the most memorable part of the trip."
+  }
  ]
 }

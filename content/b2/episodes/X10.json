@@ -352,5 +352,30 @@
     "หัวข้อใหม่: ประโยคสุภาพกว้าง ๆ ที่ไม่เกี่ยวกับเรื่อง"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "Where does this sentence fit?",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "My sentence starts with the words this change. Where should it go?",
+    "Right after the sentence announcing the new hours.",
+    "Why not put it first?",
+    "Readers need to know what has changed before you can refer to it."
+   ],
+   "goal": "จับคำชี้กลับในประกาศเพื่อหาว่าประโยคที่หายไปควรอยู่ตรงไหน",
+   "extra": "Announce a later opening time, then add a sentence beginning with this change.",
+   "answer": "We'll open at ten tomorrow. This change applies only to the morning shift."
+  }
  ]
 }

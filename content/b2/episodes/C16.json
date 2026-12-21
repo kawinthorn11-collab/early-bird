@@ -392,5 +392,30 @@
     "first floor (AmE) = ground floor (BrE)"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "Where is the lift?",
+   "cast": [
+    {
+     "name": "Guest",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Excuse me, is there a lift to the car park?",
+    "Yes, the elevator on your left goes down to the parking lot.",
+    "Brilliant. Where can I leave my luggage until then?",
+    "There's a baggage room next to the front desk."
+   ],
+   "goal": "ฟังคำอังกฤษแบบบริติชแล้วทวนด้วยคำอเมริกันที่มีความหมายเดียวกัน",
+   "extra": "How would you direct an American guest to the lift?",
+   "answer": "The elevator is on your right, just past the front desk."
+  }
  ]
 }

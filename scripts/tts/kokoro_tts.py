@@ -33,7 +33,8 @@ for i, j in enumerate(jobs):
         samples = shape_samples(samples, RATE, j['tone'])
     pcm = (np.clip(samples, -1, 1) * 32767).astype('<i2').tobytes()
     encoding = (['-ar', '24000', '-c:a', 'libopus', '-b:a', '24k' if j.get('bitrate') == 24 else '32k', '-application', 'voip']
-                if j['out'].endswith('.webm') else ['-ar', '44100', '-b:a', '64k'])
+                if j['out'].endswith('.webm') else ['-ar', '24000', '-b:a', '56k']
+                if j.get('bitrate') == 56 else ['-ar', '44100', '-b:a', '64k'])
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 's16le', '-ar', str(RATE), '-ac', '1', '-i', '-',
                     '-af', 'loudnorm=I=-18:TP=-1.5', *encoding, j['out']], input=pcm, check=True)
     print(f'{i + 1}/{len(jobs)} {j["voice"]} {j["text"][:50]}', flush=True)

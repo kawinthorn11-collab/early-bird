@@ -364,5 +364,30 @@
     "owing to (เนื่องจาก + noun)"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "A foggy morning",
+   "cast": [
+    {
+     "name": "Guide",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Why did you cancel the boat trip?",
+    "We canceled it because of the fog.",
+    "Did you still go out despite the weather?",
+    "Yes. Although it was cold, we walked along the shore."
+   ],
+   "goal": "เชื่อมเหตุผลกับเหตุการณ์ที่สวนทางกัน สังเกตคำที่ตามหลัง despite กับ although",
+   "extra": "Tell me about a trip you enjoyed despite a problem.",
+   "answer": "Despite the rain, we had a great time exploring the market."
+  }
  ]
 }

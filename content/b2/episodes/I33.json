@@ -339,5 +339,30 @@
    "a": 2,
    "why": "ความหวังในอนาคต"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "A winter morning",
+   "cast": [
+    {
+     "name": "Examiner",
+     "v": "george"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What do you remember about your first morning in Alaska?",
+    "The windows were covered in frost, and I could hear snow crunching under someone's boots.",
+    "What happened when you stepped outside?",
+    "The air smelled of pine. For a moment I forgot how cold my fingers were and just watched the mountains turn pink."
+   ],
+   "goal": "เล่าภาพผ่านเสียง กลิ่น และความรู้สึกหนึ่งอย่างให้คนฟังนึกตามได้",
+   "extra": "Describe a morning you remember using two senses other than sight.",
+   "answer": "The room smelled of toast, and I could hear rain tapping against the window."
+  }
  ]
 }

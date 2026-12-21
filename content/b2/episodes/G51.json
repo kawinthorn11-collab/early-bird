@@ -305,5 +305,30 @@
    "why": "it's time + to V1",
    "hear": "It's time to go."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "Too much screen time",
+   "cast": [
+    {
+     "name": "Tom",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "It's high time we took a break from our phones.",
+    "Suppose we left them in a drawer during dinner.",
+    "You say that as if it were the simplest thing in the world.",
+    "If only we had a real clock in the kitchen!"
+   ],
+   "goal": "ใช้รูปอดีตหลัง high time เพื่อชวนเปลี่ยนสิ่งที่ทำอยู่ตอนนี้",
+   "extra": "What habit do you think it's high time you changed?",
+   "answer": "It's high time I stopped checking my phone during dinner."
+  }
  ]
 }

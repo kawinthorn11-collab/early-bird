@@ -312,5 +312,30 @@
     "conference call, agenda, minutes (บันทึกการประชุม), deadline extension"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "A plan under pressure",
+   "cast": [
+    {
+     "name": "Coach",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What will you do if a vocabulary question takes too long?",
+    "I'll choose the best option I can and move on.",
+    "Let's try one. If the order has been postponed, is it canceled?",
+    "No. It's been moved to a later date."
+   ],
+   "goal": "ฝึกตัดสินใจเมื่อข้อหนึ่งใช้เวลานาน แล้วใช้คำธุรกิจในอีเมลสั้น",
+   "extra": "Tell a customer their appointment has been postponed until Friday.",
+   "answer": "I'm sorry, your appointment has been postponed until Friday."
+  }
  ]
 }

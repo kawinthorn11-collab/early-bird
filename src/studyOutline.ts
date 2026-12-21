@@ -2,7 +2,7 @@
 import type { Episode, Mock } from './lessonScript';
 export { TRACKS, type Track } from './lessonTracks';
 
-type Summary = Omit<Episode, 'scenes' | 'notes' | 'quiz'>;
+type Summary = Omit<Episode, 'scenes' | 'notes' | 'quiz' | 'rehearsals'>;
 type Exam = Omit<Mock, 'sections'>;
 const summaries = Object.values(import.meta.glob<Summary & {questionCount:number}>('../content/b2/episodes/*.json',
   { eager: true, query: '?outline', import: 'default' })).sort((a, b) => a.week - b.week || a.id.localeCompare(b.id));

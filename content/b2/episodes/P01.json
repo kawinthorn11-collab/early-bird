@@ -263,5 +263,30 @@
    "hear": "How was your day?",
    "coach": "ลองฮัมตามระดับเสียงก่อน พอจับจังหวะได้ค่อยแทนเสียงฮัมด้วยคำเดิม"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "An evening shuttle",
+   "cast": [
+    {
+     "name": "Pete",
+     "v": "liam"
+    },
+    {
+     "name": "Driver",
+     "v": "will"
+    }
+   ],
+   "lines": [
+    "Are you leaving soon?",
+    "Yes. The bus leaves in five minutes.",
+    "When is the next bus?",
+    "At six this evening."
+   ],
+   "goal": "ฟังปลายเสียงคำถามที่ตอบได้ว่าใช่หรือไม่ แล้วเทียบกับคำถามที่เริ่มด้วย When",
+   "extra": "Ask if this bus goes to the hotel. Then ask what time it gets there.",
+   "answer": "Does this bus go to the hotel? What time does it get there?"
+  }
  ]
 }

@@ -352,5 +352,30 @@
     "หายใจที่จุดหยุด"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "Packing for an outing",
+   "cast": [
+    {
+     "name": "Guide",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What are you taking on the trip?",
+    "A warm jacket, a bottle of water, a paper map and a camera.",
+    "Is there anything I can carry for you?",
+    "If there's room in your backpack, could you take the map and the camera?"
+   ],
+   "goal": "แบ่งรายการยาวเป็นกลุ่มแล้วลงเสียงให้จบเมื่อถึงชิ้นสุดท้าย",
+   "extra": "List four things you keep in your bag.",
+   "answer": "I carry my keys, a pen, a notebook and a water bottle."
+  }
  ]
 }

@@ -416,5 +416,30 @@
     "none of the + นามพหูพจน์: กริยาเอกพจน์ (ทางการ) หรือพหูพจน์ก็ได้"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "Coffee for the team",
+   "cast": [
+    {
+     "name": "Host",
+     "v": "eric"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Does everyone here drink coffee?",
+    "Most of the team does. Two people prefer tea.",
+    "How many coffees should I order, then?",
+    "Six. And could you get a tea for each of the drivers?"
+   ],
+   "goal": "ฟังว่า coffee หมายถึงเครื่องดื่มทั่วไปหรือจำนวนแก้ว และระบุสมาชิกในกลุ่ม",
+   "extra": "If two coffee drinkers switch to tea, how many coffees do we need?",
+   "answer": "We'll need four coffees and four teas."
+  }
  ]
 }

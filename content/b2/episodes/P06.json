@@ -235,5 +235,30 @@
    "a": 2,
    "why": "พูดลื่นและฟังออก"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "A light in the hall",
+   "cast": [
+    {
+     "name": "Jay",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "It's dark in here. Where's the lamp?",
+    "It's on the desk. Can you turn it on?",
+    "Sure. Is that your bag on the floor?",
+    "Yes, I'll pick it up on my way out."
+   ],
+   "goal": "เชื่อมเสียงท้ายคำไปยังสระต้นคำถัดไปใน turn it on และ pick it up",
+   "extra": "Ask someone to turn off a light and put away a book.",
+   "answer": "Could you turn off the light and put the book away?"
+  }
  ]
 }

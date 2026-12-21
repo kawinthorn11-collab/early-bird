@@ -310,5 +310,30 @@
    "a": 2,
    "why": "ความเห็นที่แน่วแน่"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "A second opinion",
+   "cast": [
+    {
+     "name": "Tom",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What's your take on extending the festival by a day?",
+    "If you ask me, two days are enough.",
+    "Even if we bring in a bigger band?",
+    "I'm on the fence about that. A larger crowd could be hard to manage."
+   ],
+   "goal": "เสนอความเห็นด้วยสำนวนที่ยังเปิดโอกาสให้อีกฝ่ายเห็นต่าง",
+   "extra": "What's your take on working a shorter week with longer shifts?",
+   "answer": "I like the extra day off, but I'd worry about getting tired at the end of a longer shift."
+  }
  ]
 }

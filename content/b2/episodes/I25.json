@@ -361,5 +361,30 @@
     "e.g. · w/ · w/o · ≈ · vs"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "A correction in a lecture",
+   "cast": [
+    {
+     "name": "Lecturer",
+     "v": "george"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "The survey involved sixty people. Sorry, that was the pilot. The main study involved ninety.",
+    "So I'll keep sixty under the pilot and ninety under the main study.",
+    "Exactly. How will you distinguish them quickly?",
+    "I'll use two short headings and put one number beside each."
+   ],
+   "goal": "จดเฉพาะคำหลัก แล้วแก้ตัวเลขเมื่อได้ยินผู้บรรยายทวนข้อมูลใหม่",
+   "extra": "Without looking back, how many people were in the main study?",
+   "answer": "There were ninety people in the main study."
+  }
  ]
 }

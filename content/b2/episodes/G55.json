@@ -314,5 +314,30 @@
    "hear": "Surprisingly, the smallest team won the race.",
    "coach": "Surprisingly บอกท่าทีของผู้พูดต่อเรื่องทั้งประโยค ลองแทนด้วย Fortunately เพื่อสังเกตว่าอารมณ์เปลี่ยนไปอย่างไร"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Editing for rhythm",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Read me the first line of your story.",
+    "The lights went out.",
+    "Good. What comes after that short sentence?",
+    "While the rest of us searched for candles, my brother kept playing the piano."
+   ],
+   "goal": "สลับประโยคสั้นและยาวเพื่อเน้นจังหวะสำคัญในเรื่องที่เล่า",
+   "extra": "Tell a tiny story that starts with a short sentence.",
+   "answer": "The bus stopped. A family of ducks was crossing the road in front of us."
+  }
  ]
 }

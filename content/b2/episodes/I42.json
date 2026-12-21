@@ -293,5 +293,30 @@
    "a": 2,
    "why": "ตัวอย่างเฉพาะ"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Testing a counterexample",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Your first idea is that shorter meetings always save time. Can you think of an exception?",
+    "A rushed meeting can leave everyone confused and lead to a second meeting.",
+    "How does that affect your main claim?",
+    "I'd argue that shorter meetings save time when the purpose and decisions are clear."
+   ],
+   "goal": "วางแผนข้อโต้แย้งด้วยการหาตัวอย่างที่ทำให้ข้อสรุปเดิมกว้างเกินไป",
+   "extra": "What condition would you add to the idea that online courses are more convenient?",
+   "answer": "Online courses are more convenient if students have a reliable connection and a place to study."
+  }
  ]
 }

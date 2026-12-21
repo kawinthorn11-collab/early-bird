@@ -268,5 +268,30 @@
    "a": 2,
    "why": "-teen เน้นท้าย"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "Water at table eight",
+   "cast": [
+    {
+     "name": "Guest",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Could we get some water at table eight?",
+    "Of course. Is bottled water okay?",
+    "Tap water would be better, thanks.",
+    "Got it. I'll be right back."
+   ],
+   "goal": "ฟังเสียงกลางคำใน water และ better เทียบกับท้ายคำว่า eight ก่อนพักหายใจ",
+   "extra": "Order a little more water for table eight.",
+   "answer": "Could we get a little more water at table eight?"
+  }
  ]
 }

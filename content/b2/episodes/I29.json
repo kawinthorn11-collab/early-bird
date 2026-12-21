@@ -328,5 +328,30 @@
    "a": 2,
    "why": "topic → explain → example → link"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Building one paragraph",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Your paragraph says a library can reduce the cost of studying. How exactly?",
+    "Students can borrow expensive textbooks instead of buying a separate copy for every course.",
+    "Can you bring that idea back to the main argument?",
+    "That saving makes it easier for students on a limited budget to take part in the course."
+   ],
+   "goal": "ยึดใจความเดียว แล้วใช้ประโยคถัดไปอธิบายกลไกและผลแทนการย้ำซ้ำ",
+   "extra": "Give another example that supports the same main idea.",
+   "answer": "A library can also lend calculators, so students don't have to buy one for a single course."
+  }
  ]
 }

@@ -317,5 +317,30 @@
    "hear": "I assumed the café was open. Did you check?",
    "coach": "ถ้าเราคิดว่าเป็นจริงไปก่อนทั้งที่ยังไม่ได้ตรวจ ใช้ assume ลองต่อท้ายด้วยคำถามเพื่อเช็กข้อมูล"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "Two views of the same photo",
+   "cast": [
+    {
+     "name": "Sam",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What do you notice about the man in this photo?",
+    "He's holding a suitcase and looking at his watch.",
+    "Why do you assume he's late?",
+    "I inferred that from his expression, but he might just be checking the time."
+   ],
+   "goal": "แยกสิ่งที่สังเกตเห็นออกจากข้อสรุปที่คาดเอาเอง",
+   "extra": "Tell me one thing you can see and one thing you can only guess.",
+   "answer": "I can see a wet umbrella. I can only guess that it's raining outside."
+  }
  ]
 }

@@ -308,5 +308,30 @@
    "a": 2,
    "why": "ทำเต็มชุดจับเวลา"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "An indirect reply",
+   "cast": [
+    {
+     "name": "Coach",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Can you cover the front desk at three?",
+    "That's when I'm supposed to meet the new chef.",
+    "So should I ask someone else?",
+    "Please do. I can take over after the meeting."
+   ],
+   "goal": "อย่าหยิบคำตอบเพราะมีคำซ้ำ ลองตีความคำตอบอ้อมจากภาระงานอีกอย่าง",
+   "extra": "Why couldn't your colleague give you a direct yes?",
+   "answer": "They already had a meeting with the chef at three."
+  }
  ]
 }

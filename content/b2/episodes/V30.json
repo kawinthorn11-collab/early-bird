@@ -308,5 +308,30 @@
    "why": "attribute to",
    "hear": "The decline was attributed to rising costs."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Three words in context",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What evidence supports a later opening time?",
+    "Very few students visited the library before eight last month.",
+    "What's the main limitation of that evidence?",
+    "It covers only one month. The implication for exam season is still unclear."
+   ],
+   "goal": "เชื่อม evidence, implication และ limitation เพื่อสรุปงานสำรวจหนึ่งชิ้น",
+   "extra": "Give me a reason to collect more evidence before changing the hours.",
+   "answer": "Exam season might bring more students to the library early in the morning."
+  }
  ]
 }

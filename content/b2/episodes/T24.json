@@ -312,5 +312,30 @@
    "a": 2,
    "why": "เก็บตัวเลขสำคัญตัวเดียว"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "The lunch rush",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Where should we look first on this chart?",
+    "Notice the tall bar in the middle. It represents orders between noon and one.",
+    "How does it compare with the hour before?",
+    "We took twice as many orders. That's when we need another server."
+   ],
+   "goal": "พาคนฟังอ่านกราฟด้วยคำบอกตำแหน่งและสรุปว่าตัวเลขเกี่ยวกับกะงานอย่างไร",
+   "extra": "Tell us what you would do if the peak moved to two in the afternoon.",
+   "answer": "I'd schedule an extra server for two and move our break to a quieter hour."
+  }
  ]
 }

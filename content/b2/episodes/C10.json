@@ -239,5 +239,30 @@
    "a": 2,
    "why": "excellent"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "Two ways to ask",
+   "cast": [
+    {
+     "name": "Jay",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "How would you ask me for a menu?",
+    "Hey, can you pass me a menu?",
+    "And if you were talking to a guest at the counter?",
+    "Excuse me, could I take your menu for a moment, please?"
+   ],
+   "goal": "ขอเมนูจากเพื่อน แล้วเปลี่ยนเป็นขอจากคนที่เพิ่งเจอให้สุภาพขึ้น",
+   "extra": "Ask a friend and then a manager for five minutes of their time.",
+   "answer": "Got five minutes? And for my manager, could I have five minutes of your time?"
+  }
  ]
 }

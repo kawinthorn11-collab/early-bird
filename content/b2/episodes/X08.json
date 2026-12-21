@@ -341,5 +341,30 @@
     "notice + email reply → ใครทำอะไร เมื่อไร"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "An email and a timetable",
+   "cast": [
+    {
+     "name": "Clerk",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What time does your email say the tour starts?",
+    "At ten. It also says to arrive fifteen minutes early.",
+    "The first bus gets there at nine forty. The next arrives at nine fifty.",
+    "I'll take the first one. I have to be there by nine forty-five."
+   ],
+   "goal": "ใช้เวลานัดจากอีเมลร่วมกับตารางรถเพื่อเลือกเที่ยวที่มาถึงทัน",
+   "extra": "Why would the second bus be too late?",
+   "answer": "It arrives at nine fifty, five minutes after I need to be there."
+  }
  ]
 }

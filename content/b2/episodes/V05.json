@@ -404,5 +404,30 @@
     "invaluable / priceless = มีค่ามาก · worthless = ไร้ค่า"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "A reusable cup",
+   "cast": [
+    {
+     "name": "Jay",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Is this cup meant for just one drink?",
+    "No, it's reusable. You can wash it and use it again.",
+    "So when would it become unusable?",
+    "If it cracked and started leaking, I couldn't use it anymore."
+   ],
+   "goal": "สร้างคำจาก use แล้วอธิบายส่วน re และ able ผ่านของใช้จริง",
+   "extra": "What does washable mean? Explain it in English.",
+   "answer": "It means you can wash it and use it again."
+  }
  ]
 }

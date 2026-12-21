@@ -322,5 +322,30 @@
    "a": 2,
    "why": "น่าเชื่อถือ"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "An alternative plan",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What is the main constraint on our delivery service?",
+    "We only have one van, which limits the area we can cover.",
+    "Is there a viable alternative to buying another one?",
+    "We could combine nearby orders and deliver them in a single trip."
+   ],
+   "goal": "ใช้ข้อจำกัดและทางเลือกที่ทำได้จริงในบทสนทนาก่อนตัดสินใจ",
+   "extra": "Suggest another practical way to deal with limited time.",
+   "answer": "We could set aside one hour to handle all nearby deliveries together."
+  }
  ]
 }

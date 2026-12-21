@@ -307,5 +307,30 @@
    "why": "บรรยายฉาก",
    "hear": "It was raining heavily, so we stayed inside."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "The broken plate",
+   "cast": [
+    {
+     "name": "Chef",
+     "v": "eric"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What happened to the plate?",
+    "I was clearing a table when it slipped.",
+    "Was anyone sitting there?",
+    "No. While I was sweeping up, Sam moved the chairs away."
+   ],
+   "goal": "เล่าว่ากำลังทำอะไรอยู่ตอนจานแตก แล้วบอกว่าเกิดอะไรตามมา",
+   "extra": "What were you doing when your last shift ended?",
+   "answer": "I was putting away the last tray when my shift ended."
+  }
  ]
 }

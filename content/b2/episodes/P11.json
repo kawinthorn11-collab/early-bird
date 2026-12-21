@@ -374,5 +374,30 @@
     "I've never really thought about that, but… · It depends, really."
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "Welcoming a group",
+   "cast": [
+    {
+     "name": "Host",
+     "v": "eric"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Where should the group wait while we set up?",
+    "When you come through the front door, turn left and wait by the fireplace.",
+    "And after everyone gets here?",
+    "Once the last guest arrives, I'll take you through to the dining room."
+   ],
+   "goal": "แบ่งคำต้อนรับเป็นช่วงความหมาย หยุดสั้น ๆ ก่อนบอกทาง",
+   "extra": "Welcome a group and give two directions with a short pause between them.",
+   "answer": "Welcome to the lodge. Go through those doors, then turn right at the stairs."
+  }
  ]
 }

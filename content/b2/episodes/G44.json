@@ -324,5 +324,30 @@
    "a": 2,
    "why": "ลำดับข้อมูลเก่า-ใหม่สำคัญไม่แพ้คำเชื่อม"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "A clearer paragraph",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "How does your paragraph start?",
+    "The town introduced a night bus last winter.",
+    "What could link that fact to your next point?",
+    "The new service gave shift workers a cheaper way to get home."
+   ],
+   "goal": "เริ่มประโยคใหม่จากข้อมูลที่เพิ่งเอ่ยถึงเพื่อพาคนฟังตามเหตุผลได้ทัน",
+   "extra": "Add a sentence that starts with the workers and gives us new information.",
+   "answer": "These workers can now stay until the end of their shifts."
+  }
  ]
 }

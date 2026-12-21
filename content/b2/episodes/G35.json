@@ -403,5 +403,30 @@
     "ตระกูลที่เจอบ่อยที่สุด = เป้าหมายของสัปดาห์หน้า"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "A late delivery",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "How long have you worked with this supplier?",
+    "I've worked with them since May.",
+    "Did you call the driver yesterday?",
+    "I did. He said the truck was stuck in traffic."
+   ],
+   "goal": "เลือกเวลาให้ตรงกับ since และ yesterday แล้วสังเกตว่า call ไม่ต้องมี to ก่อนชื่อคน",
+   "extra": "Tell me which month you joined and how long you've been here.",
+   "answer": "I joined the team in May. I've been here for three months."
+  }
  ]
 }

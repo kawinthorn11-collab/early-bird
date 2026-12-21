@@ -434,5 +434,30 @@
     "argue that · claim to + V · suggest that / + V-ing · peak at · level off at · fluctuate between (W18)"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "An unexpected delay",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What's causing the delay at the entrance?",
+    "The new ticket scanner is delaying every group.",
+    "Can we take action before the next bus arrives?",
+    "Yes. Let's open a second line and check the tickets by hand."
+   ],
+   "goal": "สลับ delay ที่เป็นนามกับกริยา แล้วใช้ take action เสนอวิธีแก้",
+   "extra": "Describe a delay you experienced and the action you took.",
+   "answer": "Our food delivery was late, so I called the driver for an update."
+  }
  ]
 }

@@ -334,5 +334,30 @@
    "why": "revive = ฟื้นฟู",
    "hear": "Communities are trying to revive their local language."
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "The festival story",
+   "cast": [
+    {
+     "name": "Jake",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Did you see the coverage of the festival?",
+    "Yes, but almost every interview was with a visitor.",
+    "Whose voices were missing?",
+    "The local artists deserved more representation. They organized the entire event."
+   ],
+   "goal": "อธิบายว่าใครได้รับพื้นที่ในข่าวและใครถูกมองข้ามโดยใช้ coverage และ representation",
+   "extra": "Who would you interview to give the story a different perspective?",
+   "answer": "I'd ask a local artist what it took to put the festival together."
+  }
  ]
 }

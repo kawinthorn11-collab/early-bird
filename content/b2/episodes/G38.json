@@ -353,5 +353,30 @@
     "impact of X on Y"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "A quieter campus",
+   "cast": [
+    {
+     "name": "Lecturer",
+     "v": "george"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What did the university do about traffic noise?",
+    "It reduced the speed limit near the library.",
+    "How might that appear in a formal report?",
+    "The university's reduction of the speed limit led to a fall in noise levels."
+   ],
+   "goal": "เปลี่ยนการตัดสินใจและผลที่ตามมาเป็นคำนามให้กระชับ โดยคงคนตัดสินใจไว้",
+   "extra": "Turn this idea into a noun phrase. The university expanded its library.",
+   "answer": "The expansion of the university library."
+  }
  ]
 }

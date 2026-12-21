@@ -365,5 +365,30 @@
     "each / every + เอกพจน์ · neither … nor"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "A difficult distinction",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Are we liable for shipping costs under the new agreement?",
+    "Only for deliveries within the city. Local orders are eligible for free shipping.",
+    "And if the address is outside the city limits?",
+    "Then the customer is responsible for arranging transport."
+   ],
+   "goal": "ฟังคำที่ใช้กับสัญญาและความรับผิดชอบ แล้วเลือกบุพบทให้เข้ากับความหมาย",
+   "extra": "Explain who is responsible for an order going to another town.",
+   "answer": "The customer is responsible for arranging transport outside the city."
+  }
  ]
 }

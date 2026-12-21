@@ -357,5 +357,30 @@
     "BrE: that he should + V1"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "A proposed rule",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What change would you recommend for closing time?",
+    "I recommend that each shift leader check the back door.",
+    "Should we keep a record as well?",
+    "Yes. It's essential that the checklist be signed before anyone leaves."
+   ],
+   "goal": "ฝึกกริยารูปเดิมหลัง recommend และ essential เมื่อตั้งกฎในที่ประชุม",
+   "extra": "What would you suggest that a new member of staff do on day one?",
+   "answer": "I suggest that every new employee meet the shift leader."
+  }
  ]
 }

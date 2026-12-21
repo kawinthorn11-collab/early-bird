@@ -357,5 +357,30 @@
     "Some argue / Critics claim = ไม่ใช่ผู้เขียน"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "A doubtful review",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "The reviewer calls the results promising but preliminary. Is she convinced?",
+    "She sees potential, but she isn't ready to draw a firm conclusion.",
+    "Which word tells you that?",
+    "Preliminary. It suggests that the evidence is still at an early stage."
+   ],
+   "goal": "ใช้คำบอกท่าทีเพื่อแยกความสงสัยของผู้เขียนออกจากคำปฏิเสธชัดเจน",
+   "extra": "Would it be accurate to say she rejected the work completely?",
+   "answer": "No. She thinks the work has potential but wants stronger evidence."
+  }
  ]
 }

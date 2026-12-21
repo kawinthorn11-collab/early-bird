@@ -341,5 +341,30 @@
     "คำกลับความหมาย: few · little · hardly · fail to · far from · rather than · not un-"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Finding the main verb",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Listen to this sentence. The project that the researchers started last year has ended.",
+    "I hear a clause about when the work began.",
+    "What is the main statement once you set that clause aside?",
+    "The project has ended. The other words identify which project."
+   ],
+   "goal": "ตัดส่วนขยายออกชั่วคราวเพื่อหาประธานกับกริยาหลักของประโยคยาว",
+   "extra": "What information would you lose if you removed the middle clause?",
+   "answer": "We'd lose the information that the researchers started the project last year."
+  }
  ]
 }

@@ -268,5 +268,30 @@
    "a": 2,
    "why": "ทั้งสองเกณฑ์"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "After closing",
+   "cast": [
+    {
+     "name": "Manager",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Who cleaned the tables last night?",
+    "I cleaned all the tables and washed every cup.",
+    "Did you check the doors, too?",
+    "Yes, I locked both doors and counted the keys."
+   ],
+   "goal": "พูดตามคำกริยาอดีตและคำนามพหูพจน์โดยฟังเสียงท้ายให้ครบ",
+   "extra": "Tell me three things you finished yesterday.",
+   "answer": "I washed the dishes, called a friend and packed my bag."
+  }
  ]
 }

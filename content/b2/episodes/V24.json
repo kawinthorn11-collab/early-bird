@@ -307,5 +307,30 @@
    "a": 2,
    "why": "lift … out of poverty"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "Where the beans come from",
+   "cast": [
+    {
+     "name": "Guest",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Are these coffee beans grown nearby?",
+    "No. They're imported, but a local company roasts them.",
+    "So who else is involved in the supply chain?",
+    "Growers, exporters and shipping companies all play a part before the beans reach us."
+   ],
+   "goal": "อธิบายห่วงโซ่อุปทานจากผู้ปลูกถึงผู้ซื้อด้วยคำง่าย ๆ",
+   "extra": "Describe a product you use that crosses a border.",
+   "answer": "My coffee is grown abroad, shipped here and roasted in town."
+  }
  ]
 }

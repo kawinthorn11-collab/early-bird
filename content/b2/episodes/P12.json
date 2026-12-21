@@ -395,5 +395,30 @@
     "เขียนคำที่ผู้พูดตั้งใจ ไม่ใช่เสียงที่ได้ยิน"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "travel",
+   "head": "The last train",
+   "cast": [
+    {
+     "name": "Jake",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Did you catch the last train last night?",
+    "No, I just missed it. I took the night bus instead.",
+    "When does the next train leave today?",
+    "In ten minutes. We'd better get going."
+   ],
+   "goal": "ฟังกลุ่มเสียง next train และ last night ตอนคำติดกัน แล้วลองพูดช้าก่อน",
+   "extra": "Tell me what you did last night and what you'll do next week.",
+   "answer": "I watched a film last night, and next week I'm going to see a play."
+  }
  ]
 }

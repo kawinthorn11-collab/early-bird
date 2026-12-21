@@ -330,5 +330,30 @@
    "a": 2,
    "why": "gotta = (have) got to"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "A quick weekend plan",
+   "cast": [
+    {
+     "name": "Jake",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "What are you going to do this weekend?",
+    "I'm going to help a friend move. Do you want to come along?",
+    "I'd love to. What time do we have to be there?",
+    "Around ten. I'll pick you up on the way."
+   ],
+   "goal": "ฟังรูปเต็มบนหน้าจอเทียบกับเสียงคำที่พูดติดกันในประโยคชวนเพื่อน",
+   "extra": "Ask a friend what they're going to do after class.",
+   "answer": "What are you going to do after class?"
+  }
  ]
 }

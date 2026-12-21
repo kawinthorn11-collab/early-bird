@@ -280,5 +280,30 @@
    "hear": "This is for you.",
    "coach": "เวลาเน้นคนรับคือ you คำว่า for มักลดเป็นเสียงสั้น ๆ ลองปล่อยให้สองคำนี้เชื่อมถึงกัน"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "life",
+   "head": "An easy favor",
+   "cast": [
+    {
+     "name": "Jay",
+     "v": "will"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Can you take a look at my bike?",
+    "I can't right now, but I'll have a look after work.",
+    "Will you need any tools?",
+    "I've got a few in my bag. They should be enough."
+   ],
+   "goal": "ลองพูดรูปย่อ I'll, can't และ I've สลับกับคำสั้นที่ไม่ลงน้ำหนัก",
+   "extra": "Tell me one thing you can't do now but you'll do later.",
+   "answer": "I can't fix the bike right now, but I'll check it this evening."
+  }
  ]
 }

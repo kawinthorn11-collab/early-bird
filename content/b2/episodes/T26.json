@@ -304,5 +304,30 @@
    "a": 2,
    "why": "ความอยากรู้"
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "work",
+   "head": "Checking an assumption",
+   "cast": [
+    {
+     "name": "Host",
+     "v": "eric"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "The guests said they'd think about it. Should I book the table?",
+    "I'd check first. They may still be deciding.",
+    "How could I ask without putting pressure on them?",
+    "You could say, would you like me to hold the table while you decide?"
+   ],
+   "goal": "ถามยืนยันอย่างเปิดกว้างเมื่อตีความคำตอบไม่ตรงกัน ไม่เดาเจตนาจากภูมิหลัง",
+   "extra": "A guest seems unsure about the menu. How could you offer help?",
+   "answer": "Would you like me to explain any of the dishes, or would you prefer a little more time?"
+  }
  ]
 }

@@ -378,5 +378,30 @@
     "a rise **of** 10% / a rise **in** sales"
    ]
   }
+ ],
+ "rehearsals": [
+  {
+   "topic": "study",
+   "head": "Three months of sales",
+   "cast": [
+    {
+     "name": "Tutor",
+     "v": "brian"
+    },
+    {
+     "name": "Pete",
+     "v": "liam"
+    }
+   ],
+   "lines": [
+    "Could you tell us what your chart shows?",
+    "It shows how lunch sales changed over three months.",
+    "What's the main trend?",
+    "Sales rose steadily from fifty meals a day in May to eighty in July."
+   ],
+   "goal": "อธิบายกราฟจากภาพรวมก่อน แล้วค่อยยกตัวเลขต้นทางกับปลายทาง",
+   "extra": "Describe the trend if sales fall back to sixty in August.",
+   "answer": "The figure drops from eighty meals a day in July to sixty in August."
+  }
  ]
 }
