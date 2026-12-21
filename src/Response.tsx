@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { HAS_SERVER, playBlob, speak, stopAll, TUTOR_API } from './audio';
 import { type ChatLine, coachContext, getMemory, useCoachId } from './coachMemory';
 import { idToken } from './membership';
@@ -114,6 +114,48 @@ type Exercise = {
   minimumWords?: number; reviewId?: string; onRetry?: () => void; onDone?: (again:boolean) => void; onRecording?: (active: boolean) => void;
 };
 
+// The on-screen keyboard can shrink the visual viewport without resizing the page.
+// Keep the answer and its controls together above either the keyboard or the dock.
+function useReplyViewport(finished:boolean) {
+  const ref=useRef<HTMLElement>(null);
+  useLayoutEffect(()=>{
+    const section=ref.current;
+    const scroller=section?.closest<HTMLElement>('.docked .study-viewport');
+    if (!section || !scroller) return;
+    if (finished) {
+      section.querySelector('.eb-compare')?.scrollIntoView({block:'nearest'});
+      return;
+    }
+    const input=section.querySelector('textarea');
+    const actions=section.querySelector(':scope > .eb-actions');
+    if (!input || !actions) return;
+    const vv=window.visualViewport;
+    let frame=0;
+    const adjust=()=>{
+      cancelAnimationFrame(frame);
+      frame=requestAnimationFrame(()=>{
+        if (document.activeElement!==input || !scroller.isConnected) return;
+        const view=scroller.getBoundingClientRect();
+        const top=Math.max(view.top,vv?.offsetTop ?? 0)+12;
+        const bottom=Math.min(view.bottom,vv?vv.offsetTop+vv.height:innerHeight)-14;
+        const room=input.getBoundingClientRect().top-top;
+        const hidden=actions.getBoundingClientRect().bottom-bottom;
+        if (room<0 || hidden>0) scroller.scrollTop+=Math.min(room,Math.max(0,hidden));
+      });
+    };
+    input.addEventListener('focus',adjust);
+    vv?.addEventListener('resize',adjust);
+    window.addEventListener('resize',adjust);
+    return ()=>{
+      cancelAnimationFrame(frame);
+      input.removeEventListener('focus',adjust);
+      vv?.removeEventListener('resize',adjust);
+      window.removeEventListener('resize',adjust);
+    };
+  },[finished]);
+  return ref;
+}
+
 export function ResponseBox({ id, label, task, example, sound, hint, partner, minimumWords = 1, reviewId, onRetry, onDone, onRecording }: Exercise) {
   const { p, update } = useStore();
   const rec = useRecorder(false);
@@ -122,6 +164,7 @@ export function ResponseBox({ id, label, task, example, sound, hint, partner, mi
   const [clip, setClip] = useState<{ blob: Blob; seconds: number }>();
   const [note, setNote] = useState('');
   const [finished, setFinished] = useState(false);
+  const section=useReplyViewport(finished);
   const [help, setHelp] = useState(false);
   const [again, setAgain] = useState(false);
   const today = todayISO();
@@ -159,7 +202,7 @@ export function ResponseBox({ id, label, task, example, sound, hint, partner, mi
     update(pp => recordPractice(pp, id, label, text, !!clip));
     setFinished(true); onDone?.(again);
   };
-  return <section className="eb-response">
+  return <section ref={section} className="eb-response">
     {!finished && <>
       <label className="eb-say">ตอบเป็นภาษาอังกฤษสั้น ๆ ก็ได้
         <textarea lang="en" placeholder="Type a reply or record your voice…" rows={2} disabled={rec.rec} value={writing} maxLength={400}

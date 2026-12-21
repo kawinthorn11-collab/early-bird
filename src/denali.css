@@ -79,13 +79,8 @@
 .shift-clock b { font:600 23px/1.4 var(--font-head); font-variant-numeric: tabular-nums; }
 .shift-turn { padding: clamp(17px, 2.4vw, 32px); }
 .shift-turn > .eb-between { min-height: 39px; }
-:root .shift-turn .shift-select { margin: 8px 0 18px; font-family: var(--font-head); font-size: 16px; }
-.shift-input { background: var(--sage); color: var(--sage-ink); padding: 12px 20px 20px; border-radius: var(--r-lg) var(--r-lg) var(--r-lg) 4px; }
-.shift-input .eb-between { font: 600 14px/1.4 var(--font-head); }
-:root .shift-input .eb-link, :root .shift-input small { color: var(--sage-ink); }
-.shift-input blockquote { margin: 4px 0 18px; font:600 clamp(24px, 2.7vw, 34px)/1.33 var(--font-body); text-wrap:balance; }
-.shift-input .eb-tool { font-size:14px; }
-.shift-321 { margin: 12px 0 -12px; }
+:root .shift-turn .shift-select { margin: 0 0 15px; font-family: var(--font-head); font-size: 16px; }
+.shift-321 { margin: 5px 0 -10px; }
 .shift-321 strong { font: 700 24px/1 var(--font-head); color: var(--accent); }
 .shift-next { padding-top:16px; border-top: 1px solid var(--line); margin-top:12px; }
 .shift-plan, .eb-routine, .eb-methods { padding: 20px; min-width: 0; }
@@ -128,21 +123,18 @@
   .den-today { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .den-steps > div:last-child button { flex-direction: row; font-size: 13px; gap: 4px; padding-inline: 2px; }
   .den-steps button > span:first-child { width: 17px; height: 17px; }
-  .shift-layout { display: flex; flex-direction: column; gap: 14px; }
+  .shift-layout { display: flex; flex-direction: column; gap: 12px; }
   .shift-side, .shift-main { width: 100%; }
   .shift-side .den-photo { display:none; }
-  .shift-plan { display:flex; align-items: center; gap: 8px; flex-wrap: wrap; padding:12px 15px; }
+  .shift-plan { display:flex; align-items: center; gap: 8px; flex-wrap: wrap; padding:5px; }
   .shift-plan h2, .shift-plan p, .shift-plan small { display:none; }
-  .shift-plan .lib-rail { margin: 0; }
+  .shift-plan .lib-rail { display:flex; flex:1 0 164px; margin:0; gap:3px; }
   :root .shift-plan select { flex: 1; width: auto; min-width: 86px; margin: 0; }
-  .shift-input { padding: 8px 14px 16px; }
-  .shift-input blockquote { font-size: 23px; }
   .shift-reward { padding: 14px; }
-  .shift-bar, .ink-bar { margin: 0 -4px; }
+  .ink-bar { margin: 0 -4px; }
 }
 @media (max-width: 375px) {
   .den-steps > div:last-child button { flex-direction: column; }
   .den-copy .eb-actions { gap: 10px; }
   :root .den-continue { padding: 12px; gap: 9px; }
-  .shift-input .eb-actions .eb-tool { font-size: 13px; }
 }

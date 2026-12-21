@@ -9,7 +9,7 @@ import { useStore } from './store';
 import { stageNumber, weekRoute, LESSON_STOPS } from './path';
 import { COURSE_STEPS, courseDraft, freshRun, saveRun, stepTo, type CourseStep } from './courseProgress';
 import { clipTime, courseVoice, fieldNotes, meaningVoice, type FieldNote } from './lessonMedia';
-import { listenThreeTimes, type ListeningRound } from './listeningRounds';
+import { ListenFirst } from './ListenFirst';
 import { listenAgain } from './lessonExamples';
 import { CoursePractice } from './CoursePractice';
 import { StudyFocus } from './StudyFocus';
@@ -26,74 +26,6 @@ function Replay({ep,note}:{ep:Episode;note:FieldNote}) {
     <Listen line={note.line} src={file} title="ฟังอีกครั้ง"/>
     <Listen line={note.line} src={file} slow title="ฟังช้า 0.76×"/>
   </div></div>;
-}
-
-function ListenFirst({ep,note}:{ep:Episode;note:FieldNote}) {
-  const file=courseVoice(ep.id);
-  const [hidden,hide]=useState(true);
-  const [round,show]=useState<ListeningRound|'done'|'error'>();
-  const session=useRef<AbortController>();
-  const running=typeof round==='object';
-  useLayoutEffect(()=>{
-    const reset=()=>{
-      session.current?.abort();
-      session.current=undefined;
-      show(undefined);
-    };
-    const visibility=()=>{
-      if (document.hidden && session.current) { reset(); stopAll(); }
-    };
-    addEventListener('eb-listen',reset);
-    document.addEventListener('visibilitychange',visibility);
-    return ()=>{
-      session.current?.abort();
-      removeEventListener('eb-listen',reset);
-      document.removeEventListener('visibilitychange',visibility);
-    };
-  },[]);
-  const toggle=async()=>{
-    dispatchEvent(new Event('eb-listen'));
-    stopAll();
-    if (running) return;
-    const controller=session.current=new AbortController();
-    const {signal}=controller;
-    try {
-      await listenThreeTimes(signal,async cue=>{
-        show(cue);
-        hide(cue.hidden);
-        let started=false;
-        await speak(note.line,'will',{src:file,slow:cue.slow,onStart:()=>{started=true;}});
-        if (!signal.aborted && !started) throw new Error('No audio');
-      });
-      if (!signal.aborted) show('done');
-    } catch {
-      if (!signal.aborted) { hide(false); show('error'); }
-    } finally {
-      if (controller===session.current) session.current=undefined;
-    }
-  };
-  return <div className="cw-replay cw-scene">
-    <div className="cw-scene-top">
-      <strong role="status">{running?round.text:round==='done'?'ครบ 3 รอบ · ลองพูดเอง':hidden?'ฟังหาคำตอบ':'ฟังพร้อมอ่าน'}</strong>
-      <button className="eb-link" aria-pressed={hidden} onClick={()=>hide(!hidden)}>{hidden?'เปิดข้อความ':'ซ่อนข้อความ'}</button>
-    </div>
-    <div className="cw-line">
-      <span lang="en" style={{visibility:hidden?'hidden':'visible'}}><Emphasis note={note}/></span>
-      {hidden && <div className="cw-task">
-        <span lang="en">{note.question}</span>
-        <div className="cw-wave" role="img" aria-label="ซ่อนข้อความอยู่">{Array.from({length:29},(_,i)=><i key={i} style={{height:8+Math.abs(Math.sin(i*.73))*32}}/>)}</div>
-      </div>}
-    </div>
-    <div className="cw-actions">
-      <button type="button" className="eb-tool eb-play cw-three" aria-pressed={running} onClick={toggle}>
-        {running?<span aria-hidden="true">■</span>:<Icon name="headset" size={17}/>}{running?'หยุด':'ฟัง 3 รอบ'}
-      </button>
-      <Listen line={note.line} src={file} title="1 รอบ"/>
-      <Listen line={note.line} src={file} slow title="ช้า 0.76×"/>
-    </div>
-    <p className="cw-sequence">ฟังเอาเรื่อง <Icon name="next" size={13}/> ฟังช้า ๆ ดูคำ <Icon name="next" size={13}/> พูดตาม</p>
-    {round==='error' && <p className="cw-warning" role="alert">ยังเล่นเสียงไม่ได้ ลองเปิดเสียงอีกครั้งหรืออ่านข้อความก่อนได้เลย</p>}
-  </div>;
 }
 
 function ReplayExample({row, number}:{row:Step; number:number}) {
@@ -216,7 +148,9 @@ export function CourseStage({ep, items, openClass, sheet, finish}:Props) {
             {prev && <small>เคยผ่านแล้ว · คะแนนสูงสุด {prev.best}%</small>}
           </div>
           <img className="cw-scene-art" src={asset('denali/listen-pals.webp')} alt=""/>
-          <ListenFirst key={id} note={note} ep={ep}/>
+          <ListenFirst key={id} file={courseVoice(id)} line={note.line} question={note.question}>
+            <Emphasis note={note}/>
+          </ListenFirst>
           {longGoal
             ? <details className="cw-goal-more"><summary><Icon name="target" size={18}/> เป้าหมายของด่านนี้ <Icon name="down" size={15}/></summary><p>{ep.goal_th}</p></details>
             : <p className="cw-goal"><Icon name="target" size={19}/>{ep.goal_th}</p>}

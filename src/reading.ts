@@ -64,20 +64,22 @@ export function savedWords(p: Progress) {
 export const wordKey = (word: string) => word.toLowerCase().replaceAll('’', "'");
 // A prefix also distinguishes vocabulary such as "constructor" from Object properties.
 // The same word can have a different meaning in a story and in a lesson.
-export const cardKey = (word: string, lesson?: string) => lesson ? 'en-stage-' + lesson : 'en-' + wordKey(word);
+export const cardKey = (word: string, lesson?: string, scene?: string) =>
+  scene ? 'en-shift-' + scene : lesson ? 'en-stage-' + lesson : 'en-' + wordKey(word);
+export const exampleKey = (card:WordExample) => cardKey(card.word,card.lesson,card.scene);
 
 export function saveWord(p: Progress, entry: WordExample) {
   const cards = p.bookWords ??= {};
-  const key = cardKey(entry.word, entry.lesson);
+  const key = exampleKey(entry);
   const prior = cards[key];
   if (prior && 'word' in prior) return;
   const at = Date.now();
-  cards[key] = { ...entry, word: entry.lesson ? entry.word : wordKey(entry.word), at, saved: at, stage: 0, due: todayISO() };
+  cards[key] = { ...entry, word: entry.lesson || entry.scene ? entry.word : wordKey(entry.word), at, saved: at, stage: 0, due: todayISO() };
   markDone(p, 'book-word');
 }
 
-export function reviewWord(p: Progress, word: string, remembered: boolean, lesson?: string) {
-  const card = p.bookWords?.[cardKey(word, lesson)];
+export function reviewWord(p: Progress, word: string, remembered: boolean, lesson?: string, scene?: string) {
+  const card = p.bookWords?.[cardKey(word, lesson, scene)];
   const today = todayISO();
   if (!card || !('word' in card) || card.due > today) return;
   card.at = Date.now();
@@ -85,7 +87,7 @@ export function reviewWord(p: Progress, word: string, remembered: boolean, lesso
   card.difficult = !remembered;
   card.due = addDays(today, card.stage ? SRS_DAYS[card.stage - 1] ?? 30 : 1);
   markDone(p, 'word-review');
-  markDone(p, 'rated:' + cardKey(card.word, card.lesson) + ':' + card.due);
+  markDone(p, 'rated:' + exampleKey(card) + ':' + card.due);
   addXp(p, remembered ? 5 : 1);
 }
 

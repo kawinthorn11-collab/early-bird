@@ -250,3 +250,76 @@
   :root .alpine .station-name small {font-size:11px;}
   :root[data-route=home] .trail-copy .trail-meter>div { display:none; }
 }
+
+/* Listen, notice a phrase, then speak. Leave room for the reply on a phone. */
+:root[data-look] .shift-bar h1 { font:600 clamp(25px,3vw,38px)/1.32 var(--font-head); letter-spacing:-.025em; margin:0; text-align:left; color:var(--l-ink); }
+:root[data-look] .shift-bar { margin:0 0 16px; }
+:root[data-look] .shift-bar .eb-kicker { font:500 15px/1.4 var(--font-body); color:var(--l-muted); }
+:root[data-look] .eb-shift .eb-paper { border-radius:21px; box-shadow:var(--l-shadow); border-color:var(--l-line); background:var(--l-card); }
+:root[data-look] .eb-shift .eb-tool { border-radius:12px; box-shadow:none; }
+:root[data-look] .shift-plan .lib-rail button { border-radius:13px; }
+:root[data-look] .shift-plan .lib-rail [aria-pressed=true] { color:var(--l-card); background:var(--l-green); border-color:var(--l-green); }
+:root[data-look] .shift-turn .shift-select { min-height:45px; padding:9px 11px; font:500 16px/1.45 var(--font-head); color:var(--l-ink); border:1px solid var(--l-line); border-radius:12px; background-color:var(--l-paper); }
+:root[data-look] .shift-turn .cw-actions button { min-height:44px; line-height:1.35; }
+.shift-info { margin-bottom:10px; }
+.shift-phrase { margin-top:14px; border-top:1px solid var(--l-line); }
+:root[data-look] .eb-shift .shift-phrase summary { font:500 15px/1.6 var(--font-head); color:var(--l-green); padding:12px 0 0; overflow-wrap:anywhere; }
+.shift-phrase summary b { font:700 17px/1.3 var(--font-body); }
+.shift-phrase p { margin:9px 0; color:var(--l-ink); font:500 18px/1.5 var(--font-body); }
+:root[data-look] .eb-shift .shift-phrase .eb-actions button { padding-inline:9px; font-size:14px; }
+.shift-phrase .eb-actions { gap:5px; }
+:root[data-look] .shift-321 button { font-size:14px; }
+:root[data-look] .shift-main .eb-say textarea { background:var(--l-card); border:1px solid var(--l-line); color:var(--l-ink); }
+:root[data-look] .shift-main .eb-say textarea::placeholder { color:var(--l-muted); opacity:1; }
+:root[data-look].ink-quiet .shift-bar .eb-kicker { display:none; }
+
+@media(max-width:760px) {
+  :root[data-look][data-route=shift] main.wrap { padding-top:12px; }
+  :root[data-look] .shift-bar { margin:0 0 12px; gap:5px; }
+  :root[data-look] .shift-bar .eb-actions { gap:4px; }
+  :root[data-look] .shift-bar .eb-tool { min-height:41px; font-size:13px; padding-inline:9px; gap:5px; }
+  :root[data-look] .shift-bar h1 { font-size:clamp(20px,5.8vw,26px); }
+  :root[data-look] .shift-bar .eb-kicker { font-size:13px; }
+  :root[data-look] .eb-shift .eb-paper { border-radius:17px; }
+  :root[data-look] .shift-plan .lib-rail button { flex:1; min-height:39px; margin:0; padding:6px 3px; white-space:nowrap; border:0; box-shadow:none; font:500 14px/1.3 var(--font-head); }
+  :root[data-look] .shift-plan select { font-size:16px; min-height:39px; padding:4px; }
+  :root[data-look] .shift-turn { padding:13px; }
+  :root[data-look] .shift-turn .shift-select { margin-bottom:10px; }
+  :root[data-look] .shift-turn .cw-actions button { font-size:14px; margin:0; gap:4px; }
+  :root[data-look] .shift-turn .cw-scene { padding:6px 11px 12px; }
+  :root[data-look] .shift-turn .cw-line { font-size:21px; margin:3px 0 11px; }
+  :root[data-look] .shift-turn .cw-task>span { font-size:19px; }
+  .shift-phrase { margin-top:8px; }
+  .shift-321 { margin:2px 0 -4px; }
+  :root[data-look] .shift-321 button { min-height:40px; padding:4px 0; }
+  .shift-turn .eb-response,.shift-turn .eb-say { margin:8px 0; }
+  :root[data-look] .shift-main .eb-say textarea { min-height:68px; font-size:17px; padding:8px 10px; line-height:1.45; margin-top:5px; }
+  .shift-turn .eb-response>.eb-actions { margin:9px 0; gap:6px; }
+  :root[data-look] .shift-turn .eb-response>.eb-actions button { font-size:14px; min-height:44px; padding-inline:10px; }
+}
+@media(max-width:370px) {
+  :root[data-look] .eb-shift .shift-bar .eb-tool { font-size:12px; padding-inline:6px; }
+  :root[data-look] .shift-turn { padding:10px; }
+  :root[data-look] .shift-turn .cw-actions button { font-size:13px; }
+  :root[data-look] .shift-turn .eb-response>.eb-actions button { padding-inline:7px; font-size:13px; }
+  :root[data-look] .eb-shift .shift-phrase .eb-actions button { padding-inline:5px; font-size:13px; }
+}
+
+.shift-title { display:flex; gap:10px; align-items:center; }
+.shift-title img { display:none; object-fit:contain; height:auto; }
+.map-picker { display:none; }
+@media(min-width:380px) and (max-width:760px) {
+  :root:not(.ink-quiet) .shift-title img { display:block; width:clamp(52px,14vw,78px); }
+  .shift-title { gap:6px; }
+}
+@media(max-width:760px) {
+  .map-picker { display:grid; margin-top:15px; grid-template-columns:repeat(4,minmax(0,1fr)); border:1px solid var(--l-line); background:var(--l-card); border-radius:18px; padding:4px; gap:3px; }
+  :root[data-look] .map-picker button {
+    display:flex; flex-direction:column; align-items:center; gap:5px; min-height:63px; padding:7px 1px; border:0; margin:0;
+    font:500 13px/1.3 var(--font-head); border-radius:14px; box-shadow:none; background:none; color:var(--l-muted);
+  }
+  :root[data-look] .map-picker [aria-pressed=true] { color:var(--l-card); background:var(--l-green); }
+  .map-group[data-selected=false], .map-looks[data-selected=false] { display:none; }
+  .map-groups { margin-block:18px; }
+  :root[data-look] .map-group .map-action { min-height:69px; }
+}

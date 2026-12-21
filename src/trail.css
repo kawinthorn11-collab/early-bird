@@ -296,15 +296,9 @@
 
 /* Leave room for on-screen keyboards and low landscape viewports. */
 :root[data-look]:is([data-route=mini],[data-route=guide],[data-route=check]) body main.wrap { padding-bottom:22px; }
-:root[data-look]:has(.eb-response textarea:focus) .study-dock { display:none; }
 @media(max-height:540px) {
  :root[data-look] .top { position:relative; top:auto; }
- :root[data-look]:is([data-route=mini],[data-route=guide],[data-route=check],[data-route=read],[data-route=shift]) .study-dock { display:none; }
- :root[data-look]:is([data-route=mini],[data-route=guide],[data-route=check],[data-route=read],[data-route=shift]) { --dock-height:0px; }
  :root[data-look] .eb-reader:has(.pdf-spread) .ink-nav { position:static; }
-}
-@media(max-height:360px) {
- :root[data-look]:is([data-route=mini],[data-route=guide],[data-route=check]) .top {display:none;}
 }
 
 
@@ -321,8 +315,12 @@
  :root[data-look]:not(.ink-quiet) .docked .eb-reader:has(.pdf-spread) .ink-nav { bottom:8px; }
  :root:has(.unit-index[open]) .docked .study-viewport { overflow-y:hidden; }
 }
-@media(max-height:390px) {
- :root[data-look] .docked:has(:is(textarea,input):focus) :is(.study-dock,.top) { display:none; }
+/* Focus must not move a button between pointerdown and click. */
+@media(max-height:440px) {
+ :root[data-look] .docked .top { display:none; }
+ :root[data-look] .app-shell.docked .study-dock { padding-block:3px calc(3px + env(safe-area-inset-bottom)); min-height:0; }
+ :root[data-look] .app-shell.docked .study-dock button { min-height:42px; padding-block:4px; }
+ :root[data-look] .app-shell.docked .study-dock button.on:after { top:-4px; }
 }
 
 .trail-learn { display:flex; gap:9px; align-items:center; flex-wrap:wrap; }
@@ -388,8 +386,7 @@
   .docked .tutor-thread { padding-top:14px; gap:10px; }
 }
 @media(max-height:520px) {
-  :root[data-route=tutor] .docked .top,
-  :root[data-route=tutor] .docked:has(textarea:focus) .study-dock {display:none;}
+  :root[data-route=tutor] .docked .top {display:none;}
   .docked .tutor .tutor-terms {display:none;}
   .docked .tutor-box textarea { height:43px; }
 }

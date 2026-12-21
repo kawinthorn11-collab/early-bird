@@ -1,0 +1,302 @@
+{
+  "welcome": {
+    "question": "How many seats do they need?",
+    "focus": "for two",
+    "meaning": "For two people."
+  },
+  "menus": {
+    "question": "What does the guest need one more of?",
+    "focus": "another",
+    "meaning": "One more of the same thing."
+  },
+  "name": {
+    "question": "What time did they book a table for?",
+    "focus": "reservation",
+    "meaning": "A table or a place you ask someone to keep for you in advance."
+  },
+  "wait": {
+    "question": "Do they want a time or a price?",
+    "focus": "the wait",
+    "meaning": "The time before something is ready for you."
+  },
+  "view": {
+    "question": "Where would they like to sit?",
+    "focus": "by the window",
+    "meaning": "Next to the window."
+  },
+  "water": {
+    "question": "How many glasses do they want?",
+    "focus": "glasses of water",
+    "meaning": "Drinking glasses filled with water."
+  },
+  "ice": {
+    "question": "Which two drinks do they want?",
+    "focus": "iced tea",
+    "meaning": "Tea served cold, usually with ice."
+  },
+  "onions": {
+    "question": "What should you leave out?",
+    "focus": "without",
+    "meaning": "Not including something."
+  },
+  "recommend": {
+    "question": "Do they want a suggestion or a bill?",
+    "focus": "recommend",
+    "meaning": "To tell someone what you think is a good choice."
+  },
+  "together": {
+    "question": "Are they ready to order yet?",
+    "focus": "another minute",
+    "meaning": "A little more time."
+  },
+  "check": {
+    "question": "Are they ordering or getting ready to pay?",
+    "focus": "the check",
+    "meaning": "The list that shows how much you need to pay for your meal."
+  },
+  "napkins": {
+    "question": "What should you bring to the table?",
+    "focus": "some more",
+    "meaning": "An extra amount of something."
+  },
+  "refill": {
+    "question": "Is the glass full or almost empty?",
+    "focus": "almost out of",
+    "meaning": "Having very little left."
+  },
+  "clear": {
+    "question": "Has everyone finished eating?",
+    "focus": "still eating",
+    "meaning": "Continuing to eat. The person has not finished yet."
+  },
+  "box": {
+    "question": "What do they want to take home?",
+    "focus": "the rest of this",
+    "meaning": "The part that is left."
+  },
+  "split": {
+    "question": "How many parts should the bill have?",
+    "focus": "split the check",
+    "meaning": "To divide the cost of a meal so people can pay separately."
+  },
+  "repeat": {
+    "question": "Which items do you need to check?",
+    "focus": "the usual",
+    "meaning": "The food or drink a person normally orders."
+  },
+  "sold": {
+    "question": "What would the guest like to order?",
+    "focus": "soup of the day",
+    "meaning": "The special soup a restaurant is serving today."
+  },
+  "late": {
+    "question": "Have they been waiting long?",
+    "focus": "quite a while",
+    "meaning": "A fairly long time."
+  },
+  "allergy": {
+    "question": "Which food is the guest concerned about?",
+    "focus": "a nut allergy",
+    "meaning": "A condition that can make a person ill if they eat nuts."
+  },
+  "wrong": {
+    "question": "Who might this meal belong to?",
+    "focus": "someone else’s",
+    "meaning": "Belonging to a different person."
+  },
+  "bill": {
+    "question": "How many times did the drink appear on the bill?",
+    "focus": "charged twice",
+    "meaning": "You see the same item on your bill twice."
+  },
+  "tray": {
+    "question": "What does your coworker need help carrying?",
+    "focus": "tray",
+    "meaning": "A flat object used to carry plates or drinks."
+  },
+  "shift": {
+    "question": "How much earlier should you start?",
+    "focus": "shift",
+    "meaning": "The time you are scheduled to work."
+  },
+  "cover": {
+    "question": "What should you look after during the break?",
+    "focus": "watch my section",
+    "meaning": "Look after the tables I usually serve."
+  },
+  "training": {
+    "question": "Will the customer eat here or somewhere else?",
+    "focus": "takeout order",
+    "meaning": "Food a customer buys to eat somewhere else."
+  },
+  "rush": {
+    "question": "What job needs doing at the tables?",
+    "focus": "clear those tables",
+    "meaning": "Remove used plates, glasses and other items from those tables."
+  },
+  "first": {
+    "question": "Which season are they asking about?",
+    "focus": "first summer",
+    "meaning": "The first time someone spends the summer in a place."
+  },
+  "where": {
+    "question": "Are they asking about your job or your home?",
+    "focus": "Where are you from",
+    "meaning": "A question about the place you come from."
+  },
+  "hike": {
+    "question": "What did they just finish doing?",
+    "focus": "got back",
+    "meaning": "You came back after being away."
+  },
+  "photo": {
+    "question": "What would they like you to do?",
+    "focus": "Would you mind",
+    "meaning": "A polite way to ask if someone is willing to do something."
+  },
+  "highchair": {
+    "question": "Who needs a special seat?",
+    "focus": "high chair",
+    "meaning": "A tall seat that helps a young child sit at the table."
+  },
+  "patio": {
+    "question": "Which animal do they want to bring?",
+    "focus": "patio",
+    "meaning": "An outdoor area where people can sit and eat."
+  },
+  "dressing": {
+    "question": "Where should the dressing go?",
+    "focus": "on the side",
+    "meaning": "Served separately from the main food."
+  },
+  "swap": {
+    "question": "What will replace the fries?",
+    "focus": "instead of",
+    "meaning": "In place of something else."
+  },
+  "shuttle": {
+    "question": "Which departure time matters?",
+    "focus": "last shuttle",
+    "meaning": "The final bus or van on a short regular route that day."
+  },
+  "vegan": {
+    "question": "Which ingredients does the guest want to avoid?",
+    "focus": "dairy",
+    "meaning": "Milk and foods made from milk, such as cheese and butter."
+  },
+  "menuchange": {
+    "question": "Which dessert do they remember?",
+    "focus": "on the menu",
+    "meaning": "Listed as something you can order."
+  },
+  "spicy": {
+    "question": "Do they want more heat or less?",
+    "focus": "less spicy",
+    "meaning": "With a milder taste and less heat from spices."
+  },
+  "describe": {
+    "question": "What would they like to know about the dessert?",
+    "focus": "taste like",
+    "meaning": "To have a particular flavor."
+  },
+  "prep": {
+    "question": "What must be ready before opening?",
+    "focus": "set the tables",
+    "meaning": "Put plates, forks and other items in place for a meal."
+  },
+  "stock": {
+    "question": "What might the team be running low on?",
+    "focus": "How are we doing on",
+    "meaning": "A way to ask how much of something we have left."
+  },
+  "break": {
+    "question": "What time do you need to return by?",
+    "focus": "by three",
+    "meaning": "At three o’clock or earlier."
+  },
+  "handoff": {
+    "question": "Which table are you handing over?",
+    "focus": "still need",
+    "meaning": "To need something that has not been provided yet."
+  },
+  "machine": {
+    "question": "Which piece of equipment might be broken?",
+    "focus": "receipt printer",
+    "meaning": "A machine that prints a record of what a customer paid."
+  },
+  "bus": {
+    "question": "How do they plan to get to the stop?",
+    "focus": "within walking distance",
+    "meaning": "Close enough to reach on foot."
+  },
+  "luggage": {
+    "question": "What do they want to leave here?",
+    "focus": "Would it be possible",
+    "meaning": "A polite way to ask if something can be done."
+  },
+  "directions": {
+    "question": "Who do they need to find after the tour?",
+    "focus": "meet my group",
+    "meaning": "Find and join the people I am traveling with."
+  },
+  "lost": {
+    "question": "What did they leave behind?",
+    "focus": "turned it in",
+    "meaning": "Gave a lost item to someone who can help find the owner."
+  },
+  "ride": {
+    "question": "Where is your coworker offering to take you?",
+    "focus": "a ride",
+    "meaning": "A trip in a vehicle that someone else drives."
+  },
+  "delay": {
+    "question": "How much time do the guests have?",
+    "focus": "only got",
+    "meaning": "Have just a small amount of something."
+  },
+  "cancel": {
+    "question": "What do they want to remove from the order?",
+    "focus": "appetizer",
+    "meaning": "A small dish served before the main part of a meal."
+  },
+  "complaint": {
+    "question": "Why is this table a problem?",
+    "focus": "right by",
+    "meaning": "Very close to something."
+  },
+  "refund": {
+    "question": "How many payments need to be undone?",
+    "focus": "reverse one of the charges",
+    "meaning": "Cancel one payment so the money goes back to the customer."
+  },
+  "manager": {
+    "question": "Who do they want to speak to?",
+    "focus": "I'd rather",
+    "meaning": "I would prefer to do one thing instead of another."
+  },
+  "event": {
+    "question": "How big is the group in total?",
+    "focus": "might arrive late",
+    "meaning": "May get there after the planned time."
+  },
+  "local": {
+    "question": "Where do they hope the ingredients come from?",
+    "focus": "local farms",
+    "meaning": "Farms in or near this area."
+  },
+  "tour": {
+    "question": "How much free time do they have?",
+    "focus": "just an hour",
+    "meaning": "Only sixty minutes."
+  },
+  "feedback": {
+    "question": "What is your coworker offering?",
+    "focus": "feedback",
+    "meaning": "Comments that help you understand what went well and what to improve."
+  },
+  "farewell": {
+    "question": "Why are they thanking you?",
+    "focus": "making it special",
+    "meaning": "Doing something that turns an ordinary moment into a memorable one."
+  }
+}

@@ -46,6 +46,14 @@ export function activitiesOf(p: Progress, animal?: string): Activity[] {
   }
   for (const [key, card] of Object.entries(p.bookWords ?? {})) {
     if (!('word' in card)) continue;
+    if (card.scene !== undefined) {
+      const scene = rounds.find(s=>s.id===card.scene);
+      if (!scene) continue;
+      out.push({ key: 'word:' + key, kind:'คำศัพท์', title:card.word, date:todayISO(card.saved), level:scene.level, at:card.saved,
+        due:todayISO(card.saved), next:'ฟังประโยคแล้วตอบด้วยคำของตัวเอง',
+        detail:scene.goal + ' · ' + scene.line, path:'/shift/' + scene.id });
+      continue;
+    }
     if (card.lesson !== undefined) {
       const ep = episodeById(card.lesson);
       if (!ep) continue;

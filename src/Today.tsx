@@ -1,5 +1,5 @@
 // Home, the full path and the "more" page, laid out like a scrapbook: open the app and see one thing to do today.
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { useStore } from './store';
 import { todayOf, type Stop } from './path';
 import { Lodge } from './Lodge';
@@ -46,22 +46,32 @@ function DayPlan({ stop, lessonDone }: { stop: Stop; lessonDone: boolean }) {
 
 
 const LOOKS = [{ id: '3d', label: '3D' }, { id: 'modern', label: 'โมเดิร์น' }, { id: 'scrapbook', label: 'สมุดภาพ' }] as const;
-const groups = {
-  'อ่านและฝึกใช้': ['/mini', '/books', '/words', '/shift', '/tutor', '/placement'],
-  'ฝึกทักษะ': ['/path/videos', '/run', '/clips', '/speak', '/games', '/toeic'],
-  'ชีวิตที่ BU': ['/pet', '/friends', '/plan', '/calendar', '/portfolio'],
-  'บัญชีและการตั้งค่า': ['/journal', '/account', '/settings'],
-};
+const groups = [
+  {name:'อ่านและฝึกใช้',short:'ฝึกใช้',icon:'speech',routes:['/mini','/books','/words','/shift','/tutor','/placement']},
+  {name:'ฝึกทักษะ',short:'ฝึกทักษะ',icon:'headset',routes:['/path/videos','/run','/clips','/speak','/games','/toeic']},
+  {name:'ชีวิตที่ BU',short:'ชีวิต BU',icon:'group',routes:['/pet','/friends','/plan','/calendar','/portfolio']},
+  {name:'บัญชีและการตั้งค่า',short:'ตั้งค่า',icon:'filter',routes:['/account','/settings','/journal']},
+] as const;
 export function MorePage({ find }: { find: () => void }) {
   const { s, setSettings } = useStore();
   const look = s.look ?? '3d';
+  const [chosen,select]=useState<number>(()=>history.state?.ebMenu ?? 0);
+  const pick=(i:number)=>{
+    select(i);
+    history.replaceState({...history.state,ebMenu:i},'');
+  };
   return <div className="study-map">
     <div className="eb-between">
       <h1>เพิ่มเติม</h1>
       <button className="eb-tool" onClick={find}><Icon name="search" size={18}/> ค้นหาทั้งเว็บ</button>
     </div>
+    <div className="map-picker" role="group" aria-label="หมวดเมนู">
+      {groups.map((g,i)=><button key={g.short} aria-pressed={chosen===i} aria-controls={'more-'+i} onClick={()=>pick(i)}>
+        <Icon name={g.icon} size={22}/>{g.short}
+      </button>)}
+    </div>
     <div className="map-groups">
-      {Object.entries(groups).map(([name, routes]) => <section className="map-group" key={name}>
+      {groups.map(({name,routes},i) => <section className="map-group" key={name} id={'more-'+i} data-selected={chosen===i}>
         <h2>{name}</h2>
         <ul className="eb-paper">
           {routes.map(route => {
@@ -75,7 +85,7 @@ export function MorePage({ find }: { find: () => void }) {
         </ul>
       </section>)}
     </div>
-    <div className="map-looks" role="group" aria-label="หน้าตาแอป">
+    <div className="map-looks" data-selected={chosen===groups.length-1} role="group" aria-label="หน้าตาแอป">
       <span>หน้าตาแอป</span>
       {LOOKS.map(l=><button className="eb-tool" key={l.id} aria-pressed={look===l.id}
         onClick={()=>setSettings({look:l.id})}>{look===l.id && <Icon name="check" size={15}/>}{l.label}</button>)}

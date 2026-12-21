@@ -14,6 +14,7 @@ export const units = trail.map(unit => ({
 }));
 export type Unit = typeof units[number];
 export const rounds = units.flatMap(u=>u.stages);
+export const shiftAudio = (id:string, part:'line'|'answer'|'meaning') => 'denali/shift/' + id + '-' + part + '.webm';
 export const unitPath = (id:number) => '/unit/' + id;
 export const finalId = (id:number) => 'final-' + id;
 export const checkPath = (id:number) => '/check/' + id;

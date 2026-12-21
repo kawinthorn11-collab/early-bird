@@ -6,7 +6,7 @@ export const MORE: { to: string; mark: SymbolName; label: string; note: string }
   { to: '/books', mark: 'book', label: 'ห้องสมุด', note: `หนังสือภาษาอังกฤษ ${BOOKS.length} เล่ม · ยืมได้ 7 วัน` },
   { to: '/placement', mark: 'target', label: 'วัดระดับภาษา', note: 'หาจุดเริ่มของคุณด้วยแบบทดสอบ 40 ข้อ' },
   { to: '/words', mark: 'save', label: 'สมุดคำศัพท์', note: 'ความหมายภาษาอังกฤษและรอบทวน' },
-  { to: '/shift', mark: 'speech', label: 'เดนาลี', note: 'ฟัง พูด พิมพ์ตอบลูกค้าในร้าน' },
+  { to: '/shift', mark: 'speech', label: 'เข้ากะที่เดนาลี', note: 'ฟัง 3 รอบ เก็บวลี แล้วตอบลูกค้าหรือเพื่อนร่วมงาน' },
   { to: '/tutor', mark: 'headset', label: 'ถาม Mr.Pete', note: 'ติวเตอร์ AI ตอบเรื่องเรียนและปรึกษาเรื่องชีวิต' },
   { to: '/games', mark: 'game', label: 'มินิเกม', note: 'จับคู่ เรียงประโยค ฟังแล้วพิมพ์ แข่งเวลา' },
   { to: '/toeic', mark: 'pdf', label: 'ข้อสอบจำลอง TOEIC', note: 'เต็มชุด 200 ข้อ จับเวลาเหมือนสอบจริง' },

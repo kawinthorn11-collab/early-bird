@@ -1,5 +1,5 @@
 # Free, open-source voice for lesson audio: Kokoro-82M (Apache-2.0), run locally.
-# Reads a JSON list of {voice, text, out} on stdin and writes each line as MP3 to `out`.
+# Reads a JSON list of {voice, text, out} on stdin and writes each line as MP3 or WebM/Opus to `out`.
 # Setup once: uv venv ~/.cache/early-bird-tts --python 3.12 && VIRTUAL_ENV=~/.cache/early-bird-tts uv pip install "kokoro>=0.9" soundfile
 import json, subprocess, sys
 import numpy as np
@@ -21,11 +21,15 @@ pipes = {}
 for i, j in enumerate(jobs):
     v = VOICE[j['voice']]
     lang = v[0]  # 'a' American, 'b' British
-    pipe = pipes.setdefault(lang, KPipeline(lang_code=lang, repo_id='hexgrad/Kokoro-82M'))
+    if lang not in pipes:
+        pipes[lang] = KPipeline(lang_code=lang, repo_id='hexgrad/Kokoro-82M')
+    pipe = pipes[lang]
     audio = np.concatenate([a.numpy() for _, _, a in pipe(j['text'], voice=v, speed=0.95)])
     # 0.15 s of silence each side so the start of a word is never clipped by the player
     pad = np.zeros(int(RATE * 0.15), dtype=np.float32)
     pcm = (np.clip(np.concatenate([pad, audio, pad]), -1, 1) * 32767).astype('<i2').tobytes()
+    encoding = (['-ar', '24000', '-c:a', 'libopus', '-b:a', '32k', '-application', 'voip']
+                if j['out'].endswith('.webm') else ['-ar', '44100', '-b:a', '64k'])
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 's16le', '-ar', str(RATE), '-ac', '1', '-i', '-',
-                    '-af', 'loudnorm=I=-18:TP=-1.5', '-ar', '44100', '-b:a', '64k', j['out']], input=pcm, check=True)
+                    '-af', 'loudnorm=I=-18:TP=-1.5', *encoding, j['out']], input=pcm, check=True)
     print(f'{i + 1}/{len(jobs)} {j["voice"]} {j["text"][:50]}', flush=True)
