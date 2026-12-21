@@ -1,3 +1,4 @@
+import { StudyFocus } from './StudyFocus';
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { asset, stopAll } from './audio';
 import { useStore } from './store';
@@ -138,7 +139,6 @@ function OpenBook({ book, detail, start, loan, preview }: { book: Book; detail?:
   const [pick, setPick] = useState<Selection>();
   const [gloss, setGloss] = useState(dictionary);
   const [end, setEnd] = useState(false);
-  const [quiet, setQuiet] = useState(false);
   const [blind, setBlind] = useState(false);
   const [broken, setBroken] = useState(false);
   const top = useRef<HTMLDivElement>(null);
@@ -166,10 +166,7 @@ function OpenBook({ book, detail, start, loan, preview }: { book: Book; detail?:
     if (!preview && (page > 1 || mark?.at) && (!book.pdf || pdfReady === page)) update(pp => openPage(pp, id, page));
     return () => stopAll();
   }, [page, id, preview, pdfReady]);
-  useEffect(() => {
-    document.documentElement.classList.toggle('ink-quiet', quiet);
-    return () => document.documentElement.classList.remove('ink-quiet');
-  }, [quiet]);
+
   const move = (n: number) => {
     stopAll(); setPick(undefined); setEnd(false); setBroken(false);
     if (n > 0 && n <= total) {
@@ -210,7 +207,7 @@ function OpenBook({ book, detail, start, loan, preview }: { book: Book; detail?:
     {!preview && <><header className="eb-between ink-bar">
       <button className="eb-link" onClick={() => go('/books')}>← ห้องสมุด</button>
       <div className="eb-actions"><FocusSound /><button className="eb-tool" onClick={() => go('/words')}>ศัพท์ {words.length}</button>
-        <button className="eb-tool" aria-pressed={quiet} onClick={() => setQuiet(!quiet)}>{quiet ? 'ออกจากโฟกัส' : 'โฟกัส'}</button></div>
+        <StudyFocus/></div>
     </header>
     <div className="ink-heading">
       <div><span className="eb-kicker">{book.level} · {GENRES[book.category]} · {STYLES[book.style]}</span>

@@ -2,14 +2,8 @@
 import { allMcqs } from './courses';
 import { DAY, skillStats } from './store';
 import type { MCQ, Progress } from './types';
-
-export function shuffle<T>(a: T[]): T[] { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
-
-/** Shuffle options every time, keeping answer and why_wrong aligned. */
-export function shuffled(q: MCQ): MCQ {
-  const order = shuffle(q.options.map((_, i) => i));
-  return { ...q, options: order.map((i) => q.options[i]), why_wrong: order.map((i) => q.why_wrong[i]), answer: order.indexOf(q.answer) };
-}
+import { shuffle } from './shuffle';
+export { shuffle, shuffled } from './shuffle';
 
 const fresh = (p: Progress, q: MCQ) => !p.lastSeen[q.id] || Date.now() - p.lastSeen[q.id] > 7 * DAY || !!p.srs[q.id];
 

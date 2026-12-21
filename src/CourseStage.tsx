@@ -1,5 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { type Episode, TRACKS, type Step } from './b2';
+import { type Episode, TRACKS, type Step } from './lessonScript';
 import type { MCQ } from './types';
 import { asset, speak, sfx, stopAll } from './audio';
 import { Icon } from './Icon';
@@ -9,32 +9,90 @@ import { useStore } from './store';
 import { stageNumber, weekRoute, LESSON_STOPS } from './path';
 import { COURSE_STEPS, courseDraft, freshRun, saveRun, stepTo, type CourseStep } from './courseProgress';
 import { clipTime, courseVoice, fieldNotes, meaningVoice, type FieldNote } from './lessonMedia';
+import { listenThreeTimes, type ListeningRound } from './listeningRounds';
 import { listenAgain } from './lessonExamples';
 import { CoursePractice } from './CoursePractice';
+import { StudyFocus } from './StudyFocus';
 import { CourseVideo } from './CourseVideo';
-import { picsOf } from './pics';
 import { cardKey, saveWord } from './reading';
 
 function Emphasis({note}:{note:FieldNote}) {
   const idx=note.focusAt;
   return <span lang="en">{note.line.slice(0,idx)}<mark>{note.focus}</mark>{note.line.slice(idx+note.focus.length)}</span>;
 }
-function Replay({ep, note, intro=false}:{ep:Episode; note:FieldNote; intro?:boolean}) {
-  const file = courseVoice(ep.id);
-  const [hidden, hide] = useState(false);
-  const [heard, listened] = useState(false);
-  return <div className={'cw-replay'+(intro?' cw-scene':'')}>
-    {intro && <div className="cw-scene-top">
-      <strong>ฟังฉากสั้น ๆ</strong>
+function Replay({ep,note}:{ep:Episode;note:FieldNote}) {
+  const file=courseVoice(ep.id);
+  return <div className="cw-replay"><div className="cw-actions">
+    <Listen line={note.line} src={file} title="ฟังอีกครั้ง"/>
+    <Listen line={note.line} src={file} slow title="ฟังช้า 0.76×"/>
+  </div></div>;
+}
+
+function ListenFirst({ep,note}:{ep:Episode;note:FieldNote}) {
+  const file=courseVoice(ep.id);
+  const [hidden,hide]=useState(true);
+  const [round,show]=useState<ListeningRound|'done'|'error'>();
+  const session=useRef<AbortController>();
+  const running=typeof round==='object';
+  useLayoutEffect(()=>{
+    const reset=()=>{
+      session.current?.abort();
+      session.current=undefined;
+      show(undefined);
+    };
+    const visibility=()=>{
+      if (document.hidden && session.current) { reset(); stopAll(); }
+    };
+    addEventListener('eb-listen',reset);
+    document.addEventListener('visibilitychange',visibility);
+    return ()=>{
+      session.current?.abort();
+      removeEventListener('eb-listen',reset);
+      document.removeEventListener('visibilitychange',visibility);
+    };
+  },[]);
+  const toggle=async()=>{
+    dispatchEvent(new Event('eb-listen'));
+    stopAll();
+    if (running) return;
+    const controller=session.current=new AbortController();
+    const {signal}=controller;
+    try {
+      await listenThreeTimes(signal,async cue=>{
+        show(cue);
+        hide(cue.hidden);
+        let started=false;
+        await speak(note.line,'will',{src:file,slow:cue.slow,onStart:()=>{started=true;}});
+        if (!signal.aborted && !started) throw new Error('No audio');
+      });
+      if (!signal.aborted) show('done');
+    } catch {
+      if (!signal.aborted) { hide(false); show('error'); }
+    } finally {
+      if (controller===session.current) session.current=undefined;
+    }
+  };
+  return <div className="cw-replay cw-scene">
+    <div className="cw-scene-top">
+      <strong role="status">{running?round.text:round==='done'?'ครบ 3 รอบ · ลองพูดเอง':hidden?'ฟังหาคำตอบ':'ฟังพร้อมอ่าน'}</strong>
       <button className="eb-link" aria-pressed={hidden} onClick={()=>hide(!hidden)}>{hidden?'เปิดข้อความ':'ซ่อนข้อความ'}</button>
-    </div>}
-    {intro && <div className="cw-line" lang="en">{hidden?
-      <div className="cw-wave" aria-label="ซ่อนข้อความอยู่">{Array.from({length:27},(_,i)=><i key={i} style={{height:8+Math.abs(Math.sin(i*.73))*32}}/>)}</div>
-      : note.line}</div>}
-    <div className="cw-actions">
-      <Listen line={note.line} src={file} onListen={()=>listened(true)} title={intro && !heard?'ฟังเสียง':'ฟังอีกครั้ง'}/>
-      <Listen line={note.line} src={file} slow title="ฟังช้า 0.76×"/>
     </div>
+    <div className="cw-line">
+      <span lang="en" style={{visibility:hidden?'hidden':'visible'}}><Emphasis note={note}/></span>
+      {hidden && <div className="cw-task">
+        <span lang="en">{note.question}</span>
+        <div className="cw-wave" role="img" aria-label="ซ่อนข้อความอยู่">{Array.from({length:29},(_,i)=><i key={i} style={{height:8+Math.abs(Math.sin(i*.73))*32}}/>)}</div>
+      </div>}
+    </div>
+    <div className="cw-actions">
+      <button type="button" className="eb-tool eb-play cw-three" aria-pressed={running} onClick={toggle}>
+        {running?<span aria-hidden="true">■</span>:<Icon name="headset" size={17}/>}{running?'หยุด':'ฟัง 3 รอบ'}
+      </button>
+      <Listen line={note.line} src={file} title="1 รอบ"/>
+      <Listen line={note.line} src={file} slow title="ช้า 0.76×"/>
+    </div>
+    <p className="cw-sequence">ฟังเอาเรื่อง <Icon name="next" size={13}/> ฟังช้า ๆ ดูคำ <Icon name="next" size={13}/> พูดตาม</p>
+    {round==='error' && <p className="cw-warning" role="alert">ยังเล่นเสียงไม่ได้ ลองเปิดเสียงอีกครั้งหรืออ่านข้อความก่อนได้เลย</p>}
   </div>;
 }
 
@@ -123,10 +181,9 @@ export function CourseStage({ep, items, openClass, sheet, finish}:Props) {
   const {step,reached}=draft;
   const prev=p.b2?.eps[id];
   const longGoal = ep.goal_th.length > 92;
-  const photo=picsOf(id)[0]?.file;
-  const poster=asset(photo ?? 'denali/pete-punch.webp');
   const pane=useRef<HTMLElement>(null);
-  const leave=()=>go(weekRoute(ep.week));
+  const fromFind=history.state?.ebBack==='/path/find';
+  const leave=()=>go(fromFind?'/path/find':weekRoute(ep.week));
   const move=(s:CourseStep)=>{
     update(pp=>saveRun(pp,id,stepTo(courseDraft(pp,id)??freshRun(),s)));
   };
@@ -140,9 +197,9 @@ export function CourseStage({ep, items, openClass, sheet, finish}:Props) {
   const labels=['จับจุดสำคัญ','ดูคลิปสอน','ลองจับใจความ','เริ่มแบบฝึก'];
   return <div className={'course-room cw-part-'+step}>
     <header className="cw-bar">
-      <button className="eb-link" onClick={leave}><Icon name="left" size={17}/> แผนที่</button>
+      <button className="eb-link" onClick={leave}><Icon name="left" size={17}/> {fromFind?'ผลค้นหา':'แผนที่'}</button>
       <span>ด่าน {stageNumber(id)} / {LESSON_STOPS.length} · {ep.level}</span>
-      <button className="eb-link" onClick={openClass}><Icon name="layers" size={17}/> บทเต็ม</button>
+      <StudyFocus compact/>
     </header>
     <nav className="cw-track" aria-label="ขั้นเรียนในด่าน">
       {COURSE_STEPS.map((name,i)=><button key={name} disabled={i>reached} aria-current={step===i?'step':undefined}
@@ -158,16 +215,16 @@ export function CourseStage({ep, items, openClass, sheet, finish}:Props) {
             <p lang="en">{ep.title_en}</p>
             {prev && <small>เคยผ่านแล้ว · คะแนนสูงสุด {prev.best}%</small>}
           </div>
-          <img className="cw-scene-art" src={poster} alt=""/>
-          <Replay note={note} ep={ep} intro/>
+          <img className="cw-scene-art" src={asset('denali/listen-pals.webp')} alt=""/>
+          <ListenFirst key={id} note={note} ep={ep}/>
           {longGoal
-            ? <details className="cw-goal-more"><summary>เป้าหมายของด่านนี้</summary><p>{ep.goal_th}</p></details>
+            ? <details className="cw-goal-more"><summary><Icon name="target" size={18}/> เป้าหมายของด่านนี้ <Icon name="down" size={15}/></summary><p>{ep.goal_th}</p></details>
             : <p className="cw-goal"><Icon name="target" size={19}/>{ep.goal_th}</p>}
         </div> : <>
           <span className="eb-kicker">{id} · {TRACKS[ep.track].th} · {ep.level}</span>
           <h1 id="cw-title">{step===1?'แกะประโยคทีละจุด':step===2?'ฟังจากเจ้าของภาษา':step===3?'เข้าใจเรื่องแค่ไหน':'ลองใช้ด้วยตัวเอง'}</h1>
           {step===1 && <Decode note={note} ep={ep}/>}
-          {step===2 && <CourseVideo note={note} poster={poster} back={()=>move(1)}/>}
+          {step===2 && <CourseVideo note={note} back={()=>move(1)}/>}
           {step===3 && <QuickCheck note={note} ep={ep} checked={draft.checked}
             complete={()=>update(pp=>saveRun(pp,id,{...(courseDraft(pp,id)??draft),checked:true}))}/>}
           {step===4 && <CoursePractice id={id} draft={draft} items={items} onDone={finish} rest={leave}/>}
@@ -184,7 +241,7 @@ export function CourseStage({ep, items, openClass, sheet, finish}:Props) {
       <button className="eb-link" onClick={openClass}><Icon name="book" size={17}/> บทสอนเต็มและเฉลย</button>
       {sheet}
       {prev && reached<4 && <button className="eb-link" onClick={()=>move(4)}>ทำแบบฝึกซ้ำ</button>}
-      {saved && <button className="eb-link" onClick={leave}><Icon name="save" size={16}/> พักไว้แล้วกลับแผนที่</button>}
+      {saved && <button className="eb-link" onClick={leave}><Icon name="save" size={16}/> พักไว้แล้วกลับ{fromFind?'ผลค้นหา':'แผนที่'}</button>}
     </div>
   </div>;
 }

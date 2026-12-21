@@ -2,7 +2,7 @@
 .journal-title { display:flex; align-items:center; justify-content:space-between; gap:10px; }
 .journal-title h1 { margin:6px 0 0; color:var(--l-ink); text-align:left; font:600 clamp(26px,3.1vw,36px)/1.25 var(--font-head); letter-spacing:-.025em; }
 .journal-title .eb-link { font-size:15px; gap:6px; }
-.journal-numbers { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+.journal-numbers { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); }
 :root[data-look] .journal-page .journal-numbers { padding:14px 0; border-radius:20px; }
 :root[data-look] .journal-numbers button,:root[data-look] .review-items button {
   color:var(--l-ink); background:none; border:0; border-radius:0; margin:0; padding:0; box-shadow:none;
@@ -81,14 +81,14 @@
  .journal-aside>:is(.eb-methods,.eb-routine) {order:5;}
  .review-banner img { width:32%; max-width:187px; }
  .journal-detail {margin-left:0;}
- .journal-title .eyeline { font-size:11px; letter-spacing:.06em; }
+ :root[data-look] .journal-numbers button { flex-direction:column; gap:6px; }
 }
 @media(max-width:525px) {
  :root[data-look] .journal-numbers button {flex-direction:column;gap:6px;}
  .journal-numbers span {gap:2px;}
  .journal-numbers svg {width:19px;height:19px;}
  .journal-numbers b {font-size:21px;}
- .journal-numbers small {font-size:11px;}
+ .journal-numbers small {font-size:11px; white-space:nowrap;}
  .journal-title .eb-link { font-size:12px; padding:0; }
  .review-head p { font-size:15px; }
  .review-head .eyeline,.review-date {font-size:12px;}

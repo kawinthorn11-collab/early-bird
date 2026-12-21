@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { buildRun, score, ROUND_SECONDS, RUN_FINISH_XP, SAY_XP, type Round } from './run';
 import { useStore, recordAnswer, addXp, markDone, dateKey } from './store';
 import { lessons, interview } from './content';
-import { shuffle } from './practice';
+import { shuffle } from './shuffle';
 import { unitById, courseOfUnit } from './courses';
 import { usePlan, runSources } from './usePlan';
 import { daysBetween } from './dates';

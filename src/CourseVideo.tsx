@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { stopAll } from './audio';
+import { asset, stopAll } from './audio';
 import { Icon } from './Icon';
-import { cacheKey, clipTime, downloadLessonVideo, VIDEO_CACHE, youtubePlayer, youtubeWatch, type FieldNote } from './lessonMedia';
+import { cacheKey, clipTime, downloadLessonVideo, VIDEO_CACHE, youtubePlayer, youtubeThumb, youtubeWatch, type FieldNote } from './lessonMedia';
 
 type Source = 'poster' | 'youtube' | 'publisher' | 'local';
-export function CourseVideo({ note, poster, back }: { note: FieldNote; poster?: string; back: () => void }) {
+export function CourseVideo({ note, back }: { note: FieldNote; back: () => void }) {
   const video = note.video;
   const { file } = video;
   const [src, setSource] = useState<Source>('poster');
+  const [fallback, setFallback] = useState(false);
   const [local, setLocal] = useState('');
   const [saving, busy] = useState(false);
   const [error, warn] = useState('');
@@ -51,7 +52,8 @@ export function CourseVideo({ note, poster, back }: { note: FieldNote; poster?: 
     <div className="cw-cue"><Icon name="headset" size={22}/><span><b>ลองฟังให้เจอ</b> {note.cue}</span></div>
     <div className="cw-theater">
       {src === 'poster' && <button className="cw-cover" onClick={()=>pick(primary)}>
-        {poster && <img src={poster} alt=""/>}
+        <img src={fallback||local?asset('denali/morning.webp'):youtubeThumb(video)}
+          referrerPolicy="no-referrer" onError={()=>setFallback(true)} alt=""/>
         <span className="cw-press"><Icon name="play" size={29} filled/></span>
         <span>{local ? 'เล่นจากเครื่อง' : 'เปิด YouTube'} · {clipTime(local && file ? file.seconds : video.seconds)}</span>
       </button>}

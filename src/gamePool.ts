@@ -2,7 +2,7 @@
 // lessons the learner has finished first. Plus the pure helpers the games use for shuffling and checking typed answers.
 import { PATH } from './path';
 import type { Progress } from './types';
-import type { Episode, Scene } from './b2';
+import type { Episode, Scene } from './lessonScript';
 
 type Examples = Pick<Episode, 'id' | 'week'> & { scenes: Pick<Extract<Scene, { k: 'examples' }>, 'items' | 'v'>[] };
 const episodes = Object.values(import.meta.glob<Examples>('../content/b2/episodes/*.json',

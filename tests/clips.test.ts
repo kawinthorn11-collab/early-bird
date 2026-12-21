@@ -20,3 +20,6 @@ assert.equal(day1[0].level, 'A2', 'the first day starts with an easy clip');
 const p = { days: { '2026-12-03': { xp: 0, done: [clipKey(day1[0].id)] } } };
 assert.ok(clipDone(p, day1[0].id, '2026-12-03') && !clipDone(p, day1[0].id, '2026-12-04') && clipDone(p, day1[0].id), 'a finished clip counts on its day and in total');
 console.log('clips tests passed');
+
+const { summaries }=await import('../src/clipIndex');
+assert.deepEqual(summaries,CLIPS.map(({id,title_th,kind,channel,level,minutes})=>({id,title_th,kind,channel,level,minutes})));

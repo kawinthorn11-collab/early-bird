@@ -1,3 +1,4 @@
+import { StudyFocus } from './StudyFocus';
 import { useEffect, useRef, useState } from 'react';
 import { guidePath, practicePath, rounds, units } from './microPractice';
 import scenes from '../content/shift.json';
@@ -58,7 +59,6 @@ export function Shift({ id }: { id?: string }) {
   const timed = s.focusGoal === 'timer';
   const [seconds, time] = useState(minutes * 60);
   const [started, start] = useState(false);
-  const [minimal, setMinimal] = useState(false);
   const content = useRef<HTMLDivElement>(null);
   const today = todayISO();
   const history = Object.entries(p.practice ?? {}).filter(([key]) => key.startsWith('shift-'));
@@ -99,14 +99,11 @@ export function Shift({ id }: { id?: string }) {
     return () => clearInterval(t);
   }, [running, countdown, rest, timed]);
   useEffect(() => { if (!seconds) run(false); }, [seconds]);
-  useEffect(() => {
-    document.documentElement.classList.toggle('ink-quiet', minimal);
-    return () => { stopAll(); document.documentElement.classList.remove('ink-quiet'); };
-  }, [minimal]);
+  useEffect(() => () => stopAll(), []);
   return <div className="eb-shift">
     <div className="eb-between shift-bar">
-      <button className="eb-link" onClick={() => go('/')}>← เส้นทาง</button>
-      <div className="eb-actions"><FocusSound /><button className="eb-tool" aria-pressed={minimal} onClick={() => setMinimal(!minimal)}>{minimal ? 'ออกจากโฟกัส' : 'โฟกัส'}</button></div>
+      <button className="eb-link" onClick={() => go('/')}>← วันนี้</button>
+      <div className="eb-actions"><FocusSound /><StudyFocus/></div>
     </div>
     <header className="lib-heading"><h1>เข้ากะที่เดนาลี</h1><span className="eb-kicker">ฝึกอิสระ {count}/{scenes.length}</span></header>
     <div className="shift-layout">

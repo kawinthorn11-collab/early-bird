@@ -68,7 +68,11 @@ if (process.argv.includes('--offline')) {
     if(!existsSync(local)||!verify(readFileSync(local),file))throw Error('Missing or incomplete VOA file '+local);
   }
   const template=readFileSync(resolve(root,'scripts/classroom.html'),'utf8');
-  const html=template.replace('/*EARLY_BIRD_COURSE*/',()=>JSON.stringify(course).replaceAll('<','\\u003c'));
+  // Embed the same listening routine so the folder also works on file:// without a server.
+  const {transformWithEsbuild}=await import('vite');
+  const rounds=resolve(root,'src/listeningRounds.ts');
+  const {code}=await transformWithEsbuild(readFileSync(rounds,'utf8'),rounds,{format:'iife',globalName:'practice',target:'es2020',sourcemap:false});
+  const html=template.replace('/*EARLY_BIRD_ROUNDS*/',()=>code).replace('/*EARLY_BIRD_COURSE*/',()=>JSON.stringify(course).replaceAll('<','\\u003c'));
   writeFileSync(resolve(folder,'index.html'),html);
   writeFileSync(resolve(folder,'Early-Bird-Videos.csv'),csv);
   console.log('Classroom folder ready',course.filter(c=>c.video.file).length,'verified MP4s');

@@ -1,3 +1,5 @@
+import { asset } from './audio';
+
 /** Original landscape, composed from the same spruce silhouettes on the ridge and trail. */
 function Fir({ x, y, s=1, color }: { x:number; y:number; s?:number; color:string }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`} fill={color}>
@@ -46,30 +48,6 @@ export function DenaliSky() {
 
 export function Meadow() {
   return <div className="meadow" aria-hidden="true">
-    <svg className="cabin" viewBox="0 0 212 152">
-      <ellipse cx="96" cy="131" rx="94" ry="11" fill="#85b699" opacity=".28"/>
-      <Fir x={174} y={127} s={1.28} color="#79ae92"/><Fir x={40} y={120} s={1.53} color="#69a384"/>
-      <Fir x={24} y={128} s={.88} color="#3a8069"/>
-      <path d="M48 95h107v34H48z" fill="#bb774e"/>
-      <path d="M76 62h9v27h-9z" fill="#865c42"/>
-      <path d="m37 99 26-34h75l-20 34Z" fill="#bd3842"/>
-      <path d="m103 93 33-30 26 36v30h-59Z" fill="#e6ad67"/>
-      <path d="M103 101 135 64l33 37" fill="none" stroke="#8b3038" strokeWidth="8" strokeLinejoin="round"/>
-      <path d="M60 109h14v12H60zm23 0h11v12H83z" fill="#ffe8a3"/>
-      <path d="M125 129v-22h17v22m-10-35h6v6h-6Z" fill="#755441"/>
-      <path d="M77 55c0-11-17-11-13-24s32-2 21-22" fill="none" stroke="#95b3b7" strokeWidth="5" strokeLinecap="round" opacity=".44"/>
-      <Fir x={162} y={138} s={.82} color="#33715a"/><Fir x={56} y={135} s={.54} color="#33715a"/>
-    </svg>
-    <svg className="pond" viewBox="0 0 166 170">
-      <path d="M165 83Q141 79 121 92C105 102 79 94 56 105C16 122 78 122 53 137S42 160 83 161Q123 165 170 141Z" fill="#9dd6d2"/>
-      <path d="M152 103q-60 12-77 5m60 24h-24m-57 19h37m8-28h-19" fill="none" stroke="#f4fce6" strokeWidth="4" strokeLinecap="round"/>
-      <path d="M0 112q17-17 43-9t50-4q23-8 32-3Q108 112 57 113Z" fill="#95bd91"/>
-      <Fir x={89} y={101} s={1.12} color="#81b290"/><Fir x={57} y={110} s={1.54} color="#528f74"/><Fir x={39} y={111} s={.79} color="#79ab80"/>
-    </svg>
-    <svg className="copse" viewBox="0 0 112 145">
-      <ellipse cx="55" cy="133" rx="43" ry="6" fill="#85b699" opacity=".36"/>
-      <Fir x={33} y={130} s={1.55} color="#70a78b"/><Fir x={63} y={134} s={1.12} color="#38765c"/><Fir x={88} y={136} s={.62} color="#93bc9a"/>
-    </svg>
-    {[[19,9],[14,49],[75,51],[91,92],[90,8],[24,94]].map(([x,y],i)=><i key={i} style={{left:x+'%',top:y+'%'}}/>)}
+    <img alt="" loading="lazy" src={asset('denali/clearing.webp')} width="1336" height="1002"/>
   </div>;
 }

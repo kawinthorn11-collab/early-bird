@@ -1,7 +1,7 @@
 // Learning portfolio for the BU Global Explorer scholarship (English Language stream asks for evidence of steady effort):
 // study days, streaks, minutes, lessons finished with scores, mock tests and the student's own teach-back notes. Prints to A4 PDF.
 import { useMemo } from 'react';
-import { episodes, mocks, TRACKS } from './b2';
+import { episodes, mocks, TRACKS } from './studyOutline';
 import { useStore, dateKey } from './store';
 import { addDays, daysBetween, thaiDate, todayISO } from './dates';
 import type { Progress } from './types';

@@ -43,6 +43,14 @@ export default defineConfig(({ mode }) => ({
       name: 'lesson-outlines',
       enforce: 'pre',
       transform(source, id) {
+        if (id.endsWith('/clips.json?summaries')) {
+          const clips = JSON.parse(source) as Record<string,unknown>[];
+          return JSON.stringify(clips.map(({id,title_th,kind,channel,level,minutes})=>({id,title_th,kind,channel,level,minutes})));
+        }
+        if (id.endsWith('.json?headings')) {
+          const course = JSON.parse(source);
+          return JSON.stringify(course.units.map((unit: { id:string; title_th:string }) => [unit.id, unit.title_th]));
+        }
         if (!id.endsWith('.json?outline') && !id.endsWith('.json?examples')) return;
         const data = JSON.parse(source);
         if (id.endsWith('?examples')) {
@@ -51,7 +59,7 @@ export default defineConfig(({ mode }) => ({
           return JSON.stringify({ id: data.id, week: data.week, scenes });
         }
         const { scenes, notes, quiz, sections, ...outline } = data;
-        return JSON.stringify(outline);
+        return JSON.stringify(quiz ? { ...outline, questionCount: quiz.length } : outline);
       },
     },
     {

@@ -12,6 +12,7 @@ export const fieldNotes: Record<string, FieldNote> = fieldwork;
 export const clipTime = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2,'0')}`;
 export const courseVoice = (id: string) => 'denali/course/' + id + '.webm';
 export const meaningVoice = (id: string) => 'denali/meanings/' + id + '.webm';
+export const youtubeThumb = (v: LessonVideo) => 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg';
 export const youtubeWatch = (v: LessonVideo) => 'https://www.youtube.com/watch?v=' + v.id;
 export const youtubePlayer = (v: LessonVideo) =>
   'https://www.youtube-nocookie.com/embed/' + v.id + '?playsinline=1&rel=0&cc_lang_pref=en&cc_load_policy=1&autoplay=1';

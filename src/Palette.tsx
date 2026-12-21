@@ -1,70 +1,101 @@
-// Quick jump (⌘K / Ctrl+K or "/"): type a few letters of a page or a lesson title and press Enter.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from './store';
-import { PATH } from './path';
-import { MORE } from './Today';
 import { go } from './ui';
-import { BOOKS } from './bookCatalog';
-import { bookUrl, GENRES, STYLES } from './reading';
-import { guidePath, rounds, stagePath, unitPath, units } from './microPractice';
+import { findItems, scopes, type Hit, type Scope } from './searchIndex';
+import { Icon } from './Icon';
+import './jump.css';
 
-type Hit = { to: string; icon: string; label: string; note: string };
-
-const PLACES: Hit[] = [
-  { to: '/', icon: '☀️', label: 'เส้นทางเดนาลี', note: 'หน้าแรก ด่านของวันนี้' },
-  { to: '/path', icon: '📚', label: 'หลักสูตร BU', note: 'บทเรียนทุกวัน ฝึกสู่ B2' },
-  ...MORE,
-];
-const LIBRARY: Hit[] = BOOKS.map(book => ({
-  to: bookUrl(book.id), icon: '📖', label: book.title,
-  note: [GENRES[book.category], STYLES[book.style], book.level].join(' · '),
-}));
-const TRAIL: Hit[] = units.flatMap(u=>[
-  {to:unitPath(u.id),icon:'🏔️',label:'หน่วย '+u.id+' · '+u.title,note:'Denali · '+u.english},
-  {to:guidePath(u.id),icon:'📚',label:u.guide.phrase,note:'สอนวลี · '+u.guide.title},
-]);
-const SHORT: Hit[] = rounds.map(s=>({to:stagePath(s.id),icon:'🎧',label:s.goal,note:'ด่านฝึก · '+s.level+' · '+s.line}));
-const SHIFT: Hit[] = rounds.map(scene => ({
-  to: '/shift/' + scene.id, icon: '💬', label: scene.line,
-  note: ['Denali', scene.goal, scene.level].join(' · '),
-}));
+const PAGE = 18;
 
 export default function Palette({ onClose }: { onClose: () => void }) {
   const { p } = useStore();
   const [q, setQ] = useState('');
+  const [scope, setScope] = useState<Scope>('all');
   const [at, setAt] = useState(0);
+  const [limit, show] = useState(PAGE);
+  const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
-  const done = p.b2?.eps ?? {};
-  const hits = useMemo(() => {
-    const k = q.trim().toLowerCase();
-    const lessons: Hit[] = PATH.map((st) => ({ to: st.to, icon: done[st.id] ? '✅' : st.icon, label: st.title, note: `วันที่ ${st.day} · ${st.note}` }));
-    const all = k ? [...PLACES, ...TRAIL, ...SHORT, ...SHIFT, ...lessons, ...LIBRARY].filter((h) => `${h.label} ${h.note}`.toLowerCase().includes(k)) : PLACES;
-    return all.slice(0, 12);
-  }, [q, done]);
-  useEffect(() => { input.current?.focus(); }, []);
-  useEffect(() => setAt(0), [q]);
-  const open = (h: Hit) => { onClose(); go(h.to); };
-  return (
-    <div className="pal-back" onClick={onClose}>
-      <div className="pal" role="dialog" aria-modal="true" aria-label="ค้นหาด่วน" onClick={(e) => e.stopPropagation()}>
-        <input ref={input} value={q} placeholder="ค้นหาหนังสือ บทสนทนา หรือบทเรียน…" aria-label="ค้นหา" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-activedescendant={hits[at] ? `pal-${at}` : undefined}
-          onChange={(e) => setQ(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Escape') onClose();
-            else if (e.key === 'ArrowDown') { e.preventDefault(); setAt((n) => Math.min(hits.length - 1, n + 1)); }
-            else if (e.key === 'ArrowUp') { e.preventDefault(); setAt((n) => Math.max(0, n - 1)); }
-            else if (e.key === 'Enter' && hits[at]) open(hits[at]);
-          }} />
-        <ul id="pal-list" role="listbox">
-          {hits.map((h, i) => (
-            <li key={`${h.to}${i}`} id={`pal-${i}`} role="option" aria-selected={i === at} className={i === at ? 'on' : ''} onMouseEnter={() => setAt(i)} onClick={() => open(h)}>
-              <span aria-hidden="true">{h.icon}</span><b>{h.label}</b><small>{h.note}</small>
-            </li>
-          ))}
-          {!hits.length && <li className="pal-none">ไม่เจอ ลองคำอื่นดูนะ</li>}
-        </ul>
-        <p className="pal-keys"><kbd>↑</kbd><kbd>↓</kbd> เลือก · <kbd>Enter</kbd> เปิด · <kbd>Esc</kbd> ปิด</p>
+  const list = useRef<HTMLUListElement>(null);
+  const hits = useMemo(()=>findItems(q,scope), [q,scope]);
+  const items = hits.slice(0,limit);
+  const selected = items[at];
+  const open = (h:Hit) => { onClose(); go(h.to); };
+  useLayoutEffect(()=>{
+    const box=dialog.current!;
+    const viewport=window.visualViewport;
+    const resize=()=>{
+      if (viewport) box.style.setProperty('--visible',viewport.height+'px');
+    };
+    box.showModal();
+    input.current?.focus({preventScroll:true});
+    resize();
+    viewport?.addEventListener('resize',resize);
+    return ()=>{
+      viewport?.removeEventListener('resize',resize);
+      box.close();
+    };
+  },[]);
+  useLayoutEffect(()=>{
+    list.current?.scrollTo(0,0);
+  },[scope,q]);
+  const reset=()=>{setAt(0);show(PAGE);};
+  const move=(direction:number)=>{
+    const next=Math.max(0,Math.min(hits.length-1,at+direction));
+    if (next>=limit) show(limit+PAGE);
+    setAt(next);
+    requestAnimationFrame(()=>list.current?.children[next]?.scrollIntoView({block:'nearest'}));
+  };
+  return <dialog ref={dialog} aria-label="ค้นหาทั้งเว็บ" className="jump-dialog"
+    onCancel={e=>{e.preventDefault();onClose();}}
+    onClick={e=>{if(e.target===e.currentTarget)onClose();}}>
+    <div className="jump-panel">
+      <div className="jump-box">
+        <Icon name="search" size={23}/>
+        <input ref={input} value={q} placeholder="เช่น 12, IELTS, การเงิน" aria-label="ค้นหาด่าน คลิป หนังสือ หรือเมนู"
+          role="combobox" aria-expanded="true" aria-controls="jump-list" aria-autocomplete="list"
+          autoCapitalize="off" autoComplete="off" enterKeyHint="go" spellCheck={false}
+          aria-activedescendant={selected ? `jump-${at}` : undefined}
+          onChange={e=>{setQ(e.target.value);reset();}}
+          onKeyDown={e=>{
+            if (e.nativeEvent.isComposing) return;
+            if (e.key==='ArrowDown' || e.key==='ArrowUp') {
+              e.preventDefault();
+              move(e.key==='ArrowDown'?1:-1);
+            } else if (e.key==='Enter' && selected) { e.preventDefault(); open(selected); }
+          }}/>
+        {q && <button className="jump-clear" onClick={()=>{setQ('');reset();input.current?.focus();}}>ล้าง</button>}
+        <button onClick={onClose} className="jump-close" aria-label="ปิดการค้นหา"><Icon name="close" size={21}/></button>
       </div>
+      <div className="jump-scope" role="group" aria-label="เลือกประเภทผลการค้นหา">
+        {scopes.map(([key,label])=><button key={key} aria-pressed={scope===key} onClick={()=>{
+          setScope(key);reset();input.current?.focus({preventScroll:true});
+        }}>{label}</button>)}
+      </div>
+      <div className="jump-hint">
+        <span role="status">{!q && scope==='all'?'ไปที่หน้า':hits.length?'พบ '+hits.length+' รายการ':'ไม่พบผลการค้นหา'}</span>
+        <span>↑ ↓ เลือก · Enter เปิด · Esc ปิด</span>
+      </div>
+      <ul id="jump-list" ref={list} role="listbox" aria-label="ผลการค้นหา">
+        {items.map((h,i)=>{
+          const done=h.kind==='stage' && h.id && p.b2?.eps[h.id];
+          return <li key={h.to} id={`jump-${i}`} role="option" aria-selected={i===at} data-kind={h.kind}
+            onPointerMove={e=>{if(e.pointerType==='mouse')setAt(i);}} onClick={()=>open(h)}>
+            <i><Icon name={done?'check':h.mark} size={20}/></i>
+            <span><b>{h.label}</b><small>{done?'เรียนแล้ว · ':''}{h.note}</small></span>
+            <Icon name="next" size={16}/>
+          </li>;
+        })}
+      </ul>
+      {!items.length && <div className="jump-empty">
+        <Icon name="search" size={28}/>
+        <p>ลองใช้คำสั้นลง หรือใส่เลขด่าน 1 ถึง 246</p>
+        <button className="eb-tool" onClick={()=>{setScope('all');setQ('');reset();input.current?.focus();}}>เริ่มค้นหาใหม่</button>
+      </div>}
+      {hits.length>limit && <button className="jump-load" onClick={()=>{
+        setAt(limit);show(limit+PAGE);
+        input.current?.focus({preventScroll:true});
+        requestAnimationFrame(()=>list.current?.children[limit]?.scrollIntoView({block:'start'}));
+      }}>แสดงอีก {Math.min(PAGE,hits.length-limit)} รายการ <Icon name="down" size={15}/></button>}
     </div>
-  );
+  </dialog>;
 }

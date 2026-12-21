@@ -55,7 +55,7 @@ export function Trail({ unit }: {unit:Unit}) {
             <Icon name={note && note.due<=day?'repeat':note?'check':'book'} size={17}/>{note && note.due<=day?'ทวนวลี':'สอนวลี'}
           </button>
         </div>
-        <h1 id="unit-title">{unit.title}</h1>
+        <h2 id="unit-title">{unit.title}</h2>
         <p>{unit.goal}</p>
         <div className="trail-meter">
           <div role="progressbar" aria-label="ด่านที่ผ่านในหน่วยนี้" aria-valuenow={count} aria-valuemin={0} aria-valuemax={unit.lessons.length}>

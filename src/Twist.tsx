@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { shuffle } from './practice';
+import { shuffle } from './shuffle';
 import { sfx } from './audio';
 import { useStore, recordAnswer } from './store';
 import { cheer, comfort, LETTERS } from './ui';

@@ -18,6 +18,7 @@ import './study-room.css';
 import './stacks.css';
 import './trail.css';
 import './course-stages.css';
+import './denali-ui.css';
 
 document.documentElement.dataset.look = '3d';
 

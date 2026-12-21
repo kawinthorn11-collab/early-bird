@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { MCQ } from './types';
 import { QuestionCard } from './Quiz';
-import { shuffle } from './practice';
+import { shuffle } from './shuffle';
 import { useStore, recordAnswer } from './store';
 import { answerAt, courseDraft, saveRun, scoreOf, type CourseDraft } from './courseProgress';
 import { Icon } from './Icon';

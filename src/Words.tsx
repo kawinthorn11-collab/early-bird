@@ -138,7 +138,7 @@ export function Words({ start }: {start?:string}) {
             <option value="all">ทุกคำ</option><option value="lessons">จากด่าน</option><option value="books">จากหนังสือ</option><option value="hard">คำที่ยังยาก</option><option value="due">ถึงเวลาทวน</option></select></div>
         {!shown.length && <p>ยังไม่มีคำในกลุ่มนี้</p>}
         <div className="word-list">{shown.slice(0, max).map(card => <article className="eb-paper" key={keyOf(card)}>
-          <button className="word-title" aria-expanded={open === keyOf(card)} onClick={() => { stopAll(); setOpen(card.word === open ? '' : keyOf(card)); }}>
+          <button className="word-title" aria-expanded={open === keyOf(card)} onClick={() => { stopAll(); setOpen(keyOf(card) === open ? '' : keyOf(card)); }}>
             <strong lang="en">{card.word}</strong><span lang="en">{card.meaning}</span>
             <small>{card.difficult && 'คำยาก · '}{card.due <= today ? 'ทวนวันนี้' : thaiDate(card.due, false)}</small>
             <span aria-hidden="true">{open === keyOf(card) ? '−' : '＋'}</span>

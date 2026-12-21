@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { episodes, mocks, mockById, PHASES, TRACKS, weekOf, weekStart, asMCQ, type Track, type Mock } from './b2';
+import { PHASES, TRACKS, weekOf, weekStart, asMCQ, type Track, type Mock } from './lessonScript';
+import { episodes } from './studyOutline';
+import { mocks, mockById } from './courseMocks';
+import { ReviewCard } from './CourseReview';
 import { useStore, addXp, markDone } from './store';
 import { speak, stopAll, asset } from './audio';
 import { Pip } from './characters';
@@ -146,26 +149,6 @@ function StreakCard() {
   );
 }
 
-const allB2 = new Map(episodes.flatMap((e) => e.quiz.map((q, i) => { const m = asMCQ(q, `${e.id}-${i}`, e.title_en); return [m.id, m] as const; })));
-
-/** Spaced retrieval: questions from finished clips come back 1, 3, 7 and 16 days later. */
-function ReviewCard() {
-  const { p } = useStore();
-  const [open, setOpen] = useState(false);
-  const [done, setDone] = useState<[number, number] | null>(null);
-  const due = useMemo(() => Object.entries(p.srs).filter(([, v]) => v.due <= Date.now() && allB2.has(v.qid)).slice(0, 12), [open]);
-  if (!due.length && !done) return null;
-  if (done) return <Card className="review-card"><h3>ทวนเสร็จแล้ว {done[0]}/{done[1]}</h3><p className="muted small">ข้อที่ตอบถูกจะเว้นระยะยาวขึ้น ข้อที่ผิดจะกลับมาพรุ่งนี้</p></Card>;
-  return (
-    <Card className="review-card">
-      <h3>ทวนความจำ {due.length} ข้อจากคลิปที่ดูแล้ว</h3>
-      <p className="muted small">การดึงความจำออกมาตอนใกล้ลืม ทำให้จำได้นานกว่าการดูซ้ำ ใช้เวลาราว {Math.ceil(due.length / 3)} นาที</p>
-      {open ? <Quiz items={due.map(([, v]) => allB2.get(v.qid)!)} srsKeys={due.map(([k]) => k)} title="ทวนความจำ" onDone={(ok, n) => setDone([ok, n])} />
-        : <button className="primary" onClick={() => setOpen(true)}>เริ่มทวน →</button>}
-    </Card>
-  );
-}
-
 /** Plays a listening script once through (captions off, like the real test); the transcript opens after. */
 function ListenBox({ lines }: { lines: [string, string][] }) {
   const [state, setState] = useState<'idle' | 'play' | 'done'>('idle');
@@ -236,7 +219,7 @@ export function MockPage({ id }: { id: string }) {
   const mm = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
   return (
     <div className="mock">
-      <Back to="/" />
+      <Back to={history.state?.ebBack==='/path/find'?'/path/find':'/path/'+m.week} />
       <header className="ep-head tone-mock">
         <p className="ep-tags">
           {stop && <span className="ep-day">วันที่ <b>{stop.day}</b></span>}

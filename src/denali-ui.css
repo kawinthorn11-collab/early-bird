@@ -1,0 +1,252 @@
+/* Denali, from sunrise through a study session. Keep the learner's chosen type and theme. */
+:root[data-look] .app-shell .top {
+  padding-block:max(11px,env(safe-area-inset-top)) 11px; min-height:70px;
+  gap:clamp(12px,2.8vw,40px); box-shadow:0 3px 12px #123a3105;
+}
+:root[data-look] .top .brand { margin:0; min-height:42px; }
+:root[data-look] .top .find-btn {
+  display:flex; flex:1; gap:10px; min-width:0; justify-content:flex-start; max-width:450px; padding:6px 13px 6px 16px;
+  height:43px; border-radius:14px; color:var(--l-muted); background:var(--l-paper); border-color:var(--l-line);
+  font:400 16px/1.4 var(--font-body); box-shadow:inset 0 1px 3px #143e3105;
+}
+:root[data-look] .top .find-btn kbd { display:block; margin-left:auto; font:500 12px/1.55 var(--font-head); color:var(--l-muted); background:var(--l-card); padding:2px 7px; border:1px solid var(--l-line); border-radius:6px; }
+:root[data-look] .top .find-btn>span { text-overflow:ellipsis; white-space:nowrap; overflow:hidden; }
+:root[data-look] .top .top-tools { gap:9px; }
+:root[data-look] .top :is(.snow-toggle,.sound-toggle,.me-badge) { min-width:40px; height:40px; box-shadow:none; }
+:root[data-look] .top .snow-toggle.on { color:#30758a; background:#e9f6f9; border-color:#d6ebf0; }
+:root[data-look] .top .tiny-streak { gap:6px; color:#884621; font-size:14px; }
+:root[data-look] .top .tiny-streak svg { width:20px; height:20px; }
+:root[data-look] .top .lv { font-size:14px; padding-inline:13px; gap:4px; }
+:root[data-look] .top .me-badge { padding:2px; border-radius:50%; }
+:root[data-look] .app-shell .top :focus-visible { outline:3px solid var(--l-green); outline-offset:3px; }
+:root .top .xmas-garland { opacity:.82; height:13px; }
+:root .top .xmas-garland svg { transform:scaleY(.72); transform-origin:center top; }
+:root .top .sound-toggle.on .eq i { background:var(--l-card); }
+:root[data-look] .study-dock { gap:8px; padding-inline:max(10px,calc((100% - 954px)/2)); box-shadow:0 -4px 14px #133c2706; }
+:root[data-look] .study-dock button { font-weight:500; border-radius:14px; }
+:root[data-look] .study-dock button.on { color:var(--l-green); background:var(--l-tag); }
+:root[data-look] .study-dock button.on:after { content:""; position:absolute; top:-8px; left:28%; width:44%; border-radius:0 0 5px 5px; height:3px; background:var(--l-green); }
+@media(min-width:761px){
+  :root[data-look] { --dock-height:calc(70px + env(safe-area-inset-bottom)); }
+  :root[data-look] .study-dock { padding-block:9px calc(9px + env(safe-area-inset-bottom)); }
+  :root[data-look] .study-dock button { flex-direction:row; font-size:15px; gap:9px; }
+  :root[data-look] .study-dock button.on:after { top:-10px; }
+}
+@media(max-width:950px){
+  :root[data-look] .top .find-btn kbd { display:none; }
+  :root[data-look] .top .top-tools { gap:5px; }
+  :root[data-look] .top .lv { font-size:13px; padding-inline:8px; }
+}
+@media(max-width:760px){
+  :root[data-look] .app-shell .top { gap:7px; padding: max(8px,env(safe-area-inset-top)) 13px 8px; min-height:58px; }
+  :root[data-look] .top .brand { margin-right:auto; font-size:20px; }
+  :root[data-look] .top .brand svg { width:31px; height:31px; }
+  :root[data-look] .top .find-btn { flex:none; justify-content:center; width:40px; height:40px; padding:0; background:none; border-color:transparent; color:var(--l-ink); }
+  :root[data-look] .top .find-btn>span {display:none;}
+  :root[data-look] .top .tiny-streak { gap:3px; padding-inline:7px; font-size:12px; }
+  :root[data-look] .top .lv { font-size:12px; gap:3px; }
+  :root[data-look] .study-dock { padding-inline:6px; gap:2px; }
+  :root[data-look] .study-dock button { border-radius:12px; font-size:12px; gap:3px; }
+  :root[data-look] .study-dock button.on:after { top:-6px; }
+}
+@media(max-width:505px){
+  :root[data-look] .top .lv-count { display:none; }
+  :root[data-look] .top .top-tools .sound-spot:has(.on) { display:inline-flex; }
+  :root[data-look] .top .top-tools:has(.sound-toggle.on) .lv { display:none; }
+  :root[data-look] .app-shell .top { gap:4px; }
+  :root[data-look] .top .top-tools { gap:4px; }
+  :root[data-look] .top .lv { padding-inline:7px; }
+  :root[data-look] .top .tiny-streak svg { width:17px; height:17px; }
+  :root[data-look] .top .me-badge { width:37px; min-width:37px; height:37px; }
+  :root[data-look] .top .brand { font-size:18px; }
+}
+@media(max-width:374px){
+  :root[data-look] .app-shell .top { padding-inline:8px; gap:2px; }
+  :root[data-look] .top .lv { display:none; }
+  :root[data-look] .study-dock {padding-inline:2px;}
+  :root[data-look] .study-dock button { font-size:11px; }
+}
+
+:root[data-look]:is([data-route=home],[data-route=unit]) main.wrap { padding-top:24px; }
+:root[data-look] .lodge:not(.journal-page) { gap:22px; grid-template-columns:minmax(0,1fr); }
+.today-lesson {
+  position:relative; isolation:isolate; overflow:hidden; display:flex; align-items:center; min-height:clamp(255px,24vw,300px);
+  background:#133931; color:#fff; border-radius:26px; box-shadow:0 4px 0 #173e340c,0 16px 40px -28px #103b2c77;
+}
+.today-scenery { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:50% 29%; }
+.today-lesson::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#092e28f7 2%,#0e392fe3 25%,#12372f9e 41%,#12372f21 59%,transparent 69%); }
+.today-pair { position:absolute; width:31%; right:3.4%; bottom:4%; height:auto; max-height:89%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 6px 7px #341e1140); pointer-events:none; }
+.today-lead { width:54%; padding:31px 0 35px clamp(24px,3.8vw,49px); }
+:root[data-look] .today-lead>h1 { font:600 clamp(29px,3.3vw,44px)/1.28 var(--font-head); text-wrap:balance; text-align:left; margin:9px 0 2px; color:#fffefa; letter-spacing:-.025em; text-shadow:0 1px 7px #133e3459; }
+:root[data-look] .today-lead>h1.long-topic { font-size:clamp(24px,2.55vw,34px); }
+.today-lead p { margin:3px 0 0; color:#fffcde; font:400 19px/1.5 var(--font-body); text-wrap:pretty; }
+:root[data-look] .today-lesson button { margin:0; box-shadow:none; min-height:44px; gap:9px; padding:9px 16px; border-radius:14px; border:0; font:600 16px/1.45 var(--font-head); }
+:root[data-look] .today-lesson button:focus-visible { outline:3px solid white; outline-offset:4px; }
+:root[data-look] .today-lesson .today-link { padding:4px 0; font-size:15px; min-height:36px; color:#ffe2a4; background:none; }
+.today-link span { height:5px; width:5px; margin:0 1px; border-radius:50%; background:#ffe1a1; }
+.today-controls { display:flex; align-items:center; flex-wrap:wrap; gap:13px; margin-top:24px; }
+:root[data-look] .today-lesson .start-main {
+  font-size:17px; min-height:48px; padding:10px 23px; color:#fff;
+  background:#c32a49; border:1px solid #e05870; box-shadow:0 4px 0 #891832,0 9px 14px -8px #170603;
+}
+:root[data-look] .today-lesson .start-main:active { transform:translateY(3px); box-shadow:0 1px 0 #891832; }
+:root[data-look] .today-lesson .start-sample { background:#0c352d80; color:#fff; border:1px solid #ffffff7a; backdrop-filter:blur(5px); font-weight:500; min-height:48px; }
+:root[data-look] .today-lesson .start-sample[aria-pressed=true] { color:#ffe1a1; border-color:#ffe1a1; }
+.today-quick { margin:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:0; gap:15px; }
+:root[data-look] .today-quick button {
+  display:flex; gap:14px; padding:14px 17px; text-align:left; margin:0; border:1px solid var(--l-line);
+  background:var(--l-card); color:var(--l-ink); border-radius:18px; min-width:0; box-shadow:var(--l-shadow);
+}
+.today-quick .field-art { flex:none; width:clamp(41px,4.4vw,59px); height:auto; }
+.today-quick button>span { display:grid; gap:2px; }
+.today-quick b { font:600 18px/1.4 var(--font-head); }
+.today-quick small { color:var(--l-muted); font:400 15px/1.4 var(--font-body); }
+.today-quick .eb-icon { margin-left:auto; color:var(--l-muted); }
+.denali-name { display:inline-flex; align-items:center; gap:10px; font:600 24px/1.35 var(--font-head); }
+.denali-name svg { color:var(--l-green); }
+:root .lodge .trail-heading { margin:5px 0 -9px; }
+:root .lodge .trail-heading .eb-link { padding-inline:0; }
+@media(hover:hover){
+  :root[data-look] .today-lesson .start-main:hover { background:#da3455; }
+  :root[data-look] .today-lesson .start-sample:hover { background:#0f4036e0; border-color:white; }
+  :root[data-look] .today-lesson .today-link:hover { text-decoration:underline; text-underline-offset:4px; }
+  :root[data-look] .today-quick button:hover { border-color:var(--l-green); }
+  :root[data-look] .top .find-btn:hover { border-color:var(--l-green); }
+}
+@media(max-width:1050px) {
+  .today-quick { gap:10px; }
+  :root[data-look] .today-quick button { gap:11px; padding:14px 13px; }
+  .today-quick b { font-size:16px; }
+  .today-quick small { font-size:14px; }
+  .today-quick .eb-icon { display:none; }
+  .today-lead { width:61%; }
+  .today-lesson::before { background:linear-gradient(90deg,#0e342df0,#143b32e3 28%,#15382dac 46%,transparent 70%); }
+}
+@media(max-width:820px) {
+  :root[data-look] .today-quick button { gap:7px; padding:10px; justify-content:center; }
+  .today-quick small { display:none; }
+  .today-quick b { font-size:15px; }
+  .today-pair { width:34%; }
+  .today-lead { padding:18px 0 24px 27px; }
+  .today-controls { margin-top:18px; gap:9px; }
+  :root[data-look] .today-lesson :is(.start-main,.start-sample) { font-size:15px; padding-inline:13px; min-height:44px; }
+}
+@media(max-width:660px) {
+  :root[data-look]:is([data-route=home],[data-route=unit]) main.wrap { padding:17px 13px 25px; }
+  :root[data-look] .lodge:not(.journal-page) { gap:15px; }
+  .today-lesson { min-height:225px; border-radius:21px; }
+  .today-scenery { object-position:67% center; }
+  .today-lead { width:61%; padding:15px 0 19px 20px; }
+  .today-lesson::before { background:linear-gradient(90deg,#0e342dfa,#0f3b30db 34%,#0b3029a1 53%,transparent 79%); }
+  .today-pair { width:40%; bottom:8%; right:1%; }
+  :root[data-look] .today-lead>h1 { font-size:clamp(22px,5.6vw,29px); line-height:1.36; margin:4px 0 6px; }
+  :root[data-look] .today-lead>h1.long-topic { font-size:21px; }
+  .today-lead p { font-size:15px; line-height:1.4; text-wrap:balance; }
+  :root[data-look] .today-lesson .today-link { font-size:13px; gap:6px; }
+  .today-controls { margin-top:14px; gap:6px; }
+  :root[data-look] .today-lesson :is(.start-main,.start-sample) { padding-inline:11px; gap:6px; font-size:14px; }
+  .today-quick { gap:8px; }
+  :root[data-look] .today-quick button { flex-direction:column; gap:5px; padding:9px 1px; border-radius:15px; }
+  .today-quick b { font-size:13px; }
+  .today-quick .field-art { width:43px; }
+  .denali-name { gap:6px; font-size:20px; }
+  :root .lodge .trail-heading { margin:0 0 -10px; }
+  .trail-heading .trail-today { display:none; }
+}
+@media(max-width:490px) {
+  .today-pair { width:44%; bottom:24%; }
+  .today-lead { width:100%; padding-left:17px; padding-right:15px; }
+  .today-lead h1,.today-lead p { max-width:56%; }
+  .today-lesson { min-height:216px; align-items:flex-start; }
+  .today-scenery { object-position:61% center; }
+  .today-lesson::before { background:linear-gradient(90deg,#0d342df7 0%,#10382dde 28%,#10382da8 48%,transparent 72%),linear-gradient(0deg,#092d2999,transparent 43%); }
+  .today-controls { margin-top:17px; gap:10px; }
+  .today-quick b { font-size:12.5px; }
+}
+@media(max-width:370px) {
+  .today-lead { padding-inline:14px; }
+  .today-quick { gap:5px; }
+  .today-quick b { font-size:11.5px; }
+  .today-quick .field-art { width:37px; }
+  :root[data-look] .today-lesson :is(.start-main,.start-sample) { font-size:13px; padding-inline:9px; }
+  :root[data-look] .today-lead>h1,.denali-name { font-size:19px; }
+}
+
+/* Both paths use the same field, signs and pressable stops. */
+.today-pair { z-index:0; }
+.today-lead { position:relative; }
+.today-lesson::after { content:""; position:absolute; right:-10%; bottom:-33%; height:49%; width:50%; border-radius:62% 39% 0 0; background:linear-gradient(150deg,#788f42 0%,#2c4c2a 75%); z-index:-1; opacity:.94; transform:rotate(-3deg); }
+.today-lesson::before { background:linear-gradient(90deg,#092e28f7 2%,#0e392fe8 25%,#12372fc7 44%,#12372f22 61%,transparent 69%); }
+@media(max-width:800px) { .today-lesson::before { background:linear-gradient(90deg,#0d342df7 0%,#10382de6 28%,#10382dbb 51%,transparent 76%),linear-gradient(0deg,#092d2999,transparent 44%); } }
+@media(max-width:490px) {
+  .today-pair { bottom:28%; width:43%; }
+  .today-lesson::after {height:54%; width:69%; right:-13%; bottom:-19%; background:radial-gradient(ellipse 66% 65% at 59% 3%,#7c8e44,#284d2deb 63%,transparent); opacity:.94; }
+}
+:root[data-look] .trail-head #unit-title { font:600 clamp(24px,2.3vw,30px)/1.3 var(--font-head); color:white; margin:10px 0 3px; text-align:left; }
+:root[data-look] .trail-learn .open-unit { min-height:39px; }
+:root[data-look] .trail-learn .short-guide { background:#fff1c9; }
+.trail-layout .trail-head { background:#174e40; }
+:root[data-route=home] .trail-copy { max-width:none; position:relative; padding:20px 26px; }
+:root[data-route=home] .trail-copy #unit-title { margin:0 0 5px; }
+:root[data-route=home] .trail-copy p { margin-bottom:0; max-width:64%; }
+:root[data-route=home] .trail-learn { position:absolute; top:16px; right:24px; }
+:root[data-route=home] .trail-copy .trail-meter { position:absolute; right:24px; bottom:19px; }
+:root[data-route=home] .trail-meter i { width:15px; }
+:root[data-route=home] .trail-head .denali-sky { display:none; }
+:root[data-route=home] .trail-head::before { display:none; }
+:root .alpine { --row:97px; }
+.alpine .meadow { background:#f4f8e9; }
+.alpine .meadow>img { width:100%; height:100%; object-fit:fill; }
+.alpine .route-line path { stroke:#6c925f; stroke-width:4px; stroke-dasharray:3 10; }
+.alpine .route-line .travelled { stroke:#237753; stroke-width:5px; stroke-dasharray:none; }
+:root .alpine .station-name { color:#274436; padding:6px 9px; border-radius:14px; }
+:root .alpine .station-name b { color:#183b2b; text-shadow:0 1px 5px #fffffb,0 1px 7px #fffffb; }
+:root .alpine .station-name small { color:#405838; text-shadow:0 0 3px #fff,0 0 5px #fffffb; }
+:root .alpine .current .station-name { background:#fffefa; border:1.5px solid #e2cab2; padding:10px 15px; box-shadow:0 3px 0 #ae97542b,0 4px 12px -5px #133e2c24; }
+:root .alpine .current .station-name small { color:#b22745; }
+:root .alpine .passed .station-name small { color:#176543; }
+:root[data-look] .alpine-steps .station { gap:13px; --face:#fffefa; --edge:#aac2a1; --line:#bfd1b5; --paint:#236449; }
+:root[data-look] .alpine-steps .locked .station { --face:#fff9e8; --line:#e9dbb8; --paint:#64705b; --edge:#cdbe98; }
+.way-title { display:flex; align-items:center; gap:18px; }
+.way-title>span { font:500 15px/1.4 var(--font-head); color:var(--l-green); border-left:1px solid var(--l-line); padding-left:18px; }
+:root[data-look] .way-header h1 { font-size:clamp(26px,2.6vw,36px); margin:0; }
+:root[data-look] .way-next>.way-picture { position:relative; padding:0; height:clamp(128px,12.5vw,166px); isolation:isolate; }
+.way-picture img { display:block; height:100%; width:100%; object-fit:contain; object-position:center bottom; padding:20px 0 7px; }
+.way-picture .way-landscape { position:absolute; inset:0; z-index:-1; object-fit:cover; padding:0; object-position:65% 42%; }
+:root .way-record progress { appearance:none; width:100%; background:var(--l-line); accent-color:var(--l-green); border-radius:100px; overflow:hidden; height:8px; border:none; }
+.way-record progress::-webkit-progress-bar { background:var(--l-line); }
+.way-record progress::-webkit-progress-value { background:var(--l-green); border-radius:100px; }
+@media(max-width:1030px) {
+  :root[data-route=home] .trail-copy p { max-width:51%; }
+  :root[data-route=home] .trail-copy { padding:17px 20px; }
+  :root[data-route=home] .trail-learn { right:17px; top:14px; }
+  :root[data-route=home] .trail-copy .trail-meter { right:18px; bottom:16px; }
+}
+@media(max-width:680px) {
+  :root[data-route=home] .trail-copy { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; align-items:center; padding:13px 15px 15px; }
+  :root[data-route=home] .trail-learn { position:static; grid-column:1/-1; }
+  :root[data-route=home] .trail-copy #unit-title { font-size:21px; margin:3px 0 0; }
+  :root[data-route=home] .trail-copy .trail-meter { position:static; grid-row:2; grid-column:2; margin-top:5px; }
+  :root[data-route=home] .trail-copy p { grid-column:1/-1; max-width:none; margin:0; font-size:15px; }
+  :root[data-route=home] .trail-meter i {width:11px;}
+  :root[data-look] .alpine-steps .station { gap:9px; }
+  :root .alpine .current .station-name { padding:8px 10px; }
+  :root .alpine .station-name { padding-inline:6px; }
+  :root .alpine .station-name b { font-size:16px; }
+  :root .alpine .station-name small { font-size:12px; }
+  .way-title { gap:12px; }
+  .way-title>span { font-size:14px; padding-left:12px; }
+  :root .alpine .meadow>img { opacity:.92; }
+}
+@media(max-width:490px){
+  .way-title { justify-content:space-between; }
+  .way-title>span { border:0; }
+  :root .alpine .station-name b {font-size:15px;}
+  :root .alpine .station-name small {font-size:11.5px;}
+  :root .course-map .alpine .current .station-name { padding:6px 8px; }
+}
+@media(max-width:359px){
+  :root .alpine .station-name b {font-size:14px;}
+  :root .alpine .station-name small {font-size:11px;}
+  :root[data-route=home] .trail-copy .trail-meter>div { display:none; }
+}

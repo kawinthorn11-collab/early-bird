@@ -14,6 +14,7 @@ const MockPage = lazy(() => import('./B2Page').then((m) => ({ default: m.MockPag
 const PortfolioPage = lazy(() => import('./Portfolio').then((m) => ({ default: m.PortfolioPage })));
 const TodayPage = lazy(() => import('./Today').then((m) => ({ default: m.TodayPage })));
 const PathPage = lazy(() => import('./CourseMap').then((m) => ({ default: m.PathPage })));
+const CourseReview = lazy(() => import('./CourseReview'));
 const VideoShelf = lazy(() => import('./VideoShelf'));
 const MorePage = lazy(() => import('./Today').then((m) => ({ default: m.MorePage })));
 const AccountPage = lazy(() => import('./Account').then((m) => ({ default: m.AccountPage })));
@@ -68,10 +69,13 @@ import { startMemberSync } from './membership';
 export const APP_NAME = 'Early Bird';
 
 function useHash() {
-  const [h, setH] = useState(location.hash.slice(1) || '/');
+  // A list can refine its URL in place. Remount on real navigation even if
+  // the new hash happens to equal the one that first mounted the list.
+  const [entry, setEntry] = useState({ path:location.hash.slice(1) || '/', key:0 });
   useEffect(() => {
     const f = () => {
-      setH(location.hash.slice(1) || '/'); scrollStudy();
+      const path=location.hash.slice(1) || '/';
+      setEntry(e=>({path,key:e.key+1})); scrollStudy();
       const still = reducedMotion();
       document.querySelector('main.wrap')?.animate(
         still ? [{ opacity: 1 }, { opacity: 1 }]
@@ -80,7 +84,7 @@ function useHash() {
     };
     addEventListener('hashchange', f); return () => removeEventListener('hashchange', f);
   }, []);
-  return h;
+  return entry;
 }
 
 /** Level chip that floats every real XP gain above the header, and celebrates once when the level goes up. */
@@ -98,7 +102,7 @@ function XpChip({ xp }: { xp: number }) {
   }, [xp]);
   return (
     <>
-      <span className={`lv ${gain ? 'bump' : ''}`} key={`lv${gain?.id ?? ''}`}>Lv.{level(xp)} · <Ticker value={xp} id="xp" /> XP</span>
+      <span className={`lv ${gain ? 'bump' : ''}`} key={`lv${gain?.id ?? ''}`}><span className="lv-count">Lv.{level(xp)} · </span><Ticker value={xp} id="xp" /> XP</span>
       {gain && <div className={`xp-toast ${gain.up ? 'level-up' : ''}`} key={gain.id} role="status">
         <span>+{gain.n} XP</span>{gain.up && <b>เลเวลอัป! Lv.{gain.up}</b>}
       </div>}
@@ -107,8 +111,8 @@ function XpChip({ xp }: { xp: number }) {
 }
 
 const TABS: { path: string; icon: SymbolName; label: string; match: string[] }[] = [
-  { path: '', icon: 'trail', label: 'เส้นทาง', match: ['', 'unit', 'mini', 'guide', 'check'] },
-  { path: 'path', icon: 'path', label: 'บทเรียน', match: ['path', 'b2', 'clips', 'toeic', 'games', 'ep', 'mock', 'clip'] },
+  { path: '', icon: 'home', label: 'วันนี้', match: ['', 'unit', 'mini', 'guide', 'check'] },
+  { path: 'path', icon: 'trail', label: 'บทเรียน', match: ['path', 'b2', 'clips', 'toeic', 'games', 'ep', 'mock', 'clip'] },
   { path: 'books', icon: 'book', label: 'ห้องสมุด', match: ['books', 'read', 'words'] },
   { path: 'shift', icon: 'speech', label: 'ฝึกพูด', match: ['shift','speak','survival','interview','builder','tutor'] },
   { path: 'journal', icon: 'journal', label: 'บันทึก', match: ['journal','portfolio','notion-done'] },
@@ -117,7 +121,7 @@ const TABS: { path: string; icon: SymbolName; label: string; match: string[] }[]
 
 export default function App() {
   const { ready, p, s, setSettings } = useStore();
-  const h = useHash();
+  const {path:h,key:entry} = useHash();
   const xmas = useTheme();
   useStudyTimer();
   useEffect(startMemberSync, []);
@@ -127,10 +131,12 @@ export default function App() {
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       const typing = (e.target as HTMLElement).closest?.('input, textarea, select, [contenteditable="true"]');
+      if (document.querySelector('dialog[open]:not(.jump-dialog)')) return;
       if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); setPal((v) => !v); }
     };
     addEventListener('keydown', key); return () => removeEventListener('keydown', key);
   }, []);
+  useEffect(() => { setPal(false); }, [h]);
   const [, a = '', b, c] = h.split('/');
   const route = a.replace(/[^a-z0-9-]/g, '') || 'home';
   useEffect(() => { document.documentElement.dataset.route = route; }, [route]);
@@ -142,7 +148,7 @@ export default function App() {
     case 'guide': page = <Guide key={b} id={b}/>; break;
     case 'check': page = <Checkpoint key={b} id={b}/>; break;
     case 'journal': page = <Journal/>; break;
-    case 'path': page = b==='videos' ? <VideoShelf selected={c} /> : <PathPage key={b} weekParam={Number(b)} />; break;
+    case 'path': page = b==='review' ? <CourseReview/> : b==='videos' ? <VideoShelf selected={c} /> : <PathPage key={b} listing={b==='find'} weekParam={Number(b==='find'?c:b)} />; break;
     case 'books': page = <Library subject={b} />; break;
     case 'read': page = <Reader id={b} start={c} />; break;
     case 'words': page = <Words start={b} />; break;
@@ -196,9 +202,9 @@ export default function App() {
           <svg width="37" height="37" viewBox="0 0 40 40" fill="none"><path d="M4 21Q6 9 18 13C21 2 35 6 34 17Q36 30 23 34Q10 37 4 21" fill="#c72f49" />
           <path d="M2 17q9 5 21 4-4 11-14 6Z" fill="#f68d63"/><path d="m32 15 7 4-7 3Z" fill="#efa527"/><circle fill="#fff6de" cx="27" cy="15" r="4"/><circle fill="#44222a" cx="28" cy="15" r="2"/><path d="m15 33-1 4m10-4 1 4" stroke="#ae5c23" strokeWidth="2" strokeLinecap="round"/></svg>
           </span>{APP_NAME}<small className="brand-sub">BU</small></button>
+        <button className="find-btn" onClick={() => setPal(true)} aria-label="ค้นหาด่วน" aria-haspopup="dialog" aria-expanded={pal} title="ค้นหาด่วน (⌘K หรือ /)"><Icon name="search" size={19}/><span>ค้นหาด่าน คลิป หรือหนังสือ</span><kbd>{/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K'}</kbd></button>
         <div className="top-tools">
-          <button className="find-btn" onClick={() => setPal(true)} aria-label="ค้นหาด่วน" title="ค้นหาด่วน (⌘K หรือ /)"><Icon name="search" size={18}/><kbd>⌘K</kbd></button>
-          <button className={`snow-toggle ${xmas ? 'on' : ''}`} aria-pressed={xmas} aria-label={xmas ? 'ปิดหิมะและไฟคริสต์มาส' : 'เปิดหิมะและไฟคริสต์มาส'} title={xmas ? 'ปิดหิมะและไฟคริสต์มาส' : 'เปิดหิมะและไฟคริสต์มาส'} onClick={() => setSettings({ season: xmas ? 'off' : 'on' })}><span aria-hidden="true">❄️</span></button>
+          <button className={`snow-toggle ${xmas ? 'on' : ''}`} aria-pressed={xmas} aria-label={xmas ? 'ปิดหิมะและไฟคริสต์มาส' : 'เปิดหิมะและไฟคริสต์มาส'} title={xmas ? 'ปิดหิมะและไฟคริสต์มาส' : 'เปิดหิมะและไฟคริสต์มาส'} onClick={() => setSettings({ season: xmas ? 'off' : 'on' })}><Icon name="snow" size={20}/></button>
           <span className="sound-spot">
             <button className={`sound-toggle ${s.music ? 'on' : ''}`} aria-pressed={s.music} title={s.music ? 'ปิดเสียงประกอบ' : 'เปิดเสียงประกอบ'} onClick={() => setSettings({ music: !s.music })}>
               <span className="eq" aria-hidden="true"><i /><i /><i /></span><span className="sr">เสียงประกอบ</span>
@@ -219,7 +225,7 @@ export default function App() {
       <NotionAutoLog />
       {TUTOR_API && !practice && !['home','unit','journal','books','tutor','more','account','privacy','path','pet','ep','mock'].includes(route) && <button className="tutor-fab" onClick={() => { sessionStorage.setItem('eb-tutor-from', location.hash); go('/tutor'); }} title="ถาม Mr.Pete"><span className={route === 'home' ? 'pete-icon' : ''} aria-hidden="true">{route === 'home' ? '' : '🎓'}</span><b>ถาม Mr.Pete</b></button>}
       <div className="study-viewport">
-      <LoanDesk view={['home','unit','books','read'].includes(route) ? h : null}><main className="wrap"><div className="page-in" key={h}><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></div></main></LoanDesk>
+      <LoanDesk view={['home','unit','books','read'].includes(route) ? h : null}><main className="wrap"><div className="page-in" key={entry}><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></div></main></LoanDesk>
       {!practice && <footer className="foot">
         <Disclaimer />
         <p>เตรียมตัวจากรายละเอียดหลักสูตร สาขาวิชาภาษาอังกฤษ (V.67.3), Year Plan 2570 และปฏิทินการศึกษา 2570 ที่มหาวิทยาลัยเผยแพร่ เนื้อหาจริงในห้องขึ้นกับอาจารย์ผู้สอน วันที่อาจเปลี่ยนตามประกาศของมหาวิทยาลัย</p>

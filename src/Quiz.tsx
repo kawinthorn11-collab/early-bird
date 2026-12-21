@@ -1,12 +1,16 @@
 import { useEffect, useMemo, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
-import { shuffled } from './practice';
+import { shuffled } from './shuffle';
 import { sfx } from './audio';
 import { Check, burst, cheer, comfort, flash, rich, LETTERS } from './ui';
 import { announceAnswer } from './motion';
-import { useStore, recordAnswer } from './store';
-import { skillName } from './content';
-import { unitById } from './courses';
+import { useStore, recordAnswer, markDone } from './store';
+import skills from '../content/skills.json';
 import type { MCQ } from './types';
+
+// A hint needs only the name of the skill or unit, not the other courses' question banks.
+const units = new Map(Object.values(import.meta.glob<[string,string][]>('../content/courses/*.json',
+  {eager:true,query:'?headings',import:'default'})).flat());
+const skillName = (id:string) => skills.find(s=>s.id===id)?.name_th ?? id;
 
 /** Feedback panel shown after every answer: why the right one is right AND why each wrong option is wrong. */
 export function Explain({ q, picked }: { q: MCQ; picked: number }) {
@@ -23,7 +27,7 @@ export function Explain({ q, picked }: { q: MCQ; picked: number }) {
           {q.options.map((o, i) => i !== q.answer && <li key={i}><b>{o}</b>: {q.why_wrong[i]}</li>)}
         </ul>
       )}
-      <div className="muted small">{unitById(q.skill) ? `หน่วย: ${unitById(q.skill)!.title_th}` : `กฎ: ${skillName(q.skill)}`}</div>
+      <div className="muted small">{units.has(q.skill) ? `หน่วย: ${units.get(q.skill)}` : `กฎ: ${skillName(q.skill)}`}</div>
     </div>
   );
 }
@@ -62,8 +66,8 @@ export function QuestionCard({ q, onAnswered, context, selected }: { q: MCQ; sel
 }
 
 /** Runs a list of questions one by one. Records stats + SRS for each answer. */
-export function Quiz({ items, onDone, title, srsKeys, context, onIndex }: {
-  items: MCQ[]; onDone: (score: number, total: number) => void; title?: string; srsKeys?: string[]; context?: (q: MCQ) => ReactNode; onIndex?: (i: number) => void;
+export function Quiz({ items, onDone, title, srsKeys, context, onIndex, completionKey }: {
+  items: MCQ[]; onDone: (score: number, total: number) => void; title?: string; srsKeys?: string[]; context?: (q: MCQ) => ReactNode; onIndex?: (i: number) => void; completionKey?:string;
 }) {
   // True/False/Not Given keeps its fixed order, like the real IELTS paper
   const qs = useMemo(() => items.map((q) => (q.options.some((o) => /^not given$/i.test(o)) ? q : shuffled(q))), [items]);
@@ -85,7 +89,10 @@ export function Quiz({ items, onDone, title, srsKeys, context, onIndex }: {
         setAnswered(true);
         setMarks((m) => [...m, ok]);
         if (ok) setScore((s) => s + 1);
-        update((p) => recordAnswer(p, items[i], ok, srsKeys?.[i]));
+        update((p) => {
+          recordAnswer(p, items[i], ok, srsKeys?.[i]);
+          if (completionKey && i+1===items.length) markDone(p,completionKey);
+        });
       }} />
       {answered && (
         <button className="primary next" onClick={() => {

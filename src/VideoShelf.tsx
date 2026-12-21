@@ -1,18 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { asset } from './audio';
 import { LoginGate } from './Account';
 import { CourseVideo } from './CourseVideo';
 import { Icon } from './Icon';
-import { cacheKey, clipTime, fieldNotes, VIDEO_CACHE } from './lessonMedia';
+import { cacheKey, clipTime, fieldNotes, youtubeThumb, VIDEO_CACHE } from './lessonMedia';
 import { FREE_DAYS, useSignedIn } from './membership';
 import { LESSON_STOPS, stageNumber } from './path';
-import { picsOf } from './pics';
+import { CourseTabs } from './CourseTabs';
 import { episodes, TRACKS } from './studyOutline';
-import { go, scrollStudy, studyY } from './ui';
+import { go, listState, openFromList, scrollStudy } from './ui';
 
 const defaults = { query:'', topic:'', level:'', mode:'', limit:12 };
-let last = defaults;
-let previousScroll = 0;
+let previousClip = '';
 const catalogue = episodes.map((ep,i) => {
   const {video,cue,focus,line} = fieldNotes[ep.id];
   const search = [ep.id,ep.title_th,ep.title_en,video.title,video.channel,focus,line,cue,TRACKS[ep.track].th].join(' ').toLowerCase();
@@ -31,7 +30,7 @@ function ClipRoom({ id }: {id:string}) {
     </div>
     <article className="cw-card eb-paper">
       <h1>{stop.title}</h1>
-      <CourseVideo note={note} poster={asset(picsOf(id)[0]?.file ?? 'denali/pete-punch.webp')} back={()=>go(stop.to)}/>
+      <CourseVideo note={note} back={()=>go(stop.to)}/>
       <div className="cw-foot">
         <button className="eb-link" onClick={()=>go('/path/videos')}>เลือกคลิปอื่น</button>
         <button className="eb-primary" onClick={()=>go(stop.to)}>เรียนด่านนี้ <Icon name="arrow" size={17}/></button>
@@ -41,18 +40,19 @@ function ClipRoom({ id }: {id:string}) {
 }
 
 export default function VideoShelf({selected}:{selected?:string}) {
-  return selected && LESSON_STOPS.some(s=>s.id===selected) ? <ClipRoom id={selected}/> : <Collection/>;
+  return selected && LESSON_STOPS.some(s=>s.id===selected) ? <ClipRoom id={selected}/> : <Collection short={selected==='short'}/>;
 }
 
-function Collection() {
+function Collection({short}:{short:boolean}) {
   const signed=useSignedIn();
-  const [f,set]=useState(last);
+  const [entry]=useState(()=>listState('/path/videos',short ? {...defaults,mode:'short'} : defaults));
+  const [f,set]=useState(entry.filters);
   const [stored,found]=useState(new Set<string>());
   const [ready,checked]=useState(false);
-  const first=useRef(true);
   const update=(patch:Partial<typeof f>)=>{
-    last={...f,limit:12,...patch};
-    set(last);
+    const next={...f,limit:12,...patch};
+    set(next);
+    if (next.mode!==f.mode) history.replaceState(history.state,'','#/path/videos'+(next.mode==='short'?'/short':''));
   };
   useEffect(()=>{
     let active=true;
@@ -69,14 +69,10 @@ function Collection() {
     return ()=>{ active=false; };
   },[]);
   useEffect(()=>{
-    if (!first.current || !ready) return;
-    const raf=requestAnimationFrame(()=>{
-      if(previousScroll)scrollStudy(previousScroll);
-      first.current=false;
-      previousScroll=0;
-    });
+    if (!ready || entry.y===undefined) return;
+    const raf=requestAnimationFrame(()=>scrollStudy(entry.y));
     return ()=>cancelAnimationFrame(raf);
-  },[ready]);
+  },[ready,entry]);
   const q=f.query.trim().toLowerCase();
   const list = catalogue.filter(c=>{
     if(f.topic && c.ep.track!==f.topic || f.level && c.ep.level!==f.level) return false;
@@ -85,18 +81,32 @@ function Collection() {
     return /^\d+$/.test(q) ? c.number===+q : q.split(/\s+/).every(word=>c.search.includes(word));
   });
   const open=(id:string)=>{
-    previousScroll=studyY();
-    go('/path/videos/'+id);
+    previousClip=id;
+    openFromList('/path/videos',f,'/path/videos/'+id);
+  };
+  const canPlay = list.filter(c=>signed===true || c.day<=FREE_DAYS);
+  const shuffle=()=>{
+    const choices=canPlay.filter(c=>c.ep.id!==previousClip);
+    const pool=choices.length?choices:canPlay;
+    if (pool.length) open(pool[Math.floor(Math.random()*pool.length)].ep.id);
   };
   const modes=[
-    ['', 'ทั้งหมด'], ['short','ไม่เกิน 3 นาที'], ['available','มี MP4'], ['stored','เก็บไว้ '+stored.size],
-    ...(signed===false ? [['free','ลองฟรี']] : []),
+    ['', 'ทั้งหมด'], ['short','≤ 3 นาที'], ['available','MP4'], ['stored','เก็บไว้ '+stored.size],
+    ...(signed===false ? [['free','ฟรี']] : []),
   ];
   return <div className="path-lodge wayfinder video-shelf">
     <header className="way-header">
-      <div><span className="eb-kicker">EARLY BIRD · LISTENING</span><h1>คลิปประจำด่าน</h1></div>
-      <button className="eb-tool" onClick={()=>go('/path')}><Icon name="trail" size={17}/> บทเรียน</button>
+      <div className="way-title"><h1>คลิปประจำด่าน</h1><span>{catalogue.length} คลิป</span></div>
+      <CourseTabs active="videos"/>
     </header>
+    <div className="cinema-spot">
+      <img width="150" height="100" src={asset('denali/listen-pals.webp')} alt=""/>
+      <div>
+        <h2>วันนี้ฟังอะไรดี</h2>
+        <p>{canPlay.length?'สุ่มจากคลิปที่เปิดได้ในรายการนี้':'ลองเปลี่ยนตัวกรองเพื่อสุ่มฟัง'}</p>
+      </div>
+      <button className="eb-primary" disabled={!canPlay.length} onClick={shuffle}><Icon name="dice" size={20}/> สุ่มคลิป</button>
+    </div>
     <div className="path-filters">
       <label className="stacks-search"><Icon name="search"/>
         <input type="search" aria-label="ค้นหาคลิป" value={f.query} onChange={e=>update({query:e.target.value})} placeholder="เลขด่าน วลี ชื่อเรื่อง หรือช่อง"/>
@@ -115,20 +125,28 @@ function Collection() {
     </div>
     <div className="cinema-total">
       <span role="status">{!ready && f.mode==='stored'?'กำลังตรวจคลิป…':list.length+' คลิป'}</span>
-      <a className="eb-link" download="Early-Bird-Videos.csv" href={asset('course-videos.csv')}>รายชื่อและที่มา CSV ↓</a>
+      {f.mode||f.level||f.query||f.topic
+        ? <button className="eb-link" onClick={()=>update(defaults)}><Icon name="close" size={16}/> ล้างตัวกรอง</button>
+        : <a className="eb-link" download="Early-Bird-Videos.csv" href={asset('course-videos.csv')}>รายชื่อและที่มา CSV ↓</a>}
     </div>
     {list.length ? <div className="cinema-grid">
       {list.slice(0,f.limit).map(({ep,number,focus,video,day})=>{
         const saved=stored.has(ep.id);
         const gated=signed===false&&day>FREE_DAYS;
         return <button key={ep.id} className="cinema-item" data-track={ep.track} onClick={()=>open(ep.id)}>
-          <span className="cinema-art"><span className="cinema-stamp">ด่าน {number} · {ep.level}</span>
-            <strong lang="en">{focus}</strong>
-            <span className="cinema-clock"><Icon name={gated?'lock':'play'} filled={!gated} size={15}/>{clipTime(video.seconds)}</span>
+          <span className="cinema-visual">
+            <span className="cinema-art">
+              <Icon name="headset" size={42}/>
+              <img alt="" loading="lazy" decoding="async" width={320} height={180}
+                src={youtubeThumb(video)} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.hidden=true;}}/>
+              <span className="cinema-clock"><Icon name={gated?'lock':'play'} filled={!gated} size={14}/>{clipTime(video.seconds)}</span>
+            </span>
+            <span className="cinema-stamp">ด่าน {number} · {ep.level}</span>
           </span>
           <span className="cinema-text">
             <b>{ep.title_th}</b>
             <span lang="en">{video.title}</span>
+            <strong lang="en"><Icon name="headset" size={15}/>{focus}</strong>
             <small>{video.channel}{saved?' · เก็บแล้ว':video.file?' · MP4':''}</small>
           </span>
         </button>;

@@ -4,7 +4,8 @@ import { reducedMotion } from './motion';
 import { sfx } from './audio';
 
 export const go = (path: string) => {
-  if (location.hash==='#'+path) scrollStudy();
+  if (history.state?.ebBack === path && history.length > 1) history.back();
+  else if (location.hash==='#'+path) scrollStudy();
   else location.hash=path;
 };
 export const scrollStudy = (top=0) => {
@@ -12,6 +13,20 @@ export const scrollStudy = (top=0) => {
   (view ?? window).scrollTo({top,behavior:'instant'});
 };
 export const studyY = () => document.querySelector<HTMLElement>('.docked .study-viewport')?.scrollTop ?? window.scrollY;
+
+// Each collection owns its filters and position in the current history entry.
+// A new visit from a shortcut starts fresh, even if another clip/book is open.
+type Shelf = '/books' | '/path/videos' | '/path/find';
+export function listState<T extends object>(shelf:Shelf, initial:T): {filters:T; y?:number} {
+  const state=history.state?.ebList;
+  return state?.shelf===shelf ? {filters:{...initial,...state.filters},y:state.y} : {filters:initial};
+}
+export function openFromList(shelf:Shelf, filters:object, path:string) {
+  if (location.hash==='#'+path) return;
+  history.replaceState({...history.state, ebList:{shelf,filters,y:studyY()}},'');
+  go(path);
+  history.replaceState({...history.state, ebBack:shelf},'');
+}
 
 type Tap = MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement>;
 const PAPER = ['var(--pink)', 'var(--blue)', 'var(--yellow)', 'var(--green)'];

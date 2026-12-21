@@ -1,4 +1,6 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
+import { useCourseQueue } from './courseQueue';
+import { CourseTabs } from './CourseTabs';
 import { useStore } from './store';
 import { COURSE_WEEKS, LESSON_STOPS, PATH, continueAt, stageNumber, stageTitle, type Stop } from './path';
 import { courseDraft, progressLabel } from './courseProgress';
@@ -6,11 +8,12 @@ import { WEEK_TITLES } from './courseWeeks';
 import { TRACKS, episodeById, mockById, type Track } from './studyOutline';
 import { DenaliSky, Meadow } from './DenaliSky';
 import { Icon, type SymbolName } from './Icon';
-import { go, scrollStudy } from './ui';
+import { go, listState, openFromList, scrollStudy } from './ui';
 import { asset } from './audio';
-import { picsOf } from './pics';
+import { FieldArt, type Drawing } from './FieldArt';
 import { FREE_DAYS, useSignedIn } from './membership';
 
+const briefTrack=(k:Track)=>k==='slang'?'สแลง':k==='sound'?'ออกเสียง':TRACKS[k].th;
 const marks:Record<Track|'mock',SymbolName>={
   grammar:'layers',talk:'speech',slang:'coffee',sound:'headset',vocab:'book',
   toeic:'target',ielts:'journal',mock:'trophy',
@@ -20,29 +23,36 @@ const tracks=[...Object.keys(TRACKS) as Track[], 'mock'] as const;
 const shortTitle=(s:string)=>s.length<47?s:s.replace(/[:：].+$/, '').trim() || s;
 const center=[36,22,35,69,78];
 const zig=(i:number, count:number)=>count===2?[35,66][i]:center[i];
-const photoOf=(s:Stop)=>picsOf(s.id)[0]?.file;
+const subjectArt:Record<Track,Drawing>={
+  grammar:'books', talk:'chat', slang:'coffee', sound:'film', vocab:'words', toeic:'words', ielts:'books',
+};
 
-let rememberList=false;
-export function PathPage({weekParam}:{weekParam?:number}) {
+export function PathPage({weekParam,listing=false}:{weekParam?:number; listing?:boolean}) {
   const {p}=useStore();
   const signed=useSignedIn();
+  const {due}=useCourseQueue();
   const next=continueAt(p,s=>signed!==false || s.day<=FREE_DAYS);
   const [chosen,pickWeek]=useState<number|undefined>(weekParam && COURSE_WEEKS.includes(weekParam)?weekParam:undefined);
   const week=chosen ?? next.week;
-  const [listing,list]=useState(rememberList);
-  const [q,search]=useState('');
-  const [track,filter]=useState('');
-  const [type,select]=useState('');
-  const [limit,show]=useState(16);
+  const [entry]=useState(()=>listState('/path/find',{q:'',track:'',type:'',limit:16}));
+  const [q,search]=useState(entry.filters.q);
+  const [track,filter]=useState(entry.filters.track);
+  const [type,select]=useState(entry.filters.type);
+  const [limit,show]=useState(entry.filters.limit);
+  useEffect(()=>{
+    if (!listing || entry.y===undefined) return;
+    const raf=requestAnimationFrame(()=>scrollStudy(entry.y));
+    return ()=>cancelAnimationFrame(raf);
+  },[entry,listing]);
   const query=q.trim().toLowerCase();
-  const all=!!(query||track||type);
+  const hasFilters=!!(query||track||type);
   const done=p.b2?.eps??{};
   const resultCount=LESSON_STOPS.filter(s=>done[s.id]).length;
   const examCount=PATH.filter(s=>s.kind==='mock'&&done[s.id]).length;
   const countWeek=(n:number)=>PATH.filter(s=>s.week===n&&done[s.id]).length;
   const inWeek=PATH.filter(s=>s.week===week);
   const filtered=PATH.filter(s=>{
-    if (!all) return s.week===week;
+    if (!listing) return false;
     const ep=episodeById(s.id);
     if (track && track!==tone(s)) return false;
     if (type==='done' && !done[s.id]) return false;
@@ -56,7 +66,6 @@ export function PathPage({weekParam}:{weekParam?:number}) {
       WEEK_TITLES[s.week-1]].join(' ').toLowerCase().includes(query);
   });
   const reset=()=>{search('');filter('');select('');show(16);};
-  const toggle=(v:boolean)=>{rememberList=v;list(v);reset();};
   const openWeek=(n:number)=>{
     pickWeek(n); reset(); scrollStudy();
     history.replaceState(history.state,'', '#/path/'+n);
@@ -64,13 +73,14 @@ export function PathPage({weekParam}:{weekParam?:number}) {
   const current=courseDraft(p,next.id);
   const start=signed===false&&next.day>FREE_DAYS?'เข้าสู่ระบบเพื่อเรียนต่อ':current?'ฝึกต่อ · '+progressLabel(current):done[next.id]?'ทวนด่านนี้':'เริ่มด่านนี้';
   return <div className="path-lodge wayfinder">
-    <header className="way-header"><div><span className="eb-kicker">EARLY BIRD · BU ENGLISH</span><h1>เส้นทางบทเรียน</h1></div>
-      <div className="way-toggle" role="group" aria-label="มุมมองบทเรียน">
-        <button aria-pressed={!listing} onClick={()=>toggle(false)}><Icon name="trail" size={18}/> แผนที่</button>
-        <button aria-pressed={false} onClick={()=>go('/path/videos')}><Icon name="play" size={16}/> คลิป</button>
-        <button aria-pressed={listing} onClick={()=>toggle(true)}><Icon name="search" size={17}/> ค้นหา</button>
+    <header className="way-header"><div className="way-title"><h1>บทเรียน</h1>
+        <span>{resultCount} / {LESSON_STOPS.length} ด่าน</span>
       </div>
+      <CourseTabs active={listing?'find':'map'} week={week}/>
     </header>
+    {due.length>0 && <button className="review-link" onClick={()=>go('/path/review')}>
+      <Icon name="repeat" size={20}/><span>มี {due.length} ข้อรอทวน · เริ่มรอบสั้น {Math.min(3,due.length)} ข้อ</span><Icon name="next" size={16}/>
+    </button>}
     <div className="way-layout">
       <section className="way-main" aria-label="บทเรียนรายสัปดาห์">
         {listing && <div className="path-filters">
@@ -85,12 +95,13 @@ export function PathPage({weekParam}:{weekParam?:number}) {
             <option value="todo">ยังไม่จบ</option><option value="done">เรียนจบแล้ว</option><option value="again">คะแนนต่ำกว่า 80%</option>
           </select>
         </div>}
-        {all?<div className="eb-between path-result"><b role="status">พบ {filtered.length} รายการ</b>
-          <button className="eb-link" onClick={reset}>ล้างตัวกรอง</button></div>:
+        {listing?<div className="eb-between path-result">
+          <b role="status">{hasFilters?'พบ '+filtered.length+' รายการ':LESSON_STOPS.length+' ด่าน · ข้อสอบจำลอง '+(PATH.length-LESSON_STOPS.length)+' ชุด'}</b>
+          {hasFilters && <button className="eb-link" onClick={reset}>ล้างตัวกรอง</button>}</div>:
           <nav className="week-nav" aria-label="เลือกสัปดาห์">
             <button className="eb-tool" disabled={week<=1} aria-label="สัปดาห์ก่อนหน้า" onClick={()=>openWeek(week-1)}><Icon name="left" size={19}/></button>
             <select aria-label="สัปดาห์" value={week} onChange={e=>openWeek(+e.target.value)}>
-              {COURSE_WEEKS.map(n=><option key={n} value={n}>สัปดาห์ {n} / {COURSE_WEEKS.length} · {countWeek(n)}/{PATH.filter(s=>s.week===n).length} ผ่านแล้ว</option>)}
+              {COURSE_WEEKS.map(n=><option key={n} value={n}>สัปดาห์ {n}/{COURSE_WEEKS.length} · ผ่าน {countWeek(n)}/{PATH.filter(s=>s.week===n).length}</option>)}
             </select>
             <button className="eb-tool" disabled={week>=COURSE_WEEKS.length} aria-label="สัปดาห์ถัดไป" onClick={()=>openWeek(week+1)}><Icon name="arrow" size={19}/></button>
             {week!==next.week && <button className="eb-link way-back" onClick={()=>openWeek(next.week)}>กลับสัปดาห์ที่ {next.week}</button>}
@@ -125,7 +136,7 @@ export function PathPage({weekParam}:{weekParam?:number}) {
                   <button className="station" aria-current={now?'step':undefined} onClick={()=>go(s.to)} title={s.title}
                     aria-label={stageTitle(s)+' '+s.title+' · '+status}>
                     <i className="medallion"><Icon name={mark} filled={mark==='play'} size={27}/></i>
-                    <span className="station-name"><small>{mock?'สอบจำลอง':stageNumber(s.id)+' · '+TRACKS[episodeById(s.id)!.track].th} · {status}</small><b>{shortTitle(s.title)}</b></span>
+                    <span className="station-name"><small>{mock?'สอบจำลอง':stageNumber(s.id)+' · '+briefTrack(episodeById(s.id)!.track)} · {status}</small><b>{shortTitle(s.title)}</b></span>
                   </button>
                 </li>;
               })}
@@ -139,11 +150,11 @@ export function PathPage({weekParam}:{weekParam?:number}) {
         </div> : <>
           <ol className="chapter-list">
             {filtered.slice(0,limit).map(s=>{
-              const result=done[s.id], image=photoOf(s), draft=courseDraft(p,s.id);
+              const result=done[s.id], subject=tone(s), draft=courseDraft(p,s.id);
               return <li key={s.id}>
-                <button className={next.id===s.id?'now':result?'done':''} onClick={()=>go(s.to)}>
+                <button className={next.id===s.id?'now':result?'done':''} onClick={()=>openFromList('/path/find',{q,track,type,limit},s.to)}>
                   <span className="chapter-num">{result?<Icon name="check" size={17}/>:s.kind==='ep'?stageNumber(s.id):<Icon name="trophy"/>}</span>
-                  {image?<img width={84} height={66} alt="" src={asset(image)} loading="lazy"/>:<i><Icon name={marks[tone(s)]}/></i>}
+                  <i>{subject==='mock'?<Icon name="trophy" size={28}/>:<FieldArt name={subjectArt[subject]}/>}</i>
                   <span className="chapter-text"><small>สัปดาห์ {s.week} · {s.note}</small><b>{s.title}</b></span>
                   <span className="chapter-score">{draft?progressLabel(draft):result?result.best+'%':signed===false && s.day>FREE_DAYS?'เข้าระบบ':''}</span>
                   <Icon name="next" size={17}/>
@@ -158,7 +169,10 @@ export function PathPage({weekParam}:{weekParam?:number}) {
       </section>
       <aside className="way-side">
         <article className="eb-paper way-next">
-          <img src={asset('denali/pete-punch.webp')} alt="พีทกับพั้นช์ที่เดนาลี"/>
+          <div className="way-picture">
+            <img className="way-landscape" src={asset('denali/morning.webp')} alt=""/>
+            <img src={asset('denali/listen-pals.webp')} alt="พีทกับพั้นช์กำลังฝึกฟัง"/>
+          </div>
           <div><span className="eb-kicker">{stageTitle(next)} · {next.note}</span>
             <h2>{next.title}</h2>
             <p>{next.kind==='ep'?'ฟังฉากสั้น จับจุด ดูคลิป แล้วลองตอบ':mockById(next.id)?.intro_th}</p>

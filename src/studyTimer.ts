@@ -3,6 +3,7 @@ import { activeDay, useStore } from './store';
 
 /** Browsing a menu or leaving the home screen open never creates a study streak. */
 export function isPracticeRoute(hash: string) {
+  if (hash==='#/path/review') return true;
   if (/^#\/path\/videos\/[A-Z]\d\d$/.test(hash)) return true;
   if (/^#\/tutor\/quick(?:\/|$)/.test(hash)) return false;
   return /^#\/(ep|mock|run|daily|lesson|mini|guide|check|shift|read|speak|interview|survival|builder|video|tutor|placement|clip|words|learn|toeic\/[^/]+|games\/[^/]+|course\/[^/]+\/[^/]+)(?:\/|$)/.test(hash);
@@ -21,7 +22,7 @@ export function useStudyTimer() {
       if (document.visibilityState !== 'visible' || !isPracticeRoute(location.hash)) return;
       const clip = document.querySelector<HTMLVideoElement>('.course-video video');
       if (Date.now() - last > 120000 && (!clip || clip.paused || clip.ended || clip.readyState < 3)) return;
-      if (document.querySelector('.shift-rest, .cw-rest, .gate-card, .check-locked') || (location.hash.startsWith('#/read/') && !document.querySelector('.eb-reader:not([data-preview])'))) return;
+      if (document.querySelector('.shift-rest, .cw-rest, .review-ready, .jump-dialog[open], .gate-card, .check-locked') || (location.hash.startsWith('#/read/') && !document.querySelector('.eb-reader:not([data-preview])'))) return;
       if (++seconds < 60) return;
       seconds = 0;
       update(pp => { const d = activeDay(pp); d.min = (d.min ?? 0) + 1; });

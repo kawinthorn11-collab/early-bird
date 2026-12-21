@@ -2,9 +2,11 @@ import { useStore } from './store';
 import { DenaliPhoto } from './Denali';
 import { Trail } from './Trail';
 import { Icon } from './Icon';
-import { useSignedIn } from './membership';
-import { continueAt, stageTitle, PATH } from './path';
-import { episodeById } from './studyOutline';
+import { TodayLesson, Shortcuts } from './TodayLesson';
+import { FREE_DAYS, useSignedIn } from './membership';
+import { continueAt, LESSON_STOPS } from './path';
+import { useCourseQueue } from './courseQueue';
+import { courseDraft } from './courseProgress';
 import { go } from './ui';
 import { thaiDate, todayISO, addDays } from './dates';
 import { checkPath, dueStages, finalId, guideId, guidePath, nextInUnit, recommendedUnit, stagePath, units } from './microPractice';
@@ -15,7 +17,6 @@ import { useLoans } from './LoanDesk';
 import { remaining } from './loans';
 import { AVATARS, avatarSrc } from './avatars';
 import { grownPoints, pantry, petLevel } from './petCare';
-import { picsOf } from './pics';
 import { asset } from './audio';
 import { useState, type ReactNode } from 'react';
 
@@ -54,8 +55,8 @@ export function Lodge({ extras, unitId }: { extras:ReactNode; unitId?:string }) 
   const [expanded,expand]=useState(false);
   const { loans, now, status } = useLoans();
   const day = todayISO();
-  const core = continueAt(p);
-  const doneCount = PATH.filter(s=>p.b2?.eps[s.id]).length;
+  const core = continueAt(p,stop=>signed!==false || stop.day<=FREE_DAYS);
+  const doneCount = LESSON_STOPS.filter(s=>p.b2?.eps[s.id]).length;
   const done = p.days[day]?.done ?? [];
   const unit = units.find(u=>String(u.id)===unitId) ?? recommendedUnit(p,day);
   const next = nextInUnit(p,unit,day);
@@ -65,26 +66,29 @@ export function Lodge({ extras, unitId }: { extras:ReactNode; unitId?:string }) 
   const learned = done.includes('book-word') || done.includes('word-review');
   const words = savedWords(p);
   const due = words.filter(w=>w.due<=day).length;
-  const {level} = episodeById(core.id) ?? { level:'' };
-  const photo = picsOf(core.id)[0]?.file;
+  const waiting=reviews.length+due+useCourseQueue().due.length;
   const loan = [...loans].sort((a,b)=>(p.books?.[b.book]?.at ?? 0)-(p.books?.[a.book]?.at ?? 0))[0];
   const reading = (loan && findBook(loan.book)) || readingChoice(PICTURE_BOOKS,p);
   const page = p.books?.[reading.id]?.page;
-  const progress = [read,learned,daily || done.some(x=>/^(retell|shift)-/.test(x))];
+  const progress = [read,learned,daily || done.some(x=>/^(retell|shift|b2)-/.test(x))];
   const count = progress.filter(Boolean).length;
   const activity = reviews[0]?.id===guideId(unit.id) ? guidePath(unit.id) : next===finalId(unit.id) ? checkPath(unit.id) : stagePath(next);
   const goals = [
-    {name:'ฟังแล้วตอบ',done:progress[2],path:activity},
+    {name:'จบ 1 ด่าน',done:progress[2],path:activity},
     {name:'อ่าน 1 หน้า',done:read,path:bookUrl(reading.id)},
     {name:due?'ทวน 1 คำ':'เก็บ 1 คำ',done:learned,path:due?'/words/review':learned?'/words':bookUrl(reading.id)},
   ];
   return <div className="lodge">
+    {!unitId && <>
+      <TodayLesson next={core} draft={courseDraft(p,core.id)} gated={signed===false && core.day>FREE_DAYS} done={!!p.b2?.eps[core.id]}/>
+      <Shortcuts words={words.length} due={due} mini={activity}/>
+    </>}
     <div className="trail-heading">
-      <div><span className="eyeline"><Icon name="mountain" size={21}/> DENALI TRAIL</span>
+      <div><span role="heading" aria-level={unitId?1:2} className="denali-name"><Icon name="mountain" size={24}/> ฝึกงานที่เดนาลี</span>
         <span className="trail-today">{thaiDate(day,false)}{s.focusRoutine && ' · '+s.focusRoutine+' น.'}</span>
       </div>
       <button className="eb-link" onClick={()=>go('/journal')}>
-        <Icon name={reviews.length+due?'repeat':'journal'} size={18}/>{reviews.length+due?'รอทวน '+(reviews.length+due)+' รายการ':'บันทึกของฉัน'}<Icon name="next" size={16}/>
+        <Icon name={waiting?'repeat':'journal'} size={18}/>{waiting?'รอทวน '+waiting+' รายการ':'บันทึกของฉัน'}<Icon name="next" size={16}/>
       </button>
     </div>
     <div className="trail-layout">
@@ -113,10 +117,10 @@ export function Lodge({ extras, unitId }: { extras:ReactNode; unitId?:string }) 
       <div className="lodge-section-title"><h2 id="today-topics">เลือกฝึกต่อ</h2>
         <button className="eb-link" onClick={()=>go('/more')}>ดูทั้งหมด <Icon name="arrow" size={16}/></button></div>
       <div className="lodge-cards">
-        <button className="home-tile eb-paper" onClick={()=>go(core.to)}>
-          <i className="tile-image">{photo?<img src={asset(photo)} alt="" loading="lazy"/>:<Icon name="path" size={33}/>}</i>
-          <span><small>{stageTitle(core)}{level?' · '+level:''}</small><b>{core.title}</b>
-            <em>{p.courseRuns?.[core.id]?.draft?'ฝึกต่อจากจุดเดิม':p.b2?.eps[core.id]?'ทบทวนบทนี้':'เริ่มด่านนี้'} <Icon name="arrow" size={15}/></em></span>
+        <button className="home-tile eb-paper" onClick={()=>go('/path')}>
+          <i className="tile-image"><img src={asset('denali/morning.webp')} alt="" loading="lazy"/></i>
+          <span><small>หลักสูตร BU · สัปดาห์ {core.week}</small><b>แผนที่ {LESSON_STOPS.length} ด่าน</b>
+            <em>เลือกบทเรียน <Icon name="arrow" size={15}/></em></span>
         </button>
         <button className="home-tile eb-paper tile-library" onClick={()=>go(loan ? bookUrl(reading.id) : '/books')}>
           <i className="tile-image">{loan?<Cover book={reading} eager/>:<img src={asset('denali/reading-pals.webp')} alt="" loading="lazy"/>}</i>
@@ -139,8 +143,8 @@ export function Lodge({ extras, unitId }: { extras:ReactNode; unitId?:string }) 
         </div>
       </div>
       <div className="lodge-path eb-paper">
-        <div className="eb-between"><h2>เส้นทางภาษาอังกฤษ</h2><small>{doneCount} / {PATH.length} บท</small></div>
-        <progress aria-label="ความคืบหน้าบทเรียน" max={PATH.length} value={doneCount}/>
+        <div className="eb-between"><h2>เส้นทางภาษาอังกฤษ</h2><small>{doneCount} / {LESSON_STOPS.length} ด่าน</small></div>
+        <progress aria-label="ความคืบหน้าบทเรียน" max={LESSON_STOPS.length} value={doneCount}/>
         <div className="lodge-path-links">
           <button onClick={()=>go('/path')}><Icon name="path"/><span><small>สัปดาห์ที่ {core.week} · หลักสูตร 52 สัปดาห์</small><b>ดูบทเรียนและข้อสอบ</b></span><Icon name="next"/></button>
           <button onClick={()=>go('/placement')}><Icon name="target"/><span><small>{p.placement?.length?'ล่าสุด '+p.placement.at(-1)?.level:'ประเมิน 4 ทักษะ · 40 ข้อ'}</small><b>วัดระดับภาษา</b></span><Icon name="next"/></button>

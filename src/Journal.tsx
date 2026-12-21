@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react';
+import { useCourseQueue } from './courseQueue';
+import { LESSON_STOPS } from './path';
 import { Routine } from './Shift';
 import { StudyMethods } from './StudyMethods';
 import { Week } from './Lodge';
@@ -26,6 +28,8 @@ function ReviewPlan() {
   const [more,toggle]=useState(false);
   const day=todayISO();
   const reviews=dueStages(p,day);
+  const course=useCourseQueue();
+  const questions=course.due.length;
   const words=savedWords(p);
   const due=words.filter(w=>w.due<=day);
   const unit=recommendedUnit(p,day);
@@ -33,23 +37,24 @@ function ReviewPlan() {
   const gate=id===finalId(unit.id);
   const graduated=units.every(u=>earned(p,u));
   const next=unit.stages.find(r=>r.id===id);
-  const total=due.length+reviews.length;
-  const later=[...Object.values(p.recall??{}),...words].filter(x=>x.due>day).map(x=>x.due).sort();
+  const total=due.length+reviews.length+questions;
+  const later=[...Object.values(p.recall??{}),...words].filter(x=>x.due>day).map(x=>x.due).concat(course.later.map(q=>todayISO(q.due))).sort();
   const first=reviews[0];
-  const start=first?.path ?? (due.length?'/words/review':graduated?'/path':gate?checkPath(unit.id):stagePath(id));
+  const start=first?.path ?? (due.length?'/words/review':questions?'/path/review':graduated?'/path':gate?checkPath(unit.id):stagePath(id));
   return <section className="eb-paper review-plan">
     <div className="review-banner">
       <div className="review-head">
         <span className="eyeline"><Icon name={total?'repeat':'sun'} size={18}/> {thaiDate(day)}{s.focusRoutine?' · '+s.focusRoutine+' น.':''}</span>
         <h2>{total?'ถึงเวลาทวน '+total+' รายการ':graduated?'ครบทั้ง 12 หน่วยแล้ว':gate?'พร้อมพิชิตหน่วย':later.length?'ไม่มีคิวทวนวันนี้':'เริ่มจาก 1 ด่าน'}</h2>
-        <p>{first?first.title:due.length?'อธิบายคำที่เก็บไว้เป็นภาษาอังกฤษ':graduated?'ลองใช้สิ่งที่ฝึกในบทเรียนสู่ B2':next?'ด่านถัดไป · '+next.goal:unit.title}</p>
+        <p>{first?first.title:due.length?'อธิบายคำที่เก็บไว้เป็นภาษาอังกฤษ':questions?'ฟังฉากเดิมแล้วลองตอบทีละข้อ':graduated?'ลองใช้สิ่งที่ฝึกในบทเรียนสู่ B2':next?'ด่านถัดไป · '+next.goal:unit.title}</p>
         <button className="eb-primary" onClick={()=>go(start)}>
-          {first?'ทวนด่านนี้':due.length?'ทวนคำศัพท์':graduated?'เรียนต่อหลักสูตร BU':gate?'เริ่มด่านท้ายหน่วย':'ฝึก 3 นาที'} <Icon name="arrow" size={18}/>
+          {first?'ทวนด่านนี้':due.length?'ทวนคำศัพท์':questions?'ทวนบทเรียน':graduated?'เรียนต่อหลักสูตร BU':gate?'เริ่มด่านท้ายหน่วย':'ฝึก 3 นาที'} <Icon name="arrow" size={18}/>
         </button>
       </div>
       <img src={asset('denali/reading-pals.webp')} alt="หมูน้อยพีทกับพั้นช์กำลังอ่านหนังสือ" width="256" height="180"/>
     </div>
     {!!total && <div className="review-items">
+      {!!questions && <button onClick={()=>go('/path/review')}><Icon name="trail"/><span>ข้อทวนจากบทเรียน · {questions} ข้อ</span><Icon name="next" size={16}/></button>}
       {!!due.length && <button onClick={()=>go('/words/review')}><Icon name="book"/><span>คำศัพท์ที่เก็บไว้ · {due.length} คำ</span><Icon name="next" size={16}/></button>}
       {reviews.slice(0,more?reviews.length:3).map(r=><button key={r.id} onClick={()=>go(r.path)}>
         <Icon name={r.difficult?'repeat':'headset'}/><span>{r.title}<small>หน่วย {r.unit} · {r.difficult?'เน้นทวน · ':''}นัดไว้ {thaiDate(r.due,false)}</small></span><Icon name="next" size={16}/>
@@ -78,7 +83,7 @@ function Timeline({list,db}:{list:Activity[];db?:string|null}) {
     {!result.length && <div className="empty-log">
       <Icon name="journal" size={34}/><b>ยังไม่มีบันทึกในรอบนี้</b>
       <p>เมื่อจบด่าน เก็บคำศัพท์ หรืออ่านจบเล่ม กิจกรรมจะมาอยู่ตรงนี้</p>
-      <button className="eb-link" onClick={()=>go('/')}>เปิดเส้นทาง <Icon name="arrow" size={16}/></button>
+      <button className="eb-link" onClick={()=>go('/')}>ดูหน้าวันนี้ <Icon name="arrow" size={16}/></button>
     </div>}
     {result.slice(0,limit).map((a,i)=>{
       const answer=a.key.startsWith('practice:') ? p.practice?.[a.key.slice(9)]?.response : undefined;
@@ -116,13 +121,14 @@ export function Journal() {
   const medals=units.filter(u=>earned(p,u));
   const stats:[SymbolName,string,number,string][]=[
     ['fire','วันติดกัน',studyStreak(p).current,'/portfolio'],
-    ['trail','ด่านที่ผ่าน',passed,'/'],
-    ['book','เล่มที่อ่านจบ',Object.values(p.books??{}).filter(m=>m.finished).length,'/books'],
+    ['trail','บทหลัก',LESSON_STOPS.filter(stop=>p.b2?.eps[stop.id]).length,'/path'],
+    ['mountain','เดนาลี',passed,'/'],
+    ['book','อ่านจบ',Object.values(p.books??{}).filter(m=>m.finished).length,'/books'],
     ['save','คำที่เก็บ',savedWords(p).length,'/words'],
   ];
   return <div className="lodge journal-page">
     <header className="journal-title">
-      <div><span className="eyeline"><Icon name="journal" size={20}/> LEARNING JOURNAL</span><h1>บันทึกการเรียน</h1></div>
+      <h1>บันทึกการเรียน</h1>
       <button className="eb-link" onClick={()=>go('/portfolio')}>ดูผลการเรียน <Icon name="arrow" size={16}/></button>
     </header>
     <div className="journal-numbers eb-paper">

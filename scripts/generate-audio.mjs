@@ -46,7 +46,7 @@ const add = (prio, voice, text, slow = false, model = MODEL, order = 0) => text 
 // 0. Road to B2, week by week (episodes and mock-test listening), so the weeks he reaches first are voiced first
 const b2dir = path.join(ROOT, 'content/b2');
 const readDir = async (d) => Promise.all((await (await import('node:fs/promises')).readdir(path.join(b2dir, d)).catch(() => [])).filter((f) => f.endsWith('.json')).map(async (f) => JSON.parse(await readFile(path.join(b2dir, d, f), 'utf8'))));
-// Male voices only (must match stepsOf in src/b2.ts): English narration by Liam, examples by Will (or the scene's own male voice),
+// Male voices only (must match stepsOf in src/lessonScript.ts): English narration by Liam, examples by Will (or the scene's own male voice),
 // dialogues by their cast. Thai narration of lessons not yet rewritten in English is skipped unless --thai (voiced by Ake).
 const THAI = /[\u0E00-\u0E7F]/;
 const withThai = args.includes('--thai');

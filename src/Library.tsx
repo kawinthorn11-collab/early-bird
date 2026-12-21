@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from './store';
-import { go, studyY, scrollStudy } from './ui';
+import { go, listState, openFromList, scrollStudy } from './ui';
 import { asset } from './audio';
 import { BOOKS, PDF_BOOKS, PICTURE_BOOKS, SHELF_ORDER, TOPIC_SHORTCUTS } from './bookCatalog';
 import { bookUrl, GENRES, savedWords, STYLES, type Book } from './reading';
@@ -9,20 +9,21 @@ import { useLoans } from './LoanDesk';
 import { LOAN_DAYS, MAX_LOANS } from './loans';
 import { Cover, Favorite, LoanShelf } from './BookControls';
 import { Icon } from './Icon';
+import { FieldArt } from './FieldArt';
+
+const collectionArt = { english:'books', psychology:'mind', money:'money' } as const;
 
 const shelves = ['ทุกเล่ม', 'ต้นฉบับ PDF', 'หนังสือภาพ', 'กำลังอ่าน', 'เล่มโปรด', 'อ่านจบแล้ว'] as const;
 const defaults = { q: '', genre: '', style: '', level: '', shelf: 'ทุกเล่ม', limit: 24, sort: 'pick' };
-let lastFilter = defaults;
-let backY = 0;
 const folded = (s:string) => s.toLowerCase().replace(/[’']/g, '').replace(/[^ก-๙a-z0-9]+/g,' ').trim();
 
-function ShelfBook({ book, eager }: { book: Book; eager: boolean }) {
+function ShelfBook({ book, eager, open }: { book: Book; eager: boolean; open: () => void }) {
   const { p } = useStore();
   const { loans } = useLoans();
   const borrowed = loans.some(l => l.book === book.id);
   const m = p.books?.[book.id];
   return <article className="lib-book">
-    <button type="button" className="lib-open" onClick={() => { backY = studyY(); go(bookUrl(book.id)); }}>
+    <button type="button" className="lib-open" onClick={open}>
       <Cover book={book} eager={eager} />
       <span className="lib-book-info"><b>{book.level}</b>{book.pages} หน้า <span aria-hidden="true">·</span> {book.pdf ? 'PDF' : 'ภาพ + เสียง'}</span>
       <span className="lib-book-kind">{GENRES[book.category]}</span>
@@ -37,30 +38,31 @@ function ShelfBook({ book, eager }: { book: Book; eager: boolean }) {
 
 export function Library({ subject }: { subject?: string }) {
   const { p } = useStore();
-  const { returned } = useLoans();
-  const [f, set] = useState(() => subject && Object.hasOwn(GENRES, subject) && lastFilter.genre !== subject
-    ? { ...defaults, genre: subject } : lastFilter);
-  useEffect(() => { lastFilter = f; }, [f]);
+  const { returned, loans } = useLoans();
+  const [entry] = useState(() => listState('/books', subject && Object.hasOwn(GENRES, subject)
+    ? { ...defaults, genre: subject } : defaults));
+  const [f, set] = useState(entry.filters);
   const [filtersOpen, toggleFilters] = useState(false);
   const stacks = useRef<HTMLElement>(null);
   const showBooks = () => stacks.current?.scrollIntoView({ block: 'start' });
   const applied = [f.level,f.style,f.genre,f.sort !== 'pick'].filter(Boolean).length;
   const change = (values: Partial<typeof f>) => {
-    backY = 0;
-    lastFilter = { ...f, limit: 24, ...values };
-    if (lastFilter.genre !== f.genre) {
-      history.replaceState(history.state, '', '#/books' + (lastFilter.genre ? '/' + lastFilter.genre : ''));
+    const next = { ...f, limit: 24, ...values };
+    if (next.genre !== f.genre) {
+      history.replaceState(history.state, '', '#/books' + (next.genre ? '/' + next.genre : ''));
     }
-    set(lastFilter);
+    set(next);
     if ('genre' in values && !filtersOpen) requestAnimationFrame(showBooks);
   };
   useEffect(() => {
-    const y = returned ? 0 : backY;
-    backY = 0;
-    if (!y && (!subject || !f.genre || returned)) return;
-    const raf = requestAnimationFrame(() => y ? scrollStudy(y) : showBooks());
+    if (returned || (entry.y===undefined && (!subject || !f.genre))) return;
+    const raf = requestAnimationFrame(() => entry.y!==undefined ? scrollStudy(entry.y) : showBooks());
     return () => cancelAnimationFrame(raf);
   }, []);
+  const labels = [
+    GENRES[f.genre as keyof typeof GENRES], f.level, STYLES[f.style as keyof typeof STYLES],
+    f.sort === 'short' ? 'เรื่องสั้นก่อน' : f.sort === 'title' ? 'ชื่อ A–Z' : f.sort === 'level' ? 'ง่ายไปยาก' : '',
+  ].filter(Boolean);
   const words = savedWords(p);
   const due = words.filter(w => w.due <= todayISO()).length;
   const counts = (book: Book) => {
@@ -87,10 +89,11 @@ export function Library({ subject }: { subject?: string }) {
   return <div className="eb-library">
     <header className="library-intro">
       <div>
-        <span className="eyeline"><Icon name="book" size={17} /> DENALI LIBRARY</span>
-        <h1>ห้องสมุดภาษาอังกฤษ</h1>
-        <p>เลือกอ่าน {BOOKS.length} เล่ม · {Object.keys(GENRES).length} หมวด <span>ยืมได้สูงสุด {MAX_LOANS} เล่ม ครั้งละ {LOAN_DAYS} วัน</span></p>
-        <button className="eb-tool" onClick={() => go('/words')}><Icon name="save" size={16}/> สมุดคำศัพท์ {words.length} คำ{due > 0 && <span> · ทวน {due}</span>}</button>
+        <h1>ห้องสมุด<span>ภาษาอังกฤษ</span></h1>
+        <p>{BOOKS.length} เล่ม · {Object.keys(GENRES).length} หมวด <span>ยืมได้ {MAX_LOANS} เล่ม ครั้งละ {LOAN_DAYS} วัน</span></p>
+        <button className="eb-tool" onClick={() => go(due ? '/words/review' : '/words')}><Icon name="save" size={16}/>
+          {due ? 'ทวนศัพท์ '+due+' คำ' : 'สมุดคำศัพท์'+(words.length?' · '+words.length:'')}
+        </button>
       </div>
       <img className="library-pals" alt="พีทกับพั้นช์อ่านหนังสือด้วยกัน" src={asset('denali/reading-pals.webp')} width={1536} height={1024}/>
     </header>
@@ -98,17 +101,17 @@ export function Library({ subject }: { subject?: string }) {
     <section ref={stacks} aria-label="ค้นหาบนชั้นหนังสือ" className="stacks">
       <div className="stacks-head">
         <h2>เลือกหนังสือ</h2>
-        <button className="eb-link filter-switch" aria-expanded={filtersOpen} aria-controls="shelf-filters" onClick={() => toggleFilters(!filtersOpen)}>
-          <Icon name="filter" size={18}/>{filtersOpen ? 'ซ่อนตัวกรอง' : 'หมวดและระดับ'}{applied > 0 && ' (' + applied + ')'}
-        </button>
         <label className="stacks-search"><Icon name="search" size={19} />
-          <input type="search" aria-label="ค้นหาหนังสือ" placeholder="ชื่อเรื่อง หมวด หรือคำที่สนใจ" value={f.q} onChange={e => change({ q: e.target.value })} /></label>
+          <input type="search" aria-label="ค้นหาหนังสือ" placeholder="ชื่อเรื่อง หมวด หรือคำศัพท์" value={f.q} onChange={e => change({ q: e.target.value })} /></label>
+        <button className="eb-tool filter-switch" aria-expanded={filtersOpen} aria-controls="shelf-filters" onClick={() => toggleFilters(!filtersOpen)}>
+          <Icon name="filter" size={18}/>{filtersOpen ? 'ซ่อน' : <><span>หมวดและระดับ</span><span>ตัวกรอง</span></>}{applied > 0 && ' (' + applied + ')'}
+        </button>
       </div>
       <div className="stacks-subjects" role="group" aria-label="เลือกหมวดยอดนิยม">
-        {TOPIC_SHORTCUTS.map(({ key, icon, label }) =>
+        {TOPIC_SHORTCUTS.map(({ key, label }) =>
           <button key={key} data-topic={key} aria-pressed={f.genre === key}
-            onClick={() => change({ ...defaults, genre: f.genre === key ? '' : key })}>
-            <Icon name={icon} size={20} /><span>{label}</span><small>{BOOKS.filter(b => b.category === key).length} เล่ม</small>
+            onClick={() => change({ genre: f.genre === key ? '' : key })}>
+            <FieldArt name={collectionArt[key]} /><span>{label}</span><small>{BOOKS.filter(b => b.category === key).length} เล่ม</small>
           </button>)}
       </div>
       <div className="lib-rail" role="group" aria-label="ชั้นหนังสือ">{shelves.map(shelf =>
@@ -133,11 +136,12 @@ export function Library({ subject }: { subject?: string }) {
         </select>
       </div>
       <div className="stacks-count">
-        <small aria-live="polite">{filtered ? 'พบ ' : 'ทั้งหมด '}{list.length} เล่ม · ระดับภาษาโดยประมาณ</small>
-        {filtered && <button className="eb-link" onClick={() => change(defaults)}><Icon name="close" size={16}/> ล้างตัวกรอง</button>}
+        <small role="status"><b>{filtered ? 'พบ ' : 'ทั้งหมด '}{list.length} เล่ม</b>{labels.length ? ' · '+labels.join(' · ') : ' · ระดับภาษาโดยประมาณ'}</small>
+        {filtered ? <button className="eb-link" onClick={() => change(defaults)}><Icon name="close" size={16}/> ล้างตัวกรอง</button> :
+          loans.length>0 && <button className="eb-link" onClick={()=>scrollStudy()}>ชั้นยืมของฉัน ↑</button>}
       </div>
       {list.length ? <div className="cover-grid">
-        {list.slice(0,f.limit).map((book,i) => <ShelfBook book={book} key={book.id} eager={i<6}/>)}
+        {list.slice(0,f.limit).map((book,i) => <ShelfBook book={book} key={book.id} eager={i<6} open={()=>openFromList('/books', f, bookUrl(book.id))}/>)}
       </div> : <div className="eb-paper eb-empty">
         <Icon name="book" size={36} />
         <h2>{f.shelf === 'เล่มโปรด' ? 'ยังไม่มีเล่มโปรดที่ตรงกัน' : 'ไม่พบหนังสือในชั้นนี้'}</h2>

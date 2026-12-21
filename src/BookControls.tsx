@@ -6,6 +6,7 @@ import { bookMark, bookUrl, GENRES, STYLES, type Book } from './reading';
 import { useLoans } from './LoanDesk';
 import { dueDate, LOAN_DAYS, MAX_LOANS, remaining, type Loan } from './loans';
 import { Icon, type SymbolName } from './Icon';
+import { FieldArt, type Drawing } from './FieldArt';
 import { GoogleButton } from './Account';
 import { accountReady } from './membership';
 import { Listen } from './Response';
@@ -15,6 +16,10 @@ const emblems: Partial<Record<Book['category'],SymbolName>> = {
   psychology: 'heart', career: 'speech', english: 'book', writing: 'journal', learning: 'target',
   alaska: 'mountain', service: 'coffee', kitchen: 'cutlery', money: 'coin', culture: 'book',
   space: 'rocket', earth: 'mountain', weather: 'sun', ocean: 'wave', nature: 'paw', flight: 'rocket', people: 'user',
+};
+
+const coverArt: Partial<Record<Book['category'],Drawing>> = {
+  english:'books', psychology:'mind', writing:'words', money:'money', career:'chat', service:'coffee', learning:'words',
 };
 
 const spines: Partial<Record<Book['category'], string>> = {
@@ -30,10 +35,11 @@ export function RelatedStage({ book }: { book: Book }) {
 }
 
 export function Cover({ book, eager = false }: { book: Book; eager?: boolean }) {
+  const drawing = coverArt[book.category];
   if (book.pdf) return <span className={`bound-cover bound-${book.category} bound-tint-${parseInt(book.pdf.sha256.slice(0, 2), 16) % 3}`} lang="en">
     <span className="bound-line" /><span className="bound-imprint">{spines[book.category] ?? (book.pdf.publisher.includes('NASA') ? 'NASA' : 'ENGLISH')} · PDF</span>
     <span className={book.title.length > 56 ? 'bound-longer' : book.title.length > 35 ? 'bound-long' : ''}>{book.title}</span>
-    <span className="bound-emblem"><Icon name={emblems[book.category] ?? 'book'} size={46} /></span>
+    <span className="bound-emblem">{drawing ? <FieldArt name={drawing}/> : <Icon name={emblems[book.category] ?? 'book'} size={46} />}</span>
     <span className="bound-line" />
   </span>;
   return <span className={`lib-cover lib-${book.category}`}>
@@ -101,7 +107,7 @@ export function LoanShelf({ onReturn }: { onReturn?: (title:string) => void } = 
   const { p } = useStore();
   const { loans, now, status, returned: lastId } = useLoans();
   const returned = lastId && !onReturn && findBook(lastId)?.title;
-  return <section className="loan-shelf" id="loans" aria-label="ชั้นยืมของฉัน">
+  return <section className="loan-shelf" data-status={status} id="loans" aria-label="ชั้นยืมของฉัน">
     <div className="loan-line">
       <span className="loan-title"><Icon name="book"/> ชั้นยืมของฉัน</span>
       {status === 'ready' && <span className="loan-amount" aria-label={`ยืมอยู่ ${loans.length} จาก ${MAX_LOANS} เล่ม`}>
@@ -110,9 +116,9 @@ export function LoanShelf({ onReturn }: { onReturn?: (title:string) => void } = 
     </div>
     <DeskNotice />
     {returned && <div className="loan-success" role="status"><Icon name="check" size={16}/>คืน {returned} แล้ว</div>}
-    {status === 'visitor' && <div className="loan-guest"><p>ดูตัวอย่างฟรี เข้าสู่ระบบเพื่อยืมและอ่านต่อได้ทุกเครื่อง</p>
+    {status === 'visitor' && <div className="loan-guest"><p>ดูตัวอย่างได้ฟรี เข้าสู่ระบบเพื่อยืม</p>
       <button className="eb-tool" onClick={() => go('/account/books')}>เข้าสู่ระบบ <Icon name="arrow" size={16}/></button></div>}
-    {status === 'ready' && !loans.length && <p className="shelf-free">ยังไม่มีหนังสือที่ยืม เลือกปกที่ชอบด้านล่างแล้วกด “ยืมและอ่าน”</p>}
+    {status === 'ready' && !loans.length && <p className="shelf-free">เลือกปกที่ชอบแล้วกด “ยืมและอ่าน”</p>}
     {!!loans.length && <div className="loan-items">{loans.map(loan => {
       const book = findBook(loan.book);
       const mark = p.books?.[loan.book];

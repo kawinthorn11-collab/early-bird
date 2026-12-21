@@ -6,7 +6,7 @@ import { speak, stopAll, sfx, interviewerFor, HAS_SERVER } from './audio';
 import { Interviewer, INTERVIEWERS, type InterviewerId } from './characters';
 import { Meter, liveLevel, saveRecording } from './Speak';
 import { Back, Card, Icon, Listen, celebrate, go } from './ui';
-import { shuffle } from './practice';
+import { shuffle } from './shuffle';
 import type { InterviewQ } from './types';
 
 type Turn = { who: InterviewerId; q: string; base: InterviewQ; follow?: boolean; a?: Analysis; f?: Feedback };

@@ -92,7 +92,7 @@ async function ensureColumns(token, db, extended) {
 }
 
 function activityUrl(path) {
-  if (typeof path !== 'string' || !/^\/(words(?:\/review)?|read\/(?:\d{4}|pdf-[a-z0-9-]{1,64})(?:\/[1-9]\d{0,3})?|(?:shift|mini)\/[a-z0-9-]{1,48}|(?:unit|guide|check)\/(?:[1-9]|1[0-2])|(?:ep|mock|clip)\/[a-zA-Z0-9_-]{1,40}|path|pet|toeic|journal)$/.test(path)) return null;
+  if (typeof path !== 'string' || !/^\/(words(?:\/review)?|read\/(?:\d{4}|pdf-[a-z0-9-]{1,64})(?:\/[1-9]\d{0,3})?|(?:shift|mini)\/[a-z0-9-]{1,48}|(?:unit|guide|check)\/(?:[1-9]|1[0-2])|(?:ep|mock|clip)\/[a-zA-Z0-9_-]{1,40}|path(?:\/review)?|pet|toeic|journal)$/.test(path)) return null;
   return 'https://kawinthorn11-collab.github.io/early-bird/#' + path;
 }
 

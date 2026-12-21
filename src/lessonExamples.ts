@@ -1,4 +1,4 @@
-import { stepsOf, type Episode, type Step } from './b2';
+import { stepsOf, type Episode, type Step } from './lessonScript';
 
 /** Prefer a complete exchange. Some exam lessons teach through narrated examples only. */
 export function listenAgain(ep: Episode): Step[] {

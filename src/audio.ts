@@ -78,11 +78,12 @@ export async function speak(text: string, voice: Voice = 'reader', opts: SpeakOp
     a.onpause = a.onended = a.onerror = a.onloadedmetadata = null;
     a.src = asset(opts.src);
     a.defaultPlaybackRate = a.playbackRate = opts.slow ? 0.76 : 1;
+    a.onplaying = () => opts.onStart?.(a.duration / a.playbackRate);
     const played = await new Promise<boolean>(resolve => {
       const done = (ok: boolean) => {
         if (releaseAudio !== cancelled) return;
         releaseAudio = null;
-        a.onended = a.onerror = null;
+        a.onplaying = a.onended = a.onerror = null;
         resolve(ok);
       };
       const cancelled = () => done(true);

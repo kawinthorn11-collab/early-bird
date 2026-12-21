@@ -2,7 +2,7 @@
 // in the app is missed and each activity has one stable key; progress remembers which keys Notion already has.
 import { episodeById, mockById } from './studyOutline';
 import { PATH } from './path';
-import { clipById, KINDS } from './clips';
+import { clipById, KINDS } from './clipIndex';
 import { PET_LEVELS, grownPoints, petLevel } from './petCare';
 import { todayISO, addDays, type ISODate } from './dates';
 import { findBook } from './bookCatalog';
@@ -61,6 +61,10 @@ export function activitiesOf(p: Progress, animal?: string): Activity[] {
       detail: book.title + ' · หน้า ' + card.page + ' · ' + card.sentence, path: '/read/' + card.book + '/' + card.page });
   }
   for (const [date, d] of Object.entries(p.days)) {
+    if (d.done.includes('course-review')) out.push({
+      key: 'course-review:'+date, kind:'บทเรียน', date, title:'ทวนข้อฝึกจากบทเรียน',
+      path:'/path/review', next:'เปิดรอบทวนตามนัด ฟังฉากเดิมแล้วลองนึกคำตอบ',
+    });
     if (!d.done.includes('word-review')) continue;
     const rated = d.done.filter(k=>k.startsWith('rated:en-'));
     const due = rated.map(k=>k.split(':')[2]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort()[0];
