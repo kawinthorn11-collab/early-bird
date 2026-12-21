@@ -57,6 +57,7 @@ function ReviewRoom(){
         <Quiz items={round.items} srsKeys={round.keys} completionKey="course-review" title="นึกก่อนดูเฉลย" onIndex={next}
           context={q=>{
             const id=q.id.split('-')[0];
+            if (q.practice?.sources.length) return null;
             return <div className="review-listen"><Icon name="trail" size={17}/>ด่าน {stageNumber(id)}
               <Listen line={fieldNotes[id].line} src={courseVoice(id)} title="ฟังฉากเดิม" />
             </div>;

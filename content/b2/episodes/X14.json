@@ -185,7 +185,20 @@
     "They will attend only the morning session."
    ],
    "a": 0,
-   "why": "ลงทะเบียน 24 เมษายน หลังกำหนด 20 เมษายน → ไม่ได้คูปองอาหารกลางวัน (ต้องใช้ข้อความที่หนึ่งกับสอง)"
+   "why": "ลงทะเบียน 24 เมษายน หลังกำหนด 20 เมษายน → ไม่ได้คูปองอาหารกลางวัน (ต้องใช้ข้อความที่หนึ่งกับสอง)",
+   "hear": "They registered too late to get lunch vouchers.",
+   "coach": "ดูเส้นตายคูปองในประกาศ 20 เม.ย. แล้วเทียบวันที่บนอีเมลสมัคร 24 เม.ย. ทีมนี้จึงพลาดสิทธิ์แม้ได้ส่วนลดกลุ่ม",
+   "traps": [
+    null,
+    "วันที่สมัครอยู่ที่หัวอีเมลฉบับสอง ลองเทียบ 24 กับ 20 อีกครั้ง",
+    "ทีมนี้สมัครสี่คน จึงเข้าเงื่อนไขกลุ่ม ราคาคนละ 50 ดอลลาร์",
+    "จดหมายตอบกลับสลับเวลาสองหัวข้อ และคุณพาร์กมาได้ตอนบ่าย"
+   ],
+   "refs": [
+    2,
+    3,
+    4
+   ]
   },
   {
    "q": "Why did Ms. Cruz write the email?",
@@ -196,7 +209,12 @@
     "To ask for a different event date"
    ],
    "a": 1,
-   "why": "อีเมลลงทะเบียนพนักงานสี่คน และถามว่าคุณพาร์กเข้าหัวข้อ negotiation ได้ไหม"
+   "why": "อีเมลลงทะเบียนพนักงานสี่คน และถามว่าคุณพาร์กเข้าหัวข้อ negotiation ได้ไหม",
+   "refs": [
+    2,
+    3,
+    4
+   ]
   },
   {
    "q": "In text 3, the word \"swapped\" is closest in meaning to",
@@ -207,7 +225,12 @@
     "exchanged"
    ],
    "a": 3,
-   "why": "swap = สลับกัน แลกกัน → exchanged · canceled / delayed เป็นความหมายที่ผิด"
+   "why": "swap = สลับกัน แลกกัน → exchanged · canceled / delayed เป็นความหมายที่ผิด",
+   "refs": [
+    2,
+    3,
+    4
+   ]
   },
   {
    "q": "According to the reply, when is payment due?",
@@ -218,7 +241,12 @@
     "when the invoice is sent"
    ],
    "a": 2,
-   "why": "ข้อความที่สามบอก Payment is due on the day of the event"
+   "why": "ข้อความที่สามบอก Payment is due on the day of the event",
+   "refs": [
+    2,
+    3,
+    4
+   ]
   },
   {
    "q": "Text 1 says a meeting is on Tuesday. Text 3, sent later, says it has been postponed by one day. When is the meeting?",
@@ -251,7 +279,12 @@
     "the people who work at Hall C"
    ],
    "a": 2,
-   "why": "อีเมลตอบ Ana Cruz ซึ่งลงทะเบียนพนักงานของ Delmar Logistics → your team = พนักงาน Delmar"
+   "why": "อีเมลตอบ Ana Cruz ซึ่งลงทะเบียนพนักงานของ Delmar Logistics → your team = พนักงาน Delmar",
+   "refs": [
+    2,
+    3,
+    4
+   ]
   },
   {
    "q": "Which word in a later text most clearly signals a change of plan?",

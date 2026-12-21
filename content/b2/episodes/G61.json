@@ -180,7 +180,9 @@
     "Had I known, I would have helped."
    ],
    "a": 3,
-   "why": "inversion"
+   "why": "inversion",
+   "hear": "Had I known, I would have helped.",
+   "coach": "Had I known เป็นรูปย่อเงื่อนไข If I had known ที่สลับ had ขึ้นหน้า ผลตามมาจึงใช้ would have กับกริยาช่องสาม"
   },
   {
    "q": "'She must have left' expresses:",
@@ -202,7 +204,9 @@
     "passive"
    ],
    "a": 1,
-   "why": "mixed"
+   "why": "mixed",
+   "hear": "If I had studied medicine, I'd be a doctor now.",
+   "coach": "สังเกต had studied ย้อนถึงอดีต ส่วน now ดึงผลกลับมาปัจจุบัน ประโยคเดียวจึงใช้เงื่อนไขคนละช่วงเวลา"
   },
   {
    "q": "'There was a sharp rise ___ prices.'",
@@ -213,7 +217,8 @@
     "at"
    ],
    "a": 2,
-   "why": "rise in"
+   "why": "rise in",
+   "hear": "There was a sharp rise in prices."
   },
   {
    "q": "'We recommend that he ___ early.'",
@@ -224,7 +229,8 @@
     "leave"
    ],
    "a": 3,
-   "why": "subjunctive"
+   "why": "subjunctive",
+   "hear": "We recommend that he leave early."
   },
   {
    "q": "Which fixes 'Fees rose, students left'?",
@@ -246,7 +252,8 @@
     "were"
    ],
    "a": 1,
-   "why": "agreement"
+   "why": "agreement",
+   "hear": "The number of applicants has grown."
   },
   {
    "q": "'It's high time we ___.'",
@@ -257,7 +264,8 @@
     "leaving"
    ],
    "a": 2,
-   "why": "hypothetical"
+   "why": "hypothetical",
+   "hear": "It's high time we left."
   },
   {
    "q": "'What I need is a break' is a:",
@@ -268,7 +276,9 @@
     "wh-cleft"
    ],
    "a": 3,
-   "why": "cleft"
+   "why": "cleft",
+   "hear": "What I need is a break.",
+   "coach": "เริ่มที่ I need a break. ลองยก what I need ไว้หน้า is แล้วเก็บสิ่งที่อยากเน้นไว้ท้ายประโยค"
   },
   {
    "q": "Which is NOT one of the five lifelong checks?",
@@ -290,7 +300,8 @@
     "am start"
    ],
    "a": 1,
-   "why": "future perfect"
+   "why": "future perfect",
+   "hear": "By next June, I will have started my degree."
   },
   {
    "q": "'The survey reached 500 people, most ___ were students.'",
@@ -301,7 +312,8 @@
     "who"
    ],
    "a": 2,
-   "why": "most of whom"
+   "why": "most of whom",
+   "hear": "The survey reached 500 people, most of whom were students."
   }
  ]
 }

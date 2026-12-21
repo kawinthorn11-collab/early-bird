@@ -270,7 +270,9 @@
     "give your opinion about the topic"
    ],
    "a": 2,
-   "why": "บทนำ paraphrase ทั้งสองกราฟในประโยคเดียว ไม่ลอกโจทย์ และไม่แสดงความเห็น"
+   "why": "บทนำ paraphrase ทั้งสองกราฟในประโยคเดียว ไม่ลอกโจทย์ และไม่แสดงความเห็น",
+   "hear": "The chart shows visitor numbers, while the table lists ticket prices.",
+   "coach": "วงหัวเรื่องและหน่วยของภาพทั้งสองก่อน แล้วเกริ่นว่าภาพแรกกับภาพที่สองวัดอะไร แยกแนวโน้มไปไว้ในภาพรวม"
   },
   {
    "q": "How many numbers should the overview contain?",
@@ -314,7 +316,8 @@
     "peaked at"
    ],
    "a": 0,
-   "why": "made up the largest share = เป็นสัดส่วนที่มากที่สุด · rose / increased / peaked ใช้กับการเปลี่ยนแปลงตามเวลา"
+   "why": "made up the largest share = เป็นสัดส่วนที่มากที่สุด · rose / increased / peaked ใช้กับการเปลี่ยนแปลงตามเวลา",
+   "hear": "In 2024, young adults made up the largest share of visitors."
   },
   {
    "q": "Which phrase best describes 22%?",
@@ -336,7 +339,8 @@
     "makes up"
    ],
    "a": 0,
-   "why": "overtake = แซงขึ้นไป · level off = ทรงตัว · accounts for / makes up ใช้กับสัดส่วน"
+   "why": "overtake = แซงขึ้นไป · level off = ทรงตัว · accounts for / makes up ใช้กับสัดส่วน",
+   "hear": "One line rises above another line on a graph. The first line overtakes the second."
   },
   {
    "q": "Where does the overview usually go?",
@@ -380,7 +384,8 @@
     "peaked"
    ],
    "a": 2,
-   "why": "สัดส่วนในปีเดียว → accounted for 38%"
+   "why": "สัดส่วนในปีเดียว → accounted for 38%",
+   "hear": "In 2024, visitors aged 18–30 accounted for 38% of the total."
   },
   {
    "q": "You should link the two charts in your answer when:",

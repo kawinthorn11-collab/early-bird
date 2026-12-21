@@ -181,7 +181,9 @@
     "She's wearing a coat."
    ],
    "a": 3,
-   "why": "state"
+   "why": "state",
+   "hear": "She's wearing a coat.",
+   "coach": "รูปบอกว่าเสื้ออยู่บนตัวแล้ว ฟังให้ชัดระหว่าง wearing ซึ่งบอกสภาพ กับ putting on ซึ่งบอกการกำลังสวม"
   },
   {
    "q": "'The chairs have been stacked' describes:",
@@ -291,7 +293,9 @@
     "a bonus"
    ],
    "a": 1,
-   "why": "ผิด"
+   "why": "ผิด",
+   "hear": "I can see a desk, but there isn't a computer on it.",
+   "coach": "อย่าเลือกเพราะได้ยินคำที่ตรงกับภาพแค่คำเดียว ตรวจให้ครบทั้งคน การกระทำ และสิ่งของที่กล่าวถึง"
   },
   {
    "q": "Best final preparation:",

@@ -1,6 +1,8 @@
 import { defineConfig, loadEnv as viteEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { cpSync } from 'node:fs';
+// @ts-ignore build script in plain Node
+import { stagePublicFiles } from './scripts/site-media.mjs';
 import editions from './content/editions.json';
 // @ts-ignore plain JS server module
 import { apiMiddleware, loadEnv } from './server/api.mjs';
@@ -29,8 +31,11 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     {
-      name: 'pdf-fonts-and-decoders',
+      name: 'site-media-and-pdf-decoder',
+      apply: 'build',
       writeBundle({ dir }) {
+        if (!dir) throw Error('A directory is required to stage the lesson media');
+        stagePublicFiles(dir);
         // Local assets are fetched on demand by the PDF worker. No CDNs.
         for (const item of ['standard_fonts', 'wasm', 'LICENSE']) {
           cpSync(`node_modules/pdfjs-dist/${item}`, `${dir}/pdfjs/${item}`, { recursive: true });
@@ -76,6 +81,7 @@ export default defineConfig(({ mode }) => ({
       async configurePreviewServer(server) { await loadEnv(); server.middlewares.use(apiMiddleware()); },
     },
   ],
+  build: { copyPublicDir: false },
   base: './',
   server: { port: 5190 },
 }));

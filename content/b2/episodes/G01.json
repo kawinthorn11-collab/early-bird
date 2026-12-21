@@ -303,7 +303,15 @@
     "lives"
    ],
    "a": 3,
-   "why": "my brother = he → lives"
+   "why": "my brother = he → lives",
+   "hear": "My brother lives in Chiang Mai.",
+   "coach": "แทน my brother ด้วย he ได้ จึงเติม s ที่กริยาเมื่อบอกว่าเขาอาศัยอยู่ที่ไหน",
+   "traps": [
+    "live ใช้กับ I, you, we และ they",
+    "live เป็นกริยาหลักอยู่แล้ว จึงตัด is ออก",
+    "ถ้าอยากเน้นว่าเขาพักอยู่ชั่วคราว ต้องใช้ is living คู่กัน",
+    null
+   ]
   },
   {
    "q": "Look! It ___ outside.",
@@ -314,7 +322,9 @@
     "raining"
    ],
    "a": 0,
-   "why": "Look! = กำลังเกิด → is raining"
+   "why": "Look! = กำลังเกิด → is raining",
+   "hear": "Look! It is raining outside.",
+   "coach": "Look! ชวนให้สังเกตสิ่งที่กำลังเกิดตอนนี้ ใช้ it ตามด้วย is และ raining"
   },
   {
    "q": "___ you usually eat breakfast?",
@@ -325,7 +335,9 @@
     "Does"
    ],
    "a": 1,
-   "why": "usually + you → Do"
+   "why": "usually + you → Do",
+   "hear": "Do you usually eat breakfast?",
+   "coach": "usually บอกกิจวัตร เริ่มคำถามด้วย Do สำหรับ you แล้วใช้ eat รูปเดิม"
   },
   {
    "q": "She doesn't ___ meat.",
@@ -336,7 +348,9 @@
     "is eating"
    ],
    "a": 2,
-   "why": "หลัง doesn't ใช้ V1"
+   "why": "หลัง doesn't ใช้ V1",
+   "hear": "She doesn't eat meat.",
+   "coach": "does ใน doesn't รับหน้าที่บอกประธานเอกพจน์แล้ว กริยาที่ตามมาจึงใช้ eat"
   },
   {
    "q": "I ___ what you mean.",
@@ -347,7 +361,9 @@
     "understand"
    ],
    "a": 3,
-   "why": "understand เป็นกริยาสภาวะ ไม่ใช้ -ing"
+   "why": "understand เป็นกริยาสภาวะ ไม่ใช้ -ing",
+   "hear": "I understand what you mean.",
+   "coach": "understand บอกสภาพความเข้าใจ ในบทสนทนาทั่วไปเราพูดว่า I understand ได้เลย"
   },
   {
    "q": "We ___ for the exam this week.",
@@ -358,7 +374,9 @@
     "is studying"
    ],
    "a": 0,
-   "why": "this week = ชั่วคราว → are studying"
+   "why": "this week = ชั่วคราว → are studying",
+   "hear": "We are studying for the exam this week.",
+   "coach": "this week จำกัดช่วงเวลาที่กำลังเตรียมสอบ ลองเทียบกับ We study every week. ที่เป็นกิจวัตร"
   },
   {
    "q": "The shop ___ at 9 a.m. every day.",
@@ -369,7 +387,9 @@
     "open"
    ],
    "a": 1,
-   "why": "every day + it → opens"
+   "why": "every day + it → opens",
+   "hear": "The shop opens at 9 a.m. every day.",
+   "coach": "every day บอกเวลาเปิดประจำ และ the shop เป็นร้านเดียว กริยาจึงลงท้ายด้วย s"
   },
   {
    "q": "Why ___ you laughing?",
@@ -380,7 +400,9 @@
     "is"
    ],
    "a": 2,
-   "why": "laughing → be: are"
+   "why": "laughing → be: are",
+   "hear": "Why are you laughing?",
+   "coach": "มองหา laughing ที่ลงท้ายด้วย ing แล้วเติมกริยา be ให้เข้ากับ you ในคำถามให้วาง are หน้า you"
   },
   {
    "q": "He ___ coffee. He prefers tea.",
@@ -391,10 +413,12 @@
     "doesn't like"
    ],
    "a": 3,
-   "why": "like ไม่ใช้ -ing, he → doesn't"
+   "why": "like ไม่ใช้ -ing, he → doesn't",
+   "hear": "He doesn't like coffee. He prefers tea.",
+   "coach": "He prefers tea. เป็นเบาะแสว่าเขามีรสนิยมอย่างไร ใช้ doesn't ตามด้วย like รูปเดิม"
   },
   {
-   "q": "Our company currently ___ new office software.",
+   "q": "Our company ___ new office software at the moment.",
    "o": [
     "is testing",
     "tests",
@@ -402,7 +426,9 @@
     "testing"
    ],
    "a": 0,
-   "why": "currently = ช่วงนี้ → is testing (TOEIC)"
+   "why": "at the moment เน้นการทดลองที่กำลังทำ ใช้ is testing",
+   "hear": "Our company is testing new office software at the moment.",
+   "coach": "at the moment เน้นการทดลองที่ยังทำอยู่ บริษัทเดียวใช้ is แล้วตามด้วย testing"
   },
   {
    "q": "The conference ___ at 9:00 tomorrow, according to the schedule.",
@@ -413,7 +439,9 @@
     "start"
    ],
    "a": 1,
-   "why": "ตารางเวลา → Present Simple starts"
+   "why": "ตารางเวลา → Present Simple starts",
+   "hear": "The conference starts at 9:00 tomorrow, according to the schedule.",
+   "coach": "ถึงจะเป็นพรุ่งนี้ แต่เวลาเริ่มอยู่ในตารางแน่นอน จึงใช้ starts เหมือนเวลาเดินรถประจำ"
   },
   {
    "q": "IELTS: \"What do you do?\" The best answer begins:",
@@ -424,7 +452,9 @@
     "I am do…"
    ],
    "a": 2,
-   "why": "I'm a student. I study… (ไม่มี am หน้ากริยา)"
+   "why": "I'm a student. I study… (ไม่มี am หน้ากริยา)",
+   "hear": "I'm a student. I study English at Bangkok University.",
+   "coach": "หลัง am ใช้คำนาม a student เพื่อบอกว่าเราเป็นใคร ประโยคถัดไปใช้ study เป็นกริยาหลัก"
   }
  ],
  "notes": [

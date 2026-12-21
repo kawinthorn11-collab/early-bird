@@ -194,7 +194,9 @@
     "Could you lend me your notes?"
    ],
    "a": 3,
-   "why": "Could you"
+   "why": "Could you",
+   "hear": "Could you lend me your notes?",
+   "coach": "มองจากฝั่งคนให้ยืม ใช้ lend me แล้วตามด้วยของที่ขอ ส่วนคนยืมพูดว่า Could I borrow your notes? ได้เช่นกัน"
   },
   {
    "q": "Would you mind ___ the door?",
@@ -205,7 +207,8 @@
     "open"
    ],
    "a": 0,
-   "why": "mind + V-ing"
+   "why": "mind + V-ing",
+   "hear": "Would you mind opening the door?"
   },
   {
    "q": "\"Would you mind if I sat here?\" (you agree)",
@@ -227,7 +230,8 @@
     "station is it"
    ],
    "a": 2,
-   "why": "คำถามซ้อน"
+   "why": "คำถามซ้อน",
+   "hear": "Could you tell me where the station is?"
   },
   {
    "q": "The bank is ___ the library and the gym.",
@@ -238,7 +242,8 @@
     "between"
    ],
    "a": 3,
-   "why": "between A and B"
+   "why": "between A and B",
+   "hear": "The bank is between the library and the gym."
   },
   {
    "q": "Turn right ___ the traffic lights.",
@@ -249,7 +254,8 @@
     "to"
    ],
    "a": 0,
-   "why": "turn right at"
+   "why": "turn right at",
+   "hear": "Turn right at the traffic lights."
   },
   {
    "q": "\"It's the second building ___ your left.\"",
@@ -260,7 +266,8 @@
     "by"
    ],
    "a": 1,
-   "why": "on your left"
+   "why": "on your left",
+   "hear": "It's the second building on your left."
   },
   {
    "q": "You missed the directions. Best reply:",
@@ -271,7 +278,9 @@
     "I don't hear you, speak again now."
    ],
    "a": 2,
-   "why": "สุภาพ"
+   "why": "สุภาพ",
+   "hear": "Sorry, could you say that last part again?",
+   "coach": "ขอโทษสั้น ๆ ก่อนขอให้พูดซ้ำ ถ้าฟังทันแค่ครึ่งเดียว ลองระบุว่าต้องการฟังส่วนสุดท้ายอีกที"
   },
   {
    "q": "The café is ___ the bookstore. (across the street)",
@@ -282,7 +291,8 @@
     "opposite"
    ],
    "a": 3,
-   "why": "opposite"
+   "why": "opposite",
+   "hear": "The café is opposite the bookstore."
   },
   {
    "q": "IELTS map: \"The office is at the ___ of the corridor.\"",
@@ -293,7 +303,8 @@
     "stop"
    ],
    "a": 0,
-   "why": "at the end of"
+   "why": "at the end of",
+   "hear": "The office is at the end of the corridor."
   }
  ]
 }

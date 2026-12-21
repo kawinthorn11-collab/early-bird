@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { asMCQ, TRACKS, type Episode, type Scene } from './lessonScript';
+import { lessonQuestion, TRACKS, type Episode, type Scene } from './lessonScript';
 import { loadEpisode } from './lessonBank';
 import { stopAll, asset } from './audio';
 import { QuestionCard } from './Quiz';
@@ -81,7 +81,7 @@ function LessonRoom({ep}:{ep:Episode}) {
   const [first, setFirst] = useState(false);
   const [key, setKey] = useState(false);
   const [watched, setWatched] = useState(false);
-  const items = useMemo(() => ep.quiz.map((q, i) => asMCQ(q, `${ep.id}-${i}`, ep.title_en)), [ep]);
+  const items = useMemo(() => ep.quiz.map((_, i) => lessonQuestion(ep, i)), [ep]);
   const prev = p.b2?.eps[ep.id];
   const stop = PATH.find((x) => x.id === ep.id);
   const back=history.state?.ebBack==='/path/find'?'/path/find':weekRoute(ep.week);
@@ -159,12 +159,12 @@ function LessonRoom({ep}:{ep:Episode}) {
       <button className="ghost" onClick={()=>setKey(!key)}>{key?'ซ่อนเฉลย':'ดูเฉลยทั้งหมด'}</button>
     </div>
     {key && <Card className="answer-key"><h3>เฉลยแบบฝึก</h3><ol>{ep.quiz.map((q,i)=><li key={i}>
-      <span lang="en">{rich(q.q)}</span> → <b lang="en">{q.o[q.a]}</b><br/><small className="muted">{q.why}</small>
+      <span lang="en">{rich(q.q)}</span> → <b lang="en">{q.o[q.a]}</b><br/><small className="muted">{q.coach||q.why}</small>
     </li>)}</ol></Card>}
   </div>;
 }
 
-function Retry({item,next}:{item:ReturnType<typeof asMCQ>;next:()=>void}) {
+function Retry({item,next}:{item:ReturnType<typeof lessonQuestion>;next:()=>void}) {
   const [answered,choose]=useState(false);
   return <div><QuestionCard q={item} onAnswered={()=>choose(true)}/>
     {answered && <button className="eb-tool" onClick={next}>ทวนข้อนี้แล้ว →</button>}

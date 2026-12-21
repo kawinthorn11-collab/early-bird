@@ -6,12 +6,18 @@ import { promisify } from 'node:util';
 import os from 'node:os';
 import path from 'node:path';
 import { ROOT } from './lib.mjs';
+import { paperCss, lessonPaper, typeset } from './lesson-sheets.mjs';
+import { workbook } from './study-book.mjs';
 
 const run = promisify(execFile);
 const EGO = '/Applications/ego lite.app/Contents/MacOS/ego lite';
 const OUT = path.join(ROOT, 'public/sheets');
 const TMP = path.join(os.tmpdir(), 'eb-sheets');
-const only = process.argv.slice(2);
+const args = process.argv.slice(2);
+const option = (name) => args.find(x=>x.startsWith(name+'='))?.slice(name.length+1);
+const markup = option('--html');
+const codes = option('--qr');
+const only = args.filter(x=>!x.startsWith('--'));
 
 const load = async (d) => {
   const dir = path.join(ROOT, 'content/b2', d);
@@ -65,10 +71,6 @@ footer { margin-top: 6px; font-size: 7.5pt; color: #8a8494; text-align: right; }
 `;
 
 const L = 'ABCD';
-function quizHtml(qs, title = 'แบบฝึก') {
-  return `<section class="quiz"><h2>${title} (${qs.length} ข้อ) · เฉลยท้ายหน้า</h2><ol>${qs.map((q) => `<li><span>${rich(q.q.replace(/___/g, '______'))}</span><div class="o">${q.o.map((o, i) => `<span>${L[i]}. ${esc(o)}</span>`).join(' ')}</div></li>`).join('')}</ol></section>`;
-}
-const keyHtml = (qs) => `<div class="key"><b>เฉลย:</b> ${qs.map((q, i) => `${i + 1}.${L[q.a]}`).join(' · ')}<br>${qs.map((q, i) => `<b>${i + 1}</b> ${esc(q.why)}`).join(' &nbsp; ')}</div>`;
 
 function sceneHtml(s) {
   const h = s.head ? `<h2>${esc(s.head)}</h2>` : '';
@@ -81,24 +83,13 @@ function sceneHtml(s) {
     case 'dialogue': return `<section class="dlg">${h}${s.turns.map(([who, en, th]) => `<p><b>${esc(s.cast[who].name)}:</b> ${esc(en)} <span class="muted">${esc(th)}</span></p>`).join('')}</section>`;
     case 'chart': return `<section>${h}<table>${s.series.map((x) => `<tr><td>${esc(x.name)}</td><td>${s.labels.map((l, i) => `${esc(l)}: ${x.data[i]}${s.unit ? ` ${esc(s.unit)}` : ''}`).join(' · ')}</td></tr>`).join('')}</table></section>`;
     case 'exam': return `<section>${h || '<h2>ตัวอย่างข้อสอบ</h2>'}<p>${rich(s.q.replace(/___/g, '______'))}<br>${s.o.map((o, i) => `${L[i]}. ${esc(o)}`).join(' &nbsp; ')}</p><p class="muted">ตอบ ${L[s.a]} · ${esc(s.why)}</p></section>`;
-    case 'tip': return `<section><div class="tip">💡 ${rich(s.text)}</div></section>`;
+    case 'timeline': return `<section>${h}<ul>${s.marks.map(x=>'<li>'+esc(x.label)+'</li>').join('')}</ul></section>`;
+    case 'tip': return `<section><div class="tip"><b>ลองจำ</b> &nbsp; ${rich(s.text)}</div></section>`;
     default: return '';
   }
 }
 
-function episodePage(e) {
-  const [tname, c] = TRACK[e.track];
-  const body = e.scenes.filter((s) => s.k !== 'title').map(sceneHtml).join('');
-  const notes = (e.notes ?? []).map((n) => `<section><h2>${esc(n.h)}</h2><ul>${n.items.map((t) => `<li>${rich(t)}</li>`).join('')}</ul></section>`).join('');
-  return `<div class="page" style="--c:${c}">
-<header><div><div class="k">EARLY BIRD · A2→C1 · ${tname} · ระดับ ${e.level}</div><h1>${esc(e.title_th)}</h1><div class="en">${esc(e.title_en)}</div></div><div class="wk">สัปดาห์<b>${e.week}</b></div></header>
-<p class="goal"><b>เป้าหมาย:</b> ${esc(e.goal_th)}</p>
-<div class="cols">${body}${notes}</div>
-${quizHtml(e.quiz)}
-<div class="write"><h2>เขียนประโยคของฉันเอง 3 ประโยค</h2><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
-${keyHtml(e.quiz)}
-<footer>Early Bird · ชีทสรุปสัปดาห์ที่ ${e.week} (${esc(e.id)}) · ไม่ใช่เอกสารทางการของมหาวิทยาลัยหรือผู้จัดสอบ</footer></div>`;
-}
+const episodePage=(e)=>lessonPaper(e,eps.indexOf(e)+1,TRACK,sceneHtml,rich,esc);
 
 /** Prompt lines: "|" rows become a table, the rest paragraphs. */
 const promptHtml = (text) => {
@@ -122,18 +113,25 @@ ${s.task ? `<p><b>โจทย์:</b></p>${promptHtml(s.task.prompt)}<div class
 ${secs}<footer>Early Bird · ข้อสอบจำลองแต่งขึ้นเองเพื่อฝึก ไม่ใช่ข้อสอบจริงของ ETS หรือ IELTS</footer></div>`;
 }
 
-const doc = (pages, title) => `<!doctype html><html lang="th"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${CSS}</style></head><body>${pages.join('')}</body></html>`;
+const doc = (pages, title) => `<!doctype html><html lang="th"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${CSS}${paperCss}</style></head><body>${pages.join('')}${typeset}</body></html>`;
 
 async function print(html, out) {
+  if (markup) {
+    await writeFile(path.join(markup,path.basename(out,'.pdf')+'.html'),html);
+    return;
+  }
   const f = path.join(TMP, `${path.basename(out, '.pdf')}.html`);
   await writeFile(f, html);
   await run(EGO, ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', `--user-data-dir=${path.join(TMP, 'profile')}`, '--virtual-time-budget=4000', `--print-to-pdf=${out}`, `file://${f}`], { timeout: 90000 });
 }
 
-await mkdir(OUT, { recursive: true }); await mkdir(TMP, { recursive: true });
+if (markup) await mkdir(markup, { recursive: true });
+else { await mkdir(OUT, { recursive: true }); await mkdir(TMP, { recursive: true }); }
 const want = (id) => !only.length || only.includes(id);
 for (const e of eps) if (want(e.id)) { await print(doc([episodePage(e)], `${e.id} ${e.title_en}`), path.join(OUT, `${e.id}.pdf`)); process.stdout.write(`${e.id} `); }
 for (const m of mocks) if (want(m.id)) { await print(doc([mockPage(m)], m.title_th), path.join(OUT, `${m.id}.pdf`)); process.stdout.write(`${m.id} `); }
 if (!only.length || only.includes('all')) await print(doc(eps.map(episodePage), 'Early Bird A2→B2 ชีทสรุปทั้งเล่ม'), path.join(OUT, 'all.pdf'));
-await rm(TMP, { recursive: true, force: true });
-console.log('\nsheets saved to public/sheets');
+if (want('fieldbook') && codes) await print(workbook(eps,FONTS,TRACK,codes),path.join(OUT,'fieldbook.pdf'));
+if (only.includes('fieldbook') && !codes) throw Error('Use --qr with the output of scripts/worksheet-links.py');
+if (!markup) await rm(TMP, { recursive: true, force: true });
+console.log('\nsheets saved to',markup || OUT);

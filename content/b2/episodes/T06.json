@@ -260,7 +260,9 @@
     "this is"
    ],
    "a": 3,
-   "why": "ทางโทรศัพท์ใช้ this is"
+   "why": "ทางโทรศัพท์ใช้ this is",
+   "hear": "Hello, this is Pete from BU.",
+   "coach": "อีกฝ่ายมองไม่เห็นเรา จึงเริ่มโทรศัพท์ด้วย This is ตามด้วยชื่อและหน่วยงาน แล้วค่อยบอกว่าติดต่อเรื่องอะไร"
   },
   {
    "q": "\"I'm afraid she's not available. Can I take a ___?\"",
@@ -271,7 +273,8 @@
     "note it"
    ],
    "a": 0,
-   "why": "take a message = รับฝากข้อความ"
+   "why": "take a message = รับฝากข้อความ",
+   "hear": "I'm afraid she's not available. Can I take a message?"
   },
   {
    "q": "\"I'm calling ___ the job advertisement.\"",
@@ -282,7 +285,8 @@
     "of"
    ],
    "a": 1,
-   "why": "I'm calling about …"
+   "why": "I'm calling about …",
+   "hear": "I'm calling about the job advertisement."
   },
   {
    "q": "\"Could you ask him to call me ___?\"",
@@ -293,7 +297,8 @@
     "after"
    ],
    "a": 2,
-   "why": "call back = โทรกลับ"
+   "why": "call back = โทรกลับ",
+   "hear": "Could you ask him to call me back?"
   },
   {
    "q": "The best first line of a work email is:",
@@ -315,7 +320,8 @@
     "Sir Lee"
    ],
    "a": 0,
-   "why": "Ms. + นามสกุล"
+   "why": "Ms. + นามสกุล",
+   "hear": "Dear Ms. Lee, thank you for your email."
   },
   {
    "q": "\"I would appreciate it if you ___ send me the form.\"",
@@ -326,7 +332,8 @@
     "are"
    ],
    "a": 1,
-   "why": "I would appreciate it if you could …"
+   "why": "I would appreciate it if you could …",
+   "hear": "I would appreciate it if you could send me the form."
   },
   {
    "q": "Which closing is most suitable for a formal email?",
@@ -348,7 +355,8 @@
     "to"
    ],
    "a": 3,
-   "why": "reply to"
+   "why": "reply to",
+   "hear": "Please reply to this email by Friday."
   },
   {
    "q": "You didn't hear clearly. You say:",
@@ -370,7 +378,8 @@
     "slowness"
    ],
    "a": 1,
-   "why": "ขยายกริยา speak → slowly"
+   "why": "ขยายกริยา speak → slowly",
+   "hear": "Could you speak a little more slowly, please?"
   },
   {
    "q": "Which is the best way to open a work email?",

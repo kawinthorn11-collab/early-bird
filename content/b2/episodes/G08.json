@@ -229,7 +229,9 @@
     "mustn't"
    ],
    "a": 3,
-   "why": "ห้าม"
+   "why": "ห้าม",
+   "hear": "You mustn't use your phone during the exam. It's against the rules.",
+   "coach": "against the rules บอกว่าเป็นข้อห้าม จึงใช้ mustn't ถ้าใช้ don't have to จะหมายถึงทำก็ได้แต่ไม่จำเป็น"
   },
   {
    "q": "Tomorrow is a holiday, so we ___ get up early.",
@@ -240,7 +242,8 @@
     "have to"
    ],
    "a": 0,
-   "why": "ไม่จำเป็น"
+   "why": "ไม่จำเป็น",
+   "hear": "Tomorrow is a holiday, so we don't have to get up early."
   },
   {
    "q": "You look tired. You ___ go to bed.",
@@ -251,7 +254,8 @@
     "should to"
    ],
    "a": 1,
-   "why": "คำแนะนำ"
+   "why": "คำแนะนำ",
+   "hear": "You look tired. You should go to bed."
   },
   {
    "q": "My brother ___ wear a uniform at work.",
@@ -262,7 +266,8 @@
     "haves to"
    ],
    "a": 2,
-   "why": "he → has to"
+   "why": "he → has to",
+   "hear": "My brother has to wear a uniform at work."
   },
   {
    "q": "I ___ wait for an hour at the hospital yesterday.",
@@ -273,7 +278,8 @@
     "had to"
    ],
    "a": 3,
-   "why": "อดีต → had to"
+   "why": "อดีต → had to",
+   "hear": "I had to wait for an hour at the hospital yesterday."
   },
   {
    "q": "If I were you, I ___ apply for the scholarship.",
@@ -284,7 +290,8 @@
     "must"
    ],
    "a": 0,
-   "why": "If I were you, I'd"
+   "why": "If I were you, I'd",
+   "hear": "If I were you, I would apply for the scholarship."
   },
   {
    "q": "You ___ be late. The door closes at 9.",
@@ -295,7 +302,8 @@
     "doesn't have to"
    ],
    "a": 1,
-   "why": "ห้ามสาย"
+   "why": "ห้ามสาย",
+   "hear": "You mustn't be late. The door closes at 9."
   },
   {
    "q": "Why don't you ___ a study group?",
@@ -306,7 +314,8 @@
     "joined"
    ],
    "a": 2,
-   "why": "Why don't you + V1"
+   "why": "Why don't you + V1",
+   "hear": "Why don't you join a study group?"
   },
   {
    "q": "Does she ___ work on Saturdays?",
@@ -317,7 +326,8 @@
     "have to"
    ],
    "a": 3,
-   "why": "Does + have to"
+   "why": "Does + have to",
+   "hear": "Does she have to work on Saturdays?"
   },
   {
    "q": "Employees ___ submit expense reports within 30 days.",
@@ -328,7 +338,8 @@
     "musting"
    ],
    "a": 0,
-   "why": "must + V1 (TOEIC)"
+   "why": "must + V1 (TOEIC)",
+   "hear": "Employees must submit expense reports within 30 days."
   },
   {
    "q": "Applicants ___ include a photo, but it is recommended.",
@@ -339,7 +350,8 @@
     "have to"
    ],
    "a": 1,
-   "why": "ไม่บังคับ"
+   "why": "ไม่บังคับ",
+   "hear": "Applicants don't have to include a photo, but it is recommended."
   },
   {
    "q": "Visitors ___ smoke anywhere in the hospital.",
@@ -350,7 +362,8 @@
     "should"
    ],
    "a": 2,
-   "why": "ห้ามสูบ"
+   "why": "ห้ามสูบ",
+   "hear": "Visitors mustn't smoke anywhere in the hospital."
   }
  ]
 }

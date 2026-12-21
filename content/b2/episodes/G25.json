@@ -207,7 +207,9 @@
     "would eat"
    ],
    "a": 1,
-   "why": "this morning = อดีต → had + V3 ส่วนผลอยู่ตอนนี้ (wouldn't be … now)"
+   "why": "this morning = อดีต → had + V3 ส่วนผลอยู่ตอนนี้ (wouldn't be … now)",
+   "hear": "If I had eaten breakfast this morning, I wouldn't be so hungry now.",
+   "coach": "this morning เป็นเงื่อนไขที่ย้อนกลับไปแก้ไม่ได้ จึงใช้ had eaten ส่วน now คือผลในปัจจุบันว่าเรายังหิวอยู่"
   },
   {
    "q": "If she spoke Japanese, she ___ the job in Osaka last year.",
@@ -218,7 +220,8 @@
     "will take"
    ],
    "a": 0,
-   "why": "พูดญี่ปุ่นไม่ได้ (ความจริงตอนนี้) → ผลในอดีต last year = would have + V3"
+   "why": "พูดญี่ปุ่นไม่ได้ (ความจริงตอนนี้) → ผลในอดีต last year = would have + V3",
+   "hear": "If she spoke Japanese, she would have taken the job in Osaka last year."
   },
   {
    "q": "I wish I ___ a car. The bus takes forever.",
@@ -229,7 +232,8 @@
     "had"
    ],
    "a": 3,
-   "why": "wish เรื่องตอนนี้ → past simple (had)"
+   "why": "wish เรื่องตอนนี้ → past simple (had)",
+   "hear": "I wish I had a car. The bus takes forever."
   },
   {
    "q": "I wish I ___ that email to my boss yesterday.",
@@ -240,7 +244,8 @@
     "don't send"
    ],
    "a": 1,
-   "why": "เสียดายเรื่องอดีต (yesterday) → hadn't + V3"
+   "why": "เสียดายเรื่องอดีต (yesterday) → hadn't + V3",
+   "hear": "I wish I hadn't sent that email to my boss yesterday."
   },
   {
    "q": "I wish my neighbours ___ so much noise at night.",
@@ -251,7 +256,8 @@
     "aren't making"
    ],
    "a": 0,
-   "why": "อยากให้คนอื่นเลิกทำสิ่งน่ารำคาญ → wish + wouldn't"
+   "why": "อยากให้คนอื่นเลิกทำสิ่งน่ารำคาญ → wish + wouldn't",
+   "hear": "I wish my neighbours wouldn't make so much noise at night."
   },
   {
    "q": "If only I ___ swim! Everyone else is in the sea.",
@@ -262,7 +268,8 @@
     "would"
    ],
    "a": 1,
-   "why": "If only + could = อยากมีความสามารถนี้ตอนนี้"
+   "why": "If only + could = อยากมีความสามารถนี้ตอนนี้",
+   "hear": "If only I could swim! Everyone else is in the sea."
   },
   {
    "q": "If he weren't so forgetful, he ___ his passport at home.",
@@ -273,7 +280,8 @@
     "hadn't left"
    ],
    "a": 2,
-   "why": "นิสัยขี้ลืม (ตอนนี้) → ผลที่เกิดไปแล้ว wouldn't have + V3"
+   "why": "นิสัยขี้ลืม (ตอนนี้) → ผลที่เกิดไปแล้ว wouldn't have + V3",
+   "hear": "If he weren't so forgetful, he wouldn't have left his passport at home."
   },
   {
    "q": "If we had booked the hotel earlier, we ___ in a tent right now.",
@@ -284,7 +292,8 @@
     "wouldn't be sleeping"
    ],
    "a": 3,
-   "why": "had booked (อดีต) → ผลตอนนี้ right now → wouldn't be + V-ing"
+   "why": "had booked (อดีต) → ผลตอนนี้ right now → wouldn't be + V-ing",
+   "hear": "If we had booked the hotel earlier, we wouldn't be sleeping in a tent right now."
   },
   {
    "q": "Which sentence is a mixed conditional (past → now)?",
@@ -306,7 +315,8 @@
     "has stopped"
    ],
    "a": 2,
-   "why": "อยากให้สิ่งรอบตัวเปลี่ยน → wish + would"
+   "why": "อยากให้สิ่งรอบตัวเปลี่ยน → wish + would",
+   "hear": "I wish it would stop raining. I want to play football."
   },
   {
    "q": "Fact: I never learned to cook, so I eat instant noodles every day. → If I ___ to cook, I wouldn't eat instant noodles every day.",
@@ -317,7 +327,8 @@
     "had learned"
    ],
    "a": 3,
-   "why": "เหตุอยู่ในอดีต (ไม่เคยเรียน) → had + V3 ผลตอนนี้ wouldn't eat"
+   "why": "เหตุอยู่ในอดีต (ไม่เคยเรียน) → had + V3 ผลตอนนี้ wouldn't eat",
+   "hear": "If I had learned to cook, I wouldn't eat instant noodles every day."
   },
   {
    "q": "If I ___ you, I would have apologized immediately.",
@@ -328,7 +339,8 @@
     "had"
    ],
    "a": 2,
-   "why": "If I were you (ตอนนี้ไม่ใช่) → ผลในอดีต would have + V3"
+   "why": "If I were you (ตอนนี้ไม่ใช่) → ผลในอดีต would have + V3",
+   "hear": "If I were you, I would have apologized immediately."
   }
  ],
  "notes": [

@@ -244,7 +244,9 @@
     "Should"
    ],
    "a": 3,
-   "why": "อนาคตที่อาจเกิด ภาษาอีเมลทางการ → Should you require = If you require"
+   "why": "อนาคตที่อาจเกิด ภาษาอีเมลทางการ → Should you require = If you require",
+   "hear": "Should you require further information, please do not hesitate to contact us.",
+   "coach": "เปิดประโยคสุภาพด้วย Should you require… ได้ ความหมายใกล้กับ If you need… ที่ใช้ในบทสนทนา"
   },
   {
    "q": "___ I known the road was closed, I would have taken the train.",
@@ -255,7 +257,8 @@
     "Should"
    ],
    "a": 0,
-   "why": "อดีตที่ไม่จริง (would have taken) → Had + ประธาน + V3 · If ต้องตามด้วย I had known"
+   "why": "อดีตที่ไม่จริง (would have taken) → Had + ประธาน + V3 · If ต้องตามด้วย I had known",
+   "hear": "Had I known the road was closed, I would have taken the train."
   },
   {
    "q": "___ in your position, I would accept the offer.",
@@ -266,7 +269,8 @@
     "Was I"
    ],
    "a": 1,
-   "why": "ปัจจุบันที่ไม่จริง (If I were you) → Were I · ไม่ใช้ was ในรูปกลับกริยา"
+   "why": "ปัจจุบันที่ไม่จริง (If I were you) → Were I · ไม่ใช้ was ในรูปกลับกริยา",
+   "hear": "Were I in your position, I would accept the offer."
   },
   {
    "q": "Which sentence is correct?",
@@ -288,7 +292,8 @@
     "Were it not for"
    ],
    "a": 3,
-   "why": "ปัจจุบัน (could not afford) + คำนาม → Were it not for = If it weren't for"
+   "why": "ปัจจุบัน (could not afford) + คำนาม → Were it not for = If it weren't for",
+   "hear": "Were it not for the scholarship, I could not afford to study abroad."
   },
   {
    "q": "___ her quick thinking, the fire would have spread.",
@@ -299,7 +304,8 @@
     "If it not had been for"
    ],
    "a": 0,
-   "why": "อดีต (would have spread) + คำนาม → Had it not been for"
+   "why": "อดีต (would have spread) + คำนาม → Had it not been for",
+   "hear": "Had it not been for her quick thinking, the fire would have spread."
   },
   {
    "q": "___ the price of oil to double, many airlines would go out of business.",
@@ -310,7 +316,8 @@
     "If"
    ],
    "a": 1,
-   "why": "Were + ประธาน + to V1 = สมมติอนาคตที่ไม่น่าเกิด (= If the price were to double)"
+   "why": "Were + ประธาน + to V1 = สมมติอนาคตที่ไม่น่าเกิด (= If the price were to double)",
+   "hear": "Were the price of oil to double, many airlines would go out of business."
   },
   {
    "q": "Had the report been checked, the error ___ before publication.",
@@ -321,7 +328,8 @@
     "had been found"
    ],
    "a": 2,
-   "why": "Had + V3 (อดีตไม่จริง) คู่กับ would have + V3 (passive: would have been found)"
+   "why": "Had + V3 (อดีตไม่จริง) คู่กับ would have + V3 (passive: would have been found)",
+   "hear": "Had the report been checked, the error would have been found before publication."
   },
   {
    "q": "Should the flight ___ delayed, passengers will receive a meal voucher.",
@@ -332,7 +340,8 @@
     "be"
    ],
    "a": 3,
-   "why": "หลัง Should + ประธาน ใช้ V1 ไม่ผัน → Should the flight be delayed"
+   "why": "หลัง Should + ประธาน ใช้ V1 ไม่ผัน → Should the flight be delayed",
+   "hear": "Should the flight be delayed, passengers will receive a meal voucher."
   },
   {
    "q": "Had I studied harder at school, I ___ at a better university now.",
@@ -343,7 +352,8 @@
     "had been"
    ],
    "a": 0,
-   "why": "mixed conditional: อดีต (Had I studied) ส่งผลถึงปัจจุบัน (now) → would be"
+   "why": "mixed conditional: อดีต (Had I studied) ส่งผลถึงปัจจุบัน (now) → would be",
+   "hear": "Had I studied harder at school, I would be at a better university now."
   },
   {
    "q": "Where does inversion fit best?",

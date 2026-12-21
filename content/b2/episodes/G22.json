@@ -239,7 +239,9 @@
     "have / repaired"
    ],
    "a": 3,
-   "why": "have + object + V3"
+   "why": "have + object + V3",
+   "hear": "I need to have my laptop repaired before the trip.",
+   "coach": "เมื่อให้คนอื่นซ่อมของให้ ใช้ have ตามด้วยสิ่งของ แล้ววางกริยาช่องสามท้ายกลุ่ม ลองเปลี่ยน laptop เป็น phone"
   },
   {
    "q": "She got her nails ___ for the wedding.",
@@ -250,7 +252,8 @@
     "doing"
    ],
    "a": 0,
-   "why": "get + object + V3 (done)"
+   "why": "get + object + V3 (done)",
+   "hear": "She got her nails done for the wedding."
   },
   {
    "q": "The bridge ___ at the moment, so the road is closed.",
@@ -261,7 +264,8 @@
     "has repaired"
    ],
    "a": 1,
-   "why": "กำลังถูกซ่อม → is being repaired"
+   "why": "กำลังถูกซ่อม → is being repaired",
+   "hear": "The bridge is being repaired at the moment, so the road is closed."
   },
   {
    "q": "It ___ that the city will host the games.",
@@ -272,7 +276,8 @@
     "said it"
    ],
    "a": 2,
-   "why": "It is said that …"
+   "why": "It is said that …",
+   "hear": "It is said that the city will host the games."
   },
   {
    "q": "The painting is believed ___ by a famous artist.",
@@ -283,7 +288,8 @@
     "to have been painted"
    ],
    "a": 3,
-   "why": "อดีต + passive → to have been painted"
+   "why": "อดีต + passive → to have been painted",
+   "hear": "The painting is believed to have been painted by a famous artist."
   },
   {
    "q": "The report should ___ last week.",
@@ -294,7 +300,8 @@
     "been finished"
    ],
    "a": 0,
-   "why": "ควรถูกทำ (แต่ไม่ได้ทำ) → should have been + V3"
+   "why": "ควรถูกทำ (แต่ไม่ได้ทำ) → should have been + V3",
+   "hear": "The report should have been finished last week."
   },
   {
    "q": "\"I had my hair cut\" means:",
@@ -316,7 +323,8 @@
     "sold"
    ],
    "a": 2,
-   "why": "ถูกขายไปก่อน → had been sold"
+   "why": "ถูกขายไปก่อน → had been sold",
+   "hear": "By the time we arrived, the tickets had been sold."
   },
   {
    "q": "New rules ___ next year.",
@@ -327,7 +335,8 @@
     "will be introduced"
    ],
    "a": 3,
-   "why": "กฎถูกนำมาใช้ → will be introduced"
+   "why": "กฎถูกนำมาใช้ → will be introduced",
+   "hear": "New rules will be introduced next year."
   },
   {
    "q": "Exercise is known ___ stress.",
@@ -338,7 +347,8 @@
     "to reduced"
    ],
    "a": 0,
-   "why": "is known + to V"
+   "why": "is known + to V",
+   "hear": "Exercise is known to reduce stress."
   },
   {
    "q": "I'm going to ___ my suit cleaned before the interview.",
@@ -349,7 +359,8 @@
     "do"
    ],
    "a": 1,
-   "why": "get + object + V3"
+   "why": "get + object + V3",
+   "hear": "I'm going to get my suit cleaned before the interview."
   },
   {
    "q": "The results ___ to be announced next week.",
@@ -360,7 +371,8 @@
     "expected"
    ],
    "a": 2,
-   "why": "S + be + V3 + to V"
+   "why": "S + be + V3 + to V",
+   "hear": "The results are expected to be announced next week."
   }
  ],
  "notes": [

@@ -195,7 +195,9 @@
     "a polite nudge"
    ],
    "a": 3,
-   "why": "ตามงานสุภาพ"
+   "why": "ตามงานสุภาพ",
+   "hear": "Just checking in on your section. Do you need a hand?",
+   "coach": "ใช้ Just checking in เกริ่นติดตามงาน แล้วถามว่าต้องการให้ช่วยตรงไหน จะเปิดทางให้เพื่อนตอบได้ง่ายขึ้น"
   },
   {
    "q": "'Who'd like to take on the research?' asks for:",
@@ -206,7 +208,9 @@
     "an apology"
    ],
    "a": 0,
-   "why": "หาอาสา"
+   "why": "หาอาสา",
+   "hear": "I'd be happy to take on the research.",
+   "coach": "Who'd like to เปิดให้คนสมัครใจ ส่วน take on แปลว่ารับผิดชอบ ลองเสนอรับส่วนที่ถนัดกลับไป"
   },
   {
    "q": "Why set internal deadlines?",

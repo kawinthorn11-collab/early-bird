@@ -1,7 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { shuffled } from './shuffle';
-import { sfx } from './audio';
-import { Check, burst, cheer, comfort, flash, rich, LETTERS } from './ui';
+import { sfx, stopAll } from './audio';
+import { PracticeFeedback, PracticeMaterial } from './PracticeNotes';
+import { AnswerOptions } from './AnswerOptions';
+import { burst, cheer, comfort, flash, rich } from './ui';
 import { announceAnswer } from './motion';
 import { useStore, recordAnswer, markDone } from './store';
 import skills from '../content/skills.json';
@@ -39,6 +41,10 @@ export function QuestionCard({ q, onAnswered, context, selected }: { q: MCQ; sel
   const picked = selected === undefined ? ownPick : selected;
   const card = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
+    if (!q.practice) return;
+    return () => { dispatchEvent(new Event('eb-listen')); stopAll(); };
+  }, [q.id, q.practice]);
+  useLayoutEffect(() => {
     if (picked === null) return;
     const node = card.current;
     const view = node?.closest<HTMLElement>('.docked .study-viewport');
@@ -57,6 +63,7 @@ export function QuestionCard({ q, onAnswered, context, selected }: { q: MCQ; sel
   }, [picked, q.id]);
   const choose = (i: number, e: MouseEvent<HTMLElement>) => {
     if (picked !== null) return;
+    if (q.practice) { dispatchEvent(new Event('eb-listen')); stopAll(); }
     if (selected === undefined) setPicked(i);
     sfx(i === q.answer ? 'ok' : 'no');
     if (i === q.answer) burst(e, 'var(--green)');
@@ -68,19 +75,9 @@ export function QuestionCard({ q, onAnswered, context, selected }: { q: MCQ; sel
     <div ref={card} className={`qcard ${picked !== null && picked !== q.answer ? 'missed' : ''}`}>
       {context}
       <div className="stem">{rich(q.stem.replace(/___/g, '_____'))}</div>
-      <div className="opts">
-        {q.options.map((o, i) => {
-          const state = picked === null ? '' : i === q.answer ? 'right' : i === picked ? 'wrong' : 'dim';
-          return (
-            <button key={i} aria-disabled={picked !== null} tabIndex={picked !== null ? -1 : undefined}
-              onClick={(e) => choose(i, e)} className={`opt ${state} ${picked === i ? 'picked' : ''}`}>
-              <span className="optn">{state === 'right' ? <Check size={16} /> : state === 'wrong' ? <Check size={16} cross /> : LETTERS[i]}</span>{o}
-              {state === 'right' && picked === i && <span className="plus-one" aria-hidden="true">+1</span>}
-            </button>
-          );
-        })}
-      </div>
-      {picked !== null && <Explain q={q} picked={picked} />}
+      {!!q.practice?.sources.length && <PracticeMaterial sources={q.practice.sources}/>}
+      <AnswerOptions q={q} picked={picked} choose={choose}/>
+      {picked !== null && (q.practice ? <PracticeFeedback q={q} picked={picked}/> : <Explain q={q} picked={picked} />)}
     </div>
   );
 }

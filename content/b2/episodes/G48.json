@@ -211,7 +211,9 @@
     "Few"
    ],
    "a": 3,
-   "why": "อธิบายซ้ำเพราะแทบไม่มีใครเข้าใจ → few"
+   "why": "อธิบายซ้ำเพราะแทบไม่มีใครเข้าใจ → few",
+   "hear": "Few students understood the lecture, so the professor explained it again.",
+   "coach": "อาจารย์ต้องอธิบายซ้ำ เป็นสัญญาณว่ามีคนเข้าใจน้อยกว่าที่หวัง จึงใช้ few ส่วน a few เน้นว่ายังมีอยู่บ้าง"
   },
   {
    "q": "'Don't worry, we still have ___ time.'",
@@ -222,7 +224,8 @@
     "a few"
    ],
    "a": 0,
-   "why": "ยังพอมีเวลา (บวก, นับไม่ได้) → a little"
+   "why": "ยังพอมีเวลา (บวก, นับไม่ได้) → a little",
+   "hear": "Don't worry, we still have a little time."
   },
   {
    "q": "'___ student received a different topic.' (one by one)",
@@ -233,7 +236,8 @@
     "Whole"
    ],
    "a": 1,
-   "why": "each = ทีละคน"
+   "why": "each = ทีละคน",
+   "hear": "Each student received a different topic."
   },
   {
    "q": "'She studied the ___ day.'",
@@ -244,7 +248,8 @@
     "each"
    ],
    "a": 2,
-   "why": "the whole + เอกพจน์"
+   "why": "the whole + เอกพจน์",
+   "hear": "She studied the whole day."
   },
   {
    "q": "'Neither of the answers ___ correct.'",
@@ -255,7 +260,8 @@
     "is"
    ],
    "a": 3,
-   "why": "neither + เอกพจน์ (is)"
+   "why": "neither + เอกพจน์ (is)",
+   "hear": "Neither of the answers is correct."
   },
   {
    "q": "'You can sit in ___ seat you like.'",
@@ -266,7 +272,8 @@
     "few"
    ],
    "a": 0,
-   "why": "any = อันไหนก็ได้"
+   "why": "any = อันไหนก็ได้",
+   "hear": "You can sit in any seat you like."
   },
   {
    "q": "'Quite a few people came' means:",
@@ -288,7 +295,8 @@
     "few"
    ],
    "a": 2,
-   "why": "little = แทบไม่มี"
+   "why": "little = แทบไม่มี",
+   "hear": "There's little hope of finding the keys now."
   },
   {
    "q": "'I've got two pens. You can use ___ of them.'",
@@ -299,7 +307,8 @@
     "either"
    ],
    "a": 3,
-   "why": "either = อันใดอันหนึ่งในสอง"
+   "why": "either = อันใดอันหนึ่งในสอง",
+   "hear": "I've got two pens. You can use either of them."
   },
   {
    "q": "'___ of the students passed.' (zero students)",
@@ -310,7 +319,8 @@
     "Any"
    ],
    "a": 0,
-   "why": "none of = ไม่มีเลย"
+   "why": "none of = ไม่มีเลย",
+   "hear": "None of the students passed."
   },
   {
    "q": "'He visits his grandparents ___ two weeks.'",
@@ -321,7 +331,8 @@
     "whole"
    ],
    "a": 1,
-   "why": "every + ตัวเลข + เวลา"
+   "why": "every + ตัวเลข + เวลา",
+   "hear": "He visits his grandparents every two weeks."
   },
   {
    "q": "'___ options are expensive.' (option A and option B)",
@@ -332,7 +343,8 @@
     "Each"
    ],
    "a": 2,
-   "why": "both + พหูพจน์"
+   "why": "both + พหูพจน์",
+   "hear": "Both options are expensive."
   }
  ]
 }

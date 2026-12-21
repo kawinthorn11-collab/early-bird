@@ -168,7 +168,7 @@
  ],
  "quiz": [
   {
-   "q": "How long is the full TOEIC Listening and Reading test?",
+   "q": "How much time do the TOEIC Listening and Reading sections take together?",
    "o": [
     "1 hour",
     "30 minutes",
@@ -176,7 +176,9 @@
     "about 2 hours"
    ],
    "a": 3,
-   "why": "ราว 2 ชั่วโมง"
+   "why": "ราว 2 ชั่วโมง",
+   "hear": "The listening and reading sections take about two hours in total.",
+   "coach": "บวกเวลาทำข้อสอบฟัง 45 นาทีกับอ่าน 75 นาที ได้ 120 นาที แยกเวลาลงทะเบียนและคำชี้แจงออกจากเวลาที่ทำข้อสอบ"
   },
   {
    "q": "Why do one full 2-hour mock in the final week?",
@@ -198,7 +200,9 @@
     "start Reading"
    ],
    "a": 1,
-   "why": "ดูภาพ"
+   "why": "ดูภาพ",
+   "hear": "A man is standing beside a row of chairs.",
+   "coach": "ถ้ารู้วิธีทำแล้ว ใช้ช่วงคำชี้แจงดูว่าภาพมีคนไหม เขาทำอะไร และสิ่งของอยู่ตรงไหน ก่อนเสียงตัวเลือกเริ่ม"
   },
   {
    "q": "In Parts 3–4, use every pause to:",
@@ -242,7 +246,9 @@
     "Only in Part 2"
    ],
    "a": 1,
-   "why": "ไม่มี"
+   "why": "ไม่มี",
+   "hear": "I'll rule out two options and choose the best answer.",
+   "coach": "ข้อนี้ถามเรื่องหักคะแนนเพิ่มเมื่อตอบผิด คะแนนมาจากจำนวนข้อที่ตอบถูก ถ้าติดข้อหนึ่ง ให้ตัดตัวเลือกที่ขัดกับข้อมูลก่อนแล้วเลือกคำตอบที่เหลือ"
   },
   {
    "q": "Why practise British and Australian accents?",

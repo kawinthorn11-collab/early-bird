@@ -71,7 +71,7 @@
      "economic growth · boost the economy"
     ],
     [
-     "money left after bills",
+     "income after personal taxes",
      "disposable income"
     ],
     [
@@ -85,11 +85,11 @@
    ],
    "say": [
     "Rising prices: inflation. A shrinking economy: a recession. To make it grow, boost the economy.",
-    "Money left after bills: disposable income. How well people live: living standards."
+    "We call income after personal taxes disposable income. How well people live is their standard of living."
    ],
    "th": [
     "ราคาที่ขึ้นเรื่อย ๆ คือ inflation เศรษฐกิจที่หดตัวคือ recession ถ้าจะทำให้โต ใช้ boost the economy",
-    "เงินที่เหลือหลังจ่ายบิลคือ disposable income คุณภาพชีวิตของผู้คนคือ living standards"
+    "รายได้หลังหักภาษีส่วนบุคคลคือ disposable income ส่วน standard of living คือมาตรฐานการครองชีพ"
    ]
   },
   {
@@ -145,7 +145,7 @@
     ],
     [
      "As **living standards** rise, people often have more **disposable income** for travel.",
-     "มาตรฐานการครองชีพ · เงินเหลือใช้"
+     "มาตรฐานการครองชีพ · รายได้หลังหักภาษี"
     ],
     [
      "Free job training could help **narrow the gap** between rich and poor.",
@@ -224,7 +224,7 @@
   {
    "k": "exam",
    "head": "IELTS paraphrase check",
-   "q": "Text: \"In a downturn, many households have less money left over once essential bills are paid.\" Which phrase could replace \"money left over once essential bills are paid\"?",
+   "q": "A report says that income after personal taxes rose last year. Which term could replace \"income after personal taxes\"?",
    "o": [
     "consumer spending",
     "living standards",
@@ -232,14 +232,14 @@
     "a living wage"
    ],
    "a": 2,
-   "why": "เงินที่เหลือหลังจ่ายค่าใช้จ่ายจำเป็น = disposable income · consumer spending คือเงินที่ใช้จ่าย · a living wage คือค่าจ้างที่พอครองชีพ · living standards กว้างเกินไป",
+   "why": "disposable income คือรายได้หลังหักภาษีส่วนบุคคล ส่วน consumer spending คือเงินที่ใช้จ่ายจริง",
    "say": [
     "Consumer spending is money spent, a living wage is pay for basics, and living standards is too broad.",
-    "Money left after essential bills is disposable income."
+    "Disposable income is the money you can spend or save after paying personal taxes."
    ],
    "th": [
     "consumer spending คือเงินที่ใช้จ่าย a living wage คือค่าจ้างที่พอสำหรับค่าใช้จ่ายพื้นฐาน ส่วน living standards กว้างเกินไป",
-    "เงินที่เหลือหลังจ่ายบิลจำเป็น คือ disposable income"
+    "disposable income คือรายได้หลังหักภาษีส่วนบุคคล จะใช้จ่ายหรือเก็บออมก็ได้"
    ]
   },
   {
@@ -265,7 +265,9 @@
     "prospects"
    ],
    "a": 0,
-   "why": "job security = ความมั่นคงในงาน · job satisfaction = ความพึงพอใจในงาน · job safety = ความปลอดภัยในการทำงาน"
+   "why": "job security = ความมั่นคงในงาน · job satisfaction = ความพึงพอใจในงาน · job safety = ความปลอดภัยในการทำงาน",
+   "hear": "A job where you are unlikely to be fired offers good job security.",
+   "coach": "ประโยคบอกว่ามีโอกาสถูกเลิกจ้างน้อย จึงหมายถึงความมั่นคงในการจ้างงาน จำเป็นกลุ่ม job security"
   },
   {
    "q": "Having enough time for both your job and your private life is a healthy work-life ___.",
@@ -276,7 +278,8 @@
     "division"
    ],
    "a": 2,
-   "why": "work-life balance = สมดุลระหว่างงานกับชีวิต"
+   "why": "work-life balance = สมดุลระหว่างงานกับชีวิต",
+   "hear": "Having enough time for both your job and your private life is a healthy work-life balance."
   },
   {
    "q": "Short-term jobs found through apps, such as food delivery, are part of the ___ economy.",
@@ -287,7 +290,8 @@
     "phone"
    ],
    "a": 1,
-   "why": "the gig economy = ระบบงานชิ้นหรืองานระยะสั้นผ่านแอป"
+   "why": "the gig economy = ระบบงานชิ้นหรืองานระยะสั้นผ่านแอป",
+   "hear": "Short-term jobs found through apps, such as food delivery, are part of the gig economy."
   },
   {
    "q": "A long period when the economy shrinks and many businesses struggle is a ___.",
@@ -298,18 +302,20 @@
     "recession"
    ],
    "a": 3,
-   "why": "recession = ภาวะเศรษฐกิจถดถอย · inflation = เงินเฟ้อ (ราคาสูงขึ้น)"
+   "why": "recession = ภาวะเศรษฐกิจถดถอย · inflation = เงินเฟ้อ (ราคาสูงขึ้น)",
+   "hear": "A long period when the economy shrinks and many businesses struggle is a recession."
   },
   {
-   "q": "The money you have left after paying rent, bills and food is your ___ income.",
+   "q": "The income you have left after paying income taxes is your ___ income.",
    "o": [
-    "extra",
-    "spare-time",
+    "gross",
+    "taxable",
     "disposable",
-    "available"
+    "national"
    ],
    "a": 2,
-   "why": "disposable income = รายได้ที่เหลือใช้จ่ายได้ตามใจ"
+   "why": "disposable income คือรายได้หลังหักภาษีส่วนบุคคล ใช้จ่ายหรือออมได้",
+   "hear": "The income you have left after paying income taxes is your disposable income."
   },
   {
    "q": "Lower taxes are sometimes used to ___ the economy.",
@@ -320,7 +326,8 @@
     "raise up"
    ],
    "a": 0,
-   "why": "boost the economy = กระตุ้นเศรษฐกิจ · rise ไม่มีกรรม · grow up = เติบโตเป็นผู้ใหญ่"
+   "why": "boost the economy = กระตุ้นเศรษฐกิจ · rise ไม่มีกรรม · grow up = เติบโตเป็นผู้ใหญ่",
+   "hear": "Lower taxes are sometimes used to boost the economy."
   },
   {
    "q": "Tourism helps the ___ of many small islands.",
@@ -331,7 +338,8 @@
     "economy"
    ],
    "a": 3,
-   "why": "หลัง the และก่อน of ต้องเป็นคำนาม → economy · economics = วิชาเศรษฐศาสตร์"
+   "why": "หลัง the และก่อน of ต้องเป็นคำนาม → economy · economics = วิชาเศรษฐศาสตร์",
+   "hear": "Tourism helps the economy of many small islands."
   },
   {
    "q": "A small car that uses very little fuel is ___.",
@@ -342,7 +350,8 @@
     "economist"
    ],
    "a": 1,
-   "why": "economical = ประหยัด · economic = เกี่ยวกับเศรษฐกิจ"
+   "why": "economical = ประหยัด · economic = เกี่ยวกับเศรษฐกิจ",
+   "hear": "A small car that uses very little fuel is economical."
   },
   {
    "q": "Many factory workers lost their ___ when the plant closed.",
@@ -353,7 +362,8 @@
     "working"
    ],
    "a": 2,
-   "why": "job นับได้ + their (หลายคน) → jobs · work นับไม่ได้ ไม่เติม s"
+   "why": "job นับได้ + their (หลายคน) → jobs · work นับไม่ได้ ไม่เติม s",
+   "hear": "Many factory workers lost their jobs when the plant closed."
   },
   {
    "q": "___ of older people in many countries is rising.",
@@ -364,7 +374,8 @@
     "The number"
    ],
    "a": 3,
-   "why": "the number of + นามนับได้พหูพจน์ + is · amount ใช้กับนามนับไม่ได้ · a number of ใช้กริยาพหูพจน์ (are)"
+   "why": "the number of + นามนับได้พหูพจน์ + is · amount ใช้กับนามนับไม่ได้ · a number of ใช้กริยาพหูพจน์ (are)",
+   "hear": "The number of older people in many countries is rising."
   },
   {
    "q": "Free job training could help ___ the gap between rich and poor.",
@@ -375,7 +386,8 @@
     "lower down"
    ],
    "a": 0,
-   "why": "narrow the gap = ลดช่องว่าง · widen the gap = ทำให้ช่องว่างกว้างขึ้น"
+   "why": "narrow the gap = ลดช่องว่าง · widen the gap = ทำให้ช่องว่างกว้างขึ้น",
+   "hear": "Free job training could help narrow the gap between rich and poor."
   },
   {
    "q": "A country where a growing share of people are over 65 has an ___ population.",
@@ -386,7 +398,8 @@
     "oldening"
    ],
    "a": 1,
-   "why": "an aging population = สังคมสูงวัย (UK: ageing) · elder ใช้ในครอบครัว เช่น my elder brother"
+   "why": "an aging population = สังคมสูงวัย (UK: ageing) · elder ใช้ในครอบครัว เช่น my elder brother",
+   "hear": "A country where a growing share of people are over 65 has an aging population."
   }
  ],
  "notes": [

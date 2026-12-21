@@ -1,0 +1,128 @@
+/* In-question documents and post-answer listening, shared with tomorrow's reviews. */
+:root[data-look] :is(.qcard,.dialogue-room) {
+  & .question-source { margin:0 0 16px; padding:10px 13px; background:var(--l-paper); border:1px solid var(--l-line); border-radius:16px; }
+  & .question-toolbar, & .question-toolbar span, & .question-audio, & .source-buttons, & .question-feedback .explain-head {
+    display:flex; align-items:center; gap:8px;
+  }
+  & .question-toolbar, & .question-feedback .explain-head { color:var(--l-green); font:600 14px/1.45 var(--font-head); }
+  & .question-toolbar { justify-content:space-between; flex-wrap:wrap; gap:0 5px; }
+  & .question-toolbar .eb-link { white-space:normal; box-shadow:none; text-decoration:underline; text-underline-offset:3px; font-size:14px; min-height:38px; padding:3px 0 3px 4px; border:none; background:transparent; color:var(--l-green); }
+  & .source-buttons { padding:4px 0; gap:5px; }
+  & .source-buttons button, & .question-audio button, & .question-dialogue li button {
+    color:var(--l-green); box-shadow:none; background:var(--l-card); border:1px solid var(--l-line); font:500 14px/1.3 var(--font-head);
+    padding:8px; min-height:43px; min-width:0; flex:1; border-radius:12px; justify-content:center; white-space:normal;
+  }
+  & .source-buttons button { padding-inline:2px; }
+  & .question-audio { flex-wrap:wrap; }
+  & .question-dialogue .question-audio button:first-child { flex:1.7; }
+  & .question-audio button:first-child, & .source-buttons [aria-pressed=true], & .question-dialogue [data-active=true] button {
+    background:var(--l-green); color:var(--l-card); border-color:var(--l-green);
+  }
+  & .question-audio button[aria-pressed=true]:first-child, & .question-example .question-audio button[aria-pressed=true] { background:var(--l-accent); color:#fff; border-color:var(--l-accent); }
+  & .question-dialogue ol { list-style:none; padding:0; margin:3px 0; }
+  & .question-dialogue li { display:flex; gap:10px; padding-block:8px; border-top:1px solid var(--l-line); }
+  & .question-dialogue li p { margin:3px 0; }
+  & .question-dialogue li b { color:var(--l-green); padding-right:3px; }
+  & .question-dialogue li button { flex:none; min-width:40px; align-self:flex-start; }
+  & .question-dialogue [data-active=true] p { background:var(--l-tag); }
+  & .source-paper { font:400 16px/1.6 var(--font-body); color:var(--l-ink); padding:10px 0 3px; }
+  & .source-paper p { margin:5px 0; }
+  & .source-paper table { width:100%; text-align:center; border-collapse:collapse; font-size:15px; }
+  & .source-paper caption { margin-bottom:8px; font-size:16px; font-weight:600; text-align:left; }
+  & .source-paper :is(td,th) { padding:4px; border:1px solid var(--l-line); }
+  & .source-paper th { background:var(--l-card); }
+  & .question-feedback .question-answer { color:var(--l-ink); font:600 20px/1.42 var(--font-body); display:block; margin-top:4px; }
+  & .question-feedback p { margin:4px 0 0; font-size:16px; line-height:1.63; }
+  & .question-example { margin-top:12px; padding:5px 12px 12px; border-radius:13px; background:var(--l-card); }
+  & .question-example p { margin:0 0 12px; font:600 18px/1.46 var(--font-body); text-wrap:pretty; }
+  & .question-example .concealed { position:relative; color:transparent; user-select:none; }
+  & .question-example .concealed::after { content:''; position:absolute; inset:4px 0; background:repeating-linear-gradient(90deg,var(--l-line) 0 4px,transparent 4px 8px); border-radius:10px; }
+  & .question-example .question-audio { max-width:330px; }
+}
+@media(max-width:370px){
+  :root[data-look] :is(.qcard,.dialogue-room) {
+    & .question-source, & .explain.question-feedback { padding:8px 10px; }
+    & .question-audio button, & .source-buttons button, & .question-toolbar, & .question-toolbar .eb-link { font-size:13px; }
+    & .question-example p { font-size:16px; }
+    & .question-audio button { padding-inline:5px; }
+    & .question-toolbar { gap:0; }
+  }
+}
+
+:root[data-look] .dialogue-room {
+  background:var(--l-paper); border:1px solid var(--l-line); border-radius:18px; padding:14px; margin-top:10px; text-align:left;
+  & .scene-role { display:grid; gap:9px; margin-bottom:12px; color:var(--l-ink); }
+  & .scene-role>span { font:600 18px/1.4 var(--font-body); }
+  & .scene-role label { display:flex; gap:9px; align-items:center; font:500 14px var(--font-head); }
+  & .scene-role select {
+    flex:1; width:auto; min-width:0; min-height:44px; padding:4px 8px; color:var(--l-ink); background:var(--l-card);
+    border:1px solid var(--l-line); border-radius:12px; font:500 16px var(--font-head);
+  }
+  & .question-audio { max-width:450px; }
+  & .scene-role small, & details { color:var(--l-muted); font:400 15px/1.6 var(--font-body); }
+  & summary { color:var(--l-green); padding-block:7px; cursor:pointer; }
+  & .scene-reply { border-radius:13px; background:var(--l-card); padding:12px; font-size:16px; }
+  & .scene-reply p { margin:0 0 8px; }
+  & .scene-reply p[role=status] { font:500 16px/1.4 var(--font-head); color:var(--l-green); }
+  & .scene-reply .question-audio button { flex:1; }
+  & .scene-reply .eb-primary { width:100%; justify-content:center; padding-inline:9px; margin:12px 0 0; }
+}
+@media(max-width:370px){
+  :root[data-look] .dialogue-room { padding:10px; }
+  :root[data-look] .dialogue-room .scene-reply .question-audio button { padding-inline:3px; }
+}
+/* Keep the reply action distinct from stopping or moving to the next lesson. */
+:root[data-look] .dialogue-room .question-dialogue[data-waiting=true] > .question-audio button:first-child {
+  color:var(--l-green); background:var(--l-card); border-color:var(--l-line);
+}
+:root[data-look] .course-room:has(.scene-reply) .cw-foot .eb-primary {
+  background:var(--l-paper); color:var(--l-green); border:1px solid var(--l-line); box-shadow:none;
+}
+:root[data-look] :is(.cw-quiz,.cw-revise) .qcard,
+:root[data-look] :is(.cw-quiz,.cw-revise) .qcard .question-feedback { animation:none; }
+
+:root[data-look] .qcard .question-melody {
+  display:grid; gap:2px; color:var(--l-green); max-width:330px;
+  margin:-4px 0 10px; font:500 13px/1.55 var(--font-head);
+}
+:root[data-look] .qcard .question-melody svg {
+  display:block; overflow:hidden; width:100%; height:50px;
+  background:var(--l-paper); border-radius:10px; padding:3px 7px;
+}
+
+.ep-player > [hidden] { display:none !important; }
+.ep-stage { scroll-margin-block:12px; }
+
+:root[data-look] .sheet-library {
+  color:var(--l-ink); margin:5px 0 0; border-top:1px solid var(--l-line); padding-top:14px;
+  & h3 { font:600 16px/1.4 var(--font-head); color:var(--l-ink); margin:0 0 6px; }
+  & a {
+    display:grid; grid-template-columns:24px 1fr 18px; align-items:center; gap:11px;
+    text-decoration:none; color:var(--l-green); min-height:60px; border-radius:14px;
+    padding:9px 3px; font:500 15px/1.5 var(--font-head);
+  }
+  & a:hover,& a:focus-visible { background:var(--l-tag); }
+  & a small { display:block; color:var(--l-muted); font:400 14px/1.5 var(--font-body); }
+  & a svg { color:var(--l-green); }
+}
+:root[data-look] .minute-sheet { display:inline-flex; text-decoration:none; align-items:center; gap:6px; }
+:root[data-look] .course-room .cw-below .minute-sheet { color:var(--l-green); padding-block:9px; }
+@media(max-width:360px){
+  :root[data-look] .sheet-library a { gap:7px; }
+  :root[data-look] .sheet-library a small {font-size:13px;}
+}
+
+/* Keep both the full goal and skip action reachable when chapter titles wrap. */
+:root[data-look] .ep-focus .focus-preview {
+  max-height:calc(100% - 54px); overflow:auto; align-self:start; text-align:left;
+  scroll-padding-block:10px; padding:5px 8px; position:absolute; top:7px; left:5%; right:5%;
+}
+:root[data-look] .ep-focus .focus-preview :is(.focus-say,.focus-goal) { margin:0 auto 8px; }
+:root[data-look] .ep-focus .focus-preview .focus-say { text-align:center; }
+:root[data-look] .ep-focus .focus-preview ol { max-width:50ch; margin:auto; }
+:root[data-look] .ep-focus .ghost { min-height:36px; padding:5px 12px; }
+@media(max-width:480px) {
+  :root[data-look] .ep-focus .focus-preview { left:2%; right:2%; font-size:15px; }
+  :root[data-look] .ep-focus .focus-say { font-size:18px; }
+  :root[data-look] .ep-focus-btn { font-size:13px; padding:6px 10px; white-space:nowrap; }
+}

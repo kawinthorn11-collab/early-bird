@@ -218,7 +218,9 @@
     "Although"
    ],
    "a": 3,
-   "why": "ตามด้วยประโยค + ขัดแย้ง → Although"
+   "why": "ตามด้วยประโยค + ขัดแย้ง → Although",
+   "hear": "Although he studied hard, he failed the test.",
+   "coach": "ตั้งใจเรียนแต่สอบตกเป็นผลที่สวนความคาดหมาย หลัง Although มีทั้งประธานและกริยา จึงต่อด้วย he studied ได้"
   },
   {
    "q": "The match was postponed ___ the rain.",
@@ -229,7 +231,8 @@
     "so"
    ],
    "a": 0,
-   "why": "ตามด้วยคำนาม + สาเหตุ → due to"
+   "why": "ตามด้วยคำนาม + สาเหตุ → due to",
+   "hear": "The match was postponed due to the rain."
   },
   {
    "q": "She went to work ___ feeling sick.",
@@ -240,7 +243,8 @@
     "so"
    ],
    "a": 1,
-   "why": "ตามด้วย V-ing + ขัดแย้ง → despite"
+   "why": "ตามด้วย V-ing + ขัดแย้ง → despite",
+   "hear": "She went to work despite feeling sick."
   },
   {
    "q": "The price is high. ___, many people buy it.",
@@ -251,7 +255,8 @@
     "Despite"
    ],
    "a": 2,
-   "why": "ขึ้นประโยคใหม่ + ขัดแย้ง → However,"
+   "why": "ขึ้นประโยคใหม่ + ขัดแย้ง → However,",
+   "hear": "The price is high. However, many people buy it."
   },
   {
    "q": "I was hungry, ___ I made a sandwich.",
@@ -262,7 +267,8 @@
     "so"
    ],
    "a": 3,
-   "why": "ผลลัพธ์กลางประโยค → so"
+   "why": "ผลลัพธ์กลางประโยค → so",
+   "hear": "I was hungry, so I made a sandwich."
   },
   {
    "q": "He was late ___ he missed the train.",
@@ -273,7 +279,8 @@
     "however"
    ],
    "a": 0,
-   "why": "ตามด้วยประโยค + สาเหตุ → because"
+   "why": "ตามด้วยประโยค + สาเหตุ → because",
+   "hear": "He was late because he missed the train."
   },
   {
    "q": "Sales increased by 20%. ___, the team received a bonus.",
@@ -284,7 +291,8 @@
     "Because of"
    ],
    "a": 1,
-   "why": "ผลลัพธ์ขึ้นประโยคใหม่ → As a result,"
+   "why": "ผลลัพธ์ขึ้นประโยคใหม่ → As a result,",
+   "hear": "Sales increased by 20%. As a result, the team received a bonus."
   },
   {
    "q": "Which sentence is correct?",
@@ -306,7 +314,8 @@
     "of"
    ],
    "a": 3,
-   "why": "in spite of"
+   "why": "in spite of",
+   "hear": "In spite of the delay, the project was successful."
   },
   {
    "q": "___ the bad reviews, the movie was a big hit.",
@@ -317,7 +326,8 @@
     "Because"
    ],
    "a": 0,
-   "why": "ตามด้วยนามวลี + ขัดแย้ง → Despite"
+   "why": "ตามด้วยนามวลี + ขัดแย้ง → Despite",
+   "hear": "Despite the bad reviews, the movie was a big hit."
   },
   {
    "q": "The event was cancelled ___ a lack of interest.",
@@ -328,7 +338,8 @@
     "so"
    ],
    "a": 1,
-   "why": "ตามด้วยนามวลี + สาเหตุ → due to"
+   "why": "ตามด้วยนามวลี + สาเหตุ → due to",
+   "hear": "The event was cancelled due to a lack of interest."
   },
   {
    "q": "Even though she was nervous, she ___ an excellent speech.",
@@ -339,7 +350,8 @@
     "despite gave"
    ],
    "a": 2,
-   "why": "even though ไม่ใช้คู่กับ but"
+   "why": "even though ไม่ใช้คู่กับ but",
+   "hear": "Even though she was nervous, she gave an excellent speech."
   }
  ],
  "notes": [

@@ -177,18 +177,20 @@
  ],
  "quiz": [
   {
-   "q": "Which is the C1-level word for 'make worse'?",
+   "q": "Which formal verb means 'make an existing problem worse'?",
    "o": [
-    "get worse",
-    "worsen",
-    "make bad",
+    "alleviate",
+    "specify",
+    "consider",
     "exacerbate"
    ],
    "a": 3,
-   "why": "C1"
+   "why": "exacerbate ทำให้ปัญหาที่มีอยู่แล้วรุนแรงขึ้น",
+   "hear": "A late delivery could exacerbate the shortage.",
+   "coach": "exacerbate ใช้กับปัญหาที่มีอยู่แล้ว เช่น exacerbate a shortage หมายถึงทำให้ภาวะขาดแคลนหนักขึ้น"
   },
   {
-   "q": "Key word for cities:",
+   "q": "New investment attracts wealthier residents and prices long-term tenants out of the area. Which term fits?",
    "o": [
     "gentrification",
     "resilience",
@@ -196,10 +198,12 @@
     "well-being"
    ],
    "a": 0,
-   "why": "เมือง"
+   "why": "เมือง",
+   "hear": "Some long-term residents can no longer afford the rent.",
+   "coach": "สังเกต priced out หมายถึงราคาสูงเกินกว่าจะอยู่ต่อได้ เมื่อนำไปเชื่อมกับการเปลี่ยนกลุ่มคนในย่าน จะเห็นภาพ gentrification"
   },
   {
-   "q": "Key word for media:",
+   "q": "Which term fits a false story repeated in good faith by a local newspaper?",
    "o": [
     "brain drain",
     "misinformation",
@@ -207,7 +211,9 @@
     "the gig economy"
    ],
    "a": 1,
-   "why": "สื่อ"
+   "why": "สื่อ",
+   "hear": "The paper corrected the story to stop the spread of misinformation.",
+   "coach": "วลี in good faith บอกว่าคนเขียนเชื่อเรื่องนั้น ลองจับคู่กับ false story เพื่อระบุปัญหาว่าเป็นการส่งต่อข้อมูลที่ผิด"
   },
   {
    "q": "Key word for psychology:",
@@ -251,7 +257,9 @@
     "only grammar"
    ],
    "a": 1,
-   "why": "คำคู่"
+   "why": "คำคู่",
+   "hear": "We finally reached an agreement.",
+   "coach": "แทนที่จะเก็บแค่คำเดี่ยว ลองจดเป็นคู่คำที่ใช้ด้วยกันแล้วใส่ประโยคของตัวเอง เช่น reach an agreement"
   },
   {
    "q": "'Robust evidence' means:",

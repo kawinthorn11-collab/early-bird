@@ -195,7 +195,7 @@
  ],
  "quiz": [
   {
-   "q": "How many gaps in each Part 6 text are whole sentences?",
+   "q": "In the Part 6 practice format in this lesson, how many gaps per text need a whole sentence?",
    "o": [
     "none",
     "two",
@@ -203,7 +203,9 @@
     "all four"
    ],
    "a": 2,
-   "why": "Part 6 มีสี่ข้อความ ข้อความละสี่ช่อง และมีช่องประโยคหนึ่งช่องต่อข้อความ"
+   "why": "Part 6 มีสี่ข้อความ ข้อความละสี่ช่อง และมีช่องประโยคหนึ่งช่องต่อข้อความ",
+   "hear": "The lift is out of service. Please use the stairs instead.",
+   "coach": "ในชุดฝึกนี้มีช่องประโยคเต็มหนึ่งช่องต่อเรื่อง อ่านก่อนและหลังช่องเพื่อดูว่าคำอย่าง this ชี้กลับไปหาอะไร"
   },
   {
    "q": "An email dated 2 May says: \"The training session ___ on 20 May.\"",
@@ -214,7 +216,8 @@
     "was taking place"
    ],
    "a": 0,
-   "why": "อีเมลลงวันที่ 2 พ.ค. งานวันที่ 20 พ.ค. = อนาคต → will take place"
+   "why": "อีเมลลงวันที่ 2 พ.ค. งานวันที่ 20 พ.ค. = อนาคต → will take place",
+   "hear": "The training session will take place on 20 May."
   },
   {
    "q": "All four options are grammatical in the sentence. What decides the answer?",
@@ -236,7 +239,8 @@
     "However"
    ],
    "a": 1,
-   "why": "มีคำร้องเรียน → ผลคือเปลี่ยนเวลาเริ่มงาน → As a result"
+   "why": "มีคำร้องเรียน → ผลคือเปลี่ยนเวลาเริ่มงาน → As a result",
+   "hear": "We have received many complaints about the noise. As a result, the work will now start at 9 a.m. instead of 7 a.m."
   },
   {
    "q": "\"Please bring your ID card. ___ will be checked at the entrance.\"",
@@ -247,7 +251,8 @@
     "Those"
    ],
    "a": 1,
-   "why": "ID card เป็นเอกพจน์ → It"
+   "why": "ID card เป็นเอกพจน์ → It",
+   "hear": "Please bring your ID card. It will be checked at the entrance."
   },
   {
    "q": "The sentence after the gap begins \"This option…\". The missing sentence must:",
@@ -291,7 +296,8 @@
     "To"
    ],
    "a": 3,
-   "why": "เพื่อฉลอง → To + V"
+   "why": "เพื่อฉลอง → To + V",
+   "hear": "Our new branch opens on Friday. To celebrate, all drinks will be half price."
   },
   {
    "q": "The text says delivery is free for orders over $50. An option says, \"All deliveries cost $5.\" This option is a:",

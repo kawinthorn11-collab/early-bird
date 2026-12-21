@@ -235,7 +235,9 @@
     "was"
    ],
    "a": 3,
-   "why": "ถอย present → past"
+   "why": "ถอย present → past",
+   "hear": "He said he was hungry.",
+   "coach": "เมื่อเล่าว่าเขาพูดอะไรในอดีต เปลี่ยน I เป็น he แล้วถอย am เป็น was เพื่อเก็บมุมมองตอนเขาพูด"
   },
   {
    "q": "She ___ me that the class was cancelled.",
@@ -246,7 +248,8 @@
     "talked"
    ],
    "a": 0,
-   "why": "มี me → told"
+   "why": "มี me → told",
+   "hear": "She told me that the class was cancelled."
   },
   {
    "q": "\"I will help you.\" → She said she ___ help me.",
@@ -257,7 +260,8 @@
     "is"
    ],
    "a": 1,
-   "why": "will → would"
+   "why": "will → would",
+   "hear": "She said she would help me."
   },
   {
    "q": "He asked me ___ I liked spicy food.",
@@ -268,7 +272,8 @@
     "do"
    ],
    "a": 2,
-   "why": "yes/no question → if/whether"
+   "why": "yes/no question → if/whether",
+   "hear": "He asked me if I liked spicy food."
   },
   {
    "q": "\"Where is the station?\" → She asked where the station ___.",
@@ -279,7 +284,8 @@
     "was"
    ],
    "a": 3,
-   "why": "เรียงบอกเล่า + ถอยกาล → was"
+   "why": "เรียงบอกเล่า + ถอยกาล → was",
+   "hear": "She asked where the station was."
   },
   {
    "q": "The doctor told me ___ more water.",
@@ -290,7 +296,8 @@
     "drank"
    ],
    "a": 0,
-   "why": "told + คน + to V"
+   "why": "told + คน + to V",
+   "hear": "The doctor told me to drink more water."
   },
   {
    "q": "\"Don't touch it!\" → She told him ___ it.",
@@ -301,7 +308,8 @@
     "no touch"
    ],
    "a": 1,
-   "why": "คำสั่งปฏิเสธ → not to"
+   "why": "คำสั่งปฏิเสธ → not to",
+   "hear": "She told him not to touch it."
   },
   {
    "q": "\"I visited Paris last year.\" → He said he ___ Paris the year before.",
@@ -312,7 +320,8 @@
     "visits"
    ],
    "a": 2,
-   "why": "past → past perfect"
+   "why": "past → past perfect",
+   "hear": "He said he had visited Paris the year before."
   },
   {
    "q": "She said ___ me that she was leaving.",
@@ -323,7 +332,8 @@
     "to"
    ],
    "a": 3,
-   "why": "said to + คน"
+   "why": "said to + คน",
+   "hear": "She said to me that she was leaving."
   },
   {
    "q": "\"Can you swim?\" → He asked if I ___ swim.",
@@ -334,7 +344,8 @@
     "will"
    ],
    "a": 0,
-   "why": "can → could"
+   "why": "can → could",
+   "hear": "He asked if I could swim."
   },
   {
    "q": "She asked me where ___.",
@@ -345,7 +356,8 @@
     "lived I"
    ],
    "a": 1,
-   "why": "คำถามที่ถูกเล่าต่อ → เรียงแบบบอกเล่า"
+   "why": "คำถามที่ถูกเล่าต่อ → เรียงแบบบอกเล่า",
+   "hear": "She asked me where I lived."
   },
   {
    "q": "\"I'm leaving tomorrow.\" → He said he was leaving ___.",
@@ -356,7 +368,8 @@
     "the day before"
    ],
    "a": 2,
-   "why": "tomorrow → the next day"
+   "why": "tomorrow → the next day",
+   "hear": "He said he was leaving the next day."
   }
  ],
  "notes": [

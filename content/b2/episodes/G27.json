@@ -242,7 +242,9 @@
     "stolen"
    ],
    "a": 2,
-   "why": "ขโมยครั้งเดียวจบไปแล้วในอดีต → ต้องใช้ประโยคเต็ม who stole (stealing ฟังเหมือนกำลังขโมยอยู่)"
+   "why": "ขโมยครั้งเดียวจบไปแล้วในอดีต → ต้องใช้ประโยคเต็ม who stole (stealing ฟังเหมือนกำลังขโมยอยู่)",
+   "hear": "The man who stole my bike was caught on camera.",
+   "coach": "the man เป็นคนลงมือขโมยจักรยานเอง จึงใช้ who ตามด้วย stole ส่วน was caught เป็นกริยาหลักของประโยค"
   },
   {
    "q": "The person ___ I sent the form has left the company.",
@@ -253,7 +255,8 @@
     "to that"
    ],
    "a": 1,
-   "why": "send to + คน → to whom (หลังบุพบทห้าม who / that)"
+   "why": "send to + คน → to whom (หลังบุพบทห้าม who / that)",
+   "hear": "The person to whom I sent the form has left the company."
   },
   {
    "q": "This is the topic ___ my essay focuses.",
@@ -264,7 +267,8 @@
     "in what"
    ],
    "a": 0,
-   "why": "focus on + สิ่งของ → on which"
+   "why": "focus on + สิ่งของ → on which",
+   "hear": "This is the topic on which my essay focuses."
   },
   {
    "q": "\"The flights, which were delayed, were refunded.\" This means:",
@@ -286,7 +290,8 @@
     "it"
    ],
    "a": 2,
-   "why": "อ้างทั้งเหตุการณ์ (รถเสีย) → , which · ห้าม what / that และ it ทำให้เป็นสองประโยคเชื่อมด้วยลูกน้ำ"
+   "why": "อ้างทั้งเหตุการณ์ (รถเสีย) → , which · ห้าม what / that และ it ทำให้เป็นสองประโยคเชื่อมด้วยลูกน้ำ",
+   "hear": "The bus broke down, which made us an hour late."
   },
   {
    "q": "The club has sixty members, most of ___ are first-year students.",
@@ -297,7 +302,8 @@
     "whom"
    ],
    "a": 3,
-   "why": "คน + most of → whom (them ทำให้เป็นสองประโยคเชื่อมด้วยลูกน้ำ)"
+   "why": "คน + most of → whom (them ทำให้เป็นสองประโยคเชื่อมด้วยลูกน้ำ)",
+   "hear": "The club has sixty members, most of whom are first-year students."
   },
   {
    "q": "Students ___ to join the trip should register by Friday.",
@@ -308,7 +314,8 @@
     "are wishing"
    ],
    "a": 1,
-   "why": "students who wish → students wishing (ลดรูปแบบ active)"
+   "why": "students who wish → students wishing (ลดรูปแบบ active)",
+   "hear": "Students wishing to join the trip should register by Friday."
   },
   {
    "q": "The report ___ last month shows a fall in sales.",
@@ -319,7 +326,8 @@
     "publishes"
    ],
    "a": 0,
-   "why": "รายงานถูกตีพิมพ์ → which was published → published (V3)"
+   "why": "รายงานถูกตีพิมพ์ → which was published → published (V3)",
+   "hear": "The report published last month shows a fall in sales."
   },
   {
    "q": "Which sentence is correct?",
@@ -363,7 +371,8 @@
     "whose"
    ],
    "a": 3,
-   "why": "old town \"ของ\" เมือง → whose + noun ใช้กับสถานที่ได้"
+   "why": "old town \"ของ\" เมือง → whose + noun ใช้กับสถานที่ได้",
+   "hear": "It's a city whose old town is protected by law."
   }
  ],
  "notes": [

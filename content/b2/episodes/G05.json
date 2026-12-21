@@ -203,7 +203,9 @@
     "older"
    ],
    "a": 3,
-   "why": "than → older"
+   "why": "than → older",
+   "hear": "My phone is older than yours.",
+   "coach": "than บอกว่ากำลังเปรียบเทียบของสองชิ้น เติม er ท้าย old แล้วใช้ yours แทน your phone ได้"
   },
   {
    "q": "This is the ___ exam of the semester.",
@@ -214,7 +216,8 @@
     "difficult"
    ],
    "a": 0,
-   "why": "the most + คำยาว"
+   "why": "the most + คำยาว",
+   "hear": "This is the most difficult exam of the semester."
   },
   {
    "q": "Today is ___ than yesterday.",
@@ -225,7 +228,8 @@
     "hottest"
    ],
    "a": 1,
-   "why": "hot → hotter"
+   "why": "hot → hotter",
+   "hear": "Today is hotter than yesterday."
   },
   {
    "q": "Her English is ___ than mine.",
@@ -236,7 +240,8 @@
     "best"
    ],
    "a": 2,
-   "why": "good → better"
+   "why": "good → better",
+   "hear": "Her English is better than mine."
   },
   {
    "q": "The test was not as hard ___ I thought.",
@@ -247,7 +252,8 @@
     "as"
    ],
    "a": 3,
-   "why": "not as … as"
+   "why": "not as … as",
+   "hear": "The test was not as hard as I thought."
   },
   {
    "q": "Taxis are ___ more expensive than buses.",
@@ -258,10 +264,11 @@
     "so"
    ],
    "a": 0,
-   "why": "much + ขั้นกว่า"
+   "why": "much + ขั้นกว่า",
+   "hear": "Taxis are much more expensive than buses."
   },
   {
-   "q": "The traffic today is ___ than last week.",
+   "q": "The traffic today is ___ than it was last week.",
    "o": [
     "bad",
     "worse",
@@ -269,7 +276,8 @@
     "badder"
    ],
    "a": 1,
-   "why": "bad → worse"
+   "why": "bad เปลี่ยนเป็น worse เมื่อเทียบสองช่วงเวลา",
+   "hear": "The traffic today is worse than it was last week."
   },
   {
    "q": "He is the tallest student ___ our class.",
@@ -280,7 +288,8 @@
     "at"
    ],
    "a": 2,
-   "why": "the -est + in"
+   "why": "the -est + in",
+   "hear": "He is the tallest student in our class."
   },
   {
    "q": "The more you read, ___ your vocabulary becomes.",
@@ -291,7 +300,8 @@
     "the bigger"
    ],
    "a": 3,
-   "why": "the more…, the -er"
+   "why": "the more…, the -er",
+   "hear": "The more you read, the bigger your vocabulary becomes."
   },
   {
    "q": "Rent is twice ___ expensive as it was in 2020.",
@@ -302,7 +312,8 @@
     "so"
    ],
    "a": 0,
-   "why": "twice as … as"
+   "why": "twice as … as",
+   "hear": "Rent is twice as expensive as it was in 2020."
   },
   {
    "q": "It's by far ___ option.",
@@ -313,7 +324,8 @@
     "more cheap"
    ],
    "a": 1,
-   "why": "by far + the -est"
+   "why": "by far + the -est",
+   "hear": "It's by far the cheapest option."
   },
   {
    "q": "Our new model is ___ more efficient than the old one.",
@@ -324,7 +336,8 @@
     "most"
    ],
    "a": 2,
-   "why": "significantly + ขั้นกว่า (TOEIC)"
+   "why": "significantly + ขั้นกว่า (TOEIC)",
+   "hear": "Our new model is significantly more efficient than the old one."
   }
  ]
 }

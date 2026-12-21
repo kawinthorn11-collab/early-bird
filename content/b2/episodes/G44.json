@@ -195,7 +195,9 @@
     "information the reader already knows"
    ],
    "a": 3,
-   "why": "given ก่อน new"
+   "why": "given ก่อน new",
+   "hear": "A new café opened yesterday. The café serves fresh bread.",
+   "coach": "เริ่มจากสิ่งที่กล่าวไว้แล้ว เช่น a new café แล้วใช้ The café เปิดประโยคต่อไปก่อนพาไปสู่ข้อมูลใหม่"
   },
   {
    "q": "'…a new vaccine. ___ was tested on 3,000 volunteers.'",
@@ -206,7 +208,8 @@
     "A test"
    ],
    "a": 0,
-   "why": "ขึ้นต้นด้วยข้อมูลเก่า (the vaccine)"
+   "why": "ขึ้นต้นด้วยข้อมูลเก่า (the vaccine)",
+   "hear": "Researchers developed a new vaccine. The vaccine was tested on 3,000 volunteers."
   },
   {
    "q": "'Fees rose by 20%. ___ led to protests.'",
@@ -217,7 +220,8 @@
     "A rise of prices"
    ],
    "a": 1,
-   "why": "this + คำนามสรุป"
+   "why": "this + คำนามสรุป",
+   "hear": "Fees rose by 20%. This increase led to protests."
   },
   {
    "q": "Which tool can move old information to the front?",
@@ -250,7 +254,8 @@
     "A factory"
    ],
    "a": 0,
-   "why": "nominalisation (closed → closure)"
+   "why": "nominalisation (closed → closure)",
+   "hear": "Last year the factory closed. The closure cost 500 jobs."
   },
   {
    "q": "Where does new, important information usually go?",
@@ -305,7 +310,8 @@
     "Renting"
    ],
    "a": 1,
-   "why": "these schemes = ข้อมูลเก่า"
+   "why": "these schemes = ข้อมูลเก่า",
+   "hear": "Many cities have bike schemes. These schemes let people rent bikes by app."
   },
   {
    "q": "Linking words like 'however' alone are enough for cohesion.",

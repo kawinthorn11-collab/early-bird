@@ -1,0 +1,28 @@
+html[data-look] { --accent:var(--l-accent); --ink:var(--l-ink); --muted:var(--l-muted); --surface:var(--l-card); }
+html[data-look] body { margin:0; padding:0; background:var(--l-paper); color:var(--l-ink); }
+.portable { margin:0 auto; width:min(92%,850px); padding:20px 0 48px; overflow-wrap:anywhere; }
+.portable :is(.portable-head,.portable-footer,nav,.offline-meter) { display:flex; align-items:center; gap:10px; justify-content:space-between; }
+.portable .portable-head,.portable .portable-footer,.offline-meter { font:500 15px/1.5 var(--font-head); color:var(--l-muted); }
+.portable .portable-head,.portable .portable-footer { flex-wrap:wrap; }
+.portable :is(.portable-head,.portable-footer,nav) a { color:var(--l-green); text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:44px; }
+.portable h1 { font:600 clamp(22px,3vw,30px)/1.4 var(--font-head); margin:8px 0 16px; text-wrap:pretty; }
+.portable nav { background:var(--l-card); border:1px solid var(--l-line); border-radius:16px; padding:5px; gap:3px; margin-bottom:18px; }
+.portable nav a { flex:auto; padding:8px 4px; border-radius:12px; font:600 16px/1.4 var(--font-head); text-align:center; }
+.portable nav [aria-current] { color:var(--l-card); background:var(--l-green); }
+.portable .offline-work { background:var(--l-card); padding:clamp(12px,3vw,26px); border-radius:17px; border:1px solid var(--l-line); }
+.portable [hidden] { display:none!important; }
+.portable .offline-work h2 { margin:0 0 12px; font:600 22px/1.3 var(--font-head); scroll-margin-top:24px; }
+.portable .offline-meter progress { accent-color:var(--l-green); flex:1; min-width:12px; height:13px; }
+.portable .offline-feedback { scroll-margin:18px; }
+.portable .dlg-controls,.portable .cw-foot { margin-top:12px; }
+.portable .portable-footer { margin-top:20px; }
+.portable .portable-note { color:var(--l-muted); font:400 15px/1.6 var(--font-body); margin:4px 0; }
+@media(max-width:550px){
+  .portable { padding-top:7px; }
+  .portable nav a { font-size:14px; }
+  .portable .portable-head { gap:4px; font-size:13px; }
+  .portable .pre-q { padding:12px; }
+  .portable .ep-ctrl { justify-content:center; }
+  .portable .ep-ctrl button { min-height:42px; padding-inline:7px; }
+  .portable .ep-ctrl .sp { display:none; }
+}

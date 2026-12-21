@@ -181,10 +181,12 @@
     "What"
    ],
    "a": 3,
-   "why": "W30"
+   "why": "W30",
+   "hear": "What I need now is a long holiday.",
+   "coach": "ลองพูด I need a long holiday. แล้วขยับเป็น What I need now is… เพื่อเน้นสิ่งที่ขาดอยู่ตอนนี้"
   },
   {
-   "q": "'Not only ___ late, he forgot the slides.'",
+   "q": "'Not only ___ late, but he also forgot the slides.'",
    "o": [
     "was he",
     "he was",
@@ -192,7 +194,8 @@
     "did he was"
    ],
    "a": 0,
-   "why": "W30"
+   "why": "Not only ขึ้นต้นประโยค สลับ was มาไว้หน้า he",
+   "hear": "Not only was he late, but he also forgot the slides."
   },
   {
    "q": "'I ___ understand your concern.' (emphatic)",
@@ -203,7 +206,9 @@
     "so"
    ],
    "a": 1,
-   "why": "W43"
+   "why": "W43",
+   "hear": "I do understand your concern.",
+   "coach": "เวลาอีกฝ่ายคิดว่าเราไม่เข้าใจ ลองเติม do หน้ากริยา understand แล้วลงน้ำหนักตรง do เพื่อยืนยันว่าเข้าใจจริง ๆ"
   },
   {
    "q": "'If only I ___ more money now.'",
@@ -214,7 +219,9 @@
     "having"
    ],
    "a": 2,
-   "why": "W42"
+   "why": "W42",
+   "hear": "If only I had more money now.",
+   "coach": "คำว่า now บอกว่าอยากให้ปัจจุบันเป็นอีกแบบ ใช้ If only ตามด้วยรูปอดีต had แม้พูดถึงเงินในตอนนี้"
   },
   {
    "q": "'He acts as if he ___ the boss.'",
@@ -225,7 +232,9 @@
     "were"
    ],
    "a": 3,
-   "why": "W42"
+   "why": "W42",
+   "hear": "He acts as if he were the boss.",
+   "coach": "คนนี้ทำตัวราวกับว่าเป็นหัวหน้า ใช้ were หลัง as if เพื่อสื่อว่าผู้พูดมองว่าต่างจากความจริง"
   },
   {
    "q": "'The scheme worked, ___ slowly.'",
@@ -236,7 +245,9 @@
     "whereby"
    ],
    "a": 0,
-   "why": "W41"
+   "why": "W41",
+   "hear": "The scheme worked, albeit slowly.",
+   "coach": "อ่าน albeit slowly เป็น although it worked slowly จะเห็นว่าประโยคบอกผลสำเร็จและยอมรับข้อจำกัดพร้อมกัน"
   },
   {
    "q": "'We recommend that she ___ early.'",
@@ -247,7 +258,9 @@
     "will apply"
    ],
    "a": 1,
-   "why": "W33"
+   "why": "W33",
+   "hear": "We recommend that she apply early.",
+   "coach": "หลัง recommend that ใช้กริยารูปเดิมเพื่อบอกสิ่งที่เสนอให้ทำ จึงคง apply ไว้แม้ประธานเป็น she"
   },
   {
    "q": "'I was wondering if you ___ help me.'",
@@ -258,7 +271,9 @@
     "are"
    ],
    "a": 2,
-   "why": "W38"
+   "why": "W38",
+   "hear": "I was wondering if you could help me.",
+   "coach": "I was wondering if you could ใช้ขอความช่วยเหลืออย่างสุภาพ ลองเปลี่ยน help เป็น check หรือ explain"
   },
   {
    "q": "'I don't like rainy days.' — '___.'",
@@ -269,7 +284,9 @@
     "Neither do I"
    ],
    "a": 3,
-   "why": "W31"
+   "why": "W31",
+   "hear": "I don't like rainy days. Neither do I.",
+   "coach": "เพื่อนเริ่มด้วย don't และเราก็ไม่ชอบเหมือนกัน ใช้ Neither แล้วสลับกริยาช่วย do ให้อยู่หน้า I"
   },
   {
    "q": "'There is no excuse ___.'",
@@ -280,7 +297,9 @@
     "much"
    ],
    "a": 0,
-   "why": "W43"
+   "why": "W43",
+   "hear": "There is no excuse whatsoever.",
+   "coach": "no บอกว่าไม่มีอยู่แล้ว เติม whatsoever ท้ายกลุ่มคำเพื่อย้ำว่าไม่มีข้อแก้ตัวแม้แต่นิดเดียว"
   },
   {
    "q": "'___ most staff work remotely, meetings are online.'",
@@ -291,7 +310,9 @@
     "Whereby"
    ],
    "a": 1,
-   "why": "W41"
+   "why": "W41",
+   "hear": "Given that most staff work remotely, meetings are online.",
+   "coach": "ข้อมูลว่าพนักงานส่วนใหญ่ทำงานทางไกลเป็นเหตุผลที่รู้ร่วมกัน ใช้ Given that แล้วบอกผลคือประชุมออนไลน์"
   },
   {
    "q": "'It was Mai ___ found the mistake.'",
@@ -302,7 +323,9 @@
     "whom she"
    ],
    "a": 2,
-   "why": "W30"
+   "why": "W30",
+   "hear": "It was Mai who found the mistake.",
+   "coach": "ลองตัด It was กับ who ออก จะได้ Mai found the mistake. พอใส่กลับ ประโยคจะเน้นว่าคนที่พบคือใคร"
   }
  ]
 }

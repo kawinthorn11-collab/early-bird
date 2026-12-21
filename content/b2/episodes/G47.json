@@ -208,7 +208,9 @@
     "I was wondering if I could have an extension."
    ],
    "a": 3,
-   "why": "ถอยไปอดีต = สุภาพที่สุด"
+   "why": "ถอยไปอดีต = สุภาพที่สุด",
+   "hear": "I was wondering if I could have an extension.",
+   "coach": "I was wondering if… ช่วยเว้นพื้นที่ให้อีกฝ่ายพิจารณาคำขอ ลองเปลี่ยน extension เป็น a day off"
   },
   {
    "q": "'I was wondering if you ___ help me.'",
@@ -219,7 +221,8 @@
     "are"
    ],
    "a": 0,
-   "why": "หลัง was wondering ใช้ could"
+   "why": "หลัง was wondering ใช้ could",
+   "hear": "I was wondering if you could help me."
   },
   {
    "q": "'I had hoped to go to the concert.' Did the speaker go?",
@@ -329,7 +332,8 @@
     "to send"
    ],
    "a": 2,
-   "why": "could + V1"
+   "why": "could + V1",
+   "hear": "I was hoping you could send me the notes."
   }
  ]
 }

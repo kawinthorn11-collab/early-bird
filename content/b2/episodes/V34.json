@@ -181,7 +181,9 @@
     "analysis"
    ],
    "a": 3,
-   "why": "หลัง the → นาม"
+   "why": "หลัง the → นาม",
+   "hear": "The analysis of the results took a week.",
+   "coach": "ช่องอยู่ระหว่าง The กับ of the results จึงต้องการคำนามที่หมายถึงการวิเคราะห์ จำคู่กริยา analyse กับคำนาม analysis"
   },
   {
    "q": "'She is a ___ worker.'",
@@ -192,7 +194,8 @@
     "reliably"
    ],
    "a": 0,
-   "why": "หน้านาม → คุณศัพท์"
+   "why": "หน้านาม → คุณศัพท์",
+   "hear": "She is a reliable worker."
   },
   {
    "q": "'The engine runs ___.'",
@@ -203,7 +206,8 @@
     "rely"
    ],
    "a": 1,
-   "why": "หลังกริยา → -ly"
+   "why": "หลังกริยา → -ly",
+   "hear": "The engine runs reliably."
   },
   {
    "q": "'___ growth slowed last year.' (about the economy)",
@@ -214,7 +218,8 @@
     "Economically"
    ],
    "a": 2,
-   "why": "economic = เกี่ยวกับเศรษฐกิจ"
+   "why": "economic = เกี่ยวกับเศรษฐกิจ",
+   "hear": "Economic growth slowed last year."
   },
   {
    "q": "'This printer is very ___; it uses little ink.'",
@@ -225,7 +230,8 @@
     "economical"
    ],
    "a": 3,
-   "why": "economical = ประหยัด"
+   "why": "economical = ประหยัด",
+   "hear": "This printer is very economical; it uses little ink."
   },
   {
    "q": "'All ___ must bring ID.' (people applying)",
@@ -236,7 +242,9 @@
     "apply"
    ],
    "a": 0,
-   "why": "คน"
+   "why": "คน",
+   "hear": "All applicants must bring ID.",
+   "coach": "คำว่า All และ must bring ID ชี้ว่ากำลังพูดถึงคนหลายคนที่มาสมัคร ใช้ applicants ส่วน application หมายถึงใบสมัคร"
   },
   {
    "q": "Which suffix usually makes a noun?",
@@ -247,7 +255,9 @@
     "-ous"
    ],
    "a": 1,
-   "why": "-tion"
+   "why": "-tion",
+   "hear": "Education can open doors.",
+   "coach": "สลับจาก educate เป็น education แล้วสังเกตว่าส่วนท้ายเปลี่ยนคำที่บอกการกระทำให้ใช้เป็นคำนามได้"
   },
   {
    "q": "Which suffix usually makes an adjective?",
@@ -258,7 +268,9 @@
     "-ness"
    ],
    "a": 2,
-   "why": "-ous"
+   "why": "-ous",
+   "hear": "We took a different route because the road was dangerous.",
+   "coach": "ลองดู danger กับ dangerous เมื่อเติม ous แล้วสามารถนำไปขยายคำนาม เช่น road ได้"
   },
   {
    "q": "'The market is highly ___.'",
@@ -269,7 +281,8 @@
     "competitive"
    ],
    "a": 3,
-   "why": "คุณศัพท์"
+   "why": "คุณศัพท์",
+   "hear": "The market is highly competitive."
   },
   {
    "q": "'Our main ___ opened a new store.' (a rival company)",
@@ -280,7 +293,8 @@
     "compete"
    ],
    "a": 0,
-   "why": "คู่แข่ง (ผู้)"
+   "why": "คู่แข่ง (ผู้)",
+   "hear": "Our main competitor opened a new store."
   },
   {
    "q": "'We need to ___ the process.' (make simple)",
@@ -291,7 +305,8 @@
     "simply"
    ],
    "a": 1,
-   "why": "หลัง to → กริยา"
+   "why": "หลัง to → กริยา",
+   "hear": "We need to simplify the process."
   },
   {
    "q": "'The rule is not ___ to part-time staff.'",
@@ -302,7 +317,8 @@
     "apply"
    ],
    "a": 2,
-   "why": "applicable = ใช้บังคับได้"
+   "why": "applicable = ใช้บังคับได้",
+   "hear": "The rule is not applicable to part-time staff."
   }
  ]
 }

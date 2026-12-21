@@ -204,7 +204,9 @@
     "200"
    ],
    "a": 3,
-   "why": "ฟัง 100 + อ่าน 100 = 200 ข้อ"
+   "why": "ฟัง 100 + อ่าน 100 = 200 ข้อ",
+   "hear": "There are one hundred listening questions and one hundred reading questions.",
+   "coach": "แยกเป็นฟังหนึ่งร้อยข้อกับอ่านหนึ่งร้อยข้อ ลองตั้งเป้าฝึกทีละส่วนแล้วค่อยจับเวลารวมเมื่อคุ้นรูปแบบ"
   },
   {
    "q": "What is the highest possible total score?",
@@ -248,7 +250,8 @@
     "three"
    ],
    "a": 3,
-   "why": "Question–Response มี 3 ตัวเลือก"
+   "why": "Question–Response มี 3 ตัวเลือก",
+   "hear": "Part 2 is different because each question has only three options."
   },
   {
    "q": "Which part has the most questions?",

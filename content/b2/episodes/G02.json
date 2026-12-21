@@ -229,7 +229,15 @@
     "saw"
    ],
    "a": 3,
-   "why": "last night → saw"
+   "why": "last night → saw",
+   "hear": "We saw a great movie last night.",
+   "coach": "last night พาเรื่องไปสู่อดีตที่จบแล้ว จำกริยาชุดนี้จากเสียง see, saw, seen",
+   "traps": [
+    "see ใช้บอกสิ่งที่เห็นเป็นปกติ",
+    "seed เป็นอีกคำหนึ่ง หมายถึงเมล็ดพืช",
+    "seen ต้องมีตัวช่วย เช่น have seen",
+    null
+   ]
   },
   {
    "q": "___ you call your mom yesterday?",
@@ -240,7 +248,9 @@
     "Was"
    ],
    "a": 0,
-   "why": "คำถามอดีต + กริยาแท้ → Did"
+   "why": "คำถามอดีต + กริยาแท้ → Did",
+   "hear": "Did you call your mom yesterday?",
+   "coach": "yesterday ระบุเวลาที่ผ่านไป ใช้ Did ขึ้นต้นแล้วคง call ไว้ในรูปเดิม"
   },
   {
    "q": "He didn't ___ the email.",
@@ -251,7 +261,9 @@
     "sends"
    ],
    "a": 1,
-   "why": "หลัง didn't → V1"
+   "why": "หลัง didn't → V1",
+   "hear": "He didn't send the email.",
+   "coach": "didn't บอกอดีตและความปฏิเสธแล้ว จึงตามด้วย send แม้รูปอดีตของคำนี้คือ sent"
   },
   {
    "q": "The weather ___ terrible on Saturday.",
@@ -262,7 +274,9 @@
     "be"
    ],
    "a": 2,
-   "why": "it → was"
+   "why": "it → was",
+   "hear": "The weather was terrible on Saturday.",
+   "coach": "weather นับเป็นเอกพจน์ เมื่อเล่าถึงวันเสาร์ที่ผ่านมาให้ใช้ was นำคำคุณศัพท์ terrible"
   },
   {
    "q": "She ___ English at university.",
@@ -273,7 +287,9 @@
     "studied"
    ],
    "a": 3,
-   "why": "y → ied"
+   "why": "y → ied",
+   "hear": "She studied English at university.",
+   "coach": "study ลงท้ายด้วยพยัญชนะตามด้วย y เปลี่ยน y เป็น i ก่อนเติม ed จะได้ studied"
   },
   {
    "q": "Which word ends with an extra syllable /ɪd/?",
@@ -284,7 +300,9 @@
     "watched"
    ],
    "a": 0,
-   "why": "หลัง d → /ɪd/"
+   "why": "หลัง d → /ɪd/",
+   "hear": "We needed more time.",
+   "coach": "need จบด้วยเสียง d พอเติม ed จึงได้อีกหนึ่งพยางค์ ลองเคาะสองครั้งตอนพูด needed"
   },
   {
    "q": "What time ___ the class start?",
@@ -295,7 +313,9 @@
     "is"
    ],
    "a": 1,
-   "why": "Wh + did + S + V1"
+   "why": "Wh + did + S + V1",
+   "hear": "What time did the class start?",
+   "coach": "วาง Did หลังคำบอกสิ่งที่อยากรู้ เช่น What time แล้วใช้ start รูปเดิมท้ายคำถาม"
   },
   {
    "q": "I ___ at home because I was sick.",
@@ -306,7 +326,9 @@
     "was stay"
    ],
    "a": 2,
-   "why": "อดีต → stayed"
+   "why": "อดีต → stayed",
+   "hear": "I stayed at home because I was sick.",
+   "coach": "หน้า y ใน stay เป็นสระ a จึงคง y แล้วเติม ed ได้เลย ลองเทียบกับ study ที่เปลี่ยนเป็น studied"
   },
   {
    "q": "The CEO ___ the new policy at last Friday's meeting.",
@@ -317,7 +339,9 @@
     "announced"
    ],
    "a": 3,
-   "why": "last Friday → announced (TOEIC)"
+   "why": "last Friday → announced (TOEIC)",
+   "hear": "The CEO announced the new policy at last Friday's meeting.",
+   "coach": "การประชุมวันศุกร์ที่แล้วจบไปแล้ว announce มี e ท้ายคำจึงเติม d ตัวเดียว"
   },
   {
    "q": "___ the exam difficult?",
@@ -328,7 +352,9 @@
     "Did"
    ],
    "a": 0,
-   "why": "ไม่มีกริยาแท้ → Was"
+   "why": "ไม่มีกริยาแท้ → Was",
+   "hear": "Was the exam difficult?",
+   "coach": "difficult เป็นคำคุณศัพท์ จึงถามโดยย้าย was ของ The exam was difficult. มาหน้าประธาน"
   },
   {
    "q": "They ___ the contract three days ago.",
@@ -339,7 +365,9 @@
     "were sign"
    ],
    "a": 1,
-   "why": "ago → Past Simple"
+   "why": "ago → Past Simple",
+   "hear": "They signed the contract three days ago.",
+   "coach": "three days ago ระบุว่าการลงนามจบไปแล้ว ย้อนจากวันนี้สามวันจึงใช้ signed"
   },
   {
    "q": "IELTS Part 2: which opening sounds best?",
@@ -350,7 +378,9 @@
     "Last year I goes Japan."
    ],
    "a": 2,
-   "why": "Past Simple + detail"
+   "why": "Past Simple + detail",
+   "hear": "Last year I went to Japan with two friends.",
+   "coach": "ขึ้นต้นด้วยปีที่แล้วเพื่อวางเวลา แล้วเล่าให้รู้ว่าไปที่ไหนกับใคร รูปอดีตของ go คือ went"
   }
  ],
  "notes": [

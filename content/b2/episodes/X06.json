@@ -174,7 +174,9 @@
     "Yes, it's near."
    ],
    "a": 0,
-   "why": "Where → สถานที่"
+   "why": "Where → สถานที่",
+   "hear": "It's next to the post office.",
+   "coach": "Where ต้องการตำแหน่ง ลองจับคำบอกทางอย่าง next to แล้วรอฟังว่าธนาคารอยู่ข้างอะไร"
   },
   {
    "q": "Please submit the form ___ Friday.",
@@ -185,7 +187,8 @@
     "at"
    ],
    "a": 0,
-   "why": "ภายใน/ไม่เกิน → by"
+   "why": "ภายใน/ไม่เกิน → by",
+   "hear": "Please submit the form by Friday."
   },
   {
    "q": "The company ___ three new offices since 2023.",
@@ -196,7 +199,8 @@
     "is opening"
    ],
    "a": 1,
-   "why": "since → present perfect"
+   "why": "since → present perfect",
+   "hear": "The company has opened three new offices since 2023."
   },
   {
    "q": "A \"receipt\" is:",
@@ -262,7 +266,8 @@
     "receiving"
    ],
    "a": 3,
-   "why": "look forward to + V-ing"
+   "why": "look forward to + V-ing",
+   "hear": "We look forward to receiving your order."
   },
   {
    "q": "If you miss a Part 3 question, you should:",
@@ -294,7 +299,8 @@
     "applicant"
    ],
    "a": 2,
-   "why": "revenue = รายได้"
+   "why": "revenue = รายได้",
+   "hear": "Our quarterly revenue exceeded the forecast by 10%."
   }
  ],
  "notes": [

@@ -27,8 +27,12 @@ for i, j in enumerate(jobs):
     audio = np.concatenate([a.numpy() for _, _, a in pipe(j['text'], voice=v, speed=0.95)])
     # 0.15 s of silence each side so the start of a word is never clipped by the player
     pad = np.zeros(int(RATE * 0.15), dtype=np.float32)
-    pcm = (np.clip(np.concatenate([pad, audio, pad]), -1, 1) * 32767).astype('<i2').tobytes()
-    encoding = (['-ar', '24000', '-c:a', 'libopus', '-b:a', '32k', '-application', 'voip']
+    samples = np.concatenate([pad, audio, pad])
+    if j.get('tone'):
+        from intonation import shape_samples
+        samples = shape_samples(samples, RATE, j['tone'])
+    pcm = (np.clip(samples, -1, 1) * 32767).astype('<i2').tobytes()
+    encoding = (['-ar', '24000', '-c:a', 'libopus', '-b:a', '24k' if j.get('bitrate') == 24 else '32k', '-application', 'voip']
                 if j['out'].endswith('.webm') else ['-ar', '44100', '-b:a', '64k'])
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 's16le', '-ar', str(RATE), '-ac', '1', '-i', '-',
                     '-af', 'loudnorm=I=-18:TP=-1.5', *encoding, j['out']], input=pcm, check=True)

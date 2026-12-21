@@ -173,10 +173,12 @@
     "5 plan, 30 write, 5 check"
    ],
    "a": 3,
-   "why": "5 · 30 · 5"
+   "why": "5 · 30 · 5",
+   "hear": "I'll leave the last five minutes to check my work.",
+   "coach": "ลองตั้งเวลาแผนฝึกของบทนี้ ห้านาทีร่างเรื่อง สามสิบนาทีเขียน เหลือห้านาทีตรวจว่าตอบครบทุกส่วน"
   },
   {
-   "q": "How many sentences in a strong introduction?",
+   "q": "How many sentences are in the sample introduction plan in this lesson?",
    "o": [
     "three",
     "one",
@@ -184,7 +186,9 @@
     "none"
    ],
    "a": 0,
-   "why": "ราวสาม"
+   "why": "ราวสาม",
+   "hear": "I'll introduce the topic, summarise both views, and state my opinion.",
+   "coach": "แผนฝึกนี้ใช้สามประโยค ลองเกริ่นเรื่อง บอกมุมมองทั้งสองฝั่ง แล้วสรุปจุดยืนของตัวเอง จำนวนประโยคปรับได้ตามเนื้อหา"
   },
   {
    "q": "Ideal body paragraph length:",

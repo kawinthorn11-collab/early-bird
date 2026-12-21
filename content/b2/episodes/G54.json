@@ -185,7 +185,9 @@
     "a well-known economist"
    ],
    "a": 3,
-   "why": "appositive"
+   "why": "appositive",
+   "hear": "Dr Kim, a well-known economist, gave the opening talk.",
+   "coach": "กลุ่มคำระหว่างจุลภาคบอกเพิ่มว่า Dr Kim เป็นใคร ลองตัดออกจะเหลือประโยคสมบูรณ์ Dr Kim gave the opening talk."
   },
   {
    "q": "'I have two sisters, both ___ live abroad.'",
@@ -196,7 +198,8 @@
     "who"
    ],
    "a": 0,
-   "why": "both of whom"
+   "why": "both of whom",
+   "hear": "I have two sisters, both of whom live abroad."
   },
   {
    "q": "'We visited five temples, three ___ were over 500 years old.'",
@@ -207,7 +210,8 @@
     "which"
    ],
    "a": 1,
-   "why": "of which (สิ่ง)"
+   "why": "of which (สิ่ง)",
+   "hear": "We visited five temples, three of which were over 500 years old."
   },
   {
    "q": "'The study measured the extent ___ stress affects memory.'",
@@ -218,7 +222,8 @@
     "that which"
    ],
    "a": 2,
-   "why": "the extent to which"
+   "why": "the extent to which",
+   "hear": "The study measured the extent to which stress affects memory."
   },
   {
    "q": "'A company ___ profits doubled' — fill the gap.",
@@ -229,7 +234,8 @@
     "whose"
    ],
    "a": 3,
-   "why": "whose + สิ่ง"
+   "why": "whose + สิ่ง",
+   "hear": "A company whose profits doubled last year is hiring again."
   },
   {
    "q": "'Prices rose sharply, ___ surprised economists.'",
@@ -240,7 +246,8 @@
     "who"
    ],
    "a": 0,
-   "why": ", which ขยายทั้งประโยค"
+   "why": ", which ขยายทั้งประโยค",
+   "hear": "Prices rose sharply, which surprised economists."
   },
   {
    "q": "'The person ___ I spoke was very helpful.' (formal)",
@@ -251,7 +258,8 @@
     "which to"
    ],
    "a": 1,
-   "why": "to whom"
+   "why": "to whom",
+   "hear": "The person to whom I spoke was very helpful."
   },
   {
    "q": "Which is correct?",
@@ -284,7 +292,8 @@
     "when which"
    ],
    "a": 0,
-   "why": "during which"
+   "why": "during which",
+   "hear": "The years during which the war lasted were hard."
   },
   {
    "q": "'None of whom' refers to:",
@@ -295,7 +304,9 @@
     "times"
    ],
    "a": 1,
-   "why": "คน"
+   "why": "คน",
+   "hear": "We interviewed six people, none of whom had worked here before.",
+   "coach": "มองย้อนหาคำนามที่พูดถึงก่อนหน้า ถ้าเป็นกลุ่มคนใช้ none of whom ถ้าเป็นสิ่งของใช้ none of which"
   },
   {
    "q": "Why use 'most of whom' instead of two sentences?",

@@ -210,7 +210,15 @@
     "I'd like a latte, please."
    ],
    "a": 3,
-   "why": "I'd like … please"
+   "why": "I'd like … please",
+   "hear": "I'd like a latte, please.",
+   "coach": "เวลาเข้าร้านให้จำกรอบ I'd like …, please. แล้วเปลี่ยนเฉพาะชื่อเมนู ลองสั่งชาด้วยประโยคเดียวกันดู",
+   "traps": [
+    "I want บอกสิ่งที่ต้องการตรง ๆ ลองเปลี่ยนเป็น I'd like เพื่อให้นุ่มนวลขึ้น",
+    "Give me ฟังเหมือนสั่งคนรับออร์เดอร์ และ latte หนึ่งแก้วต้องมี a ด้วย",
+    "Latte now ขาดทั้งคำขอและคำลงท้ายสุภาพ",
+    null
+   ]
   },
   {
    "q": "\"For here or to go?\" (take away)",
@@ -221,7 +229,9 @@
     "Here to go."
    ],
    "a": 0,
-   "why": "to go"
+   "why": "to go",
+   "hear": "To go, please.",
+   "coach": "พนักงานให้เลือกระหว่างกินที่ร้านกับนำกลับ ถ้ารีบไปทำงาน ให้ตอบ To go แล้วเติม please"
   },
   {
    "q": "In the US: \"Could we get the ___, please?\"",
@@ -232,7 +242,8 @@
     "pay"
    ],
    "a": 1,
-   "why": "US = check"
+   "why": "US = check",
+   "hear": "Could we get the check, please?"
   },
   {
    "q": "\"Does it have ___ nuts in it?\"",
@@ -243,7 +254,8 @@
     "much"
    ],
    "a": 2,
-   "why": "คำถาม → any"
+   "why": "คำถาม → any",
+   "hear": "Does it have any nuts in it?"
   },
   {
    "q": "Best way to start a complaint:",
@@ -265,7 +277,9 @@
     "so"
    ],
    "a": 0,
-   "why": "but"
+   "why": "but",
+   "hear": "I ordered the chicken, but this is pork.",
+   "coach": "สั่งไก่แต่ได้หมู สองข้อความสวนกัน ใช้ but แล้วลองเติมคำขอให้พนักงานช่วยเช็กออร์เดอร์"
   },
   {
    "q": "\"I'll ___ the pad thai.\"",
@@ -276,7 +290,8 @@
     "to have"
    ],
    "a": 1,
-   "why": "I'll have"
+   "why": "I'll have",
+   "hear": "I'll have the pad thai."
   },
   {
    "q": "\"Could you make it ___ sweet?\"",
@@ -287,7 +302,8 @@
     "fewer"
    ],
    "a": 2,
-   "why": "less sweet"
+   "why": "less sweet",
+   "hear": "Could you make it less sweet?"
   },
   {
    "q": "Server: \"I'm so sorry about that.\" You:",
@@ -309,7 +325,8 @@
     "recommend me to"
    ],
    "a": 0,
-   "why": "What do you recommend?"
+   "why": "What do you recommend?",
+   "hear": "What do you recommend?"
   }
  ]
 }

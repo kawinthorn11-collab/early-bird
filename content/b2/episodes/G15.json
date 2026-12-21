@@ -201,7 +201,9 @@
     "who"
    ],
    "a": 3,
-   "why": "คน + ประธาน → who"
+   "why": "คน + ประธาน → who",
+   "hear": "The teacher who teaches us grammar is from Canada.",
+   "coach": "ส่วนขยายกำลังบอกว่าครูคนไหน ผู้ที่สอนคือ teacher จึงใช้ who เป็นประธานของ teaches"
   },
   {
    "q": "This is the phone ___ I want to buy.",
@@ -212,7 +214,8 @@
     "whose"
    ],
    "a": 0,
-   "why": "สิ่งของ → that/which"
+   "why": "สิ่งของ → that/which",
+   "hear": "This is the phone that I want to buy."
   },
   {
    "q": "The hotel ___ we stayed was near the beach.",
@@ -223,7 +226,8 @@
     "whose"
    ],
    "a": 1,
-   "why": "สถานที่ + ประโยคสมบูรณ์ → where"
+   "why": "สถานที่ + ประโยคสมบูรณ์ → where",
+   "hear": "The hotel where we stayed was near the beach."
   },
   {
    "q": "I met a girl ___ father is a famous singer.",
@@ -234,7 +238,8 @@
     "that"
    ],
    "a": 2,
-   "why": "พ่อ 'ของ' เธอ → whose"
+   "why": "พ่อ 'ของ' เธอ → whose",
+   "hear": "I met a girl whose father is a famous singer."
   },
   {
    "q": "Chiang Mai, ___ is in the north, is very popular.",
@@ -245,7 +250,8 @@
     "which"
    ],
    "a": 3,
-   "why": "มีลูกน้ำ + สิ่ง → which (ห้าม that)"
+   "why": "มีลูกน้ำ + สิ่ง → which (ห้าม that)",
+   "hear": "Chiang Mai, which is in the north, is very popular."
   },
   {
    "q": "The students ___ passed the test got certificates.",
@@ -256,7 +262,8 @@
     "where"
    ],
    "a": 0,
-   "why": "คน → who"
+   "why": "คน → who",
+   "hear": "The students who passed the test got certificates."
   },
   {
    "q": "Which sentence is correct?",
@@ -278,7 +285,8 @@
     "whose"
    ],
    "a": 2,
-   "why": "the reason why"
+   "why": "the reason why",
+   "hear": "Do you know the reason why she left?"
   },
   {
    "q": "My mother, ___ is a nurse, works at night.",
@@ -289,7 +297,8 @@
     "who"
    ],
    "a": 3,
-   "why": "มีลูกน้ำ + คน → who"
+   "why": "มีลูกน้ำ + คน → who",
+   "hear": "My mother, who is a nurse, works at night."
   },
   {
    "q": "The company ___ I work for is expanding.",
@@ -300,7 +309,8 @@
     "whose"
    ],
    "a": 0,
-   "why": "work for (บุพบท for อยู่ท้าย) → which/that"
+   "why": "work for (บุพบท for อยู่ท้าย) → which/that",
+   "hear": "The company which I work for is expanding."
   },
   {
    "q": "The man ___ I spoke to on the phone was very helpful.",
@@ -311,7 +321,8 @@
     "which"
    ],
    "a": 1,
-   "why": "คน (เป็นกรรม) → who/that หรือละได้"
+   "why": "คน (เป็นกรรม) → who/that หรือละได้",
+   "hear": "The man who I spoke to on the phone was very helpful."
   },
   {
    "q": "He passed the exam, ___ surprised everyone.",
@@ -322,7 +333,8 @@
     "who"
    ],
    "a": 2,
-   "why": "which อ้างทั้งประโยค หลังลูกน้ำ"
+   "why": "which อ้างทั้งประโยค หลังลูกน้ำ",
+   "hear": "He passed the exam, which surprised everyone."
   }
  ],
  "notes": [

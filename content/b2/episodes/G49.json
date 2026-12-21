@@ -211,7 +211,9 @@
     "Not only did he finish early…"
    ],
    "a": 3,
-   "why": "กลับกริยา"
+   "why": "กลับกริยา",
+   "hear": "Not only did he finish early, but he also helped others.",
+   "coach": "เมื่อวาง Not only ไว้หน้าสุด ให้นำ did มาอยู่หน้า he แล้วคืน finished เป็น finish"
   },
   {
    "q": "'The doctor recommended that she ___ more water.'",
@@ -222,7 +224,8 @@
     "will drink"
    ],
    "a": 0,
-   "why": "subjunctive"
+   "why": "subjunctive",
+   "hear": "The doctor recommended that she drink more water."
   },
   {
    "q": "Which sentence has a dangling participle?",
@@ -244,7 +247,8 @@
     "were"
    ],
    "a": 2,
-   "why": "head noun = cost"
+   "why": "head noun = cost",
+   "hear": "The cost of the new textbooks has risen."
   },
   {
    "q": "'There was a fall ___ unemployment.'",
@@ -255,7 +259,8 @@
     "in"
    ],
    "a": 3,
-   "why": "fall in"
+   "why": "fall in",
+   "hear": "There was a fall in unemployment."
   },
   {
    "q": "'___ friends came to my party, so I felt lonely.'",
@@ -266,7 +271,8 @@
     "Many"
    ],
    "a": 0,
-   "why": "รู้สึกเหงา → few (เชิงลบ)"
+   "why": "รู้สึกเหงา → few (เชิงลบ)",
+   "hear": "Few friends came to my party, so I felt lonely."
   },
   {
    "q": "Fix: 'Having eaten lunch, the meeting started.'",
@@ -299,7 +305,8 @@
     "sign"
    ],
    "a": 3,
-   "why": "subjunctive"
+   "why": "subjunctive",
+   "hear": "It is essential that every student sign the form."
   },
   {
    "q": "Which preposition follows 'decline'? 'a decline ___ sales'",
@@ -310,7 +317,8 @@
     "with"
    ],
    "a": 0,
-   "why": "decline in"
+   "why": "decline in",
+   "hear": "We saw a decline in sales last month."
   },
   {
    "q": "The best self-check order is:",
@@ -321,7 +329,9 @@
     "count words only"
    ],
    "a": 1,
-   "why": "สามรอบ"
+   "why": "สามรอบ",
+   "hear": "First, I'll check the meaning. Then I'll check for errors and read it aloud.",
+   "coach": "อ่านรอบแรกให้แน่ใจว่าใจความถูก รอบสองเช็กข้อผิดพลาดหกจุดของบทนี้ แล้วอ่านออกเสียงเพื่อจับคำที่สะดุด"
   },
   {
    "q": "'The number of students who use the gym ___ increasing.'",
@@ -332,7 +342,8 @@
     "were"
    ],
    "a": 2,
-   "why": "head = number"
+   "why": "head = number",
+   "hear": "The number of students who use the gym is increasing."
   }
  ]
 }

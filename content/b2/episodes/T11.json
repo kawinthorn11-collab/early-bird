@@ -284,7 +284,9 @@
     "You need to send me the full report by Friday."
    ],
    "a": 2,
-   "why": "I was wondering if you could… = นุ่มที่สุด (ถอยกาล)"
+   "why": "I was wondering if you could… = นุ่มที่สุด (ถอยกาล)",
+   "hear": "I was wondering if you could send it by Friday.",
+   "coach": "I was wondering if you could เว้นพื้นที่ให้อีกฝ่ายตอบได้ทั้งรับและปฏิเสธ ส่วน by Friday บอกกำหนดให้ชัด"
   },
   {
    "q": "\"I was wondering if you ___ help me with the slides.\"",
@@ -295,7 +297,8 @@
     "are"
    ],
    "a": 1,
-   "why": "was wondering (กาลอดีต) → could ให้เข้ากัน"
+   "why": "was wondering (กาลอดีต) → could ให้เข้ากัน",
+   "hear": "I was wondering if you could help me with the slides."
   },
   {
    "q": "\"Would it be possible ___ the meeting to Thursday?\"",
@@ -306,7 +309,8 @@
     "to move"
    ],
    "a": 3,
-   "why": "possible to + V1 → to move (หลัง possible ต้องมี to + กริยาช่องหนึ่ง)"
+   "why": "possible to + V1 → to move (หลัง possible ต้องมี to + กริยาช่องหนึ่ง)",
+   "hear": "Would it be possible to move the meeting to Thursday?"
   },
   {
    "q": "\"Is there any ___ you could cover my shift on Saturday?\"",
@@ -317,7 +321,8 @@
     "hope"
    ],
    "a": 0,
-   "why": "Is there any chance… = พอจะมีทางไหม (คาดว่าอาจโดนปฏิเสธ)"
+   "why": "Is there any chance… = พอจะมีทางไหม (คาดว่าอาจโดนปฏิเสธ)",
+   "hear": "Is there any chance you could cover my shift on Saturday?"
   },
   {
    "q": "Which is the most professional way to refuse?",
@@ -339,7 +344,8 @@
     "kept"
    ],
    "a": 1,
-   "why": "tied up = ยุ่ง ติดงานอยู่"
+   "why": "tied up = ยุ่ง ติดงานอยู่",
+   "hear": "I'd love to help, but I'm tied up until Friday."
   },
   {
    "q": "After saying no, the best way to keep the talk going:",
@@ -361,7 +367,8 @@
     "So"
    ],
    "a": 2,
-   "why": "แลกเปลี่ยน: If you can…, I can…"
+   "why": "แลกเปลี่ยน: If you can…, I can…",
+   "hear": "If you can send the data today, I can finish the report by Thursday."
   },
   {
    "q": "\"Would you be ___ to a shorter contract?\"",
@@ -372,7 +379,8 @@
     "open"
    ],
    "a": 3,
-   "why": "be open to + คำนาม = ยินดีพิจารณา (willing / ready ต้องตามด้วย to + V1)"
+   "why": "be open to + คำนาม = ยินดีพิจารณา (willing / ready ต้องตามด้วย to + V1)",
+   "hear": "Would you be open to a shorter contract?"
   },
   {
    "q": "\"How about we split the ___?\" (meet in the middle)",
@@ -383,7 +391,8 @@
     "price"
    ],
    "a": 1,
-   "why": "split the difference = แบ่งส่วนต่างกันคนละครึ่ง"
+   "why": "split the difference = แบ่งส่วนต่างกันคนละครึ่ง",
+   "hear": "How about we split the difference?"
   },
   {
    "q": "\"I'm afraid that's as ___ as I can go.\" (final offer)",
@@ -394,7 +403,8 @@
     "high"
    ],
    "a": 0,
-   "why": "as far as I can go = ได้เท่านี้จริง ๆ (ข้อเสนอสุดท้าย)"
+   "why": "as far as I can go = ได้เท่านี้จริง ๆ (ข้อเสนอสุดท้าย)",
+   "hear": "I'm afraid that's as far as I can go."
   },
   {
    "q": "At the end of a negotiation, you should:",

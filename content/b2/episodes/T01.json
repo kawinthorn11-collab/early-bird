@@ -192,7 +192,15 @@
     "Oh, nice! I've never been there."
    ],
    "a": 3,
-   "why": "ตอบ + เพิ่ม"
+   "why": "ตอบ + เพิ่ม",
+   "hear": "I'm from Chiang Mai. Oh, nice! I've never been there.",
+   "coach": "คู่สนทนาเพิ่งเล่าว่ามาจากไหน ตอบรับแล้วเสริมประสบการณ์ของตัวเอง เขาจะมีเรื่องให้เล่าต่อ",
+   "traps": [
+    "เขายังไม่ได้ถามว่าเราสบายดีไหม",
+    "agree เป็นกริยา ใช้ I agree ได้เลย แต่ตอนนี้เขากำลังบอกบ้านเกิด",
+    "ถ้าเป็นคนเชียงใหม่จะพูดว่า I'm from Chiang Mai.",
+    null
+   ]
   },
   {
    "q": "Most natural way to ask a name again:",
@@ -203,7 +211,9 @@
     "Your name is what?"
    ],
    "a": 0,
-   "why": "สุภาพ เป็นธรรมชาติ"
+   "why": "สุภาพ เป็นธรรมชาติ",
+   "hear": "Sorry, I didn't catch your name.",
+   "coach": "ถ้าได้ยินชื่อไม่ชัด พูดว่า I didn't catch… เพื่อขอให้เขาพูดซ้ำอย่างสุภาพ"
   },
   {
    "q": "A: \"Nice to meet you.\" B: \"___\"",
@@ -214,7 +224,9 @@
     "Same you."
    ],
    "a": 1,
-   "why": "You too."
+   "why": "You too.",
+   "hear": "Nice to meet you. You too.",
+   "coach": "You too. ในจังหวะนี้ย่อมาจาก Nice to meet you too. ลองฟังน้ำเสียงเป็นมิตรแล้วตอบสั้น ๆ"
   },
   {
    "q": "\"I ___ English at BU.\"",
@@ -225,7 +237,9 @@
     "studies"
    ],
    "a": 2,
-   "why": "I + V1"
+   "why": "I + V1",
+   "hear": "I study English at BU.",
+   "coach": "เมื่อประธานคือ I ใช้ study รูปเดิม และใช้ at หน้าชื่อมหาวิทยาลัย"
   },
   {
    "q": "The 3-step formula is:",
@@ -236,7 +250,9 @@
     "Answer, Add, Ask"
    ],
    "a": 3,
-   "why": "Answer → Add → Ask"
+   "why": "Answer → Add → Ask",
+   "hear": "I study English. I love meeting new people. How about you?",
+   "coach": "ลองตอบว่าศึกษาอะไร เสริมเหตุผลหนึ่งอย่าง แล้วถามอีกฝ่ายต่อด้วย How about you?"
   },
   {
    "q": "Best question for someone you just met:",
@@ -247,7 +263,9 @@
     "How much money do you make every month?"
    ],
    "a": 0,
-   "why": "เรื่องการเรียน ไม่ส่วนตัวเกิน"
+   "why": "เรื่องการเรียน ไม่ส่วนตัวเกิน",
+   "hear": "What made you choose this program?",
+   "coach": "คำถามว่าอะไรทำให้เลือกหลักสูตรนี้ เปิดโอกาสให้อีกฝ่ายเล่าเรื่องที่เกี่ยวกับเราทั้งคู่"
   },
   {
    "q": "A: \"How's it going?\" B: \"___\"",
@@ -258,7 +276,9 @@
     "Yes, going."
    ],
    "a": 1,
-   "why": "ตอบ + ถามกลับ"
+   "why": "ตอบ + ถามกลับ",
+   "hear": "How's it going? Pretty good, thanks. You?",
+   "coach": "How's it going? ใช้ถามสารทุกข์สุกดิบ ลองตอบหนึ่งความรู้สึก แล้วส่งคำถามกลับด้วย You?"
   },
   {
    "q": "\"Is this seat ___?\"",
@@ -269,7 +289,9 @@
     "taking"
    ],
    "a": 2,
-   "why": "วลีตายตัว"
+   "why": "วลีตายตัว",
+   "hear": "Is this seat taken?",
+   "coach": "taken ในประโยคนี้หมายถึงมีคนใช้ที่นั่งอยู่แล้ว ใช้ถามก่อนนั่งข้างคนอื่นได้เลย"
   },
   {
    "q": "In IELTS Part 1, you should:",
@@ -280,7 +302,9 @@
     "answer and extend with a reason or detail"
    ],
    "a": 3,
-   "why": "ตอบแล้วขยาย"
+   "why": "ตอบแล้วขยาย",
+   "hear": "I study in the morning because it's quiet.",
+   "coach": "ให้คำตอบตรงคำถามก่อน แล้วขยายอีกนิดด้วย because หรือตัวอย่างจากชีวิตจริง"
   },
   {
    "q": "A: \"See you in class, Ethan!\" B: \"___\"",
@@ -291,7 +315,9 @@
     "Me see too."
    ],
    "a": 0,
-   "why": "See you!"
+   "why": "See you!",
+   "hear": "See you in class, Ethan! See you!",
+   "coach": "อีกฝ่ายกำลังบอกลาและพูดถึงนัดเจอกันครั้งหน้า ใช้ See you! ตอบรับได้เลย"
   }
  ]
 }

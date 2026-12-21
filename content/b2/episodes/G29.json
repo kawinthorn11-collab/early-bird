@@ -247,7 +247,9 @@
     "needn't have rained"
    ],
    "a": 1,
-   "why": "ถนนแห้งสนิท = หลักฐานว่าฝนไม่น่าตก → can't have rained (เกือบแน่ใจว่าไม่เกิด)"
+   "why": "ถนนแห้งสนิท = หลักฐานว่าฝนไม่น่าตก → can't have rained (เกือบแน่ใจว่าไม่เกิด)",
+   "hear": "The streets are completely dry. It can't have rained much last night.",
+   "coach": "ถนนแห้งเป็นหลักฐานปัจจุบัน แต่เหตุการณ์คือฝนเมื่อคืน ใช้ can't have ตามด้วย rained เพื่อเดาว่าฝนคงไม่ได้ตกหนัก"
   },
   {
    "q": "Tom didn't pick up when I called at eight. He ___. He never answers on the road.",
@@ -258,7 +260,8 @@
     "can't have driven"
    ],
    "a": 0,
-   "why": "ตอนนั้นกำลังทำอยู่ + มั่นใจ → must have been + V-ing"
+   "why": "ตอนนั้นกำลังทำอยู่ + มั่นใจ → must have been + V-ing",
+   "hear": "Tom didn't pick up when I called at eight. He must have been driving. He never answers on the road."
   },
   {
    "q": "My bike isn't where I locked it. It ___.",
@@ -269,7 +272,8 @@
     "must be stolen"
    ],
    "a": 2,
-   "why": "จักรยานถูกขโมย (passive) + มั่นใจ → must have been stolen · must have stolen แปลว่าจักรยานไปขโมยของเอง"
+   "why": "จักรยานถูกขโมย (passive) + มั่นใจ → must have been stolen · must have stolen แปลว่าจักรยานไปขโมยของเอง",
+   "hear": "My bike isn't where I locked it. It must have been stolen."
   },
   {
    "q": "I ___ the tickets online. When we got there, the cinema was almost empty.",
@@ -280,7 +284,8 @@
     "needn't book"
    ],
    "a": 0,
-   "why": "จองไปแล้ว แต่ไม่จำเป็นเพราะโรงหนังว่าง → needn't have booked"
+   "why": "จองไปแล้ว แต่ไม่จำเป็นเพราะโรงหนังว่าง → needn't have booked",
+   "hear": "I needn't have booked the tickets online. When we got there, the cinema was almost empty."
   },
   {
    "q": "We ___ a taxi, but we decided to walk and got completely soaked.",
@@ -291,7 +296,8 @@
     "could have taken"
    ],
    "a": 3,
-   "why": "เป็นไปได้แต่ไม่ได้ทำ → could have taken"
+   "why": "เป็นไปได้แต่ไม่ได้ทำ → could have taken",
+   "hear": "We could have taken a taxi, but we decided to walk and got completely soaked."
   },
   {
    "q": "You ___ me for help! I was free all weekend.",
@@ -302,7 +308,8 @@
     "can't have asked"
    ],
    "a": 2,
-   "why": "ติว่าควรทำแต่ไม่ได้ทำ → should have asked"
+   "why": "ติว่าควรทำแต่ไม่ได้ทำ → should have asked",
+   "hear": "You should have asked me for help! I was free all weekend."
   },
   {
    "q": "Maybe she didn't get my message. = She ___ my message.",
@@ -313,7 +320,8 @@
     "can't have received"
    ],
    "a": 1,
-   "why": "อาจจะไม่ → might not have · couldn't have / can't have = เป็นไปไม่ได้ (มั่นใจเกินไป)"
+   "why": "อาจจะไม่ → might not have · couldn't have / can't have = เป็นไปไม่ได้ (มั่นใจเกินไป)",
+   "hear": "She might not have received my message."
   },
   {
    "q": "The 9:15 train ___ by now. Is there a problem on the line?",
@@ -324,7 +332,8 @@
     "should have arrived"
    ],
    "a": 3,
-   "why": "คาดว่าน่าจะถึงแล้วแต่ยังไม่ถึง → should have arrived"
+   "why": "คาดว่าน่าจะถึงแล้วแต่ยังไม่ถึง → should have arrived",
+   "hear": "The 9:15 train should have arrived by now. Is there a problem on the line?"
   },
   {
    "q": "The meeting was cancelled, so I ___ go in. I stayed home instead.",
@@ -335,7 +344,8 @@
     "couldn't have"
    ],
    "a": 1,
-   "why": "ไม่จำเป็น และไม่ได้ไปจริง (อยู่บ้าน) + ตามด้วย go (V1) → didn't need to"
+   "why": "ไม่จำเป็น และไม่ได้ไปจริง (อยู่บ้าน) + ตามด้วย go (V1) → didn't need to",
+   "hear": "The meeting was cancelled, so I didn't need to go in. I stayed home instead."
   },
   {
    "q": "Which sentence is correct?",
@@ -357,7 +367,8 @@
     "mustn't be approved"
    ],
    "a": 2,
-   "why": "รายงานถูกอนุมัติ (passive) + มั่นใจว่ายังไม่ → can't have been approved"
+   "why": "รายงานถูกอนุมัติ (passive) + มั่นใจว่ายังไม่ → can't have been approved",
+   "hear": "The report still says draft at the top. It can't have been approved by the manager yet."
   },
   {
    "q": "\"She may well have left already.\" This means:",

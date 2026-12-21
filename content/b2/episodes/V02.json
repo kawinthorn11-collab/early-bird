@@ -194,7 +194,9 @@
     "purchase a ticket"
    ],
    "a": 3,
-   "why": "buy = purchase"
+   "why": "buy = purchase",
+   "hear": "You can purchase a ticket at the front desk.",
+   "coach": "ลองอ่านประกาศขายตั๋ว เรามักเห็น purchase ในภาษาทางการ เวลาคุยกับเพื่อนใช้ buy ในความหมายเดียวกัน"
   },
   {
    "q": "\"Sales increased dramatically.\" → \"There was a ___ increase in sales.\"",
@@ -205,7 +207,8 @@
     "dramatize"
    ],
    "a": 0,
-   "why": "adverb → adjective (word form)"
+   "why": "adverb → adjective (word form)",
+   "hear": "There was a dramatic increase in sales."
   },
   {
    "q": "\"The company launched a new app.\" → \"A new app ___ by the company.\"",
@@ -216,7 +219,8 @@
     "launching"
    ],
    "a": 1,
-   "why": "active → passive"
+   "why": "active → passive",
+   "hear": "A new app was launched by the company."
   },
   {
    "q": "Which is the BEST paraphrase of \"Many people work from home.\"?",
@@ -271,7 +275,8 @@
     "To sleeping"
    ],
    "a": 2,
-   "why": "V-ing เป็นประธาน"
+   "why": "V-ing เป็นประธาน",
+   "hear": "Sleeping well is essential."
   },
   {
    "q": "In IELTS Writing, the introduction should:",

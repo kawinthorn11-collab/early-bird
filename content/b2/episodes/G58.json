@@ -181,7 +181,9 @@
     "must have broken"
    ],
    "a": 3,
-   "why": "เกือบแน่ใจว่าใช่"
+   "why": "เกือบแน่ใจว่าใช่",
+   "hear": "The window is broken. Someone must have broken it.",
+   "coach": "หน้าต่างที่แตกอยู่ตอนนี้เป็นผลจากเหตุการณ์ก่อนหน้า ใช้ must have broken เพื่อสรุปจากสิ่งที่เห็น"
   },
   {
    "q": "She ___ the message; she never replied. (possible)",
@@ -192,7 +194,8 @@
     "needn't see"
    ],
    "a": 0,
-   "why": "อาจไม่ได้เห็น"
+   "why": "อาจไม่ได้เห็น",
+   "hear": "She may not have seen the message; she never replied."
   },
   {
    "q": "If I ___ more time, I'd learn Japanese.",
@@ -203,7 +206,8 @@
     "will have"
    ],
    "a": 1,
-   "why": "unreal present"
+   "why": "unreal present",
+   "hear": "If I had more time, I'd learn Japanese."
   },
   {
    "q": "If I had known, I ___ you.",
@@ -214,7 +218,8 @@
     "helped"
    ],
    "a": 2,
-   "why": "unreal past"
+   "why": "unreal past",
+   "hear": "If I had known, I would have helped you."
   },
   {
    "q": "___ I known about the strike, I'd have taken a taxi.",
@@ -225,7 +230,8 @@
     "Had"
    ],
    "a": 3,
-   "why": "inversion"
+   "why": "inversion",
+   "hear": "Had I known about the strike, I'd have taken a taxi."
   },
   {
    "q": "___ you need help, call me.",
@@ -236,7 +242,8 @@
     "Unless"
    ],
    "a": 0,
-   "why": "Should = If"
+   "why": "Should = If",
+   "hear": "Should you need help, call me."
   },
   {
    "q": "You won't pass ___ you study.",
@@ -247,7 +254,9 @@
     "but for"
    ],
    "a": 1,
-   "why": "unless"
+   "why": "unless",
+   "hear": "You won't pass unless you study.",
+   "coach": "ลองเปลี่ยน unless you study เป็น if you don't study จะได้เงื่อนไขเดิม จึงไม่ต้องเติมคำปฏิเสธซ้ำหลัง unless"
   },
   {
    "q": "___ the rain, we would have won.",
@@ -258,7 +267,8 @@
     "Otherwise"
    ],
    "a": 2,
-   "why": "but for + คำนาม"
+   "why": "but for + คำนาม",
+   "hear": "But for the rain, we would have won."
   },
   {
    "q": "If she'd taken the job, she ___ rich now.",
@@ -269,7 +279,9 @@
     "would be"
    ],
    "a": 3,
-   "why": "mixed"
+   "why": "mixed",
+   "hear": "If she'd taken the job, she would be rich now.",
+   "coach": "แยกเวลาสองฝั่ง การรับงานอยู่ในอดีต แต่คำว่า now บอกว่าผลอยู่ปัจจุบัน จึงใช้ would be ในส่วนหลัง"
   },
   {
    "q": "They ___ have arrived yet; the train is delayed.",
@@ -280,7 +292,8 @@
     "had better"
    ],
    "a": 0,
-   "why": "can't have"
+   "why": "can't have",
+   "hear": "They can't have arrived yet; the train is delayed."
   },
   {
    "q": "You ___ have cooked. We already ate. (you did cook)",
@@ -291,7 +304,8 @@
     "won't"
    ],
    "a": 1,
-   "why": "needn't have"
+   "why": "needn't have",
+   "hear": "You needn't have cooked. We already ate."
   },
   {
    "q": "Leave now; ___, you'll miss the bus.",
@@ -302,7 +316,8 @@
     "but for"
    ],
    "a": 2,
-   "why": "otherwise"
+   "why": "otherwise",
+   "hear": "Leave now; otherwise, you'll miss the bus."
   }
  ]
 }

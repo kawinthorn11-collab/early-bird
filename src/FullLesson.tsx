@@ -119,10 +119,28 @@ export function EpisodePlayer({ ep, onEnd, pauseId }: { ep: Episode; onEnd?: () 
   const picked = useRef<Record<number, number>>({});
   const run = useRef(0);
   const stage = useRef<HTMLDivElement>(null);
-  useEffect(() => () => { run.current++; stopAll(); }, []);
+  const pause = () => {
+    run.current++;
+    answer.current(-1);
+    stopAll();
+    setPlaying(false);
+    setAsking(false);
+    setFocus(false);
+  };
+  useEffect(() => {
+    addEventListener('eb-listen', pause);
+    return () => {
+      removeEventListener('eb-listen', pause);
+      run.current++;
+      answer.current(-1);
+      stopAll();
+    };
+  }, []);
 
   async function playFrom(from: number) {
+    dispatchEvent(new Event('eb-listen'));
     const id = ++run.current;
+    stage.current?.scrollIntoView({block:'nearest'});
     setPlaying(true); setStarted(true);
     for (let i = from; i < live.current.steps.length; i++) {
       if (run.current !== id) return;
@@ -145,7 +163,6 @@ export function EpisodePlayer({ ep, onEnd, pauseId }: { ep: Episode; onEnd?: () 
     if (run.current !== id) return;
     setPlaying(false); setK(steps.length - 1); sfx('win'); onEnd?.();
   }
-  const pause = () => { run.current++; stopAll(); setPlaying(false); setAsking(false); };
   useEffect(() => { if (pauseId) pause(); }, [pauseId]);
   const jumpScene = (scene: number) => { const i = steps.findIndex((s) => s.scene === scene); if (i >= 0) { pause(); setK(i); setStarted(true); playFrom(i); } };
   const step = steps[k];
@@ -166,7 +183,8 @@ export function EpisodePlayer({ ep, onEnd, pauseId }: { ep: Episode; onEnd?: () 
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).closest('input, textarea, button')) return;
+      if (focus || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey ||
+        (e.target as HTMLElement).closest('input, textarea, select, button, a, summary, [contenteditable]')) return;
       if (e.key === ' ') { e.preventDefault(); playing ? pause() : playFrom(k); }
       if (e.key === 'ArrowRight') jumpScene(Math.min(ep.scenes.length - 1, step.scene + 1));
       if (e.key === 'ArrowLeft') jumpScene(Math.max(0, step.scene - 1));
@@ -187,17 +205,21 @@ export function EpisodePlayer({ ep, onEnd, pauseId }: { ep: Episode; onEnd?: () 
           <img src={marco(!started ? 'calm' : scene.k === 'exam' ? 'think' : scene.k === 'tip' || scene.k === 'fix' || scene.k === 'title' ? 'wow' : 'talk')} alt="Marco" width={110} />
         </div>
         {cc && started && !asking && <Caption key={`c${k}`} step={step} dur={dur} paused={!playing} />}
-        {!playing && <button className="ep-big" onClick={() => playFrom(started && k < steps.length - 1 ? k : 0)} aria-label={started ? 'เล่นต่อ' : 'เล่น'}>
+        {!playing && !focus && <button className="ep-big" onClick={() => playFrom(started && k < steps.length - 1 ? k : 0)} aria-label={started ? 'เล่นต่อ' : 'เล่น'}>
           <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor" /></svg>
           <span>{!started ? 'เล่นตอนนี้' : k >= steps.length - 1 ? 'ดูอีกรอบ' : 'เล่นต่อ'}</span></button>}
-        {!playing && !started && !focus && <button className="ep-focus-btn" onClick={() => setFocus(true)}>โฟกัส 60 วินาทีก่อนเริ่ม</button>}
+        {!playing && !started && !focus && <button className="ep-focus-btn" onClick={() => {
+          dispatchEvent(new Event('eb-listen'));
+          setFocus(true);
+          stage.current?.scrollIntoView({block:'nearest'});
+        }}>โฟกัส 60 วินาทีก่อนเริ่ม</button>}
         {focus && <FocusIntro ep={ep} onDone={() => { setFocus(false); playFrom(0); }} />}
       </div>
-      <div className="ep-bar" role="slider" aria-label="ตำแหน่งในตอน" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={k + 1}>
+      <div className="ep-bar" role="group" aria-label="ข้ามไปที่ฉาก" hidden={focus}>
         <div className="ep-fill" style={{ transform: `scaleX(${(k + (playing ? 1 : 0)) / steps.length})` }} />
         {chapters.map((c) => <button key={c.i} className="ep-tick" style={{ left: `${c.at * 100}%` }} title={c.name} aria-label={`ไปที่ ${c.name}`} onClick={() => jumpScene(c.i)} />)}
       </div>
-      <div className="ep-ctrl">
+      <div className="ep-ctrl" hidden={focus}>
         <button onClick={() => jumpScene(Math.max(0, step.scene - 1))} aria-label="ฉากก่อนหน้า"><Icon name="prev" /></button>
         <button className="primary" onClick={() => (playing ? pause() : playFrom(k >= steps.length - 1 ? 0 : k))}>{playing ? <><Icon name="pause" />หยุด</> : <><Icon name="play" />เล่น</>}</button>
         <button onClick={() => jumpScene(Math.min(ep.scenes.length - 1, step.scene + 1))} aria-label="ฉากถัดไป"><Icon name="next" /></button>
@@ -207,7 +229,7 @@ export function EpisodePlayer({ ep, onEnd, pauseId }: { ep: Episode; onEnd?: () 
         <button className={`ghost ${cc ? 'on' : ''}`} aria-pressed={cc} onClick={() => setCc(!cc)}>CC</button>
         <button className="ghost" aria-label="เต็มจอ" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : stage.current?.requestFullscreen?.())}><Icon name="expand" /></button>
       </div>
-      <details className="ep-chapters">
+      <details className="ep-chapters" hidden={focus}>
         <summary>บทในตอนนี้ ({ep.scenes.length})</summary>
         <ol>{chapters.map((c) => <li key={c.i}><button className={`link ${c.i === step.scene ? 'now' : ''}`} onClick={() => jumpScene(c.i)}>{c.name}</button></li>)}</ol>
       </details>
@@ -218,12 +240,23 @@ export function EpisodePlayer({ ep, onEnd, pauseId }: { ep: Episode; onEnd?: () 
 /** Every English line of the episode with normal and slow playback, for shadowing (listen, then say it the same way). */
 function ShadowList({ ep }: { ep: Episode }) {
   const [now, setNow] = useState<string | null>(null);
+  const ticket = useRef(0);
+  useEffect(() => {
+    const reset = () => { ticket.current++; setNow(null); };
+    addEventListener('eb-listen', reset);
+    return () => { ticket.current++; removeEventListener('eb-listen', reset); };
+  }, []);
   const lines: { en: string; th: string; v: Voice; alt?: Voice }[] = ep.scenes.flatMap((sc) =>
     sc.k === 'examples' ? sc.items.map(([en, th]) => ({ en: en.replace(/\*\*/g, ''), th, v: exampleVoice(sc)[0], alt: exampleVoice(sc)[1] }))
       : sc.k === 'dialogue' ? sc.turns.map(([who, en, th]) => ({ en, th, v: sc.cast[who].v })) : []);
   if (!lines.length) return null;
   const play = async (l: (typeof lines)[number], slow: boolean) => {
-    setNow(l.en + slow); await speak(l.en, l.v, { lang: 'en', slow, alt: l.alt }); setNow(null);
+    dispatchEvent(new Event('eb-listen'));
+    if (now === l.en + slow) return;
+    const id = ++ticket.current;
+    setNow(l.en + slow);
+    try { await speak(l.en, l.v, { lang: 'en', slow, alt: l.alt }); }
+    finally { if (ticket.current === id) setNow(null); }
   };
   return (
     <details className="card shadow-list">
@@ -231,7 +264,12 @@ function ShadowList({ ep }: { ep: Episode }) {
       <ol>{lines.map((l, i) => (
         <li key={i} className={now?.startsWith(l.en) ? 'now' : ''}>
           <span><span lang="en">{l.en}</span><small className="muted">{l.th}</small></span>
-          <span className="sl-btns"><button className="ghost" aria-label="ฟัง" onClick={() => play(l, false)}><Icon name="play" /></button><button className="ghost" aria-label="ฟังช้า" onClick={() => play(l, true)}>ช้า</button></span>
+          <span className="sl-btns">
+            <button className="ghost" aria-label={now===l.en+false?'หยุดเสียง':'ฟัง'} aria-pressed={now===l.en+false} onClick={() => play(l, false)}>
+              <Icon name={now===l.en+false?'pause':'play'} />
+            </button>
+            <button className="ghost" aria-label={now===l.en+true?'หยุดเสียง':'ฟังช้า'} aria-pressed={now===l.en+true} onClick={() => play(l, true)}>{now===l.en+true?'หยุด':'ช้า'}</button>
+          </span>
         </li>))}</ol>
     </details>
   );
@@ -252,7 +290,7 @@ function PicCredits({ id }: { id: string }) {
 /** 60-second settle-in: slow breathing, an intention, and a preview of the chapters, then the clip starts. */
 function FocusIntro({ ep, onDone }: { ep: Episode; onDone: () => void }) {
   const BREATHS = 4, IN = 4, OUT = 6;
-  const total = BREATHS * (IN + OUT) + 12;
+  const total = BREATHS * (IN + OUT) + 20;
   const [t, setT] = useState(0);
   useEffect(() => { const id = setInterval(() => setT((x) => x + 1), 1000); return () => clearInterval(id); }, []);
   useEffect(() => { if (t >= total) onDone(); }, [t]);
@@ -267,7 +305,7 @@ function FocusIntro({ ep, onDone }: { ep: Episode; onDone: () => void }) {
         <p className="focus-say">{inhale ? 'หายใจเข้า… ช้า ๆ' : 'หายใจออก… ปล่อยเรื่องอื่นไว้ก่อน'}</p>
         <small>รอบที่ {Math.min(BREATHS, Math.floor(t / (IN + OUT)) + 1)}/{BREATHS} · วางมือถือให้นิ่ง ปิดแจ้งเตือน</small>
       </> : <div className="focus-preview">
-        <p className="focus-say">อีก {total - t} วินาทีเริ่ม · ตั้งใจไว้ว่า:</p>
+        <p className="focus-say">อีก {total - t} วินาทีเริ่ม · ลองตั้งเป้าสั้น ๆ</p>
         <p className="focus-goal">“{ep.goal_th}”</p>
         <ol>{ep.scenes.filter((s) => s.head).slice(0, 6).map((s, i) => <li key={i}>{s.head}</li>)}</ol>
       </div>}
@@ -280,6 +318,7 @@ function FocusIntro({ ep, onDone }: { ep: Episode; onDone: () => void }) {
 function PreQuestion({ ep, reveal }: { ep: Episode; reveal: boolean }) {
   const ex = ep.scenes.find((s): s is Extract<Scene, { k: 'exam' }> => s.k === 'exam');
   const q = ex ? { q: ex.q, o: ex.o, a: ex.a, why: ex.why } : ep.quiz[0];
+  const why = ex?.why ?? ep.quiz[0]?.coach ?? ep.quiz[0]?.why;
   const [pick, setPick] = useState<number | null>(null);
   if (!q) return null;
   return (
@@ -290,7 +329,7 @@ function PreQuestion({ ep, reveal }: { ep: Episode; reveal: boolean }) {
       <div className="pre-q-opts">{q.o.map((o, i) => (
         <button key={i} lang="en" className={pick === i ? 'picked' : ''} aria-pressed={pick === i} onClick={() => setPick(i)}
           data-state={reveal && pick !== null ? (i === q.a ? 'right' : i === pick ? 'wrong' : '') : ''}>{o}</button>))}</div>
-      <p className="small muted">{pick === null ? 'เลือกคำตอบที่คิดว่าใช่ แล้วดูคลิปเพื่อหาคำตอบ' : reveal ? `${pick === q.a ? 'เดาถูก!' : 'คำตอบคือ ' + q.o[q.a]} · ${q.why}` : 'จำคำตอบนี้ไว้ แล้วดูว่าคลิปเฉลยตรงไหน'}</p>
+      <p className="small muted">{pick === null ? 'เลือกคำตอบที่คิดว่าใช่ แล้วดูคลิปเพื่อหาคำตอบ' : reveal ? `${pick === q.a ? 'เดาถูก!' : 'คำตอบคือ ' + q.o[q.a]} · ${why}` : 'จำคำตอบนี้ไว้ แล้วดูว่าคลิปเฉลยตรงไหน'}</p>
     </Card>
   );
 }

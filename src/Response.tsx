@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { HAS_SERVER, playBlob, speak, stopAll, TUTOR_API } from './audio';
+import { HAS_SERVER, playBlob, stopAll, TUTOR_API } from './audio';
 import { type ChatLine, coachContext, getMemory, useCoachId } from './coachMemory';
 import { idToken } from './membership';
 import { useStore } from './store';
@@ -8,27 +8,8 @@ import { recordPractice } from './reading';
 import { go } from './ui';
 import { todayISO } from './dates';
 
-export function Listen({ line, src, slow = false, title, onListen }: {
-  line: string; src?: string; slow?: boolean; title?: string; onListen?: () => void;
-}) {
-  const [playing, set] = useState(false);
-  const run = useRef(0);
-  useEffect(() => {
-    const reset = () => { run.current++; set(false); };
-    addEventListener('eb-listen', reset);
-    return () => { removeEventListener('eb-listen', reset); run.current++; };
-  }, [line]);
-  return <button type="button" className="eb-tool eb-play" aria-pressed={playing} onClick={async () => {
-    dispatchEvent(new Event('eb-listen'));
-    stopAll();
-    if (playing) return;
-    onListen?.();
-    const id = ++run.current;
-    set(true);
-    try { await speak(line, 'will', { slow, src }); }
-    finally { if (run.current === id) set(false); }
-  }}><span aria-hidden="true">{playing ? '■' : '▶'}</span>{playing ? 'หยุด' : title ?? (slow ? 'ฟังช้า ๆ' : 'ฟัง')}</button>;
-}
+import { Listen } from './Listen';
+export { Listen };
 
 type Partner = 'guest' | 'coworker';
 

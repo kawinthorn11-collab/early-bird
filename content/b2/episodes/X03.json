@@ -213,7 +213,9 @@
     "decision"
    ],
    "a": 3,
-   "why": "หลัง The company's (คำแสดงเจ้าของ) → noun decision"
+   "why": "หลัง The company's (คำแสดงเจ้าของ) → noun decision",
+   "hear": "The company's decision to hire more staff was announced yesterday.",
+   "coach": "คำแสดงเจ้าของ company's ต้องการคำนาม ส่วน to hire บอกว่าเป็นการตัดสินใจเรื่องอะไร ลองจำคู่ decide กับ decision"
   },
   {
    "q": "Please read the instructions ___ before you begin.",
@@ -224,7 +226,8 @@
     "carefulness"
    ],
    "a": 0,
-   "why": "ขยายกริยา read → adverb"
+   "why": "ขยายกริยา read → adverb",
+   "hear": "Please read the instructions carefully before you begin."
   },
   {
    "q": "She gave a very ___ presentation.",
@@ -235,7 +238,8 @@
     "impressively"
    ],
    "a": 1,
-   "why": "หน้าคำนาม presentation → adjective"
+   "why": "หน้าคำนาม presentation → adjective",
+   "hear": "She gave a very impressive presentation."
   },
   {
    "q": "___ the bad weather, the flight left on time.",
@@ -246,7 +250,8 @@
     "However"
    ],
    "a": 2,
-   "why": "ตามด้วยนามวลี → Despite"
+   "why": "ตามด้วยนามวลี → Despite",
+   "hear": "Despite the bad weather, the flight left on time."
   },
   {
    "q": "The report must be submitted ___ Friday at 5 p.m.",
@@ -257,7 +262,8 @@
     "by"
    ],
    "a": 3,
-   "why": "ภายใน/ไม่เกินกำหนด → by"
+   "why": "ภายใน/ไม่เกินกำหนด → by",
+   "hear": "The report must be submitted by Friday at 5 p.m."
   },
   {
    "q": "The staff completed the survey ___.",
@@ -268,7 +274,8 @@
     "they"
    ],
    "a": 0,
-   "why": "ทำเอง → themselves"
+   "why": "ทำเอง → themselves",
+   "hear": "The staff completed the survey themselves."
   },
   {
    "q": "The budget ___ by the board last week.",
@@ -279,7 +286,8 @@
     "approves"
    ],
    "a": 1,
-   "why": "งบถูกอนุมัติ + last week → was approved"
+   "why": "งบถูกอนุมัติ + last week → was approved",
+   "hear": "The budget was approved by the board last week."
   },
   {
    "q": "Customers can pay ___ by credit card or in cash.",
@@ -290,7 +298,8 @@
     "whether"
    ],
    "a": 2,
-   "why": "either … or"
+   "why": "either … or",
+   "hear": "Customers can pay either by credit card or in cash."
   },
   {
    "q": "We need to ___ the contract before signing it.",
@@ -301,7 +310,8 @@
     "review"
    ],
    "a": 3,
-   "why": "ตรวจทานสัญญา → review"
+   "why": "ตรวจทานสัญญา → review",
+   "hear": "We need to review the contract before signing it."
   },
   {
    "q": "The new policy will take effect ___ next month.",
@@ -312,7 +322,8 @@
     "starts"
    ],
    "a": 0,
-   "why": "starting next month = เริ่มตั้งแต่เดือนหน้า"
+   "why": "starting next month = เริ่มตั้งแต่เดือนหน้า",
+   "hear": "The new policy will take effect starting next month."
   },
   {
    "q": "The ___ of the new branch is planned for May.",
@@ -323,7 +334,8 @@
     "openly"
    ],
    "a": 1,
-   "why": "หลัง The → noun opening"
+   "why": "หลัง The → noun opening",
+   "hear": "The opening of the new branch is planned for May."
   },
   {
    "q": "___ the price was high, many customers bought it.",
@@ -334,7 +346,8 @@
     "In spite"
    ],
    "a": 2,
-   "why": "ตามด้วยประโยค → Although"
+   "why": "ตามด้วยประโยค → Although",
+   "hear": "Although the price was high, many customers bought it."
   }
  ],
  "notes": [

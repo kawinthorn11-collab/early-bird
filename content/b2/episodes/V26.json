@@ -181,7 +181,9 @@
     "cities spreading"
    ],
    "a": 3,
-   "why": "เมืองขยายออก"
+   "why": "เมืองขยายออก",
+   "hear": "Urban sprawl has replaced farmland with housing.",
+   "coach": "ลองนึกภาพเมืองแผ่ออกจากศูนย์กลางไปกินพื้นที่รอบนอกที่เคยโล่ง นี่คือภาพของ urban sprawl"
   },
   {
    "q": "'Congestion' refers to:",
@@ -192,7 +194,9 @@
     "a tax"
    ],
    "a": 0,
-   "why": "รถติด"
+   "why": "รถติด",
+   "hear": "Traffic congestion is worst during the morning rush hour.",
+   "coach": "ลองนึกภาพรถแน่นจนขยับช้า คำที่มักใช้คู่กันคือ traffic congestion แล้วเพิ่มสถานที่หรือช่วงเวลาได้"
   },
   {
    "q": "'Affordable housing' is housing that:",
@@ -214,7 +218,8 @@
     "pedestrianised"
    ],
    "a": 2,
-   "why": "พุ่งขึ้น"
+   "why": "พุ่งขึ้น",
+   "hear": "Rents have soared in the city centre."
   },
   {
    "q": "Better buses could ___ congestion.",
@@ -225,7 +230,9 @@
     "ease"
    ],
    "a": 3,
-   "why": "บรรเทา"
+   "why": "บรรเทา",
+   "hear": "Better buses could ease congestion.",
+   "coach": "จำคู่ ease congestion เมื่อต้องการบอกว่าช่วยให้เดินทางสะดวกขึ้น ยังอาจมีรถติดอยู่บ้าง"
   },
   {
    "q": "A street closed to cars is:",
@@ -250,15 +257,16 @@
    "why": "การใช้งานผสม"
   },
   {
-   "q": "To ___ a run-down area is to improve and renew it.",
+   "q": "The city plans to ___ a run-down area by renovating homes and creating parks.",
    "o": [
     "sprawl",
     "congest",
-    "renew",
+    "regenerate",
     "displace"
    ],
    "a": 2,
-   "why": "ฟื้นฟู"
+   "why": "regenerate an area คือฟื้นฟูย่านให้กลับมามีชีวิตอีกครั้ง",
+   "hear": "The city plans to regenerate a run-down area by renovating homes and creating parks."
   },
   {
    "q": "'Overcrowding' means:",

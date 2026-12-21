@@ -218,7 +218,7 @@
  ],
  "quiz": [
   {
-   "q": "I need to ___ a decision by tomorrow.",
+   "q": "After weighing both options, I need to ___ my own decision by tomorrow.",
    "o": [
     "do",
     "get",
@@ -226,7 +226,15 @@
     "make"
    ],
    "a": 3,
-   "why": "make a decision"
+   "why": "make a decision",
+   "hear": "After weighing both options, I need to make my own decision by tomorrow.",
+   "coach": "จำ make a decision เป็นกลุ่มเดียว ลองสลับกับ decide ได้โดยความหมายยังเดิม เช่น I need to decide by tomorrow.",
+   "traps": [
+    "do มักจับคู่กับงานหรือกิจกรรม เช่น do homework",
+    "get a decision มักหมายถึงได้รับผลการตัดสินจากใครสักคน",
+    "take up ใช้กับสิ่งที่เริ่มทำ เช่น take up swimming",
+    null
+   ]
   },
   {
    "q": "She ___ her best in the exam.",
@@ -237,7 +245,8 @@
     "took"
    ],
    "a": 0,
-   "why": "do your best"
+   "why": "do your best",
+   "hear": "She did her best in the exam."
   },
   {
    "q": "We were late because of ___ traffic.",
@@ -248,7 +257,8 @@
     "big amount"
    ],
    "a": 1,
-   "why": "heavy traffic"
+   "why": "heavy traffic",
+   "hear": "We were late because of heavy traffic."
   },
   {
    "q": "Can you ___ the report before I submit it?",
@@ -259,7 +269,8 @@
     "go away"
    ],
    "a": 2,
-   "why": "go over = ตรวจทาน"
+   "why": "go over = ตรวจทาน",
+   "hear": "Can you go over the report before I submit it?"
   },
   {
    "q": "The manager will ___ the problem and call you.",
@@ -270,7 +281,8 @@
     "look into"
    ],
    "a": 3,
-   "why": "look into = ตรวจสอบ"
+   "why": "look into = ตรวจสอบ",
+   "hear": "The manager will look into the problem and call you."
   },
   {
    "q": "Stop ___ your homework. Do it now!",
@@ -281,7 +293,8 @@
     "putting in"
    ],
    "a": 0,
-   "why": "put off = ผัดวัน"
+   "why": "put off = ผัดวัน",
+   "hear": "Stop putting off your homework. Do it now!"
   },
   {
    "q": "He ___ a lot of progress this semester.",
@@ -292,7 +305,8 @@
     "went"
    ],
    "a": 1,
-   "why": "make progress"
+   "why": "make progress",
+   "hear": "He made a lot of progress this semester."
   },
   {
    "q": "Please ___ this form and return it.",
@@ -303,7 +317,8 @@
     "fill to"
    ],
    "a": 2,
-   "why": "fill out / fill in"
+   "why": "fill out / fill in",
+   "hear": "Please fill out this form and return it."
   },
   {
    "q": "I'll ___ you as soon as I have the information.",
@@ -314,7 +329,8 @@
     "get back to"
    ],
    "a": 3,
-   "why": "get back to = ติดต่อกลับ"
+   "why": "get back to = ติดต่อกลับ",
+   "hear": "I'll get back to you as soon as I have the information."
   },
   {
    "q": "The company needs to ___ on spending.",
@@ -325,7 +341,8 @@
     "cut up"
    ],
    "a": 0,
-   "why": "cut down on = ลด"
+   "why": "cut down on = ลด",
+   "hear": "The company needs to cut down on spending."
   },
   {
    "q": "Let's ___ the meeting until next week.",
@@ -336,7 +353,8 @@
     "put in"
    ],
    "a": 1,
-   "why": "put off = เลื่อน"
+   "why": "put off = เลื่อน",
+   "hear": "Let's put off the meeting until next week."
   },
   {
    "q": "She ___ a great effort to improve her English.",
@@ -347,7 +365,8 @@
     "had"
    ],
    "a": 2,
-   "why": "make an effort"
+   "why": "make an effort",
+   "hear": "She made a great effort to improve her English."
   }
  ],
  "notes": [

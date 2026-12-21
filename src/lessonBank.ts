@@ -1,6 +1,6 @@
 import { questionCounts } from './studyOutline';
 import type { MCQ, Progress } from './types';
-import { asMCQ, type Episode } from './lessonScript';
+import { lessonQuestion, type Episode } from './lessonScript';
 
 // Vite emits each script once. A lesson and its spaced review share the browser's module cache.
 const scripts = import.meta.glob<Episode>('../content/b2/episodes/*.json',{import:'default'});
@@ -35,7 +35,7 @@ export async function loadReview(rows:ReviewItem[]):Promise<ReviewSet> {
     const ep = episodes.get(episode)!;
     const question=ep.quiz[index];
     if (!question) continue;
-    items.push(asMCQ(question,episode+'-'+index,ep.title_en));
+    items.push(lessonQuestion(ep,index));
     keys.push(key);
   }
   return {items,keys};

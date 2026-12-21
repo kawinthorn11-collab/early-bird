@@ -205,7 +205,9 @@
     "must"
    ],
    "a": 3,
-   "why": "มั่นใจว่าใช่ → must"
+   "why": "มั่นใจว่าใช่ → must",
+   "hear": "You've worked 12 hours. You must be exhausted.",
+   "coach": "ทำงานมาสิบสองชั่วโมงเป็นเบาะแสให้มั่นใจว่าอีกฝ่ายเหนื่อยมาก must be ตรงนี้ใช้สรุปจากหลักฐาน"
   },
   {
    "q": "That ___ be Anna's bag. Hers is blue, and this one is red.",
@@ -216,7 +218,8 @@
     "should"
    ],
    "a": 0,
-   "why": "มั่นใจว่าไม่ใช่ → can't"
+   "why": "มั่นใจว่าไม่ใช่ → can't",
+   "hear": "That can't be Anna's bag. Hers is blue, and this one is red."
   },
   {
    "q": "I'm not sure where Ben is. He ___ be at the gym.",
@@ -227,7 +230,8 @@
     "has"
    ],
    "a": 1,
-   "why": "ไม่แน่ใจ → might"
+   "why": "ไม่แน่ใจ → might",
+   "hear": "I'm not sure where Ben is. He might be at the gym."
   },
   {
    "q": "The window is broken. Someone ___ it.",
@@ -238,7 +242,8 @@
     "might breaks"
    ],
    "a": 2,
-   "why": "อดีต + มั่นใจ → must have broken"
+   "why": "อดีต + มั่นใจ → must have broken",
+   "hear": "The window is broken. Someone must have broken it."
   },
   {
    "q": "She ___ have heard the news. She would have called me.",
@@ -249,7 +254,8 @@
     "can't"
    ],
    "a": 3,
-   "why": "เป็นไปไม่ได้ในอดีต → can't have heard"
+   "why": "เป็นไปไม่ได้ในอดีต → can't have heard",
+   "hear": "She can't have heard the news. She would have called me."
   },
   {
    "q": "I ___ have left my phone in the taxi, but I'm not sure.",
@@ -260,7 +266,8 @@
     "mustn't"
    ],
    "a": 0,
-   "why": "ไม่แน่ใจ → might have"
+   "why": "ไม่แน่ใจ → might have",
+   "hear": "I might have left my phone in the taxi, but I'm not sure."
   },
   {
    "q": "\"Why is he so happy?\" \"He ___ have passed the exam.\"",
@@ -271,7 +278,8 @@
     "shouldn't"
    ],
    "a": 1,
-   "why": "หลักฐาน (ดีใจ) → must have passed"
+   "why": "หลักฐาน (ดีใจ) → must have passed",
+   "hear": "Why is he so happy? He must have passed the exam."
   },
   {
    "q": "It might ___ last night. The streets are a bit wet.",
@@ -282,7 +290,8 @@
     "raining"
    ],
    "a": 2,
-   "why": "might + have + V3"
+   "why": "might + have + V3",
+   "hear": "It might have rained last night. The streets are a bit wet."
   },
   {
    "q": "You ___ have told me about the party! I would have come.",
@@ -293,7 +302,8 @@
     "could"
    ],
    "a": 3,
-   "why": "could have + V3 = น่าจะ (ติเบา ๆ)"
+   "why": "could have + V3 = น่าจะ (ติเบา ๆ)",
+   "hear": "You could have told me about the party! I would have come."
   },
   {
    "q": "They live next to the airport. It ___ be very noisy.",
@@ -304,7 +314,8 @@
     "couldn't"
    ],
    "a": 0,
-   "why": "มั่นใจจากหลักฐาน → must"
+   "why": "มั่นใจจากหลักฐาน → must",
+   "hear": "They live next to the airport. It must be very noisy."
   },
   {
    "q": "\"Is that Mike?\" \"It ___ be. Mike is much taller.\"",
@@ -315,7 +326,8 @@
     "should"
    ],
    "a": 1,
-   "why": "มั่นใจว่าไม่ใช่ → can't"
+   "why": "มั่นใจว่าไม่ใช่ → can't",
+   "hear": "Is that Mike? It can't be. Mike is much taller."
   },
   {
    "q": "The meeting room is empty. The meeting ___ already.",
@@ -326,7 +338,8 @@
     "might finishing"
    ],
    "a": 2,
-   "why": "เดาเรื่องที่เกิดแล้ว → must have + V3"
+   "why": "เดาเรื่องที่เกิดแล้ว → must have + V3",
+   "hear": "The meeting room is empty. The meeting must have finished already."
   }
  ],
  "notes": [

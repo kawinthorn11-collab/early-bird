@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { episodes, asMCQ } from '../src/b2';
+import { episodes, lessonQuestion } from '../src/b2';
 import { loadEpisode, loadReview, scheduledQuestions } from '../src/lessonBank';
 import type { SrsItem } from '../src/types';
 import { questionCounts } from '../src/studyOutline';
@@ -26,11 +26,11 @@ for (const ep of episodes) {
   const rows=ep.quiz.map((_,index)=>({key:String(index),episode:ep.id,index,due:100}));
   const {keys,items}=await loadReview(rows);
   assert.deepEqual(keys,rows.map(r=>r.key));
-  assert.deepEqual(items,ep.quiz.map((q,i)=>asMCQ(q,ep.id+'-'+i,ep.title_en)));
+  assert.deepEqual(items,ep.quiz.map((_,i)=>lessonQuestion(ep,i)));
   total+=items.length;
 }
 assert.equal(total,2868);
-console.log(`Loaded ${episodes.length} individual scripts with ${total} unchanged questions, keys and explanations`);
+console.log(`Loaded ${episodes.length} individual scripts with ${total} questions and the same study material in review`);
 
 const { emptyProgress, markDone } = await import('../src/store');
 const { activitiesOf } = await import('../src/notionActivity');

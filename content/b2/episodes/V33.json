@@ -189,7 +189,9 @@
     "alleviate"
    ],
    "a": 3,
-   "why": "บรรเทา"
+   "why": "บรรเทา",
+   "hear": "A clear plan can help alleviate stress.",
+   "coach": "มองหาคำที่แปลว่าช่วยลดความหนักของปัญหา ลองจำคู่ alleviate pressure และ alleviate stress"
   },
   {
    "q": "Which verb means 'weaken'?",
@@ -211,7 +213,8 @@
     "give"
    ],
    "a": 1,
-   "why": "pose a threat"
+   "why": "pose a threat",
+   "hear": "Rising seas pose a threat to coastal cities."
   },
   {
    "q": "Which is a hedge?",
@@ -222,7 +225,9 @@
     "100%"
    ],
    "a": 2,
-   "why": "hedge"
+   "why": "hedge",
+   "hear": "The café tends to get busy after lunch.",
+   "coach": "tends to บอกว่าส่วนใหญ่เป็นแบบนี้และมีข้อยกเว้น ลองเทียบความหมายกับคำว่า always"
   },
   {
    "q": "'The company claims…' suggests the writer:",
@@ -236,7 +241,7 @@
    "why": "claims = สงสัย"
   },
   {
-   "q": "Key term for cities:",
+   "q": "Which term describes a neighbourhood changing as wealthier residents move in and rents rise?",
    "o": [
     "gentrification",
     "misinformation",
@@ -244,10 +249,12 @@
     "algorithmic bias"
    ],
    "a": 0,
-   "why": "เมือง"
+   "why": "เมือง",
+   "hear": "Gentrification has changed the neighbourhood, and many rents have risen.",
+   "coach": "มองหาสองสิ่งที่เกิดคู่กัน คนที่มีกำลังซื้อสูงกว่าเข้ามา และค่าครองชีพในย่านเดิมเปลี่ยนไป กระบวนการนี้เรียก gentrification"
   },
   {
-   "q": "Key term for media:",
+   "q": "Which word means false information shared online, even when the sender believes it?",
    "o": [
     "gentrification",
     "misinformation",
@@ -255,7 +262,9 @@
     "attainment gap"
    ],
    "a": 1,
-   "why": "สื่อ"
+   "why": "สื่อ",
+   "hear": "It's easy to spread misinformation by sharing an old post.",
+   "coach": "ตัวส่งสัญญาณคือข้อมูลผิด แม้ผู้ส่งคิดว่าเรื่องนั้นจริง คำว่า misinformation ก็ยังใช้ได้"
   },
   {
    "q": "Key term for education:",
@@ -299,7 +308,8 @@
     "cross over to"
    ],
    "a": 1,
-   "why": "bridge the gap"
+   "why": "bridge the gap",
+   "hear": "Scholarships can help bridge the gap."
   },
   {
    "q": "A 'robust' study is:",

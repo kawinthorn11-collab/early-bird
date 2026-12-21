@@ -154,7 +154,9 @@
     "Would you like to have lunch?"
    ],
    "a": 3,
-   "why": "ทางการ"
+   "why": "ทางการ",
+   "hear": "Would you like to have lunch with us?",
+   "coach": "wanna และ grab ฟังสบาย ๆ ถ้าอยากชวนคนที่เพิ่งรู้จักอย่างสุภาพ ลองเปิดด้วย Would you like to…?"
   },
   {
    "q": "Formal version of \"My bad!\"",
@@ -176,7 +178,9 @@
     "Hey dude,"
    ],
    "a": 1,
-   "why": "Dear …"
+   "why": "Dear …",
+   "hear": "Dear Professor Smith, could I ask a question about the assignment?",
+   "coach": "ในอีเมลถึงอาจารย์ เริ่มด้วย Dear ตามด้วยตำแหน่งและนามสกุล ถ้าทราบว่าท่านอยากให้เรียกแบบไหน ให้ใช้ชื่อนั้น"
   },
   {
    "q": "Best in a scholarship interview:",
@@ -209,7 +213,9 @@
     "rude"
    ],
    "a": 0,
-   "why": "แปลก"
+   "why": "แปลก",
+   "hear": "Hey, want to grab lunch?",
+   "coach": "ลองนึกว่าเรากำลังพิมพ์หาเพื่อนสนิท คำชวนสั้น ๆ ตรงกันเองมักฟังเป็นธรรมชาติในแชต"
   },
   {
    "q": "To make speech formal, remove:",

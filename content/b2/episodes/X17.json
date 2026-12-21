@@ -217,7 +217,9 @@
     "Despite"
    ],
    "a": 3,
-   "why": "the delay = คำนาม → Despite"
+   "why": "the delay = คำนาม → Despite",
+   "hear": "Despite the delay, the shipment arrived in good condition.",
+   "coach": "คำหลังช่องคือ the delay ซึ่งเป็นกลุ่มคำนาม และของยังมาถึงในสภาพดี จึงใช้ Despite เชื่อมสองเรื่องที่สวนทางกัน"
   },
   {
    "q": "All contractors must ___ with the new safety regulations.",
@@ -228,7 +230,8 @@
     "obey"
    ],
    "a": 0,
-   "why": "comply with · adhere ต้องใช้ to"
+   "why": "comply with · adhere ต้องใช้ to",
+   "hear": "All contractors must comply with the new safety regulations."
   },
   {
    "q": "The ___ for the marketing position must submit a portfolio.",
@@ -239,7 +242,8 @@
     "applied"
    ],
    "a": 1,
-   "why": "คนที่ส่งพอร์ต = applicants"
+   "why": "คนที่ส่งพอร์ต = applicants",
+   "hear": "The applicants for the marketing position must submit a portfolio."
   },
   {
    "q": "The sales figures for May were ___.",
@@ -250,7 +254,8 @@
     "disappointment"
    ],
    "a": 2,
-   "why": "ตัวเลขเป็นสิ่งที่ทำให้ผิดหวัง → -ing"
+   "why": "ตัวเลขเป็นสิ่งที่ทำให้ผิดหวัง → -ing",
+   "hear": "The sales figures for May were disappointing."
   },
   {
    "q": "Customers are ___ for a full refund within 30 days.",
@@ -261,7 +266,8 @@
     "eligible"
    ],
    "a": 3,
-   "why": "eligible for · entitled ต้องใช้ to"
+   "why": "eligible for · entitled ต้องใช้ to",
+   "hear": "Customers are eligible for a full refund within 30 days."
   },
   {
    "q": "Every ___ must wear an ID badge.",
@@ -272,7 +278,8 @@
     "visits"
    ],
    "a": 0,
-   "why": "every + นามเอกพจน์"
+   "why": "every + นามเอกพจน์",
+   "hear": "Every visitor must wear an ID badge."
   },
   {
    "q": "Neither the director ___ the assistant was available.",
@@ -283,7 +290,8 @@
     "but"
    ],
    "a": 1,
-   "why": "neither … nor"
+   "why": "neither … nor",
+   "hear": "Neither the director nor the assistant was available."
   },
   {
    "q": "Please read the manual ___ operating the machine.",
@@ -294,7 +302,8 @@
     "previous to"
    ],
    "a": 2,
-   "why": "prior to + -ing / คำนาม = ก่อน"
+   "why": "prior to + -ing / คำนาม = ก่อน",
+   "hear": "Please read the manual prior to operating the machine."
   },
   {
    "q": "The flight was cancelled ___ the storm.",
@@ -305,7 +314,8 @@
     "due to"
    ],
    "a": 3,
-   "why": "the storm = คำนาม → due to · because ต้องตามด้วยอนุประโยค"
+   "why": "the storm = คำนาม → due to · because ต้องตามด้วยอนุประโยค",
+   "hear": "The flight was cancelled due to the storm."
   },
   {
    "q": "Online sales rose, ___ in-store sales fell slightly.",
@@ -316,10 +326,11 @@
     "due to"
    ],
    "a": 0,
-   "why": "เปรียบเทียบสองอนุประโยคที่ตรงข้าม → whereas"
+   "why": "เปรียบเทียบสองอนุประโยคที่ตรงข้าม → whereas",
+   "hear": "Online sales rose, whereas in-store sales fell slightly."
   },
   {
-   "q": "Staff ___ in the training session will receive a certificate.",
+   "q": "Staff ___ the training session will receive a certificate.",
    "o": [
     "attendance",
     "attending",
@@ -327,7 +338,8 @@
     "attend"
    ],
    "a": 1,
-   "why": "staff (who are) attending = ผู้เข้าร่วม (reduced relative clause)"
+   "why": "staff who are attending ย่อเป็น staff attending ส่วน attend ตามด้วยชื่องานได้เลย",
+   "hear": "Staff attending the training session will receive a certificate."
   },
   {
    "q": "Refunds will be issued in accordance ___ company policy.",
@@ -338,7 +350,8 @@
     "by"
    ],
    "a": 2,
-   "why": "in accordance with"
+   "why": "in accordance with",
+   "hear": "Refunds will be issued in accordance with company policy."
   }
  ],
  "notes": [

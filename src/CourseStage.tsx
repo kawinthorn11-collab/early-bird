@@ -11,6 +11,8 @@ import { COURSE_STEPS, courseDraft, freshRun, saveRun, stepTo, type CourseStep }
 import { clipTime, courseVoice, fieldNotes, type FieldNote } from './lessonMedia';
 import { ListenFirst } from './ListenFirst';
 import { listenAgain } from './lessonExamples';
+import { isDialogue } from './dialoguePractice';
+import { Dialogue } from './Dialogue';
 import { CoursePractice } from './CoursePractice';
 import { StudyFocus } from './StudyFocus';
 import { CourseVideo } from './CourseVideo';
@@ -48,13 +50,20 @@ function ReplayExample({row, number}:{row:Step; number:number}) {
 
 function Decode({ep,note}:{ep:Episode; note:FieldNote}) {
   const lines=useMemo(()=>listenAgain(ep),[ep]);
+  const conversations=ep.scenes.filter(isDialogue);
   return <>
     <p className="cw-focus"><Emphasis note={note}/></p>
     <Replay ep={ep} note={note}/>
     <CourseMeaning id={ep.id} note={note}/>
     <div className="cw-teach"><span><Icon name="sun" size={20}/> ลองสังเกต</span><p>{note.tip}</p></div>
-    <h3>ฟังเพิ่มจากบทเรียน</h3>
-    <ol className="cw-samples">{lines.map((line,i)=><ReplayExample key={i} row={line} number={i+1}/>)}</ol>
+    {conversations.length>0 && <>
+      <h3>ฟังแล้วลองสวมบท</h3>
+      {conversations.map((s,i)=><div className="dialogue-room" key={i}><Dialogue scene={s} rehearse/></div>)}
+    </>}
+    {lines[0]?.who===undefined && <>
+      <h3>ฟังเพิ่มจากบทเรียน</h3>
+      <ol className="cw-samples">{lines.map((line,i)=><ReplayExample key={i} row={line} number={i+1}/>)}</ol>
+    </>}
   </>;
 }
 

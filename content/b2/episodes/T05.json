@@ -209,7 +209,9 @@
     "agree"
    ],
    "a": 3,
-   "why": "agree"
+   "why": "agree",
+   "hear": "I agree with you about this.",
+   "coach": "agree เป็นกริยาที่ใช้แสดงความเห็นได้เอง ลองจำเป็นคู่ agree with a person และ agree about a topic"
   },
   {
    "q": "Most polite way to disagree:",
@@ -231,7 +233,9 @@
     "and so"
    ],
    "a": 1,
-   "why": "but"
+   "why": "but",
+   "hear": "That's true, but it's also expensive.",
+   "coach": "ครึ่งแรกยอมรับว่าจริง ส่วนครึ่งหลังชี้ข้อกังวลเพิ่มเติมที่สวนทางกัน ใช้ but ก่อนพูดเรื่องราคา"
   },
   {
    "q": "Which introduces an example?",
@@ -253,7 +257,8 @@
     "up to"
    ],
    "a": 3,
-   "why": "up to a point"
+   "why": "up to a point",
+   "hear": "I agree up to a point."
   },
   {
    "q": "\"The main reason ___ that it saves time.\"",
@@ -264,7 +269,8 @@
     "being"
    ],
    "a": 0,
-   "why": "is that"
+   "why": "is that",
+   "hear": "The main reason is that it saves time."
   },
   {
    "q": "Which is correct?",
@@ -286,7 +292,9 @@
     "Order, Reason, Effect"
    ],
    "a": 2,
-   "why": "O-R-E"
+   "why": "O-R-E",
+   "hear": "I like early shifts because I have time to study. For example, I can read after lunch.",
+   "coach": "เริ่มด้วยสิ่งที่คิด ตามด้วยเหตุผล แล้วให้ภาพจริงหนึ่งภาพ ลองฟังว่า because กับ for example อยู่ช่วงไหน"
   },
   {
    "q": "\"I'm ___ I see it differently.\"",
@@ -297,7 +305,8 @@
     "afraid"
    ],
    "a": 3,
-   "why": "I'm afraid"
+   "why": "I'm afraid",
+   "hear": "I'm afraid I see it differently."
   },
   {
    "q": "\"___! That's exactly what I think.\"",
@@ -308,7 +317,8 @@
     "I'm afraid"
    ],
    "a": 0,
-   "why": "Exactly"
+   "why": "Exactly",
+   "hear": "Exactly! That's exactly what I think."
   }
  ]
 }

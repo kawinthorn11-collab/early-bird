@@ -184,10 +184,12 @@
     "make worse"
    ],
    "a": 3,
-   "why": "ทำให้แย่ลง"
+   "why": "ทำให้แย่ลง",
+   "hear": "Heavy rain can exacerbate traffic problems.",
+   "coach": "ฟังว่าสถานการณ์แย่อยู่ก่อนแล้ว จากนั้นมีสิ่งหนึ่งมาทำให้หนักขึ้น นี่คือจังหวะที่ใช้ exacerbate ได้"
   },
   {
-   "q": "Painkillers ___ the symptoms but don't cure the disease.",
+   "q": "Extra buses could ___ the pressure on our rail network by carrying more passengers.",
    "o": [
     "alleviate",
     "exacerbate",
@@ -195,7 +197,9 @@
     "undermine"
    ],
    "a": 0,
-   "why": "บรรเทา"
+   "why": "บรรเทา",
+   "hear": "Extra buses could alleviate the pressure on our rail network by carrying more passengers.",
+   "coach": "คนส่วนหนึ่งไปขึ้นรถบัสแทน รถไฟจึงรับภาระน้อยลง ลองจำคู่ alleviate pressure เพื่อพูดถึงการผ่อนภาระ"
   },
   {
    "q": "Constant lies can ___ trust in a team.",
@@ -206,7 +210,8 @@
     "alleviate"
    ],
    "a": 1,
-   "why": "บ่อนทำลาย"
+   "why": "บ่อนทำลาย",
+   "hear": "Constant lies can undermine trust in a team."
   },
   {
    "q": "Good translation apps ___ communication between travellers.",
@@ -217,7 +222,8 @@
     "undermine"
    ],
    "a": 2,
-   "why": "ทำให้ง่ายขึ้น"
+   "why": "ทำให้ง่ายขึ้น",
+   "hear": "Good translation apps facilitate communication between travellers."
   },
   {
    "q": "Women ___ 55% of the university's students.",
@@ -228,7 +234,8 @@
     "constitute"
    ],
    "a": 3,
-   "why": "constitute ไม่มี of"
+   "why": "constitute ไม่มี of",
+   "hear": "Women constitute 55% of the university's students."
   },
   {
    "q": "What does the job ___? Long hours and lots of travel.",
@@ -239,7 +246,8 @@
     "exacerbate"
    ],
    "a": 0,
-   "why": "entail = เกี่ยวข้อง ต้องมี"
+   "why": "entail = เกี่ยวข้อง ต้องมี",
+   "hear": "What does the job entail? Long hours and lots of travel."
   },
   {
    "q": "Heavy snow ___ the rescue efforts.",
@@ -250,7 +258,8 @@
     "constituted"
    ],
    "a": 1,
-   "why": "ขัดขวาง"
+   "why": "ขัดขวาง",
+   "hear": "Heavy snow hindered the rescue efforts."
   },
   {
    "q": "Which verb means 'support as a foundation'?",
@@ -305,7 +314,8 @@
     "facilitate solving"
    ],
    "a": 2,
-   "why": "ทำให้แย่ลง"
+   "why": "ทำให้แย่ลง",
+   "hear": "Cheap flights may exacerbate climate change."
   }
  ]
 }

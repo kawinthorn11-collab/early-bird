@@ -186,7 +186,9 @@
     "study"
    ],
    "a": 3,
-   "why": "first"
+   "why": "first",
+   "hear": "If you study hard, you'll pass.",
+   "coach": "เงื่อนไขที่ยังเป็นไปได้ใช้ If you study ส่วนผลที่จะตามมาใช้ you'll pass ลองสลับสองส่วนแล้วยังคงรูปกริยาเดิม"
   },
   {
    "q": "If I ___ a car, I would drive to work.",
@@ -197,7 +199,9 @@
     "has"
    ],
    "a": 0,
-   "why": "second"
+   "why": "second",
+   "hear": "If I had a car, I would drive to work.",
+   "coach": "ลองกลับมาเทียบกับความจริง ตอนนี้ฉันไม่มีรถ จึงใช้ If I had เพื่อสมมติว่ามี แล้วบอกผลด้วย would drive"
   },
   {
    "q": "If I ___ you, I'd accept the offer.",
@@ -208,7 +212,8 @@
     "be"
    ],
    "a": 1,
-   "why": "If I were you"
+   "why": "If I were you",
+   "hear": "If I were you, I'd accept the offer."
   },
   {
    "q": "She ___ angry if you don't call her.",
@@ -219,7 +224,9 @@
     "were"
    ],
    "a": 2,
-   "why": "first"
+   "why": "first",
+   "hear": "She will be angry if you don't call her.",
+   "coach": "การโทรยังเกิดขึ้นได้จริง ใช้ปัจจุบันหลัง if ส่วนผลข้างหน้าใช้ will be ตามด้วยคำบอกอารมณ์ angry"
   },
   {
    "q": "___ you leave now, you'll be late.",
@@ -230,7 +237,9 @@
     "Unless"
    ],
    "a": 3,
-   "why": "unless"
+   "why": "unless",
+   "hear": "Unless you leave now, you'll be late.",
+   "coach": "ลองแทน Unless ด้วย If you don't แล้วอ่านใหม่ ถ้าไม่ออกตอนนี้ก็จะสาย จึงได้ความหมายเดิม"
   },
   {
    "q": "What would you do if you ___ a million baht?",
@@ -241,7 +250,9 @@
     "finds"
    ],
    "a": 0,
-   "why": "second"
+   "why": "second",
+   "hear": "What would you do if you found a million baht?",
+   "coach": "would you do ชวนจินตนาการว่าเจอเงินก้อนโต ใช้กริยาช่องสอง found ในส่วน if แม้กำลังสมมติเรื่องอนาคต"
   },
   {
    "q": "If you mix red and blue, you ___ purple.",
@@ -252,7 +263,9 @@
     "getting"
    ],
    "a": 1,
-   "why": "zero"
+   "why": "zero",
+   "hear": "If you mix red and blue, you get purple.",
+   "coach": "โจทย์สรุปผลที่เกิดซ้ำได้ทุกครั้งที่ผสมสี จึงใช้รูปปัจจุบันทั้งสองฝั่ง ลองแทน If ด้วย When"
   },
   {
    "q": "You can use my laptop ___ you're careful with it.",
@@ -263,7 +276,8 @@
     "although"
    ],
    "a": 2,
-   "why": "as long as"
+   "why": "as long as",
+   "hear": "You can use my laptop as long as you're careful with it."
   },
   {
    "q": "Bring a jacket ___ it gets cold.",
@@ -274,7 +288,8 @@
     "in case"
    ],
    "a": 3,
-   "why": "in case"
+   "why": "in case",
+   "hear": "Bring a jacket in case it gets cold."
   },
   {
    "q": "If the client ___ the proposal, we will start next week.",
@@ -285,7 +300,8 @@
     "would approve"
    ],
    "a": 0,
-   "why": "first (TOEIC)"
+   "why": "first (TOEIC)",
+   "hear": "If the client approves the proposal, we will start next week."
   },
   {
    "q": "I ___ more if I didn't have to work.",
@@ -296,7 +312,9 @@
     "traveled"
    ],
    "a": 1,
-   "why": "second"
+   "why": "second",
+   "hear": "I would travel more if I didn't have to work.",
+   "coach": "didn't have to work เป็นสถานการณ์สมมติในตอนนี้ ฝั่งที่บอกว่าจะทำอะไรจึงใช้ would แล้วตามด้วย travel"
   },
   {
    "q": "If he ___ more careful, he wouldn't make so many mistakes.",
@@ -307,7 +325,9 @@
     "has been"
    ],
    "a": 2,
-   "why": "second"
+   "why": "second",
+   "hear": "If he were more careful, he wouldn't make so many mistakes.",
+   "coach": "เงื่อนไขตรงข้ามกับพฤติกรรมจริง ตอนฝึกเขียนแบบเป็นทางการใช้ were กับ he ได้ในโครงสร้างสมมตินี้"
   }
  ]
 }

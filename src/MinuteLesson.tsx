@@ -1,3 +1,4 @@
+import { PracticeSheet } from './StudySheets';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { asset, sfx, stopAll } from './audio';
 import { Icon } from './Icon';
@@ -185,9 +186,10 @@ export default function MinuteLesson({stop,member}:{stop:Stop;member:boolean}) {
       {step===1 && <Rebuild id={id} advance={()=>set(2)}/>}
       {step===2 && <Apply stop={stop} member={member} done={done} finish={finish}/>}
     </section>
-    {!done && <div className="cw-below">
-      {step>0 && <button className="eb-link" onClick={()=>set(step-1)}><Icon name="left" size={16}/> ย้อนหนึ่งขั้น</button>}
+    <div className="cw-below">
+      {!done && step>0 && <button className="eb-link" onClick={()=>set(step-1)}><Icon name="left" size={16}/> ย้อนหนึ่งขั้น</button>}
       <button className="eb-link" onClick={()=>go('/')}><Icon name="home" size={16}/> วันนี้</button>
-    </div>}
+      <PracticeSheet id={id}/>
+    </div>
   </div>;
 }

@@ -256,7 +256,9 @@
     "the manager does sit"
    ],
    "a": 1,
-   "why": "คำถามซ้อน → ประธาน + กริยา ตัด does แล้วเติม -s: where the manager sits"
+   "why": "คำถามซ้อน → ประธาน + กริยา ตัด does แล้วเติม -s: where the manager sits",
+   "hear": "Do you know where the manager sits?",
+   "coach": "Do you know ทำหน้าที่ถามแล้ว ส่วนหลัง where จึงเรียงเหมือนประโยคบอกเล่า ให้ผู้จัดการมาก่อนกริยา sits"
   },
   {
    "q": "Can you tell me who ___ this report?",
@@ -267,7 +269,8 @@
     "was write"
    ],
    "a": 0,
-   "why": "who เป็นประธาน (ใครเขียน) → ไม่สลับคำ ไม่มี did: who wrote"
+   "why": "who เป็นประธาน (ใครเขียน) → ไม่สลับคำ ไม่มี did: who wrote",
+   "hear": "Can you tell me who wrote this report?"
   },
   {
    "q": "Our trip depends ___ the weather is good.",
@@ -278,7 +281,8 @@
     "that"
    ],
    "a": 2,
-   "why": "หลังบุพบท on ใช้ได้แค่ whether"
+   "why": "หลังบุพบท on ใช้ได้แค่ whether",
+   "hear": "Our trip depends on whether the weather is good."
   },
   {
    "q": "___ the new app is safe is still unclear.",
@@ -289,7 +293,8 @@
     "Whether"
    ],
    "a": 3,
-   "why": "ขึ้นต้นประโยค (เป็นประธาน) ใช้ whether ไม่ใช่ if · what ต้องมีช่องว่าง แต่ the new app is safe ครบแล้ว"
+   "why": "ขึ้นต้นประโยค (เป็นประธาน) ใช้ whether ไม่ใช่ if · what ต้องมีช่องว่าง แต่ the new app is safe ครบแล้ว",
+   "hear": "Whether the new app is safe is still unclear."
   },
   {
    "q": "She asked me ___ or not I had finished the reading.",
@@ -300,7 +305,8 @@
     "what"
    ],
    "a": 1,
-   "why": "หน้า or not ทันทีใช้ whether (if or not ไม่เป็นธรรมชาติ)"
+   "why": "หน้า or not ทันทีใช้ whether (if or not ไม่เป็นธรรมชาติ)",
+   "hear": "She asked me whether or not I had finished the reading."
   },
   {
    "q": "___ she told us about the exam turned out to be wrong.",
@@ -311,7 +317,8 @@
     "It"
    ],
    "a": 1,
-   "why": "she told us ___ มีช่องว่าง (บอกอะไร) → what = สิ่งที่"
+   "why": "she told us ___ มีช่องว่าง (บอกอะไร) → what = สิ่งที่",
+   "hear": "What she told us about the exam turned out to be wrong."
   },
   {
    "q": "The teacher believes ___ regular feedback improves writing.",
@@ -322,7 +329,8 @@
     "about"
    ],
    "a": 2,
-   "why": "ความคิดสมบูรณ์ ไม่มีช่องว่าง → believe that"
+   "why": "ความคิดสมบูรณ์ ไม่มีช่องว่าง → believe that",
+   "hear": "The teacher believes that regular feedback improves writing."
   },
   {
    "q": "___ the course was expensive, it was worth every baht.",
@@ -333,7 +341,8 @@
     "Despite the fact that"
    ],
    "a": 3,
-   "why": "despite เป็นบุพบท ตามด้วยประโยคไม่ได้ → despite the fact that"
+   "why": "despite เป็นบุพบท ตามด้วยประโยคไม่ได้ → despite the fact that",
+   "hear": "Despite the fact that the course was expensive, it was worth every baht."
   },
   {
    "q": "___ that the deadline has been moved.",
@@ -344,7 +353,8 @@
     "That is clear"
    ],
    "a": 0,
-   "why": "ย้าย that-clause ไปท้าย แล้วใช้ it เป็นประธาน: It is clear that…"
+   "why": "ย้าย that-clause ไปท้าย แล้วใช้ it เป็นประธาน: It is clear that…",
+   "hear": "It is clear that the deadline has been moved."
   },
   {
    "q": "I've read the instructions twice, but I still don't know what ___.",
@@ -355,7 +365,8 @@
     "to do"
    ],
    "a": 3,
-   "why": "ประธานเดียวกัน → wh + to V: what to do (ไม่สลับเป็นคำถาม)"
+   "why": "ประธานเดียวกัน → wh + to V: what to do (ไม่สลับเป็นคำถาม)",
+   "hear": "I've read the instructions twice, but I still don't know what to do."
   },
   {
    "q": "Which sentence is punctuated correctly?",
@@ -377,7 +388,8 @@
     "whether that"
    ],
    "a": 0,
-   "why": "noun + that-clause บอกเนื้อหาของ claim และประโยคหลัง that สมบูรณ์ → the claim that"
+   "why": "noun + that-clause บอกเนื้อหาของ claim และประโยคหลัง that สมบูรณ์ → the claim that",
+   "hear": "Many people reject the claim that technology always improves learning."
   }
  ],
  "notes": [

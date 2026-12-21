@@ -166,7 +166,9 @@
     "an"
    ],
    "a": 3,
-   "why": "เสียงสระ → an"
+   "why": "เสียงสระ → an",
+   "hear": "She wants to be an engineer.",
+   "coach": "ฟังเสียงแรกของ engineer เป็นสระ จึงใช้ an ลองเทียบกับ a university ที่เริ่มออกเสียงคล้ายคำว่า you"
   },
   {
    "q": "It takes ___ hour to get there.",
@@ -177,7 +179,8 @@
     "–"
    ],
    "a": 0,
-   "why": "h ไม่ออกเสียง"
+   "why": "h ไม่ออกเสียง",
+   "hear": "It takes an hour to get there."
   },
   {
    "q": "I study at ___ university in Bangkok.",
@@ -188,7 +191,9 @@
     "–"
    ],
    "a": 1,
-   "why": "ยู → a"
+   "why": "ยู → a",
+   "hear": "I study at a university in Bangkok.",
+   "coach": "ลองพูด university ออกเสียงช้า ๆ คำนี้เริ่มด้วยเสียง ย คล้ายคำว่า you จึงใช้ a แม้ตัวแรกเป็น u"
   },
   {
    "q": "I bought a shirt and a jacket. ___ jacket was on sale.",
@@ -199,7 +204,8 @@
     "–"
    ],
    "a": 2,
-   "why": "ครั้งที่สอง"
+   "why": "ครั้งที่สอง",
+   "hear": "I bought a shirt and a jacket. The jacket was on sale."
   },
   {
    "q": "___ is the most important thing in my life.",
@@ -210,7 +216,9 @@
     "Family"
    ],
    "a": 3,
-   "why": "ทั่วไป"
+   "why": "ทั่วไป",
+   "hear": "Family is the most important thing in my life.",
+   "coach": "เมื่อต้องการพูดถึงครอบครัวในฐานะสิ่งที่ให้ความสำคัญโดยทั่วไป เริ่มประโยคด้วย Family ได้เลย"
   },
   {
    "q": "He is ___ best player on the team.",
@@ -221,7 +229,8 @@
     "–"
    ],
    "a": 0,
-   "why": "ขั้นสุด"
+   "why": "ขั้นสุด",
+   "hear": "He is the best player on the team."
   },
   {
    "q": "My sister lives in ___ United Kingdom.",
@@ -232,7 +241,9 @@
     "–"
    ],
    "a": 1,
-   "why": "the UK"
+   "why": "the UK",
+   "hear": "My sister lives in the United Kingdom.",
+   "coach": "ชื่อประเทศที่มีคำนามอย่าง Kingdom หรือ States อยู่ในชื่อ มักใช้ the ลองจำคู่ the United Kingdom กับ the United States"
   },
   {
    "q": "We usually have ___ dinner at seven.",
@@ -243,7 +254,8 @@
     "an"
    ],
    "a": 2,
-   "why": "มื้ออาหาร"
+   "why": "มื้ออาหาร",
+   "hear": "We usually have dinner at seven."
   },
   {
    "q": "Can you turn off ___ light, please?",
@@ -254,7 +266,8 @@
     "the"
    ],
    "a": 3,
-   "why": "รู้ว่าดวงไหน"
+   "why": "รู้ว่าดวงไหน",
+   "hear": "Can you turn off the light, please?"
   },
   {
    "q": "IELTS: \"___ technology has changed how we learn.\"",
@@ -265,7 +278,8 @@
     "An"
    ],
    "a": 0,
-   "why": "พูดทั่วไป"
+   "why": "พูดทั่วไป",
+   "hear": "Technology has changed how we learn."
   },
   {
    "q": "\"I am ___ student at Bangkok University.\"",
@@ -276,7 +290,8 @@
     "the one"
    ],
    "a": 1,
-   "why": "a student"
+   "why": "a student",
+   "hear": "I am a student at Bangkok University."
   },
   {
    "q": "___ government should improve public transport.",
@@ -287,7 +302,8 @@
     "An"
    ],
    "a": 2,
-   "why": "the government"
+   "why": "the government",
+   "hear": "The government should improve public transport."
   }
  ]
 }

@@ -197,7 +197,15 @@
     "Not much, you?"
    ],
    "a": 3,
-   "why": "What's up? → Not much, you?"
+   "why": "What's up? → Not much, you?",
+   "hear": "Not much, you?",
+   "coach": "เพื่อนใช้ What's up? ทักกัน ตอบสั้น ๆ ว่า Not much แล้วถามกลับด้วย you? เพื่อให้เขาเล่าต่อ",
+   "traps": [
+    "เพื่อนถามว่าวันนี้เป็นอย่างไร จึงไม่ต้องมองหาของที่อยู่ข้างบน",
+    "up เป็นส่วนหนึ่งของคำทักทายทั้งวลี",
+    "ประโยคนี้ถูกไวยากรณ์ แต่ฟังเป็นทางการเกินไปสำหรับเพื่อนที่ทักสั้น ๆ",
+    null
+   ]
   },
   {
    "q": "\"How's it going?\" means:",
@@ -208,7 +216,9 @@
     "Is it moving?"
    ],
    "a": 0,
-   "why": "= How are you?"
+   "why": "= How are you?",
+   "hear": "How's it going? Pretty good, thanks.",
+   "coach": "how ถามถึงสภาพหรือความรู้สึก ลองตอบด้วย Pretty good. แล้วเล่าเรื่องวันนี้อีกนิด"
   },
   {
    "q": "Best greeting for a professor you just met:",
@@ -219,7 +229,9 @@
     "Wassup, dude?"
    ],
    "a": 1,
-   "why": "ทางการพอดี"
+   "why": "ทางการพอดี",
+   "hear": "Hi, nice to meet you. I'm Pete.",
+   "coach": "วันแรกที่พบอาจารย์ ใช้คำทักทั่วไปแล้วบอกว่ายินดีที่ได้รู้จัก รอฟังว่าอาจารย์อยากให้เรียกว่าอะไร"
   },
   {
    "q": "\"Catch you later!\" means:",
@@ -230,7 +242,9 @@
     "You're late."
    ],
    "a": 2,
-   "why": "= See you later"
+   "why": "= See you later",
+   "hear": "I've got class now. Catch you later!",
+   "coach": "later ชี้ไปยังครั้งหน้าที่จะได้เจอกัน catch ในประโยคนี้เป็นคำลาแบบเพื่อน"
   },
   {
    "q": "\"Long time no see!\" is used when:",
@@ -241,7 +255,9 @@
     "you haven't seen someone for a while"
    ],
    "a": 3,
-   "why": "ไม่ได้เจอนาน"
+   "why": "ไม่ได้เจอนาน",
+   "hear": "Long time no see! How have you been?",
+   "coach": "ใช้ทักคนที่เคยรู้จักและห่างกันไปนาน ชวนคุยต่อว่า How have you been?"
   },
   {
    "q": "\"Take it easy\" when leaving means:",
@@ -252,7 +268,9 @@
     "Hurry up."
    ],
    "a": 0,
-   "why": "ชิล ๆ ดูแลตัวเอง"
+   "why": "ชิล ๆ ดูแลตัวเอง",
+   "hear": "I'm heading home. Take it easy!",
+   "coach": "ฟังสถานการณ์ตอนแยกกัน คำนี้เป็นการอวยพรให้อีกฝ่ายดูแลตัวเอง"
   },
   {
    "q": "\"Yo\" and \"Sup\" are best with:",
@@ -263,7 +281,9 @@
     "a professor"
    ],
    "a": 1,
-   "why": "เพื่อนสนิทเท่านั้น"
+   "why": "เพื่อนสนิทเท่านั้น",
+   "hear": "Yo, how's it going?",
+   "coach": "สองคำนี้กันเองมาก ลองใช้กับเพื่อนสนิทก่อน ถ้าเจอลูกค้าครั้งแรกใช้ Hi หรือ Hello"
   },
   {
    "q": "\"I gotta run\" means:",
@@ -274,7 +294,9 @@
     "I'm late for a race."
    ],
    "a": 2,
-   "why": "ต้องรีบไปแล้ว"
+   "why": "ต้องรีบไปแล้ว",
+   "hear": "I gotta run. My bus is here!",
+   "coach": "gotta ย่อเสียงมาจาก got to และ run ในที่นี้สื่อว่าต้องรีบไป ลองเติมเหตุผลหลังคำลา"
   },
   {
    "q": "Why bounce the question back (\"…, you?\")?",
@@ -285,7 +307,9 @@
     "To keep the conversation going"
    ],
    "a": 3,
-   "why": "ให้คุยต่อได้"
+   "why": "ให้คุยต่อได้",
+   "hear": "Pretty good, thanks. How about you?",
+   "coach": "พอตอบเสร็จ ลองส่งคำถามเดิมกลับให้เขาได้พูดบ้าง คำว่า you? ช่วยประหยัดทั้งประโยค"
   },
   {
    "q": "IELTS examiner: \"Good morning. How are you today?\"",
@@ -296,7 +320,9 @@
     "Yo, good."
    ],
    "a": 0,
-   "why": "สุภาพ + เพิ่มข้อมูล"
+   "why": "สุภาพ + เพิ่มข้อมูล",
+   "hear": "I'm fine, thank you. A little nervous, but ready.",
+   "coach": "อีกฝ่ายทักอย่างสุภาพ ตอบให้ตรงคำถามแล้วเพิ่มความรู้สึกจริงสั้น ๆ อีกหนึ่งอย่าง"
   }
  ]
 }

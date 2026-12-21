@@ -185,7 +185,9 @@
     "Which assumption would you test?"
    ],
    "a": 3,
-   "why": "ปลายเปิด เชิงประเมิน"
+   "why": "ปลายเปิด เชิงประเมิน",
+   "hear": "Which assumption would you test first, and why?",
+   "coach": "ถามให้คนเลือกข้อสันนิษฐานหนึ่งข้อ แล้วต่อด้วยเหตุผลหรือวิธีทดสอบ จะได้ทั้งมุมมองและขั้นตอนต่อไป"
   },
   {
    "q": "'What makes you say that?' asks for:",
@@ -196,7 +198,9 @@
     "a vote"
    ],
    "a": 0,
-   "why": "เหตุผล"
+   "why": "เหตุผล",
+   "hear": "That's interesting. What makes you say that?",
+   "coach": "What makes you say that? ชวนให้อีกฝ่ายเล่าเหตุผล ลองใช้เสียงสงสัยแบบอยากเข้าใจ และเว้นให้เขาตอบ"
   },
   {
    "q": "'Just to play devil's advocate…' means:",
@@ -306,7 +310,9 @@
     "change the topic"
    ],
    "a": 2,
-   "why": "ต่อยอด"
+   "why": "ต่อยอด",
+   "hear": "Does anyone want to build on that?",
+   "coach": "คำว่า build on ชวนให้เก็บความคิดเดิมไว้แล้วต่อยอดด้วยรายละเอียดหรือตัวอย่างอีกชิ้น"
   }
  ]
 }

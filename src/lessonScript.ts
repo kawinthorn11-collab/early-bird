@@ -9,7 +9,11 @@ export { TRACKS, type Track } from './lessonTracks';
 export type Level = 'A2' | 'B1' | 'B2' | 'C1';
 
 /** One question with its answer key. `a` is the index of the right option. */
-export type Q = { q: string; o: string[]; a: number; why: string };
+export type Q = {
+  q: string; o: string[]; a: number; why: string;
+  /** Optional teaching material. Scene indices are zero-based. Answers are shown only after a choice. */
+  refs?: number[]; hear?: string; coach?: string; traps?: (string | null)[];
+};
 
 /** `say`: narration lines (English for intensive lessons); `th`: the Thai subtitle for each line. */
 type SceneBase = { head?: string; say: string[]; th?: string[] };
@@ -64,6 +68,22 @@ export const weekStart = (start: ISODate, week: number) => addDays(start, (week 
 export const asMCQ = (q: Q, id: string, skill: string): MCQ => ({
   id, skill, difficulty: 2, stem: q.q, options: q.o, answer: q.a, explanation_th: q.why, why_wrong: q.o.map(() => null),
 });
+
+export type PracticeSource = Extract<Scene,{k:'points'|'examples'|'chart'|'dialogue'}>;
+export type PracticeNote = {
+  sources: PracticeSource[];
+  example?: { text: string; src: string };
+};
+export function lessonQuestion(ep: Episode, index: number): MCQ {
+  const q = ep.quiz[index];
+  const item = asMCQ(q, ep.id + '-' + index, ep.title_en);
+  const sources = (q.refs ?? []).map(i => ep.scenes[i]).filter((s): s is PracticeSource =>
+    s?.k === 'points' || s?.k === 'dialogue' || s?.k === 'examples' || s?.k === 'chart');
+  return {
+    ...item, explanation_th: q.coach || q.why, why_wrong: q.traps ?? item.why_wrong,
+    practice: { sources, example: q.hear ? { text: q.hear, src: 'denali/examples/' + ep.id + '-' + (index+1) + '.webm' } : undefined },
+  };
+}
 
 /* ---------- playback: an episode is a flat list of voice lines ---------- */
 export type Step = { scene: number; v: Voice; alt?: Voice; t: string; lang: 'th' | 'en'; sub?: string; who?: number; reveal: number };

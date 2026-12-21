@@ -118,9 +118,15 @@ footer{padding-top:17px;gap:16px;font-size:14px}
       <div id="phrase"><p id="line" lang="en"></p><div id="sound-bars" aria-hidden="true"></div></div>
       <audio id="voice" preload="none"></audio>
       <div class="actions"><button class="primary" id="rounds" aria-pressed="false">▶ ฟัง 3 รอบ</button><button id="listen">▶ 1 รอบ</button><button id="slow">ช้า 0.76×</button>
+        <a class="chip" id="worksheet" target="_blank" rel="noopener">สมุดฝึก</a>
         <a class="chip" id="sheet" target="_blank" rel="noopener">สรุป A4 ↗</a></div>
       <details id="explain"><summary>จับจุดสำคัญ</summary><p lang="en" id="meaning"></p><button id="hear-meaning">▶ ฟังความหมาย</button><p id="tip"></p></details>
     </section>
+    <nav id="training" class="actions" aria-label="ห้องฝึกในเครื่อง">
+      <a class="primary" id="class" href="practice.html">ฟังบทสอน</a>
+      <a class="chip" id="roles" href="practice.html">สวมบท</a>
+      <a class="chip" id="exercises" href="practice.html">ฝึกท้ายด่าน</a>
+    </nav>
     <div id="watch"><div><span class="k">2 · ลองฟังให้เจอ</span><p id="cue"></p></div>
     <section id="media" aria-label="คลิปสอน"></section>
     <div><h3 lang="en" id="video-title"></h3><p class="sub" id="channel"></p></div>
@@ -156,6 +162,7 @@ footer{padding-top:17px;gap:16px;font-size:14px}
   </article>
 </main>
 <footer>
+  <a href="sheets/all.pdf" target="_blank" rel="noopener">สรุปบทเรียนและเฉลย 52 สัปดาห์ ↗</a>
   <span>เปิดจากโฟลเดอร์นี้ได้โดยไม่ต้องลงโปรแกรม · เปิดลิงก์ภายนอกเมื่อต่ออินเทอร์เน็ต</span>
   <a href="https://learningenglish.voanews.com/p/6861.html" target="_blank" rel="noopener">VOA Learning English · การใช้สื่อ</a>
 </footer>
@@ -264,6 +271,14 @@ function choose(c,focus=false){
   voice.src='voices/'+c.id+'.mp3';
   voiceMeaning.preload='none';voiceMeaning.src='meanings/'+c.id+'.mp3';
   el('sheet').href='sheets/'+c.id+'.pdf';
+  el('worksheet').href='sheets/fieldbook.pdf#page='+c.n;
+  el('worksheet').textContent='สมุดฝึกหน้า '+c.n+' ↗';
+  el('training').hidden=brief;
+  el('class').href='practice.html#'+c.id;
+  el('exercises').href=el('class').href+'/quiz';
+  say('exercises','แบบฝึก '+c.count+' ข้อ');
+  el('roles').hidden=!c.talk;
+  el('roles').href=el('class').href+'/talk';
   say('meaning',c.meaning);say('tip',c.tip);say('cue',c.cue);
   resetMinute();
   const v=c.video;

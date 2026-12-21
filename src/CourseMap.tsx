@@ -1,3 +1,4 @@
+import { StudySheets } from './StudySheets';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { useCourseQueue } from './courseQueue';
 import { CourseTabs } from './CourseTabs';
@@ -184,6 +185,7 @@ export function PathPage({weekParam,listing=false}:{weekParam?:number; listing?:
           <div><span>บทเรียน</span><b>{resultCount} / {LESSON_STOPS.length} ด่าน</b></div>
           <progress aria-label="จำนวนด่านที่ผ่าน" max={LESSON_STOPS.length} value={resultCount}/>
           <div><span>ข้อสอบจำลอง</span><b>{examCount} / {PATH.length-LESSON_STOPS.length} ชุด</b></div>
+          <StudySheets/>
           {signed===false && <p>เริ่มฟรี {FREE_DAYS} ด่านแรก เข้าสู่ระบบเพื่อเรียนครบทุกด่าน</p>}
         </section>
         <div className="path-switch">

@@ -205,7 +205,9 @@
     "is going to"
    ],
    "a": 3,
-   "why": "หลักฐาน → going to"
+   "why": "หลักฐาน → going to",
+   "hear": "Look at those dark clouds! It is going to rain.",
+   "coach": "เมฆดำเป็นหลักฐานที่มองเห็นตอนนี้ จึงใช้ be going to คาดการณ์สิ่งที่กำลังจะเกิด"
   },
   {
    "q": "A: \"It's cold in here.\" B: \"I ___ close the window.\"",
@@ -216,7 +218,8 @@
     "close"
    ],
    "a": 0,
-   "why": "ตัดสินใจทันที"
+   "why": "ตัดสินใจทันที",
+   "hear": "It's cold in here. I'll close the window."
   },
   {
    "q": "I ___ my dentist at 4 p.m. tomorrow. It's booked.",
@@ -227,7 +230,8 @@
     "saw"
    ],
    "a": 1,
-   "why": "นัดแล้ว"
+   "why": "นัดแล้ว",
+   "hear": "I am seeing my dentist at 4 p.m. tomorrow. It's booked."
   },
   {
    "q": "If it ___ tomorrow, the event will move indoors.",
@@ -238,7 +242,8 @@
     "rained"
    ],
    "a": 2,
-   "why": "if + present"
+   "why": "if + present",
+   "hear": "If it rains tomorrow, the event will move indoors."
   },
   {
    "q": "I promise I ___ tell anyone.",
@@ -249,7 +254,8 @@
     "won't"
    ],
    "a": 3,
-   "why": "สัญญา → won't"
+   "why": "สัญญา → won't",
+   "hear": "I promise I won't tell anyone."
   },
   {
    "q": "When I ___ home, I'll text you.",
@@ -260,7 +266,8 @@
     "got"
    ],
    "a": 0,
-   "why": "when + present"
+   "why": "when + present",
+   "hear": "When I get home, I'll text you."
   },
   {
    "q": "What ___ you doing this evening?",
@@ -271,7 +278,9 @@
     "is"
    ],
    "a": 1,
-   "why": "ถามนัด"
+   "why": "ถามนัด",
+   "hear": "What are you doing this evening?",
+   "coach": "this evening บอกนัดที่เตรียมไว้ จัดรูปคำถามโดยย้าย are มาหน้า you แล้วตามด้วย doing"
   },
   {
    "q": "The company ___ open a new branch in Chiang Mai next year. The plan is approved.",
@@ -282,7 +291,8 @@
     "going"
    ],
    "a": 2,
-   "why": "แผน → is going to"
+   "why": "แผน → is going to",
+   "hear": "The company is going to open a new branch in Chiang Mai next year. The plan is approved."
   },
   {
    "q": "The train ___ at 6:15 tomorrow morning.",
@@ -293,7 +303,8 @@
     "leaves"
    ],
    "a": 3,
-   "why": "ตารางเวลา → present simple"
+   "why": "ตารางเวลา → present simple",
+   "hear": "The train leaves at 6:15 tomorrow morning."
   },
   {
    "q": "Once we ___ your payment, we will ship the order.",
@@ -304,7 +315,8 @@
     "are receiving to"
    ],
    "a": 0,
-   "why": "once + present"
+   "why": "once + present",
+   "hear": "Once we receive your payment, we will ship the order."
   },
   {
    "q": "I think the test ___ easy.",
@@ -315,7 +327,8 @@
     "be"
    ],
    "a": 1,
-   "why": "ความเห็น → will"
+   "why": "ความเห็น → will",
+   "hear": "I think the test will be easy."
   },
   {
    "q": "\"We ___ going to buy a new car.\"",
@@ -326,7 +339,8 @@
     "be"
    ],
    "a": 2,
-   "why": "we are going to"
+   "why": "we are going to",
+   "hear": "We are going to buy a new car."
   }
  ]
 }

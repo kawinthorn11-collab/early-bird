@@ -298,7 +298,9 @@
     "Please open your sound."
    ],
    "a": 0,
-   "why": "ไม่มีเสียงเพราะปิดไมค์ → you're on mute · you are mute = พูดไม่ได้"
+   "why": "ไม่มีเสียงเพราะปิดไมค์ → you're on mute · you are mute = พูดไม่ได้",
+   "hear": "I think you're on mute.",
+   "coach": "ใช้ I think เกริ่นว่าเราเดาสาเหตุ แล้วบอกสถานะไมค์ของเพื่อนอย่างสุภาพ ให้เขาแก้เองได้ทันที"
   },
   {
    "q": "His voice keeps cutting in and out. You say:",
@@ -320,7 +322,8 @@
     "up"
    ],
    "a": 2,
-   "why": "turn on your camera = เปิดกล้อง · ไม่ใช้ open กับอุปกรณ์ไฟฟ้า"
+   "why": "turn on your camera = เปิดกล้อง · ไม่ใช้ open กับอุปกรณ์ไฟฟ้า",
+   "hear": "Could you turn on your camera, please?"
   },
   {
    "q": "You and a classmate start speaking at the same time. A polite reply:",
@@ -353,7 +356,8 @@
     "so"
    ],
    "a": 0,
-   "why": "เสนอสองตัวเลือกให้เลือก → or"
+   "why": "เสนอสองตัวเลือกให้เลือก → or",
+   "hear": "When you say shorter, do you mean fewer slides or less talking?"
   },
   {
    "q": "\"So, if I've ___ this right, you want one chart instead of three slides?\"",
@@ -364,7 +368,8 @@
     "put"
    ],
    "a": 2,
-   "why": "if I've got this right = ถ้าฉันเข้าใจถูก ใช้ทวนความเข้าใจ"
+   "why": "if I've got this right = ถ้าฉันเข้าใจถูก ใช้ทวนความเข้าใจ",
+   "hear": "So, if I've got this right, you want one chart instead of three slides?"
   },
   {
    "q": "Your classmate misunderstood your idea. You say:",
@@ -386,7 +391,8 @@
     "if"
    ],
    "a": 0,
-   "why": "I'm not saying …, just that … = ไม่ได้บอกว่า… แค่บอกว่า…"
+   "why": "I'm not saying …, just that … = ไม่ได้บอกว่า… แค่บอกว่า…",
+   "hear": "I'm not saying we cut the data, just that we move it."
   },
   {
    "q": "Which line helps a group divide the work?",
@@ -408,7 +414,8 @@
     "plan on"
    ],
    "a": 2,
-   "why": "aim to + V1 = ตั้งเป้าว่าจะ · goal เป็นคำนาม · plan on ตามด้วย V-ing"
+   "why": "aim to + V1 = ตั้งเป้าว่าจะ · goal เป็นคำนาม · plan on ตามด้วย V-ing",
+   "hear": "Let's aim to have the first drafts done by Wednesday night."
   },
   {
    "q": "The best way to end an online group meeting:",

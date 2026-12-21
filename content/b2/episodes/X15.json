@@ -251,7 +251,18 @@
     "A cable has been lost."
    ],
    "a": 1,
-   "why": "โปรเจกเตอร์เปิดไม่ติด → paraphrase เป็น Some equipment is not working."
+   "why": "โปรเจกเตอร์เปิดไม่ติด → paraphrase เป็น Some equipment is not working.",
+   "hear": "The projector won't turn on, so we'll use the TV instead.",
+   "coach": "จับคำว่า projector กับ won't turn on แล้วลองพูดให้กว้างขึ้น เครื่องฉายคืออุปกรณ์ชนิดหนึ่ง และเปิดไม่ติดก็คือใช้งานไม่ได้",
+   "traps": [
+    "ลูกค้ายังจะมาตอนสิบโมง และทีมยังยืนยันนัดอยู่",
+    null,
+    "ห้อง B มีคนจองแล้ว ทั้งสามคนจึงคุยเรื่องใช้จอในห้อง A",
+    "ตอนท้ายผู้พูดจะไปหาสายที่ยาวกว่าเดิม ยังไม่มีใครบอกว่าสายหาย"
+   ],
+   "refs": [
+    4
+   ]
   },
   {
    "q": "When will the clients arrive?",
@@ -262,7 +273,10 @@
     "At ten today"
    ],
    "a": 0,
-   "why": "แดนพูดว่า our clients arrive at ten tomorrow · next week คือวันที่อะไหล่มา"
+   "why": "แดนพูดว่า our clients arrive at ten tomorrow · next week คือวันที่อะไหล่มา",
+   "refs": [
+    4
+   ]
   },
   {
    "q": "Why can't the speakers use Room B?",
@@ -273,7 +287,10 @@
     "Its projector needs a new part."
    ],
    "a": 2,
-   "why": "the training team has booked it all day → ทีมอื่นจองไว้ (booked = reserved) · อะไหล่เป็นปัญหาของห้อง A"
+   "why": "the training team has booked it all day → ทีมอื่นจองไว้ (booked = reserved) · อะไหล่เป็นปัญหาของห้อง A",
+   "refs": [
+    4
+   ]
   },
   {
    "q": "What does Dan ask Tom to do?",
@@ -284,7 +301,10 @@
     "Contact the clients"
    ],
    "a": 3,
-   "why": "Tom, could you let the clients know … → ติดต่อลูกค้า · หาสายเป็นงานของราช"
+   "why": "Tom, could you let the clients know … → ติดต่อลูกค้า · หาสายเป็นงานของราช",
+   "refs": [
+    4
+   ]
   },
   {
    "q": "\"The training team has booked it all day\" means the room is:",
@@ -295,7 +315,10 @@
     "full of books"
    ],
    "a": 0,
-   "why": "book a room = จองห้อง → reserved · full of books เป็นกับดักคำเดียวกันคนละความหมาย"
+   "why": "book a room = จองห้อง → reserved · full of books เป็นกับดักคำเดียวกันคนละความหมาย",
+   "refs": [
+    4
+   ]
   },
   {
    "q": "The best time to read the next set of questions is:",
@@ -361,7 +384,8 @@
     "same-word"
    ],
    "a": 0,
-   "why": "ตัวเลือกจริงแต่เป็นของอีกคน = กับดักคนผิด (wrong person) เช็กให้ดีว่าคำถามถามถึงใคร"
+   "why": "ตัวเลือกจริงแต่เป็นของอีกคน = กับดักคนผิด (wrong person) เช็กให้ดีว่าคำถามถามถึงใคร",
+   "hear": "An option is true, but it describes what a different speaker will do. This is the wrong-person trap."
   },
   {
    "q": "How many questions are in TOEIC Part 3?",

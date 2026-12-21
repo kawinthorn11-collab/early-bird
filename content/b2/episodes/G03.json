@@ -211,7 +211,9 @@
     "any"
    ],
    "a": 3,
-   "why": "ปฏิเสธ + นับไม่ได้ → any"
+   "why": "ปฏิเสธ + นับไม่ได้ → any",
+   "hear": "There isn't any milk in the fridge.",
+   "coach": "milk ในที่นี้หมายถึงนมโดยรวม จึงใช้ any กับประโยคปฏิเสธ ถ้าอยากนับให้ระบุหน่วยอย่าง two cartons of milk"
   },
   {
    "q": "How ___ students are in your class?",
@@ -222,7 +224,8 @@
     "lot"
    ],
    "a": 0,
-   "why": "นับได้ → many"
+   "why": "นับได้ → many",
+   "hear": "How many students are in your class?"
   },
   {
    "q": "She gave me some useful ___.",
@@ -233,7 +236,8 @@
     "advises"
    ],
    "a": 1,
-   "why": "advice นับไม่ได้"
+   "why": "advice นับไม่ได้",
+   "hear": "She gave me some useful advice."
   },
   {
    "q": "I have ___ friends here, so I'm not lonely.",
@@ -244,7 +248,8 @@
     "little"
    ],
    "a": 2,
-   "why": "มีอยู่บ้าง (บวก)"
+   "why": "มีอยู่บ้าง (บวก)",
+   "hear": "I have a few friends here, so I'm not lonely."
   },
   {
    "q": "We received ___ feedback from customers.",
@@ -255,7 +260,8 @@
     "a lot of"
    ],
    "a": 3,
-   "why": "feedback นับไม่ได้ → a lot of"
+   "why": "feedback นับไม่ได้ → a lot of",
+   "hear": "We received a lot of feedback from customers."
   },
   {
    "q": "We have very ___ time, so let's hurry.",
@@ -266,7 +272,8 @@
     "a few"
    ],
    "a": 0,
-   "why": "นับไม่ได้ + แทบไม่มี"
+   "why": "นับไม่ได้ + แทบไม่มี",
+   "hear": "We have very little time, so let's hurry."
   },
   {
    "q": "There ___ a lot of traffic this morning.",
@@ -277,7 +284,8 @@
     "have"
    ],
    "a": 1,
-   "why": "traffic เอกพจน์ → was"
+   "why": "traffic เอกพจน์ → was",
+   "hear": "There was a lot of traffic this morning."
   },
   {
    "q": "The research ___ published last month.",
@@ -288,7 +296,8 @@
     "have been"
    ],
    "a": 2,
-   "why": "research นับไม่ได้ → was"
+   "why": "research นับไม่ได้ → was",
+   "hear": "The research was published last month."
   },
   {
    "q": "How much ___ do you need for the trip?",
@@ -299,7 +308,8 @@
     "money"
    ],
    "a": 3,
-   "why": "How much + นับไม่ได้"
+   "why": "How much + นับไม่ได้",
+   "hear": "How much money do you need for the trip?"
   },
   {
    "q": "Please check your ___ before boarding.",
@@ -310,7 +320,8 @@
     "luggage pieces is"
    ],
    "a": 0,
-   "why": "luggage นับไม่ได้"
+   "why": "luggage นับไม่ได้",
+   "hear": "Please check your luggage before boarding."
   },
   {
    "q": "The manager offered ___ suggestions for improving sales.",
@@ -321,7 +332,8 @@
     "little"
    ],
    "a": 1,
-   "why": "suggestions นับได้ → several"
+   "why": "suggestions นับได้ → several",
+   "hear": "The manager offered several suggestions for improving sales."
   },
   {
    "q": "The new ___ arrived yesterday, including desks and chairs.",
@@ -332,7 +344,8 @@
     "furniture's"
    ],
    "a": 2,
-   "why": "furniture นับไม่ได้"
+   "why": "furniture นับไม่ได้",
+   "hear": "The new furniture arrived yesterday, including desks and chairs."
   }
  ]
 }

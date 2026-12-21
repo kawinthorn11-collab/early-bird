@@ -1,3 +1,4 @@
+import { StudySheets } from './StudySheets';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { PHASES, TRACKS, weekOf, weekStart, asMCQ, type Track, type Mock } from './lessonScript';
 import { episodes } from './studyOutline';
@@ -122,9 +123,7 @@ export function B2Page() {
       </div>
 
       <Card>
-        <h3>ชีทสรุปทั้งเล่ม</h3>
-        <p className="muted">ชีท A4 ทุกตอนรวมในไฟล์เดียว พิมพ์เย็บเป็นเล่มได้</p>
-        <SheetLink id="all" label="ดาวน์โหลดชีททั้งหมด (PDF)" />
+        <StudySheets/>
         <p className="small muted">เริ่มคอร์สเมื่อ {thaiDate(start)} <button className="link" onClick={() => { if (confirm('เริ่มนับสัปดาห์ใหม่ตั้งแต่วันนี้? (ผลที่ทำไว้ยังอยู่)')) update((pp) => { pp.b2 = { start: todayISO(), eps: pp.b2?.eps ?? {} }; }); }}>เริ่มนับใหม่จากวันนี้</button></p>
       </Card>
     </div>

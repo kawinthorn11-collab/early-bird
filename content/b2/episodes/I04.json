@@ -211,7 +211,9 @@
     "150"
    ],
    "a": 3,
-   "why": "อย่างน้อย 150 คำ"
+   "why": "อย่างน้อย 150 คำ",
+   "hear": "The number of visitors rose steadily over the summer.",
+   "coach": "คำว่า minimum คือจำนวนต่ำสุด เขียนภาพรวมก่อน แล้วเลือกตัวเลขมาเทียบให้ครบอย่างน้อย 150 คำ"
   },
   {
    "q": "The overview should contain:",
@@ -244,7 +246,11 @@
     "fluctuating"
    ],
    "a": 2,
-   "why": "อดีต → fluctuated"
+   "why": "อดีต → fluctuated",
+   "hear": "Weekend rentals fluctuated between 28,000 and 35,000.",
+   "refs": [
+    2
+   ]
   },
   {
    "q": "\"___, weekday rentals rose, while weekend rentals stayed stable.\"",
@@ -255,7 +261,11 @@
     "Overall"
    ],
    "a": 3,
-   "why": "เปิด overview → Overall"
+   "why": "เปิด overview → Overall",
+   "hear": "Overall, weekday rentals rose, while weekend rentals stayed stable.",
+   "refs": [
+    2
+   ]
   },
   {
    "q": "Which should NOT appear in Task 1?",
@@ -288,7 +298,8 @@
     "counted"
    ],
    "a": 2,
-   "why": "account for = คิดเป็น"
+   "why": "account for = คิดเป็น",
+   "hear": "Coal accounted for 40% of energy production."
   },
   {
    "q": "\"The old factory was ___ into a shopping mall.\"",
@@ -299,7 +310,8 @@
     "converted"
    ],
    "a": 3,
-   "why": "was converted into (map)"
+   "why": "was converted into (map)",
+   "hear": "The old factory was converted into a shopping mall."
   },
   {
    "q": "\"___ contrast, weekend use changed little.\"",
@@ -310,7 +322,11 @@
     "At"
    ],
    "a": 0,
-   "why": "By contrast (หรือ In contrast) = ในทางกลับกัน"
+   "why": "By contrast (หรือ In contrast) = ในทางกลับกัน",
+   "hear": "By contrast, weekend use changed little.",
+   "refs": [
+    2
+   ]
   },
   {
    "q": "Which sentence is an overview?",
@@ -321,7 +337,10 @@
     "The chart shows bikes."
    ],
    "a": 1,
-   "why": "overview = แนวโน้มหลัก ไม่มีตัวเลข"
+   "why": "overview = แนวโน้มหลัก ไม่มีตัวเลข",
+   "refs": [
+    2
+   ]
   },
   {
    "q": "\"Weekday rentals ___ at 40,000 in 2022.\"",
@@ -332,7 +351,11 @@
     "standing"
    ],
    "a": 2,
-   "why": "stand at + ตัวเลข"
+   "why": "stand at + ตัวเลข",
+   "hear": "Weekday rentals stood at 40,000 in 2022.",
+   "refs": [
+    2
+   ]
   }
  ],
  "notes": [

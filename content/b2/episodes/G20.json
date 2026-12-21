@@ -201,7 +201,9 @@
     "had heard"
    ],
    "a": 3,
-   "why": "แบบ 3 → had + V3"
+   "why": "แบบ 3 → had + V3",
+   "hear": "If I had heard the alarm, I wouldn't have been late.",
+   "coach": "wouldn't have been late ชวนให้ย้อนแก้เหตุการณ์ที่ผ่านไป จึงวาง had heard ไว้ในเงื่อนไขที่ไม่ได้เกิดขึ้นจริง"
   },
   {
    "q": "If she had asked me, I ___ her.",
@@ -212,7 +214,8 @@
     "had helped"
    ],
    "a": 0,
-   "why": "แบบ 3 → would have + V3"
+   "why": "แบบ 3 → would have + V3",
+   "hear": "If she had asked me, I would have helped her."
   },
   {
    "q": "I wish I ___ a bigger room. Mine is tiny.",
@@ -223,7 +226,8 @@
     "had had"
    ],
    "a": 1,
-   "why": "เสียดายตอนนี้ → wish + past"
+   "why": "เสียดายตอนนี้ → wish + past",
+   "hear": "I wish I had a bigger room. Mine is tiny."
   },
   {
    "q": "I wish I ___ to the party last night. Everyone said it was great.",
@@ -234,7 +238,8 @@
     "would go"
    ],
    "a": 2,
-   "why": "เสียดายอดีต → had + V3"
+   "why": "เสียดายอดีต → had + V3",
+   "hear": "I wish I had gone to the party last night. Everyone said it was great."
   },
   {
    "q": "If only I ___ that! Now she's upset.",
@@ -245,7 +250,8 @@
     "hadn't said"
    ],
    "a": 3,
-   "why": "เสียดายอดีต → hadn't said"
+   "why": "เสียดายอดีต → hadn't said",
+   "hear": "If only I hadn't said that! Now she's upset."
   },
   {
    "q": "We would have won if our best player ___ injured.",
@@ -256,7 +262,8 @@
     "wouldn't be"
    ],
    "a": 0,
-   "why": "แบบ 3 → hadn't been"
+   "why": "แบบ 3 → hadn't been",
+   "hear": "We would have won if our best player hadn't been injured."
   },
   {
    "q": "I wish I ___ swim. I'd love to go snorkeling.",
@@ -267,7 +274,8 @@
     "had"
    ],
    "a": 1,
-   "why": "wish + could (ความสามารถตอนนี้)"
+   "why": "wish + could (ความสามารถตอนนี้)",
+   "hear": "I wish I could swim. I'd love to go snorkeling."
   },
   {
    "q": "If you ___ me earlier, I could have helped.",
@@ -278,7 +286,8 @@
     "would tell"
    ],
    "a": 2,
-   "why": "แบบ 3 → had told"
+   "why": "แบบ 3 → had told",
+   "hear": "If you had told me earlier, I could have helped."
   },
   {
    "q": "\"I failed because I didn't study.\" = If I had studied, I ___.",
@@ -289,7 +298,9 @@
     "would have passed"
    ],
    "a": 3,
-   "why": "แบบ 3"
+   "why": "แบบ 3",
+   "hear": "If I had studied, I would have passed.",
+   "coach": "สอบจบไปแล้วจึงแก้อดีตไม่ได้ ลองวาง If I had studied คู่กับผลในอดีตที่ไม่ได้เกิดขึ้นจริงคือ I would have passed"
   },
   {
    "q": "I wish it ___ raining. I want to go out.",
@@ -300,7 +311,8 @@
     "has stopped"
    ],
    "a": 0,
-   "why": "wish + would = อยากให้สิ่งอื่นเปลี่ยน (รำคาญ)"
+   "why": "wish + would = อยากให้สิ่งอื่นเปลี่ยน (รำคาญ)",
+   "hear": "I wish it would stop raining. I want to go out."
   },
   {
    "q": "If they ___ the tickets earlier, they would have paid less.",
@@ -311,7 +323,8 @@
     "have booked"
    ],
    "a": 1,
-   "why": "ผล would have paid → had + V3"
+   "why": "ผล would have paid → had + V3",
+   "hear": "If they had booked the tickets earlier, they would have paid less."
   },
   {
    "q": "I wish I ___ more patient with my brother yesterday.",
@@ -322,7 +335,8 @@
     "would be"
    ],
    "a": 2,
-   "why": "เสียดายอดีต → had + V3"
+   "why": "เสียดายอดีต → had + V3",
+   "hear": "I wish I had been more patient with my brother yesterday."
   }
  ],
  "notes": [

@@ -176,7 +176,9 @@
     "one mock, then light review"
    ],
    "a": 3,
-   "why": "ทบทวนเบา ๆ"
+   "why": "ทบทวนเบา ๆ",
+   "hear": "I'll take one practice test and go over my mistakes.",
+   "coach": "แผนสัปดาห์ท้ายในบทนี้ใช้ข้อสอบจำลองหนึ่งชุด เพื่อเลือกทวนเฉพาะจุดที่ยังสะดุดและเหลือเวลาพัก"
   },
   {
    "q": "What should you bring on test day?",
@@ -201,7 +203,7 @@
    "why": "อุ่นเครื่องภาษาอังกฤษ"
   },
   {
-   "q": "In Writing, many candidates do which task first?",
+   "q": "Which writing task comes first in this practice plan?",
    "o": [
     "neither",
     "Task 1",
@@ -209,7 +211,9 @@
     "both at once"
    ],
    "a": 2,
-   "why": "Task 2"
+   "why": "Task 2",
+   "hear": "I'll start with the essay and leave time for the shorter task.",
+   "coach": "ในแผนนี้เริ่มที่ Task 2 เพราะมีน้ำหนักคะแนนมากกว่า แล้วกันเวลาสำหรับ Task 1 ไว้ด้วย ลองจับเวลาซ้อมก่อนเลือกแผนของตัวเอง"
   },
   {
    "q": "If you miss a Listening answer, you should:",
@@ -275,7 +279,9 @@
     "silence is best"
    ],
    "a": 0,
-   "why": "filler"
+   "why": "filler",
+   "hear": "Let me think. The last time was about a year ago.",
+   "coach": "ถ้าต้องนึกตัวอย่างจริง ลองพูด Let me think แล้วหยุดสั้น ๆ เพียงครั้งเดียวก่อนเริ่มตอบ"
   },
   {
    "q": "How much sleep the night before?",

@@ -212,7 +212,9 @@
     "market"
    ],
    "a": 3,
-   "why": "คำนามหลักอยู่ท้ายส่วนขยายหน้า"
+   "why": "คำนามหลักอยู่ท้ายส่วนขยายหน้า",
+   "hear": "The company entered a rapidly growing online market.",
+   "coach": "ลองตัดคำขยาย rapidly growing และ online ออก จะเหลือ a market ที่เป็นแกนของกลุ่มคำนาม"
   },
   {
    "q": "Reduce: 'students who live in rural areas' →",
@@ -256,7 +258,8 @@
     "has"
    ],
    "a": 3,
-   "why": "head = number (เอกพจน์)"
+   "why": "head = number (เอกพจน์)",
+   "hear": "The number of students using the gym has increased."
   },
   {
    "q": "'The decision ___ the library angered students.'",
@@ -267,7 +270,8 @@
     "for close"
    ],
    "a": 0,
-   "why": "decision + to-infinitive"
+   "why": "decision + to-infinitive",
+   "hear": "The decision to close the library angered students."
   },
   {
    "q": "Which is a noun modifier?",
@@ -322,7 +326,8 @@
     "to work"
    ],
    "a": 1,
-   "why": "students working = who work (active)"
+   "why": "students working = who work (active)",
+   "hear": "Students working part-time often sleep less."
   },
   {
    "q": "'A way ___ money' (purpose)",
@@ -333,7 +338,8 @@
     "saves"
    ],
    "a": 2,
-   "why": "a way + to-infinitive"
+   "why": "a way + to-infinitive",
+   "hear": "We need to find a way to save money."
   }
  ]
 }

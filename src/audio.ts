@@ -22,6 +22,11 @@ export function audioKey(voice: string, text: string, slow = false) {
 }
 
 let manifest: Promise<Record<string, string>> | undefined;
+// The portable classroom opens with file://, so it supplies its own local file list.
+export function classroomAudio(files: Record<string,string>) {
+  manifest = Promise.resolve(files);
+}
+
 const loadManifest = () => manifest ??= fetch(asset('audio/manifest.json'))
   .then(r => { if (!r.ok) throw new Error(); return r.json() as Promise<Record<string, string>>; })
   .catch(() => { manifest = undefined; return {} as Record<string, string>; });
@@ -68,22 +73,33 @@ export async function hasFile(voice: Voice, text: string, slow = false) {
 
 /** Speak text. Resolves when playback ends. */
 /** `alt`: another voice whose recorded file may be used when `voice` has none (before falling back to the browser voice). */
-type SpeakOpts = { src?: string; slow?: boolean; lang?: 'en' | 'th'; rate?: number; onStart?: (seconds: number) => void; alt?: Voice };
+type SpeakOpts = { src?: string; onProgress?: (seconds:number|null)=>void; slow?: boolean; lang?: 'en' | 'th'; rate?: number; onStart?: (seconds: number) => void; alt?: Voice };
 export async function speak(text: string, voice: Voice = 'reader', opts: SpeakOpts = {}): Promise<void> {
   stopAll();
   const epoch = audioEpoch;
-  if (opts.src && player?.canPlayType('audio/webm; codecs="opus"')) {
+  if (opts.src && player?.canPlayType(opts.src.endsWith('.mp3') ? 'audio/mpeg' : 'audio/webm; codecs="opus"')) {
     const a = player;
     current = a;
     a.onpause = a.onended = a.onerror = a.onloadedmetadata = null;
     a.src = asset(opts.src);
     a.defaultPlaybackRate = a.playbackRate = opts.slow ? 0.76 : 1;
-    a.onplaying = () => opts.onStart?.(a.duration / a.playbackRate);
+    let frame = 0;
+    const tick = () => {
+      if (epoch !== audioEpoch || !opts.onProgress) return;
+      opts.onProgress(a.currentTime);
+      frame = requestAnimationFrame(tick);
+    };
+    a.onplaying = () => {
+      opts.onStart?.(a.duration / a.playbackRate);
+      if (opts.onProgress && !frame) tick();
+    };
     const played = await new Promise<boolean>(resolve => {
       const done = (ok: boolean) => {
         if (releaseAudio !== cancelled) return;
         releaseAudio = null;
         a.onplaying = a.onended = a.onerror = null;
+        if (frame) cancelAnimationFrame(frame);
+        opts.onProgress?.(null);
         resolve(ok);
       };
       const cancelled = () => done(true);
@@ -108,7 +124,21 @@ export async function speak(text: string, voice: Voice = 'reader', opts: SpeakOp
     a.onloadedmetadata = () => { a.playbackRate = rate; opts.onStart?.(a.duration / rate); };
     current = a;
     // if the browser still blocks playback, wait about as long as the line would take so scenes don't race ahead
-    return new Promise((res) => { a.onended = () => res(); a.onerror = () => res(); a.play().catch(() => setTimeout(res, 1000 + text.length * 80)); });
+    return new Promise<void>((resolve) => {
+      let timeout: ReturnType<typeof setTimeout> | undefined;
+      const done = () => {
+        if (releaseAudio !== done) return;
+        releaseAudio = null;
+        clearTimeout(timeout);
+        a.onloadedmetadata = a.onended = a.onerror = null;
+        resolve();
+      };
+      releaseAudio = done;
+      a.onended = a.onerror = done;
+      a.play().catch(() => {
+        if (releaseAudio === done) timeout = setTimeout(done, 1000 + text.length * 80);
+      });
+    });
   }
   return webSpeak(text, voice, opts);
 }

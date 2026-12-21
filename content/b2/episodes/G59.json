@@ -181,7 +181,9 @@
     "a sharp fall in sales"
    ],
    "a": 3,
-   "why": "W29"
+   "why": "W29",
+   "hear": "The report shows a sharp fall in sales.",
+   "coach": "พอเปลี่ยนกริยาเป็นคำนาม ให้เปลี่ยนคำขยายตามด้วย จาก fell sharply เป็น a sharp fall แล้วระบุสิ่งที่ลดลงด้วย in"
   },
   {
    "q": "'200 people applied, most ___ were women.'",
@@ -192,7 +194,9 @@
     "who"
    ],
    "a": 0,
-   "why": "W45"
+   "why": "W45",
+   "hear": "200 people applied, most of whom were women.",
+   "coach": "most ขยายบางส่วนของคนสองร้อยคน เชื่อมด้วย of whom ถ้าเปลี่ยนคนเป็นสิ่งของค่อยใช้ of which"
   },
   {
    "q": "'It is widely ___ that exercise reduces stress.'",
@@ -203,7 +207,9 @@
     "acceptance"
    ],
    "a": 1,
-   "why": "W32"
+   "why": "W32",
+   "hear": "It is widely accepted that exercise reduces stress.",
+   "coach": "ลองเริ่มด้วย People widely accept… แล้วเปลี่ยนเป็น It is widely accepted that… เพื่อเน้นเรื่องที่ยอมรับกัน"
   },
   {
    "q": "'The castle is believed ___ in 1500.'",
@@ -214,7 +220,9 @@
     "built"
    ],
    "a": 2,
-   "why": "W32"
+   "why": "W32",
+   "hear": "The castle is believed to have been built in 1500.",
+   "coach": "สร้างปราสาทในปี 1500 ก่อนที่คนสมัยนี้จะพูดถึง ใช้ to have been built บอกทั้งเหตุการณ์ก่อนหน้าและการถูกสร้าง"
   },
   {
    "q": "'The study examined the extent ___ diet affects mood.'",
@@ -225,7 +233,9 @@
     "to which"
    ],
    "a": 3,
-   "why": "W45"
+   "why": "W45",
+   "hear": "The study examined the extent to which diet affects mood.",
+   "coach": "จำเป็นกลุ่ม the extent to which แล้วตามด้วยเรื่องที่ต้องการวัดระดับ ตรงนี้ถามว่าอาหารมีผลต่ออารมณ์มากแค่ไหน"
   },
   {
    "q": "Which follows end-weight best?",
@@ -236,7 +246,9 @@
     "The plan, unclear, works whether."
    ],
    "a": 0,
-   "why": "W47"
+   "why": "W47",
+   "hear": "It is unclear whether the plan will work.",
+   "coach": "ลองอ่านส่วน whether จนจบ จะเห็นว่ามีหลายคำ เริ่มด้วย It is unclear ช่วยเลื่อนข้อมูลยาวไปไว้ท้ายประโยค"
   },
   {
    "q": "'…a new bus line. ___ will run every ten minutes.'",
@@ -247,7 +259,8 @@
     "A line new"
    ],
    "a": 1,
-   "why": "given → new (W35)"
+   "why": "given → new (W35)",
+   "hear": "The city announced a new bus line. The new line will run every ten minutes."
   },
   {
    "q": "'The quality of the essays submitted by students ___ improved.'",
@@ -258,7 +271,8 @@
     "were"
    ],
    "a": 2,
-   "why": "head noun (W37)"
+   "why": "head noun (W37)",
+   "hear": "The quality of the essays submitted by students has improved."
   },
   {
    "q": "'Students ___ in dorms' (= who live)",
@@ -269,7 +283,9 @@
     "living"
    ],
    "a": 3,
-   "why": "W37"
+   "why": "W37",
+   "hear": "Students living in dorms can walk to class.",
+   "coach": "ขยายกลับเป็น Students who live in dorms จะเห็นว่านักศึกษาเป็นผู้พักเอง จึงใช้ living เมื่อลดรูป"
   },
   {
    "q": "'There ___ over 300 applications.'",
@@ -280,7 +296,8 @@
     "be"
    ],
    "a": 0,
-   "why": "there + plural"
+   "why": "there + plural",
+   "hear": "There were over 300 applications."
   },
   {
    "q": "'This increase' at the start of a sentence is an example of:",
@@ -291,7 +308,9 @@
     "slang"
    ],
    "a": 1,
-   "why": "W35"
+   "why": "W35",
+   "hear": "Sales rose in June. This increase allowed us to hire another cook.",
+   "coach": "ชี้กลับไปที่ตัวเลขที่สูงขึ้นในประโยคก่อน แล้วเรียกสิ่งนั้นว่า This increase ผู้อ่านจะต่อสองความคิดเข้าด้วยกันได้"
   },
   {
    "q": "'The impact ___ the environment'",
@@ -302,7 +321,8 @@
     "at"
    ],
    "a": 2,
-   "why": "impact on"
+   "why": "impact on",
+   "hear": "We need to consider the impact on the environment."
   }
  ]
 }

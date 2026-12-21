@@ -239,7 +239,9 @@
     "The chairs have been arranged in rows."
    ],
    "a": 3,
-   "why": "ไม่มีคน → สภาพ passive (have been arranged)"
+   "why": "ไม่มีคน → สภาพ passive (have been arranged)",
+   "hear": "The chairs have been arranged in rows.",
+   "coach": "โจทย์บอกว่าไม่มีคน เห็นเพียงเก้าอี้เรียงเป็นแถว ให้เลือกประโยคที่บอกสภาพหลังจัดเสร็จแล้ว"
   },
   {
    "q": "\"The windows are being cleaned\" means someone is ___.",
@@ -250,7 +252,8 @@
     "buying them"
    ],
    "a": 0,
-   "why": "is being + V3 = กำลังถูกทำ (ต้องมีคนทำ)"
+   "why": "is being + V3 = กำลังถูกทำ (ต้องมีคนทำ)",
+   "hear": "\"The windows are being cleaned\" means someone is cleaning them now."
   },
   {
    "q": "Q: \"Who's in charge of the budget?\"",

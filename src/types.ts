@@ -7,6 +7,7 @@ export type MCQ = {
   id: string;
   skill: string;
   difficulty: 1 | 2 | 3;
+  practice?: import('./lessonScript').PracticeNote;
   stage?: 1 | 2; // 1 = single sentence, 2 = short paragraph
   stem: string; // blank written as ___
   options: string[];

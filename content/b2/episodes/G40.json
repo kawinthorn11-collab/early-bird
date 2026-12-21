@@ -245,7 +245,9 @@
     "not"
    ],
    "a": 3,
-   "why": "I'm afraid not = เสียดายว่าไม่"
+   "why": "I'm afraid not = เสียดายว่าไม่",
+   "hear": "Is the shop open today? I'm afraid not.",
+   "coach": "I'm afraid not ใช้บอกคำตอบปฏิเสธอย่างนุ่มนวล คำว่า not แทนใจความว่าร้านไม่ได้เปิดวันนี้"
   },
   {
    "q": "'Will we finish on time?' — 'I hope ___.'",
@@ -256,7 +258,8 @@
     "that"
    ],
    "a": 0,
-   "why": "I hope so = หวังว่าจะเป็นอย่างนั้น"
+   "why": "I hope so = หวังว่าจะเป็นอย่างนั้น",
+   "hear": "Will we finish on time? I hope so."
   },
   {
    "q": "'I love spicy food.' — '___.'",
@@ -267,7 +270,8 @@
     "I do so"
    ],
    "a": 1,
-   "why": "เห็นด้วยกับบอกเล่า → So do I"
+   "why": "เห็นด้วยกับบอกเล่า → So do I",
+   "hear": "I love spicy food. So do I."
   },
   {
    "q": "'I haven't seen that film.' — '___.'",
@@ -278,7 +282,8 @@
     "I haven't so"
    ],
    "a": 2,
-   "why": "ปฏิเสธ + present perfect → Neither have I"
+   "why": "ปฏิเสธ + present perfect → Neither have I",
+   "hear": "I haven't seen that film. Neither have I."
   },
   {
    "q": "These batteries are dead. Do you have any new ___?",
@@ -289,7 +294,8 @@
     "ones"
    ],
    "a": 3,
-   "why": "พหูพจน์ → ones"
+   "why": "พหูพจน์ → ones",
+   "hear": "These batteries are dead. Do you have any new ones?"
   },
   {
    "q": "Which sentence is wrong?",
@@ -311,7 +317,8 @@
     "one"
    ],
    "a": 1,
-   "why": "ตัดกริยาหลัง to: I'd love to"
+   "why": "ตัดกริยาหลัง to: I'd love to",
+   "hear": "Do you want to come with us? I'd love to."
   },
   {
    "q": "'I can't drive, but my sister ___.'",
@@ -322,7 +329,8 @@
     "is"
    ],
    "a": 2,
-   "why": "ตัดคำหลังกริยาช่วย: but my sister can"
+   "why": "ตัดคำหลังกริยาช่วย: but my sister can",
+   "hear": "I can't drive, but my sister can."
   },
   {
    "q": "Choose the most natural reply: 'Is it going to rain?'",
@@ -344,7 +352,8 @@
     "so did"
    ],
    "a": 0,
-   "why": "do so = ทำเช่นนั้น (ทางการ)"
+   "why": "do so = ทำเช่นนั้น (ทางการ)",
+   "hear": "The council asked residents to recycle more, and most did so."
   },
   {
    "q": "'Who finished the report?' — 'Mai ___.'",
@@ -355,7 +364,8 @@
     "has done it"
    ],
    "a": 1,
-   "why": "ตอบสั้นด้วยกริยาช่วย: Mai did"
+   "why": "ตอบสั้นด้วยกริยาช่วย: Mai did",
+   "hear": "Who finished the report? Mai did."
   },
   {
    "q": "'Are you coming tomorrow?' — 'If ___, bring your laptop.' (said by a third person)",
@@ -366,7 +376,8 @@
     "do"
    ],
    "a": 2,
-   "why": "If so = ถ้าใช่ / ถ้าเป็นอย่างนั้น"
+   "why": "If so = ถ้าใช่ / ถ้าเป็นอย่างนั้น",
+   "hear": "Are you coming tomorrow? If so, bring your laptop."
   }
  ],
  "notes": [

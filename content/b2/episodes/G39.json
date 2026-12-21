@@ -223,10 +223,12 @@
     "What"
    ],
    "a": 3,
-   "why": "wh-cleft: What + clause + is …"
+   "why": "wh-cleft: What + clause + is …",
+   "hear": "What I need right now is a long holiday.",
+   "coach": "ใช้ What I need รวมคำว่า “สิ่งที่ต้องการ” ให้เป็นประธาน แล้วเลื่อนข้อมูลสำคัญ a long holiday ไปไว้ท้ายประโยค"
   },
   {
-   "q": "Not only ___ the exam, she also got a scholarship.",
+   "q": "Not only ___ the exam, but she also got a scholarship.",
    "o": [
     "did she pass",
     "she passed",
@@ -234,7 +236,8 @@
     "passed she"
    ],
    "a": 0,
-   "why": "Not only ขึ้นหน้า → did + ประธาน + V1"
+   "why": "Not only ขึ้นหน้า → did + ประธาน + V1",
+   "hear": "Not only did she pass the exam, but she also got a scholarship."
   },
   {
    "q": "It was Ken ___ broke the printer, not me.",
@@ -245,7 +248,8 @@
     "whom he"
    ],
    "a": 1,
-   "why": "it-cleft กับคน → who (หรือ that)"
+   "why": "it-cleft กับคน → who (หรือ that)",
+   "hear": "It was Ken who broke the printer, not me."
   },
   {
    "q": "It wasn't until I read the email ___ I understood the problem.",
@@ -256,7 +260,8 @@
     "then"
    ],
    "a": 2,
-   "why": "It wasn't until … that …"
+   "why": "It wasn't until … that …",
+   "hear": "It wasn't until I read the email that I understood the problem."
   },
   {
    "q": "Never ___ such a beautiful sunset.",
@@ -267,7 +272,8 @@
     "have I seen"
    ],
    "a": 3,
-   "why": "Never ขึ้นหน้า → have + I + seen"
+   "why": "Never ขึ้นหน้า → have + I + seen",
+   "hear": "Never have I seen such a beautiful sunset."
   },
   {
    "q": "___ did they know that their small app would make them millionaires.",
@@ -278,7 +284,8 @@
     "Small"
    ],
    "a": 0,
-   "why": "Little did they know = พวกเขาไม่รู้เลยว่า"
+   "why": "Little did they know = พวกเขาไม่รู้เลยว่า",
+   "hear": "Little did they know that their small app would make them millionaires."
   },
   {
    "q": "Choose the sentence that stresses WHO did it.",
@@ -311,7 +318,8 @@
     "do we get"
    ],
    "a": 3,
-   "why": "Rarely ขึ้นหน้า → do + we + get"
+   "why": "Rarely ขึ้นหน้า → do + we + get",
+   "hear": "Rarely do we get a chance to meet the CEO."
   },
   {
    "q": "What you should do ___ talk to your tutor.",
@@ -322,7 +330,8 @@
     "does"
    ],
    "a": 0,
-   "why": "What … do is + V1 (to เป็นทางเลือก แต่ is ถูกแน่นอน)"
+   "why": "What … do is + V1 (to เป็นทางเลือก แต่ is ถูกแน่นอน)",
+   "hear": "What you should do is talk to your tutor."
   },
   {
    "q": "Which sentence is correct?",

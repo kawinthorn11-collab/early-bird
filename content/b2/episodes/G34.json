@@ -252,7 +252,9 @@
     "As long as"
    ],
    "a": 1,
-   "why": "ไม่มีบัตรก็ยืมไม่ได้ = เว้นแต่จะมีบัตร → Unless (= If you don't have) · If / Provided / As long as ทำให้ความหมายกลับ"
+   "why": "ไม่มีบัตรก็ยืมไม่ได้ = เว้นแต่จะมีบัตร → Unless (= If you don't have) · If / Provided / As long as ทำให้ความหมายกลับ",
+   "hear": "Unless you have a valid student card, you can't borrow books from the library.",
+   "coach": "ลองแทน Unless ด้วย If you don't แล้วอ่านเงื่อนไขใหม่ หากไม่มีบัตรที่ยังใช้ได้ก็ยืมหนังสือไม่ได้"
   },
   {
    "q": "You can borrow my camera ___ you bring it back by Sunday.",
@@ -263,7 +265,8 @@
     "but for"
    ],
    "a": 0,
-   "why": "ยืมได้ก็ต่อเมื่อคืนภายในวันอาทิตย์ → providing (= provided that) · but for ตามด้วยคำนาม · otherwise ไม่ใช้เชื่อมแบบนี้"
+   "why": "ยืมได้ก็ต่อเมื่อคืนภายในวันอาทิตย์ → providing (= provided that) · but for ตามด้วยคำนาม · otherwise ไม่ใช้เชื่อมแบบนี้",
+   "hear": "You can borrow my camera providing you bring it back by Sunday."
   },
   {
    "q": "I'll be very surprised ___ Ken doesn't win the prize.",
@@ -274,7 +277,8 @@
     "otherwise"
    ],
    "a": 2,
-   "why": "ความแปลกใจเกิดเพราะเคนไม่ชนะ (สิ่งที่ไม่เกิดเป็นต้นเหตุ) → if … not · ใช้ unless ไม่ได้"
+   "why": "ความแปลกใจเกิดเพราะเคนไม่ชนะ (สิ่งที่ไม่เกิดเป็นต้นเหตุ) → if … not · ใช้ unless ไม่ได้",
+   "hear": "I'll be very surprised if Ken doesn't win the prize."
   },
   {
    "q": "We should book the tickets today. ___, they might sell out.",
@@ -285,7 +289,8 @@
     "Otherwise"
    ],
    "a": 3,
-   "why": "ถ้าไม่จองวันนี้ ตั๋วอาจหมด → Otherwise ชี้กลับไปที่ประโยคก่อน (= if we don't book today)"
+   "why": "ถ้าไม่จองวันนี้ ตั๋วอาจหมด → Otherwise ชี้กลับไปที่ประโยคก่อน (= if we don't book today)",
+   "hear": "We should book the tickets today. Otherwise, they might sell out."
   },
   {
    "q": "I'm working this weekend. Otherwise, I ___ to the beach with you.",
@@ -296,7 +301,8 @@
     "would have gone"
    ],
    "a": 1,
-   "why": "ความจริงตอนนี้คือต้องทำงาน → ถ้าไม่ต้องทำงานก็จะไป = สมมติปัจจุบัน would + V1"
+   "why": "ความจริงตอนนี้คือต้องทำงาน → ถ้าไม่ต้องทำงานก็จะไป = สมมติปัจจุบัน would + V1",
+   "hear": "I'm working this weekend. Otherwise, I would go to the beach with you."
   },
   {
    "q": "Our flight was delayed. Otherwise, we ___ in time for the dinner.",
@@ -307,7 +313,8 @@
     "had arrived"
    ],
    "a": 2,
-   "why": "เรื่องในอดีต (เครื่องดีเลย์ไปแล้ว) → otherwise + would have V3"
+   "why": "เรื่องในอดีต (เครื่องดีเลย์ไปแล้ว) → otherwise + would have V3",
+   "hear": "Our flight was delayed. Otherwise, we would have arrived in time for the dinner."
   },
   {
    "q": "___ the heavy rain, the festival would have been a great success.",
@@ -318,7 +325,8 @@
     "Otherwise"
    ],
    "a": 0,
-   "why": "ตามด้วยคำนาม (the heavy rain) + ผลสมมติในอดีต → But for = ถ้าไม่มีฝนหนัก"
+   "why": "ตามด้วยคำนาม (the heavy rain) + ผลสมมติในอดีต → But for = ถ้าไม่มีฝนหนัก",
+   "hear": "But for the heavy rain, the festival would have been a great success."
   },
   {
    "q": "If it ___ for my brother's advice, I would have chosen the wrong course.",
@@ -329,7 +337,8 @@
     "hadn't been"
    ],
    "a": 3,
-   "why": "ผลในอดีต (would have chosen) → if it hadn't been for = ถ้าไม่มีคำแนะนำของพี่ชาย · if it weren't for ใช้กับปัจจุบัน"
+   "why": "ผลในอดีต (would have chosen) → if it hadn't been for = ถ้าไม่มีคำแนะนำของพี่ชาย · if it weren't for ใช้กับปัจจุบัน",
+   "hear": "If it hadn't been for my brother's advice, I would have chosen the wrong course."
   },
   {
    "q": "If the city ___ ban cars from the center, how would people get to work?",
@@ -340,7 +349,8 @@
     "is going to"
    ],
    "a": 0,
-   "why": "สมมติอนาคตที่ไม่น่าเกิด + would ในอีกฝั่ง → If … were to + V1"
+   "why": "สมมติอนาคตที่ไม่น่าเกิด + would ในอีกฝั่ง → If … were to + V1",
+   "hear": "If the city were to ban cars from the center, how would people get to work?"
   },
   {
    "q": "___ the company to move abroad, most of its staff would not follow.",
@@ -351,7 +361,8 @@
     "Had"
    ],
    "a": 1,
-   "why": "Were + ประธาน + to + V1 = If the company were to move (แบบทางการ ไม่มี if) · Should / Had ไม่ตามด้วย to"
+   "why": "Were + ประธาน + to + V1 = If the company were to move (แบบทางการ ไม่มี if) · Should / Had ไม่ตามด้วย to",
+   "hear": "Were the company to move abroad, most of its staff would not follow."
   },
   {
    "q": "Only if the price drops ___ a new laptop.",
@@ -362,7 +373,8 @@
     "I would buy"
    ],
    "a": 2,
-   "why": "Only if ขึ้นต้นประโยค → ประโยคหลักกลับกริยา will I buy"
+   "why": "Only if ขึ้นต้นประโยค → ประโยคหลักกลับกริยา will I buy",
+   "hear": "Only if the price drops will I buy a new laptop."
   },
   {
    "q": "\"You can go out as long as you finish your homework.\" This means:",
