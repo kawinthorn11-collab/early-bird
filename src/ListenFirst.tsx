@@ -6,11 +6,11 @@ import { listenThreeTimes, type ListeningRound } from './listeningRounds';
 
 type Prompt = {
   file:string; line:string; question:string; children:ReactNode;
-  speaker?:string; recording?:boolean; onListen?:()=>void; phrase?:ReactNode;
+  speaker?:string; recording?:boolean; onListen?:()=>void; onRead?:()=>void; phrase?:ReactNode;
 };
 
 /** The same one-touch listening sequence in the BU course and restaurant practice. */
-export function ListenFirst({file,line,question,children,speaker,recording,onListen,phrase}:Prompt) {
+export function ListenFirst({file,line,question,children,speaker,recording,onListen,onRead,phrase}:Prompt) {
   const [hidden,hide]=useState(true);
   const [round,show]=useState<ListeningRound|'done'|'error'>();
   const session=useRef<AbortController>();
@@ -62,7 +62,7 @@ export function ListenFirst({file,line,question,children,speaker,recording,onLis
   return <div className="cw-replay cw-scene">
     <div className="cw-scene-top">
       <strong role="status">{status}</strong>
-      <button className="eb-link" aria-expanded={!hidden} onClick={()=>hide(!hidden)}>{hidden?'เปิดข้อความ':'ซ่อนข้อความ'}</button>
+      <button className="eb-link" aria-expanded={!hidden} onClick={()=>{ if (hidden) onRead?.(); hide(!hidden); }}>{hidden?'เปิดข้อความ':'ซ่อนข้อความ'}</button>
     </div>
     <div className="cw-line">
       <span lang="en" style={{visibility:hidden?'hidden':'visible'}}>{children}</span>

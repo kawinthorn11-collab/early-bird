@@ -1,7 +1,7 @@
 import { SHELF_ORDER, TOPIC_SHORTCUTS } from './bookCatalog';
 import { bookUrl, GENRES, STYLES } from './reading';
 import { guidePath, rounds, stagePath, unitPath, units } from './microPractice';
-import { PATH, stageNumber } from './path';
+import { LESSON_STOPS, minutePath, PATH, stageNumber } from './path';
 import { episodeById, TRACKS } from './studyOutline';
 import { clipTime, fieldNotes } from './lessonMedia';
 import { MORE } from './menu';
@@ -25,6 +25,7 @@ export type Hit = {
 const pages: Hit[] = [
   { kind:'page', to:'/', mark:'home', label:'วันนี้', note:'กลับหน้าแรกและเรียนต่อ' },
   { kind:'page', to:'/path', mark:'trail', label:'บทเรียนหลัก', note:'แผนที่ด่าน BU และข้อสอบจำลอง' },
+  { kind:'page', to:minutePath(LESSON_STOPS[0].id), mark:'clock', label:'ฝึก 1 นาที', note:'ฟัง เรียงคำ แล้วตอบเอง · ด่านแรก', extra:'minute สั้น เรียงประโยค' },
   { kind:'page', to:'/path/review', mark:'repeat', label:'ทวนบทเรียน', note:'นัดทวนข้อฝึกจากด่านหลัก', extra:'srs review' },
   ...MORE.map(item => ({ kind:'page' as const, ...item })),
   { kind:'page', to:'/path/videos/short', mark:'play', label:'คลิปสั้น', note:'ฝึกฟังไม่เกิน 3 นาที' },

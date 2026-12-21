@@ -63,6 +63,22 @@ video{background:#101b1a;display:block;width:100%;max-height:55vh;aspect-ratio:1
 #answers button.wrong{background:var(--warn)}
 #answers button.right{background:var(--green);color:var(--card)}
 #feedback{font-size:16px}
+#minute[aria-pressed=true]{background:var(--green);color:var(--card)}
+#watch,#rebuild,#reply,#model{display:grid;gap:12px;min-width:0}
+#rebuild,#reply{border-top:1px solid var(--line);margin-top:3px;padding-top:12px}
+#built,#model p,#ask{font:600 20px/1.45 Sarabun,sans-serif}
+#tiles{display:flex;flex-wrap:wrap;gap:12px 8px}
+#tiles button{min-height:44px;max-width:100%;padding:8px 12px;font:600 17px Sarabun,sans-serif;box-shadow:0 3px var(--line);overflow-wrap:anywhere}
+#tiles button:disabled{background:var(--line);box-shadow:none;color:transparent}
+#tiles .cue{outline:2px solid var(--green)}
+#tiles .miss{background:var(--warn)}
+#reply textarea{width:100%;font:17px/1.45 Sarabun,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;resize:vertical;padding:10px}
+#model{padding:12px 15px;border-radius:15px;background:var(--card)}
+#model .row,#reply .row{min-width:0}
+#model button,#reply button{min-height:42px}
+#model>p{color:var(--green)}
+#answer-preview{white-space:pre-wrap;overflow-wrap:anywhere}
+
 #hear-meaning{margin-bottom:7px}#meaning{margin:0 0 8px;font-size:18px}details{font-size:16px}details[open] summary{margin-bottom:12px}
 button:disabled{cursor:default}
 footer{padding-top:17px;gap:16px;font-size:14px}
@@ -94,7 +110,7 @@ footer{padding-top:17px;gap:16px;font-size:14px}
   </aside>
   <article id="lesson" tabindex="-1" aria-labelledby="title">
     <div class="top"><span class="k" id="meta"></span><div class="row">
-       <button id="previous" aria-label="ด่านก่อนหน้า">←</button><button id="next">ถัดไป →</button>
+       <button id="minute" aria-pressed="false">ฝึก 1 นาที</button><button id="previous" aria-label="ด่านก่อนหน้า">←</button><button id="next">ถัดไป →</button>
     </div></div>
     <div><h2 id="title"></h2><p class="sub" id="english" lang="en"></p></div>
     <section class="intro">
@@ -105,13 +121,35 @@ footer{padding-top:17px;gap:16px;font-size:14px}
         <a class="chip" id="sheet" target="_blank" rel="noopener">สรุป A4 ↗</a></div>
       <details id="explain"><summary>จับจุดสำคัญ</summary><p lang="en" id="meaning"></p><button id="hear-meaning">▶ ฟังความหมาย</button><p id="tip"></p></details>
     </section>
-    <div><span class="k">2 · ลองฟังให้เจอ</span><p id="cue"></p></div>
+    <div id="watch"><div><span class="k">2 · ลองฟังให้เจอ</span><p id="cue"></p></div>
     <section id="media" aria-label="คลิปสอน"></section>
     <div><h3 lang="en" id="video-title"></h3><p class="sub" id="channel"></p></div>
     <div class="actions"><a id="yt" href="#" target="_blank" class="chip" rel="noopener">เปิด YouTube ↗</a>
       <a id="save" href="#" class="chip" download>ไฟล์ MP4 ↓</a><a id="source" target="_blank" rel="noopener">ที่มา VOA ↗</a></div>
-    <section class="challenge"><span class="k">3 · เข้าใจฉากแรกไหม</span>
+    </div>
+    <section class="challenge"><span class="k" id="check-label">3 · เข้าใจฉากแรกไหม</span>
       <p id="question" lang="en"></p><div id="answers" lang="en"></div><p id="feedback" role="status"></p>
+      <div id="rebuild" hidden>
+        <div class="top"><span class="k">2 · เรียงตามที่ได้ยิน</span><button id="repeat">▶ ฟังซ้ำ</button></div>
+        <p id="built" lang="en" role="status"></p>
+        <div id="tiles" lang="en" role="group" aria-label="กลุ่มคำให้เรียง"></div>
+        <div id="tile-help" class="top"><small id="tile-status" role="status"></small><button id="hint">ขอคำใบ้</button></div>
+      </div>
+      <div id="reply" hidden>
+        <span class="k">3 · ลองตอบเอง</span>
+        <p id="ask" lang="en"></p>
+        <div class="row"><button id="prompt">▶ ฟังโจทย์</button><button id="starter" aria-expanded="false">ขอคำขึ้นต้น</button><span id="first-words" lang="en" hidden></span></div>
+        <textarea id="my-reply" lang="en" aria-label="ลองตอบเป็นภาษาอังกฤษ" placeholder="Type your reply or say it out loud…" maxlength="400" rows="2"></textarea>
+        <small>พูดออกเสียงหรือพิมพ์ก็ได้ หน้านี้ไม่เปิดไมค์และไม่บันทึกคำตอบ</small>
+        <div class="row"><button id="respond" class="primary">พูดจบแล้ว ดูตัวอย่าง</button></div>
+        <div id="model" hidden>
+          <div id="answer-preview" lang="en"></div>
+          <span class="k">ตัวอย่างหนึ่งที่ใช้ได้</span>
+          <p id="answer" lang="en"></p>
+          <div class="row"><button id="reply-sound">▶ ฟังแล้วพูดตาม</button><button id="again">ตอบอีกแบบ</button></div>
+        </div>
+        <small id="minute-status" role="status"></small>
+      </div>
     </section>
     <div class="top"><a id="online" class="primary" target="_blank" rel="noopener">ไปทำแบบฝึกในเว็บ ↗</a><button id="continue">ไปด่านถัดไป →</button></div>
     <small>แบบฝึกในเครื่องใช้ทบทวนเอง คะแนนและความคืบหน้าบัญชีจะบันทึกเมื่อเรียนบนเว็บ</small>
@@ -133,13 +171,21 @@ const localCount=course.filter(c=>c.video.file).length;
 say('totals',course.length+' ด่าน · '+localCount+' คลิปออฟไลน์ · '+(course.length-localCount)+' คลิปออนไลน์');
 const voice=el('voice'),voiceMeaning=new Audio();
 let session;
+const direct=()=>course.find(c=>'#'+c.id===location.hash || '#'+c.id+'/minute'===location.hash);
+let brief=!!direct() && location.hash.endsWith('/minute');
+const shortVoice=new Audio();
+function stopShort(){
+  shortVoice.pause();
+  say('prompt','▶ ฟังโจทย์');
+  say('reply-sound','▶ ฟังแล้วพูดตาม');
+}
 function endRounds(status='1 · ฟังฉากสั้น ๆ'){
   session?.abort();session=undefined;
   say('rounds-title',status);
   say('rounds','▶ ฟัง 3 รอบ');
   el('rounds').setAttribute('aria-pressed','false');
 }
-function stopAudio(){endRounds();voice.pause();voiceMeaning.pause()}
+function stopAudio(){endRounds();voice.pause();voiceMeaning.pause();stopShort()}
 function nosound(){stopAudio();document.querySelector('video')?.pause()}
 for(let i=0;i<25;i++){
   const bar=document.createElement('i');
@@ -149,7 +195,7 @@ for(let i=0;i<25;i++){
 for(const name of ['level','track']){
   for(const s of [...new Set(course.map(r=>r[name]))].sort())el(name).append(new Option(s,s));
 }
-let selected=course.find(r=>r.id===location.hash.slice(1))||course[0];
+let selected=direct()||course[0];
 let visible=course;
 function showList(open){
   el('list').hidden=!open && mobile.matches;
@@ -205,7 +251,7 @@ function toggleLine(hidden){
 function choose(c,focus=false){
   nosound();
   selected=c;
-  try{history.replaceState(null,'','#'+c.id)}catch{}
+  try{history.replaceState(null,'','#'+c.id+(brief?'/minute':''))}catch{}
   if(focus)showList(false);
   markChoice();
   keepInView();
@@ -219,9 +265,10 @@ function choose(c,focus=false){
   voiceMeaning.preload='none';voiceMeaning.src='meanings/'+c.id+'.mp3';
   el('sheet').href='sheets/'+c.id+'.pdf';
   say('meaning',c.meaning);say('tip',c.tip);say('cue',c.cue);
+  resetMinute();
   const v=c.video;
   const media=el('media');media.replaceChildren();
-  if(v.file){
+  if(!brief && v.file){
     const movie=document.createElement('video');
     movie.controls=true;movie.playsInline=true;movie.preload='metadata';
     movie.src='VOA/'+v.id+'.mp4';movie.setAttribute('aria-label',v.title);
@@ -231,7 +278,7 @@ function choose(c,focus=false){
     el('save').href=movie.src;
     el('save').download='Early-Bird-'+c.id+'.mp4';
     el('source').href=v.file.page;
-  }else{
+  }else if(!brief){
     const msg=document.createElement('p');
     msg.textContent='คลิปนี้เปิดผ่าน YouTube เมื่อต่ออินเทอร์เน็ต ฟังฉาก อ่านสรุป และลองตอบด้านล่างได้ในเครื่อง';
     media.append(msg);
@@ -239,8 +286,8 @@ function choose(c,focus=false){
   el('save').hidden=el('source').hidden=!v.file;
   say('video-title',v.title);
   say('channel',v.channel+(v.file?' · MP4 จากผู้จัดทำ '+fmt(v.file.seconds):'')+' · YouTube '+fmt(v.seconds));
-  el('yt').href=c.watch;el('online').href=c.lesson;
-  say('question',c.question);say('feedback','');
+  el('yt').href=c.watch;el('online').href=c.lesson+(brief?'/minute':'');
+  say('question',c.question);
   const answers=el('answers');answers.replaceChildren();
   const options=Math.random()>=0.5?[c.correct,c.other]:[c.other,c.correct];
   for(const text of options){
@@ -248,7 +295,8 @@ function choose(c,focus=false){
     b.onclick=()=>{
       if(text===c.correct){
         b.className='right';for(const other of answers.children)other.disabled=true;
-        say('feedback','✓ จับใจความได้แล้ว · ลองเล่าฉากนี้อีกครั้งด้วยคำของตัวเอง');
+        say('feedback',brief?'✓ จับใจความได้แล้ว':'✓ จับใจความได้แล้ว · ลองเล่าฉากนี้อีกครั้งด้วยคำของตัวเอง');
+        if(brief)rebuild(c);
       }else{
         b.className='wrong';el('explain').open=true;toggleLine(false);
         say('feedback','ฟังอีกครั้งตรง “'+c.focus+'” แล้วลองตอบใหม่');
@@ -258,12 +306,108 @@ function choose(c,focus=false){
   }
   if(focus){el('lesson').focus({preventScroll:true});el('lesson').scrollIntoView({block:'start'})}
 }
+function resetMinute(){
+  el('minute').setAttribute('aria-pressed',String(brief));
+  say('minute',brief?'กลับบทเต็ม':'ฝึก 1 นาที');
+  say('check-label',brief?'1 · เลือกใจความที่ได้ยิน':'3 · เข้าใจฉากแรกไหม');
+  el('watch').hidden=brief;
+  el('reply').hidden=el('rebuild').hidden=el('model').hidden=el('first-words').hidden=true;
+  el('answers').hidden=brief;
+  el('starter').setAttribute('aria-expanded','false');
+  el('tiles').replaceChildren();
+  el('tile-help').hidden=false;
+  el('respond').hidden=el('my-reply').hidden=false;
+  el('my-reply').value='';
+  say('built','');say('ask','');say('answer','');say('answer-preview','');
+  say('minute-status','');say('first-words','');
+  say('respond','พูดจบแล้ว ดูตัวอย่าง');
+  say('feedback',brief?'ฟังก่อนหรือเปิดข้อความ แล้วเลือกคำตอบ':'');
+}
+function inviteAnswer(){
+  if(brief && el('answers').hidden){
+    el('answers').hidden=false;say('feedback','');
+  }
+}
+function rebuild(c){
+  nosound();toggleLine(true);
+  el('explain').open=false;
+  el('rebuild').hidden=false;
+  const chunks=c.minute.chunks;
+  let n=0;
+  say('tile-status','แตะกลุ่มคำตามลำดับที่ได้ยิน');
+  const tiles=el('tiles');
+  for(const part of practice.chunkDeck(chunks)){
+    const b=document.createElement('button');
+    b.lang='en';b.textContent=part;
+    b.onclick=()=>{
+      for(const other of tiles.children)other.className='';
+      if(part!==chunks[n]){
+        b.className='miss';say('tile-status','ยังไม่ใช่ช่วงนี้ ลองฟังซ้ำอีกที');return;
+      }
+      b.disabled=true;
+      n++;
+      say('built',chunks.slice(0,n).join(' '));
+      say('tile-status',n+' / '+chunks.length+' ช่วง');
+      if(n===chunks.length){
+        tiles.replaceChildren();el('tile-help').hidden=true;
+        say('ask',c.minute.prompt);
+        say('first-words',c.minute.hint);
+        el('reply').hidden=false;
+        el('reply').scrollIntoView({block:'nearest'});
+      }
+    };
+    tiles.append(b);
+  }
+  el('hint').onclick=()=>{
+    for(const b of tiles.children)b.className=b.textContent===chunks[n]?'cue':'';
+    say('tile-status','ช่วงต่อไป · '+chunks[n]);
+  };
+  el('rebuild').scrollIntoView({block:'nearest'});
+}
+function playPart(part,button){
+  const same=!shortVoice.paused && shortVoice.dataset.part===part;
+  nosound();
+  if(same)return;
+  const id=selected.id;
+  shortVoice.dataset.part=part;
+  shortVoice.src='minute/'+id+'-'+part+'.mp3';
+  shortVoice.onended=stopShort;
+  say('minute-status','');say(button,'■ หยุดเสียง');
+  shortVoice.play().catch(err=>{
+    if(err.name==='AbortError'||id!==selected.id)return;
+    stopShort();say('minute-status','ยังเล่นเสียงไม่ได้ ตรวจโฟลเดอร์ minute แล้วลองใหม่');
+  });
+}
+el('minute').onclick=()=>{brief=!brief;choose(selected,true)};
+el('repeat').onclick=()=>play(1);
+el('prompt').onclick=()=>playPart('prompt','prompt');
+el('reply-sound').onclick=()=>playPart('reply','reply-sound');
+el('my-reply').oninput=()=>say('respond',el('my-reply').value.trim()?'เทียบกับตัวอย่าง':'พูดจบแล้ว ดูตัวอย่าง');
+el('starter').onclick=()=>{
+  el('first-words').hidden=!el('first-words').hidden;
+  el('starter').setAttribute('aria-expanded',String(!el('first-words').hidden));
+};
+el('respond').onclick=()=>{
+  nosound();
+  say('answer-preview',el('my-reply').value.trim());
+  el('answer-preview').hidden=!el('my-reply').value.trim();
+  el('respond').hidden=el('my-reply').hidden=true;
+  say('answer',selected.minute.reply);
+  el('model').hidden=false;
+  el('model').scrollIntoView({block:'nearest'});
+};
+el('again').onclick=()=>{
+  nosound();
+  el('model').hidden=true;
+  el('my-reply').hidden=el('respond').hidden=false;
+  el('my-reply').focus();
+};
 function next(by){const i=visible.indexOf(selected);if(visible.length)choose(visible[(i+by+visible.length)%visible.length],true)}
 async function play(rate){
   nosound();voice.currentTime=0;voice.playbackRate=rate;
   try {await voice.play()}catch{say('tip','ตรวจว่าโฟลเดอร์ voices อยู่คู่กับ index.html · '+selected.tip);el('explain').open=true}
 }
-voice.onplay=()=>{if(!session)say('listen','■ หยุดเสียง')};
+voice.onplay=()=>{inviteAnswer();if(!session)say('listen','■ หยุดเสียง')};
 voice.onpause=()=>say('listen','▶ 1 รอบ');
 el('listen').onclick=()=>voice.paused||session?play(1):voice.pause();
 el('slow').onclick=()=>play(.76);
@@ -305,7 +449,7 @@ el('hear-meaning').onclick=async()=>{
   nosound();voiceMeaning.currentTime=0;
   try {await voiceMeaning.play()} catch {say('hear-meaning','ตรวจโฟลเดอร์ meanings แล้วลองใหม่')}
 };
-el('hide').onclick=()=>toggleLine(!el('line').classList.contains('concealed'));
+el('hide').onclick=()=>{inviteAnswer();toggleLine(!el('line').classList.contains('concealed'))};
 el('next').onclick=el('continue').onclick=()=>next(1);
 el('previous').onclick=()=>next(-1);
 el('random').onclick=()=>next(1+Math.floor(Math.random()*Math.max(1,visible.length-1)));
@@ -313,7 +457,19 @@ el('expand').onclick=()=>{showList(el('list').hidden);keepInView()};
 function filter(){showList(true);drawList()}
 el('search').oninput=filter;
 for(const id of ['track','level','mode'])el(id).onchange=filter;
-el('reset').onclick=()=>{el('search').value='';for(const id of ['track','level','mode'])el(id).selectedIndex=0;filter()};
+function clearFilters(){
+  el('search').value='';
+  for(const id of ['track','level','mode'])el(id).selectedIndex=0;
+}
+el('reset').onclick=()=>{clearFilters();filter()};
+addEventListener('hashchange',()=>{
+  const target=direct();
+  if(!target && location.hash)return;
+  brief=location.hash.endsWith('/minute');
+  const lesson=target||course[0];
+  if(!visible.includes(lesson)){clearFilters();drawList()}
+  choose(lesson,true);
+});
 mobile.addEventListener('change',()=>showList(!mobile.matches));
 showList(!mobile.matches);
 drawList();choose(selected);

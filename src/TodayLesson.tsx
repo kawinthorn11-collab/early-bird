@@ -3,7 +3,7 @@ import { Icon } from './Icon';
 import { FieldArt, type Drawing } from './FieldArt';
 import { asset, speak, stopAll } from './audio';
 import { episodeById } from './studyOutline';
-import { stageTitle, type Stop } from './path';
+import { minutePath, stageTitle, type Stop } from './path';
 import { progressLabel, type CourseDraft } from './courseProgress';
 import { go } from './ui';
 
@@ -27,11 +27,12 @@ function Preview({id}:{id:string}) {
     })();
     return ()=>{active=false;removeEventListener('eb-listen',cancel);stopAll();};
   },[id,playing]);
-  return <button className="start-sample" aria-pressed={playing} onClick={()=>{
+  const label=playing?'หยุดเสียง':unavailable?'ลองฟังใหม่':'ฟังตัวอย่าง';
+  return <button className="start-sample" title={label} aria-label={label} aria-pressed={playing} onClick={()=>{
     if(!playing)dispatchEvent(new Event('eb-listen'));
     warn(false);play(!playing);
   }}>
-    <Icon name={playing?'wave':'headset'} size={18}/>{playing?'หยุดเสียง':unavailable?'ลองฟังใหม่':'ฟังตัวอย่าง'}
+    <Icon name={playing?'wave':'headset'} size={18}/><span>{label}</span>
   </button>;
 }
 
@@ -51,7 +52,10 @@ export function TodayLesson({next,draft,gated,done}:{next:Stop;draft?:CourseDraf
       {draft ? <p>{progressLabel(draft)}</p> : lesson?<p lang="en">{lesson.title_en}</p>:<p>สัปดาห์ที่ {next.week}</p>}
       <div className="today-controls">
         <button className="start-main" onClick={()=>go(next.to)}><Icon name={gated?'lock':'play'} size={18} filled={!gated}/>{label}</button>
-        {lesson&&!gated&&<Preview id={next.id}/>}
+        {lesson&&!gated&&<>
+          <button className="start-minute" onClick={()=>go(minutePath(next.id))}><Icon name="clock" size={17}/>ฝึก 1 นาที</button>
+          <Preview id={next.id}/>
+        </>}
       </div>
     </div>
   </section>;

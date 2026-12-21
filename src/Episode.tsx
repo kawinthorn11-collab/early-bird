@@ -18,6 +18,7 @@ import { studyStreak } from './streak';
 import { todayISO } from './dates';
 
 const FullLesson = lazy(()=>import('./FullLesson'));
+const MinuteLesson = lazy(()=>import('./MinuteLesson'));
 
 /** Explain the rule in your own words: putting it into words is one of the strongest ways to remember it. */
 function TeachBack({ ep }: { ep: Episode }) {
@@ -42,11 +43,12 @@ export function SheetLink({ id, label = 'ดาวน์โหลดชีทส
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>{label}</a>;
 }
 
-export function EpisodePage({ id }: { id: string }) {
+export function EpisodePage({ id, minute=false }: { id: string; minute?: boolean }) {
   const signed=useSignedIn();
   const stop=PATH.find(x=>x.kind==='ep' && x.id===id);
   if (!stop) return <div className="card">ไม่พบด่านนี้ <Back to="/path" /></div>;
   if (stop.day>FREE_DAYS && signed!==true) return <LoginGate day={stop.day} checking={signed===null}/>;
+  if (minute) return <MinuteLesson key={id} stop={stop} member={signed===true}/>;
   return <LessonLoader key={id} id={id}/>;
 }
 

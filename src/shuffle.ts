@@ -7,3 +7,10 @@ export function shuffled(q: MCQ): MCQ {
   const order = shuffle(q.options.map((_, i) => i));
   return { ...q, options: order.map((i) => q.options[i]), why_wrong: order.map((i) => q.why_wrong[i]), answer: order.indexOf(q.answer) };
 }
+
+// Keep the tiles still while the learner taps. A random shuffle may otherwise offer the answer in order.
+export function chunkDeck(chunks:string[]) {
+  const deck=shuffle(chunks);
+  if (deck.every((tile,i)=>tile===chunks[i])) deck.push(deck.shift()!);
+  return deck;
+}

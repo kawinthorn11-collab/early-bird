@@ -14,6 +14,7 @@ const json = file => JSON.parse(readFileSync(resolve(root, file), 'utf8'));
 const folder = resolve(root, 'reports/Early-Bird-Classroom');
 const base = 'https://kawinthorn11-collab.github.io/early-bird/';
 const notes = json('content/b2/fieldwork.json');
+const minute = json('content/b2/minute.json');
 const tracks = { grammar:'แกรมมาร์', talk:'พูดคุย', toeic:'TOEIC', ielts:'IELTS', vocab:'คำศัพท์', sound:'ออกเสียงแบบอเมริกัน', slang:'ภาษาวัยรุ่นอเมริกัน' };
 const files = section => readdirSync(resolve(root,'content/b2',section)).filter(f=>f.endsWith('.json')).map(f=>json('content/b2/'+section+'/'+f));
 const mocks = files('mocks');
@@ -22,7 +23,8 @@ const course = files('episodes').sort((a,b)=>a.week-b.week || a.id.localeCompare
   const n = index+1;
   const day = n + mocks.filter(m=>m.week<week).length;
   const note = notes[id];
-  return { n, id, day, week, level, track:tracks[track], title, english, ...note,
+  if(minute[id]?.chunks.join(' ')!==note.line) throw Error('Check minute task for '+id);
+  return { n, id, day, week, level, track:tracks[track], title, english, ...note, minute:minute[id],
     lesson:base+'#/ep/'+id, watch:'https://www.youtube.com/watch?v='+note.video.id };
 });
 const fields = ['ด่าน','รหัส','สัปดาห์','วันเรียน','ระดับ','หมวด','ชื่อบทเรียน','หัวข้อภาษาอังกฤษ','เปิดด่านใน Early Bird','โจทย์ก่อนฟัง','ชื่อคลิป','ช่อง YouTube','ความยาววินาที','เปิดใน YouTube','หน้าบทเรียนของ VOA','ไฟล์ MP4 จาก VOA','เวลาไฟล์ VOA เป็นวินาที','ขนาดไฟล์เป็นไบต์'];
@@ -34,7 +36,7 @@ const rows = course.map(c=>[c.n,c.id,c.week,c.day,c.level,c.track,c.title,c.engl
 const csv = '\uFEFF'+[fields,...rows].map(r=>r.map(quote).join(',')).join('\n')+'\n';
 if (process.argv.includes('--csv')) writeFileSync(resolve(root,'public/course-videos.csv'), csv);
 if (process.argv.includes('--offline')) {
-  for (const dir of ['VOA','voices','meanings','sheets','assets']) mkdirSync(resolve(folder,dir), {recursive:true});
+  for (const dir of ['VOA','voices','meanings','minute','sheets','assets']) mkdirSync(resolve(folder,dir), {recursive:true});
   const copy = (source,name) => copyFileSync(resolve(root,source),resolve(folder,name));
   copy('public/denali/pete-punch.webp','assets/denali.webp');
   for (const [font,weight] of [['prompt',600],['sarabun',400]]) {
@@ -45,9 +47,11 @@ if (process.argv.includes('--offline')) {
   const verify = (data,file) => data.length===file.bytes && createHash('sha256').update(data).digest('hex')===file.sha256;
   for (const lesson of course) {
     const {id,video} = lesson;
-    for (const kind of ['voices','meanings']) {
-      const mp3 = resolve(folder,kind,id+'.mp3');
-      const src = resolve(root,'public/denali',kind==='voices'?'course':kind,id+'.webm');
+    const parts=[['voices/'+id,'course/'+id],['meanings/'+id,'meanings/'+id],
+      ...['prompt','reply'].map(k=>['minute/'+id+'-'+k,'minute/'+id+'-'+k])];
+    for (const [dest,source] of parts) {
+      const mp3 = resolve(folder,dest+'.mp3');
+      const src = resolve(root,'public/denali',source+'.webm');
       if (existsSync(mp3) && statSync(mp3).size > 1000 && statSync(mp3).mtimeMs >= statSync(src).mtimeMs) continue;
       const result = spawnSync('ffmpeg',['-v','error','-y','-i',src,'-vn','-ar','24000','-ac','1','-b:a','80k',mp3],{stdio:'inherit'});
       if (result.status!==0) throw Error('Install ffmpeg to prepare local audio for '+id);
@@ -70,8 +74,8 @@ if (process.argv.includes('--offline')) {
   const template=readFileSync(resolve(root,'scripts/classroom.html'),'utf8');
   // Embed the same listening routine so the folder also works on file:// without a server.
   const {transformWithEsbuild}=await import('vite');
-  const rounds=resolve(root,'src/listeningRounds.ts');
-  const {code}=await transformWithEsbuild(readFileSync(rounds,'utf8'),rounds,{format:'iife',globalName:'practice',target:'es2020',sourcemap:false});
+  const shared=['listeningRounds.ts','shuffle.ts'].map(name=>readFileSync(resolve(root,'src',name),'utf8')).join('\n');
+  const {code}=await transformWithEsbuild(shared,'practice.ts',{format:'iife',globalName:'practice',target:'es2020',sourcemap:false});
   const html=template.replace('/*EARLY_BIRD_ROUNDS*/',()=>code).replace('/*EARLY_BIRD_COURSE*/',()=>JSON.stringify(course).replaceAll('<','\\u003c'));
   writeFileSync(resolve(folder,'index.html'),html);
   writeFileSync(resolve(folder,'Early-Bird-Videos.csv'),csv);

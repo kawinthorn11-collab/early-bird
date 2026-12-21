@@ -1,7 +1,7 @@
 // Everything the learner has finished, as rows for the Notion log. Derived from progress every time, so nothing done
 // in the app is missed and each activity has one stable key; progress remembers which keys Notion already has.
 import { episodeById, mockById } from './studyOutline';
-import { PATH } from './path';
+import { minutePath, PATH } from './path';
 import { clipById, KINDS } from './clipIndex';
 import { PET_LEVELS, grownPoints, petLevel } from './petCare';
 import { todayISO, addDays, type ISODate } from './dates';
@@ -85,6 +85,13 @@ export function activitiesOf(p: Progress, animal?: string): Activity[] {
     const last = units.find(u=>finalId(u.id)===action);
     const mode=entry.spoken?'พูด':'เขียน';
     const guide=units.find(u=>guideId(u.id)===action);
+    if (action.startsWith('minute-')) {
+      const ep=episodeById(action.slice(7));
+      if (ep) out.push({ key:'practice:'+key, kind:'ฝึกใช้ภาษา', title:'ฝึก 1 นาที · '+ep.title_th, date:entry.date,
+        level:ep.level, at:entry.at, detail:'ฟังจับใจความ · เรียงประโยค · '+mode+'ตอบ', path:minutePath(ep.id),
+        next:'ลองตอบสถานการณ์เดิมด้วยอีกประโยค โดยไม่เปิดคำใบ้' });
+      continue;
+    }
     if(guide) {
       out.push({ key:'practice:'+key, kind:'ฝึกใช้ภาษา', title:'วลี · '+guide.guide.title, date:entry.date, at:entry.at,
         level:guide.stages[0].level, detail:mode+' · '+guide.guide.phrase+' · '+guide.guide.meaning, due:entry.due,

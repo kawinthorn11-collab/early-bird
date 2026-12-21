@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { shuffled } from './shuffle';
 import { sfx } from './audio';
 import { Check, burst, cheer, comfort, flash, rich, LETTERS } from './ui';
@@ -16,12 +16,13 @@ const skillName = (id:string) => skills.find(s=>s.id===id)?.name_th ?? id;
 export function Explain({ q, picked }: { q: MCQ; picked: number }) {
   const [all, setAll] = useState(false);
   const ok = picked === q.answer;
+  const phrase = useMemo(() => ok ? cheer() : comfort(), [ok, q.id]);
   return (
-    <div className={`explain ${ok ? 'ok' : 'no'}`}>
-      <div className="explain-head">{ok ? cheer() : comfort()}</div>
+    <div role="status" className={`explain ${ok ? 'ok' : 'no'}`}>
+      <div className="explain-head">{phrase}</div>
       {!ok && q.why_wrong[picked] && <p><b>ที่เลือก "{q.options[picked]}" ผิดเพราะ:</b> {q.why_wrong[picked]}</p>}
       <p><b>คำตอบคือ "{q.options[q.answer]}":</b> {q.explanation_th}</p>
-      {q.why_wrong.some(Boolean) && <button className="link" onClick={() => setAll(!all)}>{all ? 'ซ่อน' : 'ดูว่าทำไมตัวเลือกอื่นผิดทุกตัว'}</button>}
+      {q.why_wrong.some(Boolean) && <button className="link" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'ซ่อน' : 'ดูว่าทำไมตัวเลือกอื่นผิดทุกตัว'}</button>}
       {all && (
         <ul className="why">
           {q.options.map((o, i) => i !== q.answer && <li key={i}><b>{o}</b>: {q.why_wrong[i]}</li>)}
@@ -36,6 +37,24 @@ export function QuestionCard({ q, onAnswered, context, selected }: { q: MCQ; sel
   const [ownPick, setPicked] = useState<number | null>(null);
   // Course practice owns the selection so another device can restore it while a question is open.
   const picked = selected === undefined ? ownPick : selected;
+  const card = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (picked === null) return;
+    const node = card.current;
+    const view = node?.closest<HTMLElement>('.docked .study-viewport');
+    const info = node?.querySelector('.explain');
+    if (!node?.closest('.cw-quiz,.cw-revise') || !view || !info) return;
+    // Wait for the parent to restore this question. Keep the start of a long explanation visible.
+    const frame = requestAnimationFrame(() => {
+      const panel = view.getBoundingClientRect();
+      const start = info.getBoundingClientRect().top;
+      const action = node.nextElementSibling;
+      const end = action?.matches('.cw-foot,button') ? action.getBoundingClientRect().bottom : start + info.clientHeight;
+      const shift = Math.min(start - panel.top - 14, end - panel.bottom + 16);
+      if (shift > 1) view.scrollTop += shift;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [picked, q.id]);
   const choose = (i: number, e: MouseEvent<HTMLElement>) => {
     if (picked !== null) return;
     if (selected === undefined) setPicked(i);
@@ -46,14 +65,15 @@ export function QuestionCard({ q, onAnswered, context, selected }: { q: MCQ; sel
     onAnswered(i === q.answer, i);
   };
   return (
-    <div className={`qcard ${picked !== null && picked !== q.answer ? 'missed' : ''}`}>
+    <div ref={card} className={`qcard ${picked !== null && picked !== q.answer ? 'missed' : ''}`}>
       {context}
       <div className="stem">{rich(q.stem.replace(/___/g, '_____'))}</div>
       <div className="opts">
         {q.options.map((o, i) => {
           const state = picked === null ? '' : i === q.answer ? 'right' : i === picked ? 'wrong' : 'dim';
           return (
-            <button key={i} onClick={(e) => choose(i, e)} className={`opt ${state} ${picked === i ? 'picked' : ''}`}>
+            <button key={i} aria-disabled={picked !== null} tabIndex={picked !== null ? -1 : undefined}
+              onClick={(e) => choose(i, e)} className={`opt ${state} ${picked === i ? 'picked' : ''}`}>
               <span className="optn">{state === 'right' ? <Check size={16} /> : state === 'wrong' ? <Check size={16} cross /> : LETTERS[i]}</span>{o}
               {state === 'right' && picked === i && <span className="plus-one" aria-hidden="true">+1</span>}
             </button>

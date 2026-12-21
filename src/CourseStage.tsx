@@ -6,20 +6,16 @@ import { Icon } from './Icon';
 import { go, scrollStudy } from './ui';
 import { Listen } from './Response';
 import { useStore } from './store';
-import { stageNumber, weekRoute, LESSON_STOPS } from './path';
+import { minutePath, stageNumber, weekRoute, LESSON_STOPS } from './path';
 import { COURSE_STEPS, courseDraft, freshRun, saveRun, stepTo, type CourseStep } from './courseProgress';
-import { clipTime, courseVoice, fieldNotes, meaningVoice, type FieldNote } from './lessonMedia';
+import { clipTime, courseVoice, fieldNotes, type FieldNote } from './lessonMedia';
 import { ListenFirst } from './ListenFirst';
 import { listenAgain } from './lessonExamples';
 import { CoursePractice } from './CoursePractice';
 import { StudyFocus } from './StudyFocus';
 import { CourseVideo } from './CourseVideo';
-import { cardKey, saveWord } from './reading';
+import { CourseMeaning, Emphasis } from './CoursePhrase';
 
-function Emphasis({note}:{note:FieldNote}) {
-  const idx=note.focusAt;
-  return <span lang="en">{note.line.slice(0,idx)}<mark>{note.focus}</mark>{note.line.slice(idx+note.focus.length)}</span>;
-}
 function Replay({ep,note}:{ep:Episode;note:FieldNote}) {
   const file=courseVoice(ep.id);
   return <div className="cw-replay"><div className="cw-actions">
@@ -52,23 +48,10 @@ function ReplayExample({row, number}:{row:Step; number:number}) {
 
 function Decode({ep,note}:{ep:Episode; note:FieldNote}) {
   const lines=useMemo(()=>listenAgain(ep),[ep]);
-  const {p, update}=useStore();
-  const card = p.bookWords?.[cardKey(note.focus,ep.id)];
-  const saved = !!card && 'word' in card;
   return <>
     <p className="cw-focus"><Emphasis note={note}/></p>
     <Replay ep={ep} note={note}/>
-    <div className="cw-meaning">
-      <span className="eb-kicker" lang="en">In this scene</span>
-      <p lang="en">{note.meaning}</p>
-      <div className="cw-actions">
-        <Listen line={note.meaning} src={meaningVoice(ep.id)} title="ฟังความหมาย" />
-        {saved ? <button className="eb-link" onClick={()=>go('/words')}><Icon name="check" size={16}/> เก็บแล้ว · เปิดสมุด</button> :
-          <button className="eb-link" onClick={()=>update(pp=>saveWord(pp,{
-            lesson:ep.id, word:note.focus, meaning:note.meaning, sentence:note.line,
-          }))}><Icon name="save" size={16}/> เก็บลงสมุดศัพท์</button>}
-      </div>
-    </div>
+    <CourseMeaning id={ep.id} note={note}/>
     <div className="cw-teach"><span><Icon name="sun" size={20}/> ลองสังเกต</span><p>{note.tip}</p></div>
     <h3>ฟังเพิ่มจากบทเรียน</h3>
     <ol className="cw-samples">{lines.map((line,i)=><ReplayExample key={i} row={line} number={i+1}/>)}</ol>
@@ -172,6 +155,7 @@ export function CourseStage({ep, items, openClass, sheet, finish}:Props) {
       </div>
     </section>
     <div className="cw-below">
+      <button className="eb-link cw-short" onClick={()=>go(minutePath(id))}><Icon name="clock" size={17}/> ฝึก 1 นาที</button>
       <button className="eb-link" onClick={openClass}><Icon name="book" size={17}/> บทสอนเต็มและเฉลย</button>
       {sheet}
       {prev && reached<4 && <button className="eb-link" onClick={()=>move(4)}>ทำแบบฝึกซ้ำ</button>}

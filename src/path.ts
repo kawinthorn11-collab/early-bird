@@ -42,4 +42,5 @@ export function continueAt(p: Pick<Progress, 'courseRuns' | 'b2'>, allow: (s:Sto
   return available.find(s=>s.id===pending) ?? (next.doneToday && next.next ? next.next : next.now);
 }
 
+export const minutePath = (id:string) => '/ep/'+id+'/minute';
 export const weekRoute = (week: number) => '/path/' + week;

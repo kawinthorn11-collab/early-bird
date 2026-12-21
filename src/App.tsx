@@ -163,7 +163,7 @@ export default function App() {
     case 'daily': page = <DailyPage />; break;
     case 'b2': page = <B2Page />; break;
     case 'portfolio': page = <PortfolioPage />; break;
-    case 'ep': page = <EpisodePage key={b} id={b} />; break;
+    case 'ep': page = <EpisodePage key={b} id={b} minute={c==='minute'} />; break;
     case 'clip': page = <ClipPage key={b} id={b} />; break;
     case 'clips': page = <ClipsPage />; break;
     case 'placement': page = <PlacementPage />; break;
