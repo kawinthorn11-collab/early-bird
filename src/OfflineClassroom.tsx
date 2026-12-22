@@ -9,6 +9,8 @@ import FullLesson from './FullLesson';
 import { PracticeMaterial, PracticeFeedback } from './PracticeNotes';
 import { AnswerOptions } from './AnswerOptions';
 import { PracticePair } from './PracticePair';
+import { FirstShiftMap } from './FirstShiftMap';
+import { firstShift, shiftProgress, type ShiftJob } from './firstShift';
 import { roleRounds } from './dialoguePractice';
 import { Icon } from './Icon';
 import '@fontsource/prompt/thai-600.css';
@@ -25,6 +27,7 @@ import './lodge.css';
 import './study-room.css';
 import './course-stages.css';
 import './practice-notes.css';
+import './role-shelf.css';
 import './offline-classroom.css';
 
 const books=Object.values(import.meta.glob<Episode>('../content/b2/episodes/*.json',
@@ -35,9 +38,10 @@ const quiet=()=>{ dispatchEvent(new Event('eb-listen')); stopAll(); };
 type View='lesson'|'talk'|'quiz';
 function address() {
   const [id, tab]=location.hash.slice(1).split('/');
-  const ep=courses.get(id)??books[0];
+  const job=id==='denali'?firstShift.find(s=>s.key===tab):undefined;
+  const ep=courses.get(job?.key.split('-')[0]??id)??books[0];
   const mode:View=tab==='quiz'?'quiz':tab==='talk' && ep.rehearsals?.length?'talk':'lesson';
-  return {ep,mode};
+  return {ep,mode,shift:id==='denali',job};
 }
 
 function Workout({ep,visible}:{ep:Episode;visible:boolean}) {
@@ -118,7 +122,7 @@ function Lesson({ep,mode}:{ep:Episode;mode:View}){
       <a href={'#'+ep.id+'/quiz'} aria-current={mode==='quiz'?'page':undefined}>แบบฝึก {ep.quiz.length} ข้อ</a>
     </nav>
     {mode==='lesson' && <FullLesson ep={ep} reveal={viewed} onEnd={()=>finish(true)}/>}
-    {mode==='talk' && talks.map(round=><PracticePair key={round.key} round={round}/>)}
+    {mode==='talk' && talks.map(round=><PracticePair key={round.key} round={round} stage/>)}
     <Workout ep={ep} visible={mode==='quiz'}/>
     <div className="portable-footer">
       <a href={'index.html#'+ep.id+'/minute'}>ฝึก 1 นาที</a>
@@ -128,13 +132,44 @@ function Lesson({ep,mode}:{ep:Episode;mode:View}){
     <p className="portable-note">ฝึกในเครื่อง · สลับแท็บด้านบนได้โดยยังเก็บคำตอบชุดนี้ไว้ ย้ายด่านหรือปิดหน้านี้เพื่อจบรอบ คะแนนไม่ส่งเข้าบัญชี</p>
   </main>;
 }
+function Job({ep,job,completed,finish}:{
+  ep:Episode; job:ShiftJob; completed:Set<string>; finish:()=>void;
+}){
+  const round=roleRounds(ep).find(r=>r.key===job.key)!;
+  const {next}=shiftProgress(completed);
+  return <>
+    <div className="portable-head"><a href="#denali"><Icon name="left" size={16}/> กะแรก</a>
+      <span>งาน {firstShift.indexOf(job)+1} / 7 · {ep.level} · {ep.id}</span></div>
+    <h1>{job.title}</h1>
+    <PracticePair key={job.key} round={round} job={job} stage onCompare={finish}/>
+    <div className="portable-footer">
+      <a href={'#'+ep.id}>ฟังบทสอน</a>
+      {completed.has(job.key) && next ?
+        <a href={'#denali/'+next.key}>งานถัดไป <Icon name="arrow" size={17}/></a> :
+        <a href="#denali">{next?'เลือกงานอื่น':'ดูกะที่จบแล้ว'} <Icon name="arrow" size={17}/></a>}
+    </div>
+    <p className="portable-note">ฟังให้จบ ลองเล่นเป็น {job.role} แล้วตอบนอกบทและเปิดดูตัวอย่างเพื่อจบงาน</p>
+  </>;
+}
+
 function Classroom(){
-  const [{ep,mode},set]=useState(address);
+  const [{ep,mode,shift,job},set]=useState(address);
+  const [completed,mark]=useState(new Set<string>());
+  useLayoutEffect(()=>{
+    if(shift) window.scrollTo(0,0);
+    return quiet;
+  },[shift,job]);
   useEffect(()=>{
     const jump=()=>set(address());
     addEventListener('hashchange',jump);
     return ()=>removeEventListener('hashchange',jump);
   },[]);
+  if(shift) return <main className="portable">
+    {job ? <Job key={job.key} ep={ep} job={job} completed={completed}
+      finish={()=>mark(prev=>new Set(prev).add(job.key))}/> :
+      <FirstShiftMap offline done={completed} open={key=>{location.hash='denali/'+key;}}
+        exit={()=>{location.href='index.html';}}/>}
+  </main>;
   return <Lesson key={ep.id} ep={ep} mode={mode}/>;
 }
 createRoot(document.getElementById('root')!).render(<Classroom/>);

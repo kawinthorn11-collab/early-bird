@@ -322,6 +322,19 @@
     "I'll allow twenty-seven minutes for writing so I still have five to review the essay."
    ],
    "goal": "แบ่งเวลาซ้อมเขียนและตรวจว่ามีเวลาตอบโจทย์ครบทุกส่วนก่อนหมดเวลา",
+   "listenFor": {
+    "question": "If planning takes eight minutes, how much time remains for writing after reserving time to check?",
+    "options": [
+     "30 minutes",
+     "27 minutes",
+     "32 minutes"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "หักเวลาเตรียมแปดนาทีและเวลาตรวจอีกห้านาทีออกจากสี่สิบนาที ฟังตัวเลขที่แก้ในแผนที่สอง",
+    "focus": "review",
+    "meaning": "Read something again to check it or make it better."
+   },
    "extra": "What will you check first in the final five minutes?",
    "answer": "I'd reread the question and check that I've answered every part."
   }

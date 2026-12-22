@@ -334,6 +334,19 @@
     "We took twice as many orders. That's when we need another server."
    ],
    "goal": "พาคนฟังอ่านกราฟด้วยคำบอกตำแหน่งและสรุปว่าตัวเลขเกี่ยวกับกะงานอย่างไร",
+   "listenFor": {
+    "question": "Why does Pete want an extra server at lunchtime?",
+    "options": [
+     "Orders doubled compared with the previous hour.",
+     "Half the team went on break.",
+     "Orders fell by half."
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "twice as many หมายถึงสองเท่าของช่วงที่ใช้เทียบ ใช้สัดส่วนนี้อธิบายการขอคนเพิ่ม",
+    "focus": "twice as many",
+    "meaning": "Double the number of people or things."
+   },
    "extra": "Tell us what you would do if the peak moved to two in the afternoon.",
    "answer": "I'd schedule an extra server for two and move our break to a quieter hour."
   }

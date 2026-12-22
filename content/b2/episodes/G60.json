@@ -349,6 +349,19 @@
     "If we were to label each tray, the kitchen might find it easier to keep track."
    ],
    "goal": "เริ่มจากจุดที่ควรเปลี่ยน แล้วเสนอทางแก้แบบสมมติโดยไม่กล่าวโทษ",
+   "listenFor": {
+    "question": "What small change would Pete try before replacing the system?",
+    "options": [
+     "Put a label on every tray.",
+     "Take fewer orders.",
+     "Move the kitchen."
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "If we were to นำข้อเสนอแบบนุ่มนวล ฟังการกระทำก่อนผลที่คาดด้วย might",
+    "focus": "keep track",
+    "meaning": "Follow what is happening so you know where things stand."
+   },
    "extra": "How could you disagree politely with a manager who wants to cancel the trial?",
    "answer": "I understand the concern. Could we try one more week before we decide?"
   }

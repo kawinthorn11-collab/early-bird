@@ -339,6 +339,19 @@
     "I like noticing a phrase I missed the day before. That little reward keeps me curious."
    ],
    "goal": "เล่าเหตุการณ์จริงของตัวเองโดยจับคู่สิ่งกระตุ้นกับพฤติกรรมที่ทำซ้ำ",
+   "listenFor": {
+    "question": "What triggers Pete's morning listening habit?",
+    "options": [
+     "Looking at his phone",
+     "Hearing the kettle",
+     "Finding yesterday's notes"
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "cue คือสัญญาณให้เริ่มทำบางอย่าง แยกจาก reward ซึ่งช่วยให้อยากทำต่อ",
+    "focus": "cue",
+    "meaning": "A sign that reminds you to start doing something."
+   },
    "extra": "What everyday event could become a cue for a short practice session?",
    "answer": "I could listen to one English conversation while I make breakfast."
   }

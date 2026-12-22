@@ -268,6 +268,19 @@
   {
    "topic": "life",
    "goal": "จับความหมายสำนวนในกลุ่มเพื่อนโดยฟังว่าอีกฝ่ายอยากรู้อะไร",
+   "listenFor": {
+    "question": "Why did Tom leave the club?",
+    "options": [
+     "He argued with the team.",
+     "He moved out of town.",
+     "He got a part-time job."
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "it's not that deep ช่วยคลายข้อสงสัย แล้ว just นำเหตุผลจริงที่เรียบง่ายกว่าที่เพื่อนคิด",
+    "focus": "it's not that deep",
+    "meaning": "A casual way to say something is simpler or less serious than it seems."
+   },
    "extra": "How could you tell a friend you'd rather let Tom explain the story himself?",
    "answer": "I think Tom should tell you himself. Want me to ask him?"
   }

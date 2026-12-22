@@ -339,6 +339,19 @@
     "Leaving out new employees could distort the picture of workplace satisfaction."
    ],
    "goal": "อธิบายหลักฐานที่รองรับข้อสรุปและสิ่งที่อาจบั่นทอนความน่าเชื่อถือ",
+   "listenFor": {
+    "question": "What could weaken the conclusion about workplace satisfaction?",
+    "options": [
+     "An interview with every employee",
+     "The absence of new employees' views",
+     "A focus on recent hires alone"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "Leaving out บอกว่ากลุ่มใดตกหล่นไป แล้ว could distort บอกผลต่อความน่าเชื่อถือของข้อสรุป",
+    "focus": "distort",
+    "meaning": "Give a misleading or inaccurate picture of something."
+   },
    "extra": "What would a more representative study entail?",
    "answer": "It would involve interviewing new staff as well as experienced workers."
   }

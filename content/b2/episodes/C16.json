@@ -414,6 +414,19 @@
     "There's a baggage room next to the front desk."
    ],
    "goal": "ฟังคำอังกฤษแบบบริติชแล้วทวนด้วยคำอเมริกันที่มีความหมายเดียวกัน",
+   "listenFor": {
+    "question": "How can the guest reach the car park?",
+    "options": [
+     "Walk behind the front desk.",
+     "Take the elevator on the left.",
+     "Go past the baggage room."
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "lift กับ elevator มีความหมายเดียวกัน เช่นเดียวกับ car park และ parking lot ให้จับทิศทาง left ด้วย",
+    "focus": "parking lot",
+    "meaning": "An area where people can leave their cars."
+   },
    "extra": "How would you direct an American guest to the lift?",
    "answer": "The elevator is on your right, just past the front desk."
   }

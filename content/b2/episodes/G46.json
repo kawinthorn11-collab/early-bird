@@ -363,6 +363,19 @@
     "Long-term changes in demand for late-night transport among students."
    ],
    "goal": "หาคำนามหลักก่อน แล้วขยายทั้งข้างหน้าและข้างหลังให้ตรงประเด็น",
+   "listenFor": {
+    "question": "Whose travel demand will the revised title focus on?",
+    "options": [
+     "Shift workers",
+     "All residents",
+     "Students"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "ฟังส่วนท้ายหลัง among เพื่อระบุว่าความต้องการที่วัดเป็นของกลุ่มไหน",
+    "focus": "long-term",
+    "meaning": "Lasting for a long period of time."
+   },
    "extra": "What is the main noun in that title?",
    "answer": "The main noun is changes. The rest tells us what kind of changes."
   }

@@ -412,6 +412,19 @@
     "I would describe a specific problem and explain how the proposed solution would address it."
    ],
    "goal": "ฟังว่าโจทย์ให้เปรียบเทียบสองมุมมองหรือให้เสนอวิธีแก้ปัญหา",
+   "listenFor": {
+    "question": "What will Pete include when asked to discuss both views?",
+    "options": [
+     "Only his own opinion",
+     "A problem and its solution",
+     "A strong reason for each side"
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "จับคำว่า each ที่ชี้ว่าต้องอธิบายสองฝ่าย ส่วนความเห็นตัวเองเขาจะเพิ่มเมื่อโจทย์ขอ",
+    "focus": "if requested",
+    "meaning": "When someone asks you to do it."
+   },
    "extra": "Name a problem caused by traffic and a solution that targets that problem.",
    "answer": "Traffic can make workers late. A dedicated bus lane could make journey times more predictable."
   }

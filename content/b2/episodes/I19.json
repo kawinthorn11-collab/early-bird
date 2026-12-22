@@ -396,6 +396,19 @@
     "The date led me to a paragraph that also mentioned the event I was looking for."
    ],
    "goal": "ฝึกอ่านเพื่อหาเบาะแสก่อนตัดสินใจว่าจะข้ามคำถามไหนแล้วค่อยกลับมา",
+   "listenFor": {
+    "question": "How did searching for a date help Pete?",
+    "options": [
+     "It led him to a paragraph about the original event.",
+     "It showed him which answer was false.",
+     "It let him avoid reading the paragraph."
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "จับ led me to ตามด้วยจุดที่พบข้อมูล แล้วฟัง also เพื่อรู้ว่ามีเบาะแสอีกข้ออยู่ที่เดียวกัน",
+    "focus": "mentioned",
+    "meaning": "Spoke or wrote briefly about something."
+   },
    "extra": "Which clue would you scan for in a passage about the opening of a museum?",
    "answer": "I'd look for a year or a phrase like first opened."
   }

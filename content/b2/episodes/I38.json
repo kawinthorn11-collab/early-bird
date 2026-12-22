@@ -308,6 +308,19 @@
   {
    "topic": "study",
    "goal": "ฟังข้อดีของสองวิธีเก็บข้อมูลก่อนแนะนำวิธีที่เหมาะกับคำถาม",
+   "listenFor": {
+    "question": "Which research plan wins support in the end?",
+    "options": [
+     "Only an online survey",
+     "A paper survey followed by a few interviews",
+     "Long interviews with every student"
+    ],
+    "answer": 1,
+    "turn": 5,
+    "note": "ฟังข้อเสนอท้ายสุดที่มี then คั่นสองขั้นตอน ก่อนที่ผู้สอนจะเรียกวิธีนี้ว่า mixed approach",
+    "focus": "survey",
+    "meaning": "A set of questions used to collect information from a group."
+   },
    "extra": "When would you choose an interview over a written survey?",
    "answer": "I'd use an interview if I needed to ask why someone changed their mind."
   }

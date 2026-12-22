@@ -10,6 +10,7 @@
 
 - [แผนที่บทเรียน](https://kawinthorn11-collab.github.io/early-bird/#/path) มี 246 ด่านใน 52 สัปดาห์และข้อสอบจำลอง 10 ชุด ฟังฉากสั้น จับวลี ดูคลิป เช็กความเข้าใจ แล้วฝึกใช้ทีละ 4 ข้อ กดพักหรือเลือกโฟกัสได้ มีบทสอนเต็มและชีท A4 ประจำด่าน
 - [สมุดฝึกฟัง A4 ด่านละหน้า](https://kawinthorn11-collab.github.io/early-bird/sheets/fieldbook.pdf) แตะหรือสแกน QR เพื่อฟังสถานการณ์ ลองตอบด้วยคำของตัวเอง มี [สรุปบทเรียนพร้อมแบบฝึกและเฉลย](https://kawinthorn11-collab.github.io/early-bird/sheets/all.pdf) ครบ 52 สัปดาห์
+- [กะแรกที่เดนาลี](https://kawinthorn11-collab.github.io/early-bird/#/path/roles/denali) ฝึก 7 งานพร้อมโจทย์เปลี่ยนสถานการณ์และ [สมุดฝึก A4 กรอกได้](https://kawinthorn11-collab.github.io/early-bird/sheets/first-shift.pdf)
 - [สวมบทสนทนา](https://kawinthorn11-collab.github.io/early-bird/#/path/roles) 250 ฉากครบ 246 ด่าน ฟัง เลือกตัวละคร ลองตอบนอกบท แล้วเทียบกับตัวอย่าง หรือเริ่มที่ [สั่งเครื่องดื่ม](https://kawinthorn11-collab.github.io/early-bird/#/path/roles/T03-1)
 - [คลิปประจำด่าน](https://kawinthorn11-collab.github.io/early-bird/#/path/videos) 246 เรื่อง รวม [คลิปสั้นไม่เกิน 3 นาที](https://kawinthorn11-collab.github.io/early-bird/#/path/videos/short) 196 เรื่อง ชมผ่านตัวเล่น YouTube และเลือกฉบับ MP4 ที่ผู้จัดทำเผยแพร่ใน 193 บท
 - [ห้องสมุด](https://kawinthorn11-collab.github.io/early-bird/#/books) หนังสือภาพพร้อมเสียง 200 เล่มและ PDF จากผู้จัดทำ 125 เล่ม ยืมได้ครั้งละ 3 เล่ม เล่มละ 7 วัน แตะคำเพื่อเก็บความหมายภาษาอังกฤษและตัวอย่าง

@@ -328,6 +328,19 @@
   {
    "topic": "life",
    "goal": "แสดงความยินดีให้ตรงอารมณ์แล้วถามต่อเกี่ยวกับงานใหม่",
+   "listenFor": {
+    "question": "What does Ryan still need for the internship?",
+    "options": [
+     "A new phone",
+     "A bus ticket",
+     "A laptop"
+    ],
+    "answer": 2,
+    "turn": 5,
+    "note": "ฟังเสียงปฏิเสธ don't have สิ่งที่ตามมาคือปัญหาที่เพื่อนชวนไปแก้วันพรุ่งนี้",
+    "focus": "yep",
+    "meaning": "A casual way to say yes."
+   },
    "extra": "Your friend just got an internship. Congratulate them and ask one question.",
    "answer": "That's brilliant! When do you start?"
   }

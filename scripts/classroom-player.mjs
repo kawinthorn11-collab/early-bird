@@ -28,6 +28,7 @@ export async function buildClassroomPlayer(folder,episodes) {
   };
   for(const {id,scenes,rehearsals} of episodes){
     for(const [i,r] of rehearsals.entries()) {
+      for(const label of ['focus','meaning']) copy('denali/usage/'+id+'-'+(i+1)+'-'+label+'.mp3');
       const parts=r.lines ? [1,2,3,4,'extra','answer'] : ['extra','answer'];
       for(const part of parts) copy('denali/partners/'+id+'-'+(i+1)+'-'+part+'.mp3');
     }
@@ -39,6 +40,10 @@ export async function buildClassroomPlayer(folder,episodes) {
     const media=art[id]?.length?art[id]:(pictures[id]??[]).filter(Boolean).map(p=>'pics/'+p.file);
     media.forEach(copy);
   }
+  for (const {key} of get('content/b2/first-shift.json')){
+    for (const part of ['prompt','answer','variation','model']) copy('denali/usage/'+key+'-job-'+part+'.mp3');
+  }
+  for (const image of ['pete-punch','reading-pals','listen-pals','clearing','morning']) copy('denali/'+image+'.webp');
   for(const mood of ['calm','think','talk','wow'])copy('art/marco-'+mood+'.png');
   const result=await build({
     root:ROOT,configFile:false,envDir:false,publicDir:false,logLevel:'error',base:'./',

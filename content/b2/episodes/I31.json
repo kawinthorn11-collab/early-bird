@@ -368,6 +368,19 @@
     "The footbridge still crosses the river just north of the market."
    ],
    "goal": "เล่าแผนที่เก่าและใหม่โดยบอกทั้งตำแหน่งและการเปลี่ยนการใช้งาน",
+   "listenFor": {
+    "question": "Which feature stayed in its original location?",
+    "options": [
+     "The cafés",
+     "The small shops",
+     "The footbridge"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "จับ still เพื่อหาจุดที่ไม่เปลี่ยนแปลง จากนั้นใช้ north of the market ช่วยวางตำแหน่งบนแผนที่",
+    "focus": "footbridge",
+    "meaning": "A narrow bridge built for people to walk across."
+   },
    "extra": "Give an overview of the waterfront without listing every building.",
    "answer": "The eastern waterfront has shifted from storage to shops and cafés, while the footbridge remains."
   }

@@ -367,6 +367,19 @@
     "Not quite. A number of students still have trouble getting here by eight."
    ],
    "goal": "สังเกตกริยาหลัง the number of กับ a number of เมื่อสรุปผลสำรวจ",
+   "listenFor": {
+    "question": "What problem remains despite the overall improvement?",
+    "options": [
+     "Some students struggle to arrive by eight.",
+     "More students are arriving late than before.",
+     "Everyone dislikes the new timetable."
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "a number of หมายถึงนักศึกษาจำนวนหนึ่ง ส่วน the number ก่อนหน้านี้หมายถึงตัวเลขรวม",
+    "focus": "a number of",
+    "meaning": "Several people or things."
+   },
    "extra": "Report one change in the number of people using the library.",
    "answer": "The number of people using the library has doubled since May."
   }

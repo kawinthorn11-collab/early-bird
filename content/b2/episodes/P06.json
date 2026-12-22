@@ -257,6 +257,19 @@
     "Yes, I'll pick it up on my way out."
    ],
    "goal": "เชื่อมเสียงท้ายคำไปยังสระต้นคำถัดไปใน turn it on และ pick it up",
+   "listenFor": {
+    "question": "What will Pete pick up on his way out?",
+    "options": [
+     "His bag",
+     "The desk lamp",
+     "A key"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "ฟัง pick it up เป็นกลุ่มเดียว แล้วตามหา it จากสิ่งที่เพิ่งถูกถามถึงบนพื้น",
+    "focus": "on my way out",
+    "meaning": "As I am leaving a place."
+   },
    "extra": "Ask someone to turn off a light and put away a book.",
    "answer": "Could you turn off the light and put the book away?"
   }

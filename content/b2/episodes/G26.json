@@ -427,6 +427,19 @@
     "No, the owners had it replaced last winter."
    ],
    "goal": "เล่าความเชื่อเกี่ยวกับอาคารเก่า แยกสิ่งที่เล่ากันมากับงานที่เจ้าของจ้างทำ",
+   "listenFor": {
+    "question": "Which part of the mill did the owners have replaced last winter?",
+    "options": [
+     "The stairs",
+     "The roof",
+     "The windows"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "it ใน had it replaced ย้อนกลับไปหาส่วนของโรงสีที่ไกด์เพิ่งถามถึง",
+    "focus": "had it replaced",
+    "meaning": "Arranged for someone to put a new one in its place."
+   },
    "extra": "What is your hometown known for?",
    "answer": "My hometown is known for its weekend market."
   }

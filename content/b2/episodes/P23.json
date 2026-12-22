@@ -334,6 +334,19 @@
     "I listen again from the beginning and try to follow the speaker without looking at the words on the screen."
    ],
    "goal": "ฟังจนจบช่วงเหตุผลก่อนพูดตาม แล้วขยายเป็นคำตอบสองประโยคต่อเนื่อง",
+   "listenFor": {
+    "question": "What does Pete do immediately after identifying the main idea?",
+    "options": [
+     "Read the whole script aloud",
+     "Listen again without looking at the screen",
+     "Break the answer into breath-sized phrases"
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "ตามสัญญาณลำดับ First แล้ว Then การฟังโดยไม่ดูจอเป็นอีกขั้นในช่วงท้าย",
+    "focus": "in one breath",
+    "meaning": "Without stopping to breathe in again."
+   },
    "extra": "Explain how you practice a difficult sentence from start to finish.",
    "answer": "I listen once, repeat short groups of words, then put the whole sentence together."
   }

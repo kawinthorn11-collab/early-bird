@@ -57,13 +57,13 @@ export default defineConfig(({ mode }) => ({
           return JSON.stringify(course.units.map((unit: { id:string; title_th:string }) => [unit.id, unit.title_th]));
         }
         if (id.endsWith('.json?roles')) {
-          // Names and learning goals are searchable. Keep the script and follow-up answers in the lesson chunk.
+          // Make each phrase searchable while the full script, quiz and definitions stay in the lesson chunk.
           const lesson = JSON.parse(source);
           type Cast = { head:string; cast:{name:string}[]; turns:unknown[] };
           const scenes = lesson.scenes.filter((s:{k:string})=>s.k==='dialogue');
-          const items = (lesson.rehearsals ?? []).map((r:Cast & {topic:string;goal:string;lines?:string[]},i:number)=>{
+          const items = (lesson.rehearsals ?? []).map((r:Cast & {topic:string;goal:string;lines?:string[];listenFor:{focus:string}},i:number)=>{
             const scene:Cast = r.lines ? r : scenes[i];
-            return {head:scene.head,topic:r.topic,goal:r.goal,names:scene.cast.map(c=>c.name),count:r.lines?.length ?? scene.turns.length};
+            return {head:scene.head,topic:r.topic,goal:r.goal,focus:r.listenFor.focus,names:scene.cast.map(c=>c.name),count:r.lines?.length ?? scene.turns.length};
           });
           return JSON.stringify({id:lesson.id,items});
         }

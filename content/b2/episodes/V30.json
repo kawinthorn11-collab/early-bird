@@ -330,6 +330,19 @@
     "It covers only one month. The implication for exam season is still unclear."
    ],
    "goal": "เชื่อม evidence, implication และ limitation เพื่อสรุปงานสำรวจหนึ่งชิ้น",
+   "listenFor": {
+    "question": "Why might the library evidence not apply during exams?",
+    "options": [
+     "The data only covers exam season.",
+     "Only one month of visits was recorded.",
+     "No opening times were recorded."
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "only one month จำกัดช่วงข้อมูล ทำให้ยังสรุปพฤติกรรมในฤดูสอบไม่ได้",
+    "focus": "implication",
+    "meaning": "A possible effect or meaning of a finding."
+   },
    "extra": "Give me a reason to collect more evidence before changing the hours.",
    "answer": "Exam season might bring more students to the library early in the morning."
   }

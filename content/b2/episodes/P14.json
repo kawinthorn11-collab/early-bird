@@ -414,6 +414,19 @@
   {
    "topic": "work",
    "goal": "เทียบน้ำเสียงที่ยังมีข้อกังวลกับเสียงที่ชมจริงใจ แล้วพูดตามทีละช่วง",
+   "listenFor": {
+    "question": "What bothers George about the open office?",
+    "options": [
+     "The bright lights",
+     "The noise",
+     "The desks"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "ฟังช่วงเว้นจังหวะก่อน but และคำที่ถูกเน้นถัดมา hardly hear บอกว่าปัญหารบกวนมากแค่ไหน",
+    "focus": "I can hardly hear myself think",
+    "meaning": "The noise makes it very difficult for me to concentrate."
+   },
    "extra": "Tell me one thing you like about your workspace and one thing you'd change.",
    "answer": "I like the big windows. I'd move the desks a little farther apart."
   }

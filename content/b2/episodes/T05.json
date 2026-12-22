@@ -325,6 +325,19 @@
   {
    "topic": "study",
    "goal": "แสดงจุดยืนเรื่องเรียนออนไลน์ แล้วต่อยอดจากความเห็นเพื่อน",
+   "listenFor": {
+    "question": "What solution do the students agree on in the end?",
+    "options": [
+     "Combining online and in-person classes",
+     "Taking every class online",
+     "Stopping all recorded lessons"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "I see your point แสดงว่ายอมรับเหตุผลอีกฝั่ง จากนั้น a mix of both เป็นข้อเสนอร่วม",
+    "focus": "I see your point",
+    "meaning": "I understand the reason behind your opinion."
+   },
    "extra": "What kind of class would you prefer to attend in person? Why?",
    "answer": "I'd prefer to attend cooking classes in person so the teacher could check my technique."
   }

@@ -349,6 +349,19 @@
   {
    "topic": "travel",
    "goal": "เสนอความเห็นเรื่องจำกัดนักท่องเที่ยว แล้วสรุปจุดที่เห็นตรงกัน",
+   "listenFor": {
+    "question": "What alternative to a ban does the speaker propose?",
+    "options": [
+     "Close the islands all year.",
+     "Spread visits throughout the year.",
+     "Limit all visits to one month."
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "ฟังข้อเสนอก่อน rather than ซึ่งใช้แยกวิธีที่ผู้พูดอยากลองออกจากวิธีที่หลีกเลี่ยง",
+    "focus": "That's a fair point",
+    "meaning": "A way to accept that someone has given a good reason."
+   },
    "extra": "Suggest one way to welcome visitors while protecting a popular place.",
    "answer": "We could offer timed visits and use part of the ticket price to maintain the trail."
   }

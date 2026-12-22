@@ -363,6 +363,19 @@
     "Last Sunday I watched a child teaching his grandfather to fly a kite. They were both laughing so hard that I started laughing, too."
    ],
    "goal": "ตอบสั้นพร้อมเหตุผลหนึ่งข้อ ก่อนขยายเป็นภาพสถานที่และความทรงจำ",
+   "listenFor": {
+    "question": "What made the visit to the park memorable?",
+    "options": [
+     "A grandfather teaching a child to ride a bike",
+     "A lesson from a park employee",
+     "A child showing his grandfather how to fly a kite"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "ฟังว่าใครอยู่หน้า teaching เพื่อจับทิศทางของการสอน เหตุการณ์นี้เด็กเป็นคนสอน",
+    "focus": "laughing so hard",
+    "meaning": "Laughing very strongly and with great enjoyment."
+   },
    "extra": "Describe a place you enjoy visiting and explain why it matters to you.",
    "answer": "I like the little café near campus. It's where I met my closest friend."
   }

@@ -396,6 +396,19 @@
     "Once the last guest arrives, I'll take you through to the dining room."
    ],
    "goal": "แบ่งคำต้อนรับเป็นช่วงความหมาย หยุดสั้น ๆ ก่อนบอกทาง",
+   "listenFor": {
+    "question": "Where should the guests wait at first?",
+    "options": [
+     "By the fireplace",
+     "In the dining room",
+     "Outside the front door"
+    ],
+    "answer": 0,
+    "turn": 2,
+    "note": "แบ่งคำบอกทางเป็นสามช่วง เข้าประตู เลี้ยวซ้าย แล้วจึงถึงตำแหน่งหลัง wait by",
+    "focus": "by the fireplace",
+    "meaning": "Close to the spot in a room where a fire can burn safely."
+   },
    "extra": "Welcome a group and give two directions with a short pause between them.",
    "answer": "Welcome to the lodge. Go through those doors, then turn right at the stairs."
   }

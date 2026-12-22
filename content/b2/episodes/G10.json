@@ -327,6 +327,19 @@
     "Yes, the name on the tag is Lee."
    ],
    "goal": "พูดถึงของที่เพิ่งเจอด้วย a หรือ an แล้วใช้ the เมื่อทั้งคู่รู้ว่าชิ้นไหน",
+   "listenFor": {
+    "question": "Whose name is on the bag tag?",
+    "options": [
+     "Pete",
+     "Lee",
+     "The driver's name"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "ฟังชื่อที่ตามหลัง the name on the tag is ระวังอย่าเดาจากชื่อคู่สนทนา",
+    "focus": "tag",
+    "meaning": "A small label attached to an object to give information about it."
+   },
    "extra": "You found a phone on your seat. How would you describe it to the driver?",
    "answer": "I found a phone in a green case. The phone was on the back seat."
   }

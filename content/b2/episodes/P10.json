@@ -302,6 +302,19 @@
     "I've got a few in my bag. They should be enough."
    ],
    "goal": "ลองพูดรูปย่อ I'll, can't และ I've สลับกับคำสั้นที่ไม่ลงน้ำหนัก",
+   "listenFor": {
+    "question": "When can Pete look at the bike?",
+    "options": [
+     "After work",
+     "Right now",
+     "Before work"
+    ],
+    "answer": 0,
+    "turn": 2,
+    "note": "เสียง can't อาจฟังไม่ชัด ให้ใช้ right now และเวลาใหม่ที่ตามหลัง but ช่วยยืนยัน",
+    "focus": "have a look",
+    "meaning": "Examine something briefly to see what is going on."
+   },
    "extra": "Tell me one thing you can't do now but you'll do later.",
    "answer": "I can't fix the bike right now, but I'll check it this evening."
   }

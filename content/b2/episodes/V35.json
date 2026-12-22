@@ -338,6 +338,19 @@
     "It means there's none left. For example, we've run out of clean mugs."
    ],
    "goal": "เลือกวลีที่ใช้จริง อธิบายความหมายเป็นอังกฤษ แล้วลองยกตัวอย่างใหม่",
+   "listenFor": {
+    "question": "If the team has run out of clean mugs, what is true?",
+    "options": [
+     "No clean mugs are left.",
+     "The mugs have just been washed.",
+     "Only a few mugs are dirty."
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "ผู้พูดบอกความหมายด้วย none left ก่อนยกตัวอย่าง ให้สังเกตว่าของที่หมดคือแก้วที่สะอาด",
+    "focus": "run out of",
+    "meaning": "Use all of something so there is none left."
+   },
    "extra": "Choose another expression and teach it to me with your own example.",
    "answer": "To fill in for someone means to do their job for a while. I filled in for Sam on Monday."
   }

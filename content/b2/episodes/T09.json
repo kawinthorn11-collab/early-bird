@@ -388,6 +388,19 @@
   {
    "topic": "study",
    "goal": "แสดงความเห็นต่างเรื่องเช็กชื่อเรียนโดยยอมรับเหตุผลของเพื่อนก่อน",
+   "listenFor": {
+    "question": "What compromise ends the discussion about attendance?",
+    "options": [
+     "Replace lectures with recordings.",
+     "Require a minimum level of attendance.",
+     "Require everyone to attend every session."
+    ],
+    "answer": 1,
+    "turn": 7,
+    "note": "middle ground เป็นทางสายกลาง คำว่า minimum บอกว่าจะกำหนดเพียงเกณฑ์ขั้นต่ำ",
+    "focus": "middle ground",
+    "meaning": "A solution that people with different opinions can accept."
+   },
    "extra": "Suggest a compromise between compulsory attendance and complete flexibility.",
    "answer": "Students could attend the workshops in person and watch the lectures online."
   }

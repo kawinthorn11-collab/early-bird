@@ -332,6 +332,19 @@
     "That's because the last one leaves before the evening shift ends. Let's try a later service on Fridays."
    ],
    "goal": "วางจุดยืนก่อน แล้วตอบข้อกังวลของผู้อ่านด้วยตัวอย่างสั้น ๆ",
+   "listenFor": {
+    "question": "Why does Pete think the late buses look empty?",
+    "options": [
+     "They leave before evening workers finish.",
+     "The fares rise after dinner.",
+     "There are no evening shifts on Fridays."
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "That's because บอกเหตุผล ส่วน before ชี้ว่ารถรอบสุดท้ายกับเวลาเลิกงานยังไม่ตรงกัน",
+    "focus": "evening shift",
+    "meaning": "A period of work during the later part of the day."
+   },
    "extra": "Give me a one-sentence opening for your article.",
    "answer": "When a shift ends at ten and the last bus leaves at nine, who gets left behind?"
   }

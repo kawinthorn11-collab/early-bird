@@ -327,6 +327,19 @@
     "I'll ask the examiner to repeat it, then answer as directly as I can."
    ],
    "goal": "ซ้อมรับมือจังหวะที่คิดคำตอบไม่ออก แล้วตอบด้วยประโยคที่เป็นของตัวเอง",
+   "listenFor": {
+    "question": "What will Pete do if the question itself is unclear?",
+    "options": [
+     "Start an unrelated example.",
+     "Ask to hear it again.",
+     "Say nothing until the next question."
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "แยกความรู้สึกประหลาดใจกับการฟังโจทย์ไม่เข้าใจ กรณีหลังเขาจะขอให้ผู้ถามพูดซ้ำ",
+    "focus": "repeat",
+    "meaning": "Say the same thing again."
+   },
    "extra": "How would you ask someone to repeat a question politely?",
    "answer": "I'm sorry, could you repeat the question, please?"
   }

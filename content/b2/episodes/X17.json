@@ -387,6 +387,19 @@
     "Then the customer is responsible for arranging transport."
    ],
    "goal": "ฟังคำที่ใช้กับสัญญาและความรับผิดชอบ แล้วเลือกบุพบทให้เข้ากับความหมาย",
+   "listenFor": {
+    "question": "Who arranges transport for an address outside the city?",
+    "options": [
+     "The customer",
+     "The local sales team",
+     "The supplier's driver"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "จับคู่เงื่อนไข outside the city กับประธานหน้าวลี responsible for เพื่อรู้ว่าเป็นหน้าที่ใคร",
+    "focus": "responsible for",
+    "meaning": "Having the duty to take care of something."
+   },
    "extra": "Explain who is responsible for an order going to another town.",
    "answer": "The customer is responsible for arranging transport outside the city."
   }

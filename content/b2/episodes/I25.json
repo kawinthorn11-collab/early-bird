@@ -383,6 +383,19 @@
     "I'll use two short headings and put one number beside each."
    ],
    "goal": "จดเฉพาะคำหลัก แล้วแก้ตัวเลขเมื่อได้ยินผู้บรรยายทวนข้อมูลใหม่",
+   "listenFor": {
+    "question": "How many people took part in the main study?",
+    "options": [
+     "90",
+     "60",
+     "150"
+    ],
+    "answer": 0,
+    "turn": 1,
+    "note": "Sorry ส่งสัญญาณแก้ข้อมูล จับคู่ sixty กับ pilot แล้วแยก ninety ไว้ใต้ main study",
+    "focus": "pilot",
+    "meaning": "A small study used to try a method before a larger study."
+   },
    "extra": "Without looking back, how many people were in the main study?",
    "answer": "There were ninety people in the main study."
   }

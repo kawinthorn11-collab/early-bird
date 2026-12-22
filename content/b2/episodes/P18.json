@@ -352,6 +352,19 @@
     "Around ten. I'll pick you up on the way."
    ],
    "goal": "ฟังรูปเต็มบนหน้าจอเทียบกับเสียงคำที่พูดติดกันในประโยคชวนเพื่อน",
+   "listenFor": {
+    "question": "What is Pete planning for the weekend?",
+    "options": [
+     "Going on a solo trip",
+     "Picking up new furniture for himself",
+     "Helping a friend move"
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "หลัง going to ที่พูดรวบ ให้เน้นฟัง help กับ move เพื่อจับแผนหลัก",
+    "focus": "come along",
+    "meaning": "Join someone who is going somewhere."
+   },
    "extra": "Ask a friend what they're going to do after class.",
    "answer": "What are you going to do after class?"
   }

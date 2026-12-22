@@ -338,6 +338,19 @@
     "The invoice asks for payment. The receipt shows that you've paid."
    ],
    "goal": "แยกเอกสารเรียกเก็บเงินกับหลักฐานชำระแล้ว โดยอธิบายหน้าที่เป็นอังกฤษ",
+   "listenFor": {
+    "question": "Which document shows that a payment has already been made?",
+    "options": [
+     "An invoice",
+     "A receipt",
+     "An order form"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "ฟังคู่คำ asks for กับ shows that เพื่อแยกเอกสารขอให้จ่ายจากหลักฐานว่าจ่ายแล้ว",
+    "focus": "receipt",
+    "meaning": "A document that shows you have paid for something."
+   },
    "extra": "Which document would you ask for after paying, and why?",
    "answer": "I'd ask for a receipt because it shows that I've paid."
   }

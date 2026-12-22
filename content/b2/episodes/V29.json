@@ -333,6 +333,19 @@
     "Students who can't afford the books would have equal access to the reading material."
    ],
    "goal": "อภิปรายการจัดสรรทรัพยากรโดยบอกว่าใครจะเข้าถึงหนังสือได้มากขึ้น",
+   "listenFor": {
+    "question": "Why does Pete favor a course book lending library?",
+    "options": [
+     "It would let the school sell more books.",
+     "It gives students access even if they cannot buy the books.",
+     "It would allow longer computer sessions."
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "ให้ฟังกลุ่มคนหลัง Students who แล้วจับผลดีใน equal access เพื่อหาเหตุผลของข้อเสนอ",
+    "focus": "afford",
+    "meaning": "Have enough money to pay for something."
+   },
    "extra": "What information would help you decide which books to buy?",
    "answer": "I'd check which textbooks students need most and how many copies we already have."
   }

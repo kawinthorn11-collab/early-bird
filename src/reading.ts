@@ -1,3 +1,4 @@
+import { practiceCredit } from './dialoguePractice';
 import { addDays, todayISO } from './dates';
 import { addXp, markDone, SRS_DAYS } from './store';
 import type { BookMark, BookWord, Progress, WordExample } from './types';
@@ -64,9 +65,9 @@ export function savedWords(p: Progress) {
 export const wordKey = (word: string) => word.toLowerCase().replaceAll('’', "'");
 // A prefix also distinguishes vocabulary such as "constructor" from Object properties.
 // The same word can have a different meaning in a story and in a lesson.
-export const cardKey = (word: string, lesson?: string, scene?: string) =>
-  scene ? 'en-shift-' + scene : lesson ? 'en-stage-' + lesson : 'en-' + wordKey(word);
-export const exampleKey = (card:WordExample) => cardKey(card.word,card.lesson,card.scene);
+export const cardKey = (word: string, lesson?: string, scene?: string, role?:string) =>
+  role ? 'en-role-' + role : scene ? 'en-shift-' + scene : lesson ? 'en-stage-' + lesson : 'en-' + wordKey(word);
+export const exampleKey = (card:WordExample) => cardKey(card.word,card.lesson,card.scene,card.role);
 
 export function saveWord(p: Progress, entry: WordExample) {
   const cards = p.bookWords ??= {};
@@ -74,12 +75,12 @@ export function saveWord(p: Progress, entry: WordExample) {
   const prior = cards[key];
   if (prior && 'word' in prior) return;
   const at = Date.now();
-  cards[key] = { ...entry, word: entry.lesson || entry.scene ? entry.word : wordKey(entry.word), at, saved: at, stage: 0, due: todayISO() };
+  cards[key] = { ...entry, word: entry.lesson || entry.scene || entry.role ? entry.word : wordKey(entry.word), at, saved: at, stage: 0, due: todayISO() };
   markDone(p, 'book-word');
 }
 
-export function reviewWord(p: Progress, word: string, remembered: boolean, lesson?: string, scene?: string) {
-  const card = p.bookWords?.[cardKey(word, lesson, scene)];
+export function reviewWord(p: Progress, word: string, remembered: boolean, lesson?: string, scene?: string, role?:string) {
+  const card = p.bookWords?.[cardKey(word, lesson, scene, role)];
   const today = todayISO();
   if (!card || !('word' in card) || card.due > today) return;
   card.at = Date.now();
@@ -95,7 +96,8 @@ export function recordPractice(p: Progress, id: string, label: string, response:
   const today = todayISO();
   const records = p.practice ??= {};
   const key = id + '/' + today;
-  if (!records[key]) addXp(p, 10);
+  const credit = practiceCredit(key);
+  if (!records[credit] && (!credit.startsWith('role-') || !records['job-'+credit.slice(5)])) addXp(p, 10);
   records[key] = { ...records[key], label, date: today, at: Date.now(), response: response.trim().slice(0, 400), spoken };
   markDone(p, id);
 }

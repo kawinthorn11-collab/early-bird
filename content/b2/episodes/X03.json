@@ -382,6 +382,19 @@
     "Then use the verb. Please confirm your booking by Friday."
    ],
    "goal": "เติมคำตระกูล confirm ในข้อความแจ้งลูกค้า โดยดูชนิดคำที่อยู่ข้างหน้า",
+   "listenFor": {
+    "question": "Which phrase does Pete recommend after hearing the word “written”?",
+    "options": [
+     "Written confirm",
+     "Written confirmed",
+     "Written confirmation"
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "ฟังคำบอกชนิดคำ noun แล้วมองหารูปคำนามที่ลงท้ายด้วย -ation",
+    "focus": "confirmation",
+    "meaning": "A message or document showing that an arrangement is definite."
+   },
    "extra": "Ask a guest to confirm a reservation and mention the confirmation email.",
    "answer": "Could you confirm your reservation today? We'll send you a confirmation email."
   }

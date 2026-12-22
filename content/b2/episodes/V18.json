@@ -360,6 +360,19 @@
     "I'll change the sound in the room and keep the word list and study time the same."
    ],
    "goal": "อธิบายสมมติฐาน ตัวแปร และสิ่งที่ตั้งใจควบคุมในการทดลองจำลอง",
+   "listenFor": {
+    "question": "What will Pete deliberately vary in the experiment?",
+    "options": [
+     "The sound in the room",
+     "The list of words",
+     "The study time"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "แยกสิ่งที่ตามหลัง change ออกจากสิ่งที่อยู่ระหว่าง keep กับ the same ซึ่งต้องคงไว้",
+    "focus": "the same",
+    "meaning": "Exactly as it was before, without any changes."
+   },
    "extra": "What would you measure to test that hypothesis?",
    "answer": "I'd count how many words each person remembered after the same amount of time."
   }

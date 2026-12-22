@@ -368,6 +368,19 @@
   {
    "topic": "travel",
    "goal": "จับจังหวะเปิดเรื่องบนรถโดยสารและปิดด้วยข้อคิดจากเหตุการณ์",
+   "listenFor": {
+    "question": "Who paid the storyteller's fare?",
+    "options": [
+     "The passenger behind them",
+     "The bus driver",
+     "A friend from home"
+    ],
+    "answer": 0,
+    "turn": 5,
+    "note": "Just as บอกว่าอีกเหตุการณ์กำลังจะเกิด แต่คนที่จ่ายเงินจริงเป็นประธานของ paid for me",
+    "focus": "out of nowhere",
+    "meaning": "Suddenly and in a way that nobody expected."
+   },
    "extra": "Describe a journey when a stranger helped you or you helped someone else.",
    "answer": "I missed a bus in a new town. A stranger showed me where to catch the next one."
   }

@@ -450,6 +450,19 @@
   {
    "topic": "work",
    "goal": "ต่อรองวันส่งงานด้วยการอธิบายข้อจำกัดและเสนอสิ่งที่ส่งได้ก่อน",
+   "listenFor": {
+    "question": "When is the finished brochure due under the final agreement?",
+    "options": [
+     "Wednesday morning",
+     "Tuesday afternoon",
+     "Thursday morning"
+    ],
+    "answer": 2,
+    "turn": 6,
+    "note": "just to confirm บอกว่ากำลังสรุปข้อตกลง แยก final version ออกจาก draft และ photos",
+    "focus": "just to confirm",
+    "meaning": "Used to check that everyone has understood the same details."
+   },
    "extra": "Ask for an extra day and offer to send a draft this afternoon.",
    "answer": "Could I have one extra day? I can still send you a draft this afternoon."
   }

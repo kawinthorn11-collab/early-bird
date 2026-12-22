@@ -369,6 +369,19 @@
     "Yes. If I'd known, I'd have saved the long table."
    ],
    "goal": "ย้อนคิดถึงเหตุจองโต๊ะผิด พูดถึงสิ่งที่อยากแก้และผลที่จะเปลี่ยนไป",
+   "listenFor": {
+    "question": "What went wrong with the booking?",
+    "options": [
+     "The group arrived on the wrong day.",
+     "Pete forgot the time.",
+     "Pete misread the group size."
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "ฟังรูป read A as B เพื่อรู้ว่าเห็นเลขสิบแต่เข้าใจว่าเป็นเลขสอง",
+    "focus": "booking",
+    "meaning": "An arrangement to keep a table, room or seat for someone."
+   },
    "extra": "What would you have done if the restaurant had been full?",
    "answer": "If we'd been full, I'd have called a restaurant nearby to check for a table."
   }

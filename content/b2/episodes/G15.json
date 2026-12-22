@@ -368,6 +368,19 @@
     "Those are the ones that I saw by the door."
    ],
    "goal": "ใช้ who ระบุคนและ that ระบุของให้เพื่อนตามหาคนถูก",
+   "listenFor": {
+    "question": "Which gloves is the man looking for?",
+    "options": [
+     "The plain red pair",
+     "The pair with blue stripes",
+     "The pair with red stripes"
+    ],
+    "answer": 2,
+    "turn": 3,
+    "note": "หลัง gloves คำว่า that เชื่อมลักษณะที่ใช้แยกคู่นี้ออกจากคู่อื่น",
+    "focus": "looking for",
+    "meaning": "Trying to find someone or something."
+   },
    "extra": "Can you describe a friend who helped you recently?",
    "answer": "I have a friend who helped me prepare for my first interview."
   }

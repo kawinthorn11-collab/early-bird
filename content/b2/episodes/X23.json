@@ -327,6 +327,19 @@
     "I take a breath and listen for the first words of the new speaker."
    ],
    "goal": "วางแผนรับมือเมื่อหลุดฟังไปหนึ่งข้อ แล้วกลับมาโฟกัสข้อถัดไป",
+   "listenFor": {
+    "question": "What helps Pete refocus after a missed question?",
+    "options": [
+     "Taking a breath and catching the next speaker's first words",
+     "Replaying the last answer in his head",
+     "Writing out the previous question"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "ฟังสองการกระทำหลัง I แล้วจับ first words ซึ่งเป็นเป้าหมายใหม่ที่ผู้พูดหันไปสนใจ",
+    "focus": "listen for",
+    "meaning": "Pay attention so you can hear a particular sound or word."
+   },
    "extra": "What short reminder would help you refocus during a difficult section?",
    "answer": "One question at a time. Listen for the next voice."
   }

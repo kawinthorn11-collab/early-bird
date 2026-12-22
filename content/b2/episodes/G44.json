@@ -346,6 +346,19 @@
     "The new service gave shift workers a cheaper way to get home."
    ],
    "goal": "เริ่มประโยคใหม่จากข้อมูลที่เพิ่งเอ่ยถึงเพื่อพาคนฟังตามเหตุผลได้ทัน",
+   "listenFor": {
+    "question": "How did the new night bus help shift workers?",
+    "options": [
+     "It shortened their shifts.",
+     "It cut the cost of getting home.",
+     "It let them work from home."
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "the new service ใช้เรียกรถรอบดึกซ้ำ แล้ว cheaper บอกผลดีด้านค่าใช้จ่าย",
+    "focus": "shift workers",
+    "meaning": "People who work during one of the periods that divide a workday."
+   },
    "extra": "Add a sentence that starts with the workers and gives us new information.",
    "answer": "These workers can now stay until the end of their shifts."
   }

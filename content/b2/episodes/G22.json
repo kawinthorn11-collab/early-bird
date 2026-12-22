@@ -404,6 +404,19 @@
     "Yes. I've also had the floor dried so nobody slips."
    ],
    "goal": "บอกว่าจ้างใครมาจัดการงานที่ร้าน และผลลัพธ์ตอนนี้เป็นอย่างไร",
+   "listenFor": {
+    "question": "What is the plan for the sink?",
+    "options": [
+     "Pete will replace it tonight.",
+     "The manager already fixed it.",
+     "Someone will repair it this afternoon."
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "having it repaired หมายถึงจัดให้คนอื่นมาซ่อม และ this afternoon บอกเวลา",
+    "focus": "having it repaired",
+    "meaning": "Arranging for someone else to fix it."
+   },
    "extra": "What else should we get checked before we reopen?",
    "answer": "We should get the pipes checked for leaks."
   }

@@ -354,6 +354,19 @@
     "Then I have fifty minutes to work through the passages."
    ],
    "goal": "คำนวณเวลาที่เหลือจากแผนอ่าน 75 นาที แล้วเผื่อช่วงตรวจคำตอบ",
+   "listenFor": {
+    "question": "After allowing five minutes for a final check, how long can Pete spend on the passages?",
+    "options": [
+     "Fifty-five minutes",
+     "Twenty minutes",
+     "Fifty minutes"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "ฟังตัวเลขล่าสุดหลังกันเวลาตรวจคำตอบออกจากช่วงอ่านแล้ว ระวังเสียงท้าย five",
+    "focus": "work through",
+    "meaning": "Deal with a set of tasks one by one."
+   },
    "extra": "What would you change if the first two parts took five minutes longer?",
    "answer": "I'd leave forty-five minutes for the passages and keep five minutes for checking."
   }

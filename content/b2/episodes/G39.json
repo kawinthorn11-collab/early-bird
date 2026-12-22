@@ -388,6 +388,19 @@
     "Not only did the line move faster, but guests also seemed more relaxed."
    ],
    "goal": "ใช้ What ขึ้นต้นเพื่อชี้จุดที่ควรแก้ แล้วเน้นข้อดีสองอย่างติดกัน",
+   "listenFor": {
+    "question": "What improved besides the speed of the line?",
+    "options": [
+     "Staff took longer breaks.",
+     "More people ordered lunch.",
+     "Guests seemed calmer."
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "โครง not only พาไปหาผลข้อแรก ฟังหลัง but เพื่อเจอผลอีกอย่างที่สังเกตเห็น",
+    "focus": "the line",
+    "meaning": "The people standing one behind another as they wait."
+   },
    "extra": "What is the one change that would help your team most?",
    "answer": "What we need most is a clearer handover between shifts."
   }

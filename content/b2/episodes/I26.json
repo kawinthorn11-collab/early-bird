@@ -357,6 +357,19 @@
     "I'd weigh the time saved on travel against the risk of isolation and give my overall judgment."
    ],
    "goal": "แยกคำถามเรื่องสาเหตุและการประเมินข้อดีข้อเสียออกจากกันก่อนร่างงานเขียน",
+   "listenFor": {
+    "question": "Which disadvantage will Pete weigh against the time saved?",
+    "options": [
+     "Longer commuting hours",
+     "Feeling isolated",
+     "Increased travel expenses"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "จับวลี weigh A against B ฝั่งหลัง against คือสิ่งที่จะนำมาเทียบกับประโยชน์ด้านเวลา",
+    "focus": "isolation",
+    "meaning": "The state of being apart from other people."
+   },
    "extra": "Which side would you support? Give one reason.",
    "answer": "I think the benefits outweigh the drawbacks because the time saved can be spent with family."
   }

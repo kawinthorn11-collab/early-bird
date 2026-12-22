@@ -382,6 +382,19 @@
     "I'd explain the benefits first and then discuss the cost before restating my view."
    ],
    "goal": "แยกสิ่งที่โจทย์ถามออกจากหัวเรื่อง แล้วเลือกโครงย่อหน้าให้ตอบครบ",
+   "listenFor": {
+    "question": "What must the response to the transport question include?",
+    "options": [
+     "Only a list of transport prices",
+     "A position backed up with reasons",
+     "A description of a recent journey"
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "how far you agree ถามระดับที่เห็นด้วย จึงต้องบอกทั้งจุดยืนและเหตุผลสนับสนุน",
+    "focus": "opinion",
+    "meaning": "What you think or believe about a subject."
+   },
    "extra": "What is your own position on free public transport?",
    "answer": "I support free transport for students because it makes getting to class more affordable."
   }

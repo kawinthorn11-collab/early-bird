@@ -347,6 +347,19 @@
     "No. I'd check whose argument is actually being described."
    ],
    "goal": "จับคู่ชื่อกับความเห็นโดยระวังคนหนึ่งถูกกล่าวถึงในย่อหน้าของอีกคน",
+   "listenFor": {
+    "question": "Who expresses doubts about a longer school day?",
+    "options": [
+     "Hill",
+     "Lee",
+     "Both researchers"
+    ],
+    "answer": 0,
+    "turn": 2,
+    "note": "ฟังชื่อที่มาคู่กับ doubts whether เพื่อจับท่าทีของผู้วิจัย แทนการเลือกชื่อที่ได้ยินก่อน",
+    "focus": "doubts",
+    "meaning": "Is uncertain about whether something is true or useful."
+   },
    "extra": "Which person would you match to a statement in favor of extra lessons?",
    "answer": "I'd choose Lee because he supports a longer school day."
   }

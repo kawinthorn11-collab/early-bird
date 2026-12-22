@@ -371,6 +371,19 @@
     "Probably not. A busy hotel may earn more, while a nearby resident has to deal with extra noise."
    ],
    "goal": "ตอบเรื่องนามธรรมด้วยเหตุผล ตัวอย่าง และข้อจำกัดที่เข้ากัน",
+   "listenFor": {
+    "question": "Who might experience a downside of tourism in the example?",
+    "options": [
+     "A resident living near the hotel",
+     "The hotel earning more money",
+     "A traveler getting a better room"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "while ช่วยเปรียบเทียบสองฝ่าย ช่วงหลังเล่าถึงคนที่ต้องรับมือกับเสียงดังขึ้น",
+    "focus": "resident",
+    "meaning": "A person who lives in a particular area."
+   },
    "extra": "What could a town do to spread the benefits of tourism more fairly?",
    "answer": "It could hire local guides for walking tours and involve nearby shops."
   }

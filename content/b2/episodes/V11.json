@@ -411,6 +411,19 @@
     "A lack of time. I interpreted it as a barrier to attending evening classes."
    ],
    "goal": "แยกขั้นวิเคราะห์ข้อมูล ตีความผล และสังเกตประเด็นที่ปรากฏซ้ำ",
+   "listenFor": {
+    "question": "What was the main barrier to attending evening classes?",
+    "options": [
+     "Too little time",
+     "An inconvenient classroom",
+     "A lack of feedback"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "a lack of บอกสิ่งที่มีไม่พอ แล้ว interpreted it as เชื่อมสิ่งที่พบกับการตีความ",
+    "focus": "a barrier to",
+    "meaning": "Something that makes an action difficult or impossible."
+   },
    "extra": "How else might you interpret the same comments?",
    "answer": "People might have had enough free time, but the classes could have started too early."
   }

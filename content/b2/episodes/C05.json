@@ -303,6 +303,19 @@
   {
    "topic": "life",
    "goal": "ฟังข้อความเร่งจากเพื่อน จับเวลาและตอบให้รู้ว่าจะมาถึงเมื่อไร",
+   "listenFor": {
+    "question": "What does Jake promise to do about the ticket?",
+    "options": [
+     "Buy both tickets now",
+     "Repay Ryan",
+     "Ask for a refund"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "pay you back หมายถึงคืนเงินให้คนที่ออกเงินให้ก่อน ฟังต่อถึงคำถามเรื่องราคา",
+    "focus": "I'll pay you back",
+    "meaning": "I will return the money you spend for me."
+   },
    "extra": "Your friends are waiting outside the cinema. Tell them how far away you are.",
    "answer": "I'm about two blocks away. Go ahead and grab the tickets."
   }

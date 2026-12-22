@@ -334,6 +334,19 @@
     "No. It's been moved to a later date."
    ],
    "goal": "ฝึกตัดสินใจเมื่อข้อหนึ่งใช้เวลานาน แล้วใช้คำธุรกิจในอีเมลสั้น",
+   "listenFor": {
+    "question": "If an order is postponed, what happens to it?",
+    "options": [
+     "It is permanently canceled.",
+     "It is scheduled for later.",
+     "It is sent earlier."
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "moved to a later date เป็นการอธิบาย postponed ด้วยคำง่าย ๆ งานยังอยู่ในแผน",
+    "focus": "moved to a later date",
+    "meaning": "Rescheduled to happen after the day first planned."
+   },
    "extra": "Tell a customer their appointment has been postponed until Friday.",
    "answer": "I'm sorry, your appointment has been postponed until Friday."
   }

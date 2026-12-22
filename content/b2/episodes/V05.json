@@ -426,6 +426,19 @@
     "If it cracked and started leaking, I couldn't use it anymore."
    ],
    "goal": "สร้างคำจาก use แล้วอธิบายส่วน re และ able ผ่านของใช้จริง",
+   "listenFor": {
+    "question": "What would make this cup unusable for Pete?",
+    "options": [
+     "Washing it twice",
+     "A crack that lets liquid out",
+     "Using it for another drink"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "สังเกต un- ใน unusable คือใช้ไม่ได้ ผู้พูดยกสภาพที่ทำให้แก้วรั่วเป็นตัวอย่าง",
+    "focus": "leaking",
+    "meaning": "Letting liquid escape through a hole or crack."
+   },
    "extra": "What does washable mean? Explain it in English.",
    "answer": "It means you can wash it and use it again."
   }

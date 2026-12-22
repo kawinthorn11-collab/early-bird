@@ -304,6 +304,19 @@
     "I can tell you're thrilled. Let's find somewhere to sit."
    ],
    "goal": "ฟังความหมายที่ซ่อนในคำพูดลดทอน เมื่อเพื่อนพูดตรงข้ามกับสถานการณ์",
+   "listenFor": {
+    "question": "Why is “a slight delay” funny here?",
+    "options": [
+     "The flight arrived early.",
+     "It downplays a six-hour wait.",
+     "The delay lasted six minutes."
+    ],
+    "answer": 1,
+    "turn": 1,
+    "note": "slight หมายถึงเล็กน้อย พอใช้กับการรอนานถึงหกชั่วโมงจึงเป็นการพูดประชด",
+    "focus": "slight delay",
+    "meaning": "A short wait beyond the expected time, used here as a joke."
+   },
    "extra": "What could you say jokingly about a very long line?",
    "answer": "Good thing we brought enough snacks for a week!"
   }

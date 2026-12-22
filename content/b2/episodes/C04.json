@@ -316,6 +316,19 @@
   {
    "topic": "life",
    "goal": "ลองนัดเพื่อนไปดูหนังแล้วตกลงเวลาที่สะดวกทั้งคู่",
+   "listenFor": {
+    "question": "Which evening do they agree on for the movie?",
+    "options": [
+     "Tonight",
+     "A week from Saturday",
+     "Saturday"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "Saturday works แปลว่าวันเสาร์สะดวก และ I'm down เป็นการตอบรับแบบสบาย ๆ",
+    "focus": "I'm down",
+    "meaning": "A casual way to say you want to join someone's plan."
+   },
    "extra": "Invite a friend to see a movie and suggest a time to meet.",
    "answer": "Want to see a movie on Friday? We could meet outside at six."
   }

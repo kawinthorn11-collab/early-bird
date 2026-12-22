@@ -372,6 +372,19 @@
     "Yes, and put it in the fridge when you're done."
    ],
    "goal": "เก็บจังหวะคำหลักให้ชัดขณะพูดคำสั้น ๆ ที่อยู่ระหว่างคำเหล่านั้น",
+   "listenFor": {
+    "question": "What is the deadline for putting the bread on the table?",
+    "options": [
+     "The start of the shift",
+     "The end of the shift",
+     "The next morning"
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "ฟัง by the end of เป็นกลุ่ม เสียงคำสั้นมักเบากว่าคำหลักอย่าง end กับ shift",
+    "focus": "by the end of the shift",
+    "meaning": "Before or at the time your working hours finish."
+   },
    "extra": "Give two short instructions and stress the most important words.",
    "answer": "Set the plates on the table, then bring the bread."
   }

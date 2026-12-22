@@ -377,6 +377,19 @@
   {
    "topic": "life",
    "goal": "อธิบายเหตุที่ไม่ได้ไปตามนัดและเล่าผลที่เกิดขึ้นจริง",
+   "listenFor": {
+    "question": "How is the coffee stand doing now?",
+    "options": [
+     "Opening has been postponed.",
+     "Sales are slowing down.",
+     "Business is improving."
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "แยก picking up ที่พูดถึงยอดขายกับ took off ที่พูดถึงความนิยมของคลิป",
+    "focus": "picking up",
+    "meaning": "Starting to get busier or more successful."
+   },
    "extra": "Tell me about a time a change of plans turned out well.",
    "answer": "We missed our bus, but we found a great café while we were waiting."
   }

@@ -327,6 +327,19 @@
   {
    "topic": "work",
    "goal": "ทวงงานด้วยสิ่งที่สังเกตเห็นก่อนถามอุปสรรคและเสนอช่วย",
+   "listenFor": {
+    "question": "What would Pete accept from Tom by Friday?",
+    "options": [
+     "A completely finished report",
+     "A rough draft or notes",
+     "Only the final charts"
+    ],
+    "answer": 1,
+    "turn": 3,
+    "note": "คำว่า Even rough notes ลดขอบเขตงานขั้นต่ำที่ต้องส่งเพื่อให้เพื่อนเริ่มทำได้",
+    "focus": "first draft",
+    "meaning": "An early version of a piece of work that you can improve later."
+   },
    "extra": "A colleague hasn't sent the figures yet. Check in without blaming them.",
    "answer": "Just checking in about the figures. Is there anything I can do to help you finish?"
   }

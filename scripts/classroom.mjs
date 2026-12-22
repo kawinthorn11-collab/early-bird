@@ -40,7 +40,7 @@ if (process.argv.includes('--csv')) writeFileSync(resolve(root,'public/course-vi
 if (process.argv.includes('--offline')) {
   for (const dir of ['VOA','voices','meanings','minute','sheets','assets','examples']) mkdirSync(resolve(folder,dir), {recursive:true});
   const copy = (source,name) => copyFileSync(resolve(root,source),resolve(folder,name));
-  for (const book of ['fieldbook','all']) copy('public/sheets/'+book+'.pdf','sheets/'+book+'.pdf');
+  for (const book of ['fieldbook','all','first-shift']) copy('public/sheets/'+book+'.pdf','sheets/'+book+'.pdf');
   copy('public/denali/pete-punch.webp','assets/denali.webp');
   for (const [font,weight] of [['prompt',600],['sarabun',400]]) {
     const src = 'node_modules/@fontsource/'+font+'/';

@@ -396,6 +396,19 @@
     "Bus journeys rose from thirty to fifty per week. Car journeys stayed at forty."
    ],
    "goal": "สรุปภาพรวมของกราฟก่อนยกตัวเลขจากสองหมวดมาเปรียบเทียบ",
+   "listenFor": {
+    "question": "What happened to the weekly number of car journeys?",
+    "options": [
+     "It rose to fifty.",
+     "It fell to thirty.",
+     "It stayed at forty."
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "ฟังประธาน Car journeys ก่อนตัวเลข แล้วใช้ stayed at แยกค่าคงที่จากการเปลี่ยนแปลง",
+    "focus": "stayed at",
+    "meaning": "Remained at a particular level."
+   },
    "extra": "Which form of transport was more popular at the start, and which at the end?",
    "answer": "Cars were more popular at first, but buses were more popular by the end."
   }

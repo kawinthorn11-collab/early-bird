@@ -340,6 +340,19 @@
   {
    "topic": "work",
    "goal": "จับปัญหาจากสายโทรศัพท์แล้วแยกสิ่งที่ลูกค้าขอกับสิ่งที่พนักงานจะทำ",
+   "listenFor": {
+    "question": "What does the customer want for the damaged desk?",
+    "options": [
+     "Her money back",
+     "A discount on the next order",
+     "Another desk"
+    ],
+    "answer": 2,
+    "turn": 3,
+    "note": "ฟัง A ใน prefer A rather than B เพื่อเลือกสิ่งที่ลูกค้าต้องการจริง",
+    "focus": "replacement",
+    "meaning": "A new item that takes the place of a damaged or missing one."
+   },
    "extra": "A desk arrived damaged. Ask when a replacement can be delivered.",
    "answer": "The desk arrived damaged. Could you tell me when you can deliver a replacement?"
   }

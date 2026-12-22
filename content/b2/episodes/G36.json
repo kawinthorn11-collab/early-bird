@@ -452,6 +452,19 @@
     "If I had enough space, I'd start with a small workshop at home."
    ],
    "goal": "รวบประโยคบอกเวลา ประโยคขยายคน และเงื่อนไขสมมติในเรื่องเดียว",
+   "listenFor": {
+    "question": "What stops Pete from setting up a workshop at home?",
+    "options": [
+     "A lack of customers",
+     "Limited space",
+     "No repair experience"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "If I had enough space บอกเงื่อนไขที่เขายังขาดอยู่สำหรับเปิดห้องซ่อม",
+    "focus": "workshop",
+    "meaning": "A room or building where people make or repair things."
+   },
    "extra": "What would you do if you could turn a hobby into a job?",
    "answer": "I'd start a small business taking photos of visitors."
   }

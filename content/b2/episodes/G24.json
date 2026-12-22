@@ -369,6 +369,19 @@
     "No. What we needed was a fresh supply of clean plates."
    ],
    "goal": "แก้ความเข้าใจผิดโดยย้ายคนหรือสิ่งที่สำคัญไปยังจุดเน้น",
+   "listenFor": {
+    "question": "Who first noticed the problem during service?",
+    "options": [
+     "The manager",
+     "The dishwasher",
+     "The chef"
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "ฟังชื่อคนที่ถูกเน้นระหว่าง it was กับ who หลังคำว่า Actually ซึ่งใช้แก้ข้อมูลเดิม",
+    "focus": "spotted the problem",
+    "meaning": "Saw that something was wrong."
+   },
    "extra": "Who really deserves the credit, and why?",
    "answer": "It was the dishwasher who noticed we were running out of clean plates."
   }

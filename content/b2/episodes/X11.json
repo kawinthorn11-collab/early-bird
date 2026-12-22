@@ -398,6 +398,19 @@
     "No. A valid pass is one you can still use."
    ],
    "goal": "แปลความหมายคำจากบริบท และแยกจุดประสงค์ของประกาศจากรายละเอียด",
+   "listenFor": {
+    "question": "Why did the office issue the notice?",
+    "options": [
+     "To announce a parking fee increase",
+     "To prompt staff to renew their parking passes",
+     "To close the parking lot"
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "reminding staff to เป็นเบาะแสบอกจุดประสงค์ แยกออกจากคำถามคำศัพท์ในช่วงท้าย",
+    "focus": "renew",
+    "meaning": "Extend the period when a pass or agreement is valid."
+   },
    "extra": "Explain what it means if a parking pass is no longer valid.",
    "answer": "It means you can no longer use that pass to park here."
   }

@@ -326,6 +326,19 @@
     "A rise in library loans or the use of free digital books could tell a different story."
    ],
    "goal": "หาข้อสันนิษฐานที่ผู้เขียนไม่ได้บอกตรง ๆ แล้วตั้งคำถามตรวจหลักฐาน",
+   "listenFor": {
+    "question": "What does the writer assume when equating falling sales with less reading?",
+    "options": [
+     "Most readers borrow from libraries.",
+     "Digital books are becoming more popular.",
+     "Readers can only get books by buying new ones."
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "ฟัง only way เพื่อระบุข้อสมมติที่ซ่อนอยู่ ก่อนหาตัวอย่างการอ่านแบบอื่นที่ท้าทายข้อสรุปนั้น",
+    "focus": "the only way",
+    "meaning": "The one method that someone believes is possible."
+   },
    "extra": "What would you measure to find out how much people actually read?",
    "answer": "I'd ask people how much time they spent reading across print and digital formats."
   }

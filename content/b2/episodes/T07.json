@@ -400,6 +400,19 @@
     "Sales rose steadily from fifty meals a day in May to eighty in July."
    ],
    "goal": "อธิบายกราฟจากภาพรวมก่อน แล้วค่อยยกตัวเลขต้นทางกับปลายทาง",
+   "listenFor": {
+    "question": "How many lunches per day were sold in July?",
+    "options": [
+     "Eighty",
+     "Fifty",
+     "Thirty"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "จับคู่โครง from กับ to ค่าท้ายคือยอดเดือนกรกฎาคม ส่วนผลต่างเป็นอีกตัวเลขหนึ่ง",
+    "focus": "rose steadily",
+    "meaning": "Went up at a fairly regular rate over time."
+   },
    "extra": "Describe the trend if sales fall back to sixty in August.",
    "answer": "The figure drops from eighty meals a day in July to sixty in August."
   }

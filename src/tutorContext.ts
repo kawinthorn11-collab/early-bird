@@ -55,7 +55,7 @@ export function tutorContext(p: Progress, from = '', date: ISODate = todayISO())
   const words = p.vocab.slice(-8).map((v) => v.word);
   if (words.length) lines.push(`Words saved recently: ${words.join(', ')}.`);
   const library = Object.values(p.bookWords ?? {}).filter(w => 'word' in w).sort((a,b) => b.saved - a.saved).slice(0, 8);
-  if (library.length) lines.push('English words saved from books: ' + library.map(w => w.word + (w.difficult ? ' (needs practice)' : '')).join(', '));
+  if (library.length) lines.push('Saved English words and phrases: ' + library.map(w => w.word + (w.difficult ? ' (needs practice)' : '')).join(', '));
   const practice = Object.values(p.practice ?? {}).sort((a,b) => b.at - a.at).slice(0, 3);
   if (practice.length) lines.push('Recent speaking or writing tasks: ' + practice.map(r => r.label).join(', '));
   return lines.join('\n');

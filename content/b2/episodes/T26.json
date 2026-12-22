@@ -326,6 +326,19 @@
     "You could say, would you like me to hold the table while you decide?"
    ],
    "goal": "ถามยืนยันอย่างเปิดกว้างเมื่อตีความคำตอบไม่ตรงกัน ไม่เดาเจตนาจากภูมิหลัง",
+   "listenFor": {
+    "question": "How can the host give the guests more time without pressuring them?",
+    "options": [
+     "Book the table without asking.",
+     "Ask them for a final answer immediately.",
+     "Offer to hold the table while they decide."
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "Would you like me to เปิดให้ลูกค้าเลือกเอง ส่วน while you decide ให้เวลาคิดเพิ่ม",
+    "focus": "hold the table",
+    "meaning": "Keep a table available for a guest for a short time."
+   },
    "extra": "A guest seems unsure about the menu. How could you offer help?",
    "answer": "Would you like me to explain any of the dishes, or would you prefer a little more time?"
   }

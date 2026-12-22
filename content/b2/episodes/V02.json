@@ -354,6 +354,19 @@
     "No. Most would mean more than half."
    ],
    "goal": "ถอดความโดยรักษาตัวเลข กลุ่มคน และระดับความมั่นใจของต้นฉบับ",
+   "listenFor": {
+    "question": "Why would “most visitors” be inaccurate here?",
+    "options": [
+     "The figure is well over half.",
+     "The figure is exactly half.",
+     "No visitor used the train."
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "most ต้องมากกว่าครึ่ง แต่ one in two คือหนึ่งในสองพอดี",
+    "focus": "most",
+    "meaning": "More than half of a group."
+   },
    "extra": "Say this another way. A quarter of the guests stayed for two nights.",
    "answer": "One in four guests spent two nights here."
   }

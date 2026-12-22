@@ -417,6 +417,19 @@
     "The beans are ground, and the ground coffee is packed into bags."
    ],
    "goal": "เรียงกระบวนการตามลำดับและใช้รูปถูกกระทำเมื่อไม่รู้ว่าใครเป็นคนทำ",
+   "listenFor": {
+    "question": "Which step comes immediately after roasting?",
+    "options": [
+     "Cooling",
+     "Drying",
+     "Packing"
+    ],
+    "answer": 0,
+    "turn": 2,
+    "note": "ฟัง roasted and then ตามด้วยขั้นที่เกิดทันที ระวังการข้ามไปสองขั้นสุดท้ายของแผนภาพ",
+    "focus": "roasted",
+    "meaning": "Cooked with dry heat to bring out the flavor."
+   },
    "extra": "Describe those stages in order without looking at the script.",
    "answer": "First the dried beans are roasted. After cooling, they're ground and packed into bags."
   }

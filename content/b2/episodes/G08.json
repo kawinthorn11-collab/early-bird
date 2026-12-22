@@ -387,6 +387,19 @@
     "Bring a pen. And you must wear closed shoes in the kitchen."
    ],
    "goal": "แยกสิ่งที่ต้องทำออกจากสิ่งที่ทำก็ได้ในวันเริ่มงาน",
+   "listenFor": {
+    "question": "What does the workplace provide?",
+    "options": [
+     "An apron",
+     "A pen",
+     "Kitchen shoes"
+    ],
+    "answer": 0,
+    "turn": 2,
+    "note": "We have one for you ใช้ one แทน apron ที่เพิ่งถามถึง",
+    "focus": "you don't have to",
+    "meaning": "You can choose whether to do it."
+   },
    "extra": "What do you have to wear at work?",
    "answer": "I have to wear an apron and closed shoes in the kitchen."
   }

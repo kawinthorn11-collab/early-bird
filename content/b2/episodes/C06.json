@@ -262,6 +262,19 @@
   {
    "topic": "study",
    "goal": "ชมผลงานแบบเจาะจงและรับคำชมอย่างเป็นกันเอง",
+   "listenFor": {
+    "question": "How did Jake really feel about the presentation?",
+    "options": [
+     "Very angry",
+     "A little nervous",
+     "Completely relaxed"
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "low-key ช่วยลดน้ำหนักความรู้สึก ฟัง nervous เพื่อจับสิ่งที่เจ้าตัวรู้สึกจริง",
+    "focus": "low-key",
+    "meaning": "A little, even if you cannot easily tell from the outside."
+   },
    "extra": "What would you say to a friend who gave a great presentation?",
    "answer": "Your opening story really got my attention. Nice work!"
   }

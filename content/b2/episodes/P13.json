@@ -406,6 +406,19 @@
     "Yes. He showed me how to use the light from a window."
    ],
    "goal": "ฟังพยางค์ที่เด่นเมื่อเปลี่ยนจาก photograph เป็น photographer และ photography",
+   "listenFor": {
+    "question": "What did the photographer teach Pete to use?",
+    "options": [
+     "A new camera lens",
+     "An outdoor flash",
+     "Light from a window"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "how to use เกริ่นทักษะที่ได้เรียน จากนั้นฟัง from เพื่อระบุแหล่งของแสง",
+    "focus": "showed me how",
+    "meaning": "Helped me learn by doing it in front of me."
+   },
    "extra": "Tell me who took your favorite photograph.",
    "answer": "My brother took my favorite photograph on a rainy afternoon in Alaska."
   }

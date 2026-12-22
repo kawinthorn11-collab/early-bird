@@ -366,6 +366,19 @@
     "Yesterday we took orders for a dish we'd run out of. Let's check the menu together before we open."
    ],
    "goal": "ชวนทีมเปลี่ยนวิธีทำงานด้วยเหตุผลที่จับต้องได้และประโยคชวนลงมือ",
+   "listenFor": {
+    "question": "What went wrong before the team decided to check the menu together?",
+    "options": [
+     "They forgot to open on time.",
+     "They printed the wrong prices.",
+     "They accepted orders for a sold-out dish."
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "we'd run out of หมายถึงของหมดไปก่อนแล้ว แต่ทีมงานยังรับออร์เดอร์อยู่",
+    "focus": "took orders",
+    "meaning": "Found out what customers wanted and wrote it down."
+   },
    "extra": "Persuade a busy teammate to join a short meeting tomorrow.",
    "answer": "Could you join us for ten minutes tomorrow? It'll help us avoid taking orders for food we don't have."
   }

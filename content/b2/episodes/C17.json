@@ -359,6 +359,19 @@
     "They were looking for someone with a little more experience."
    ],
    "goal": "ส่งข่าวร้ายตรงประเด็นโดยยังรักษาน้ำใจ หลีกเลี่ยงการโยนความผิดให้ใคร",
+   "listenFor": {
+    "question": "What was the outcome of the interview?",
+    "options": [
+     "Pete has another interview.",
+     "Someone else got the offer.",
+     "The company is still deciding."
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "I'm afraid เกริ่นข่าวที่อาจทำให้อีกฝ่ายผิดหวัง ส่วน go with หมายถึงเลือก",
+    "focus": "I'm afraid",
+    "meaning": "A polite way to introduce news that may disappoint someone."
+   },
    "extra": "Tell a colleague that their proposal was unsuccessful without blaming them.",
    "answer": "I'm afraid the team decided to try a different proposal this time."
   }

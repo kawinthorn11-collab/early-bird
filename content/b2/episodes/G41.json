@@ -383,6 +383,19 @@
     "It's generally believed that the picture dates from the late twenties."
    ],
    "goal": "รายงานข้อสันนิษฐานเกี่ยวกับภาพถ่ายเก่าโดยไม่ยืนยันเกินหลักฐาน",
+   "listenFor": {
+    "question": "How certain is Pete about the photographer?",
+    "options": [
+     "An engineer is a likely candidate.",
+     "An engineer signed the photo.",
+     "The photographer is definitely unknown."
+    ],
+    "answer": 0,
+    "turn": 2,
+    "note": "It's thought to ระบุว่าเป็นข้อสันนิษฐาน ฟังระดับความมั่นใจก่อนเลือกคำตอบ",
+    "focus": "It's thought to have been",
+    "meaning": "People believe this was true in the past."
+   },
    "extra": "How could you report an uncertain claim about an old photograph?",
    "answer": "The photograph is thought to have been taken in the early thirties."
   }

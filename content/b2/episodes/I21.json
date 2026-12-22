@@ -473,12 +473,38 @@
   {
    "topic": "life",
    "goal": "ฝึกตอบสั้นด้วยกิจวัตรจริง แล้วเพิ่มรายละเอียดที่คนอื่นนึกภาพได้",
+   "listenFor": {
+    "question": "What changed the candidate's opinion of jazz?",
+    "options": [
+     "Listening on the school bus",
+     "Going to a live performance",
+     "Taking a music class"
+    ],
+    "answer": 1,
+    "turn": 8,
+    "note": "used to บอกความรู้สึกเก่า ให้หาจุดเปลี่ยนหลัง but แล้วตามคำว่า it กลับไปที่ live show",
+    "focus": "changed my mind",
+    "meaning": "Made me think differently about something."
+   },
    "extra": "What time of day do you feel most productive? Give me a reason.",
    "answer": "I focus best early in the morning, before my phone starts ringing."
   },
   {
    "topic": "study",
    "goal": "เริ่มจากเหตุผลที่คนช่วยกันแล้วต่อไปถึงสิ่งที่สังคมทำได้",
+   "listenFor": {
+    "question": "Which situation does the candidate see as a personal choice?",
+    "options": [
+     "Giving up a weekend to help",
+     "Helping during an emergency",
+     "Responding to an urgent crisis"
+    ],
+    "answer": 0,
+    "turn": 8,
+    "note": "whereas ชี้ให้เทียบสองสถานการณ์ ผู้พูดแยกเรื่องฉุกเฉินออกจากการยอมสละเวลาพัก",
+    "focus": "whereas",
+    "meaning": "A word that connects two facts or ideas to show how they differ."
+   },
    "extra": "How could a university make volunteering easier for busy students?",
    "answer": "It could offer short weekend projects that students can join between assignments."
   }

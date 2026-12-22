@@ -1,5 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { asset, speak, stopAll } from './audio';
+import type { ShiftJob } from './firstShift';
+import { SceneCheck, ScenePhrase } from './SceneCheck';
 import { Icon } from './Icon';
 import { lineStarter, roleVoice, turnAt, type Conversation, type Round, type Turn } from './dialoguePractice';
 
@@ -7,10 +9,14 @@ type Props = {
   scene:Conversation;
   round?:Round;
   stage?:boolean;
+  job?:ShiftJob;
+  save?:ReactNode;
   onPerformed?:()=>void;
 };
-export function Dialogue({scene,round,onPerformed,stage}:Props) {
+export function Dialogue({scene,round,onPerformed,stage,job,save}:Props) {
   const rehearse=!!round;
+  const detail=round?.brief.listenFor;
+  const evidence=detail ? detail.turn-1 : -1;
   const [role, setRole]=useState<number|null>(null);
   const [turn, setTurn]=useState<Turn|null>(null);
   const [solo, setSolo]=useState<number|null>(null);
@@ -29,7 +35,9 @@ export function Dialogue({scene,round,onPerformed,stage}:Props) {
   const running=turn!==null && turn.kind!=='finished';
 
   useEffect(()=>{
-    function reset() { ticket.current++; retryAt(null); warn(false); setTurn(null); setSolo(null); hint(false); }
+    function reset() { ticket.current++; retryAt(null); warn(false);
+      // Playing a word or definition must leave the completed listening check on screen.
+      setTurn(t=>t?.kind==='finished'?t:null); setSolo(null); hint(false); }
     function leave() { if(document.hidden) { reset(); stopAll(); } }
     addEventListener('eb-listen', reset);
     document.addEventListener('visibilitychange', leave);
@@ -43,7 +51,9 @@ export function Dialogue({scene,round,onPerformed,stage}:Props) {
     if (waiting!==null) reply.current?.scrollIntoView({block:'nearest'});
   },[waiting,help]);
   useLayoutEffect(()=>{
-    if(turn?.kind==='finished') chooseRole.current?.scrollIntoView({block:'nearest'});
+    if(turn?.kind==='finished') {
+      chooseRole.current?.scrollIntoView({block:detail?'start':'nearest'});
+    }
   },[turn?.kind]);
   useLayoutEffect(()=>{
     if (open) transcript.current?.firstElementChild?.scrollIntoView({block:'nearest'});
@@ -51,6 +61,7 @@ export function Dialogue({scene,round,onPerformed,stage}:Props) {
 
   const stop=()=>{
     dispatchEvent(new Event('eb-listen'));
+    setTurn(null);
     stopAll();
   };
   const hear=async (n:number,token:number)=>{
@@ -62,7 +73,7 @@ export function Dialogue({scene,round,onPerformed,stage}:Props) {
       onStart:()=>{started=true;}, onUnavailable:()=>{started=false;},
     });
     if(token!==ticket.current) return false;
-    if(!started) { warn(true); setTurn(t=>t?.kind==='speak'?t:null); }
+    if(!started) { warn(true); setTurn(t=>t?.kind==='listen'?null:t); }
     return started;
   };
   const run=async (start=0, as=role)=>{
@@ -83,6 +94,7 @@ export function Dialogue({scene,round,onPerformed,stage}:Props) {
   const listenOne=async (n:number)=>{
     const previous=waiting;
     stop();
+    if(turn?.kind==='finished') setTurn(turn);
     if(previous!==null) { setTurn({kind:'speak',index:previous}); hint(help); }
     if(n===active) return;
     const token=++ticket.current;
@@ -113,7 +125,10 @@ export function Dialogue({scene,round,onPerformed,stage}:Props) {
     </div>}
     {rehearse && <div className="scene-role">
       <span lang="en">{scene.head}</span>
-      {round && <p className="scene-goal">{round.brief.goal}</p>}
+      {round && <p className="scene-goal">{job ? <>{job.cue} ลองเล่นเป็น <b lang="en">{job.role}</b></> : round.brief.goal}</p>}
+      {detail && role===null && !ended && <div className="scene-clue">
+        <Icon name="headset" size={16}/><span lang="en">{detail.question}</span>
+      </div>}
       <label>เลือกบท
         <select value={role??''} onChange={e=>{
           stop(); show(false); warn(false);
@@ -150,10 +165,12 @@ export function Dialogue({scene,round,onPerformed,stage}:Props) {
       </div>
       <button type="button" className="eb-primary" onClick={()=>run(waiting+1)}>พูดแล้ว ไปต่อ <Icon name="arrow" size={16}/></button>
     </div>}
-    {turn?.kind==='finished' && rehearse && role===null && <div className="scene-take" ref={chooseRole}>
+    {ended && rehearse && role===null && <div className="scene-take" ref={chooseRole}>
+      {detail && round && <SceneCheck item={detail} sceneId={round.key} save={save} line={line(evidence)} speaker={speaker(evidence)}
+        playing={solo===evidence} replay={()=>listenOne(evidence)}/>}
       <b>ลองสวมบทเอง</b>
       <small>เสียงจะหยุดรอให้คุณพูด ไม่ต้องเปิดไมค์</small>
-      {scene.cast.map(({name},i)=><button type="button" className="eb-tool" key={i} onClick={()=>{
+      {scene.cast.map(({name},i)=><button type="button" className={job?.role===name?'eb-primary':'eb-tool'} key={i} onClick={()=>{
         show(false); setRole(i); void run(0,i);
       }}>เล่นเป็น {name}</button>)}
     </div>}
@@ -162,6 +179,7 @@ export function Dialogue({scene,round,onPerformed,stage}:Props) {
         <button type="button" aria-pressed={active===i} aria-label={'ฟังประโยคที่ '+(i+1)+' ของ '+scene.cast[who].name}
           onClick={()=>listenOne(i)}>{active===i?'■':<Icon name="play" size={15} filled/>}</button>
         <div><p lang="en"><b>{scene.cast[who].name}</b> {text}</p>
+        {round && detail && i===evidence && !running && !(ended && role===null) && <ScenePhrase sceneId={round.key} item={detail} save={save}/>}
         {rehearse && translation && <details><summary>ดูคำใบ้ไทย</summary>{translation}</details>}</div>
       </li>
     )}</ol>}

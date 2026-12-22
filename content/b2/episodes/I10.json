@@ -391,6 +391,19 @@
   {
    "topic": "study",
    "goal": "จับรายละเอียดที่เพื่อนแก้ไขภายหลัง และทวนวันส่งที่ตกลงกัน",
+   "listenFor": {
+    "question": "What is the revised project deadline?",
+    "options": [
+     "The twelfth",
+     "The tenth",
+     "The nineteenth"
+    ],
+    "answer": 2,
+    "turn": 5,
+    "note": "It was รับว่าวันเดิมเคยถูก แล้ว moved to ชี้ไปที่กำหนดส่งล่าสุด",
+    "focus": "it's been moved",
+    "meaning": "Someone has changed the scheduled time or date."
+   },
    "extra": "A deadline has moved from Monday to Thursday. Confirm the new date with your group.",
    "answer": "Just to confirm, we're handing it in on Thursday instead of Monday, right?"
   }

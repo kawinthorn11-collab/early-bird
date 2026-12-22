@@ -327,6 +327,19 @@
     "No. A tiny squirrel with a huge mushroom!"
    ],
    "goal": "สังเกตจังหวะเว้นก่อนเฉลย แล้วเล่าเรื่องซ้ำให้คนฟังอยากรู้ว่าคืออะไร",
+   "listenFor": {
+    "question": "What was hiding in the bushes?",
+    "options": [
+     "A small squirrel",
+     "A large bear",
+     "A bird"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "ฟังคำเฉลยหลัง No ระวังว่า huge ขยายเห็ด ส่วน tiny ขยายสัตว์ที่เจอ",
+    "focus": "tiny",
+    "meaning": "Very small."
+   },
    "extra": "Tell me a story with a surprising ending in two sentences.",
    "answer": "The tent started shaking. It was my dog trying to get in!"
   }

@@ -336,18 +336,57 @@
   {
    "topic": "study",
    "goal": "บอกวิธีเรียนที่ชอบพร้อมเหตุผล แล้วแก้คำพูดของตัวเองอย่างเป็นธรรมชาติ",
+   "listenFor": {
+    "question": "What activity does the candidate finally name for relaxing?",
+    "options": [
+     "Scrolling on the phone",
+     "A brisk walk",
+     "A very slow jog"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "or rather เป็นสัญญาณแก้ให้ตรงขึ้น จับคำใหม่ที่ผู้พูดใช้แทน walk",
+    "focus": "clears my head",
+    "meaning": "Helps me feel calm and think more clearly."
+   },
    "extra": "Do you remember more when you study alone or with someone else?",
    "answer": "I remember new phrases better when I try them out with a friend."
   },
   {
    "topic": "life",
    "goal": "ฟังเรื่องตัวอย่างแล้วใช้จังหวะเดียวกันเล่าเป้าหมายของตัวเองทีละช่วง",
+   "listenFor": {
+    "question": "What helped the speaker continue when giving up felt tempting?",
+    "options": [
+     "Taking several weeks off",
+     "Switching to lectures in Thai",
+     "Seeing a growing streak in a log"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "ให้ฟังหลัง but ซึ่งเป็นจุดเปลี่ยนจากความท้อไปสู่สิ่งที่ช่วยให้ทำต่อ",
+    "focus": "kept me going",
+    "meaning": "Gave me a reason to continue when things were difficult."
+   },
    "extra": "Tell the story of a goal you reached, including one difficult moment along the way.",
    "answer": "I wanted to take orders in English. At first I froze on the phone, so I practiced with a friend until I could handle a real call."
   },
   {
    "topic": "life",
    "goal": "ฝึกขยายความจากประสบการณ์ส่วนตัวไปสู่เหตุผลที่หลายคนอาจเจอ",
+   "listenFor": {
+    "question": "What does the candidate ultimately see as the key to sticking with a goal?",
+    "options": [
+     "Building small everyday habits",
+     "Relying on bursts of motivation",
+     "Eliminating every screen"
+    ],
+    "answer": 0,
+    "turn": 3,
+    "note": "That said หันกลับมาที่เหตุผลหลัก แล้ว overall สรุปบทบาทของกิจวัตรเล็ก ๆ ที่ทำได้ทุกวัน",
+    "focus": "willpower",
+    "meaning": "The ability to make yourself do something difficult or resist a temptation."
+   },
    "extra": "What helps people keep going after the initial excitement wears off?",
    "answer": "A small daily routine helps because you can keep going even on a busy day."
   }

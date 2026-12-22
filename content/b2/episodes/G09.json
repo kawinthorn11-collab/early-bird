@@ -321,6 +321,19 @@
     "Good idea. See you at the bus stop at six."
    ],
    "goal": "นัดเพื่อนให้ชัดทั้งวัน เวลา และจุดนัดพบ แล้วเปลี่ยนแค่จุดนัด",
+   "listenFor": {
+    "question": "Where will the two friends meet in the end?",
+    "options": [
+     "At the bus stop",
+     "In the lobby",
+     "On the bus"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "ชื่อสถานที่ที่ทวนหลัง See you คือจุดนัดหมายที่ตกลงกันจริง",
+    "focus": "See you at",
+    "meaning": "A friendly way to confirm where or when you will meet."
+   },
    "extra": "Where and when can we meet on Saturday?",
    "answer": "Let's meet at the front desk at ten on Saturday."
   }

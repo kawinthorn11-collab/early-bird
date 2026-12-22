@@ -1,3 +1,4 @@
+import firstShift from '../content/b2/first-shift.json';
 import { circulation, publisherPdf } from './library.js';
 
 // Early Bird ↔ Notion proxy (Cloudflare Worker). Notion's API cannot be called from a browser, so this does
@@ -92,7 +93,8 @@ async function ensureColumns(token, db, extended) {
 }
 
 function activityUrl(path) {
-  if (typeof path !== 'string' || !/^\/(words(?:\/review)?|read\/(?:\d{4}|pdf-[a-z0-9-]{1,64})(?:\/[1-9]\d{0,3})?|(?:shift|mini)\/[a-z0-9-]{1,48}|(?:unit|guide|check)\/(?:[1-9]|1[0-2])|ep\/[A-Z]\d{2}\/minute|(?:ep|mock|clip)\/[a-zA-Z0-9_-]{1,40}|path(?:\/review|\/roles\/[A-Z]\d{2}-[1-3])?|pet|toeic|journal)$/.test(path)) return null;
+  if (typeof path !== 'string' || !/^\/(words(?:\/review)?|read\/(?:\d{4}|pdf-[a-z0-9-]{1,64})(?:\/[1-9]\d{0,3})?|(?:shift|mini)\/[a-z0-9-]{1,48}|(?:unit|guide|check)\/(?:[1-9]|1[0-2])|ep\/[A-Z]\d{2}\/minute|(?:ep|mock|clip)\/[a-zA-Z0-9_-]{1,40}|path(?:\/review|\/roles\/(?:denali\/)?[A-Z]\d{2}-[1-3])?|pet|toeic|journal)$/.test(path)) return null;
+  if (path.startsWith('/path/roles/denali/') && !firstShift.some(item=>path==='/path/roles/denali/'+item.key)) return null;
   return 'https://kawinthorn11-collab.github.io/early-bird/#' + path;
 }
 

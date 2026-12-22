@@ -83,9 +83,10 @@ export type BookMark = {
   favorite?: boolean; favoriteAt?: number;
 };
 export type WordExample = { word: string; meaning: string; sentence: string } & (
-  | { book: string; page: number; lesson?: never; scene?: never }
-  | { lesson: string; book?: never; page?: never; scene?: never }
-  | { scene: string; book?: never; page?: never; lesson?: never }
+  | { book: string; page: number; lesson?: never; scene?: never; role?: never }
+  | { lesson: string; book?: never; page?: never; scene?: never; role?: never }
+  | { scene: string; book?: never; page?: never; lesson?: never; role?: never }
+  | { role: string; guided?: boolean; recording: string; meaningKey: string; book?: never; page?: never; lesson?: never; scene?: never }
 );
 export type BookWord = WordExample & {
   saved: number; at: number; due: ISODate; stage: number; difficult?: boolean;

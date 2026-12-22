@@ -311,6 +311,19 @@
   {
    "topic": "travel",
    "goal": "ถามทางไปห้องสมุดแล้วทวนระยะเวลาเดินให้แน่ใจ",
+   "listenFor": {
+    "question": "After the left turn, which building is the library?",
+    "options": [
+     "The first one on the left",
+     "The cafeteria",
+     "The second one on the right"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "จำหลายขั้นเป็นคู่ โดยใช้ second กับ right หาจุดหมาย และ next to the bank ช่วยยืนยัน",
+    "focus": "next to",
+    "meaning": "Immediately beside a person or place."
+   },
    "extra": "Ask for directions to the nearest bus stop and check how long it takes on foot.",
    "answer": "Could you tell me where the nearest bus stop is? How long does it take to walk there?"
   }

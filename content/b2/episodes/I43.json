@@ -320,6 +320,19 @@
     "I moved quickly through the next two examples because they supported the same point."
    ],
    "goal": "สลับการอ่านเร็วกับช้าเมื่อเจอคำที่อาจเปลี่ยนข้อสรุปของผู้เขียน",
+   "listenFor": {
+    "question": "Why did Pete slow down at “however”?",
+    "options": [
+     "A second example repeated the first.",
+     "The direction of the argument changed.",
+     "He was looking for a date."
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "however เป็นสัญญาณเปลี่ยนทิศทางเหตุผล จึงควรอ่านส่วนต่อมาอย่างระมัดระวัง",
+    "focus": "signaled a change",
+    "meaning": "Gave a clue that something was about to be different."
+   },
    "extra": "Name another word that would make you pause and check the writer's meaning.",
    "answer": "The word although makes me check for a contrast."
   }

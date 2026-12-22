@@ -341,6 +341,19 @@
     "Exactly. His new collection, a series of night portraits, opens tomorrow."
    ],
    "goal": "แทรกข้อมูลสั้น ๆ หลังชื่อคน แล้วใช้ whose เพิ่มรายละเอียดงานของเขา",
+   "listenFor": {
+    "question": "What is the subject of Ben Lee's opening talk?",
+    "options": [
+     "Winter light",
+     "Night portraits",
+     "A train station"
+    ],
+    "answer": 0,
+    "turn": 2,
+    "note": "a local photographer แทรกมาขยายชื่อคน ส่วนหลัง speak about จึงเป็นหัวข้อบรรยาย",
+    "focus": "local",
+    "meaning": "From the area where something happens."
+   },
    "extra": "Introduce a friend by adding a short description after their name.",
    "answer": "This is Sam, a friend from work, who taught me how to make coffee."
   }

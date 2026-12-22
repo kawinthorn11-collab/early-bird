@@ -432,6 +432,19 @@
     "Oh, you needn't have done that. We had plenty in storage."
    ],
    "goal": "แยกความหมายของสิ่งที่น่าจะเกิด สิ่งที่ควรทำ และสิ่งที่ทำเกินจำเป็น",
+   "listenFor": {
+    "question": "Why was Pete's trip to buy cups unnecessary?",
+    "options": [
+     "There were enough cups in storage.",
+     "The shop was closed.",
+     "The guests brought their own cups."
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "needn't have บอกว่าสิ่งนั้นเกิดขึ้นแล้วทั้งที่ไม่จำเป็น แล้ว plenty ช่วยยืนยันว่าเหลือพอ",
+    "focus": "plenty in storage",
+    "meaning": "A large supply kept somewhere for later use."
+   },
    "extra": "What should we have done before placing the second order?",
    "answer": "We should have counted the cups in storage first."
   }

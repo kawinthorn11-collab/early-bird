@@ -375,6 +375,19 @@
     "The university's reduction of the speed limit led to a fall in noise levels."
    ],
    "goal": "เปลี่ยนการตัดสินใจและผลที่ตามมาเป็นคำนามให้กระชับ โดยคงคนตัดสินใจไว้",
+   "listenFor": {
+    "question": "How did the university tackle noise near the library?",
+    "options": [
+     "It restricted library hours.",
+     "It lowered the speed limit.",
+     "It moved the road."
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "จับคู่ reduced กับ speed limit เพื่อหามาตรการ ส่วนเสียงที่ลดลงเป็นผลที่ตามมา",
+    "focus": "speed limit",
+    "meaning": "The highest speed you are allowed to drive on a road."
+   },
    "extra": "Turn this idea into a noun phrase. The university expanded its library.",
    "answer": "The expansion of the university library."
   }

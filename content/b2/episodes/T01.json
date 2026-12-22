@@ -324,6 +324,19 @@
   {
    "topic": "study",
    "goal": "เปิดบทสนทนากับเพื่อนใหม่และถามต่อหนึ่งคำถามที่เกี่ยวกับเขา",
+   "listenFor": {
+    "question": "How long is the exchange student staying?",
+    "options": [
+     "A full year",
+     "One month",
+     "One semester"
+    ],
+    "answer": 2,
+    "turn": 5,
+    "note": "ฟังคำหลัง I'm here for เพื่อหาเวลาที่จะอยู่กรุงเทพฯ ส่วน Ohio บอกว่ามาจากไหน",
+    "focus": "exchange student",
+    "meaning": "A student who studies at a school in another country for a limited time."
+   },
    "extra": "Introduce yourself to a new classmate and ask about their first day.",
    "answer": "Hi, I'm Pete. Is this your first class here? How's your day going?"
   }

@@ -368,6 +368,19 @@
   {
    "topic": "work",
    "goal": "จับเหตุที่เก้าอี้มาไม่ทันและอธิบายแผนแก้ขัดของทีม",
+   "listenFor": {
+    "question": "What temporary solution do they choose for the new office?",
+    "options": [
+     "Delay the opening by a month.",
+     "Collect the chairs at the port.",
+     "Rent chairs for a few days."
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "ฟังข้อเสนอที่เริ่มด้วย let's หลังจากรู้ว่ายังวางใจแผนขนส่งทางอากาศไม่ได้",
+    "focus": "get in touch with",
+    "meaning": "Contact a person or organization."
+   },
    "extra": "Your supplier says the chairs will be late. Give your manager a brief update and a temporary solution.",
    "answer": "The chairs won't arrive in time. We could rent some for the first few days."
   }

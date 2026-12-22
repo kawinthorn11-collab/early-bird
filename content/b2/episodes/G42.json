@@ -379,6 +379,19 @@
     "Yes. It's essential that the checklist be signed before anyone leaves."
    ],
    "goal": "ฝึกกริยารูปเดิมหลัง recommend และ essential เมื่อตั้งกฎในที่ประชุม",
+   "listenFor": {
+    "question": "What must happen before anybody goes home?",
+    "options": [
+     "The checklist must be signed.",
+     "A new leader must be appointed.",
+     "The doors must be replaced."
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "It's essential that บอกข้อบังคับ ฟัง be signed เพื่อจับการกระทำแม้ไม่ได้ระบุคนทำ",
+    "focus": "checklist",
+    "meaning": "A list you use to make sure you have completed every task."
+   },
    "extra": "What would you suggest that a new member of staff do on day one?",
    "answer": "I suggest that every new employee meet the shift leader."
   }

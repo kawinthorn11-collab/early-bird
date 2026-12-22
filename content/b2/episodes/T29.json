@@ -330,6 +330,19 @@
     "I'll explain why that happens, who it affects and how a later bus could help."
    ],
    "goal": "เปิดสุนทรพจน์ด้วยภาพเหตุการณ์ แล้วบอกผู้ฟังว่าจะได้อะไรจากการฟังต่อ",
+   "listenFor": {
+    "question": "How does Pete plan to get the audience's attention?",
+    "options": [
+     "Read out the bus schedule",
+     "Start with survey results",
+     "Invite them to picture a late-night scene"
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "Imagine เป็นคำชวนให้ผู้ฟังนึกภาพตาม ก่อนจะอธิบายปัญหาและทางแก้",
+    "focus": "midnight",
+    "meaning": "Twelve o'clock at night, when a new day begins."
+   },
    "extra": "How would you bring the audience back to that opening image at the end?",
    "answer": "Imagine walking out at midnight and seeing the bus waiting for you this time."
   }

@@ -292,6 +292,19 @@
     "That's a sheep. I put both in the picture."
    ],
    "goal": "แยกเสียงสระใน ship กับ sheep จากสิ่งที่อยู่ในภาพ",
+   "listenFor": {
+    "question": "What is moving past the rocks in the painting?",
+    "options": [
+     "A ship",
+     "A sheep",
+     "A white cloud"
+    ],
+    "answer": 0,
+    "turn": 2,
+    "note": "ฟังสระสั้นใน ship คู่กับคำใบ้ sailing ส่วน sheep ที่เสียงยาวกว่าอยู่บนเนินเขา",
+    "focus": "sailing past",
+    "meaning": "Moving by something on the water."
+   },
    "extra": "Describe a ship on the water and a sheep on land.",
    "answer": "A ship is crossing the bay, and a sheep is standing on the hill."
   }

@@ -361,6 +361,19 @@
     "The hill trail. You can see the whole valley."
    ],
    "goal": "เลือกเส้นทางโดยเปรียบเทียบสองทาง แล้วถามถึงจุดชมวิวที่ดีที่สุด",
+   "listenFor": {
+    "question": "Which path is better for a short walk?",
+    "options": [
+     "The hill trail",
+     "The lake trail",
+     "Both are the same length"
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "shorter บอกระยะทาง ส่วน quieter บอกความเงียบ ฟังให้ตรงกับสิ่งที่โจทย์ถาม",
+    "focus": "trail",
+    "meaning": "A path through a natural area for walking or hiking."
+   },
    "extra": "Which trail would you take on a rainy day, and why?",
    "answer": "I would take the shorter trail so I could get back before the next shower."
   }

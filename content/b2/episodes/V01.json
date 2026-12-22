@@ -407,6 +407,19 @@
     "They asked for seven, but we managed to fit them in at eight."
    ],
    "goal": "ฝึกคู่คำ make a reservation และ take down เมื่อต้องรับสายจองโต๊ะ",
+   "listenFor": {
+    "question": "What time did the restaurant actually manage to offer?",
+    "options": [
+     "Seven",
+     "Eight",
+     "Six"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "asked for คือเวลาที่ขอไว้ ส่วน fit them in คือเวลาที่ร้านหาที่ให้ได้จริง",
+    "focus": "fit them in",
+    "meaning": "Find space or time for extra guests in a busy schedule."
+   },
    "extra": "How would you ask a caller if you could take down their number?",
    "answer": "Could I take down your phone number in case we need to reach you?"
   }

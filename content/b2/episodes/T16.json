@@ -423,6 +423,19 @@
   {
    "topic": "study",
    "goal": "ชวนคนในกลุ่มต่อยอดจากมุมมองที่ต่างกันเรื่องรถในเมือง",
+   "listenFor": {
+    "question": "What concern does Ken raise about a car ban?",
+    "options": [
+     "Air quality might get worse.",
+     "Small shops could lose customers.",
+     "Students might miss more exams."
+    ],
+    "answer": 1,
+    "turn": 6,
+    "note": "I'm less sure เปิดมุมมองที่ต่างออกไป สังเกต might ซึ่งบอกความเสี่ยงที่อาจเกิด",
+    "focus": "might",
+    "meaning": "Used to say that something is possible but uncertain."
+   },
    "extra": "How would you invite a quieter classmate into the discussion?",
    "answer": "Sam, we'd love to hear your thoughts if you'd like to add anything."
   }

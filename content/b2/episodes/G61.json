@@ -337,6 +337,19 @@
     "If I get the chance, I'll show a new colleague around the restaurant."
    ],
    "goal": "เล่าจุดเริ่ม สิ่งที่กำลังดีขึ้น และสิ่งที่อยากลองต่อด้วยกาลที่ต่างกัน",
+   "listenFor": {
+    "question": "What work task shows how Pete's confidence has grown?",
+    "options": [
+     "Training a new colleague",
+     "Taking reservations",
+     "Cooking for restaurant guests"
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "ฟังความต่างระหว่าง used to กับ now ส่วนการพาเพื่อนใหม่ชมร้านเป็นสิ่งที่อยากทำในอนาคต",
+    "focus": "taking reservations",
+    "meaning": "Recording requests to keep tables for guests at a chosen time."
+   },
    "extra": "What can you do now that you couldn't do a year ago?",
    "answer": "I can take a phone order in English without reading from a script."
   }

@@ -356,6 +356,19 @@
     "The local artists deserved more representation. They organized the entire event."
    ],
    "goal": "อธิบายว่าใครได้รับพื้นที่ในข่าวและใครถูกมองข้ามโดยใช้ coverage และ representation",
+   "listenFor": {
+    "question": "Who deserved more attention in the festival coverage?",
+    "options": [
+     "Local artists",
+     "Visitors from other areas",
+     "News reporters"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "แยกคนที่ถูกสัมภาษณ์บ่อยออกจากกลุ่มที่ผู้พูดบอกว่าควรมีพื้นที่มากขึ้นในข่าว",
+    "focus": "representation",
+    "meaning": "The chance for a person or group to be seen and heard."
+   },
    "extra": "Who would you interview to give the story a different perspective?",
    "answer": "I'd ask a local artist what it took to put the festival together."
   }

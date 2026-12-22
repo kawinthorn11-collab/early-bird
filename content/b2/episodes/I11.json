@@ -385,6 +385,19 @@
     "Space. It completes the phrase and comes directly from the passage."
    ],
    "goal": "จับหน้าที่ของย่อหน้าก่อนเลือกหัวข้อ แล้วดูว่าช่องว่างต้องการคำชนิดไหน",
+   "listenFor": {
+    "question": "Which heading best reflects a paragraph listing reasons for fewer visits?",
+    "options": [
+     "How tickets are sold",
+     "Plans for building more space",
+     "Why visitor numbers fell"
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "จับคู่ reasons กับ causes และ fewer visits กับ decline เพื่อเลือกหัวข้อที่ครอบคลุมทั้งย่อหน้า",
+    "focus": "decline",
+    "meaning": "A change to a lower number or level."
+   },
    "extra": "What heading would fit a paragraph about ways to bring visitors back?",
    "answer": "Ways to attract visitors again."
   }

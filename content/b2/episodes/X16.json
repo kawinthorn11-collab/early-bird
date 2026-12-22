@@ -419,6 +419,19 @@
     "I'll check my pace halfway through and spend less time on questions I'm unsure about."
    ],
    "goal": "แยกข้อที่ผิดเพราะเวลาออกจากข้อที่ไม่รู้คำศัพท์ แล้วเลือกสิ่งที่จะลองรอบหน้า",
+   "listenFor": {
+    "question": "How many questions did Pete miss because time ran out?",
+    "options": [
+     "Three",
+     "Five",
+     "Eight"
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "ฟังจำนวนรวมแปดข้อแล้วหักสามข้อที่เป็นปัญหาศัพท์ the rest จึงเหลืออีกห้าข้อ",
+    "focus": "ran out of time",
+    "meaning": "Had no time left to finish the task."
+   },
    "extra": "How many of those eight questions were vocabulary problems?",
    "answer": "Three questions involved unfamiliar words."
   }

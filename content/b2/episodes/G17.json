@@ -372,6 +372,19 @@
     "It might be waiting at the other entrance."
    ],
    "goal": "เดาจากหลักฐานบนหิมะ แล้วลดความมั่นใจเมื่อมีข้อมูลใหม่",
+   "listenFor": {
+    "question": "Why does Pete doubt the shuttle has left?",
+    "options": [
+     "There are no tire marks.",
+     "The lot is empty.",
+     "The driver called him."
+    ],
+    "answer": 0,
+    "turn": 2,
+    "note": "Pete ใช้ can't have เพื่อแย้งข้อสรุปแรก แล้วชี้ให้เห็นร่องรอยที่หายไปบนหิมะ",
+    "focus": "tire tracks",
+    "meaning": "Marks that a vehicle's wheels leave on the ground."
+   },
    "extra": "Why might the shuttle be late today?",
    "answer": "It might be stuck in traffic near the station."
   }

@@ -364,6 +364,19 @@
     "We do. Write the delivery time next to the order number."
    ],
    "goal": "สังเกตคำเดิมเมื่อเปลี่ยนหน้าที่จากนามเป็นกริยา แล้วลองสร้างประโยคเอง",
+   "listenFor": {
+    "question": "Where should the delivery time be written?",
+    "options": [
+     "Beside the order number",
+     "On the driver's receipt",
+     "Under the customer's name"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "next to ใช้บอกสิ่งที่อยู่ข้างกัน ฟังคำนามหลังวลีนี้เพื่อรู้ตำแหน่งที่ต้องจด",
+    "focus": "delivery time",
+    "meaning": "The time when an order arrives at its destination."
+   },
    "extra": "Use the word email once as a noun and once as a verb.",
    "answer": "I got your email. I'll email you the schedule tonight."
   }

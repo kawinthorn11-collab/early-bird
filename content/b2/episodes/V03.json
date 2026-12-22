@@ -415,6 +415,19 @@
     "I will. Can we have a quick chat before I call them?"
    ],
    "goal": "จับคู่กริยาให้ถูกกับ research, decision และ responsibility ในที่ประชุม",
+   "listenFor": {
+    "question": "What is still undecided about the new supplier?",
+    "options": [
+     "Who will place the first order",
+     "Whether to do any research",
+     "The price"
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "still need to make a decision ชี้ว่ายังมีเรื่องต้องตกลง ฟังหัวข้อหลัง about",
+    "focus": "make a decision",
+    "meaning": "Choose what to do after thinking about the options."
+   },
    "extra": "Tell me about a decision you made after doing some research.",
    "answer": "I read reviews of three backpacks before I decided which one to buy."
   }

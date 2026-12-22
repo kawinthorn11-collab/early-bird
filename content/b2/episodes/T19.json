@@ -363,6 +363,19 @@
   {
    "topic": "study",
    "goal": "ขอพูดประเด็นเดิมให้จบอย่างสุภาพและชี้ว่าข้อมูลบอกอะไรได้บ้าง",
+   "listenFor": {
+    "question": "What does Pete support instead of banning phones outright?",
+    "options": [
+     "A ban only during exams",
+     "Unrestricted use in every class",
+     "Clear rules about when to use phones"
+    ],
+    "answer": 2,
+    "turn": 5,
+    "note": "It's not either-or เปิดทางให้ทางเลือกที่สาม ฟังข้อเสนอหลัง We can",
+    "focus": "finish my point",
+    "meaning": "Complete the idea I was explaining before someone interrupted."
+   },
    "extra": "What would you say if someone interrupted just before your main point?",
    "answer": "Could I just finish this point? Then I'd like to hear your view."
   }

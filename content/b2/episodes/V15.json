@@ -374,6 +374,19 @@
     "No. That makes a cautious statement sound certain."
    ],
    "goal": "ฟังน้ำหนักของ claim กับ suggest แล้วเลือกคำที่สะท้อนท่าทีผู้เขียน",
+   "listenFor": {
+    "question": "What is wrong with saying the author “insists” here?",
+    "options": [
+     "It changes the subject from waste to cost.",
+     "It overstates the author's confidence.",
+     "It makes a definite claim sound uncertain."
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "might และ could เว้นที่ให้ความไม่แน่นอน การเปลี่ยนเป็น insists ทำให้น้ำหนักข้อสรุปแรงเกินต้นฉบับ",
+    "focus": "cautious",
+    "meaning": "Careful about making claims when you are unsure of the evidence."
+   },
    "extra": "Which verb would you choose for a writer who gives reasons for a position?",
    "answer": "I'd use argues because the writer gives reasons for the position."
   }

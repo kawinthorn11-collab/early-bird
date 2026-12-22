@@ -261,6 +261,19 @@
     "Excuse me, could I take your menu for a moment, please?"
    ],
    "goal": "ขอเมนูจากเพื่อน แล้วเปลี่ยนเป็นขอจากคนที่เพิ่งเจอให้สุภาพขึ้น",
+   "listenFor": {
+    "question": "Which request would Pete use with a guest?",
+    "options": [
+     "Could I take your menu for a moment, please?",
+     "Hey, pass me a menu.",
+     "Give me that menu."
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "ฟังชุดคำ Excuse me, could I และ please ที่ทำให้คำขอเหมาะกับลูกค้า",
+    "focus": "for a moment",
+    "meaning": "For a very short time."
+   },
    "extra": "Ask a friend and then a manager for five minutes of their time.",
    "answer": "Got five minutes? And for my manager, could I have five minutes of your time?"
   }

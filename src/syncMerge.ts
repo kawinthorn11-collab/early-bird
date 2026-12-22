@@ -1,5 +1,6 @@
 // Merging progress from two devices of the same account. Pure and idempotent: merge(a, a) == a, and studying on
 // either device is never lost, because each field keeps the union or the better value rather than the newer copy.
+import { practiceCredit } from './dialoguePractice';
 import { currentProgress } from './freshStart';
 import type { Progress, Settings } from './types';
 
@@ -30,10 +31,16 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
   const practice = byKey(a.practice, b.practice, (x, y) => maxBy(x, y, v => v.at));
   if (a.practice && b.practice) {
     const credits = new Map<string,{a:number;b:number;all:number}>();
+    const left=new Set(Object.keys(a.practice).map(practiceCredit));
+    const right=new Set(Object.keys(b.practice).map(practiceCredit));
+    const counted=new Set<string>();
     for (const [key,entry] of Object.entries(practice)) {
+      const id=practiceCredit(key);
+      if (counted.has(id)) continue;
+      counted.add(id);
       const tally=credits.get(entry.date) ?? {a:0,b:0,all:0};
-      if (a.practice[key]) tally.a+=10;
-      if (b.practice[key]) tally.b+=10;
+      if (left.has(id)) tally.a+=10;
+      if (right.has(id)) tally.b+=10;
       tally.all+=10;
       credits.set(entry.date,tally);
     }

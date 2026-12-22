@@ -329,6 +329,19 @@
   {
    "topic": "life",
    "goal": "ทักเพื่อนหน้าห้องเรียนแล้วเล่าสั้น ๆ ว่าวันนี้เป็นอย่างไร",
+   "listenFor": {
+    "question": "Why is Ryan a little busy this week?",
+    "options": [
+     "He has two quizzes.",
+     "He is starting a job.",
+     "He is moving house."
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "kinda ย่อมาจาก kind of แล้วประโยคถัดไปบอกสาเหตุที่ยุ่ง ลองฟังตัวเลขคู่กับ quizzes",
+    "focus": "kinda",
+    "meaning": "An informal way to say a little or somewhat."
+   },
    "extra": "A classmate asks what's up. What would you say about your day?",
    "answer": "Not much. I've got a quiz after lunch. How about you?"
   }

@@ -319,6 +319,19 @@
     "Attendance records before and after the change, together with interviews about work schedules."
    ],
    "goal": "จำกัดขอบเขตข้อเสนอให้พิสูจน์ได้ แล้วเลือกหลักฐานที่ตรงกับขอบเขตนั้น",
+   "listenFor": {
+    "question": "What evidence would Pete combine to test the narrower claim?",
+    "options": [
+     "Exam scores and tuition fees",
+     "A timetable and a list of courses",
+     "Attendance data and interviews about work hours"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "ฟังสองแหล่งข้อมูลที่เชื่อมด้วย together with ทั้งประวัติการเข้าเรียนก่อนและหลัง และข้อมูลกะงาน",
+    "focus": "together with",
+    "meaning": "Along with another person or thing."
+   },
    "extra": "Which group is your revised argument about?",
    "answer": "It's about students with evening jobs who need to attend morning classes."
   }

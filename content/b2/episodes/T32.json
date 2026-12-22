@@ -328,6 +328,19 @@
     "I'd be cautious. We interviewed just one class, so we'd need a wider sample first."
    ],
    "goal": "สรุปผลนำเสนอแล้วตอบคำถามยากด้วยการยอมรับขอบเขตของงาน",
+   "listenFor": {
+    "question": "Why does Pete hesitate to apply the result to the whole university?",
+    "options": [
+     "Only lecturers were interviewed.",
+     "The library hours never changed.",
+     "Only one class took part."
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "just one class ขยายข้อจำกัดเรื่องกลุ่มตัวอย่าง แล้ว so นำสิ่งที่ต้องทำเพิ่ม",
+    "focus": "a wider sample",
+    "meaning": "A group that includes a greater variety of people or cases."
+   },
    "extra": "What would you change if you could repeat the project?",
    "answer": "I'd include students from different courses and compare their work schedules."
   }

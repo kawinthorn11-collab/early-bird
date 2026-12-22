@@ -342,6 +342,19 @@
     "If he says he'll cover a shift, I know he'll be there on time."
    ],
    "goal": "เปลี่ยน rely เป็น reliable และ reliability เพื่อพูดถึงเพื่อนคนเดียวกัน",
+   "listenFor": {
+    "question": "How does Sam show that he is reliable?",
+    "options": [
+     "He offers to take every shift.",
+     "He arrives on time when he agrees to cover a shift.",
+     "He writes the whole team's schedule."
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "จับคู่คำรับปากใน if กับสิ่งที่ทำจริงหลัง I know เพื่อเห็นภาพคำว่า reliable",
+    "focus": "cover a shift",
+    "meaning": "Work during a period when another person would normally be on duty."
+   },
    "extra": "Describe a person you can rely on and explain why.",
    "answer": "I can rely on my friend Sam. When he makes a promise, he follows through."
   }

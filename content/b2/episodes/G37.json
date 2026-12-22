@@ -412,6 +412,19 @@
     "Thanks. Were it not for my luggage, I'd walk into town."
    ],
    "goal": "ลองกลับคำหลัง Had และ Should ในสถานการณ์ที่ต้องเจรจาอย่างสุภาพ",
+   "listenFor": {
+    "question": "What makes walking into town difficult for Pete?",
+    "options": [
+     "The changed boat schedule",
+     "His luggage",
+     "A lack of hotel rooms"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "Were it not for มีความหมายคล้าย If it weren't for สิ่งที่ตามหลัง for คืออุปสรรค",
+    "focus": "Were it not for",
+    "meaning": "A formal way to imagine a situation without a particular obstacle."
+   },
    "extra": "How would you offer help to a guest using the word should?",
    "answer": "Should you need directions, I'll be at the front desk."
   }

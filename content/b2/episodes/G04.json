@@ -347,6 +347,19 @@
   {
    "topic": "work",
    "goal": "ฟังการตัดสินใจทันทีเทียบกับแผนที่เตรียมไว้และนัดหมายที่ยืนยันแล้ว",
+   "listenFor": {
+    "question": "What does Tom offer to do right away?",
+    "options": [
+     "Buy a new printer",
+     "Call his cousin",
+     "Fix the printer"
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "I'll fix it คือการเสนอตัวช่วยทันที ส่วนแผนวันเสาร์เป็นอีกเรื่อง",
+    "focus": "I'll fix it",
+    "meaning": "I will make it work again."
+   },
    "extra": "The printer has stopped again. Offer to do something about it right now.",
    "answer": "I'll take a look. Could you pass me the paper?"
   }

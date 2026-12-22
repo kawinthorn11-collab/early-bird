@@ -354,6 +354,19 @@
   {
    "topic": "life",
    "goal": "ฟังคำที่ทำให้ความเห็นแรงขึ้นหรือเบาลง แล้วเล่าความรู้สึกหลังดูการแสดง",
+   "listenFor": {
+    "question": "How does Pete feel about the ticket price after the concert?",
+    "options": [
+     "It was surprisingly cheap.",
+     "It was high but worth paying.",
+     "It ruined the whole evening."
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "ฟังคำตัดสินสุดท้ายหลัง but คำว่า totally worth it บอกความรู้สึกโดยรวม",
+    "focus": "way too expensive",
+    "meaning": "Much more costly than seems reasonable."
+   },
    "extra": "Describe a performance you enjoyed and one thing you would change.",
    "answer": "I loved the music, but I wish the show had started a little earlier."
   }

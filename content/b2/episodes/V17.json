@@ -354,6 +354,19 @@
     "No. That's my suggestion based on their responses."
    ],
    "goal": "ระบุเจ้าของความคิดก่อนถอดความ และแยกความคิดเห็นของตัวเองไว้ชัดเจน",
+   "listenFor": {
+    "question": "Whose idea is the reading room itself?",
+    "options": [
+     "The survey participants'",
+     "Pete's",
+     "The tutor's"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "แยก my suggestion ออกจาก based on their responses เพื่อดูว่าใครเป็นเจ้าของข้อเสนอ",
+    "focus": "based on",
+    "meaning": "Using something as your starting point or evidence."
+   },
    "extra": "Explain the difference between the original finding and your proposal.",
    "answer": "The survey found that students wanted fewer distractions. I proposed a quiet reading room."
   }

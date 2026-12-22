@@ -374,6 +374,19 @@
     "If there's room in your backpack, could you take the map and the camera?"
    ],
    "goal": "แบ่งรายการยาวเป็นกลุ่มแล้วลงเสียงให้จบเมื่อถึงชิ้นสุดท้าย",
+   "listenFor": {
+    "question": "What does Pete ask the guide to carry?",
+    "options": [
+     "The jacket and the water",
+     "The camera and the jacket",
+     "The map and the camera"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "รอบแรกเป็นรายการของทั้งหมด ให้ฟังเฉพาะคู่คำที่ตามหลัง could you take ในรอบหลัง",
+    "focus": "If there's room",
+    "meaning": "If there is enough free space for something else."
+   },
    "extra": "List four things you keep in your bag.",
    "answer": "I carry my keys, a pen, a notebook and a water bottle."
   }

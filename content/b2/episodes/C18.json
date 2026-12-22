@@ -350,6 +350,19 @@
     "Oh, I get it. Two tires on a bike, and too tired to stand."
    ],
    "goal": "ฟังคำที่เสียงเกือบเหมือนกันในมุกจักรยาน แล้วลองอธิบายว่าทำไมขำเป็นภาษาอังกฤษ",
+   "listenFor": {
+    "question": "What makes the bicycle joke work?",
+    "options": [
+     "Both wheels are different sizes.",
+     "Two tires sounds like being too tired.",
+     "The bicycle has three wheels."
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "มุกเล่นกับเสียงของ two และ too รวมถึงคำว่า tired ที่โยงไปถึงยางรถกับความเหนื่อย",
+    "focus": "I get it",
+    "meaning": "I understand the idea or joke now."
+   },
    "extra": "Can you explain that joke to someone who missed the wordplay?",
    "answer": "A bicycle has two tires. That sounds a bit like saying it's too tired to stand."
   }

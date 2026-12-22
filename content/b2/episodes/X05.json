@@ -336,6 +336,19 @@
     "Yes, but they ask us to keep the original delivery date."
    ],
    "goal": "อ่านใจความต่อเนื่องจากคำเชื่อมแล้วฟังคำขอที่เพิ่มมาในอีเมลถัดไป",
+   "listenFor": {
+    "question": "What must stay the same if the shirt color changes?",
+    "options": [
+     "The shirt color",
+     "The delivery date",
+     "The supplier's address"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "Yes เป็นแค่การตอบรับเบื้องต้น เงื่อนไขสำคัญตามหลัง but และ keep the original",
+    "focus": "original",
+    "meaning": "The first one, before any changes."
+   },
    "extra": "In one sentence, tell the warehouse what changed and what stayed the same.",
    "answer": "Send green shirts instead of blue ones, but keep the original delivery date."
   }

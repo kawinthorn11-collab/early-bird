@@ -338,6 +338,19 @@
     "There was a small increase in attendance, from two hundred to two hundred and four."
    ],
    "goal": "เปลี่ยนคำบอกแนวโน้มโดยไม่ทำให้การเพิ่มเล็กน้อยฟังดูรุนแรงเกินจริง",
+   "listenFor": {
+    "question": "What phrase fits the change from 200 to 204?",
+    "options": [
+     "A small increase",
+     "A dramatic rise",
+     "A slight fall"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "เพิ่มเพียงสี่คน ฟัง small ที่ขยายคำนาม increase เพื่อได้ทั้งทิศทางและขนาดของการเปลี่ยน",
+    "focus": "attendance",
+    "meaning": "The number of people who are present at an event or class."
+   },
    "extra": "Describe a fall from one hundred to ninety-nine without exaggerating it.",
    "answer": "The figure fell slightly, from one hundred to ninety-nine."
   }

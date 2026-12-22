@@ -445,6 +445,19 @@
     "No. I still need feedback on the mistakes I can't spot myself."
    ],
    "goal": "อธิบายการเรียนที่บ้านโดยใช้ access to, digital resources และ feedback",
+   "listenFor": {
+    "question": "Why does Pete still need the tutor?",
+    "options": [
+     "To catch mistakes he misses",
+     "To give him phone access",
+     "To make him a work schedule"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "spot ในที่นี้เป็นกริยา หมายถึงสังเกตพบ ให้ฟังสิ่งที่เขาทำเองได้ยาก",
+    "focus": "feedback",
+    "meaning": "Comments on your work that help you improve."
+   },
    "extra": "Which learning resource would you keep if you could choose only one?",
    "answer": "I'd keep the recordings because I can listen again whenever I miss a word."
   }

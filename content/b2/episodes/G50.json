@@ -360,6 +360,19 @@
     "It produced an improvement, albeit a modest one."
    ],
    "goal": "ชี้เหตุผลด้วย given that และยอมรับข้อจำกัดสั้น ๆ ด้วย albeit",
+   "listenFor": {
+    "question": "How does Pete describe the size of the improvement?",
+    "options": [
+     "Small but noticeable",
+     "Large and decisive",
+     "Too small to detect at all"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "albeit ใช้ลดน้ำหนักสิ่งที่เพิ่งพูดไป เมื่อได้ยิน modest จึงรู้ว่ามีผลดีอยู่บ้าง",
+    "focus": "albeit",
+    "meaning": "A formal word meaning although."
+   },
    "extra": "Recommend a change while acknowledging one drawback.",
    "answer": "I'd extend the opening hours, albeit only on weekends for now."
   }

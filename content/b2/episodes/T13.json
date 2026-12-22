@@ -440,6 +440,19 @@
   {
    "topic": "work",
    "goal": "แนะนำตัวในงานศิษย์เก่าแล้วขออนุญาตติดต่อหลังงาน",
+   "listenFor": {
+    "question": "What does Ryan value in a first-year applicant?",
+    "options": [
+     "Years of agency experience",
+     "A long list of clients",
+     "Curiosity and thoughtful questions"
+    ],
+    "answer": 2,
+    "turn": 6,
+    "note": "mostly ช่วยชี้สิ่งที่ให้ความสำคัญที่สุด ส่วนสิ่งที่ณัฐเพิ่งทำเป็นตัวอย่างของคุณสมบัตินั้น",
+    "focus": "curiosity",
+    "meaning": "A strong wish to learn or find out more."
+   },
    "extra": "How would you ask someone for advice about finding your first internship?",
    "answer": "I'm looking for my first internship. Could I ask how you got started?"
   }

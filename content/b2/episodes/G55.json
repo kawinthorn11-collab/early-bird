@@ -336,6 +336,19 @@
     "While the rest of us searched for candles, my brother kept playing the piano."
    ],
    "goal": "สลับประโยคสั้นและยาวเพื่อเน้นจังหวะสำคัญในเรื่องที่เล่า",
+   "listenFor": {
+    "question": "What was the brother doing during the search for candles?",
+    "options": [
+     "Fixing the lights",
+     "Looking for matches",
+     "Continuing to play the piano"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "While บอกเหตุการณ์ที่เกิดพร้อมกัน ฟังหลัง my brother เพื่อแยกสิ่งที่เขาทำจากคนอื่น",
+    "focus": "kept playing",
+    "meaning": "Continued to play without stopping."
+   },
    "extra": "Tell a tiny story that starts with a short sentence.",
    "answer": "The bus stopped. A family of ducks was crossing the road in front of us."
   }

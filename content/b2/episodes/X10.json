@@ -374,6 +374,19 @@
     "Readers need to know what has changed before you can refer to it."
    ],
    "goal": "จับคำชี้กลับในประกาศเพื่อหาว่าประโยคที่หายไปควรอยู่ตรงไหน",
+   "listenFor": {
+    "question": "Where should the sentence beginning “This change” go?",
+    "options": [
+     "At the very beginning",
+     "Just after the new hours are announced",
+     "Before any change is mentioned"
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "ฟัง right after ซึ่งหมายถึงถัดจากประโยคที่ทำให้ผู้อ่านรู้ก่อนว่ามีการเปลี่ยนอะไร",
+    "focus": "right after",
+    "meaning": "Immediately following something else."
+   },
    "extra": "Announce a later opening time, then add a sentence beginning with this change.",
    "answer": "We'll open at ten tomorrow. This change applies only to the morning shift."
   }

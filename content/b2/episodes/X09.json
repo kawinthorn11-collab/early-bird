@@ -396,6 +396,19 @@
   {
    "topic": "work",
    "goal": "ฟังจำนวนและกำหนดส่งไฟล์ของร้านพิมพ์ แล้วทวนเงื่อนไขก่อนจบสาย",
+   "listenFor": {
+    "question": "What must the customer do to get the brochures tomorrow?",
+    "options": [
+     "Wait until Thursday afternoon.",
+     "Send the final file before five today.",
+     "Reduce the order to one hundred copies."
+    ],
+    "answer": 1,
+    "turn": 6,
+    "note": "ฟังหลัง I'll just need เพื่อหาเงื่อนไขใหม่ แล้วเก็บทั้ง before five และ today",
+    "focus": "final file",
+    "meaning": "The finished digital document that is ready to use."
+   },
    "extra": "Ask a print shop if two hundred brochures can be ready by Friday.",
    "answer": "Could you have two hundred brochures ready by Friday?"
   }

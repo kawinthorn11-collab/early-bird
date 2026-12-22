@@ -297,6 +297,19 @@
     "I am. I'll give it to him after dinner."
    ],
    "goal": "ฟังว่าเน้นพยางค์ไหนเมื่อ present หมายถึงของขวัญและเมื่อต้องนำเสนอของขวัญ",
+   "listenFor": {
+    "question": "When will Pete give the chef the present?",
+    "options": [
+     "Before lunch",
+     "During breakfast",
+     "After dinner"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "ฟังกลุ่มคำ give it to him แล้วเก็บเวลาที่ตามหลัง after",
+    "focus": "after dinner",
+    "meaning": "Once the evening meal is over."
+   },
    "extra": "Use the word present to talk about a gift you remember.",
    "answer": "My sister gave me a small camera as a birthday present."
   }

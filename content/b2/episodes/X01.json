@@ -368,6 +368,19 @@
     "I kept reading the entire passage again for each question."
    ],
    "goal": "ฟังคะแนนฟังและอ่านแยกกัน แล้วเลือกฝึกส่วนที่ต้องการมากกว่าพร้อมเหตุผล",
+   "listenFor": {
+    "question": "What was slowing Pete down in the reading section?",
+    "options": [
+     "He reread the whole passage for each item.",
+     "He listened to the instructions twice.",
+     "He skipped every long question."
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "kept ตามด้วยกริยาเติม -ing สื่อว่าทำซ้ำ ฟัง entire กับ each เพื่อเห็นว่าเวลาไปอยู่ตรงไหน",
+    "focus": "entire",
+    "meaning": "All of something, from beginning to end."
+   },
    "extra": "Which skill would you work on first, and how would you practice it?",
    "answer": "I'd practice reading first by timing myself on a short passage."
   }

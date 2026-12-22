@@ -454,6 +454,19 @@
   {
    "topic": "study",
    "goal": "คุยหลังสอบด้วยอารมณ์ขัน แล้วชวนเพื่อนทำอะไรเพื่อพักสมอง",
+   "listenFor": {
+    "question": "How should we understand the earlier comment that the exam went great?",
+    "options": [
+     "It was genuine relief.",
+     "It was sarcastic.",
+     "It was a prediction about next week."
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "เจ้าตัวยืนยันด้วยคำว่า Sarcasm แล้วใช้ I've had better days สื่อว่าวันนี้ไม่ค่อยดี",
+    "focus": "I've had better days",
+    "meaning": "A gentle or humorous way to say today has been difficult."
+   },
    "extra": "A classmate thinks the exam went badly. What could you say to cheer them up?",
    "answer": "That was a tough one. Let's get a snack and take a break."
   }

@@ -310,6 +310,19 @@
   {
    "topic": "life",
    "goal": "ต่อบทคุยหลังสอบจากการนัดเที่ยวไปสู่การขอความช่วยเหลือ",
+   "listenFor": {
+    "question": "What does Jay invite Pete to do tomorrow?",
+    "options": [
+     "Retake the statistics test",
+     "Go out for noodles at seven",
+     "Ask the teaching assistant about the exam"
+    ],
+    "answer": 2,
+    "turn": 5,
+    "note": "จำคำว่า tomorrow แล้วฟังคำชวน Wanna come ต่อจากการบอกว่าจะไปพบ TA",
+    "focus": "as it happens",
+    "meaning": "Used to introduce a coincidence that matters to the conversation."
+   },
    "extra": "Tell a friend how you want to celebrate the end of your exams.",
    "answer": "Let's grab lunch somewhere new and watch the sunset."
   }

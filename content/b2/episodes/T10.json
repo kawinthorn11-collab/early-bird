@@ -435,6 +435,19 @@
   {
    "topic": "study",
    "goal": "ตอบคำถามเรื่องข้อจำกัดงานกลุ่มโดยแยกสิ่งที่พบออกจากสิ่งที่ยังไม่รู้",
+   "listenFor": {
+    "question": "How did Ben's group measure focus?",
+    "options": [
+     "A comparison of morning and evening scores",
+     "A survey before each break",
+     "A memory quiz after each session"
+    ],
+    "answer": 2,
+    "turn": 5,
+    "note": "As for focus เริ่มตอบส่วนที่สองของคำถาม ฟังทั้งวิธีวัดและจังหวะที่วัด",
+    "focus": "one at a time",
+    "meaning": "Separately, dealing with each thing before moving to the next."
+   },
    "extra": "How would you respond if a classmate said your sample was too small?",
    "answer": "That's a fair point. We only surveyed one class, so we'd need more groups to check the result."
   }

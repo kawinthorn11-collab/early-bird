@@ -1,7 +1,8 @@
 // Everything the learner has finished, as rows for the Notion log. Derived from progress every time, so nothing done
 // in the app is missed and each activity has one stable key; progress remembers which keys Notion already has.
 import { episodeById, mockById } from './studyOutline';
-import { rolePath } from './dialoguePractice';
+import { roleKey, rolePath } from './dialoguePractice';
+import { firstShift } from './firstShift';
 import { minutePath, PATH } from './path';
 import { clipById, KINDS } from './clipIndex';
 import { PET_LEVELS, grownPoints, petLevel } from './petCare';
@@ -47,6 +48,15 @@ export function activitiesOf(p: Progress, animal?: string): Activity[] {
   }
   for (const [key, card] of Object.entries(p.bookWords ?? {})) {
     if (!('word' in card)) continue;
+    if (card.role !== undefined) {
+      const match=/^([A-Z]\d\d)-[1-3]$/.exec(card.role);
+      const ep=match && episodeById(match[1]);
+      if (!ep) continue;
+      out.push({key:'word:'+key,kind:'คำศัพท์',title:card.word,date:todayISO(card.saved),level:ep.level,at:card.saved,
+        due:todayISO(card.saved),next:'ฟังช่วงเดิมแล้วลองใช้วลีนี้กับลูกค้าหรือเพื่อน',
+        detail:ep.title_th+' · '+card.sentence,path:rolePath(card.role,card.guided)});
+      continue;
+    }
     if (card.scene !== undefined) {
       const scene = rounds.find(s=>s.id===card.scene);
       if (!scene) continue;
@@ -86,12 +96,16 @@ export function activitiesOf(p: Progress, animal?: string): Activity[] {
     const last = units.find(u=>finalId(u.id)===action);
     const mode=entry.spoken?'พูด':'เขียน';
     const guide=units.find(u=>guideId(u.id)===action);
-    if (action.startsWith('role-')) {
-      const turn=/^role-([A-Z]\d\d)-([1-3])$/.exec(action);
-      const ep=turn && episodeById(turn[1]);
-      if (ep && turn) out.push({key:'practice:'+key, kind:'ฝึกใช้ภาษา', date:entry.date, at:entry.at,
-        title:'สวมบท · '+ep.title_th+' · ฉาก '+turn[2], level:ep.level, detail:'ฟังคู่สนทนา · '+mode+'ตอบนอกบท',
-        path:rolePath(action.slice(5)), next:'ลองสลับตัวละครแล้วตอบโดยไม่เปิดบทพูด'});
+    const sceneKey=roleKey(action);
+    if (sceneKey) {
+      const [id,turn]=sceneKey.split('-');
+      const ep=episodeById(id);
+      const guided=action.startsWith('job-');
+      const job=guided && firstShift.find(item=>item.key===sceneKey);
+      if (ep && (!guided || job)) out.push({key:'practice:'+key, kind:'ฝึกใช้ภาษา', date:entry.date, at:entry.at,
+        title:job ? 'กะแรก · '+job.title : 'สวมบท · '+ep.title_th+' · ฉาก '+turn, level:ep.level,
+        detail:'ฟังคู่สนทนา · '+mode+'ตอบนอกบท', path:practicePath(key),
+        next:job ? job.tip : 'ลองสลับตัวละครแล้วตอบโดยไม่เปิดบทพูด'});
       continue;
     }
     if (action.startsWith('minute-')) {

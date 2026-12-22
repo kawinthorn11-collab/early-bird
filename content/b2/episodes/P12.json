@@ -417,6 +417,19 @@
     "In ten minutes. We'd better get going."
    ],
    "goal": "ฟังกลุ่มเสียง next train และ last night ตอนคำติดกัน แล้วลองพูดช้าก่อน",
+   "listenFor": {
+    "question": "How did Pete get home after missing the train?",
+    "options": [
+     "On the next train",
+     "By night bus",
+     "By taxi"
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "ฟังเสียงติดกันของ missed it แล้วจับวิธีเดินทางใหม่ก่อนคำว่า instead",
+    "focus": "just missed it",
+    "meaning": "Arrived a little too late to catch it."
+   },
    "extra": "Tell me what you did last night and what you'll do next week.",
    "answer": "I watched a film last night, and next week I'm going to see a play."
   }

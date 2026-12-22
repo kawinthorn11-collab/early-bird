@@ -419,6 +419,19 @@
   {
    "topic": "work",
    "goal": "ตีความคำตอบอ้อมแล้วคิดว่าผู้ตอบจะทำอะไรต่อ",
+   "listenFor": {
+    "question": "How does the listener respond to the printer problem?",
+    "options": [
+     "By offering to contact a repair service",
+     "By asking Mark to order lunch",
+     "By taking a report upstairs"
+    ],
+    "answer": 0,
+    "turn": 8,
+    "note": "แม้ประโยคก่อนจะเป็นการบอกปัญหา ผู้ตอบใช้ I'll เพื่อเสนอสิ่งที่จะทำต่อได้",
+    "focus": "repair service",
+    "meaning": "A business or team that fixes broken equipment."
+   },
    "extra": "Someone asks where the report is, but you haven't seen it. Offer to find out.",
    "answer": "I haven't seen it yet. I'll check with the finance team and let you know."
   }

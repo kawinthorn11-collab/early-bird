@@ -382,6 +382,19 @@
     "I do. I wish I'd signed up when you did."
    ],
    "goal": "โยงสิ่งที่พลาดเมื่อปีก่อนกับผลที่ยังรู้สึกอยู่ตอนนี้",
+   "listenFor": {
+    "question": "What would be different today if Pete had taken the course?",
+    "options": [
+     "He would own a kayak.",
+     "He would teach the course.",
+     "He would swim better."
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "ฟังหลัง I'd be แล้วสังเกต now ผู้พูดกำลังนึกถึงผลในปัจจุบันจากทางเลือกในอดีต",
+    "focus": "taken that course",
+    "meaning": "Studied that subject in a series of lessons."
+   },
    "extra": "What would be different today if you had learned a new skill last year?",
    "answer": "If I'd learned to cook last year, I'd be more confident in the kitchen now."
   }

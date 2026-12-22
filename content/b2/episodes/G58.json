@@ -341,6 +341,19 @@
     "In that case, we'd have to offer a table on the patio."
    ],
    "goal": "ต่อรองโดยตั้งเงื่อนไขและเลือกคำแสดงความเป็นไปได้ให้พอดี",
+   "listenFor": {
+    "question": "What is the backup plan if the first party stays longer?",
+    "options": [
+     "Seat the next group on the patio.",
+     "Ask the first party to leave.",
+     "Cancel the new reservation."
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "In that case เชื่อมกับเหตุการณ์สมมติที่เพิ่งได้ยิน ให้จับสถานที่ในข้อเสนอถัดไป",
+    "focus": "in that case",
+    "meaning": "If that is the situation we face."
+   },
    "extra": "Offer another option if the guests would prefer to sit indoors.",
    "answer": "If you prefer to sit inside, we could offer two smaller tables."
   }

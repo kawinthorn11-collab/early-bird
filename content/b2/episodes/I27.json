@@ -363,6 +363,19 @@
     "The project has ended. The other words identify which project."
    ],
    "goal": "ตัดส่วนขยายออกชั่วคราวเพื่อหาประธานกับกริยาหลักของประโยคยาว",
+   "listenFor": {
+    "question": "What is the central statement after removing the extra description?",
+    "options": [
+     "The researchers left last year.",
+     "The project has ended.",
+     "The project is about to start."
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "ลองเว้นช่วง that the researchers started last year แล้วเชื่อมประธานเข้ากับกริยาหลักอีกครั้ง",
+    "focus": "has ended",
+    "meaning": "Has come to a stop and is now over."
+   },
    "extra": "What information would you lose if you removed the middle clause?",
    "answer": "We'd lose the information that the researchers started the project last year."
   }

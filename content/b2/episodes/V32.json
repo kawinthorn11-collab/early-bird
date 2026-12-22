@@ -332,6 +332,19 @@
     "I'm on the fence about that. A larger crowd could be hard to manage."
    ],
    "goal": "เสนอความเห็นด้วยสำนวนที่ยังเปิดโอกาสให้อีกฝ่ายเห็นต่าง",
+   "listenFor": {
+    "question": "Why is Pete unsure about booking a bigger band?",
+    "options": [
+     "The musicians are unavailable.",
+     "A larger audience might be difficult to manage.",
+     "The festival already sold out."
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "on the fence บอกว่ายังลังเล ฟังประโยคถัดไปเพื่อหาเหตุผลเฉพาะที่กังวล",
+    "focus": "manage",
+    "meaning": "Deal with a situation and keep it under control."
+   },
    "extra": "What's your take on working a shorter week with longer shifts?",
    "answer": "I like the extra day off, but I'd worry about getting tired at the end of a longer shift."
   }

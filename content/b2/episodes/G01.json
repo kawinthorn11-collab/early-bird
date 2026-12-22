@@ -475,6 +475,19 @@
   {
    "topic": "study",
    "goal": "เล่ากิจวัตรเทียบกับสิ่งที่กำลังทำช่วงนี้ ใช้สองประโยคสั้น ๆ",
+   "listenFor": {
+    "question": "What is the student doing for fun this month?",
+    "options": [
+     "Reading a novel",
+     "Making videos",
+     "Taking a writing class"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "ฟังหลัง but this month เพื่อแยกกิจกรรมเดือนนี้จากสิ่งที่ทำเป็นปกติ",
+    "focus": "usually",
+    "meaning": "On most days or most occasions."
+   },
    "extra": "What do you usually do after class, and what are you working on this week?",
    "answer": "I usually go straight home, but this week I'm rehearsing a presentation."
   }

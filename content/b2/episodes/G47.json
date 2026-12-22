@@ -357,6 +357,19 @@
     "That sounds workable. Could you both confirm by tomorrow?"
    ],
    "goal": "ขอเปลี่ยนกะด้วยรูปอดีตที่ช่วยให้คำขอฟังนุ่มขึ้น แล้วเสนอทางออก",
+   "listenFor": {
+    "question": "What does the manager need before the shift swap is settled?",
+    "options": [
+     "Confirmation from both workers by tomorrow",
+     "A replacement for Ben next week",
+     "A written explanation from every worker"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "workable แปลว่าพอจัดได้ แต่คำขอถัดไปยังให้ทั้งสองคนยืนยันภายในพรุ่งนี้",
+    "focus": "workable",
+    "meaning": "Practical enough to try in real life."
+   },
    "extra": "How would you ask a colleague to cover your shift politely?",
    "answer": "I was wondering if you could cover my shift on Friday."
   }

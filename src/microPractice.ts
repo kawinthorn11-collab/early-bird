@@ -1,3 +1,4 @@
+import { roleKey, rolePath } from './dialoguePractice';
 import coaching from '../content/coaching.json';
 import scenarios from '../content/shift.json';
 import trail from '../content/trail.json';
@@ -23,6 +24,9 @@ export const guidePath = (id:number) => '/guide/' + id;
 export const stagePath = (id:string) => '/mini/' + id;
 export function practicePath(key:string) {
   const [handle] = key.split('/');
+  const scene = roleKey(handle);
+  if (scene) return rolePath(scene,handle.startsWith('job-'));
+  if (handle.startsWith('minute-')) return '/ep/'+handle.slice(7)+'/minute';
   if (handle.startsWith('mini-')) return stagePath(handle.slice(5));
   if (handle.startsWith('guide-')) return guidePath(Number(handle.slice(6)));
   if (handle.startsWith('final-')) return checkPath(Number(handle.slice(6)));

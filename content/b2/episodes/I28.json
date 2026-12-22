@@ -317,6 +317,19 @@
     "It depends on the skill. A baker can follow a recipe online, but a music teacher can notice a problem with posture immediately."
    ],
    "goal": "ขยายเหตุผลด้วยตัวอย่างที่เฉพาะเจาะจง แล้วชี้กรณีที่อาจต่างออกไป",
+   "listenFor": {
+    "question": "What advantage of a music teacher does Pete mention?",
+    "options": [
+     "Making recipes easier to follow",
+     "Letting a learner replay a video",
+     "Spotting a posture problem at once"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "หลัง but ให้ฟังความสามารถของครูในตัวอย่างดนตรี คำว่า immediately เน้นว่าพบปัญหาได้ทันที",
+    "focus": "posture",
+    "meaning": "The way you hold your body while sitting or standing."
+   },
    "extra": "Which skill would you prefer to learn from a person, and why?",
    "answer": "I'd rather learn to swim with an instructor who can watch my movements and correct them."
   }

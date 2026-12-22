@@ -344,6 +344,19 @@
     "We could combine nearby orders and deliver them in a single trip."
    ],
    "goal": "ใช้ข้อจำกัดและทางเลือกที่ทำได้จริงในบทสนทนาก่อนตัดสินใจ",
+   "listenFor": {
+    "question": "What could help the team avoid buying another van?",
+    "options": [
+     "Send a van for each order.",
+     "Move the shop farther away.",
+     "Group nearby deliveries into one trip."
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "combine หมายถึงรวมเข้าด้วยกัน และ a single trip ช่วยยืนยันวิธีลดจำนวนเที่ยว",
+    "focus": "combine",
+    "meaning": "Put two or more things together."
+   },
    "extra": "Suggest another practical way to deal with limited time.",
    "answer": "We could set aside one hour to handle all nearby deliveries together."
   }

@@ -405,6 +405,19 @@
     "That's a genuine trade-off. But evening classes reach workers who can't attend in the daytime."
    ],
    "goal": "ยอมรับส่วนที่เห็นด้วยของข้อโต้แย้ง แล้วตอบด้วยเงื่อนไขหรือทางเลือกที่ชัด",
+   "listenFor": {
+    "question": "How does Pete defend free evening classes?",
+    "options": [
+     "They cost less than all daytime classes.",
+     "They reach workers who cannot attend during the day.",
+     "They remove the need for daytime courses."
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "ผู้พูดยอมรับข้อแลกเปลี่ยนก่อน แล้วตามด้วย But เพื่อชี้ประโยชน์ต่อกลุ่มที่เรียนกลางวันไม่ได้",
+    "focus": "trade-off",
+    "meaning": "A choice where gaining one advantage means giving up another."
+   },
    "extra": "Suggest a compromise that would address the cost concern.",
    "answer": "The school could offer one evening class a week and check attendance before expanding."
   }

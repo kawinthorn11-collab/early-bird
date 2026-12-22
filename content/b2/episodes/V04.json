@@ -461,6 +461,19 @@
     "She suggests that shorter opening hours may have affected sales."
    ],
    "goal": "แยกคำบอกแนวโน้มในข้อมูลออกจากคำที่ใช้อ้างความเห็นของผู้เขียน",
+   "listenFor": {
+    "question": "What happened to demand after the December decline?",
+    "options": [
+     "It kept dropping quickly.",
+     "It became steady.",
+     "It rose sharply."
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "leveled off ใช้เมื่อแนวโน้มเปลี่ยนมาอยู่ในระดับค่อนข้างคงที่ ฟัง then เพื่อจัดลำดับ",
+    "focus": "leveled off",
+    "meaning": "Became steady after going up or down."
+   },
    "extra": "Report a small rise in demand and give a possible explanation.",
    "answer": "Demand rose slightly in April, possibly because the café stayed open later."
   }

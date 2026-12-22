@@ -439,6 +439,19 @@
   {
    "topic": "work",
    "goal": "ถามไถ่เรื่องงานใหม่และให้เวลาเพื่อนตัดสินใจโดยไม่กดดัน",
+   "listenFor": {
+    "question": "What does Leo mean about the beach trip?",
+    "options": [
+     "He is still undecided.",
+     "He has already left.",
+     "He has definitely canceled."
+    ],
+    "answer": 0,
+    "turn": 6,
+    "note": "up in the air ใช้กับแผนที่ยังไม่ลงตัว ส่วน on the fence บอกว่าตัวเขายังลังเล",
+    "focus": "on the fence",
+    "meaning": "Still unable to decide between two options."
+   },
    "extra": "How would you ask for one more day to think about an offer?",
    "answer": "Could I have until tomorrow to think it over?"
   }

@@ -377,6 +377,19 @@
     "Yes. All twelve participants attended the second meeting."
    ],
    "goal": "ลดคำกล่าวกว้างเกินจริง แล้วเน้นเฉพาะข้อที่ตรวจนับได้",
+   "listenFor": {
+    "question": "Which statement can the group make with certainty?",
+    "options": [
+     "All twelve people came to the second meeting.",
+     "Everyone prefers the new schedule.",
+     "Nobody missed the first meeting."
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "จับขอบเขต all twelve กับ second meeting ให้ครบ ข้อเท็จจริงนี้ใช้ยืนยันเรื่องการเข้าร่วมเท่านั้น",
+    "focus": "attended",
+    "meaning": "Went to an event and was present for it."
+   },
    "extra": "Give me one cautious conclusion and one fact about the meeting.",
    "answer": "All twelve people attended. That may mean the new time suited them better."
   }

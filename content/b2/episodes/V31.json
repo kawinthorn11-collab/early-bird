@@ -328,6 +328,19 @@
     "Then we should explain the new purpose and ask them separately."
    ],
    "goal": "ถามให้ชัดว่าใครรับรู้และยินยอมให้ใช้ข้อมูลในโครงการจำลอง",
+   "listenFor": {
+    "question": "What does Pete suggest doing before using recordings for a new purpose?",
+    "options": [
+     "Reuse the recordings without discussion.",
+     "Record the feedback a second time.",
+     "Explain the change and ask students again."
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "ฟัง new purpose คู่กับ separately ผู้พูดแยกการใช้เพื่อให้คำแนะนำออกจากการใช้ครั้งใหม่",
+    "focus": "separately",
+    "meaning": "In a different step or on its own."
+   },
    "extra": "What would you want to know before sharing a voice recording?",
    "answer": "I'd ask who could listen to it, how long it would be kept and whether I could delete it."
   }

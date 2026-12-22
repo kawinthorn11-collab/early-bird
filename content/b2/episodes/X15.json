@@ -430,6 +430,19 @@
   {
    "topic": "work",
    "goal": "จำว่าใครรับผิดชอบอุปกรณ์ไหน แล้วสรุปการแก้ปัญหาก่อนประชุม",
+   "listenFor": {
+    "question": "What will Tom do this afternoon?",
+    "options": [
+     "Buy a projector part",
+     "Email the clients",
+     "Reserve Room B"
+    ],
+    "answer": 1,
+    "turn": 7,
+    "note": "หลังรับงานด้วย Sure ให้ฟังสิ่งที่ตามหลัง I'll เพื่อแยกงานของทอมจากคนที่จะไปหาสายต่อ",
+    "focus": "this afternoon",
+    "meaning": "During the time between noon and evening today."
+   },
    "extra": "The projector isn't working. Suggest a backup plan for the meeting.",
    "answer": "We could send everyone the slides and follow along on our laptops."
   }

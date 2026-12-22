@@ -330,6 +330,19 @@
     "It's still on. Only the evening team is excused."
    ],
    "goal": "จับคำยกเว้นในประกาศก่อนสรุปว่าเงื่อนไขนั้นใช้กับใคร",
+   "listenFor": {
+    "question": "Who may skip the meeting?",
+    "options": [
+     "Only the evening team",
+     "The entire staff",
+     "Only the managers"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "It's still on ยืนยันว่าประชุมตามเดิม แล้วฟังกลุ่มคนหลัง Only ที่ได้รับยกเว้น",
+    "focus": "it's still on",
+    "meaning": "The planned event will happen as expected."
+   },
    "extra": "Explain the rule to someone who works in the morning.",
    "answer": "If you're working in the morning, you're expected to attend the meeting."
   }

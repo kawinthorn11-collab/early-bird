@@ -40,7 +40,9 @@ type ScriptedRole = {
   lines:[string,string,string,string];
 };
 /** An added conversation is a drill only. With no lines, use the corresponding original dialogue. */
-export type Rehearsal = {topic:SceneTopic; goal:string; extra:string; answer:string} &
+/** The evidence turn is one-based, matching its recording and the number in the player. */
+export type SceneQuestion = {question:string; options:[string,string,string]; answer:number; turn:number; note:string; focus:string; meaning:string};
+export type Rehearsal = {topic:SceneTopic; goal:string; extra:string; answer:string; listenFor:SceneQuestion} &
   (ScriptedRole | {lines?:never;head?:never;cast?:never});
 
 export type Episode = {

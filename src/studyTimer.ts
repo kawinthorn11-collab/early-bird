@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
+import { shiftIndex, shiftPath } from './firstShift';
 import { activeDay, useStore } from './store';
 
 /** Browsing a menu or leaving the home screen open never creates a study streak. */
 export function isPracticeRoute(hash: string) {
+  if (hash.startsWith('#'+shiftPath+'/')) return shiftIndex(hash.slice(shiftPath.length+2))>=0;
   if (/^#\/path\/roles\/[A-Z]\d\d-[1-3]$/.test(hash)) return true;
   if (hash==='#/path/review') return true;
   if (/^#\/path\/videos\/[A-Z]\d\d$/.test(hash)) return true;

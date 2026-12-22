@@ -414,6 +414,19 @@
     "I might. If I do, I'll pick it up later."
    ],
    "goal": "หลีกเลี่ยงการพูดคำเดิมซ้ำโดยใช้ one, so และละคำที่เข้าใจตรงกัน",
+   "listenFor": {
+    "question": "What does Pete ask Ryan to do before borrowing the jacket?",
+    "options": [
+     "Pick it up later",
+     "Look in the pockets",
+     "Try on the other jacket"
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "หลัง but มีเงื่อนไขเล็ก ๆ คำว่า first ช่วยบอกลำดับว่าต้องทำอะไรก่อน",
+    "focus": "I think so",
+    "meaning": "A way to say you believe the answer is yes but are a little unsure."
+   },
    "extra": "Would you like a large cup or a small one?",
    "answer": "A small one would be great, thanks."
   }

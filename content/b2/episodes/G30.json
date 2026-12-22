@@ -440,6 +440,19 @@
     "It's free. The only condition is that you leave by eight."
    ],
    "goal": "ถามทางอ้อมเกี่ยวกับห้องว่างและราคาโดยเรียงคำแบบประโยคบอกเล่า",
+   "listenFor": {
+    "question": "What is the only condition for using the room?",
+    "options": [
+     "Pay by eight.",
+     "Be out by eight.",
+     "Arrive after eight."
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "ฟังคำกริยา leave คู่กับ by eight ซึ่งเป็นเส้นตายของการออกจากห้อง",
+    "focus": "by eight",
+    "meaning": "At eight o'clock or any time before then."
+   },
    "extra": "Ask me politely whether you can bring a friend.",
    "answer": "Could you tell me whether I can bring a friend?"
   }

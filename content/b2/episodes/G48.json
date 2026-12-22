@@ -368,6 +368,19 @@
     "Twenty. With so few rolls, we'd better offer rice as well."
    ],
    "goal": "แยก a few ที่ยังพอมี กับ few ที่แทบไม่เหลือ แล้วเสนอทางแก้",
+   "listenFor": {
+    "question": "How does Pete suggest stretching the food for the group?",
+    "options": [
+     "Serve six guests at a time.",
+     "Order twenty more rolls.",
+     "Offer rice as another option."
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "ฟังข้อเสนอหลัง we'd better ส่วน as well บอกว่าจะเพิ่มอีกตัวเลือกหนึ่ง",
+    "focus": "we'd better",
+    "meaning": "A way to recommend action because there could be a problem otherwise."
+   },
    "extra": "Tell a guest that there is a little soup left, but hardly any bread.",
    "answer": "There's a little soup left, but we have hardly any bread."
   }

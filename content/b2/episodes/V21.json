@@ -366,6 +366,19 @@
     "That works. With me, a quick message is fine."
    ],
    "goal": "เปลี่ยนคำขอแบบกันเองเป็นทางการ แล้วลองพูดกลับให้เป็นธรรมชาติ",
+   "listenFor": {
+    "question": "Which wording would Pete use with the regional office?",
+    "options": [
+     "Give me a hand, will you?",
+     "Could you please assist us with the report?",
+     "Can you do the whole report for me?"
+    ],
+    "answer": 1,
+    "turn": 3,
+    "note": "assist us ขอความช่วยเหลือในระดับภาษาที่เป็นทางการขึ้น โดยยังขอให้ช่วยทำรายงานร่วมกัน",
+    "focus": "assist us with",
+    "meaning": "A formal way to ask someone to help us do a task."
+   },
    "extra": "Ask a close friend to help you move a table.",
    "answer": "Can you give me a hand moving this table?"
   }

@@ -399,6 +399,19 @@
     "Then let's bring in another person for the final shift."
    ],
    "goal": "จับคู่ raise, reach และ meet กับคำนามที่ใช้บ่อยในการคุยงาน",
+   "listenFor": {
+    "question": "How does Pete propose meeting the deadline?",
+    "options": [
+     "Add someone to the last shift.",
+     "Move the deadline to tomorrow.",
+     "Cancel the final shift."
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "bring in another person หมายถึงให้คนมาช่วยเพิ่ม ฟัง for the final shift เพื่อรู้ว่าช่วยตอนไหน",
+    "focus": "bring in",
+    "meaning": "Ask another person to join and help with a task."
+   },
    "extra": "How would you raise a concern without blaming a teammate?",
    "answer": "Could we check the deadline together? I'm concerned we might need another day."
   }

@@ -369,6 +369,19 @@
     "Students with paid jobs may have little spare time. A flexible program would let them contribute when they can."
    ],
    "goal": "ยืนยันจุดยืนก่อนยกตัวอย่าง แล้วโยงกลับไปหาประเด็นเดิม",
+   "listenFor": {
+    "question": "What is Pete's position on student volunteering?",
+    "options": [
+     "Make it compulsory for everyone.",
+     "Discourage all volunteering.",
+     "Promote it while keeping it optional."
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "stop short of บอกขอบเขตที่ไม่อยากก้าวข้าม เขาสนับสนุนกิจกรรมนี้แต่ยังให้ผู้เรียนเลือกได้",
+    "focus": "compulsory",
+    "meaning": "Required by a rule, so everyone concerned must do it."
+   },
    "extra": "What is the strongest argument against your position?",
    "answer": "A requirement could help students discover new interests outside their usual routine."
   }

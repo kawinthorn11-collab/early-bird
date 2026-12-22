@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { HAS_SERVER, playBlob, stopAll, TUTOR_API } from './audio';
 import { type ChatLine, coachContext, getMemory, useCoachId } from './coachMemory';
 import { idToken } from './membership';
@@ -92,7 +92,7 @@ export function Coach({ task, mode = 'feedback', partner }: { task: string; mode
 
 type Exercise = {
   id: string; label: string; task: string; example: string; sound?: string; hint?: string; partner?: Partner;
-  minimumWords?: number; reviewId?: string; onRetry?: () => void; onDone?: (again:boolean) => void; onRecording?: (active: boolean) => void;
+  followup?:ReactNode; minimumWords?: number; reviewId?: string; onRetry?: () => void; onDone?: (again:boolean) => void; onRecording?: (active: boolean) => void;
 };
 
 // The on-screen keyboard can shrink the visual viewport without resizing the page.
@@ -137,7 +137,7 @@ function useReplyViewport(finished:boolean) {
   return ref;
 }
 
-export function ResponseBox({ id, label, task, example, sound, hint, partner, minimumWords = 1, reviewId, onRetry, onDone, onRecording }: Exercise) {
+export function ResponseBox({ id, label, task, example, sound, hint, partner, followup, minimumWords = 1, reviewId, onRetry, onDone, onRecording }: Exercise) {
   const { p, update } = useStore();
   const rec = useRecorder(false);
   const [waiting, setWaiting] = useState(false);
@@ -217,6 +217,7 @@ export function ResponseBox({ id, label, task, example, sound, hint, partner, mi
       <div><small>ตัวอย่างหนึ่งที่ใช้ได้</small><p lang="en">{example}</p></div>
       <div className="eb-actions"><Listen line={example} src={sound} title="ฟังแล้วพูดตาม" />
         <button className="eb-link" onClick={() => { setFinished(false); setClip(undefined); setHelp(false); onRetry?.(); }}>ลองตอบอีกแบบ</button></div>
+      {followup}
       {valid && <Coach partner={partner} task={`English practice. Situation or question: ${task}\nLearner's reply: ${text}\nOne possible model answer (other answers can be correct): ${example}`} />}
     </div>}
   </section>;

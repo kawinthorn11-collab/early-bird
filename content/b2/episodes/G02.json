@@ -397,6 +397,19 @@
   {
    "topic": "travel",
    "goal": "เล่าทริปจากเหตุการณ์แรกไปถึงช่วงที่อยากจำที่สุด",
+   "listenFor": {
+    "question": "What was the best part of the trip?",
+    "options": [
+     "Staying in the house",
+     "Seeing the sunrise",
+     "Climbing a mountain"
+    ],
+    "answer": 1,
+    "turn": 3,
+    "note": "ผู้พูดบอกว่าหนาวจัด แล้วเปลี่ยนน้ำเสียงหลัง but เพื่อบอกว่าตอนดูพระอาทิตย์ขึ้นพิเศษที่สุด",
+    "focus": "freezing",
+    "meaning": "So cold that you want to get warm right away."
+   },
    "extra": "What happened on the second day of a trip you remember?",
    "answer": "We got up before sunrise and took the first boat across the lake."
   }

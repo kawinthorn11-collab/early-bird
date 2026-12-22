@@ -456,6 +456,19 @@
     "Yes. Let's open a second line and check the tickets by hand."
    ],
    "goal": "สลับ delay ที่เป็นนามกับกริยา แล้วใช้ take action เสนอวิธีแก้",
+   "listenFor": {
+    "question": "How will the team speed up entry before the bus arrives?",
+    "options": [
+     "Add a line and check tickets manually.",
+     "Stop selling tickets for the day.",
+     "Wait for a second scanner."
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "by hand คือทำด้วยคน ให้ฟังสองงานที่เชื่อมด้วย and เพื่อเลือกแผนที่ครบ",
+    "focus": "by hand",
+    "meaning": "Using your hands to do a task a machine could do."
+   },
    "extra": "Describe a delay you experienced and the action you took.",
    "answer": "Our food delivery was late, so I called the driver for an update."
   }

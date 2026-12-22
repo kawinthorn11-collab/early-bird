@@ -11,24 +11,29 @@ import { rounds, shiftAudio } from './microPractice';
 import { Coach, Listen } from './Response';
 import { stopAll } from './audio';
 import { go } from './ui';
+import { firstShift } from './firstShift';
+import { rolePath } from './dialoguePractice';
+import { roleDefinition, roleRecording, usageVoice } from './roleWord';
 import type { BookWord } from './types';
 
-const cardAudio = (card:BookWord) => card.scene ? shiftAudio(card.scene,'line') : card.lesson ? courseVoice(card.lesson) : undefined;
-const sourceTitle = (card: BookWord) => card.lesson !== undefined
+const cardAudio = (card:BookWord) => card.role ? roleRecording(card) : card.scene ? shiftAudio(card.scene,'line') : card.lesson ? courseVoice(card.lesson) : undefined;
+const sourceTitle = (card: BookWord) => card.role !== undefined
+  ? (card.guided?'กะแรก · ':'สวมบท · ') + card.role + ' · ' + ((card.guided ? firstShift.find(j=>j.key===card.role)?.title : undefined) ?? episodeById(card.role.split('-')[0])?.title_th ?? '')
+  : card.lesson !== undefined
   ? 'ด่านที่ ' + stageNumber(card.lesson) + ' · ' + (episodeById(card.lesson)?.title_th ?? card.lesson)
   : card.scene !== undefined ? 'ฝึกพูด · ' + (rounds.find(r=>r.id===card.scene)?.goal ?? card.scene)
   : (findBook(card.book)?.title ?? 'หนังสือ') + ' · หน้า ' + card.page;
 
 function WordAudio({card}:{card:BookWord}) {
   // Play the learner's edited English as written. A recording is only valid for the original definition.
-  const src = card.scene && shiftCues[card.scene as keyof typeof shiftCues]?.meaning===card.meaning
+  const src = card.role ? roleDefinition(card) : card.scene && shiftCues[card.scene as keyof typeof shiftCues]?.meaning===card.meaning
     ? shiftAudio(card.scene,'meaning')
     : card.lesson && fieldNotes[card.lesson]?.meaning===card.meaning ? meaningVoice(card.lesson) : undefined;
   return <Listen line={card.meaning} src={src} title="ฟังความหมาย"/>;
 }
 
 function Source({ card }: { card: BookWord }) {
-  const href = card.lesson !== undefined ? '/ep/' + card.lesson : card.scene !== undefined ? '/shift/' + card.scene : bookUrl(card.book,card.page);
+  const href = card.role!==undefined ? rolePath(card.role,card.guided) : card.lesson !== undefined ? '/ep/' + card.lesson : card.scene !== undefined ? '/shift/' + card.scene : bookUrl(card.book,card.page);
   return <button className="eb-link word-source" onClick={() => go(href)}>
     {sourceTitle(card)} ↗
   </button>;
@@ -46,7 +51,8 @@ function WordNotes({ card }: { card: BookWord }) {
       <input lang="en" maxLength={180} value={meaning} onChange={e => setMeaning(e.target.value)} />
     </label>
     <blockquote lang="en">{card.sentence}</blockquote>
-    <div className="eb-actions">{!changed && <WordAudio card={card}/>}<Listen line={card.sentence} src={cardAudio(card)} title="ฟังประโยค" /><Source card={card} /></div>
+    <div className="eb-actions">{card.role && <Listen line={card.word} src={usageVoice(card.role,'focus')} title="ฟังคำ"/>}
+      {meaning===card.meaning && <WordAudio card={card}/>}<Listen line={card.sentence} src={cardAudio(card)} title="ฟังประโยค" /><Source card={card} /></div>
     <label className="eb-field">My sentence
       <textarea lang="en" value={own} maxLength={280} onChange={e => setOwn(e.target.value)} rows={2}
         placeholder={`Use “${card.word}” in your own sentence…`} />
@@ -79,13 +85,13 @@ function Recall({ card, count, onRated }: { card: BookWord; count: number; onRat
   const { update } = useStore();
   const rate = (known: boolean) => {
     stopAll();
-    update(pp => reviewWord(pp, card.word, known, card.lesson, card.scene));
+    update(pp => reviewWord(pp, card.word, known, card.lesson, card.scene, card.role));
     onRated(known);
   };
   return <div className="eb-paper word-recall">
     <span className="eb-kicker">เหลือ {count} คำ · ลองนึกเป็นภาษาอังกฤษก่อน</span>
     <h2 lang="en">{card.word}</h2>
-    <Listen line={card.word} title="ฟังคำ" />
+    <Listen line={card.word} src={card.role?usageVoice(card.role,"focus"):undefined} title="ฟังคำ" />
     {!show ? <form onSubmit={e => { e.preventDefault(); reveal(true); }}>
       <input lang="en" aria-label="ลองเขียนความหมาย" maxLength={160} placeholder="It means… (or say it out loud)" value={guess} onChange={e => setGuess(e.target.value)} />
       <button className="eb-primary">ดูความหมาย →</button>
@@ -106,10 +112,10 @@ export function Words({ start }: {start?:string}) {
   const { p } = useStore();
   const all = savedWords(p);
   const today = todayISO();
-  const due = all.filter(w => w.due <= today).sort((a, b) => a.due.localeCompare(b.due));
+  const pending = all.filter(w => w.due <= today).sort((a, b) => a.due.localeCompare(b.due));
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState('all');
-  const [review, setReview] = useState(start==='review' && !!due.length);
+  const [review, setReview] = useState(start==='review' && !!pending.length);
   const [rated, setRated] = useState(0);
   const [known, setKnown] = useState(0);
   const [max, setMax] = useState(24);
@@ -117,10 +123,14 @@ export function Words({ start }: {start?:string}) {
   const search = q.trim().toLowerCase();
   const shown = all.filter(w => {
     if (filter === 'hard' && !w.difficult || filter === 'due' && w.due > today ||
-        filter === 'lessons' && !w.lesson || filter === 'shift' && !w.scene || filter === 'books' && !w.book) return false;
+        filter === 'roles' && !w.role || filter === 'lessons' && !w.lesson || filter === 'shift' && !w.scene || filter === 'books' && !w.book) return false;
     return !search || [w.word,w.meaning,w.sentence,w.own,w.lesson,sourceTitle(w)].join(' ').toLowerCase().includes(search);
   });
-  const next = all.map(w => w.due).sort()[0];
+  const selected=new Set(shown.map(keyOf));
+  const due=pending.filter(w=>selected.has(keyOf(w)));
+  const next = shown.map(w => w.due).sort()[0];
+  const filtered=!!search || filter!=='all';
+  const resetRound=()=>{ setReview(false); setRated(0); setKnown(0); setOpen(''); };
   useEffect(() => () => stopAll(), []);
   return <div className="eb-words">
     <button className="eb-link" onClick={() => go('/books')}>← ห้องสมุด</button>
@@ -128,9 +138,10 @@ export function Words({ start }: {start?:string}) {
       <span className="eb-kicker">English → English</span></header>
     {!all.length ? <section className="eb-paper eb-empty">
       <h2>เริ่มจากคำเดียวในเรื่องที่ชอบ</h2>
-      <p>แตะคำระหว่างอ่าน เก็บวลีจากด่าน หรือเปิดข้อความในหน้าฝึกพูดแล้วเลือกวลีที่อยากใช้</p>
+      <p>แตะคำในหนังสือ เก็บวลีจากด่าน หรือฟังบทสนทนาแล้วเก็บวลีจากเฉลย</p>
       <div className="eb-actions"><button className="eb-primary" onClick={() => go('/path')}>เลือกด่าน →</button>
-        <button className="eb-tool" onClick={() => go('/books')}>เลือกหนังสือ →</button></div>
+        <button className="eb-tool" onClick={() => go('/books')}>เลือกหนังสือ →</button>
+        <button className="eb-tool" onClick={() => go('/path/roles')}>สวมบทสนทนา →</button></div>
     </section> : <>
       {review && due.length ? <>
         <Recall key={keyOf(due[0])} card={due[0]} count={due.length} onRated={ok => {
@@ -138,17 +149,17 @@ export function Words({ start }: {start?:string}) {
         }} />
         <button className="eb-link" onClick={() => setReview(false)}>พักก่อน · กลับสมุด</button>
       </> : <>
-        <div className="eb-paper word-summary">
-          <div><h2>{due.length ? `ถึงเวลาทวน ${due.length} คำ` : rated ? `ทวนครบ ${rated} คำแล้ว` : 'วันนี้ทวนครบแล้ว'}</h2>
+        {(shown.length>0 || rated>0) && <div className="eb-paper word-summary">
+          <div><h2>{due.length ? `ถึงเวลาทวน ${due.length} คำ` : rated ? `ทวนครบ ${rated} คำแล้ว` : filtered ? 'กลุ่มนี้ทวนครบแล้ว' : 'วันนี้ทวนครบแล้ว'}</h2>
             {!due.length && !!rated && <p role="status">นึกออก {known} คำ{known < rated && <> · อีก {rated - known} คำค่อยลองใหม่พรุ่งนี้</>}</p>}
-            <small>{due.length ? 'คำที่นึกออกจะกลับมาใน 1, 3, 7, 16 และ 30 วัน' : 'พบกันรอบถัดไป ' + thaiDate(next, false)}</small></div>
+            <small>{due.length ? 'คำที่นึกออกจะกลับมาใน 1, 3, 7, 16 และ 30 วัน' : next ? 'พบกันรอบถัดไป ' + thaiDate(next, false) : 'เลือกกลุ่มอื่นเพื่อทวนต่อ'}</small></div>
           {due.length ? <button className="eb-primary" onClick={() => { setOpen(''); setReview(true); }}>ทวนตอนนี้ →</button> :
             <button className="eb-primary" onClick={() => go('/shift')}>ฝึกตอบลูกค้า →</button>}
-        </div>
-        <div className="word-filters"><input type="search" aria-label="ค้นหาคำศัพท์" placeholder="ค้นหาคำ ความหมาย หรือชื่อเรื่อง" value={q} onChange={e => { setQ(e.target.value); setMax(24); }} />
-          <select aria-label="แสดงคำศัพท์" value={filter} onChange={e => { setFilter(e.target.value); setMax(24); }}>
-            <option value="all">ทุกคำ</option><option value="lessons">จากด่าน</option><option value="books">จากหนังสือ</option><option value="shift">จากฝึกพูด</option><option value="hard">คำที่ยังยาก</option><option value="due">ถึงเวลาทวน</option></select></div>
-        {!shown.length && <p>ยังไม่มีคำในกลุ่มนี้</p>}
+        </div>}
+        <div className="word-filters"><input type="search" aria-label="ค้นหาคำศัพท์" placeholder="ค้นหาคำ ความหมาย หรือชื่อเรื่อง" value={q} onChange={e => { resetRound(); setQ(e.target.value); setMax(24); }} />
+          <select aria-label="แสดงคำศัพท์" value={filter} onChange={e => { resetRound(); setFilter(e.target.value); setMax(24); }}>
+            <option value="all">ทุกคำ</option><option value="lessons">จากด่าน</option><option value="books">จากหนังสือ</option><option value="shift">จากฝึกพูด</option><option value="roles">จากสวมบท</option><option value="hard">คำที่ยังยาก</option><option value="due">ถึงเวลาทวน</option></select></div>
+        {!shown.length && <p>ยังไม่มีคำในกลุ่มนี้ <button className="eb-link" onClick={()=>{resetRound();setFilter('all');setQ('');}}>ดูทุกคำ</button></p>}
         <div className="word-list">{shown.slice(0, max).map(card => <article className="eb-paper" key={keyOf(card)}>
           <button className="word-title" aria-expanded={open === keyOf(card)} onClick={() => { stopAll(); setOpen(keyOf(card) === open ? '' : keyOf(card)); }}>
             <strong lang="en">{card.word}</strong><span lang="en">{card.meaning}</span>

@@ -440,6 +440,19 @@
     "The latter. It also stops right outside the campus."
    ],
    "goal": "เชื่อมสองทางเลือกที่มีข้อดีต่างกัน แล้วอ้างถึงทางเลือกหลังให้ชัด",
+   "listenFor": {
+    "question": "Which option does Pete recommend for students on a budget?",
+    "options": [
+     "The train",
+     "The bus",
+     "Both equally"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "the latter หมายถึงตัวเลือกที่พูดถึงเป็นอันดับสอง ลองย้อนลำดับ train แล้ว bus",
+    "focus": "the latter",
+    "meaning": "The second of two things just mentioned."
+   },
    "extra": "Compare two ways to get to work and recommend one.",
    "answer": "The bus is cheaper, while cycling gives you exercise. I'd cycle on a dry day."
   }

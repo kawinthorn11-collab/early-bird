@@ -386,6 +386,19 @@
     "Yes. Although it was cold, we walked along the shore."
    ],
    "goal": "เชื่อมเหตุผลกับเหตุการณ์ที่สวนทางกัน สังเกตคำที่ตามหลัง despite กับ although",
+   "listenFor": {
+    "question": "What made them cancel the boat trip?",
+    "options": [
+     "A broken boat",
+     "High waves",
+     "Thick fog"
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "because of นำหน้าสาเหตุที่ยกเลิก ส่วนอากาศหนาวเป็นเรื่องที่พูดถึงตอนเดินริมฝั่ง",
+    "focus": "because of",
+    "meaning": "Used before a thing or event that explains why something happened."
+   },
    "extra": "Tell me about a trip you enjoyed despite a problem.",
    "answer": "Despite the rain, we had a great time exploring the market."
   }

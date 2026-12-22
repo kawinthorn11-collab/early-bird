@@ -329,6 +329,19 @@
     "No. While I was sweeping up, Sam moved the chairs away."
    ],
    "goal": "เล่าว่ากำลังทำอะไรอยู่ตอนจานแตก แล้วบอกว่าเกิดอะไรตามมา",
+   "listenFor": {
+    "question": "What was Pete doing when the plate slipped?",
+    "options": [
+     "Clearing a table",
+     "Sweeping the floor",
+     "Moving chairs"
+    ],
+    "answer": 0,
+    "turn": 2,
+    "note": "was clearing เป็นสิ่งที่ทำค้างอยู่ตอนจานหลุดมือ งานเก็บกวาดเกิดตามหลัง",
+    "focus": "clearing a table",
+    "meaning": "Taking away used plates, glasses and other things after a meal."
+   },
    "extra": "What were you doing when your last shift ended?",
    "answer": "I was putting away the last tray when my shift ended."
   }

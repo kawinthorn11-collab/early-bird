@@ -418,6 +418,19 @@
     "The truck stopped because it was snowing."
    ],
    "goal": "บรรยายเฉพาะสิ่งที่มองเห็น แล้วเปลี่ยน because of เป็น because พร้อมประโยคเต็ม",
+   "listenFor": {
+    "question": "What can Pete tell from the photograph alone?",
+    "options": [
+     "The truck stopped because of snow.",
+     "The worker is waiting for a repair.",
+     "A truck is visible."
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "ให้แยกสิ่งที่เห็นกับเหตุผลที่ต้องอาศัยข้อมูลอื่น can see ตรงข้ามกับ can't tell why",
+    "focus": "I can't tell",
+    "meaning": "I do not have enough information to know for sure."
+   },
    "extra": "Describe one thing you can see right now without guessing the reason.",
    "answer": "I can see a white cup beside an open notebook."
   }

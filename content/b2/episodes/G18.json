@@ -379,6 +379,19 @@
     "Barely. They've been checking tickets since nine."
    ],
    "goal": "บอกว่ารอมาแค่ไหนและเริ่มรอตั้งแต่เมื่อไร ให้เห็นว่าตอนนี้ก็ยังรออยู่",
+   "listenFor": {
+    "question": "How long has Pete been in line?",
+    "options": [
+     "Twenty minutes",
+     "Since nine",
+     "Two hours"
+    ],
+    "answer": 0,
+    "turn": 2,
+    "note": "for บอกเวลาที่พีทยืนรอ ส่วน since nine เป็นเวลาเริ่มตรวจตั๋ว",
+    "focus": "I've been standing",
+    "meaning": "I started standing earlier and I am still on my feet."
+   },
    "extra": "What have you been working on this week?",
    "answer": "I've been practicing how to take orders over the phone."
   }

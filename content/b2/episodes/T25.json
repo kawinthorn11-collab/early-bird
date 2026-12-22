@@ -328,6 +328,19 @@
   {
    "topic": "travel",
    "goal": "ถามเงื่อนไขค่าเช่า เสนอราคา แล้วทวนข้อตกลงสุดท้าย",
+   "listenFor": {
+    "question": "Which monthly rent do they finally agree on, including internet?",
+    "options": [
+     "11,000 baht",
+     "12,000 baht",
+     "11,500 baht"
+    ],
+    "answer": 2,
+    "turn": 6,
+    "note": "ตัดราคาเปิดกับราคาที่ลองต่อออก ฟังตัวเลขที่ทวนหลัง to confirm พร้อมเงื่อนไขอินเทอร์เน็ต",
+    "focus": "That works for me",
+    "meaning": "I can accept the plan or arrangement you suggested."
+   },
    "extra": "Ask a landlord whether the rent includes electricity and water.",
    "answer": "Does the monthly rent include electricity and water, or are those billed separately?"
   }

@@ -347,6 +347,19 @@
   {
    "topic": "study",
    "goal": "ถามความคืบหน้าด้วย yet และลองตอบทั้งงานที่เสร็จแล้วกับงานที่ยังค้าง",
+   "listenFor": {
+    "question": "What still needs to be done with the slides?",
+    "options": [
+     "Send them to Pete",
+     "Check them",
+     "Write the introduction"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "just sent แปลว่าส่งมาแล้ว ส่วน haven't checked them yet คือขั้นที่ยังค้าง",
+    "focus": "I haven't checked them yet",
+    "meaning": "I still need to look at them to make sure everything is right."
+   },
    "extra": "What have you already finished today, and what haven't you done yet?",
    "answer": "I've already sent the report, but I haven't checked my messages yet."
   }

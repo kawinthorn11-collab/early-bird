@@ -420,6 +420,19 @@
   {
    "topic": "work",
    "goal": "ตอบโจทย์ทำงานที่บ้านโดยยกเหตุผลแล้วลองมองจากงานอีกแบบหนึ่ง",
+   "listenFor": {
+    "question": "What deeper reason does the candidate give for preferring remote work?",
+    "options": [
+     "Control over the working day",
+     "A shorter journey to the office",
+     "A quieter home for everyone"
+    ],
+    "answer": 0,
+    "turn": 2,
+    "note": "On the surface เปิดเหตุผลที่เห็นง่าย ฟังต่อหลัง underlying reason เพื่อหาสิ่งที่ผู้พูดคิดว่าอยู่ลึกลงไป",
+    "focus": "underlying reason",
+    "meaning": "The deeper cause that may be hard to see at first."
+   },
    "extra": "Which jobs would be particularly difficult to do from home, and why?",
    "answer": "Repairing a kitchen sink would be difficult from home because you need to inspect it in person."
   }

@@ -448,6 +448,19 @@
     "We carried out a survey. We can't rule out the fee, but most people mentioned the opening hours."
    ],
    "goal": "ใช้ look into, carry out และ rule out เพื่ออธิบายขั้นตอนการหาคำตอบ",
+   "listenFor": {
+    "question": "What did most survey respondents mention about the gym?",
+    "options": [
+     "The cost of membership",
+     "The equipment available",
+     "When it was open"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "can't rule out บอกว่ายังตัดเรื่องราคาไม่ได้ แต่หลัง but จึงเป็นเหตุผลที่คนส่วนใหญ่พูดถึง",
+    "focus": "rule out",
+    "meaning": "Decide that something cannot be the cause or answer."
+   },
    "extra": "What question would you look into if you could interview the staff?",
    "answer": "I'd look into which opening hours would suit the staff and the members."
   }

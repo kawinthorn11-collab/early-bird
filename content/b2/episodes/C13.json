@@ -452,6 +452,19 @@
   {
    "topic": "life",
    "goal": "ตามให้ทันว่าใครรับทำอะไรและงานไหนทำเสร็จแล้วในแชตกลุ่ม",
+   "listenFor": {
+    "question": "Who has already reserved the table?",
+    "options": [
+     "Sam",
+     "Leo",
+     "Matt"
+    ],
+    "answer": 2,
+    "turn": 7,
+    "note": "ฟังหลัง never mind ซึ่งยกเลิกความตั้งใจเมื่อกี้ แล้วจับชื่อที่มาคู่กับ already booked",
+    "focus": "never mind",
+    "meaning": "A way to tell someone to forget your last request or comment."
+   },
    "extra": "Offer to take care of one thing for a friend's birthday.",
    "answer": "I can pick up the cake if someone else brings the candles."
   }

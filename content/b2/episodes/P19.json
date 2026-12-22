@@ -346,6 +346,19 @@
     "All right. I'll let you know when I've dropped it off."
    ],
    "goal": "พูดตามติดเสียงสั้น ๆ ทีละช่วง โดยเชื่อมคำใน pick it up กับ drop it off",
+   "listenFor": {
+    "question": "When will Pete get back in touch with Jay?",
+    "options": [
+     "After he delivers the item",
+     "As soon as he picks it up",
+     "Before he starts the trip"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "pick it up คือไปรับของ ส่วน dropped it off คือเอาไปส่งแล้ว หลัง when บอกจังหวะที่จะติดต่อ",
+    "focus": "dropped it off",
+    "meaning": "Took something to a place and left it there."
+   },
    "extra": "Tell a friend where to pick up a parcel and where to leave it.",
    "answer": "Pick it up at the station and drop it off at the front desk."
   }

@@ -290,6 +290,19 @@
     "Yes, I locked both doors and counted the keys."
    ],
    "goal": "พูดตามคำกริยาอดีตและคำนามพหูพจน์โดยฟังเสียงท้ายให้ครบ",
+   "listenFor": {
+    "question": "What did Pete count after locking up?",
+    "options": [
+     "The cups",
+     "The tables",
+     "The keys"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "ฟังคำหลัง counted โดยเฉพาะเสียงท้ายของ keys ที่บอกว่ามีหลายดอก",
+    "focus": "both",
+    "meaning": "The two people or things together."
+   },
    "extra": "Tell me three things you finished yesterday.",
    "answer": "I washed the dishes, called a friend and packed my bag."
   }

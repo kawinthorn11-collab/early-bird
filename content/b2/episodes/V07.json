@@ -450,6 +450,19 @@
     "Yes, they turned an old parking lot into a public green space."
    ],
    "goal": "ใช้คำบอกมลพิษและการสัมผัสสภาพแวดล้อมเมื่อเปรียบเทียบทางเดิน",
+   "listenFor": {
+    "question": "What was the parking lot turned into?",
+    "options": [
+     "A wider road",
+     "A private garden",
+     "A green area for everyone"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "turn A into B บอกการเปลี่ยนจากสิ่งเดิมไปเป็นสิ่งใหม่ ให้จับคำนามหลัง into",
+    "focus": "green space",
+    "meaning": "An outdoor area with grass, plants or trees for people to enjoy."
+   },
    "extra": "What changes would make your neighborhood more pleasant to walk through?",
    "answer": "I'd like wider sidewalks and a few more trees along the road."
   }

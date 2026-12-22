@@ -138,7 +138,7 @@ export default function App() {
     addEventListener('keydown', key); return () => removeEventListener('keydown', key);
   }, []);
   useEffect(() => { setPal(false); }, [h]);
-  const [, a = '', b, c] = h.split('/');
+  const [, a = '', b, c, d] = h.split('/');
   const route = a.replace(/[^a-z0-9-]/g, '') || 'home';
   useEffect(() => { document.documentElement.dataset.route = route; }, [route]);
   if (!ready) return <div className="center pad">กำลังโหลด…</div>;
@@ -149,7 +149,7 @@ export default function App() {
     case 'guide': page = <Guide key={b} id={b}/>; break;
     case 'check': page = <Checkpoint key={b} id={b}/>; break;
     case 'journal': page = <Journal/>; break;
-    case 'path': page = b==='review' ? <CourseReview/> : b==='roles' ? <RoleShelf selected={c}/> : b==='videos' ? <VideoShelf selected={c} /> : <PathPage key={b} listing={b==='find'} weekParam={Number(b==='find'?c:b)} />; break;
+    case 'path': page = b==='review' ? <CourseReview/> : b==='roles' ? <RoleShelf selected={c} jobKey={d}/> : b==='videos' ? <VideoShelf selected={c} /> : <PathPage key={b} listing={b==='find'} weekParam={Number(b==='find'?c:b)} />; break;
     case 'books': page = <Library subject={b} />; break;
     case 'read': page = <Reader id={b} start={c} />; break;
     case 'words': page = <Words start={b} />; break;
@@ -194,7 +194,7 @@ export default function App() {
   }
   const tab = TABS.find((t) => t.match.includes(a)) ?? TABS[TABS.length - 1];
   const docked = ['home','unit','path','ep','journal','books','read','words','shift','mini','guide','check','more','account','pet','tutor'].includes(route);
-  const practice = (route==='path' && b==='roles' && !!c) || ['ep', 'read', 'words', 'shift', 'mini', 'guide', 'check', 'tutor'].includes(route);
+  const practice = (route==='path' && b==='roles' && !!c && (c!=='denali'||!!d)) || ['ep', 'read', 'words', 'shift', 'mini', 'guide', 'check', 'tutor'].includes(route);
   return (
     <>
       <div className={docked?"app-shell docked":"app-shell"}>

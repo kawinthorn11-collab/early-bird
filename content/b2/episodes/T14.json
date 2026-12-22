@@ -461,6 +461,19 @@
   {
    "topic": "study",
    "goal": "เช็กว่าทีมมองเห็นหน้าจอแล้วสรุปว่าใครต้องแก้สไลด์ไหน",
+   "listenFor": {
+    "question": "What is Sam responsible for after the call?",
+    "options": [
+     "Checking the sources",
+     "Making the chart",
+     "Rewriting the introduction"
+    ],
+    "answer": 0,
+    "turn": 8,
+    "note": "ฟังช่วง recap แล้วจับคู่ชื่อแต่ละคนกับคำกริยาที่ตามทันทีเพื่อแยกหน้าที่",
+    "focus": "just to recap",
+    "meaning": "Used to introduce a quick summary of the main points."
+   },
    "extra": "Your teammate can't see the slides. What would you say and do next?",
    "answer": "Thanks for letting me know. I'll share the window again and send you a copy."
   }

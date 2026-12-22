@@ -275,6 +275,19 @@
   {
    "topic": "life",
    "goal": "เปลี่ยนน้ำเสียงเมื่อเล่าคำพูดของอาจารย์และปฏิกิริยาของเพื่อน",
+   "listenFor": {
+    "question": "What surprised Jake in class?",
+    "options": [
+     "A new professor",
+     "A canceled lecture",
+     "An unexpected test"
+    ],
+    "answer": 2,
+    "turn": 1,
+    "note": "pop quiz คือแบบทดสอบที่ไม่ได้บอกล่วงหน้า สังเกตการเปลี่ยนเสียงตอนเลียนคำพูดอาจารย์",
+    "focus": "pop quiz",
+    "meaning": "A short test that the teacher gives without warning."
+   },
    "extra": "Tell me how your class reacted to a surprise quiz.",
    "answer": "Everyone went quiet, and then someone was like, can we use our notes?"
   }

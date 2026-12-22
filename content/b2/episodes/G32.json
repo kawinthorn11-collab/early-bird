@@ -438,6 +438,19 @@
     "Six. And could you get a tea for each of the drivers?"
    ],
    "goal": "ฟังว่า coffee หมายถึงเครื่องดื่มทั่วไปหรือจำนวนแก้ว และระบุสมาชิกในกลุ่ม",
+   "listenFor": {
+    "question": "What should each driver get?",
+    "options": [
+     "A coffee",
+     "A glass of water",
+     "A tea"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "แยกจำนวนกาแฟในประโยคแรกออกจากคำขอถัดไป each หมายถึงให้คนขับคนละแก้ว",
+    "focus": "each of",
+    "meaning": "Every member of a group considered one at a time."
+   },
    "extra": "If two coffee drinkers switch to tea, how many coffees do we need?",
    "answer": "We'll need four coffees and four teas."
   }

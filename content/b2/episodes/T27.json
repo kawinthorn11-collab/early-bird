@@ -336,6 +336,19 @@
     "How might a classmate who worries about privacy see that differently?"
    ],
    "goal": "ถามต่อจากความคิดเห็นเพื่อดึงเหตุผลและชวนให้มองอีกด้าน",
+   "listenFor": {
+    "question": "Which concern does Pete introduce to challenge the first view?",
+    "options": [
+     "A classmate's privacy",
+     "The length of a lecture",
+     "The cost of a recording"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "How might a classmate ชวนมองจากคนอีกกลุ่ม ให้จับคำที่ตามหลัง worries about",
+    "focus": "privacy",
+    "meaning": "The right to decide who can see or hear personal information."
+   },
    "extra": "Ask a follow-up question that invites someone to give an example.",
    "answer": "Could you give us an example of a time that worked for you?"
   }

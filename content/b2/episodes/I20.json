@@ -397,6 +397,19 @@
     "I looked for imprecise vocabulary and checked the grammar of my longer sentences."
    ],
    "goal": "เลือกตรวจว่าตอบโจทย์ครบหรือยังก่อนดูความต่อเนื่อง คำศัพท์ และไวยากรณ์",
+   "listenFor": {
+    "question": "What did Pete check before the wording of individual sentences?",
+    "options": [
+     "Task coverage and paragraph order",
+     "Spelling and punctuation",
+     "The length of each word"
+    ],
+    "answer": 0,
+    "turn": 2,
+    "note": "ฟังสองจุดที่เชื่อมด้วย and คือการตอบครบทั้งสองส่วนและการเรียงย่อหน้าตามเหตุผล",
+    "focus": "logical order",
+    "meaning": "A sequence of ideas that makes sense to the reader."
+   },
    "extra": "Which part of your last essay would you revise first, and why?",
    "answer": "I'd revise the second paragraph first because my example doesn't support its main point."
   }

@@ -268,6 +268,19 @@
   {
    "topic": "study",
    "goal": "ฟังเพื่อนระบายเรื่องงานกลุ่มก่อนเสนอสิ่งที่เราพอช่วยได้",
+   "listenFor": {
+    "question": "Who does Ryan suggest talking to next?",
+    "options": [
+     "The professor",
+     "A new classmate",
+     "The club leader"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "Maybe ใช้เกริ่นคำแนะนำอย่างนุ่มนวล ส่วน you got this เป็นคำให้กำลังใจ",
+    "focus": "you got this",
+    "meaning": "An encouraging way to say you believe someone can do it."
+   },
    "extra": "A teammate feels overwhelmed. Show that you understand and offer one kind of help.",
    "answer": "That sounds like a lot. Want me to take care of the slides?"
   }

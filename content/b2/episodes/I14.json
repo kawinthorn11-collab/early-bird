@@ -374,6 +374,19 @@
     "No, the amount isn't given. Expensive is her judgment."
    ],
    "goal": "แยกข้อเท็จจริงในบทอ่านกับท่าทีของผู้เขียนก่อนตอบคำถาม",
+   "listenFor": {
+    "question": "What is the author's view of the expensive plan?",
+    "options": [
+     "The cost rules it out completely.",
+     "Its benefits make the cost worthwhile.",
+     "It has no advantages."
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "justify the cost เป็นการพูดอีกแบบของ worthwhile ซึ่งสื่อท่าทีสนับสนุนแม้เห็นว่าราคาแพง",
+    "focus": "justify the cost",
+    "meaning": "Give a good enough reason to spend the money."
+   },
    "extra": "Would it match her view to say the plan is a waste of money? Why?",
    "answer": "No. She thinks it's worth the money even though it's expensive."
   }

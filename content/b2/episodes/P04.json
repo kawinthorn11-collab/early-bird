@@ -305,6 +305,19 @@
   {
    "topic": "life",
    "goal": "สังเกตว่าคำสั้น ๆ เชื่อมกันอย่างไรเมื่อชวนเพื่อนไปกินข้าว",
+   "listenFor": {
+    "question": "What does Jake offer to do?",
+    "options": [
+     "Finish dinner in ten minutes",
+     "Ask for a later deadline",
+     "Help with the essay"
+    ],
+    "answer": 2,
+    "turn": 5,
+    "note": "Lemme ฟังติดกันมาจาก let me ส่วน Gimme ten minutes บอกเวลาที่ขอก่อนมาช่วย",
+    "focus": "lemme",
+    "meaning": "A quick, informal way to say let me."
+   },
    "extra": "Ask a friend to give you ten minutes before you leave for dinner.",
    "answer": "Give me ten minutes to finish this and then we can grab dinner."
   }

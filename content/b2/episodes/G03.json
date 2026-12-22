@@ -369,6 +369,19 @@
     "Six. That's enough for two omelets."
    ],
    "goal": "เช็กนมกับไข่ในครัว เลือกใช้ much หรือ many ให้เข้ากับของที่นับ",
+   "listenFor": {
+    "question": "How many omelets can they make with the eggs left?",
+    "options": [
+     "Six",
+     "Three",
+     "Two"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "ฟังหลัง enough for เพื่อจับจำนวนไข่เจียวที่ทำได้ ส่วน six คือจำนวนไข่",
+    "focus": "enough for",
+    "meaning": "As much as you need for a particular purpose."
+   },
    "extra": "How much milk do you need for your coffee?",
    "answer": "Just a little, please. About two spoonfuls."
   }

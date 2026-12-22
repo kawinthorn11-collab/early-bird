@@ -327,6 +327,19 @@
     "If only we had a real clock in the kitchen!"
    ],
    "goal": "ใช้รูปอดีตหลัง high time เพื่อชวนเปลี่ยนสิ่งที่ทำอยู่ตอนนี้",
+   "listenFor": {
+    "question": "Where does Pete suggest putting the phones during dinner?",
+    "options": [
+     "In a drawer",
+     "Beside the clock",
+     "On the dining table"
+    ],
+    "answer": 0,
+    "turn": 2,
+    "note": "Suppose we ตามด้วยอดีตในที่นี้ใช้ชวนให้ลองคิดถึงทางเลือกหนึ่ง",
+    "focus": "Suppose we",
+    "meaning": "A way to suggest an idea by asking someone to imagine doing it together."
+   },
    "extra": "What habit do you think it's high time you changed?",
    "answer": "It's high time I stopped checking my phone during dinner."
   }

@@ -334,6 +334,19 @@
     "It takes forty minutes, so I'm weighing the lower rent against the extra travel time."
    ],
    "goal": "เปรียบเทียบราคาที่พัก ระยะทาง และการเข้าถึงรถสาธารณะก่อนตัดสินใจ",
+   "listenFor": {
+    "question": "What trade-off is Pete considering?",
+    "options": [
+     "A bigger apartment versus a higher rent",
+     "Cheaper rent versus a longer commute",
+     "A shorter commute versus fewer bus stops"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "weighing A against B ใช้ตอนชั่งข้อดีด้านหนึ่งกับต้นทุนอีกด้าน",
+    "focus": "weighing",
+    "meaning": "Comparing advantages and disadvantages before deciding."
+   },
    "extra": "Which would matter more to you, lower rent or a shorter commute?",
    "answer": "I'd choose a shorter commute because I want to spend less time on the bus."
   }

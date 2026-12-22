@@ -380,6 +380,19 @@
   {
    "topic": "work",
    "goal": "จับคำแรกของคำถามเพื่อแยกว่าถามเวลา สถานที่ หรือขอความเห็น",
+   "listenFor": {
+    "question": "How does the listener take the suggestion to order pizza?",
+    "options": [
+     "They give a reason for refusing.",
+     "They ask about the time.",
+     "They agree with it."
+    ],
+    "answer": 2,
+    "turn": 6,
+    "note": "Why don't we เป็นการชวนทำสิ่งหนึ่ง จึงฟังคำตอบรับอย่าง That's a good idea ได้เลย",
+    "focus": "That's a good idea",
+    "meaning": "A friendly way to agree with someone's suggestion."
+   },
    "extra": "The training room has changed. How would you ask where to go?",
    "answer": "Where will the training session take place now?"
   }

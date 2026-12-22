@@ -363,6 +363,19 @@
     "I'll take the first one. I have to be there by nine forty-five."
    ],
    "goal": "ใช้เวลานัดจากอีเมลร่วมกับตารางรถเพื่อเลือกเที่ยวที่มาถึงทัน",
+   "listenFor": {
+    "question": "By what time does Pete need to reach the tour meeting point?",
+    "options": [
+     "9:45",
+     "9:50",
+     "10:00"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "แยกเวลาเริ่มทัวร์ออกจากเวลาที่ต้องมาถึง by บอกเส้นตายก่อนทัวร์เริ่มสิบห้านาที",
+    "focus": "the first one",
+    "meaning": "The earliest of the options just mentioned."
+   },
    "extra": "Why would the second bus be too late?",
    "answer": "It arrives at nine fifty, five minutes after I need to be there."
   }

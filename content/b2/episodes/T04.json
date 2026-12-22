@@ -324,6 +324,19 @@
   {
    "topic": "life",
    "goal": "เล่าเหตุการณ์ไม่คาดคิดโดยเรียงลำดับให้เพื่อนอยากรู้ตอนจบ",
+   "listenFor": {
+    "question": "How did the teacher help Jake?",
+    "options": [
+     "He let Jake present last.",
+     "He canceled the presentation.",
+     "He changed the building."
+    ],
+    "answer": 0,
+    "turn": 5,
+    "note": "Luckily เป็นสัญญาณว่าปัญหาเริ่มคลี่คลาย ฟังหลัง let me ว่าได้รับอนุญาตให้ทำอะไร",
+    "focus": "luckily",
+    "meaning": "Used to introduce something good that happened by chance."
+   },
    "extra": "Tell me about a time something went wrong but ended well.",
    "answer": "I went to the wrong classroom, but a student there helped me find my group."
   }

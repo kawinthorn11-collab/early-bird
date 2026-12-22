@@ -453,6 +453,19 @@
     "I pay rent and buy groceries out of that income."
    ],
    "goal": "แยกเงินได้หลังภาษีออกจากเงินที่เหลือหลังจ่ายค่าเช่ากับค่าอาหาร",
+   "listenFor": {
+    "question": "Which amount is Pete referring to in this conversation?",
+    "options": [
+     "Income after personal taxes",
+     "Money left after groceries and rent",
+     "Pay before any taxes"
+    ],
+    "answer": 0,
+    "turn": 2,
+    "note": "ฟังหลัง I mean เพื่อจับนิยามที่พีทตั้งใจใช้ ค่าเช่าและของกินเป็นสิ่งที่จ่ายจากเงินก้อนนั้นภายหลัง",
+    "focus": "personal taxes",
+    "meaning": "Money a person must pay to the government, such as a tax on earnings."
+   },
    "extra": "Name two things you might pay for out of your disposable income.",
    "answer": "I might spend it on rent and groceries."
   }

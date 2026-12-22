@@ -367,6 +367,19 @@
   {
    "topic": "work",
    "goal": "ปิดการประชุมให้ชัดว่าใครทำอะไรและต้องส่งเมื่อไร",
+   "listenFor": {
+    "question": "Which task does the chair keep for himself?",
+    "options": [
+     "Writing the script",
+     "Researching the topic",
+     "Preparing the slides"
+    ],
+    "answer": 0,
+    "turn": 7,
+    "note": "ฟังช่วง recap ข้ามชื่อ Ken กับ Tom จนถึง I'll ที่บอกสิ่งที่ผู้พูดรับไปทำเอง",
+    "focus": "the script",
+    "meaning": "The written words a speaker plans to say."
+   },
    "extra": "Close a meeting by assigning two tasks and giving each a deadline.",
    "answer": "To sum up, Sam will check the prices by Tuesday, and I'll send the plan on Friday."
   }

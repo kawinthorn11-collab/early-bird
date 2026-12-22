@@ -389,6 +389,19 @@
     "I'd rather take the train and avoid looking for parking."
    ],
    "goal": "เลือกคำให้ตรงกับความคาดหมาย หน้าที่ และสิ่งที่อยากทำมากกว่า",
+   "listenFor": {
+    "question": "Why would Pete prefer the train?",
+    "options": [
+     "To arrive after eight",
+     "To pay a lower fare",
+     "To avoid searching for a parking place"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "ฟังส่วนขยายหลัง and avoid เพื่อหาสิ่งที่เขาอยากเลี่ยงเมื่อเลือกวิธีเดินทาง",
+    "focus": "I'd rather",
+    "meaning": "A way to say which of several choices you prefer."
+   },
    "extra": "What would you rather do on a busy Friday evening?",
    "answer": "I'd rather have a quiet dinner at home than go into town."
   }

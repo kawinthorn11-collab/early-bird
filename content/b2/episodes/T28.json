@@ -324,6 +324,19 @@
     "I apologized and took the order straight to the chef. Then I updated the guest. They thanked me for keeping them informed."
    ],
    "goal": "เล่าเหตุการณ์ที่เคยจัดการกับลูกค้า บอกสิ่งที่ทำเองและผลลัพธ์",
+   "listenFor": {
+    "question": "What did the guest specifically thank Pete for?",
+    "options": [
+     "Offering a free meal",
+     "Changing the chef",
+     "Keeping them updated"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "ฟังหลัง thanked me for เพื่อแยกสิ่งที่ลูกค้าเห็นคุณค่าออกจากขั้นตอนที่พีททำในครัว",
+    "focus": "keeping them informed",
+    "meaning": "Regularly telling them what is happening."
+   },
    "extra": "If you were starting here tomorrow, what would you want to learn first?",
    "answer": "I'd like to learn how the team passes orders from the dining room to the kitchen."
   }

@@ -400,6 +400,19 @@
     "Before a noun. For example, we need a careful driver."
    ],
    "goal": "จับคำกริยาก่อนเลือกคำขยาย แล้วบอกเหตุผลสั้น ๆ ว่าทำไม",
+   "listenFor": {
+    "question": "Why does Pete prefer “carefully” in the notice?",
+    "options": [
+     "It names a type of driver.",
+     "It describes the entrance.",
+     "It describes how to drive."
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "คำถาม how ชี้ไปที่วิธีทำกริยา จึงใช้คำขยายกริยา carefully",
+    "focus": "carefully",
+    "meaning": "In a way that pays close attention to possible mistakes or dangers."
+   },
    "extra": "Which would you use after speak, clear or clearly? Explain why.",
    "answer": "I'd say speak clearly. The adverb describes how someone speaks."
   }

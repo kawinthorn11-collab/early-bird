@@ -336,6 +336,19 @@
     "Yes, please. Could someone pick us up at nine thirty?"
    ],
    "goal": "ฟังน้ำหนัก check in เมื่อใช้เป็นกริยา เทียบกับ check-in ที่เป็นคำนาม",
+   "listenFor": {
+    "question": "When does Pete want to be picked up?",
+    "options": [
+     "At ten",
+     "At nine thirty",
+     "At ten thirty"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "เวลาที่เช็กอินกับเวลาที่ให้ไปรับเป็นคนละช่วง ให้จับเวลาที่อยู่ใกล้ pick us up",
+    "focus": "pick us up",
+    "meaning": "Come and collect us in a vehicle."
+   },
    "extra": "Use the words pick up to ask a friend for a ride.",
    "answer": "Could you pick me up at the station at nine?"
   }

@@ -380,6 +380,19 @@
     "Showing that the new bus leaves at ten fifteen would connect the timetable directly to the worker's needs."
    ],
    "goal": "ประเมินว่าย่อหน้าสนับสนุนข้อเสนอได้จริงแค่ไหน และเติมสิ่งที่ยังขาด",
+   "listenFor": {
+    "question": "What detail would make the transport example more persuasive?",
+    "options": [
+     "A second worker's name",
+     "A list of daytime bus routes",
+     "A departure at 10:15 after the shift ends"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "พนักงานเลิกงานสี่ทุ่ม ตัวอย่างที่ชัดต้องบอกเวลารถที่ขึ้นได้จริงหลังเลิกงานด้วย",
+    "focus": "timetable",
+    "meaning": "A list of the times when services run or events take place."
+   },
    "extra": "What further evidence would make that argument convincing for a whole town?",
    "answer": "I'd look for shift schedules and passenger numbers from several parts of town."
   }

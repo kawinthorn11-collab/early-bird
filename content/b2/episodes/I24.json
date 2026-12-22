@@ -390,6 +390,19 @@
     "Ten is half of twenty, so the relative increase was fifty percent."
    ],
    "goal": "แยกการเปลี่ยนเป็นจุดเปอร์เซ็นต์ออกจากเปอร์เซ็นต์ที่เทียบกับค่าเดิม",
+   "listenFor": {
+    "question": "What is the relative increase from twenty percent to thirty percent?",
+    "options": [
+     "10%",
+     "50%",
+     "30%"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "เอาส่วนต่าง 10 หารด้วยค่าเดิม 20 ได้ 0.5 หรือ 50% ถ้าบอกผลต่างโดยตรงจะเป็น 10 จุดเปอร์เซ็นต์",
+    "focus": "relative increase",
+    "meaning": "How much something grows compared with its starting value."
+   },
    "extra": "A figure rises from forty percent to fifty percent. How many percentage points is that?",
    "answer": "It rose by ten percentage points."
   }

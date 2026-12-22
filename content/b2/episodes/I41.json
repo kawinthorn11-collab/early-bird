@@ -336,6 +336,19 @@
     "Sometimes, but once the other person understands, I can go back to what I was saying."
    ],
    "goal": "ฝึกเปลี่ยนวิธีอธิบายเมื่อหาคำที่ต้องการไม่เจอ แล้วกลับเข้าประเด็นเดิม",
+   "listenFor": {
+    "question": "What does Pete do if he cannot remember an object's name?",
+    "options": [
+     "Describe what it is used for.",
+     "End the conversation.",
+     "Translate the question into Thai."
+    ],
+    "answer": 0,
+    "turn": 2,
+    "note": "ฟัง what the thing does แล้วลองใช้โครง the tool you use to ตามด้วยหน้าที่ของสิ่งนั้น",
+    "focus": "describe",
+    "meaning": "Explain in words what something is like or what it does."
+   },
    "extra": "Describe a familiar kitchen tool without naming it.",
    "answer": "It's a flat tool with a handle. You slide it under a pancake to turn it over."
   }

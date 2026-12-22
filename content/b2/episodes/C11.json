@@ -426,6 +426,19 @@
   {
    "topic": "study",
    "goal": "ชวนเพื่อนช่วยเลือกหัวข้องานแล้วแบ่งสิ่งที่ต้องไปทำต่อ",
+   "listenFor": {
+    "question": "What topic do the friends settle on?",
+    "options": [
+     "Food waste",
+     "University fees",
+     "Morning routines"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "Let's go with that คือการตัดสินใจเลือกหัวข้อที่เพิ่งทวนขึ้นมา",
+    "focus": "Let's go with that",
+    "meaning": "Let's choose the idea we just discussed."
+   },
    "extra": "Choose a presentation topic and tell your partner what you can prepare.",
    "answer": "Let's talk about night buses. I can interview two students who work late."
   }

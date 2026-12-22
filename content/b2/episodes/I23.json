@@ -379,6 +379,19 @@
     "Preliminary. It suggests that the evidence is still at an early stage."
    ],
    "goal": "ใช้คำบอกท่าทีเพื่อแยกความสงสัยของผู้เขียนออกจากคำปฏิเสธชัดเจน",
+   "listenFor": {
+    "question": "Which word signals that the evidence is still at an early stage?",
+    "options": [
+     "Promising",
+     "Preliminary",
+     "Conclusive"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "promising บอกว่าดูมีแนวโน้มดี ส่วน preliminary จำกัดความมั่นใจเพราะข้อมูลยังอยู่ขั้นต้น",
+    "focus": "preliminary",
+    "meaning": "Happening early, before the final results are available."
+   },
    "extra": "Would it be accurate to say she rejected the work completely?",
    "answer": "No. She thinks the work has potential but wants stronger evidence."
   }

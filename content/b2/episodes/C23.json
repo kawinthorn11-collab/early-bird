@@ -324,6 +324,19 @@
     "Most students in our survey reported using the app daily."
    ],
    "goal": "เปลี่ยนข้อความสั้นบนโซเชียลเป็นคำรายงานที่ระบุกลุ่มและขอบเขตชัดเจน",
+   "listenFor": {
+    "question": "Which claim is supported by Pete's survey?",
+    "options": [
+     "Everybody loved the app.",
+     "The whole university stopped using it.",
+     "Most students surveyed used the app every day."
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "ฟังขอบเขต most students in our survey และแยกพฤติกรรมที่รายงานออกจากความรู้สึก",
+    "focus": "reported",
+    "meaning": "Said something about their experience when asked."
+   },
    "extra": "Make this sentence more precise. Nobody likes early classes.",
    "answer": "Only three students in our class said they preferred an early start."
   }

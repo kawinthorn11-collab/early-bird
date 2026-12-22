@@ -356,6 +356,19 @@
   {
    "topic": "work",
    "goal": "ให้ข้อเสนอแนะที่เจาะจงและลงมือแก้ได้ พร้อมระบุจุดที่ทำได้ดี",
+   "listenFor": {
+    "question": "Why was slide four hard to follow?",
+    "options": [
+     "No single figure stood out.",
+     "The story was too long.",
+     "There were no figures on it."
+    ],
+    "answer": 0,
+    "turn": 5,
+    "note": "so many ... that บอกจำนวนที่มากจนเกิดผล ฟังต่อว่าผู้ฟังแยกไม่ออกว่าตัวเลขไหนสำคัญ",
+    "focus": "highlight",
+    "meaning": "Make one part stand out so people notice it."
+   },
    "extra": "A teammate put too many numbers on one slide. How could you help?",
    "answer": "Your research is really useful. I'd highlight the main number and move the rest to a second slide."
   }

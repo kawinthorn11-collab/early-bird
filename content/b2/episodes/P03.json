@@ -253,6 +253,19 @@
     "Just the plates. We have enough bowls."
    ],
    "goal": "จับคำสำคัญเวลาแก้ตัวเลขที่ได้ยินผิด แล้วเน้นตัวเลขใหม่ให้ชัด",
+   "listenFor": {
+    "question": "How many plates are needed for the group?",
+    "options": [
+     "Fifteen",
+     "Fifty",
+     "Five"
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "หลัง No มีการแก้ตัวเลข ฟังเสียงท้าย -ty ของ fifty เทียบกับ -teen ในคำถาม",
+    "focus": "a big group",
+    "meaning": "Many people arriving or doing something together."
+   },
    "extra": "I heard you need six cups. Correct me and ask for sixteen.",
    "answer": "Actually, we need sixteen cups, please."
   }

@@ -329,6 +329,19 @@
   {
    "topic": "work",
    "goal": "จับความหมายสำนวนประชุม แล้วสรุปว่าใครจะทำอะไรต่อ",
+   "listenFor": {
+    "question": "Why does the manager want to contact the client today?",
+    "options": [
+     "To agree on what everyone expects",
+     "To send the final invoice",
+     "To cancel Thursday's meeting"
+    ],
+    "answer": 0,
+    "turn": 3,
+    "note": "touch base คือคุยกันสั้น ๆ แล้ว so บอกจุดประสงค์ว่าอยากให้เข้าใจตรงกัน",
+    "focus": "touch base",
+    "meaning": "Have a quick conversation to share news or check plans."
+   },
    "extra": "Give your team a rough estimate of how long a small project might take.",
    "answer": "I'd say it'll take about three hours, including time to check the figures."
   }

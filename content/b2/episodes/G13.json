@@ -351,6 +351,19 @@
     "I would drive to the hot springs instead."
    ],
    "goal": "แยกแผนยามฝนตกที่เป็นไปได้จริงออกจากการสมมติว่ามีรถ",
+   "listenFor": {
+    "question": "How will they get back if it rains?",
+    "options": [
+     "By bus",
+     "By car",
+     "On foot"
+    ],
+    "answer": 0,
+    "turn": 2,
+    "note": "ฟัง if it rains แล้วเก็บแผนที่ตามมา ส่วนรถยนต์อยู่ในสถานการณ์สมมติ",
+    "focus": "catch the bus back",
+    "meaning": "Take a bus to return to where you came from."
+   },
    "extra": "If you had a free weekend, where would you go?",
    "answer": "I'd go to the coast and spend a day by the sea."
   }

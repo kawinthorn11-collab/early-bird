@@ -320,6 +320,19 @@
     "It was surprising that so many guests chose to walk back through the snow."
    ],
    "goal": "ย้ายข้อมูลที่ยาวไปท้ายประโยคเพื่อให้จับประเด็นหลักก่อน",
+   "listenFor": {
+    "question": "What surprised the writer about the guests?",
+    "options": [
+     "So few stayed for dinner.",
+     "So many walked back through the snow.",
+     "They all waited for a ride."
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "It was surprising วางความรู้สึกไว้ต้นประโยค รายละเอียดที่ทำให้แปลกใจอยู่หลัง that",
+    "focus": "chose to",
+    "meaning": "Decided to do something after considering the options."
+   },
    "extra": "Start with the words it was a relief and add a reason.",
    "answer": "It was a relief that everyone made it back before the road closed."
   }

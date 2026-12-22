@@ -425,6 +425,19 @@
     "I did. He said the truck was stuck in traffic."
    ],
    "goal": "เลือกเวลาให้ตรงกับ since และ yesterday แล้วสังเกตว่า call ไม่ต้องมี to ก่อนชื่อคน",
+   "listenFor": {
+    "question": "What explanation did the driver give for the delay?",
+    "options": [
+     "The delivery address was wrong.",
+     "The supplier called too late.",
+     "The truck was held up in traffic."
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "ฟังหลัง He said ซึ่งเป็นคำบอกเล่าจากคนขับ คำว่า stuck บอกว่ารถขยับต่อไม่ได้",
+    "focus": "stuck in traffic",
+    "meaning": "Unable to move freely because there are too many vehicles."
+   },
    "extra": "Tell me which month you joined and how long you've been here.",
    "answer": "I joined the team in May. I've been here for three months."
   }

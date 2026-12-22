@@ -329,6 +329,19 @@
     "Growers, exporters and shipping companies all play a part before the beans reach us."
    ],
    "goal": "อธิบายห่วงโซ่อุปทานจากผู้ปลูกถึงผู้ซื้อด้วยคำง่าย ๆ",
+   "listenFor": {
+    "question": "Which stage of coffee production happens locally?",
+    "options": [
+     "Growing the beans",
+     "Roasting the beans",
+     "Exporting the beans"
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "ฟังความต่างระหว่าง imported กับประโยคหลัง but ที่ชี้งานของบริษัทในพื้นที่",
+    "focus": "imported",
+    "meaning": "Brought in from another country."
+   },
    "extra": "Describe a product you use that crosses a border.",
    "answer": "My coffee is grown abroad, shipped here and roasted in town."
   }

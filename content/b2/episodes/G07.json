@@ -365,6 +365,19 @@
   {
    "topic": "work",
    "goal": "เล่าประสบการณ์บริการลูกค้าก่อนขยายว่าเกิดขึ้นเมื่อไรและนานแค่ไหน",
+   "listenFor": {
+    "question": "How long did Pete work at the coffee shop?",
+    "options": [
+     "Since January",
+     "A full year",
+     "Three months"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "คำถามถามระยะเวลาในร้านกาแฟ ฟัง For three months ส่วน since January เป็นช่วงที่เริ่มสอนภาษา",
+    "focus": "for three months",
+    "meaning": "During a period that lasted three months."
+   },
    "extra": "Have you ever helped a customer or a classmate solve a problem? Tell me what happened.",
    "answer": "Yes. Last week I helped a classmate find a book for her project."
   }

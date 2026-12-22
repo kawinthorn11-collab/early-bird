@@ -14,6 +14,7 @@ export const MORE: { to: string; mark: SymbolName; label: string; note: string }
   { to: '/pet', mark: 'paw', label: 'สัตว์เลี้ยงของฉัน', note: 'ป้อนอาหารจากบทเรียน เลเวลและรางวัล' },
   { to: '/journal', mark:'journal', label:'บันทึกการเรียน', note:'ทวนด่าน ดูเหรียญ และบันทึกลง Notion' },
   { to: '/account', mark: 'user', label: 'บัญชีและข้อมูลส่วนตัว', note: 'เข้าสู่ระบบ เชื่อม Notion และสำรองข้อมูล' },
+  { to: '/path/roles/denali', mark:'cutlery', label:'กะแรกที่เดนาลี', note:'7 งานในร้าน ตั้งแต่สัมภาษณ์ รับออร์เดอร์ จนถึงปิดร้าน' },
   { to: '/path/roles', mark:'speech', label:'สวมบทสนทนา', note:'ฟังทั้งฉาก เลือกบท ฝึกโต้ตอบในร้าน ที่ทำงานและระหว่างเดินทาง' },
   { to: '/path/videos', mark: 'headset', label: 'คลิปประจำด่าน', note: 'เลือกฟังวลี ดูคลิปสอน หรือเปิดคลิปที่เก็บไว้' },
   { to: '/clips', mark: 'play', label: 'คลิปฝึกจาก YouTube', note: 'shadowing คลิปสอน เพลงคริสต์มาส' },

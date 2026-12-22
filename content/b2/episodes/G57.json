@@ -352,6 +352,19 @@
     "A semicolon. Each city is already separated from its state by a comma."
    ],
    "goal": "อ่านรายการที่มีจุลภาคอยู่ในแต่ละกลุ่ม แล้วเลือกเครื่องหมายแยกกลุ่มไม่ให้สับสน",
+   "listenFor": {
+    "question": "Why does Pete want a semicolon between the entries?",
+    "options": [
+     "The cities are in the same state.",
+     "There is already a comma inside each entry.",
+     "One city has two different names."
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "ฟังเหตุผลที่ขึ้นต้นด้วย Each city เครื่องหมายเดิมคั่นเมืองกับรัฐอยู่แล้วจึงต้องแยกระหว่างสองรายการให้ชัด",
+    "focus": "semicolon",
+    "meaning": "A punctuation mark with a dot above a comma that can separate complex items in a list."
+   },
    "extra": "Explain when you would use a colon before a list.",
    "answer": "I use a colon after a complete statement to introduce its list of examples."
   }

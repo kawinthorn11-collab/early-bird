@@ -334,6 +334,19 @@
     "The sample was small, and most participants worked in the same shop."
    ],
    "goal": "ลดน้ำหนักคำกล่าวให้เหมาะกับหลักฐานจากกลุ่มเล็ก",
+   "listenFor": {
+    "question": "Why is it hard to generalize the interviews to all workers?",
+    "options": [
+     "The group was small and mostly from one shop.",
+     "The questions were too personal.",
+     "The shops all had different schedules."
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "เก็บเหตุผลทั้งสองฝั่งของ and ทั้งขนาดกลุ่มตัวอย่างและความหลากหลายของสถานที่ทำงาน",
+    "focus": "participants",
+    "meaning": "The people who take part in an activity or study."
+   },
    "extra": "How would you soften the claim that all students learn better at night?",
    "answer": "Some students may find it easier to study at night."
   }

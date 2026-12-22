@@ -282,6 +282,19 @@
   {
    "topic": "life",
    "goal": "นัดวันเจอกันแบบสบาย ๆ แล้วลองเสนอแผนสำรอง",
+   "listenFor": {
+    "question": "What is Ryan promising to do on Saturday?",
+    "options": [
+     "Bring all the food",
+     "Stay at home",
+     "Actually turn up"
+    ],
+    "answer": 2,
+    "turn": 3,
+    "note": "show up หมายถึงมาตามนัด จึงตอบความกังวลเรื่องการเบี้ยวนัดได้พอดี",
+    "focus": "show up",
+    "meaning": "Arrive at the place where people expect you."
+   },
    "extra": "Suggest a relaxed weekend activity that costs very little.",
    "answer": "Let's take a walk by the lake and bring our own snacks."
   }

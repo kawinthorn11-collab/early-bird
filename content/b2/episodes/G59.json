@@ -346,6 +346,19 @@
     "No. Although the timing suggests a link, other factors may have contributed."
    ],
    "goal": "รวมเหตุและผลในประโยควิชาการโดยให้ข้อมูลมาก่อนข้อสรุป",
+   "listenFor": {
+    "question": "What can the speaker conclude about the new stop?",
+    "options": [
+     "It definitely caused the whole increase.",
+     "It had no connection to the increase.",
+     "It may be linked to the increase."
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "แม้เวลาจะสอดคล้องกัน แต่ may have contributed เปิดโอกาสให้มีสาเหตุอื่นร่วมด้วย",
+    "focus": "suggests a link",
+    "meaning": "Gives a reason to think two things might be connected."
+   },
    "extra": "What other factor might account for a rise in passenger numbers?",
    "answer": "A rise in fuel prices might have encouraged more people to take the bus."
   }

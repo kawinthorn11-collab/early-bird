@@ -424,6 +424,19 @@
   {
    "topic": "life",
    "goal": "จดรายละเอียดสมัครสมาชิกและทวนเวลานัดโดยใช้ข้อมูลสมมติ",
+   "listenFor": {
+    "question": "How much would Owen pay each month as a student?",
+    "options": [
+     "£30",
+     "£15",
+     "£19"
+    ],
+    "answer": 2,
+    "turn": 3,
+    "note": "ราคาแรกเป็นสมาชิกทั่วไป ให้ฟังหลัง but students pay และระวังเสียงท้าย -teen",
+    "focus": "membership",
+    "meaning": "The right to use a club's services as one of its members."
+   },
    "extra": "Ask a gym receptionist when the next free training session begins.",
    "answer": "Could you tell me when the next free session with a trainer starts?"
   }

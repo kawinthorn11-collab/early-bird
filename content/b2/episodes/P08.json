@@ -312,6 +312,19 @@
     "Turn right at the light. The river is on your left."
    ],
    "goal": "เทียบเสียง v กับ w ใน very และ wet แล้วสังเกต right กับ left",
+   "listenFor": {
+    "question": "Which way should Pete turn at the traffic light?",
+    "options": [
+     "Right",
+     "Left",
+     "Straight ahead"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "แยกเสียง right ออกจาก light แล้วระวังว่า left เป็นฝั่งที่เห็นแม่น้ำหลังจากเลี้ยวแล้ว",
+    "focus": "at the light",
+    "meaning": "At the place where the traffic signal is."
+   },
    "extra": "Give directions using the words three, right and left.",
    "answer": "Walk past three shops, turn right at the corner and look to your left."
   }

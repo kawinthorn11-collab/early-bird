@@ -448,6 +448,19 @@
     "We can't tell from the proportion alone. The total number of visitors grew."
    ],
    "goal": "เชื่อมภาพรวมจากกราฟจำนวนผู้มาเยือนกับสัดส่วนคนพักค้างคืน",
+   "listenFor": {
+    "question": "Why is the falling share of overnight guests not enough to show a fall in their number?",
+    "options": [
+     "The total stayed the same.",
+     "The total number of visitors increased.",
+     "No percentages were provided."
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "สัดส่วนใช้จำนวนผู้มาเยือนทั้งหมดเป็นฐาน เมื่อฐานเพิ่ม จำนวนคนพักค้างอาจยังเพิ่มได้แม้สัดส่วนลดลง",
+    "focus": "proportion",
+    "meaning": "A part of a total, often expressed as a fraction or percentage."
+   },
    "extra": "Summarize the two trends without guessing the reason.",
    "answer": "Visitor numbers rose overall, but a smaller share of visitors stayed overnight."
   }

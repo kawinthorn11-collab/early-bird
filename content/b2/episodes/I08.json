@@ -366,6 +366,19 @@
     "A laptop and a charger. I can count those items, but I use equipment as a group word."
    ],
    "goal": "อ่านร่างงานอีกครั้งโดยตรวจทีละเรื่อง เริ่มจากประธานกับกริยาแล้วดูคำนามนับไม่ได้",
+   "listenFor": {
+    "question": "Which word does Pete use for the items as a group?",
+    "options": [
+     "Laptop",
+     "Equipment",
+     "Charger"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "ฟังหลัง but เพื่อแยกคำนามรวมที่ใช้แบบนับไม่ได้ออกจากชื่อของแต่ละชิ้น",
+    "focus": "equipment",
+    "meaning": "The tools and other things you need for a task."
+   },
    "extra": "Make a sentence with every employee and the word equipment.",
    "answer": "Every employee needs the right equipment for the job."
   }

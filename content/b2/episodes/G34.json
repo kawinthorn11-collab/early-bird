@@ -437,6 +437,19 @@
     "Understood. I'll call as soon as my flight lands."
    ],
    "goal": "ฟังเงื่อนไขข้อเดียวกันแบบใช้ unless กับ provided แล้วทวนให้ตรงกัน",
+   "listenFor": {
+    "question": "What must Pete do to keep the cabin?",
+    "options": [
+     "Land before five",
+     "Call before five",
+     "Reach the cabin by five"
+    ],
+    "answer": 1,
+    "turn": 1,
+    "note": "provided that เปิดเงื่อนไขการเก็บห้องไว้ให้ ฟังคำกริยาคู่กับเวลาให้ครบ",
+    "focus": "provided that",
+    "meaning": "Only if a particular condition is met."
+   },
    "extra": "What will happen if you don't confirm the booking?",
    "answer": "Unless I confirm by five, the clerk may offer the cabin to another guest."
   }

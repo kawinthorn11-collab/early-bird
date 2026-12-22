@@ -417,6 +417,19 @@
     "Her work on the relationship between urban design and human behavior."
    ],
    "goal": "ฟังจังหวะชื่อบุคคลกับศัพท์วิชาการ แล้วลองแนะนำตัวผู้พูดให้จบในสองช่วง",
+   "listenFor": {
+    "question": "Which two things will the professor connect in her talk?",
+    "options": [
+     "Public speaking and memory",
+     "City design and people's behavior",
+     "Farming and weather"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "หลัง relationship between ให้จับกลุ่มคำสองฝั่งของ and แม้แต่ละฝั่งจะมีหลายพยางค์",
+    "focus": "urban design",
+    "meaning": "The way streets, buildings and public spaces in a city are planned."
+   },
    "extra": "Introduce a speaker and name their area of research.",
    "answer": "Please welcome Doctor Sam Hill, who studies how children learn languages."
   }

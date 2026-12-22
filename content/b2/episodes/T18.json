@@ -400,6 +400,19 @@
   {
    "topic": "work",
    "goal": "เล่าเหตุผลที่สมัครงานโดยใช้ประสบการณ์จริงสั้น ๆ มาสนับสนุน",
+   "listenFor": {
+    "question": "What lesson did the candidate take from the group project?",
+    "options": [
+     "Check how things are going sooner.",
+     "Always prepare every slide alone.",
+     "Ask for a longer deadline."
+    ],
+    "answer": 0,
+    "turn": 5,
+    "note": "แยกวิธีแก้เฉพาะหน้าออกจากสิ่งที่ได้เรียนรู้ โดยฟังคำสรุปหลัง I learned to",
+    "focus": "fell apart",
+    "meaning": "Stopped working as planned."
+   },
    "extra": "Why would you like to work in a restaurant in Alaska, and what could you offer the team?",
    "answer": "I enjoy meeting travelers and working in a team. I could help by taking accurate orders and checking on guests."
   }

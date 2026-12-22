@@ -330,6 +330,19 @@
     "Mostly. I'd appreciate some help with the calendar."
    ],
    "goal": "จับคู่ responsible, depend และ familiar กับบุพบทที่เหมาะในงานทีม",
+   "listenFor": {
+    "question": "What information does Pete need to prepare the schedule?",
+    "options": [
+     "How much each person earns",
+     "When the team members can work",
+     "Which customers have bookings"
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "depend on the team to send บอกว่าเขาต้องพึ่งข้อมูลจากทีม คำว่า availability คือช่วงเวลาที่ว่าง",
+    "focus": "availability",
+    "meaning": "The times when someone is free to work or meet."
+   },
    "extra": "What part of your job do you depend on other people for?",
    "answer": "I depend on the kitchen team for updates when a dish sells out."
   }

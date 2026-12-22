@@ -327,6 +327,19 @@
   {
    "topic": "life",
    "goal": "ตกลงแผนคืนนี้โดยพูดบอกข้อจำกัดอย่างเป็นกันเอง",
+   "listenFor": {
+    "question": "How firm is the proposed meeting time?",
+    "options": [
+     "Exactly seven, no exceptions",
+     "At least twenty minutes after seven",
+     "Around seven, with some flexibility"
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "ฟังส่วนท้าย -ish ที่เติมหลังตัวเลขเพื่อบอกเวลาโดยประมาณ",
+    "focus": "sevenish",
+    "meaning": "Around seven o'clock, with a little flexibility."
+   },
    "extra": "Suggest an evening plan for a friend who needs to be home early.",
    "answer": "Let's have dinner nearby at six. We can be back by eight."
   }

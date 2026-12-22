@@ -339,6 +339,19 @@
     "No, that's not given. The opening date tells us nothing about the owner's birthday."
    ],
    "goal": "แยกข้อมูลที่ขัดกับบทอ่านออกจากข้อมูลที่บทอ่านไม่ได้บอก",
+   "listenFor": {
+    "question": "What does the passage establish about the owner's birthday?",
+    "options": [
+     "It was in May.",
+     "It was in June.",
+     "It gives no information about it."
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "วันเปิดร้านกับวันเกิดเป็นคนละเรื่อง เมื่อไม่มีข้อมูลยืนยันหรือขัดแย้งให้เลือก Not Given",
+    "focus": "not given",
+    "meaning": "The information needed to decide is missing from the passage."
+   },
    "extra": "If the text says only that the shop opened in May, what do we know about the exact day?",
    "answer": "The exact day isn't given. We only know the month."
   }

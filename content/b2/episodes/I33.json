@@ -361,6 +361,19 @@
     "The air smelled of pine. For a moment I forgot how cold my fingers were and just watched the mountains turn pink."
    ],
    "goal": "เล่าภาพผ่านเสียง กลิ่น และความรู้สึกหนึ่งอย่างให้คนฟังนึกตามได้",
+   "listenFor": {
+    "question": "What sound does Pete recall from that morning in Alaska?",
+    "options": [
+     "Footsteps on crunchy snow",
+     "Pine branches in the wind",
+     "Ice sliding off the roof"
+    ],
+    "answer": 0,
+    "turn": 2,
+    "note": "ฟังหลัง I could hear เพื่อแยกภาพที่มองเห็น เสียงที่ได้ยิน และกลิ่นที่เล่าทีหลัง",
+    "focus": "frost",
+    "meaning": "A thin layer of ice crystals that forms on a cold surface."
+   },
    "extra": "Describe a morning you remember using two senses other than sight.",
    "answer": "The room smelled of toast, and I could hear rain tapping against the window."
   }

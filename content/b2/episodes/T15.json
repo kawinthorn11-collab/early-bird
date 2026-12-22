@@ -440,6 +440,19 @@
   {
    "topic": "study",
    "goal": "ขอเวลาผู้สอนพร้อมถามเฉพาะจุดที่ยังแก้เองไม่ได้",
+   "listenFor": {
+    "question": "When may the student keep an example from another country?",
+    "options": [
+     "When it directly compares the two countries",
+     "Whenever the example is interesting",
+     "Only when Thailand is removed"
+    ],
+    "answer": 0,
+    "turn": 6,
+    "note": "only if จำกัดกรณียกเว้น ฟัง direct comparison ในรูปกริยา compare it directly",
+    "focus": "only if",
+    "meaning": "Used to name a condition that must be true."
+   },
    "extra": "Ask a professor for feedback on one specific part of your essay.",
    "answer": "Could you check whether the example in my second paragraph supports the main idea?"
   }

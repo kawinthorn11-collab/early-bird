@@ -349,6 +349,19 @@
     "No, it was carved in town and brought here by truck."
    ],
    "goal": "เพ่งที่ตัวป้าย วัสดุ และเวลาที่ทำ โดยไม่ต้องรู้ชื่อคนทำ",
+   "listenFor": {
+    "question": "Where was the sign carved?",
+    "options": [
+     "In town",
+     "At the restaurant",
+     "On the truck"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "in town บอกที่แกะสลัก ส่วน by truck บอกวิธีขนมา",
+    "focus": "carved in town",
+    "meaning": "Shaped by cutting into a material at a place in town."
+   },
    "extra": "How was the sign brought here?",
    "answer": "It was brought here by truck."
   }

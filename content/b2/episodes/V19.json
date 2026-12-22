@@ -358,6 +358,19 @@
     "They can attend the public consultation at the town hall."
    ],
    "goal": "แยก proposal, policy และ public consultation ระหว่างซ้อมประชุมชุมชนสมมติ",
+   "listenFor": {
+    "question": "What is the current status of the parking policy?",
+    "options": [
+     "It has already been adopted.",
+     "It has been rejected for good.",
+     "It is still under consideration."
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "ฟัง Not yet กับ still คู่กัน คำว่า proposal บอกว่ายังอยู่ในขั้นเสนอ",
+    "focus": "proposal",
+    "meaning": "An idea offered to others for discussion or approval."
+   },
    "extra": "How would you invite a neighbor to comment on a local proposal?",
    "answer": "The town is asking for comments on parking. Would you like to join me at the meeting?"
   }

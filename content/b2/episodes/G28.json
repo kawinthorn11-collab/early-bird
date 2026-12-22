@@ -431,6 +431,19 @@
     "Not knowing how deep the water was, we decided to turn back."
    ],
    "goal": "ใช้วลีขึ้นต้นประโยคเล่าลำดับการกระทำ โดยให้คนทำเป็นคนเดียวกัน",
+   "listenFor": {
+    "question": "Why did they turn back at the bridge?",
+    "options": [
+     "They had lost their map.",
+     "It was still raining.",
+     "They could not judge the water depth."
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "วลี Not knowing เปิดประโยคด้วยเหตุผล ฟัง how deep เพื่อรู้ว่าข้อมูลอะไรที่ขาดไป",
+    "focus": "turn back",
+    "meaning": "Stop going forward and return the way you came."
+   },
    "extra": "What did you do after checking the weather?",
    "answer": "Having checked the weather, I put a raincoat in my bag."
   }

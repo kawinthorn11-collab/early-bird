@@ -4,10 +4,12 @@ import { asset, stopAll } from './audio';
 import { CourseTabs } from './CourseTabs';
 import { rolePath, roleRounds, type Round } from './dialoguePractice';
 import { FieldArt, type Drawing } from './FieldArt';
+import { FirstShiftMap } from './FirstShiftMap';
+import { firstShift, shiftIndex, shiftPath, shiftProgress } from './firstShift';
 import { Icon } from './Icon';
 import { loadEpisode } from './lessonBank';
 import { FREE_DAYS, useSignedIn } from './membership';
-import { catalogue, defaultFilter, findRoles, rehearsed, roleTopics, type Card } from './roleCatalogue';
+import { catalogue, completedJobs, defaultFilter, findRoles, rehearsed, roleTopics, type Card } from './roleCatalogue';
 import { RolePractice } from './RolePractice';
 import { useStore } from './store';
 import { go, listState, openFromList, scrollStudy } from './ui';
@@ -18,12 +20,24 @@ const briefTopic:Record<string,string>={work:'งาน',life:'ชีวิต',
 const art:Record<Card['topic'],Drawing>={work:'coffee',travel:'words',study:'books',life:'chat'};
 let last='';
 
-function ActingRoom({card}:{card:Card}) {
+function ActingRoom({card,guided}:{card:Card;guided:boolean}) {
   const signed=useSignedIn();
   const allowed=card.stop.day<=FREE_DAYS || signed===true;
+  const {p}=useStore();
+  const index=shiftIndex(card.key);
+  const back=guided?shiftPath:shelf;
   const [turn,present]=useState<Round>();
   const [failed,fail]=useState(false);
   const [done,finish]=useState(false);
+  const job=guided ? firstShift[index] : undefined;
+  const upcoming=guided && done ? shiftProgress(completedJobs(p)).next : undefined;
+  const leave=()=>{
+    if (!upcoming || upcoming===job) return go(back);
+    // Replace this job so Back still lands on the seven-stop map.
+    const onMap=history.state?.ebBack===shiftPath;
+    location.replace('#'+rolePath(upcoming.key,true));
+    if(onMap)history.replaceState({...history.state, ebBack:shiftPath},'');
+  };
   useEffect(()=>{
     if(!allowed)return;
     let active=true;
@@ -33,27 +47,41 @@ function ActingRoom({card}:{card:Card}) {
     }).catch(()=>{if(active)fail(true);});
     return ()=>{active=false;stopAll();};
   },[card,allowed]);
-  if(!allowed)return <LoginGate day={card.stop.day} checking={signed===null} back={shelf}/>;
+  if(!allowed)return <LoginGate day={card.stop.day} checking={signed===null} back={back}/>;
   return <section className="course-room role-room">
     <div className="cw-bar">
-      <button className="eb-link" onClick={()=>go(shelf)}><Icon name="left" size={16}/> เลือกฉาก</button>
+      <button className="eb-link" onClick={()=>go(back)}><Icon name="left" size={16}/> {guided?"กะแรก":"เลือกฉาก"}</button>
       <span>ด่าน {card.stage} · {card.level} · {card.stop.id}</span>
     </div>
     <article className="cw-card eb-paper">
       <div className="role-title">
         <FieldArt name={art[card.topic]}/>
-        <div><span className="eb-kicker">{roleTopics[card.topic]} · {card.count} ช่วงพูด</span>
-          <h1>{card.stop.title}</h1></div>
+        <div><span className="eb-kicker">{job?'กะแรก · งาน '+(index+1)+'/7':roleTopics[card.topic]} · {card.count} ช่วงพูด</span>
+          <h1>{job?.title??card.stop.title}</h1></div>
       </div>
       {failed ? <div role="alert">เปิดบทพูดไม่ได้ <button className="eb-tool" onClick={()=>location.reload()}>โหลดใหม่</button></div> :
-       turn ? <RolePractice round={turn} onDone={finish}/> : <p role="status">กำลังเปิดฉาก…</p>}
+       turn ? <RolePractice round={turn} job={job} onDone={finish}/> : <p role="status">กำลังเปิดฉาก…</p>}
       {done && <p className="role-saved" role="status"><Icon name="check" size={18}/> เก็บรอบนี้ในบันทึกแล้ว · คะแนนด่านหลักยังเท่าเดิม</p>}
       <div className="cw-foot">
         <button className="eb-link" onClick={()=>go(card.stop.to)}>เปิดด่านหลัก</button>
-        <button className={done?'eb-primary':'eb-tool'} onClick={()=>go(shelf)}>เลือกฉากอื่น <Icon name="arrow" size={16}/></button>
+        <button className={done?'eb-primary':'eb-tool'} onClick={leave}>{upcoming?'งานถัดไป':guided?(done?'ดูกะที่จบแล้ว':'เลือกงานอื่น'):'เลือกฉากอื่น'} <Icon name="arrow" size={16}/></button>
       </div>
     </article>
   </section>;
+}
+
+function ShiftMap() {
+  const {p}=useStore();
+  const signed=useSignedIn();
+  const done=completedJobs(p);
+  const [entry]=useState(()=>listState(shiftPath,{}));
+  useLayoutEffect(()=>{
+    if(entry.y===undefined)return;
+    const frame=requestAnimationFrame(()=>scrollStudy(entry.y));
+    return ()=>cancelAnimationFrame(frame);
+  },[entry]);
+  const open=(key:string)=>openFromList(shiftPath,{},rolePath(key,true));
+  return <FirstShiftMap done={done} open={open} exit={()=>go(shelf)} guest={signed===false}/>;
 }
 
 function Browse() {
@@ -62,6 +90,7 @@ function Browse() {
   const [entry]=useState(()=>listState(shelf,defaultFilter));
   const [f,set]=useState(entry.filters);
   const completed=rehearsed(p);
+  const {completed:work}=shiftProgress(completedJobs(p));
   const ready=signed===true;
   const list=findRoles(f,completed,FREE_DAYS);
   const available=list.filter(c=>ready || c.stop.day<=FREE_DAYS);
@@ -89,10 +118,14 @@ function Browse() {
         <p>{available.length?'ซ้อมได้โดยไม่เปิดไมค์':'เข้าระบบหรือเปลี่ยนตัวกรองเพื่อสุ่ม'}</p></div>
       <button className="eb-primary" disabled={!available.length} onClick={draw}><Icon name="dice" size={20}/> สุ่มฉาก</button>
     </div>
+    <button type="button" className="first-entry" onClick={()=>openFromList(shelf,f,shiftPath)}>
+      <Icon name="cutlery" size={19}/> กะแรกที่เดนาลี
+      <span>{work===7?'ผ่านแล้ว':work+' / 7 งาน'}</span><Icon name="next" size={16}/>
+    </button>
     <div className="path-filters">
       <label className="stacks-search"><Icon name="search"/>
         <input type="search" aria-label="ค้นหาฉาก" value={f.q} onChange={e=>update({q:e.target.value})}
-          placeholder="เช่น ขอเปลี่ยนกะ · Pete · T03"/>
+          placeholder="เช่น ขอเปลี่ยนกะ · tap water · T03"/>
       </label>
       <select aria-label="ระดับของฉาก" value={f.level} onChange={e=>update({level:e.target.value})}>
         <option value="">ทุกระดับ</option>
@@ -135,7 +168,10 @@ function Browse() {
   </section>;
 }
 
-export default function RoleShelf({selected}:{selected?:string}){
-  const card=selected && catalogue.find(c=>c.key===selected);
-  return card ? <ActingRoom card={card} key={card.key}/> : <Browse/>;
+export default function RoleShelf({selected,jobKey}:{selected?:string;jobKey?:string}){
+  const guided=selected==='denali';
+  if(guided && (!jobKey || shiftIndex(jobKey)<0))return <ShiftMap/>;
+  const key=guided?jobKey:selected;
+  const card=key && catalogue.find(c=>c.key===key);
+  return card ? <ActingRoom card={card} key={(guided?'job':'role')+card.key} guided={guided}/> : <Browse/>;
 }

@@ -409,6 +409,19 @@
     "Yes. He told me to bring the bowls and asked if you could help."
    ],
    "goal": "ส่งต่อคำพูดและคำถามของเชฟให้ผู้จัดการฟังโดยเปลี่ยนสรรพนาม",
+   "listenFor": {
+    "question": "What did the chef ask Pete to bring?",
+    "options": [
+     "Soup",
+     "Dinner menus",
+     "Bowls"
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "ฟังหลัง told me to เพื่อหางานของพีท ส่วน asked if เป็นคำขอถึงอีกคน",
+    "focus": "asked if you could help",
+    "meaning": "Politely wanted to know if you were able to help."
+   },
    "extra": "The chef says he's running late. How would you tell a guest?",
    "answer": "The chef said he was running late. Thanks for your patience."
   }

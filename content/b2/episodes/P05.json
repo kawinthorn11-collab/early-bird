@@ -290,6 +290,19 @@
     "Got it. I'll be right back."
    ],
    "goal": "ฟังเสียงกลางคำใน water และ better เทียบกับท้ายคำว่า eight ก่อนพักหายใจ",
+   "listenFor": {
+    "question": "Which water should Pete bring?",
+    "options": [
+     "Bottled water",
+     "Tap water",
+     "Sparkling water"
+    ],
+    "answer": 1,
+    "turn": 3,
+    "note": "would be better เป็นวิธีบอกอย่างสุภาพว่าอยากได้อีกตัวเลือกหนึ่ง",
+    "focus": "tap water",
+    "meaning": "Water that comes directly from a faucet."
+   },
    "extra": "Order a little more water for table eight.",
    "answer": "Could we get a little more water at table eight?"
   }

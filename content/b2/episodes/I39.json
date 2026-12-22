@@ -330,6 +330,19 @@
     "I scanned for numbers in the methods section, then checked the sentence around each one."
    ],
    "goal": "แยกการกวาดดูภาพรวมกับการไล่หาตัวเลขเฉพาะจุดในบทความ",
+   "listenFor": {
+    "question": "How did Pete locate the number of participants?",
+    "options": [
+     "He skimmed only the abstract.",
+     "He scanned the methods for figures and checked the context.",
+     "He counted section headings."
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "skim ใช้จับภาพรวม ส่วน scan for numbers ช่วยหาตัวเลขเฉพาะ จากนั้นต้องอ่านบริบทรอบตัวเลข",
+    "focus": "scanned for",
+    "meaning": "Looked quickly through a text to find something specific."
+   },
    "extra": "Where would you look first for a brief summary of the findings?",
    "answer": "I'd start with the abstract and then check the conclusion."
   }

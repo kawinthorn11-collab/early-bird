@@ -344,6 +344,19 @@
     "I check that on the next pass. I try to make the important words stand out."
    ],
    "goal": "เลือกตรวจเสียงท้าย จังหวะ หรือการเน้นคำเพียงอย่างเดียวก่อนลองพูดรอบใหม่",
+   "listenFor": {
+    "question": "Which feature does Pete check on the first listen?",
+    "options": [
+     "Overall rhythm",
+     "The volume of the recording",
+     "Word endings"
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "ฟังตัวอย่าง worked กับ asked ที่ลงท้ายด้วยเสียง /t/ ส่วนจังหวะประโยคเก็บไว้ฟังในรอบถัดไป",
+    "focus": "final sounds",
+    "meaning": "The sounds you pronounce at the ends of words."
+   },
    "extra": "Say one sentence about yesterday, then repeat it with clearer endings.",
    "answer": "Yesterday I helped three guests find their seats."
   }

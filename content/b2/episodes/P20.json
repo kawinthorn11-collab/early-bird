@@ -324,6 +324,19 @@
     "Yes. I tested both lights a few minutes ago."
    ],
    "goal": "ฟังพยัญชนะติดกันท้ายคำอย่าง tasks, guests และ desks แล้วพูดให้ครบแม้ตอนเร็ว",
+   "listenFor": {
+    "question": "How many lights did Pete test?",
+    "options": [
+     "Two",
+     "One",
+     "None yet"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "ฟัง both คู่กับคำนามพหูพจน์ lights เพื่อยืนยันว่าทดสอบครบทั้งสองดวง",
+    "focus": "tested",
+    "meaning": "Tried something to see whether it worked."
+   },
    "extra": "Name two tasks you finished before your guests arrived.",
    "answer": "I fixed a broken light and washed all the cups."
   }

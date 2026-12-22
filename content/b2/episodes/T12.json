@@ -446,6 +446,19 @@
     "We ordered six aprons but received only five. Could you send the remaining one by Friday?"
    ],
    "goal": "ฝึกพูดร่างอีเมลให้มีเหตุที่ติดต่อ สิ่งที่เกิดขึ้น และคำขอชัดเจน",
+   "listenFor": {
+    "question": "What does Pete want the company to send by Friday?",
+    "options": [
+     "Five more aprons",
+     "One more apron",
+     "Six replacement aprons"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "แยก ordered กับ received แล้วฟัง remaining one ที่บอกจำนวนที่ยังขาด",
+    "focus": "remaining",
+    "meaning": "Still left to send, do or use."
+   },
    "extra": "How would you close that email politely?",
    "answer": "Thanks for your help. I look forward to hearing from you."
   }

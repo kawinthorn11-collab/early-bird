@@ -333,12 +333,38 @@
   {
    "topic": "work",
    "goal": "สั่งเครื่องดื่ม เลือกว่าจะรับกลับหรือทานที่ร้าน แล้วถามวิธีจ่ายเงิน",
+   "listenFor": {
+    "question": "How does Pete want the drink changed?",
+    "options": [
+     "With less sugar",
+     "In a larger cup",
+     "Without ice"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "จับคำว่า less sweet ที่ตามหลังขนาดแก้ว นี่คือคำขอให้ลดความหวาน",
+    "focus": "less sweet",
+    "meaning": "With a milder taste of sugar."
+   },
    "extra": "Order a drink to go and ask whether you can pay by card.",
    "answer": "Could I have an iced tea to go, please? Can I pay by card?"
   },
   {
    "topic": "work",
    "goal": "แจ้งสิ่งที่สั่งและสิ่งที่ได้รับ แล้วขอให้ช่วยเปลี่ยนอย่างสุภาพ",
+   "listenFor": {
+    "question": "What does the server promise to do?",
+    "options": [
+     "Bring the bill",
+     "Replace the dish",
+     "Call the manager"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "ฟังสิ่งที่ตามหลัง I'll เพื่อจับว่าจะทำอะไรต่อ ส่วน right away บอกว่าจะทำทันที",
+    "focus": "right away",
+    "meaning": "Immediately, without making someone wait."
+   },
    "extra": "You ordered soup but received a salad. How would you ask for the right dish?",
    "answer": "Excuse me, I ordered soup, but this is a salad. Could I get the soup instead?"
   }

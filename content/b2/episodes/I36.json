@@ -325,6 +325,19 @@
     "No. It just doesn't show that they fell."
    ],
    "goal": "รวมผลจากสองแหล่งโดยเก็บทั้งส่วนที่ตรงกันและจุดที่เห็นต่าง",
+   "listenFor": {
+    "question": "Which benefit did both studies identify?",
+    "options": [
+     "Lower costs",
+     "Shorter travel times",
+     "More frequent journeys"
+    ],
+    "answer": 1,
+    "turn": 2,
+    "note": "agree on ชี้ข้อค้นพบที่ตรงกัน ส่วน differ on ชี้ประเด็นที่ผลศึกษาแตกต่างกัน",
+    "focus": "differ on",
+    "meaning": "Have different views or results about a particular point."
+   },
    "extra": "Retell both findings without using the words faster or lower.",
    "answer": "Both studies showed a reduction in journey time. Only one also reported savings."
   }

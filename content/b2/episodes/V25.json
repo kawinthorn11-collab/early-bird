@@ -339,6 +339,19 @@
     "I inferred that from his expression, but he might just be checking the time."
    ],
    "goal": "แยกสิ่งที่สังเกตเห็นออกจากข้อสรุปที่คาดเอาเอง",
+   "listenFor": {
+    "question": "How certain is Pete that the man in the photo is late?",
+    "options": [
+     "The time on the watch proves it.",
+     "He knows the man's departure time.",
+     "It is only one possible interpretation."
+    ],
+    "answer": 2,
+    "turn": 4,
+    "note": "inferred บอกว่าตีความจากสีหน้า และ might just เปิดทางให้คำอธิบายอื่นได้",
+    "focus": "inferred",
+    "meaning": "Reached a conclusion from the clues available."
+   },
    "extra": "Tell me one thing you can see and one thing you can only guess.",
    "answer": "I can see a wet umbrella. I can only guess that it's raining outside."
   }

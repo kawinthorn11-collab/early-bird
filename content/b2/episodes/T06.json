@@ -413,6 +413,19 @@
   {
    "topic": "work",
    "goal": "ฝากข้อความทางโทรศัพท์โดยระบุผู้รับ เหตุที่โทร และเวลาที่สะดวก",
+   "listenFor": {
+    "question": "When will the receptionist ask Ms. Harris to return the call?",
+    "options": [
+     "Friday morning",
+     "This afternoon",
+     "Next week"
+    ],
+    "answer": 1,
+    "turn": 7,
+    "note": "วันศุกร์เป็นวันสัมภาษณ์ ให้ฟังเวลาที่ตามหลัง call you back เพื่อหากำหนดโทรกลับ",
+    "focus": "call you back",
+    "meaning": "Phone you in response to your earlier call."
+   },
    "extra": "Leave a message asking a colleague to call you back after lunch.",
    "answer": "Could you ask Sam to call me back after lunch? It's about tomorrow's schedule."
   }

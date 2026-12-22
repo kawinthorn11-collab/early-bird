@@ -352,6 +352,19 @@
   {
    "topic": "travel",
    "goal": "ตั้งใจฟังการสะกดชื่อและตัวเลขเมื่อรับจองห้องพัก ใช้ข้อมูลสมมติซ้อมได้",
+   "listenFor": {
+    "question": "How many nights does the caller finally request?",
+    "options": [
+     "Three",
+     "Four",
+     "Five"
+    ],
+    "answer": 1,
+    "turn": 4,
+    "note": "Actually, sorry เป็นสัญญาณแก้คำตอบ ให้จดเลขที่ตามหลัง make that แทนเลขแรก",
+    "focus": "make that",
+    "meaning": "A spoken way to change a number or detail you just gave."
+   },
    "extra": "Make up a surname for a booking and spell it slowly.",
    "answer": "The surname is Lake. That's L, A, K, E."
   }

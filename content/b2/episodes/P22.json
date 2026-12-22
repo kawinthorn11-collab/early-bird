@@ -334,6 +334,19 @@
     "Of course. Three bowls of rice and two glasses of ice water."
    ],
    "goal": "ทวนจำนวนและของที่สั่ง เน้นเสียงท้ายคำพหูพจน์และเสียงต้นคำ rice",
+   "listenFor": {
+    "question": "Which order does Pete repeat back?",
+    "options": [
+     "Three bowls of rice and two waters with ice",
+     "Two bowls of rice and three waters",
+     "Three bowls of rice and two waters without ice"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "จับคู่จำนวนกับหน่วยทีละช่วง จากนั้นฟังเสียงต้นของ rice เทียบกับ ice ในเครื่องดื่ม",
+    "focus": "ice water",
+    "meaning": "Cold drinking water served with ice."
+   },
    "extra": "Take my order and read it back. I'd like two rolls and three glasses of water.",
    "answer": "That's two rolls and three glasses of water. Is that right?"
   }

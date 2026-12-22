@@ -411,6 +411,19 @@
     "I'll be waiting at the entrance with the menus."
    ],
    "goal": "กำหนดเส้นตายและบอกว่าตอนลูกค้ามาถึงจะกำลังทำอะไรอยู่",
+   "listenFor": {
+    "question": "When does Pete expect all the tables to be set?",
+    "options": [
+     "By eleven thirty",
+     "At noon",
+     "After the group arrives"
+    ],
+    "answer": 0,
+    "turn": 2,
+    "note": "will have set ตามด้วย by บอกเวลาที่งานจะเสร็จ กลุ่มลูกค้าจะมาทีหลัง",
+    "focus": "set all the tables",
+    "meaning": "Put plates, glasses and utensils in place for guests at every table."
+   },
    "extra": "What will you have finished by the end of your shift?",
    "answer": "I'll have cleaned the tables and restocked the cups."
   }

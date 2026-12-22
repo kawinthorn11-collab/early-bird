@@ -315,6 +315,19 @@
     "I'd argue that shorter meetings save time when the purpose and decisions are clear."
    ],
    "goal": "วางแผนข้อโต้แย้งด้วยการหาตัวอย่างที่ทำให้ข้อสรุปเดิมกว้างเกินไป",
+   "listenFor": {
+    "question": "When might shorter meetings genuinely save time?",
+    "options": [
+     "When the purpose and decisions are clear",
+     "Whenever the team rushes through everything",
+     "When nobody records any decisions"
+    ],
+    "answer": 0,
+    "turn": 4,
+    "note": "เงื่อนไขหลัง when ช่วยจำกัดคำกล่าวเดิมที่ใช้ always ให้มีขอบเขตชัดเจนขึ้น",
+    "focus": "purpose",
+    "meaning": "The reason for doing something."
+   },
    "extra": "What condition would you add to the idea that online courses are more convenient?",
    "answer": "Online courses are more convenient if students have a reliable connection and a place to study."
   }

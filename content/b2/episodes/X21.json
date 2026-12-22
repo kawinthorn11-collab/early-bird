@@ -330,6 +330,19 @@
     "Please do. I can take over after the meeting."
    ],
    "goal": "อย่าหยิบคำตอบเพราะมีคำซ้ำ ลองตีความคำตอบอ้อมจากภาระงานอีกอย่าง",
+   "listenFor": {
+    "question": "Why is Pete unavailable to cover the front desk at three?",
+    "options": [
+     "He is leaving for the day.",
+     "He has a class then.",
+     "He is meeting the new chef."
+    ],
+    "answer": 2,
+    "turn": 2,
+    "note": "คำตอบอ้อมเริ่มด้วย That's when แล้วบอกกิจกรรมที่ชนกัน จึงรู้ว่าเขาไม่ว่างตามเวลาที่ขอ",
+    "focus": "I'm supposed to",
+    "meaning": "I am expected to do something as part of a plan or duty."
+   },
    "extra": "Why couldn't your colleague give you a direct yes?",
    "answer": "They already had a meeting with the chef at three."
   }
