@@ -4,6 +4,12 @@
 
 **ไม่ใช่เว็บไซต์ทางการของมหาวิทยาลัยกรุงเทพ** เนื้อหาเตรียมตัวเขียนจากคำอธิบายรายวิชาที่มหาวิทยาลัยเผยแพร่ เนื้อหาจริงในห้องขึ้นกับอาจารย์ผู้สอน และวันที่อาจเปลี่ยนตามประกาศของมหาวิทยาลัย
 
+## License / สัญญาอนุญาต
+
+The original Early Bird software code that the maintainer has the right to license is available under the [MIT License](LICENSE), subject to the explicit [license scope and third-party materials notice](LICENSE-SCOPE.md). Educational content, music, photos, books, PDFs and other third-party materials are not relicensed under MIT; they retain their original terms and credits. Early Bird is not an official Bangkok University product.
+
+โค้ดซอฟต์แวร์ต้นฉบับที่ผู้ดูแลมีสิทธิ์ให้สัญญาอนุญาต ใช้ MIT ตามขอบเขตใน [LICENSE-SCOPE.md](LICENSE-SCOPE.md) ไม่รวมสื่อการเรียน หนังสือ รูป เพลง ไฟล์เสียง เอกสารมหาวิทยาลัย หรือสิ่งที่เป็นของบุคคลอื่น
+
 ## เริ่มใช้งาน
 
 [เปิด Early Bird](https://kawinthorn11-collab.github.io/early-bird/) เลือกฟังตัวอย่างของบทที่กำลังเรียน หรือกด **ฝึก 3 นาที** เพื่อซ้อมในร้านก่อน แว่นขยายด้านบนค้นได้ทั้งเลขด่าน รหัสคลิป วลี ชื่อหนังสือ และเมนู กด ⌘ K, Ctrl K หรือ / เพื่อเปิดจากแป้นพิมพ์
