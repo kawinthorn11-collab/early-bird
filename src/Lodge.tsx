@@ -53,7 +53,7 @@ export function Lodge({ extras, unitId }: { extras:ReactNode; unitId?:string }) 
   const { p,s } = useStore();
   const signed = useSignedIn();
   const [expanded,expand]=useState(false);
-  const { loans, now, status } = useLoans();
+  const { loans, now, status, message, refresh } = useLoans();
   const day = todayISO();
   const core = continueAt(p,stop=>signed!==false || stop.day<=FREE_DAYS);
   const doneCount = LESSON_STOPS.filter(s=>p.b2?.eps[s.id]).length;
@@ -70,7 +70,10 @@ export function Lodge({ extras, unitId }: { extras:ReactNode; unitId?:string }) 
   const loan = [...loans].sort((a,b)=>(p.books?.[b.book]?.at ?? 0)-(p.books?.[a.book]?.at ?? 0))[0];
   const reading = (loan && findBook(loan.book)) || readingChoice(PICTURE_BOOKS,p);
   const page = p.books?.[reading.id]?.page;
-  const progress = [read,learned,daily || done.some(x=>/^(retell|shift|b2)-/.test(x))];
+  const practiced = daily
+    || done.some(x => /^(retell|shift|b2|unit|lesson|toeic)-/.test(x) || ['quick-run', 'speak', 'daily-q', 'interview', 'toeic'].includes(x))
+    || (p.toeic ?? []).some(r => r.date === day);
+  const progress = [read, learned, practiced];
   const count = progress.filter(Boolean).length;
   const activity = reviews[0]?.id===guideId(unit.id) ? guidePath(unit.id) : next===finalId(unit.id) ? checkPath(unit.id) : stagePath(next);
   const goals = [
@@ -116,6 +119,12 @@ export function Lodge({ extras, unitId }: { extras:ReactNode; unitId?:string }) 
     <section aria-labelledby="today-topics">
       <div className="lodge-section-title"><h2 id="today-topics">เลือกฝึกต่อ</h2>
         <button className="eb-link" onClick={()=>go('/more')}>ดูทั้งหมด <Icon name="arrow" size={16}/></button></div>
+      {status === 'error' && (
+        <div className="eb-paper eb-between" role="status" style={{ marginBottom: 12, padding: '10px 14px', gap: 12 }}>
+          <small>{message || 'โหลดชั้นยืมหนังสือไม่สำเร็จ ลองเชื่อมต่ออีกครั้ง'}</small>
+          <button type="button" className="eb-link" onClick={refresh}>ลองใหม่</button>
+        </div>
+      )}
       <div className="lodge-cards">
         <button className="home-tile eb-paper" onClick={()=>go('/path')}>
           <i className="tile-image"><img src={asset('denali/morning.webp')} alt="" loading="lazy"/></i>

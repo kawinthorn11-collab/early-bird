@@ -1,5 +1,5 @@
 // The placement test page, the result card, and the avatar picker.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { useStore, addXp } from './store';
 import { CAN_DO, ITEMS, LEVELS, SKILLS, SKILL_TH, TEST_LENGTH, nextItem, resultOf, type Item, type PlacementResult, type Response } from './placementTest';
 import { AVATARS, avatarSrc } from './avatars';
@@ -8,6 +8,17 @@ import { todayISO } from './dates';
 import { go } from './ui';
 
 const MAX_PLAYS = 2;
+
+function radioKeyMove(e: ReactKeyboardEvent<HTMLButtonElement>, k: number, count: number, select: (next: number) => void) {
+  let next = -1;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (k + 1) % count;
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (k - 1 + count) % count;
+  if (next < 0) return;
+  e.preventDefault();
+  select(next);
+  const buttons = e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="radio"]');
+  buttons?.[next]?.focus();
+}
 
 export function PlacementPage() {
   const { p, update } = useStore();
@@ -62,6 +73,7 @@ export function PlacementPage() {
   if (!item) return <p className="center pad">ยังไม่มีข้อสอบ</p>;
   return (
     <div className="pt pt-test">
+      <h1 className="sr">แบบทดสอบวัดระดับภาษาอังกฤษ · ข้อ {rs.length + 1} จาก {TEST_LENGTH}</h1>
       <div className="pt-top">
         <span>ข้อ {rs.length + 1} / {TEST_LENGTH}</span>
         <span className="pt-skill">{SKILL_TH[item.skill]}</span>
@@ -73,7 +85,16 @@ export function PlacementPage() {
         <p className="pt-stem" lang="en">{item.q}</p>
         <div className="pt-opts" role="radiogroup" aria-label="ตัวเลือก">
           {item.options.map((o, k) => (
-            <button key={k} role="radio" aria-checked={pick === k} className={`pt-opt ${pick === k ? 'on' : ''}`} onClick={() => setPick(k)} lang="en">
+            <button
+              key={k}
+              role="radio"
+              aria-checked={pick === k}
+              tabIndex={pick === k || (pick == null && k === 0) ? 0 : -1}
+              className={`pt-opt ${pick === k ? 'on' : ''}`}
+              onClick={() => setPick(k)}
+              onKeyDown={(e) => radioKeyMove(e, k, item.options.length, setPick)}
+              lang="en"
+            >
               <span className="pt-letter" aria-hidden="true">{'ABCD'[k]}</span>{o}
             </button>
           ))}
@@ -132,10 +153,20 @@ function Review({ rs }: { rs: Response[] }) {
 
 export function AvatarPicker() {
   const { s, setSettings } = useStore();
+  const activeIdx = Math.max(0, AVATARS.findIndex(([id]) => s.avatar === id));
   return (
     <div className="av-grid" role="radiogroup" aria-label="เลือกอวาตาร์">
-      {AVATARS.map(([id, th]) => (
-        <button key={id} role="radio" aria-checked={s.avatar === id} className={`av ${s.avatar === id ? 'on' : ''}`} onClick={() => setSettings({ avatar: id })} title={th}>
+      {AVATARS.map(([id, th], k) => (
+        <button
+          key={id}
+          role="radio"
+          aria-checked={s.avatar === id}
+          tabIndex={k === activeIdx ? 0 : -1}
+          className={`av ${s.avatar === id ? 'on' : ''}`}
+          onClick={() => setSettings({ avatar: id })}
+          onKeyDown={(e) => radioKeyMove(e, k, AVATARS.length, (next) => setSettings({ avatar: AVATARS[next][0] }))}
+          title={th}
+        >
           <img src={avatarSrc(id)!} alt="" width={84} height={84} loading="lazy" /><small>{th}</small>
         </button>
       ))}

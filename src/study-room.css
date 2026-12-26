@@ -44,7 +44,7 @@
 :root .micro .micro-next { width:100%; margin-top:16px; }
 :root .micro .micro-skip { display:flex; margin:16px auto; }
 .path-title { margin:12px 0 22px; }
-:root[data-look] .path-title h1,:root[data-look] .library-intro h1 { font:700 clamp(36px,4.1vw,49px)/1.25 var(--font-display); letter-spacing:-.025em; margin:7px 0 0; }
+:root[data-look] .path-title h1,:root[data-look] .library-intro h1 { font:700 clamp(32px,3.8vw,46px)/1.35 var(--font-display); letter-spacing:-.02em; margin:7px 0 0; overflow-wrap:break-word; }
 .path-current { display:grid; align-items:center; gap:clamp(14px,3vw,32px); grid-template-columns:minmax(0,1fr) auto; padding:26px; }
 .path-current:has(>img) { grid-template-columns:21% minmax(0,1fr) auto; }
 .path-current>img { width:100%; height:auto; max-height:197px; object-fit:cover; border-radius:15px; }
@@ -135,7 +135,7 @@
 }
 
 /* A directory with the same visual hierarchy as the library. */
-:root[data-look] .study-map h1, :root[data-look] .account-title { color:var(--l-ink); font:650 clamp(30px,4vw,40px)/1.4 var(--font-head); margin:0; letter-spacing:-.035em; }
+:root[data-look] .study-map h1, :root[data-look] .account-title { color:var(--l-ink); font:600 clamp(28px,3.8vw,38px)/1.4 var(--font-head); margin:0; letter-spacing:-.025em; overflow-wrap:break-word; }
 .map-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 26px; margin-block:23px; }
 :root .map-group h2 { font:600 19px/1.45 var(--font-head); color:var(--l-ink); margin:0 0 10px; }
 .map-group ul { margin:0; padding:0 15px; list-style:none; }
@@ -190,7 +190,7 @@
 
 
 :root[data-look] :is(.pet,.ep-page,.mock,.b2) { color:var(--l-ink); }
-:root[data-look] :is(.pet,.ep-page,.mock,.b2) :is(.sb-page-h, .ep-head .ep-h1) { background:none; color:var(--l-ink); -webkit-text-fill-color:currentColor; text-shadow:none; filter:none; font:650 clamp(27px,5.7vw,36px)/1.36 var(--font-head); letter-spacing:-.024em; }
+:root[data-look] :is(.pet,.ep-page,.mock,.b2) :is(.sb-page-h, .ep-head .ep-h1) { background:none; color:var(--l-ink); -webkit-text-fill-color:currentColor; text-shadow:none; filter:none; font:600 clamp(26px,5.2vw,36px)/1.36 var(--font-head); letter-spacing:-.02em; overflow-wrap:break-word; }
 :root[data-look] .pet .sb-page-sub { color:var(--l-muted); font-size:16px; margin:4px 0; }
 :root[data-look] :is(.pet-home,.pet-pantry,.pet-rewards,.ep-head,.ep-page>.card,.episode-stop>.card) { box-shadow:var(--l-shadow); border:1px solid var(--l-line); background:var(--l-card); border-radius:20px; transform:none; }
 :root[data-look] :is(.pet-home,.ep-head) { background:var(--l-hero); }
@@ -239,7 +239,7 @@
   .pet-layout { grid-template-columns:minmax(0,1fr); gap:15px; }
   :root[data-look] .pet-home { padding:15px 12px; gap:7px; }
   .pet .pet-stage { padding-block:0; }
-  .pet .pet-stage .orbit { zoom:.79; }
+  .pet .pet-stage .orbit { transform:scale(.82); transform-origin:center; }
   .pet .pet-home .small { margin:4px 0; }
   .pet .pet-rewards ol { grid-template-columns:1fr; }
 }

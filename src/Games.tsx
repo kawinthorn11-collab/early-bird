@@ -54,7 +54,7 @@ function Game({ g }: { g: GameId }) {
   const again = () => { setScore(null); setRound((r) => r + 1); };
   return (
     <div className="gm gm-play">
-      <div className="gm-top"><button className="back" onClick={() => go('/games')}>← มินิเกม</button><b>{GAMES[g].icon} {GAMES[g].th}</b><span>สถิติ {best}</span></div>
+      <div className="gm-top"><button className="back" onClick={() => go('/games')}>← มินิเกม</button><h1 style={{ font: 'inherit', margin: 0 }}>{GAMES[g].icon} {GAMES[g].th}</h1><span>สถิติ {best}</span></div>
       {score == null ? (
         g === 'match' ? <Match key={round} pool={pool} onEnd={finish} />
           : g === 'build' ? <Build key={round} pool={pool} onEnd={finish} />
@@ -93,7 +93,7 @@ function Match({ pool, onEnd }: { pool: Pair[]; onEnd: (s: number) => void }) {
     <div className="gm-match">
       <p className="gm-hint">แตะวลีภาษาอังกฤษ แล้วแตะความหมายที่ตรงกัน · พลาด {miss}</p>
       <div className="gm-cols">
-        <ul>{set.map((x, i) => <li key={i}><button lang="en" className={`${sel === i ? 'on' : ''} ${done.has(i) ? 'ok' : ''}`} disabled={done.has(i)} onClick={() => setSel(i)}>{x.en}</button></li>)}</ul>
+        <ul>{set.map((x, i) => <li key={i}><button lang="en" aria-pressed={sel === i} className={`${sel === i ? 'on' : ''} ${done.has(i) ? 'ok' : ''}`} disabled={done.has(i)} onClick={() => setSel(i)}>{x.en}</button></li>)}</ul>
         <ul>{right.map((x, i) => { const k = set.indexOf(x); return <li key={i}><button className={`${done.has(k) ? 'ok' : ''} ${bad === k ? 'shake' : ''}`} disabled={done.has(k)} onClick={() => tapTh(x)}>{x.th}</button></li>; })}</ul>
       </div>
     </div>
@@ -148,7 +148,7 @@ function Dictation({ pool, onEnd }: { pool: Pair[]; onEnd: (s: number) => void }
     <div className="gm-dict">
       <p className="gm-hint">ข้อ {i + 1}/{items.length} · ฟังแล้วพิมพ์ประโยคภาษาอังกฤษ</p>
       <div className="pt-row"><button className="primary" onClick={() => play()}>🔊 ฟัง</button><button onClick={() => play(true)}>🐢 ฟังช้า</button></div>
-      <textarea className="gm-type" rows={2} lang="en" value={typed} disabled={res != null} onChange={(e) => setTyped(e.target.value)} placeholder="พิมพ์ตรงนี้" autoCapitalize="off" autoComplete="off" spellCheck={false} />
+      <textarea className="gm-type" rows={2} lang="en" aria-label="พิมพ์ประโยคภาษาอังกฤษที่ได้ยิน" value={typed} disabled={res != null} onChange={(e) => setTyped(e.target.value)} placeholder="พิมพ์ตรงนี้" autoCapitalize="off" autoComplete="off" spellCheck={false} />
       {res == null
         ? <button className="primary gm-go" disabled={!typed.trim()} onClick={check}>ตรวจ</button>
         : <>
@@ -185,7 +185,7 @@ function Rush({ pool, onEnd }: { pool: Pair[]; onEnd: (s: number) => void }) {
   };
   return (
     <div className={`gm-rush ${flash ?? ''}`}>
-      <div className="gm-rush-top"><span className={`gm-time ${left <= 10 ? 'low' : ''}`}>⏱️ {left}</span><span>คะแนน <b>{points}</b></span><span>{combo >= 2 ? `🔥 คอมโบ ${combo}` : ''}</span></div>
+      <div className="gm-rush-top"><span className={`gm-time ${left <= 10 ? 'low' : ''}`} role="timer" aria-label={`เหลือเวลา ${left} วินาที`}>⏱️ {left}</span><span>คะแนน <b>{points}</b></span><span>{combo >= 2 ? `🔥 คอมโบ ${combo}` : ''}</span></div>
       <div className="pt-bar" aria-hidden="true"><i style={{ width: `${(100 * left) / 60}%` }} /></div>
       <p className="gm-th">{x.th}</p>
       <div className="gm-opts" lang="en">{options.map((y, k) => <button key={k} onClick={() => answer(y)}>{y.en}</button>)}</div>

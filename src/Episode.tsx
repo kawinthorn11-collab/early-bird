@@ -156,7 +156,7 @@ function LessonRoom({ep}:{ep:Episode}) {
     <div className="row">
       <button className="eb-primary" onClick={()=>setPhase('stage')}>กลับเข้าด่าน</button>
       <button onClick={startQuiz}>ไปแบบฝึก →</button>
-      <button className="ghost" onClick={()=>setKey(!key)}>{key?'ซ่อนเฉลย':'ดูเฉลยทั้งหมด'}</button>
+      <button className="ghost" aria-expanded={key} onClick={()=>setKey(!key)}>{key?'ซ่อนเฉลย':'ดูเฉลยทั้งหมด'}</button>
     </div>
     {key && <Card className="answer-key"><h3>เฉลยแบบฝึก</h3><ol>{ep.quiz.map((q,i)=><li key={i}>
       <span lang="en">{rich(q.q)}</span> → <b lang="en">{q.o[q.a]}</b><br/><small className="muted">{q.coach||q.why}</small>

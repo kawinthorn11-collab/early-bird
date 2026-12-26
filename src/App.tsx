@@ -4,6 +4,7 @@ import { studyStreak } from './streak';
 import { LoanDesk } from './LoanDesk';
 import { useTheme } from './useTheme';
 import { useStore, level } from './store';
+import { ErrorBoundary } from './ErrorBoundary';
 const DailyPage = lazy(() => import('./pages').then((m) => ({ default: m.DailyPage })));
 const PlanPage = lazy(() => import('./pages').then((m) => ({ default: m.PlanPage })));
 const CalendarPage = lazy(() => import('./pages').then((m) => ({ default: m.CalendarPage })));
@@ -104,7 +105,10 @@ function XpChip({ xp }: { xp: number }) {
   return (
     <>
       <span className={`lv ${gain ? 'bump' : ''}`} key={`lv${gain?.id ?? ''}`}><span className="lv-count">Lv.{level(xp)} · </span><Ticker value={xp} id="xp" /> XP</span>
-      {gain && <div className={`xp-toast ${gain.up ? 'level-up' : ''}`} key={gain.id} role="status">
+      <span className="sr" role="status" aria-live="polite" aria-atomic="true">
+        {gain ? `+${gain.n} XP${gain.up ? ` เลเวลอัป เลเวล ${gain.up}` : ''}` : ''}
+      </span>
+      {gain && <div className={`xp-toast ${gain.up ? 'level-up' : ''}`} key={gain.id} aria-hidden="true">
         <span>+{gain.n} XP</span>{gain.up && <b>เลเวลอัป! Lv.{gain.up}</b>}
       </div>}
     </>
@@ -113,15 +117,15 @@ function XpChip({ xp }: { xp: number }) {
 
 const TABS: { path: string; icon: SymbolName; label: string; match: string[] }[] = [
   { path: '', icon: 'home', label: 'วันนี้', match: ['', 'unit', 'mini', 'guide', 'check'] },
-  { path: 'path', icon: 'trail', label: 'บทเรียน', match: ['path', 'b2', 'clips', 'toeic', 'games', 'ep', 'mock', 'clip'] },
+  { path: 'path', icon: 'trail', label: 'บทเรียน', match: ['path', 'b2', 'clips', 'toeic', 'games', 'ep', 'mock', 'clip', 'course', 'lesson', 'plan', 'calendar', 'advisor', 'learn', 'run', 'daily', 'placement', 'videos', 'video', 'vocab'] },
   { path: 'books', icon: 'book', label: 'ห้องสมุด', match: ['books', 'read', 'words'] },
-  { path: 'shift', icon: 'speech', label: 'ฝึกพูด', match: ['shift','speak','survival','interview','builder','tutor'] },
-  { path: 'journal', icon: 'journal', label: 'บันทึก', match: ['journal','portfolio','notion-done'] },
+  { path: 'shift', icon: 'speech', label: 'ฝึกพูด', match: ['shift', 'speak', 'survival', 'interview', 'builder', 'tutor', 'calm', 'voice-progress'] },
+  { path: 'journal', icon: 'journal', label: 'บันทึก', match: ['journal', 'portfolio', 'notion-done'] },
   { path: 'more', icon: 'more', label: 'เพิ่มเติม', match: [] },
 ];
 
 export default function App() {
-  const { ready, p, s, setSettings } = useStore();
+  const { ready, p, s, syncError, setSettings } = useStore();
   const {path:h,key:entry} = useHash();
   const xmas = useTheme();
   useStudyTimer();
@@ -193,11 +197,12 @@ export default function App() {
     default: page = <TodayPage />;
   }
   const tab = TABS.find((t) => t.match.includes(a)) ?? TABS[TABS.length - 1];
-  const docked = ['home','unit','path','ep','journal','books','read','words','shift','mini','guide','check','more','account','pet','tutor'].includes(route);
   const practice = (route==='path' && b==='roles' && !!c && (c!=='denali'||!!d)) || ['ep', 'read', 'words', 'shift', 'mini', 'guide', 'check', 'tutor'].includes(route);
+  const hideTutorFab = ['home','unit','journal','books','tutor','more','account','privacy','path','pet','ep','mock','toeic','placement','games','lesson','run','settings','friends','course','interview','daily','survival','calm'].includes(route);
   return (
-    <>
-      <div className={docked?"app-shell docked":"app-shell"}>
+    <ErrorBoundary scope="app" resetKey={h}>
+      <div className="app-shell docked">
+      <a href="#main" className="sr-skip">ข้ามไปยังเนื้อหาหลัก</a>
       <header className="top">
         <button className="brand" onClick={() => go('/')}><span className="early-symbol" aria-hidden="true">
           <svg width="37" height="37" viewBox="0 0 40 40" fill="none"><path d="M4 21Q6 9 18 13C21 2 35 6 34 17Q36 30 23 34Q10 37 4 21" fill="#c72f49" />
@@ -224,9 +229,19 @@ export default function App() {
       <SoundStatus practice={practice || route === 'home' || route === 'unit' || route === 'books'} />
       {pal && <Suspense fallback={null}><Palette onClose={() => setPal(false)} /></Suspense>}
       <NotionAutoLog />
-      {TUTOR_API && !practice && !['home','unit','journal','books','tutor','more','account','privacy','path','pet','ep','mock'].includes(route) && <button className="tutor-fab" onClick={() => { sessionStorage.setItem('eb-tutor-from', location.hash); go('/tutor'); }} title="ถาม Mr.Pete"><span className={route === 'home' ? 'pete-icon' : ''} aria-hidden="true">{route === 'home' ? '' : '🎓'}</span><b>ถาม Mr.Pete</b></button>}
+      {TUTOR_API && !practice && !hideTutorFab && <button className="tutor-fab" onClick={() => { sessionStorage.setItem('eb-tutor-from', location.hash); go('/tutor'); }} title="ถาม Mr.Pete"><span aria-hidden="true">🎓</span><b>ถาม Mr.Pete</b></button>}
       <div className="study-viewport">
-      <LoanDesk view={['home','unit','books','read'].includes(route) ? h : null}><main className="wrap"><div className="page-in" key={entry}><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></div></main></LoanDesk>
+      <LoanDesk view={['home','unit','books','read'].includes(route) ? h : null}><main id="main" tabIndex={-1} className="wrap">
+        {syncError && route !== 'account' && (
+          <div className="eb-paper eb-between" role="status" style={{ marginBottom: 12, padding: '10px 14px', gap: 12 }}>
+            <small>{syncError === 'size' ? 'ข้อมูลเกินพื้นที่ซิงก์ ควรสำรองเป็นไฟล์ไว้ในเครื่อง' : 'ยังซิงก์ขึ้นคลาวด์ไม่สำเร็จ ข้อมูลในเครื่องยังอยู่ครบ'}</small>
+            <button type="button" className="eb-link" onClick={() => go('/account')}>ดูบัญชี <Icon name="next" size={14} /></button>
+          </div>
+        )}
+        <ErrorBoundary scope="page" resetKey={h}>
+          <div className="page-in" key={entry}><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></div>
+        </ErrorBoundary>
+      </main></LoanDesk>
       {!practice && <footer className="foot">
         <Disclaimer />
         <p>เตรียมตัวจากรายละเอียดหลักสูตร สาขาวิชาภาษาอังกฤษ (V.67.3), Year Plan 2570 และปฏิทินการศึกษา 2570 ที่มหาวิทยาลัยเผยแพร่ เนื้อหาจริงในห้องขึ้นกับอาจารย์ผู้สอน วันที่อาจเปลี่ยนตามประกาศของมหาวิทยาลัย</p>
@@ -237,6 +252,6 @@ export default function App() {
           {TABS.map((t) => <button key={t.path} className={tab === t ? 'on' : ''} aria-current={tab === t ? 'page' : undefined} onClick={() => go(`/${t.path}`)}><span aria-hidden="true"><Icon name={t.icon} size={23}/></span>{t.label}</button>)}
         </nav>
       </div>
-    </>
+    </ErrorBoundary>
   );
 }

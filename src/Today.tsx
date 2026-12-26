@@ -75,7 +75,8 @@ export function MorePage({ find }: { find: () => void }) {
         <h2>{name}</h2>
         <ul className="eb-paper">
           {routes.map(route => {
-            const item=MORE.find(m=>m.to===route)!;
+            const item = MORE.find(m => m.to === route);
+            if (!item) return null;
             return <li key={item.to}><button className="map-action" onClick={()=>go(item.to)}>
               <i><Icon name={item.mark} size={22}/></i>
               <span><b>{item.label}</b><small>{item.note}</small></span>

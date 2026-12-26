@@ -10,7 +10,7 @@ import { speak, sfx } from './audio';
 import { Pip, Villain, villainColor, villainName } from './characters';
 import { CountUp, announceAnswer } from './motion';
 import { tint } from './theme';
-import { Back, Card, Listen, Steps, celebrate, go, rich } from './ui';
+import { Back, Card, Check, LETTERS, Listen, Steps, celebrate, go, rich } from './ui';
 import { pickForSkill, shuffle } from './practice';
 
 const LABELS = ['การ์ตูน', 'เดากฎ', 'กฎ 1 บรรทัด', 'ฝึก+ทำไมผิด', 'Cloze 10 ช่อง', 'พูดออกมา', 'โจทย์พลิก'];
@@ -83,10 +83,20 @@ export function LessonPlayer({ id }: { id: string }) {
           <h3>ดูตัวอย่างก่อน แล้วเดากฎเอง</h3>
           <ul className="examples">{l.discover.examples.map((e, i) => <li key={i}>{rich(e)} <Listen onClick={() => speak(e.replace(/\*\*/g, ''), 'reader')} /></li>)}</ul>
           <p><b>{l.discover.question_th}</b></p>
-          <div className="opts">{l.discover.options_th.map((o, i) => (
-            <button key={i} className={`opt ${guess === null ? '' : i === l.discover.answer ? 'right' : i === guess ? 'wrong' : 'dim'} ${guess === i ? 'picked' : ''}`} onClick={() => { if (guess === null) { setGuess(i); sfx(i === l.discover.answer ? 'ok' : 'no'); announceAnswer(i === l.discover.answer); } }}>{o}</button>
-          ))}</div>
-          {guess !== null && <div className="explain ok"><p>{guess === l.discover.answer ? 'เดาถูก สมองจับกฎได้เองแล้ว' : 'ใกล้แล้ว ไม่เป็นไร'}</p><p>{l.discover.reveal_th}</p><button className="primary" onClick={next}>ไปดูกฎ →</button></div>}
+          <div className="opts">{l.discover.options_th.map((o, i) => {
+            const state = guess === null ? '' : i === l.discover.answer ? 'right' : i === guess ? 'wrong' : 'dim';
+            return (
+              <button key={i} aria-disabled={guess !== null} tabIndex={guess !== null ? -1 : undefined}
+                className={`opt ${state} ${guess === i ? 'picked' : ''}`}
+                onClick={() => { if (guess === null) { setGuess(i); sfx(i === l.discover.answer ? 'ok' : 'no'); announceAnswer(i === l.discover.answer); } }}>
+                <span className="optn">{state === 'right' ? <Check size={16} /> : state === 'wrong' ? <Check size={16} cross /> : LETTERS[i]}</span>
+                {o}
+                {state === 'right' && <span className="sr"> · คำตอบที่ถูก</span>}
+                {state === 'wrong' && <span className="sr"> · คำตอบที่เลือกผิด</span>}
+              </button>
+            );
+          })}</div>
+          {guess !== null && <div className="explain ok" role="status"><p>{guess === l.discover.answer ? 'เดาถูก สมองจับกฎได้เองแล้ว' : 'ใกล้แล้ว ไม่เป็นไร'}</p><p>{l.discover.reveal_th}</p><button className="primary" onClick={next}>ไปดูกฎ →</button></div>}
         </Card>
       )}
 

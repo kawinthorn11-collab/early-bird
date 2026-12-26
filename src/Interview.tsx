@@ -114,16 +114,20 @@ export function InterviewRoom() {
 
   return (
     <div className="room">
+      <h1 className="sr">วงคุยในคลาสจำลอง · คำถามที่ {cur + 1}</h1>
       <div className="panel-row">{WHO.map((w) => <div key={w} className={`judge ${t.who === w ? 'asking' : ''}`}><Interviewer id={w} talking={talking === w} listening={r.rec && t.who === w} /><b>{INTERVIEWERS[w].name}</b></div>)}</div>
-      <Card className="question-bubble"><b>{INTERVIEWERS[t.who].name}:</b> {t.q} <button className="link" onClick={() => ask(t)}>ขอฟังอีกครั้ง</button>
-        <div className="small muted">ฟังไม่ทัน? พูดว่า "Could you repeat that, please?" ได้เลย</div></Card>
+      <Card className="question-bubble">
+        <div aria-live="polite"><b>{INTERVIEWERS[t.who].name}:</b> {t.q}</div>
+        <button className="link" onClick={() => ask(t)}>ขอฟังอีกครั้ง</button>
+        <div className="small muted">ฟังไม่ทัน? พูดว่า "Could you repeat that, please?" ได้เลย</div>
+      </Card>
       <div className="row center">
         {!r.rec ? <button className="primary big" disabled={busy || !!talking} onClick={() => { stopAll(); r.start(); }}><Icon name="mic" />ตอบ</button>
           : <button className="danger big rec-live" style={liveLevel(r.db)} onClick={answered}><span className="rec-dot" aria-hidden="true" />ตอบจบแล้ว</button>}
         <Meter db={r.db} />
       </div>
-      {busy && <p className="muted center">กำลังฟังคำตอบ…</p>}
-      {r.err && <p className="no-text">{r.err}</p>}
+      {busy && <p className="muted center" role="status">กำลังฟังคำตอบ…</p>}
+      {r.err && <p className="no-text" role="alert">{r.err}</p>}
       <p className="small muted center">คำถามที่ {cur + 1} · <button className="link" onClick={async () => { if (r.rec) await r.stop(); stopAll(); finish(turns); }}>จบก่อน</button></p>
     </div>
   );

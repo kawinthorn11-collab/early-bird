@@ -59,7 +59,7 @@ function Fill({ t, onAnswer, done }: { t: Extract<Twist, { type: 'fill' }>; onAn
   return (
     <>
       <div className="twist-kind">เติมคำเอง (ไม่มีตัวเลือก)</div>
-      <div className="stem">{a}<input className="fill" value={v} disabled={done} onChange={(e) => setV(e.target.value)}
+      <div className="stem">{a}<input className="fill" aria-label="พิมพ์คำที่หายไป" value={v} disabled={done} onChange={(e) => setV(e.target.value)}
         onKeyDown={(e) => e.key === 'Enter' && v && onAnswer(t.accept.some((x) => norm(x) === norm(v)))} autoFocus />{b}</div>
       {!done && <div className="row"><button className="primary" disabled={!v} onClick={() => onAnswer(t.accept.some((x) => norm(x) === norm(v)))}>ตรวจ</button>
         <button className="ghost" onClick={() => setHint(true)}>ขอคำใบ้</button></div>}

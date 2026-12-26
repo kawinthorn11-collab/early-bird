@@ -12,6 +12,7 @@ import { Pip } from './characters';
 import { DailyQuestion } from './Speak';
 import { PROGRESS_KEY, emptyProgress } from './freshStart';
 import { exportAll, importAll, idbSet } from './db';
+import { signOutNow, useSignedIn } from './membership';
 import { Back, Card, Check, go } from './ui';
 import { setSfx, sfx, HAS_SERVER } from './audio';
 import { TRACKS as SOUNDS, type TrackId } from './music';
@@ -410,6 +411,7 @@ export function CalendarPage() {
 export function SettingsPage() {
   const { s, setSettings } = useStore();
   const { terms } = usePlan();
+  const signed = useSignedIn();
   const [models, setModels] = useState<string[]>([]);
   const [status, setStatus] = useState<{ mlxWhisper: boolean; elevenlabs: boolean; routerKey: boolean } | null>(null);
   const [msg, setMsg] = useState('');
@@ -480,13 +482,23 @@ export function SettingsPage() {
         )}
         <Card>
           <h3>สำรองข้อมูล</h3>
-          <p className="small muted">ความคืบหน้าเก็บในเครื่องนี้และซิงก์เมื่อเข้าสู่ระบบ ควร Export สำรองก่อนเปลี่ยนเครื่องหรือล้างเบราว์เซอร์</p>
+          <p className="small muted">ความคืบหน้าเก็บในเครื่องนี้และซิงก์เมื่อเข้าสู่ระบบ ควรส่งออกสำรองก่อนเปลี่ยนเครื่องหรือล้างเบราว์เซอร์</p>
+          {signed === true && <p className="small muted">คุณกำลังเข้าสู่ระบบอยู่ การล้างข้อมูลในเครื่องจะออกจากระบบก่อนเพื่อไม่ให้ข้อมูลบนคลาวด์ซิงก์กลับมาทับ</p>}
           <div className="row">
-            <button onClick={async () => { const blob = new Blob([await exportAll()], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `early-bird-backup-${dateKey()}.json`; a.click(); }}>Export</button>
-            <label className="button">Import <input type="file" accept=".json" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { await importAll(await f.text()); setMsg('นำเข้าแล้ว กำลังโหลดใหม่…'); setTimeout(() => location.reload(), 800); } catch (err) { setMsg((err as Error).message); } }} /></label>
-            <button className="danger" onClick={async () => { if (confirm('ล้างความคืบหน้าทั้งหมด? (export ไว้ก่อนนะ)')) { await idbSet(PROGRESS_KEY, emptyProgress()); await idbSet('settings', defaultSettings()); location.reload(); } }}>ล้างข้อมูล</button>
+            <button onClick={async () => { const blob = new Blob([await exportAll()], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `early-bird-backup-${dateKey()}.json`; a.click(); }}>ส่งออก (Export)</button>
+            <label className="button">นำเข้า (Import) <input type="file" accept=".json" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { await importAll(await f.text()); setMsg('นำเข้าแล้ว กำลังโหลดใหม่…'); setTimeout(() => location.reload(), 800); } catch (err) { setMsg((err as Error).message); } }} /></label>
+            <button className="danger" onClick={async () => {
+              const promptText = signed === true
+                ? 'ล้างความคืบหน้าและออกจากระบบบนเครื่องนี้? ข้อมูลบนคลาวด์ยังอยู่ แต่ควรส่งออกไฟล์สำรองไว้ก่อน'
+                : 'ล้างความคืบหน้าทั้งหมดบนเครื่องนี้? (แนะนำให้ส่งออกไฟล์สำรองไว้ก่อน)';
+              if (!confirm(promptText)) return;
+              if (signed === true) await signOutNow().catch(() => {});
+              await idbSet(PROGRESS_KEY, emptyProgress());
+              await idbSet('settings', defaultSettings());
+              location.reload();
+            }}>ล้างข้อมูลในเครื่อง</button>
           </div>
-          {msg && <p>{msg}</p>}
+          {msg && <p role="status">{msg}</p>}
         </Card>
       </div>
     </div>

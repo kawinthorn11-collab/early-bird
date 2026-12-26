@@ -5,7 +5,7 @@ import { episodes, mocks, TRACKS } from './studyOutline';
 import { useStore, dateKey } from './store';
 import { addDays, daysBetween, thaiDate, todayISO } from './dates';
 import type { Progress } from './types';
-import { Back, Card } from './ui';
+import { Back, Card, go } from './ui';
 
 import { studyDays, studyStreak } from './streak';
 
@@ -102,7 +102,7 @@ export function PortfolioPage() {
         <h3>บทเรียนที่เรียนจบ (เรียงตามวัน)</h3>
         {eps.length ? <table className="pf-table"><thead><tr><th>วันที่</th><th>บทเรียน</th><th>หมวด</th><th>ระดับ</th><th>คะแนน</th></tr></thead>
           <tbody>{eps.map((e) => <tr key={e.id}><td>{thaiDate(done[e.id].done, false)}</td><td><b lang="en">{e.title_en}</b><br /><small>{e.title_th}</small></td><td>{TRACKS[e.track].th}</td><td>{e.level}</td><td>{done[e.id].best}%</td></tr>)}</tbody></table>
-          : <p className="muted">ยังไม่มีบทเรียนที่จบ เริ่มจากบทแรกที่หน้า A2→B2</p>}
+          : <div><p className="muted">ยังไม่มีบทเรียนที่จบ เริ่มจากบทแรกที่หน้าบทเรียน</p><button className="primary no-print" onClick={() => go('/path')}>ไปหน้าบทเรียน →</button></div>}
       </Card>
 
       {notes.length > 0 && <Card>

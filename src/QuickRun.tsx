@@ -87,7 +87,7 @@ export function QuickRun() {
       else recordAnswer(pp, { id: round.key, skill: round.skill }, ok);
       if (sc.bonus) addXp(pp, sc.bonus);
     });
-    if (ok) advance.current = window.setTimeout(next, reducedMotion() ? 500 : 850);
+    if (ok && !reducedMotion()) advance.current = window.setTimeout(next, 1500);
   }
 
   function again() {
@@ -106,8 +106,8 @@ export function QuickRun() {
       <h1 className="sr">ทำโจทย์ 2 นาที</h1>
       <div className="run-top">
         <button className="run-exit" onClick={() => go('/')} aria-label="ออกไปหน้าแรก">✕</button>
-        <ol className="run-dots" aria-label={`ข้อ ${i + 1} จาก ${rounds.length}`}>
-          {rounds.map((r, k) => <li key={r.key} className={k < i || (k === i && out) ? 'done' : k === i ? 'now' : ''} />)}
+        <ol className="run-dots" role="progressbar" aria-label={`ความคืบหน้า ข้อ ${i + 1} จาก ${rounds.length}`} aria-valuenow={i + (out ? 1 : 0)} aria-valuemin={0} aria-valuemax={rounds.length}>
+          {rounds.map((r, k) => <li key={r.key} aria-hidden="true" className={k < i || (k === i && out) ? 'done' : k === i ? 'now' : ''} />)}
         </ol>
         <span className={`combo ${combo >= 2 ? 'hot' : ''}`} key={combo} aria-live="polite">{combo >= 2 ? <>คอมโบ <b>x{Math.min(4, combo)}</b></> : <b>{xp}</b>}{combo < 2 && <small> XP</small>}</span>
       </div>
@@ -128,9 +128,14 @@ export function QuickRun() {
         {out && <div className={`gain ${out.ok ? '' : 'soft'}`} key={`g${i}`}>+{out.gained}{out.ok && out.fast && round.kind !== 'say' && <small>ไว!</small>}</div>}
       </section>
 
-      {out?.ok && <p className="cheer-line" key={`c${i}`}>{RIGHT[(i + xp) % RIGHT.length]}{out.mult > 1 && ` · x${out.mult}`}</p>}
+      {out?.ok && (
+        <div role="status">
+          <p className="cheer-line" key={`c${i}`}>{RIGHT[(i + xp) % RIGHT.length]}{out.mult > 1 && ` · x${out.mult}`}</p>
+          {reducedMotion() && <button className="primary big next" onClick={next} autoFocus>{i + 1 < rounds.length ? 'ไปต่อ' : 'ดูผล'} →</button>}
+        </div>
+      )}
       {out && !out.ok && (
-        <div className="miss">
+        <div className="miss" role="status">
           <p className="miss-head">{comfort()}</p>
           {why && <p>{rich(why)}</p>}
           <button className="primary big next" onClick={next} autoFocus>{i + 1 < rounds.length ? 'ไปต่อ' : 'ดูผล'} →</button>
@@ -155,7 +160,13 @@ function SourceTag({ src, skill }: { src: string; skill: string }) {
 function useKeys(n: number, pick: (k: number) => void, active: boolean) {
   useEffect(() => {
     if (!active) return;
-    const on = (e: KeyboardEvent) => { const k = Number(e.key) - 1; if (k >= 0 && k < n) pick(k); };
+    const on = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (document.querySelector('dialog[open]')) return;
+      if ((e.target as HTMLElement | null)?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+      const k = Number(e.key) - 1;
+      if (k >= 0 && k < n) pick(k);
+    };
     addEventListener('keydown', on);
     return () => removeEventListener('keydown', on);
   }, [n, pick, active]);
@@ -252,7 +263,18 @@ function OrderRound({ r, onAnswer, locked }: RoundProps<'order'>) {
   return (
     <>
       <div className={`order-slot ${result === null ? '' : result ? 'right' : 'wrong'}`}>
-        {chosen.length ? chosen.map((c) => <span key={c} className="word-in">{pool[c].w}</span>) : <span className="muted">แตะคำตามลำดับ</span>}
+        {chosen.length ? chosen.map((c, idx) => (
+          <button
+            type="button"
+            key={c}
+            className="word-in"
+            disabled={locked}
+            aria-label={`เอาคำว่า ${pool[c].w} ออก`}
+            onClick={() => setChosen(chosen.filter((_, q) => q !== idx))}
+          >
+            {pool[c].w}
+          </button>
+        )) : <span className="muted">แตะคำตามลำดับ</span>}
       </div>
       <div className="word-bank">
         {pool.map((x, k) => <button key={k} className="word-chip" disabled={locked || chosen.includes(k)} onClick={() => tap(k)}>{x.w}</button>)}

@@ -1,5 +1,5 @@
 // A YouTube clip with our Thai study notes and a shadowing mode that pauses after each sentence for the learner to repeat it.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { useStore, addXp, markDone } from './store';
 import { CLIPS, KINDS, clipById, clipDone, clipKey, mmss, type Clip, type ClipKind } from './clips';
 import { todayISO } from './dates';
@@ -100,7 +100,10 @@ function ClipView({ clip }: { clip: Clip }) {
             <span className="clip-rate">{RATES.map((r) => <button key={r} className={rate === r ? 'on' : ''} aria-pressed={rate === r} onClick={() => setSpeed(r)}>{r}×</button>)}</span>
             <label className="clip-shadow"><input type="checkbox" checked={shadow} onChange={(e) => setShadow(e.target.checked)} /> หยุดให้พูดตามทุกประโยค</label>
           </div>
-          <p className={`clip-wait ${wait ? 'on' : ''}`} aria-live="polite">{wait ? <>🗣️ พูดตามเลย! เล่นต่อใน {wait.toFixed(0)} วินาที <button className="link" onClick={() => seek(cuts[line + 1] ?? t)}>ข้าม</button></> : <>ประโยคที่ {line + 1} / {cuts.length - 1} · {mmss(t)}</>}</p>
+          <p className={`clip-wait ${wait ? 'on' : ''}`}>
+            <span aria-live="polite">{wait ? <>🗣️ พูดตามเลย! เล่นต่อใน {wait.toFixed(0)} วินาที <button className="link" onClick={() => seek(cuts[line + 1] ?? t)}>ข้าม</button></> : ''}</span>
+            {!wait && <>ประโยคที่ {line + 1} / {cuts.length - 1} · {mmss(t)}</>}
+          </p>
           <p className="clip-about">{clip.about_th}</p>
           {clip.tips_th.length > 0 && <ul className="clip-tips">{clip.tips_th.map((x) => <li key={x}>{x}</li>)}</ul>}
           {doneToday && <FoodEarned emoji="🥛" th="นมคลิปฝึก" />}
@@ -134,24 +137,53 @@ export function ClipsPage() {
   const { p } = useStore();
   const [kind, setKind] = useState<ClipKind>('shadow');
   const list = CLIPS.filter((c) => c.kind === kind);
+  const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
+  const onTabKey = (e: ReactKeyboardEvent<HTMLButtonElement>, idx: number) => {
+    let next = -1;
+    if (e.key === 'ArrowRight') next = (idx + 1) % ORDER.length;
+    else if (e.key === 'ArrowLeft') next = (idx - 1 + ORDER.length) % ORDER.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = ORDER.length - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    setKind(ORDER[next]);
+    tabsRef.current[next]?.focus();
+  };
   return (
     <div className="clips">
       <h1 className="sb-page-h">คลิปฝึกจาก YouTube</h1>
       <p className="sb-page-sub">พูดตามทีละประโยค ดูคลิปสอน และร้องเพลง · มีโน้ตภาษาไทยบอกว่าแต่ละช่วงพูดอะไร</p>
-      <div className="clip-tabs" role="tablist">
-        {ORDER.map((x) => <button key={x} role="tab" aria-selected={kind === x} className={kind === x ? 'on' : ''} onClick={() => setKind(x)}>{KINDS[x].icon} {KINDS[x].th} <small>{CLIPS.filter((c) => c.kind === x).length}</small></button>)}
-      </div>
-      <ul className="clip-grid">
-        {list.map((c) => (
-          <li key={c.id}>
-            <button className="clip-card" onClick={() => go(`/clip/${c.id}`)}>
-              <img src={`https://i.ytimg.com/vi/${c.id}/mqdefault.jpg`} alt="" loading="lazy" width={320} height={180} />
-              <span className="clip-card-text"><small>{c.level} · {c.minutes} นาที · {c.channel}</small><b>{c.title_th}</b></span>
-              {clipDone(p, c.id) && <span className="clip-card-done" aria-label="ฝึกแล้ว">✓</span>}
-            </button>
-          </li>
+      <div className="clip-tabs" role="tablist" aria-label="ประเภทคลิป">
+        {ORDER.map((x, idx) => (
+          <button
+            key={x}
+            ref={(el) => { tabsRef.current[idx] = el; }}
+            id={`clip-tab-${x}`}
+            role="tab"
+            aria-selected={kind === x}
+            aria-controls="clip-panel"
+            tabIndex={kind === x ? 0 : -1}
+            className={kind === x ? 'on' : ''}
+            onClick={() => setKind(x)}
+            onKeyDown={(e) => onTabKey(e, idx)}
+          >
+            {KINDS[x].icon} {KINDS[x].th} <small>{CLIPS.filter((c) => c.kind === x).length}</small>
+          </button>
         ))}
-      </ul>
+      </div>
+      <div id="clip-panel" role="tabpanel" aria-labelledby={`clip-tab-${kind}`}>
+        <ul className="clip-grid">
+          {list.map((c) => (
+            <li key={c.id}>
+              <button className="clip-card" onClick={() => go(`/clip/${c.id}`)}>
+                <img src={`https://i.ytimg.com/vi/${c.id}/mqdefault.jpg`} alt="" loading="lazy" width={320} height={180} />
+                <span className="clip-card-text"><small>{c.level} · {c.minutes} นาที · {c.channel}</small><b>{c.title_th}</b></span>
+                {clipDone(p, c.id) && <span className="clip-card-done" aria-label="ฝึกแล้ว">✓</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

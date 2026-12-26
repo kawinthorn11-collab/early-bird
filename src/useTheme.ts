@@ -7,7 +7,31 @@ import { TRACKS as SOUNDS, playMusic, setMusicVolume } from './music';
 export function useTheme() {
   const { s, setSettings, ready } = useStore();
   const xmas = christmasOn(s.season);
-  useEffect(() => { document.documentElement.dataset.theme = s.theme; setSfx(s.sfx); }, [s.theme, s.sfx]);
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.theme = s.theme;
+    setSfx(s.sfx);
+
+    const mq = matchMedia('(prefers-color-scheme: dark)');
+    const syncResolved = () => {
+      const resolved = s.theme === 'dark' || (s.theme === 'auto' && mq.matches) ? 'dark' : 'light';
+      root.dataset.resolvedTheme = resolved;
+      const color = resolved === 'dark'
+        ? (xmas ? '#06120d' : '#10221d')
+        : (xmas ? '#f3f8f4' : '#f7f9f5');
+      let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      if (!meta) {
+        meta = document.createElement('meta');
+        meta.name = 'theme-color';
+        document.head.append(meta);
+      }
+      meta.content = color;
+    };
+
+    syncResolved();
+    mq.addEventListener('change', syncResolved);
+    return () => mq.removeEventListener('change', syncResolved);
+  }, [s.theme, s.sfx, xmas]);
   useEffect(() => { document.documentElement.dataset.look = s.look ?? '3d'; }, [s.look]);
   useEffect(() => {
     if (xmas) document.documentElement.dataset.season = 'christmas'; else delete document.documentElement.dataset.season;

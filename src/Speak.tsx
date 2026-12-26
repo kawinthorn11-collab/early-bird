@@ -46,6 +46,7 @@ export function RecordPanel({ target, question, sample, kind, maxSec = 90, onFin
   const { s } = useStore();
   const r = useRecorder();
   const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
   const [res, setRes] = useState<{ a: Analysis; f: Feedback } | null>(null);
   const [left, setLeft] = useState(maxSec);
 
@@ -58,26 +59,34 @@ export function RecordPanel({ target, question, sample, kind, maxSec = 90, onFin
   useEffect(() => { if (r.rec && left <= 0) done(); }, [left]);
 
   async function done() {
-    const out = await r.stop();
     setBusy(true);
-    const tr = await transcribe(out.blob, s, out.webText);
-    const a = analyse(tr.text, tr.engine, out.timeline);
-    const f = await feedback(a, { target, question, sample }, s);
-    setRes({ a, f }); setBusy(false); sfx('ok');
-    const id = `${Date.now()}`;
-    saveRecording(out.blob, { id, t: Date.now(), kind, prompt: target ?? question ?? '', transcript: a.transcript, seconds: out.seconds, wpm: a.wpm, pauses: a.pauses, fillers: a.fillers, loudOk: a.loudOk });
-    onFinished?.(a, f);
+    setErr('');
+    try {
+      const out = await r.stop();
+      const tr = await transcribe(out.blob, s, out.webText);
+      const a = analyse(tr.text, tr.engine, out.timeline);
+      const f = await feedback(a, { target, question, sample }, s);
+      setRes({ a, f }); sfx('ok');
+      const id = `${Date.now()}`;
+      await saveRecording(out.blob, { id, t: Date.now(), kind, prompt: target ?? question ?? '', transcript: a.transcript, seconds: out.seconds, wpm: a.wpm, pauses: a.pauses, fillers: a.fillers, loudOk: a.loudOk }).catch(() => {});
+      onFinished?.(a, f);
+    } catch {
+      setErr('วิเคราะห์เสียงไม่สำเร็จ ลองอัดใหม่อีกครั้ง');
+    } finally {
+      setBusy(false);
+    }
   }
 
   const miss = useMemo(() => (res && target ? unheard(target, res.a.transcript) : new Set<number>()), [res, target]);
   return (
     <div className="record">
       <div className="row center">
-        {!r.rec ? <button className={`primary big ${invite && !res ? 'invite' : ''}`} disabled={busy} onClick={() => { stopAll(); setRes(null); r.start(); }}><Icon name="mic" />{res ? 'อัดใหม่' : 'กดแล้วพูด'}</button>
+        {!r.rec ? <button className={`primary big ${invite && !res ? 'invite' : ''}`} disabled={busy} onClick={() => { stopAll(); setRes(null); setErr(''); r.start(); }}><Icon name="mic" />{res ? 'อัดใหม่' : 'กดแล้วพูด'}</button>
           : <button className="danger big rec-live" style={liveLevel(r.db)} onClick={done}><span className="rec-dot" aria-hidden="true" />หยุด ({left}s)</button>}
         <Meter db={r.db} />
       </div>
-      {r.err && <p className="no-text">{r.err}</p>}
+      {r.err && <p className="no-text" role="alert">{r.err}</p>}
+      {err && <p className="no-text" role="alert">{err}</p>}
       {busy && <p className="muted">กำลังฟังเสียงของเรา…</p>}
       {res && (
         <div className="fb">
@@ -346,7 +355,7 @@ export function VoiceProgress() {
     <div>
       <Back to="/speak" />
       <h1 className="page-title">พัฒนาการเสียงของฉัน</h1>
-      {!list.length && <Card>ยังไม่มีเสียงที่อัดไว้ ลองขั้น 2 อ่านออกเสียงก่อน</Card>}
+      {!list.length && <Card><p>ยังไม่มีเสียงที่อัดไว้ ลองขั้น 2 อ่านออกเสียงก่อน</p><button className="primary" onClick={() => go('/speak/2')}>ไปขั้น 2 อ่านออกเสียง →</button></Card>}
       {weeks.length > 0 && <Card>
         <LineChart title="คำต่อนาที (เป้า 100–140)" pts={weeks.map((w) => w.wpm)} labels={weeks.map((w) => w.w.slice(5))} />
         <LineChart title="คำเติม um/uh ต่อนาที (ยิ่งน้อยยิ่งดี)" pts={weeks.map((w) => w.fillers)} labels={weeks.map((w) => w.w.slice(5))} />

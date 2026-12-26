@@ -1,5 +1,5 @@
 import { HAS_SERVER } from './audio';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { videos } from './content';
 import { useStore, addXp, markDone } from './store';
 import { Back, Card, go } from './ui';
@@ -27,17 +27,51 @@ const ytReady = () => new Promise<void>((res) => {
 
 export function VideosPage() {
   const [topic, setTopic] = useState(videos.topics[0]?.id);
+  const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
+  const onTabKey = (e: ReactKeyboardEvent<HTMLButtonElement>, idx: number) => {
+    const len = videos.topics.length;
+    if (!len) return;
+    let next = -1;
+    if (e.key === 'ArrowRight') next = (idx + 1) % len;
+    else if (e.key === 'ArrowLeft') next = (idx - 1 + len) % len;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = len - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    setTopic(videos.topics[next].id);
+    tabsRef.current[next]?.focus();
+  };
   return (
     <div>
       <Back />
       <h1 className="page-title">คลิปเสริม</h1>
       <p className="muted">อ่านโน้ตก่อนดู แล้วตอบคำถาม 3 ข้อหลังดู</p>
-      <div className="tabs wrap">{videos.topics.map((t) => <button key={t.id} className={t.id === topic ? 'on' : ''} onClick={() => setTopic(t.id)}>{t.name_th}</button>)}</div>
-      <div className="grid2">{videos.videos.filter((v) => v.topic === topic).map((v) => (
-        <Card key={v.id} onClick={() => go(`/video/${v.id}`)}>
-          <img className="thumb" src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" loading="lazy" />
-          <b><span className="lang-tag">{v.lang === 'th' ? 'TH' : 'EN'}</span>{v.title}</b><div className="small muted">{v.channel} · {v.duration}</div>
-        </Card>))}</div>
+      <div className="tabs wrap" role="tablist" aria-label="หมวดคลิปเสริม">
+        {videos.topics.map((t, idx) => (
+          <button
+            key={t.id}
+            ref={(el) => { tabsRef.current[idx] = el; }}
+            id={`video-tab-${t.id}`}
+            role="tab"
+            aria-selected={t.id === topic}
+            aria-controls="videos-panel"
+            tabIndex={t.id === topic ? 0 : -1}
+            className={t.id === topic ? 'on' : ''}
+            onClick={() => setTopic(t.id)}
+            onKeyDown={(e) => onTabKey(e, idx)}
+          >
+            {t.name_th}
+          </button>
+        ))}
+      </div>
+      <div id="videos-panel" role="tabpanel" aria-labelledby={topic ? `video-tab-${topic}` : undefined} className="grid2">
+        {videos.videos.filter((v) => v.topic === topic).map((v) => (
+          <Card key={v.id} onClick={() => go(`/video/${v.id}`)}>
+            <img className="thumb" src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" loading="lazy" />
+            <b><span className="lang-tag">{v.lang === 'th' ? 'TH' : 'EN'}</span>{v.title}</b><div className="small muted">{v.channel} · {v.duration}</div>
+          </Card>
+        ))}
+      </div>
     </div>
   );
 }
@@ -94,7 +128,17 @@ export function VideoPage({ id }: { id: string }) {
       <div className="small muted">{v.channel} · {v.duration} · ตรวจว่าเล่นได้เมื่อ {v.checked}</div>
       {cues.length > 0 ? (
         <div className="subs">
-          <div className="sub-en">{ci >= 0 ? cues[ci].text.split(' ').map((w, k) => <span key={k} className="word" onClick={() => lookup(w)}>{w} </span>) : '…'}</div>
+          <div className="sub-en" lang="en">{ci >= 0 ? cues[ci].text.split(' ').map((w, k) => (
+            <button
+              key={k}
+              type="button"
+              className="word"
+              style={{ display: 'inline', padding: '0 2px', margin: '0 2px 0 0', border: 0, background: 'none', color: 'inherit', font: 'inherit', minHeight: 0, boxShadow: 'none' }}
+              onClick={() => lookup(w)}
+            >
+              {w}
+            </button>
+          )) : '…'}</div>
           <div className="sub-th">{ci >= 0 ? th[ci] || '' : ''}</div>
         </div>
       ) : <p className="small muted">ไม่มีไฟล์ซับของเราเอง — วางไฟล์ <code>subs/{v.id}.srt</code> หรือ <code>.vtt</code> แล้วรีเฟรช จะได้ซับสองบรรทัดที่คลิกคำได้</p>}

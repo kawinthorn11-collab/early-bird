@@ -1,6 +1,6 @@
 /* A browsing shelf with the same cover art as each reading spread. */
 .lib-heading { display:flex; align-items:center; justify-content:space-between; gap: 12px; flex-wrap:wrap; margin: 8px 0 24px; }
-.lib-heading h1, .ink-heading h1 { margin:0; font:700 clamp(31px, 3.8vw, 46px)/1.25 var(--font-display); color: var(--ink); letter-spacing:-.02em; }
+.lib-heading h1, .ink-heading h1 { margin:0; font:700 clamp(28px, 3.6vw, 44px)/1.35 var(--font-display); color: var(--ink); letter-spacing:-.02em; overflow-wrap:break-word; }
 .lib-heading h1 small, :root .eb-words .lib-heading h1 small { font:600 16px var(--font-head); color:var(--muted); vertical-align:middle; letter-spacing:0; }
 .lib-heading button b { color:var(--accent); }
 .lib-heading button span { background:var(--sage); color:var(--sage-ink); font:600 12px var(--font-head); border-radius: 7px; padding: 3px 6px; }
@@ -10,7 +10,7 @@
   color:var(--ink); border:none; box-shadow:none; padding:0;
 }
 :root button.lib-spot { transform:rotate(-4deg); max-width: 185px; justify-self:center; margin-block: 3px; }
-.lib-intro h2 { font: 700 clamp(26px, 3.2vw, 41px)/1.15 var(--font-head); letter-spacing:-.02em; color:var(--ink); margin: 10px 0; text-wrap:balance; }
+.lib-intro h2 { font: 700 clamp(24px, 3vw, 38px)/1.35 var(--font-head); letter-spacing:-.02em; color:var(--ink); margin: 10px 0; text-wrap:balance; }
 .lib-intro p { font:400 19px/1.5 var(--font-body); color:var(--muted); margin: 8px 0 17px; }
 .lib-intro .eb-actions { gap: 16px; }
 .lib-pick { min-width:0; display: grid; gap:10px; padding-inline-start: 25px; border-inline-start: 1px dashed var(--line-strong); }
@@ -51,9 +51,9 @@
 .lib-book-info { margin: 18px 0 4px; font:600 14px/1.5 var(--font-head); display:flex; justify-content:space-between; align-items:center; gap: 6px; }
 .lib-book-info b { font:600 13px/1.4 var(--font-head); padding:2px 7px; border-radius:6px; background: var(--sage); color:var(--sage-ink); }
 .lib-book-kind { font:400 14px/1.4 var(--font-body); color:var(--muted); display:block; }
-:root button.lib-heart { display:inline-flex; justify-content:center; align-items:center; background: #fffdf4; color: #482131; box-shadow:0 2px 8px #30180938; border: 1px solid #43241922; border-radius: 50%; padding:0; width:40px; min-height:40px; height:40px; font:600 24px/1 var(--font-body); flex:none; }
+:root button.lib-heart { display:inline-flex; justify-content:center; align-items:center; background: var(--l-heart-bg, #fffdf4); color: var(--l-heart-ink, #482131); box-shadow:0 2px 8px #30180938; border: 1px solid var(--l-line, #43241922); border-radius: 50%; padding:0; width:44px; min-width:44px; min-height:44px; height:44px; font:600 22px/1 var(--font-body); flex:none; }
 .lib-book .lib-heart { position:absolute; right: 7px; top:10px; }
-:root .lib-heart[aria-pressed=true] { color:#be123c; background:#fff0f0; }
+:root .lib-heart[aria-pressed=true] { color:var(--l-heart-on-ink, #be123c); background:var(--l-heart-on-bg, #fff0f0); }
 @media (hover:hover) {
   .lib-open:hover .lib-cover, .lib-spot:hover .lib-cover { transform:translateY(-4px) rotate(-1.6deg); }
   :root button.lib-heart:hover { color:#be123c; transform:scale(1.09); }
@@ -69,7 +69,7 @@
 .ink-bar, .shift-bar { margin-bottom: 12px; }
 :root[data-route=read] main.wrap { padding-top:21px; }
 .ink-heading { display:flex; gap:16px; align-items:center; margin:12px 0 16px; }
-.ink-heading h1 { font:600 clamp(24px, 3vw, 37px)/1.25 var(--font-head); margin-top:4px; text-wrap:balance; }
+.ink-heading h1 { font:600 clamp(24px, 3vw, 37px)/1.35 var(--font-head); margin-top:4px; text-wrap:balance; overflow-wrap:break-word; }
 .ink-spread { display:grid; grid-template-columns: 1fr 1fr; min-height: min(46vw, 45vh, 450px); position: relative; isolation:isolate; }
 .ink-spread::before { content:""; position:absolute; inset:0 47.5%; z-index:1; background:linear-gradient(90deg,transparent,#5b422110 40%,#47251626 49%,#5a482b29 50%,#5b42210e 59%, transparent); pointer-events:none; }
 .ink-art { display:grid; place-items:center; padding:clamp(14px,2vw,25px); }

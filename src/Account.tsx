@@ -72,9 +72,8 @@ export function AccountPage({ section,bookId }: { section?:string; bookId?:strin
   const book = library && bookId ? findBook(bookId) : undefined;
   const back = book ? bookUrl(book.id) : library ? '/books' : section === 'pet' ? '/pet' : '/more';
   const emailPath = book ? '/account/books/'+book.id : library ? '/account/books' : '/account';
-  const { s, p, setSettings } = useStore();
+  const { s, p, syncError, setSettings } = useStore();
   const lastSync = Number(localStorage.getItem('eb-synced-at') ?? 0);
-  const syncProblem = localStorage.getItem('eb-sync-problem');
   const me = { ...EMPTY_ME, ...s.me };
   const set = (patch: Partial<Me>) => setSettings({ me: { ...me, ...patch } });
   const [saved, setSaved] = useState(false);
@@ -86,7 +85,7 @@ export function AccountPage({ section,bookId }: { section?:string; bookId?:strin
         {signed && library && <button className="eb-primary" onClick={()=>go(back)}>
           {book ? 'กลับไปยืม '+book.title : 'กลับห้องสมุด'} <Icon name="arrow"/>
         </button>}
-        {!!syncProblem && <p className="acc-note" role="status">{syncProblem === 'size' ? 'ข้อมูลมีขนาดใหญ่เกินพื้นที่ซิงก์ โปรดสำรองเป็นไฟล์ไว้ในเครื่อง' : 'ยังซิงก์ไม่สำเร็จ ข้อมูลในเครื่องยังอยู่ จะลองอีกครั้งเมื่อเชื่อมต่อ'}</p>}
+        {!!syncError && <p className="acc-note" role="status">{syncError === 'size' ? 'ข้อมูลมีขนาดใหญ่เกินพื้นที่ซิงก์ โปรดสำรองเป็นไฟล์ไว้ในเครื่อง' : 'ยังซิงก์ไม่สำเร็จ ข้อมูลในเครื่องยังอยู่ จะลองอีกครั้งเมื่อเชื่อมต่อ'}</p>}
         <details className="sync-details">
         <summary>ข้อมูลที่ซิงก์และความเป็นส่วนตัว</summary>
         <ul className="acc-facts">
@@ -259,6 +258,27 @@ export function NotionAfterLesson({ entry, logKey }: { entry: LogEntry; logKey?:
   );
 }
 
+function wipeLocalDatabase(): Promise<void> {
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      resolve();
+    };
+    const timer = window.setTimeout(finish, 2500);
+    try {
+      const req = indexedDB.deleteDatabase('bu-english');
+      req.onsuccess = finish;
+      req.onerror = finish;
+      req.onblocked = finish;
+    } catch {
+      finish();
+    }
+  });
+}
+
 /** Erase the server copy of everything and the sign-in account; optionally this device's progress too. */
 function DeleteAccount() {
   const { s } = useStore();
@@ -272,7 +292,14 @@ function DeleteAccount() {
     setState('busy');
     try {
       await deleteMyAccount(s.friendCode);
-      if (local) { localStorage.clear(); sessionStorage.clear(); indexedDB.deleteDatabase('bu-english'); setTimeout(() => location.replace(location.pathname), 600); }
+      if (local) {
+        localStorage.clear();
+        sessionStorage.clear();
+        await wipeLocalDatabase();
+        setState('done');
+        location.replace(location.pathname);
+        return;
+      }
       setState('done');
     } catch { setState('error'); }
   };

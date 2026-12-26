@@ -13,6 +13,8 @@ export function AnswerOptions({q,picked,choose}:{
           <button key={i} aria-disabled={picked !== null} tabIndex={picked !== null ? -1 : undefined}
             onClick={(e) => choose(i, e)} className={`opt ${state} ${picked === i ? 'picked' : ''}`}>
             <span className="optn">{state === 'right' ? <Check size={16} /> : state === 'wrong' ? <Check size={16} cross /> : LETTERS[i]}</span>{o}
+            {state === 'right' && <span className="sr"> · คำตอบที่ถูก</span>}
+            {state === 'wrong' && <span className="sr"> · คำตอบที่เลือกผิด</span>}
             {state === 'right' && picked === i && <span className="plus-one" aria-hidden="true">+1</span>}
           </button>
         );

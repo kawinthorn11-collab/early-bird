@@ -1,6 +1,6 @@
 // The TOEIC mock exam: listening plays once from start to end like the real test, reading runs on a 75-minute clock,
 // then the estimated scaled score, a part-by-part breakdown and a full review with transcripts and Thai explanations.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { useStore, addXp } from './store';
 import { PART_TH, READING_MINUTES, TESTS, listeningScript, scoreTest, testById, type Answers, type Block, type Question, type Test, type ToeicResult } from './toeicTest';
 import { asset, speak, stopAll } from './audio';
@@ -40,8 +40,8 @@ export function ToeicHome() {
       {results.length > 0 && (
         <section className="pt-card">
           <h2>ผลที่ผ่านมา</h2>
-          <table className="tm-hist"><thead><tr><th>วันที่</th><th>แบบ</th><th>Listening</th><th>Reading</th><th>รวม</th></tr></thead>
-            <tbody>{[...results].reverse().map((r, i) => <tr key={i}><td>{r.date}</td><td>{r.mode === 'full' ? 'เต็ม' : r.mode}</td><td>{r.listening ?? '–'}</td><td>{r.reading ?? '–'}</td><td><b>{r.total ?? '–'}</b></td></tr>)}</tbody></table>
+          <div className="table-scroll"><table className="tm-hist"><thead><tr><th>วันที่</th><th>แบบ</th><th>Listening</th><th>Reading</th><th>รวม</th></tr></thead>
+            <tbody>{[...results].reverse().map((r, i) => <tr key={i}><td>{r.date}</td><td>{r.mode === 'full' ? 'เต็ม' : r.mode}</td><td>{r.listening ?? '–'}</td><td>{r.reading ?? '–'}</td><td><b>{r.total ?? '–'}</b></td></tr>)}</tbody></table></div>
         </section>
       )}
     </div>
@@ -97,11 +97,34 @@ function Exam({ t, mode }: { t: Test; mode: Mode }) {
   return <Results t={t} r={result!} answers={answers} />;
 }
 
+function radioKeyMove(e: ReactKeyboardEvent<HTMLButtonElement>, k: number, count: number, select: (next: number) => void) {
+  let next = -1;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (k + 1) % count;
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (k - 1 + count) % count;
+  if (next < 0) return;
+  e.preventDefault();
+  select(next);
+  const buttons = e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="radio"]');
+  buttons?.[next]?.focus();
+}
+
 function Bubbles({ n, count, value, pick }: { n: number; count: number; value?: number; pick: (n: number, k: number) => void }) {
   return (
     <div className="tm-bubbles" role="radiogroup" aria-label={`ข้อ ${n}`}>
       <span className="tm-n">{n}</span>
-      {LET.slice(0, count).map((l, k) => <button key={l} role="radio" aria-checked={value === k} className={value === k ? 'on' : ''} onClick={() => pick(n, k)}>{l}</button>)}
+      {LET.slice(0, count).map((l, k) => (
+        <button
+          key={l}
+          role="radio"
+          aria-checked={value === k}
+          tabIndex={value === k || (value == null && k === 0) ? 0 : -1}
+          className={value === k ? 'on' : ''}
+          onClick={() => pick(n, k)}
+          onKeyDown={(e) => radioKeyMove(e, k, count, (next) => pick(n, next))}
+        >
+          {l}
+        </button>
+      ))}
     </div>
   );
 }
@@ -133,6 +156,7 @@ function Listening({ t, answers, pick, onEnd }: { t: Test; answers: Answers; pic
   const setQs = block && (block.part === 3 || block.part === 4) ? t.questions.filter((x) => x.block === block) : q ? [q] : [];
   return (
     <div className="tm tm-run">
+      <h1 className="sr">{t.title} — LISTENING</h1>
       <div className="tm-top"><b>LISTENING</b><span>{part >= 1 && part <= 4 ? PART_TH[part] : 'คำชี้แจง'}</span><span className="tm-live" aria-live="polite">{wait ? `⏳ เวลาตอบ ${wait} วินาที` : '🔊 กำลังเล่น'}</span></div>
       <div className="pt-bar" aria-hidden="true"><i style={{ width: `${(100 * step) / script.length}%` }} /></div>
       {part === 0 && <p className="pt-card">ฟังคำชี้แจงให้จบ ข้อ 1 จะเริ่มอัตโนมัติ</p>}
@@ -159,7 +183,7 @@ function GraphicView({ g }: { g: NonNullable<Extract<Block, { part: 3 | 4 }>['gr
     <figure className="tm-graphic">
       {g.title && <figcaption>{g.title}</figcaption>}
       {g.kind === 'table'
-        ? <table><thead><tr>{g.rows[0].map((c, i) => <th key={i}>{c}</th>)}</tr></thead><tbody>{g.rows.slice(1).map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table>
+        ? <div className="table-scroll"><table><thead><tr>{g.rows[0].map((c, i) => <th key={i}>{c}</th>)}</tr></thead><tbody>{g.rows.slice(1).map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table></div>
         : <ul>{g.rows.map((r, i) => <li key={i}>{r.join(' — ')}</li>)}</ul>}
     </figure>
   );
@@ -186,14 +210,24 @@ function Reading({ t, answers, pick, onSubmit }: { t: Test; answers: Answers; pi
   const done = readingQs.filter((q) => answers[q.n] != null).length;
   return (
     <div className="tm tm-run tm-reading">
+      <h1 className="sr">{t.title} — READING</h1>
       <div className="tm-top">
         <b>READING</b><span>{PART_TH[b.part]}</span>
         <span className={`tm-clock ${left < 300 ? 'low' : ''}`} role="timer" aria-label="เวลาที่เหลือ">⏱️ {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</span>
-        <button onClick={() => setSheet(!sheet)}>📋 {done}/100</button>
+        <button aria-expanded={sheet} aria-label={`กระดาษคำตอบ ตอบแล้ว ${done} จาก 100 ข้อ`} onClick={() => setSheet(!sheet)}>📋 {done}/100</button>
       </div>
       {sheet && (
         <section className="pt-card tm-grid" aria-label="กระดาษคำตอบ">
-          {readingQs.map((q) => <button key={q.n} className={`${answers[q.n] != null ? 'ans' : ''} ${flag[q.n] ? 'flag' : ''}`} onClick={() => goTo(q.n)}>{q.n}{answers[q.n] != null ? LET[answers[q.n]] : ''}</button>)}
+          {readingQs.map((q) => (
+            <button
+              key={q.n}
+              className={`${answers[q.n] != null ? 'ans' : ''} ${flag[q.n] ? 'flag' : ''}`}
+              aria-label={`ข้อ ${q.n}${answers[q.n] != null ? ` ตอบ ${LET[answers[q.n]]}` : ' ยังไม่ตอบ'}${flag[q.n] ? ' ทำเครื่องหมายไว้' : ''}`}
+              onClick={() => goTo(q.n)}
+            >
+              {q.n}{answers[q.n] != null ? LET[answers[q.n]] : ''}
+            </button>
+          ))}
         </section>
       )}
       <div className="tm-page">
@@ -207,7 +241,20 @@ function Reading({ t, answers, pick, onSubmit }: { t: Test; answers: Answers; pi
             <div key={q.n} className="tm-q">
               <p lang="en"><b>{q.n}.</b> {q.part === 5 ? '' : q.q ?? ''} <button className={`link tm-flag ${flag[q.n] ? 'on' : ''}`} onClick={() => setFlag((f) => ({ ...f, [q.n]: !f[q.n] }))}>{flag[q.n] ? '🚩 ทำเครื่องหมายไว้' : '🏳️ กลับมาดูทีหลัง'}</button></p>
               <div className="tm-choices" role="radiogroup" aria-label={`ข้อ ${q.n}`}>
-                {q.options.map((o, k) => <button key={k} role="radio" aria-checked={answers[q.n] === k} className={answers[q.n] === k ? 'on' : ''} onClick={() => pick(q.n, k)} lang="en"><span>({LET[k]})</span> {o}</button>)}
+                {q.options.map((o, k) => (
+                  <button
+                    key={k}
+                    role="radio"
+                    aria-checked={answers[q.n] === k}
+                    tabIndex={answers[q.n] === k || (answers[q.n] == null && k === 0) ? 0 : -1}
+                    className={answers[q.n] === k ? 'on' : ''}
+                    onClick={() => pick(q.n, k)}
+                    onKeyDown={(e) => radioKeyMove(e, k, q.options.length, (next) => pick(q.n, next))}
+                    lang="en"
+                  >
+                    <span>({LET[k]})</span> {o}
+                  </button>
+                ))}
               </div>
             </div>
           ))}

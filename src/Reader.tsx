@@ -1,5 +1,5 @@
 import { StudyFocus } from './StudyFocus';
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
 import { asset, stopAll } from './audio';
 import { useStore } from './store';
 import { go, scrollStudy } from './ui';
@@ -70,16 +70,46 @@ function WordPopup({ pick, meaning, book, page, close }: {
 
 function Ink({ text, onWord }: { text: string; onWord: (pick: Selection) => void }) {
   const { p } = useStore();
+  const [active, setActive] = useState(0);
+  const btns = useRef<(HTMLButtonElement | null)[]>([]);
+  useEffect(() => { setActive(0); btns.current = []; }, [text]);
+  const matches = Array.from(text.matchAll(inkTokens));
+  const total = matches.length;
+  const onKey = (e: ReactKeyboardEvent<HTMLButtonElement>, idx: number) => {
+    let next = -1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = Math.min(total - 1, idx + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = Math.max(0, idx - 1);
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = total - 1;
+    if (next < 0 || next === idx) return;
+    e.preventDefault();
+    e.stopPropagation();
+    setActive(next);
+    btns.current[next]?.focus();
+  };
   const parts: ReactNode[] = [];
   let end = 0;
-  for (const match of text.matchAll(inkTokens)) {
+  matches.forEach((match, idx) => {
     const index = match.index!;
     const word = match[0];
     const card = p.bookWords?.[cardKey(word)];
-    parts.push(text.slice(end, index), <button key={index} type="button" className={card && 'word' in card ? 'ink-saved' : ''}
-      onClick={() => onWord({ word, sentence: sentenceAt(text, index) })}>{word}</button>);
+    parts.push(
+      text.slice(end, index),
+      <button
+        key={index}
+        ref={(el) => { btns.current[idx] = el; }}
+        type="button"
+        tabIndex={idx === Math.min(active, Math.max(0, total - 1)) ? 0 : -1}
+        className={card && 'word' in card ? 'ink-saved' : ''}
+        onFocus={() => setActive(idx)}
+        onKeyDown={(e) => onKey(e, idx)}
+        onClick={() => { setActive(idx); onWord({ word, sentence: sentenceAt(text, index) }); }}
+      >
+        {word}
+      </button>,
+    );
     end = index + word.length;
-  }
+  });
   return <>{parts}{text.slice(end)}</>;
 }
 
@@ -187,7 +217,7 @@ function OpenBook({ book, detail, start, loan, preview }: { book: Book; detail?:
   };
   useEffect(() => {
     const keys = (e: KeyboardEvent) => {
-      if (pick || preview || end || document.querySelector('dialog[open]') || e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement).closest('input,select,textarea,dialog')) return;
+      if (e.defaultPrevented || pick || preview || end || document.querySelector('dialog[open]') || e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement).closest('input,select,textarea,dialog,.ink-line')) return;
       if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
       if (e.key === 'ArrowLeft' && page > 1) { e.preventDefault(); move(page - 1); }
     };

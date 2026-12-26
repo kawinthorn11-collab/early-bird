@@ -62,7 +62,7 @@ export function launch(to: string, e: Tap, { color = 'var(--pink)', label = '', 
   el.style.cssText = `--x:${x}px;--y:${y}px;--c:${color}`;
   el.innerHTML = label ? `<span>${label.replace(/[<&]/g, '')}</span>` : '';
   document.body.append(el);
-  setTimeout(() => { go(to); scrollTo(0, 0); el.classList.add('out'); }, 420);
+  setTimeout(() => { go(to); scrollStudy(); el.classList.add('out'); }, 420);
   setTimeout(() => el.remove(), 1000);
 }
 

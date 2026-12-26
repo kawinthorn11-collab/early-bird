@@ -14,7 +14,7 @@ import { PATH } from './path';
 import { FREE_DAYS, useSignedIn } from './membership';
 import { LoginGate, NotionAfterLesson } from './Account';
 import type { LogEntry } from './notion';
-import { Back, Card, Icon, burst, celebrate, go, launch, rich } from './ui';
+import { Back, Card, Icon, burst, celebrate, go, launch, rich, scrollStudy } from './ui';
 import { CountUp } from './motion';
 import { thaiDate, todayISO } from './dates';
 
@@ -211,7 +211,7 @@ export function MockPage({ id }: { id: string }) {
   };
   const next = (ok: number, n: number) => {
     const t: [number, number] = [total[0] + ok, total[1] + n];
-    setTotal(t); window.scrollTo(0, 0);
+    setTotal(t); scrollStudy();
     if (sec + 1 >= m.sections.length) finishAll(...t);
     setSec(sec + 1);
   };

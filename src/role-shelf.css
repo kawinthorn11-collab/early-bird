@@ -45,7 +45,7 @@
   .role-grid { grid-template-columns:minmax(0,1fr); }
   :root[data-look] button.role-card { padding:13px 15px 11px; border-radius:17px; }
   .role-topics { gap:6px; }
-  :root[data-look] .role-topics .eb-tool { font-size:13px; min-height:40px; flex:1 1 auto; padding-inline:10px; }
+  :root[data-look] .role-topics .eb-tool { font-size:13px; min-height:44px; flex:1 1 auto; padding-inline:10px; }
   .role-card i,.role-title>svg { width:46px; height:46px; padding:4px; }
   .role-card strong { font-size:18px; }
   .role-card span { margin-top:6px; padding-bottom:9px; }

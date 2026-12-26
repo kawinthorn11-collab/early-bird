@@ -81,13 +81,22 @@ export function Orbit({ items, radius = 140, children }: { items: string[]; radi
 /**
  * One listener for the whole app: any element with class "fx-glow" gets a soft glow that follows the pointer
  * (Magic UI "Magic Card"). CSS reads --mx / --my; leaving the card parks the glow off-card.
+ * Gated by hover capability, prefers-reduced-motion (live), RAF throttling, and skipped on unified Lodge shells.
  */
 export function useSpotlight() {
   useEffect(() => {
-    if (!matchMedia('(hover: hover)').matches) return;
+    const hoverMq = matchMedia('(hover: hover)');
+    const reduceMq = matchMedia('(prefers-reduced-motion: reduce)');
     let last: HTMLElement | null = null;
+    let raf = 0;
+    let pending: PointerEvent | null = null;
+
     const park = () => { last?.style.setProperty('--mx', '-999px'); last = null; };
-    const move = (e: PointerEvent) => {
+    const flush = () => {
+      raf = 0;
+      const e = pending;
+      pending = null;
+      if (!e || !hoverMq.matches || reduceMq.matches || document.querySelector('.app-shell.docked')) { park(); return; }
       const el = (e.target as Element | null)?.closest?.<HTMLElement>('.fx-glow') ?? null;
       if (el !== last) park();
       if (!el) return;
@@ -96,21 +105,45 @@ export function useSpotlight() {
       el.style.setProperty('--my', `${e.clientY - r.top}px`);
       last = el;
     };
+    const move = (e: PointerEvent) => {
+      if (!hoverMq.matches || reduceMq.matches) return;
+      pending = e;
+      if (!raf) raf = requestAnimationFrame(flush);
+    };
+    const onPrefChange = () => { if (reduceMq.matches || !hoverMq.matches) park(); };
+
     addEventListener('pointermove', move, { passive: true });
     document.addEventListener('pointerleave', park);
-    return () => { removeEventListener('pointermove', move); document.removeEventListener('pointerleave', park); };
+    reduceMq.addEventListener('change', onPrefChange);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      removeEventListener('pointermove', move);
+      document.removeEventListener('pointerleave', park);
+      reduceMq.removeEventListener('change', onPrefChange);
+      park();
+    };
   }, []);
 }
 
 const TILT = '.card.clickable, .sb-hero, .sb-postcard, .pet-card, .trail-card, .clip-card, .note, .side-tools button, .sk, .side-card, .pt-card, .plan-row, .phrase';
-/** In the 3D look, the card under the pointer leans toward it (Magic UI "3D Card"). CSS reads --rx / --ry. */
+/** In the 3D look outside the unified Lodge shell, the card under the pointer leans toward it. CSS reads --rx / --ry. */
 export function useTilt() {
   useEffect(() => {
-    if (!matchMedia('(hover: hover)').matches || reducedMotion()) return;
+    const hoverMq = matchMedia('(hover: hover)');
+    const reduceMq = matchMedia('(prefers-reduced-motion: reduce)');
     let last: HTMLElement | null = null;
+    let raf = 0;
+    let pending: PointerEvent | null = null;
+
     const flat = () => { last?.style.removeProperty('--rx'); last?.style.removeProperty('--ry'); last = null; };
-    const move = (e: PointerEvent) => {
-      if (document.documentElement.dataset.look !== '3d') { flat(); return; }
+    const flush = () => {
+      raf = 0;
+      const e = pending;
+      pending = null;
+      if (!e || !hoverMq.matches || reduceMq.matches || document.documentElement.dataset.look !== '3d' || document.querySelector('.app-shell.docked')) {
+        flat();
+        return;
+      }
       const el = (e.target as Element | null)?.closest?.<HTMLElement>(TILT) ?? null;
       if (el !== last) flat();
       if (!el) return;
@@ -120,8 +153,22 @@ export function useTilt() {
       el.style.setProperty('--ry', `${(0.5 - ((e.clientY - r.top) / r.height)) * 2 * k}deg`);
       last = el;
     };
+    const move = (e: PointerEvent) => {
+      if (!hoverMq.matches || reduceMq.matches) return;
+      pending = e;
+      if (!raf) raf = requestAnimationFrame(flush);
+    };
+    const onPrefChange = () => { if (reduceMq.matches || !hoverMq.matches) flat(); };
+
     addEventListener('pointermove', move, { passive: true });
     document.addEventListener('pointerleave', flat);
-    return () => { removeEventListener('pointermove', move); document.removeEventListener('pointerleave', flat); };
+    reduceMq.addEventListener('change', onPrefChange);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      removeEventListener('pointermove', move);
+      document.removeEventListener('pointerleave', flat);
+      reduceMq.removeEventListener('change', onPrefChange);
+      flat();
+    };
   }, []);
 }

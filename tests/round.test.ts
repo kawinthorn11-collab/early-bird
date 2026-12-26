@@ -23,7 +23,7 @@ assert.equal(mergeSettings(defaultSettings(),0,{avatar:'cat'},0).avatar,'cat');
 assert.equal(mergeSettings({...defaultSettings(), avatar:'husky'},7,{avatar:'cat'},5).avatar,'husky');
 assert.equal(clean.round, STUDY_ROUND);
 assert.deepEqual({ ...clean, pet: undefined, createdAt: 0 }, { ...emptyProgress(), pet: undefined, createdAt: 0 });
-assert.equal(level(clean.xp), 0);
+assert.equal(level(clean.xp), 1);
 assert.equal(studyStreak(clean).current, 0);
 assert.equal(clean.pet?.name, old.pet?.name);
 assert.equal(clean.pet?.lastFed, old.pet?.lastFed);

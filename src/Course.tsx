@@ -11,7 +11,7 @@ import { RecordPanel } from './Speak';
 import { speak, sfx } from './audio';
 import { Pip } from './characters';
 import { CountUp, reducedMotion } from './motion';
-import { Back, Card, Check, Disclaimer, Icon, Listen, Steps, celebrate, go } from './ui';
+import { Back, Card, Check, Disclaimer, Icon, Listen, Steps, celebrate, go, scrollStudy } from './ui';
 import { Ready } from './pages';
 
 const MODE: Record<string, string> = { review: 'ทบทวน (เปิดภาคแล้ว)', 'pre-study': 'กำลังเตรียม', later: 'เตรียมภายหลัง' };
@@ -125,12 +125,12 @@ function Unit({ code, u }: { code: string; u: CourseUnit }) {
   const done = p.units[u.id];
   const units = unitsOf(code);
   const nextUnit = units[units.indexOf(u) + 1];
-  const to = (n: number) => { setStep(n); sfx('tap'); window.scrollTo(0, 0); };
+  const to = (n: number) => { setStep(n); sfx('tap'); scrollStudy(); };
 
   const complete = () => {
     const best = score && score.n ? Math.round((100 * score.ok) / score.n) : 0;
     update((pp) => finishUnit(pp, u.id, best));
-    setFinished(done ? 'again' : 'first'); celebrate(); sfx('win'); window.scrollTo(0, 0);
+    setFinished(done ? 'again' : 'first'); celebrate(); sfx('win'); scrollStudy();
   };
 
   if (finished) return (

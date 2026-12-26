@@ -20,31 +20,49 @@ export const defaultSettings = (): Settings => ({
 
 export { emptyProgress };
 
+export type SyncError = 'size' | 'retry' | null;
+
 type Store = {
-  p: Progress; s: Settings; ready: boolean;
+  p: Progress; s: Settings; ready: boolean; syncError: SyncError;
   update: (fn: (p: Progress) => void) => void;
   setSettings: (s: Partial<Settings>) => void;
 };
 const Ctx = createContext<Store>(null as unknown as Store);
 export const useStore = () => useContext(Ctx);
 
+function readSyncError(): SyncError {
+  try {
+    const v = localStorage.getItem('eb-sync-problem');
+    return v === 'size' || v === 'retry' ? v : null;
+  } catch {
+    return null;
+  }
+}
+
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [p, setP] = useState<Progress>(emptyProgress);
   const [s, setS] = useState<Settings>(defaultSettings);
   const [ready, setReady] = useState(false);
+  const [syncError, setSyncError] = useState<SyncError>(readSyncError);
 
 
   useEffect(() => {
-    Promise.all([loadProgress(), idbGet<Settings>('settings')]).then(([pp, ss]) => {
-      setP(pp);
-      // Require a gesture before starting audio on every visit.
-      if (ss) setS({ ...defaultSettings(), ...ss, music: false, profile: { ...defaultProfile(), ...ss.profile } });
-      setReady(true);
-    });
+    Promise.all([loadProgress(), idbGet<Settings>('settings')])
+      .then(([pp, ss]) => {
+        setP(pp);
+        // Require a gesture before starting audio on every visit.
+        if (ss) setS({ ...defaultSettings(), ...ss, music: false, profile: { ...defaultProfile(), ...ss.profile } });
+      })
+      .catch((err) => {
+        console.error('[store] IndexedDB unavailable, falling back to in-memory session', err);
+      })
+      .finally(() => {
+        setReady(true);
+      });
   }, []);
 
   // Persist the actual React state. A delayed local write must not overwrite a newer sync.
-  useEffect(() => { if (ready) void idbSet(PROGRESS_KEY, p); }, [ready, p]);
+  useEffect(() => { if (ready) void idbSet(PROGRESS_KEY, p).catch(() => {}); }, [ready, p]);
 
   const update = (fn: (p: Progress) => void) =>
     setP((old) => {
@@ -54,26 +72,35 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     });
 
   const setSettings = (patch: Partial<Settings>) => {
-    if (SYNCED_SETTINGS.some((k) => k in patch)) localStorage.setItem(S_AT, String(Date.now()));
+    if (SYNCED_SETTINGS.some((k) => k in patch)) {
+      try { localStorage.setItem(S_AT, String(Date.now())); } catch {}
+    }
     setS((old) => { const next = { ...old, ...patch };
       if ('music' in patch) next.focusAuto = !!patch.music && next.musicTrack === 'focus';
-      idbSet('settings', next); return next; });
+      void idbSet('settings', next).catch(() => {}); return next; });
   };
 
-  useAccountSync(ready, p, s, setP, setS);
+  useAccountSync(ready, p, s, setP, setS, setSyncError);
 
-  return <Ctx.Provider value={{ p, s, ready, update, setSettings }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ p, s, ready, syncError, update, setSettings }}>{children}</Ctx.Provider>;
 }
 
 const S_AT = 'eb-settings-at';
 
 /** Signed-in learners get the same progress on every device: sync on open, a few seconds after each change, and when the tab is hidden or shown. */
-function useAccountSync(ready: boolean, p: Progress, s: Settings, setP: (p: Progress) => void, setS: (s: Settings) => void) {
+function useAccountSync(ready: boolean, p: Progress, s: Settings, setP: (p: Progress) => void, setS: (s: Settings) => void, setSyncError: (err: SyncError) => void) {
   const signed = useSignedIn();
   const latest = useRef({ p, s });
   latest.current = { p, s };
   const running = useRef<Promise<void> | null>(null);
   const timer = useRef<number>();
+
+  useEffect(() => {
+    if (signed === false) {
+      try { localStorage.removeItem('eb-sync-problem'); } catch {}
+      setSyncError(null);
+    }
+  }, [signed, setSyncError]);
 
   const run = () => {
     if (!ready || signed !== true || running.current) return;
@@ -90,12 +117,15 @@ function useAccountSync(ready: boolean, p: Progress, s: Settings, setP: (p: Prog
         if ((r.switched || latest.current.p === lp) && fingerprint(r.p) !== fingerprint(latest.current.p)) setP(r.p);
         if (r.switched || (latest.current.s === ls && localStorage.getItem(S_AT) === editTime)) {
           localStorage.setItem(S_AT, String(r.sAt));
-          if (fingerprint(r.s) !== fingerprint(latest.current.s)) { setS(r.s); idbSet('settings', r.s); }
+          if (fingerprint(r.s) !== fingerprint(latest.current.s)) { setS(r.s); void idbSet('settings', r.s).catch(() => {}); }
         }
-        localStorage.removeItem('eb-sync-problem');
+        try { localStorage.removeItem('eb-sync-problem'); } catch {}
+        setSyncError(null);
       })
       .catch(e => {
-        localStorage.setItem('eb-sync-problem', e?.message === 'sync-size' ? 'size' : 'retry');
+        const kind: SyncError = e?.message === 'sync-size' ? 'size' : 'retry';
+        try { localStorage.setItem('eb-sync-problem', kind); } catch {}
+        setSyncError(kind);
       })
       .finally(() => {
         running.current = null;
@@ -179,4 +209,4 @@ export function finishUnit(p: Progress, unitId: string, best: number) {
   markDone(p, `unit-${unitId}`);
 }
 
-export const level = (xp: number) => xp <= 0 ? 0 : Math.floor(Math.sqrt(xp / 60)) + 1;
+export const level = (xp: number) => Math.floor(Math.sqrt(Math.max(0, xp) / 60)) + 1;

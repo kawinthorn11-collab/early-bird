@@ -146,7 +146,7 @@ export function Dialogue({scene,round,onPerformed,stage,job,save}:Props) {
         <Icon name="headset" size={17}/>{running||busy ? (waiting!==null?'หยุดซ้อม':'หยุดเสียง') : retry!==null?'ฟังช่วงที่ '+(retry+1)+' อีกครั้ง':role!==null?'เริ่มซ้อม':'ฟังบทสนทนา'}
       </button>
       <button type="button" className="eb-tool" onClick={()=>change(!slow)} disabled={running||busy} aria-pressed={slow}
-        aria-label="เปิดหรือปิดเสียงช้า">{slow?'ช้า 0.75×':'ปกติ 1×'}</button>
+        aria-label={`ความเร็วเสียง ${slow ? 'ช้า 0.75 เท่า' : 'ปกติ 1 เท่า'} (สลับความเร็ว)`}>{slow?'ช้า 0.75×':'ปกติ 1×'}</button>
     </div>
     <div className="question-toolbar">
       <span role="status" aria-live="polite">{active!==null ? (active+1)+' / '+scene.turns.length+' · '+speaker(active) :

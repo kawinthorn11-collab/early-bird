@@ -8,29 +8,29 @@
 :root .den-feature.eb-paper, :root .lib-feature.eb-paper {
   background: linear-gradient(120deg, color-mix(in srgb, var(--sage) 70%, transparent), transparent 58%), var(--eb-panel);
 }
-.den-photo { position: relative; margin: 0; min-width: 0; padding: 9px 9px 0; border-radius: 6px; transform: rotate(-1.2deg); background: #fffcf5; box-shadow: 0 1px 3px #28210920, 0 14px 26px -14px #14190966; }
+.den-photo { position: relative; margin: 0; min-width: 0; padding: 9px 9px 0; border-radius: 6px; transform: rotate(-1.2deg); background: var(--l-photo-bg, #fffcf5); border: 1px solid var(--l-line, transparent); box-shadow: 0 1px 3px #28210920, 0 14px 26px -14px #14190966; }
 .den-photo::before {
   content: ""; position: absolute; z-index: 3; left: 38%; top: -9px; width: 24%; height: 24px;
   background: repeating-linear-gradient(90deg, #fff2af8a, #fce399b5 4px, #f5dea69e 7px);
   border-inline: 1px dashed #e3b43c70; transform: rotate(-4deg); pointer-events: none;
 }
-.den-view { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.63; border-radius: 2px; background: #d8c5a9; }
+.den-view { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.63; border-radius: 2px; background: var(--l-photo-frame, #d8c5a9); }
 .den-view img { position: absolute; display: block; pointer-events: none; }
 .den-venue { inset: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; }
 .den-team { width: 68%; height: auto; left: 16%; bottom: 3%; filter: drop-shadow(0 3px 1px #281b187a) drop-shadow(0 8px 5px #24100863); }
-.den-photo figcaption { padding: 7px 6px 8px; color: #202a28; display: flex; align-items: center; justify-content: space-between; gap: 6px; font: 700 clamp(14px, 1.5vw, 20px)/1.4 "Mali", var(--font-body); }
+.den-photo figcaption { padding: 7px 6px 8px; color: var(--l-photo-ink, #202a28); display: flex; align-items: center; justify-content: space-between; gap: 6px; font: 700 clamp(14px, 1.5vw, 20px)/1.4 var(--font-head); }
 .den-credit { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 10px; min-width: 0; }
 .den-photo figcaption a.den-wallpaper { font:inherit; color:inherit; flex-shrink:0; display:flex; align-items:center; min-height:34px; gap:4px; }
-.den-wallpaper svg { color:#42624f; flex:none; }
-.den-photo figcaption a { font: 600 clamp(12px, 1.1vw, 14px)/1.4 var(--font-body); color: #47594e; text-decoration: none; }
+.den-wallpaper svg { color:var(--l-green, #42624f); flex:none; }
+.den-photo figcaption a { font: 600 clamp(12px, 1.1vw, 14px)/1.4 var(--font-body); color: var(--l-photo-muted, #47594e); text-decoration: none; }
 .den-photo figcaption a:hover { text-decoration: underline; }
 .den-copy { min-width: 0; padding: 10px 0; }
 .den-kicker { display: flex; align-items: center; gap: 8px; letter-spacing: .04em; }
 .den-kicker i { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 14%, transparent); }
-.den-copy :is(h1,h2) { font: 700 clamp(36px, 4.2vw, 58px)/1.25 var(--font-display); letter-spacing: -.025em; margin: 8px 0 1px; color: var(--ink); text-align: left; }
+.den-copy :is(h1,h2) { font: 700 clamp(32px, 4vw, 52px)/1.35 var(--font-display); letter-spacing: -.02em; margin: 8px 0 1px; color: var(--ink); text-align: left; overflow-wrap: break-word; }
 .den-place { color: var(--muted); text-decoration: none; font: 600 15px/1.4 var(--font-body); }
 .den-place:hover { text-decoration: underline; }
-.den-copy blockquote { font: 600 clamp(21px, 2.3vw, 31px)/1.27 var(--font-body); margin: 24px 0 6px; color: var(--ink); text-wrap: balance; }
+.den-copy blockquote { font: 600 clamp(21px, 2.3vw, 31px)/1.4 var(--font-body); margin: 24px 0 6px; color: var(--ink); text-wrap: balance; }
 .den-copy p { color: var(--muted); font-size: 16px; margin: 4px 0 18px; }
 .den-copy .eb-actions { gap: 12px; }
 .den-foot { display:flex; align-items:center; gap:12px; margin-top: 18px; color: var(--muted); flex-wrap:wrap; }

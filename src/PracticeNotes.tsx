@@ -13,13 +13,13 @@ type Conversation = Extract<PracticeSource,{k:'dialogue'}>;
 const plain = (s:string) => s.replace(/\*\*/g,'');
 function Reading({scene}: {scene: Exclude<PracticeSource,Conversation>}) {
   if (scene.k === 'chart') {
-    return <table lang="en">
+    return <div className="table-scroll"><table lang="en">
       <caption>{scene.head}</caption>
       <thead><tr><th scope="col">Year</th>{scene.series.map(row=><th key={row.name} scope="col">{row.name}</th>)}</tr></thead>
       <tbody>{scene.labels.map((label,i) =>
         <tr key={label}><th scope="row">{label}</th>{scene.series.map(row=><td key={row.name}>{row.data[i]}{scene.unit}</td>)}</tr>
       )}</tbody>
-    </table>;
+    </table></div>;
   }
   if (scene.k==='examples') return <p lang="en">{scene.items.map(([line])=>plain(line)).join(' ')}</p>;
   return <div lang="en">
