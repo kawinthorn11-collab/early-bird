@@ -1,7 +1,7 @@
 // The learner's pet (their avatar animal) grows on food earned by finishing real study.
 // Food is derived from progress every time, so it cannot be earned twice or lost; older rounds keep a snapshot of their food.
 import { episodeById, mockById, type Track } from './studyOutline';
-import { daysBetween, type ISODate } from './dates';
+import { daysBetween, todayISO, type ISODate } from './dates';
 import type { Progress } from './types';
 
 export type Food = { id: string; emoji: string; th: string; pts: number; date: ISODate };
@@ -89,4 +89,63 @@ export function moodOf(pet: PetState | undefined, food: number, today: ISODate):
   if (pet?.lastFed === today) return 'happy';
   if (pet?.lastFed && daysBetween(pet.lastFed, today) <= 2) return 'ok';
   return food > 0 || pet?.lastFed ? 'hungry' : 'ok';
+}
+
+export type PetMood = 'happy' | 'hungry' | 'crying';
+export type PetStatus = {
+  mood: PetMood;
+  daysMissed: number;
+  shortLabel: string;
+  headline: string;
+  detail: string;
+  needsCare: boolean;
+};
+
+/** Live companion mood driven by daily play/study activity (replaces the old fire streak). */
+export function petStatus(
+  p: Pick<Progress, 'b2' | 'days' | 'placement' | 'toeic' | 'pet'>,
+  today: ISODate = todayISO(),
+): PetStatus {
+  const day = p.days[today];
+  const playedToday = (day?.done?.length ?? 0) > 0 || (day?.min ?? 0) > 0;
+  const fedToday = p.pet?.lastFed === today;
+  if (playedToday || fedToday) {
+    return {
+      mood: 'happy',
+      daysMissed: 0,
+      shortLabel: 'น้องอิ่มดี',
+      headline: 'น้องอิ่มและมีความสุขมาก!',
+      detail: 'วันนี้เล่นแล้ว น้องแฮปปี้สุดๆ',
+      needsCare: false,
+    };
+  }
+
+  let lastActive: ISODate | undefined = p.pet?.lastFed && p.pet.lastFed <= today ? p.pet.lastFed : undefined;
+  for (const [date, entry] of Object.entries(p.days)) {
+    if (date > today) continue;
+    if ((entry?.done?.length ?? 0) > 0 || (entry?.min ?? 0) > 0) {
+      if (!lastActive || date > lastActive) lastActive = date;
+    }
+  }
+
+  if (lastActive && daysBetween(lastActive, today) <= 1) {
+    return {
+      mood: 'hungry',
+      daysMissed: 1,
+      shortLabel: 'น้องเริ่มหิว',
+      headline: 'ท้องน้องร้องแล้วนะ…',
+      detail: 'วันนี้ยังไม่ได้เล่นเลย เล่น 1 ด่านเพื่อป้อนข้าวน้อง',
+      needsCare: true,
+    };
+  }
+
+  const daysMissed = lastActive ? daysBetween(lastActive, today) : 0;
+  return {
+    mood: 'crying',
+    daysMissed,
+    shortLabel: 'น้องหิว ร้องไห้!',
+    headline: 'ฮือ… น้องหิวจนร้องไห้แล้ว!',
+    detail: 'ไม่ได้เล่นนานแล้ว เล่นสัก 1 ด่านหรือป้อนข้าวให้น้องหยุดร้องหน่อยนะ',
+    needsCare: true,
+  };
 }

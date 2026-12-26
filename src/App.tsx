@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Icon, type SymbolName } from './Icon';
-import { studyStreak } from './streak';
+import { PetStatusPill } from './Pet';
 import { LoanDesk } from './LoanDesk';
 import { useTheme } from './useTheme';
 import { useStore, level } from './store';
@@ -210,14 +210,13 @@ export default function App() {
           </span>{APP_NAME}<small className="brand-sub">BU</small></button>
         <button className="find-btn" onClick={() => setPal(true)} aria-label="ค้นหาด่วน" aria-haspopup="dialog" aria-expanded={pal} title="ค้นหาด่วน (⌘K หรือ /)"><Icon name="search" size={19}/><span>ค้นหาด่าน คลิป หรือหนังสือ</span><kbd>{/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K'}</kbd></button>
         <div className="top-tools">
-          <button className={`snow-toggle ${xmas ? 'on' : ''}`} aria-pressed={xmas} aria-label={xmas ? 'ปิดหิมะและไฟคริสต์มาส' : 'เปิดหิมะและไฟคริสต์มาส'} title={xmas ? 'ปิดหิมะและไฟคริสต์มาส' : 'เปิดหิมะและไฟคริสต์มาส'} onClick={() => setSettings({ season: xmas ? 'off' : 'on' })}><Icon name="snow" size={20}/></button>
           <span className="sound-spot">
             <button className={`sound-toggle ${s.music ? 'on' : ''}`} aria-pressed={s.music} title={s.music ? 'ปิดเสียงประกอบ' : 'เปิดเสียงประกอบ'} onClick={() => setSettings({ music: !s.music })}>
               <span className="eq" aria-hidden="true"><i /><i /><i /></span><span className="sr">เสียงประกอบ</span>
             </button>
 
           </span>
-          <button className="tiny-streak" onClick={()=>go('/journal')} title="จำนวนวันที่เรียนติดต่อกัน"><Icon name="fire" size={17}/>{studyStreak(p).current} วัน</button>
+          <PetStatusPill />
           <XpChip xp={p.xp} />
           <MeBadge />
         </div>

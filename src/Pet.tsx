@@ -1,26 +1,108 @@
 // The pet page: feed dishes earned from study, watch the pet grow, and see every level's reward.
 import { useState } from 'react';
 import { useStore } from './store';
-import { PET_LEVELS, grownPoints, moodOf, pantry, petLevel, type Food } from './petCare';
+import { PET_LEVELS, grownPoints, pantry, petLevel, petStatus, type Food, type PetMood } from './petCare';
 import { AVATARS, avatarSrc } from './avatars';
 import { sfx } from './audio';
 import { todayISO } from './dates';
 import { celebrate, go } from './ui';
 import { Orbit } from './fx';
+import { Icon } from './Icon';
 
-const MOOD_TH = { happy: 'อิ่มแล้ว มีความสุขมาก 💕', ok: 'สบายดี รออาหารมื้อหน้า', hungry: 'หิวแล้ว… เรียนสักบทแล้วกลับมาป้อนหน่อยนะ' };
+const MOOD_BADGE: Record<PetMood, string> = {
+  happy: '✨ อิ่มดี',
+  hungry: '🥣 เริ่มหิว',
+  crying: '😢 หิวมาก',
+};
 
-export function PetView({ size = 220 }: { size?: number }) {
+function Tears() {
+  return (
+    <svg className="pet-tears" viewBox="0 0 120 120" aria-hidden="true">
+      <path className="pet-tear tear-l1" d="M36 52c-3 6-6 9-6 13a6 6 0 0 0 12 0c0-4-3-7-6-13Z" />
+      <path className="pet-tear tear-l2" d="M30 68c-2 4-4 6-4 9a4 4 0 0 0 8 0c0-3-2-5-4-9Z" />
+      <path className="pet-tear tear-r1" d="M84 52c-3 6-6 9-6 13a6 6 0 0 0 12 0c0-4-3-7-6-13Z" />
+      <path className="pet-tear tear-r2" d="M90 68c-2 4-4 6-4 9a4 4 0 0 0 8 0c0-3-2-5-4-9Z" />
+    </svg>
+  );
+}
+
+export function PetView({ size = 220, mood }: { size?: number; mood?: PetMood }) {
   const { p, s } = useStore();
   const lv = petLevel(grownPoints(p));
   const src = avatarSrc(s.avatar);
+  const resolvedMood = mood ?? petStatus(p).mood;
   const stage = PET_LEVELS.filter((l) => l.reward.kind === 'stage' && l.level <= lv.level).length;
   return (
-    <div className={`pet-pic frame-${lv.frame} stage-${stage}`} style={{ width: size, height: size }}>
+    <div className={`pet-pic frame-${lv.frame} stage-${stage} pet-mood-${resolvedMood}`} style={{ width: size, height: size }}>
       {src ? <img src={src} alt="สัตว์เลี้ยงของฉัน" /> : <span className="pet-egg" aria-hidden="true">🥚</span>}
+      {resolvedMood === 'crying' && <Tears />}
       {stage >= 4 && <span className="pet-hat" aria-hidden="true">{stage >= 6 ? '👑' : '🎓'}</span>}
       {lv.stickers.map((x, i) => <span key={x} className={`pet-sticker ps-${i}`} aria-hidden="true">{x}</span>)}
+      {size >= 80 && <span className={`pet-status-badge mood-${resolvedMood}`} aria-hidden="true">{MOOD_BADGE[resolvedMood]}</span>}
     </div>
+  );
+}
+
+/** Header status pill replacing the old fire streak: shows live hunger/crying mood and jumps to /pet. */
+export function PetStatusPill() {
+  const { p, s } = useStore();
+  const st = petStatus(p);
+  const dishes = pantry(p).length;
+  const src = avatarSrc(s.avatar);
+  return (
+    <button
+      className={`pet-pill mood-${st.mood}`}
+      onClick={() => go('/pet')}
+      title={`${st.headline} · ${st.detail}`}
+      aria-label={`สถานะสัตว์เลี้ยง: ${st.shortLabel}${dishes ? ` มีอาหาร ${dishes} จาน` : ''}`}
+    >
+      <span className="pet-pill-ico" aria-hidden="true">
+        {src ? <img src={src} alt="" width={22} height={22} /> : <Icon name="paw" size={16} />}
+        {st.mood === 'crying' && <span className="pet-pill-drop" />}
+      </span>
+      <span className="pet-pill-txt">{st.shortLabel}</span>
+      {dishes > 0 && <b className="pet-pill-count">{dishes}</b>}
+    </button>
+  );
+}
+
+/** Prominent companion card on the Today dashboard showing whether the pet is happy, hungry, or crying. */
+export function PetCompanionCard({ nextPath }: { nextPath: string }) {
+  const { p, s } = useStore();
+  const st = petStatus(p);
+  const food = pantry(p);
+  const lv = petLevel(grownPoints(p));
+  const animal = AVATARS.find(([id]) => id === s.avatar)?.[1];
+  const name = p.pet?.name || animal || 'น้องสัตว์เลี้ยง';
+  const actionLabel = food.length > 0
+    ? `🍽️ ป้อนอาหารให้น้อง (${food.length} จาน)`
+    : st.needsCare
+      ? 'ไปเล่น 1 ด่าน ป้อนข้าวน้อง →'
+      : 'ดูน้องสัตว์เลี้ยง →';
+  const actionTarget = food.length > 0 ? '/pet' : st.needsCare ? nextPath : '/pet';
+
+  return (
+    <section className={`pet-companion mood-${st.mood}`} aria-label={`สถานะ${name}`}>
+      <button type="button" className="pet-companion-art" onClick={() => go('/pet')} aria-label={`เปิดหน้า${name}`}>
+        <PetView size={92} mood={st.mood} />
+      </button>
+      <div className="pet-companion-body">
+        <div className="pet-companion-meta">
+          <b>{name}</b>
+          <span className="pet-lv-tag">Lv.{lv.level}</span>
+          {st.daysMissed >= 2 && <span className="pet-missed-tag">ไม่ได้เล่น {st.daysMissed} วัน</span>}
+        </div>
+        <h2 className="pet-companion-h">{st.headline}</h2>
+        <p className="pet-companion-p">{st.detail}</p>
+      </div>
+      <button
+        type="button"
+        className={`pet-companion-cta mood-${st.mood}`}
+        onClick={() => go(actionTarget)}
+      >
+        {actionLabel}
+      </button>
+    </section>
   );
 }
 
@@ -30,7 +112,7 @@ export function PetPage() {
   const food = pantry(p);
   const points = grownPoints(p);
   const lv = petLevel(points);
-  const mood = moodOf(p.pet, food.length, today);
+  const st = petStatus(p, today);
   const [eating, setEating] = useState<Food | null>(null);
   const [levelUp, setLevelUp] = useState<number | null>(null);
   const animal = AVATARS.find(([id]) => id === s.avatar)?.[1];
@@ -47,27 +129,30 @@ export function PetPage() {
   if (!s.avatar) return (
     <div className="pet">
       <h1 className="sb-page-h">สัตว์เลี้ยงของฉัน</h1>
-      <p className="pet-empty">ยังไม่ได้เลือกสัตว์ประจำตัว เลือกก่อนแล้วจะได้เลี้ยงด้วยอาหารจากบทเรียน</p>
-      <button className="primary" onClick={() => go('/account/pet')}>🐾 ไปเลือกสัตว์</button>
+      <section className={`pet-home mood-${st.mood}`}>
+        <div className="pet-stage"><PetView size={180} mood={st.mood} /></div>
+        <p className="pet-mood">{st.headline} — {st.detail}</p>
+        <button className="primary" onClick={() => go('/account/pet')}>🐾 ไปเลือกสัตว์</button>
+      </section>
     </div>
   );
 
   return (
     <div className="pet">
       <h1 className="sb-page-h">สัตว์เลี้ยงของฉัน</h1>
-      <p className="sb-page-sub">ให้อาหารจากการเรียนเพื่อช่วยให้น้องโตและรับรางวัล</p>
+      <p className="sb-page-sub">เล่นและเรียนทุกวันเพื่อให้น้องอิ่ม ไม่หิวจนร้องไห้ และโตขึ้นรับรางวัล</p>
 
       <div className="pet-layout">
-        <section className={`pet-home mood-${mood}`}>
+        <section className={`pet-home mood-${st.mood}`}>
           <div className="pet-stage">
-            <Orbit items={food.slice(0, 8).map((f) => f.emoji)} radius={150}><PetView size={240} /></Orbit>
+            <Orbit items={food.slice(0, 8).map((f) => f.emoji)} radius={150}><PetView size={240} mood={st.mood} /></Orbit>
             {eating && <span className="pet-bite" aria-hidden="true">{eating.emoji}</span>}
           </div>
           <label className="pet-name">ชื่อ <input value={p.pet?.name ?? ''} placeholder={animal} maxLength={20} onChange={(e) => update((pp) => { (pp.pet ??= { ate: [] }).name = e.target.value; })} /></label>
           <p className="pet-lv"><b>{name}</b> · เลเวล {lv.level} · {lv.stage}{lv.title && <> · <i>“{lv.title}”</i></>}</p>
           <div className="pet-bar" role="progressbar" aria-valuenow={Math.round(lv.progress * 100)} aria-valuemin={0} aria-valuemax={100} aria-label="ความคืบหน้าสู่เลเวลถัดไป"><i style={{ width: `${Math.round(lv.progress * 100)}%` }} /></div>
           <p className="small muted">{lv.next ? `อีก ${lv.next.need - points} แต้มถึงเลเวล ${lv.next.level} · รางวัล: ${lv.next.reward.th}` : 'เลเวลสูงสุดแล้ว เก่งมาก!'}</p>
-          <p className="pet-mood">{MOOD_TH[mood]}</p>
+          <p className={`pet-mood mood-${st.mood}`}><b>{st.headline}</b><br /><span>{st.detail}</span></p>
         </section>
 
         <section className="pet-pantry" aria-labelledby="pantry-h">
@@ -131,12 +216,12 @@ export function PetPage() {
 /** Small home-page card: the pet, its level and how much food is waiting. */
 export function PetCard() {
   const { p, s } = useStore();
-  const food = pantry(p).length, lv = petLevel(grownPoints(p)), mood = moodOf(p.pet, food, todayISO());
+  const food = pantry(p).length, lv = petLevel(grownPoints(p)), st = petStatus(p, todayISO());
   if (!s.avatar) return null;
   return (
-    <button className={`side-card pet-card mood-${mood}`} onClick={() => go('/pet')}>
-      <PetView size={84} />
-      <span><b>{p.pet?.name || AVATARS.find(([id]) => id === s.avatar)?.[1]} · Lv.{lv.level}</b><small>{food ? `🍽️ มีอาหาร ${food} จาน รอป้อน` : mood === 'happy' ? 'อิ่มแล้ว 💕' : 'เรียนให้จบสักบทเพื่อหาอาหาร'}</small></span>
+    <button className={`side-card pet-card mood-${st.mood}`} onClick={() => go('/pet')}>
+      <PetView size={84} mood={st.mood} />
+      <span><b>{p.pet?.name || AVATARS.find(([id]) => id === s.avatar)?.[1]} · Lv.{lv.level}</b><small>{food ? `🍽️ มีอาหาร ${food} จาน รอป้อน` : st.shortLabel}</small></span>
     </button>
   );
 }

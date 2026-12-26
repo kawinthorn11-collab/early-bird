@@ -346,3 +346,401 @@
   .today-controls { gap:6px; }
   :root[data-look] .today-lesson :is(.start-main,.start-minute) { padding-inline:8px; gap:4px; }
 }
+
+/* ============================================================================
+   Wave 1.5 Visual Overhaul: Frosted Header, Elevated Left Rail & Pet Mood UI
+   ============================================================================ */
+
+/* Frosted elevated header (64px) */
+:root[data-look] .app-shell .top {
+  min-height: 64px;
+  background: color-mix(in srgb, var(--l-card) 86%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--l-line);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 8px 24px -20px rgb(16 42 35 / .22);
+}
+
+/* Elevated Desktop Left Navigation Rail (240px) */
+@media (min-width: 1024px) {
+  :root[data-look] .app-shell.docked:not(.ink-quiet):not([data-route=run]) {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+  :root[data-look] .docked .study-dock {
+    background: var(--l-card);
+    border-right: 1px solid var(--l-line);
+    padding: 20px 14px max(20px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    gap: 6px;
+  }
+  :root[data-look] .docked .study-dock button {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    gap: 12px;
+    color: var(--l-muted);
+    transition: background-color .16s ease, color .16s ease, transform .14s ease;
+  }
+  :root[data-look] .docked .study-dock button:hover:not(.on) {
+    background: color-mix(in srgb, var(--l-tag) 65%, transparent);
+    color: var(--l-ink);
+  }
+  :root[data-look] .docked .study-dock button.on {
+    background: var(--l-tag);
+    color: var(--l-green);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--l-green);
+  }
+}
+
+/* Upgraded Hero & Bento Cards */
+:root[data-look] .today-lesson {
+  border-radius: 28px;
+  border: 1px solid rgb(255 255 255 / .08);
+  box-shadow: 0 22px 48px -28px rgb(9 38 31 / .45);
+}
+:root[data-look] .today-lesson::before {
+  background: linear-gradient(95deg, #06211cf7 0%, #0b332be8 32%, #0e382fa6 50%, #0e382f1a 70%, transparent 82%);
+}
+:root[data-look] .today-lesson .start-main {
+  border-radius: 14px;
+  padding: 11px 24px;
+  box-shadow: 0 6px 20px -6px rgb(195 42 73 / .55), 0 3px 0 #891832;
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+@media (hover: hover) {
+  :root[data-look] .today-lesson .start-main:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -6px rgb(195 42 73 / .62), 0 4px 0 #891832;
+  }
+  :root[data-look] .today-quick button {
+    transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+  }
+  :root[data-look] .today-quick button:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--l-green) 45%, var(--l-line));
+    box-shadow: 0 12px 26px -14px rgb(16 42 35 / .22);
+  }
+  :root[data-look] .lodge-cards .home-tile:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--l-green) 45%, var(--l-line));
+    box-shadow: 0 14px 30px -16px rgb(16 42 35 / .24);
+  }
+}
+
+/* Header Pet Status Pill (replaces fire streak) */
+:root[data-look] .top .pet-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  height: 44px;
+  padding: 4px 12px 4px 8px;
+  margin: 0;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font: 600 13px/1.3 var(--font-head);
+  white-space: nowrap;
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform .15s ease, filter .15s ease;
+}
+:root[data-look] .top .pet-pill:hover { transform: translateY(-1px); }
+:root[data-look] .top .pet-pill.mood-happy {
+  background: #e3f5ec; color: #11573f; border-color: #b7e4ce;
+}
+:root[data-look] .top .pet-pill.mood-hungry {
+  background: #fff1d6; color: #874712; border-color: #f6d089;
+}
+:root[data-look] .top .pet-pill.mood-crying {
+  background: #e0f0ff; color: #144d82; border-color: #9dcbf6;
+  animation: pet-pill-pulse 2.4s ease-in-out infinite;
+}
+:root[data-look][data-theme="dark"] .top .pet-pill.mood-happy {
+  background: #14382b; color: #9be8c2; border-color: #255a46;
+}
+:root[data-look][data-theme="dark"] .top .pet-pill.mood-hungry {
+  background: #3d2c12; color: #fde19c; border-color: #6b4d1d;
+}
+:root[data-look][data-theme="dark"] .top .pet-pill.mood-crying {
+  background: #142f4a; color: #a7d5ff; border-color: #295985;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-look]:not([data-theme="light"]) .top .pet-pill.mood-happy {
+    background: #14382b; color: #9be8c2; border-color: #255a46;
+  }
+  :root[data-look]:not([data-theme="light"]) .top .pet-pill.mood-hungry {
+    background: #3d2c12; color: #fde19c; border-color: #6b4d1d;
+  }
+  :root[data-look]:not([data-theme="light"]) .top .pet-pill.mood-crying {
+    background: #142f4a; color: #a7d5ff; border-color: #295985;
+  }
+}
+.pet-pill-ico {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / .65);
+  overflow: visible;
+}
+.pet-pill-ico img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+.pet-pill-drop {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 0 50% 50% 50%;
+  transform: rotate(45deg);
+  background: #3b82f6;
+  border: 1.5px solid #fff;
+  animation: pet-drop-blink 1.5s ease-in-out infinite;
+}
+.pet-pill-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--l-accent);
+  color: #fff;
+  font: 600 11px/1 var(--font-head);
+}
+
+/* Today Pet Companion Card */
+.pet-companion {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 22px;
+  border-radius: 22px;
+  border: 1px solid var(--l-line);
+  background: var(--l-card);
+  box-shadow: var(--l-shadow);
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.pet-companion.mood-happy {
+  background: linear-gradient(120deg, #effaf4 0%, var(--l-card) 60%);
+  border-color: #bce5cf;
+}
+.pet-companion.mood-hungry {
+  background: linear-gradient(120deg, #fff6e3 0%, var(--l-card) 60%);
+  border-color: #f3ce88;
+}
+.pet-companion.mood-crying {
+  background: linear-gradient(120deg, #eaf4ff 0%, var(--l-card) 60%);
+  border-color: #9cc9f5;
+}
+:root[data-look][data-theme="dark"] .pet-companion.mood-happy {
+  background: linear-gradient(120deg, #153429 0%, var(--l-card) 62%);
+  border-color: #275c48;
+}
+:root[data-look][data-theme="dark"] .pet-companion.mood-hungry {
+  background: linear-gradient(120deg, #352711 0%, var(--l-card) 62%);
+  border-color: #664a1c;
+}
+:root[data-look][data-theme="dark"] .pet-companion.mood-crying {
+  background: linear-gradient(120deg, #122940 0%, var(--l-card) 62%);
+  border-color: #285682;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-look]:not([data-theme="light"]) .pet-companion.mood-happy {
+    background: linear-gradient(120deg, #153429 0%, var(--l-card) 62%);
+    border-color: #275c48;
+  }
+  :root[data-look]:not([data-theme="light"]) .pet-companion.mood-hungry {
+    background: linear-gradient(120deg, #352711 0%, var(--l-card) 62%);
+    border-color: #664a1c;
+  }
+  :root[data-look]:not([data-theme="light"]) .pet-companion.mood-crying {
+    background: linear-gradient(120deg, #122940 0%, var(--l-card) 62%);
+    border-color: #285682;
+  }
+}
+:root[data-look] .pet-companion-art {
+  background: none; border: 0; padding: 0; margin: 0; box-shadow: none; cursor: pointer; flex: none;
+}
+.pet-companion-body { min-width: 0; display: grid; gap: 4px; }
+.pet-companion-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 600 13px/1.3 var(--font-head); }
+.pet-companion-meta b { color: var(--l-ink); font-size: 15px; }
+.pet-lv-tag {
+  padding: 2px 8px; border-radius: 999px; background: var(--l-tag); color: var(--l-green); font: 600 12px/1.3 var(--font-head);
+}
+.pet-missed-tag {
+  padding: 2px 8px; border-radius: 999px; background: #dbeafe; color: #1e4d82; font: 600 12px/1.3 var(--font-head);
+}
+:root[data-look][data-theme="dark"] .pet-missed-tag { background: #1e3f63; color: #b7dcff; }
+@media (prefers-color-scheme: dark) {
+  :root[data-look]:not([data-theme="light"]) .pet-missed-tag { background: #1e3f63; color: #b7dcff; }
+}
+:root[data-look] .pet-companion-h {
+  margin: 0; font: 600 20px/1.35 var(--font-head); color: var(--l-ink);
+}
+.pet-companion-p {
+  margin: 0; font: 400 15px/1.5 var(--font-body); color: var(--l-muted);
+}
+:root[data-look] .pet-companion-cta {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--l-line);
+  background: var(--l-card);
+  color: var(--l-green);
+  font: 600 14px/1.35 var(--font-head);
+  white-space: nowrap;
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform .15s ease, filter .15s ease;
+}
+:root[data-look] .pet-companion-cta:hover { transform: translateY(-1px); }
+:root[data-look] .pet-companion-cta.mood-crying {
+  background: #1d64a8; border-color: #1d64a8; color: #fff;
+  box-shadow: 0 6px 18px -6px rgb(29 100 168 / .5);
+}
+:root[data-look] .pet-companion-cta.mood-hungry {
+  background: #c26a12; border-color: #c26a12; color: #fff;
+  box-shadow: 0 6px 18px -6px rgb(194 106 18 / .48);
+}
+
+/* Expressive PetView Moods + Animated Falling Tears */
+.pet-pic.pet-mood-crying {
+  filter: saturate(.72) hue-rotate(-6deg);
+  animation: pet-sob 1.8s ease-in-out infinite;
+}
+.pet-pic.pet-mood-hungry {
+  filter: saturate(.88);
+  animation: pet-droop 2.8s ease-in-out infinite;
+}
+.pet-tears {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+.pet-tear {
+  fill: #38bdf8;
+  stroke: #0284c7;
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pet-tear-fall 1.7s ease-in infinite;
+}
+.pet-tear.tear-l2 { animation-delay: .55s; opacity: .9; }
+.pet-tear.tear-r1 { animation-delay: .28s; }
+.pet-tear.tear-r2 { animation-delay: .9s; opacity: .9; }
+
+.pet-status-badge {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 9px;
+  border-radius: 999px;
+  font: 600 11px/1.25 var(--font-head);
+  white-space: nowrap;
+  border: 2px solid var(--l-card);
+  box-shadow: 0 4px 10px rgb(0 0 0 / .14);
+  z-index: 5;
+}
+.pet-status-badge.mood-happy { background: #16a34a; color: #fff; }
+.pet-status-badge.mood-hungry { background: #d97706; color: #fff; }
+.pet-status-badge.mood-crying { background: #2563eb; color: #fff; }
+
+.pet-home.mood-crying {
+  background: linear-gradient(160deg, #e7f2ff 0%, var(--l-card) 75%) !important;
+  border-color: #9cc9f5 !important;
+}
+.pet-home.mood-hungry {
+  background: linear-gradient(160deg, #fff4db 0%, var(--l-card) 75%) !important;
+  border-color: #f3ce88 !important;
+}
+:root[data-look][data-theme="dark"] .pet-home.mood-crying {
+  background: linear-gradient(160deg, #132c45 0%, var(--l-card) 75%) !important;
+  border-color: #295985 !important;
+}
+:root[data-look][data-theme="dark"] .pet-home.mood-hungry {
+  background: linear-gradient(160deg, #372812 0%, var(--l-card) 75%) !important;
+  border-color: #6b4d1d !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-look]:not([data-theme="light"]) .pet-home.mood-crying {
+    background: linear-gradient(160deg, #132c45 0%, var(--l-card) 75%) !important;
+    border-color: #295985 !important;
+  }
+  :root[data-look]:not([data-theme="light"]) .pet-home.mood-hungry {
+    background: linear-gradient(160deg, #372812 0%, var(--l-card) 75%) !important;
+    border-color: #6b4d1d !important;
+  }
+}
+.pet-mood.mood-crying { background: #e0f0ff; color: #144d82; }
+.pet-mood.mood-hungry { background: #fff1d6; color: #874712; }
+.pet-mood.mood-happy { background: #e3f5ec; color: #11573f; }
+:root[data-look][data-theme="dark"] .pet-mood.mood-crying { background: #142f4a; color: #a7d5ff; }
+:root[data-look][data-theme="dark"] .pet-mood.mood-hungry { background: #3d2c12; color: #fde19c; }
+:root[data-look][data-theme="dark"] .pet-mood.mood-happy { background: #14382b; color: #9be8c2; }
+@media (prefers-color-scheme: dark) {
+  :root[data-look]:not([data-theme="light"]) .pet-mood.mood-crying { background: #142f4a; color: #a7d5ff; }
+  :root[data-look]:not([data-theme="light"]) .pet-mood.mood-hungry { background: #3d2c12; color: #fde19c; }
+  :root[data-look]:not([data-theme="light"]) .pet-mood.mood-happy { background: #14382b; color: #9be8c2; }
+}
+
+@keyframes pet-tear-fall {
+  0% { transform: translateY(0) scale(.7); opacity: 0; }
+  20% { opacity: 1; }
+  85% { opacity: .95; }
+  100% { transform: translateY(26px) scale(1.05); opacity: 0; }
+}
+@keyframes pet-sob {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  25% { transform: translateY(2px) rotate(1.5deg); }
+  50% { transform: translateY(0) rotate(-1.5deg); }
+  75% { transform: translateY(3px) rotate(1deg); }
+}
+@keyframes pet-droop {
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  50% { transform: rotate(2deg) translateY(2px); }
+}
+@keyframes pet-pill-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(59 130 246 / .32); }
+  50% { box-shadow: 0 0 0 5px rgb(59 130 246 / 0); }
+}
+@keyframes pet-drop-blink {
+  0%, 100% { transform: rotate(45deg) scale(1); }
+  50% { transform: rotate(45deg) scale(1.22); }
+}
+
+@media (max-width: 760px) {
+  .pet-companion {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 14px;
+    padding: 15px 16px;
+  }
+  :root[data-look] .pet-companion-cta {
+    grid-column: 1 / -1;
+    width: 100%;
+    text-align: center;
+  }
+  :root[data-look] .pet-companion-h { font-size: 18px; }
+  :root[data-look] .top .pet-pill { padding: 4px 10px 4px 6px; font-size: 12px; gap: 5px; }
+}
+@media (max-width: 505px) {
+  :root[data-look] .top .pet-pill-txt { display: none; }
+  :root[data-look] .top .pet-pill { padding: 4px 7px; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pet-pic.pet-mood-crying,
+  .pet-pic.pet-mood-hungry,
+  .pet-tear,
+  .pet-pill.mood-crying,
+  .pet-pill-drop {
+    animation: none !important;
+  }
+}

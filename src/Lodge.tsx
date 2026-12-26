@@ -15,23 +15,19 @@ import { Cover } from './BookControls';
 import { bookUrl, savedWords, readingChoice } from './reading';
 import { useLoans } from './LoanDesk';
 import { remaining } from './loans';
-import { AVATARS, avatarSrc } from './avatars';
-import { grownPoints, pantry, petLevel } from './petCare';
+import { PetCompanionCard } from './Pet';
 import { asset } from './audio';
 import { useState, type ReactNode } from 'react';
 
 const weekdays = ['จ','อ','พ','พฤ','ศ','ส','อา'];
 export function Week() {
-  const { p,s } = useStore();
+  const { p } = useStore();
   const date = todayISO();
   const mon = addDays(date,-((new Date(date + 'T12:00:00').getDay()+6)%7));
   const week = weekdays.map((label,i)=>{
     const d = addDays(mon,i), day = p.days[d];
     return { label, d, active: !!(day?.done.length || day?.min), min: day?.min ?? 0 };
   });
-  const avatar = avatarSrc(s.avatar);
-  const pet = petLevel(grownPoints(p));
-  const dishes = pantry(p).length;
   return <div className="diary eb-paper">
     <div className="eb-between">
       <h2>สัปดาห์นี้</h2>
@@ -40,12 +36,6 @@ export function Week() {
     <ol className="week-dots">{week.map(d=><li key={d.d} className={(d.active?'active ':'')+(d.d===date?'now':'')} aria-label={thaiDate(d.d,false)+(d.active?' เรียนแล้ว':' ยังไม่เรียน')}>
       {d.label}<i>{d.active?<Icon name="check" size={15}/>:Number(d.d.slice(-2))}</i>
     </li>)}</ol>
-    <button className="diary-pet" onClick={()=>go(avatar?'/pet':'/account/pet')}>
-      {avatar ? <img alt="" width={58} height={58} src={avatar} /> : <i><Icon name="paw" size={27}/></i>}
-      <span><b>{avatar ? (p.pet?.name || AVATARS.find(([id])=>id===s.avatar)?.[1])+' · Lv.'+pet.level : 'เลือกสัตว์เลี้ยง'}</b>
-        <small>{dishes ? 'มีอาหารรอป้อน '+dishes+' จาน' : 'จบบทฝึกสั้น รับมัฟฟินให้น้อง'}</small></span>
-      <Icon name="next" size={17}/>
-    </button>
   </div>;
 }
 
@@ -56,7 +46,6 @@ export function Lodge({ extras, unitId }: { extras:ReactNode; unitId?:string }) 
   const { loans, now, status, message, refresh } = useLoans();
   const day = todayISO();
   const core = continueAt(p,stop=>signed!==false || stop.day<=FREE_DAYS);
-  const doneCount = LESSON_STOPS.filter(s=>p.b2?.eps[s.id]).length;
   const done = p.days[day]?.done ?? [];
   const unit = units.find(u=>String(u.id)===unitId) ?? recommendedUnit(p,day);
   const next = nextInUnit(p,unit,day);
@@ -84,6 +73,7 @@ export function Lodge({ extras, unitId }: { extras:ReactNode; unitId?:string }) 
   return <div className="lodge">
     {!unitId && <>
       <TodayLesson next={core} draft={courseDraft(p,core.id)} gated={signed===false && core.day>FREE_DAYS} done={!!p.b2?.eps[core.id]}/>
+      <PetCompanionCard nextPath={core.to}/>
       <Shortcuts words={words.length} due={due} mini={activity}/>
     </>}
     <div className="trail-heading">
@@ -141,23 +131,6 @@ export function Lodge({ extras, unitId }: { extras:ReactNode; unitId?:string }) 
           <span><small>สมุดคำศัพท์ · {words.length} คำ</small><b>{due ? 'ถึงรอบทวน '+due+' คำ':'English → English'}</b>
             <em>{due ? 'เริ่มทวน' : 'เปิดสมุด'} <Icon name="arrow" size={15}/></em></span>
         </button>
-      </div>
-    </section>
-    <section className="lodge-lower">
-      <div className="lodge-path eb-paper">
-        <h2>ฝึกใช้ภาษากับ Mr.Pete</h2>
-        <div className="lodge-path-links">
-          <button onClick={()=>go('/tutor')}><Icon name="speech"/><span><small>คุยกับ AI · ขอคำแนะนำ</small><b>ฝึกบทสนทนา</b></span><Icon name="next"/></button>
-          <button onClick={()=>go('/shift')}><Icon name="speak"/><span><small>ตอบเองแบบไม่ดูบท</small><b>เข้ากะที่เดนาลี</b></span><Icon name="next"/></button>
-        </div>
-      </div>
-      <div className="lodge-path eb-paper">
-        <div className="eb-between"><h2>เส้นทางภาษาอังกฤษ</h2><small>{doneCount} / {LESSON_STOPS.length} ด่าน</small></div>
-        <progress aria-label="ความคืบหน้าบทเรียน" max={LESSON_STOPS.length} value={doneCount}/>
-        <div className="lodge-path-links">
-          <button onClick={()=>go('/path')}><Icon name="path"/><span><small>สัปดาห์ที่ {core.week} · หลักสูตร 52 สัปดาห์</small><b>ดูบทเรียนและข้อสอบ</b></span><Icon name="next"/></button>
-          <button onClick={()=>go('/placement')}><Icon name="target"/><span><small>{p.placement?.length?'ล่าสุด '+p.placement.at(-1)?.level:'ประเมิน 4 ทักษะ · 40 ข้อ'}</small><b>วัดระดับภาษา</b></span><Icon name="next"/></button>
-        </div>
       </div>
     </section>
     <details className="lodge-extras" onToggle={e=>expand(e.currentTarget.open)}>

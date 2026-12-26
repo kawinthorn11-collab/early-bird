@@ -13,7 +13,7 @@ import { go } from './ui';
 import { checkPath, dueStages, earned, finalId, nextInUnit, recommendedUnit, rounds, stagePath, unitPath, units } from './microPractice';
 import { savedWords } from './reading';
 import { Icon, type SymbolName } from './Icon';
-import { studyStreak } from './streak';
+import { petStatus } from './petCare';
 import { asset } from './audio';
 import { AVATARS } from './avatars';
 import './journal.css';
@@ -119,8 +119,8 @@ export function Journal() {
     .sort((a,b)=>b.date.localeCompare(a.date)||(b.at??0)-(a.at??0)),[p,s.avatar]);
   const passed=rounds.filter(r=>p.recall?.[r.id]).length;
   const medals=units.filter(u=>earned(p,u));
-  const stats:[SymbolName,string,number,string][]=[
-    ['fire','วันติดกัน',studyStreak(p).current,'/portfolio'],
+  const stats:[SymbolName,string,number|string,string][]=[
+    ['paw','น้องสัตว์เลี้ยง',petStatus(p).shortLabel,'/pet'],
     ['trail','บทหลัก',LESSON_STOPS.filter(stop=>p.b2?.eps[stop.id]).length,'/path'],
     ['mountain','เดนาลี',passed,'/'],
     ['book','อ่านจบ',Object.values(p.books??{}).filter(m=>m.finished).length,'/books'],

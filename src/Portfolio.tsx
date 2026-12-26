@@ -46,7 +46,7 @@ const LEVEL_BY_SHARE: [number, string][] = [[0.85, 'B2 (ตามแผน)'], [
 export function PortfolioPage() {
   const { p, s } = useStore();
   const days = useMemo(() => studyDays(p), [p.days]);
-  const { current, best } = studyStreak(p);
+  const { best } = studyStreak(p);
   const minutes = Object.values(p.days).reduce((a, d) => a + (d.min ?? 0), 0);
   const done = p.b2?.eps ?? {};
   const eps = episodes.filter((e) => done[e.id]).sort((a, b) => done[a.id].done.localeCompare(done[b.id].done));
@@ -77,8 +77,8 @@ export function PortfolioPage() {
       <CriteriaCard />
 
       <section className="pf-stats">
-        <div><b>{days.length}</b><span>วันที่เรียนจริง</span><small>จาก {span} วันตั้งแต่เริ่ม</small></div>
-        <div><b>{current}</b><span>วันต่อเนื่องตอนนี้</span><small>สูงสุด {best} วัน</small></div>
+        <div><b>{days.length}</b><span>วันเรียนสะสม</span><small>จาก {span} วันตั้งแต่เริ่ม</small></div>
+        <div><b>{best}</b><span>สถิติวันเรียนสูงสุด</span><small>เรียนรู้สม่ำเสมอ</small></div>
         <div><b>{Math.floor(minutes / 60)}<em>ชม.</em>{minutes % 60}<em>น.</em></b><span>เวลาเรียนในแอป</span><small>นับเฉพาะตอนใช้งานจริง</small></div>
         <div><b>{eps.length}</b><span>บทเรียนที่จบ</span><small>จาก {episodes.length} · เฉลี่ย {avg}%</small></div>
         <div><b>{mk.length}</b><span>ข้อสอบจำลอง</span><small>{mk.map((m) => `${m.id} ${done[m.id].best}%`).join(' · ') || 'ยังไม่ได้ทำ'}</small></div>

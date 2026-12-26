@@ -75,7 +75,7 @@ export function FriendsPage() {
         <ul className="fr-shares">
           <li>{avatarSrc(mine.avatar) ? <img src={avatarSrc(mine.avatar)!} alt="" width={28} height={28} /> : '🐾'} ชื่อเล่น <b>{mine.name}</b> และอวาตาร์</li>
           <li>🏅 ระดับภาษา {mine.cefr || '(ยังไม่วัด)'} · 🐾 สัตว์เลี้ยง Lv.{mine.petLevel}</li>
-          <li>🔥 วันติดกัน {mine.streak} · ⭐ สัปดาห์นี้ {mine.week}/7 วัน · XP {mine.xp}</li>
+          <li>⭐ สัปดาห์นี้ {mine.week}/7 วัน · XP {mine.xp}</li>
         </ul>
         <p className="acc-note">ไม่แชร์อีเมล ชื่อจริง คะแนนรายบท หรือคำตอบ · ปิดเมื่อไหร่ ข้อมูลบนเซิร์ฟเวอร์ถูกลบทันที</p>
         {!s.name && <p className="acc-note">💡 ตั้งชื่อเล่นได้ที่ <button className="link" onClick={() => go('/account')}>หน้าบัญชี</button> ไม่งั้นจะแสดงเป็น “นักเรียน”</p>}
@@ -129,7 +129,7 @@ export function FriendsPage() {
                     <small>{f.profile.cefr && <span className={`fr-cefr lv-${f.profile.cefr}`}>{f.profile.cefr}</span>} 🐾 {f.profile.petName} Lv.{f.profile.petLevel} · XP {f.profile.xp}</small>
                   </span>
                 ) : <span className="fr-who"><b>รอเพื่อนยืนยัน</b><small>เห็นข้อมูลเมื่อเพื่อนรับคำขอแล้ว</small></span>}
-                {f.profile && <span className="fr-nums"><span title="สัปดาห์นี้">⭐ {f.profile.week}/7</span><span title="วันติดกัน">🔥 {f.profile.streak}</span></span>}
+                {f.profile && <span className="fr-nums"><span title="สัปดาห์นี้">⭐ {f.profile.week}/7</span><span title="เลเวลสัตว์เลี้ยง">🐾 Lv.{f.profile.petLevel}</span></span>}
                 {f.uid !== 'me' && <button className="link fr-x" aria-label="ลบเพื่อน" onClick={() => remove(f as Friend)}>✕</button>}
               </li>
             ))}

@@ -130,19 +130,19 @@ export function B2Page() {
   );
 }
 
-/** Scholarship evidence at a glance: study days, streak, minutes; opens the printable portfolio. */
+/** Scholarship evidence at a glance: study days and minutes; opens the printable portfolio. */
 function StreakCard() {
   const { p } = useStore();
   const days = studyDays(p);
-  const { current, best } = studyStreak(p);
+  const { best } = studyStreak(p);
   const min = Object.values(p.days).reduce((a, d) => a + (d.min ?? 0), 0);
   const today = p.days[todayISO()]?.min ?? 0;
   return (
     <Card className="streak-card" onClick={() => go('/portfolio')}>
-      <p className="streak-n"><b>{current}</b><small>วันติดกัน</small></p>
+      <p className="streak-n"><b>{days.length}</b><small>วันเรียนสะสม</small></p>
       <div>
         <h3>พอร์ตโฟลิโอสำหรับยื่นทุน Global Explorer</h3>
-        <p className="muted small">เรียนแล้ว {days.length} วัน · ติดกันสูงสุด {best} วัน · รวม {Math.floor(min / 60)} ชม. {min % 60} นาที (วันนี้ {today} นาที)</p>
+        <p className="muted small">เรียนแล้ว {days.length} วัน · ต่อเนื่องสูงสุด {best} วัน · รวม {Math.floor(min / 60)} ชม. {min % 60} นาที (วันนี้ {today} นาที)</p>
       </div>
     </Card>
   );
