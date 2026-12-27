@@ -4,6 +4,7 @@ import worker from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 import { Listen } from './Response';
 import { Icon } from './Icon';
 import { asset, stopAll } from './audio';
+import { duckMusic } from './music';
 import { postLibrary } from './loans';
 import { useLoans } from './LoanDesk';
 import { cardKey, inkTokens, sentenceAt, wordFamiliarity, type Book } from './reading';
@@ -115,6 +116,77 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
   const [blind, hide] = useState(false);
   const sheet = useRef<HTMLCanvasElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const [readingAloud, setReadingAloud] = useState(false);
+  const [ttsRate, setTtsRate] = useState<0.8 | 1 | 1.15>(1);
+  const [autoNextPage, setAutoNextPage] = useState(false);
+  const ttsSession = useRef(0);
+
+  const stopReadAloud = () => {
+    ttsSession.current++;
+    setReadingAloud(false);
+    try { window.speechSynthesis?.cancel(); } catch {}
+    duckMusic(false);
+  };
+
+  useEffect(() => () => stopReadAloud(), []);
+  useEffect(() => {
+    // Stop previous page utterance unless auto-next continues onto the new page.
+    if (!autoNextPage && readingAloud) stopReadAloud();
+  }, [page]);
+
+  const pickEnglishVoice = () => {
+    try {
+      const voices = window.speechSynthesis?.getVoices() ?? [];
+      return voices.find(v => /en-US/i.test(v.lang) && /Samantha|Ava|Aria|Jenny|Google US|Natural/i.test(v.name))
+        ?? voices.find(v => /en-US/i.test(v.lang))
+        ?? voices.find(v => /^en/i.test(v.lang))
+        ?? null;
+    } catch { return null; }
+  };
+
+  const toggleReadAloud = () => {
+    if (readingAloud) { stopReadAloud(); return; }
+    const text = blocks.join(' ').trim();
+    if (!text || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    stopAll();
+    const mySession = ++ttsSession.current;
+    const chunks = text.match(/[^.!?]+[.!?]*/g)?.map(s => s.trim()).filter(Boolean) ?? [text];
+    const voice = pickEnglishVoice();
+    setReadingAloud(true);
+    duckMusic(true);
+
+    const speakChunk = (idx: number) => {
+      if (ttsSession.current !== mySession) return;
+      if (idx >= chunks.length) {
+        if (autoNextPage && onSwipe && page < book.pages) {
+          onSwipe(1);
+          setTimeout(() => {
+            if (ttsSession.current === mySession) {
+              setReadingAloud(false);
+              duckMusic(false);
+            }
+          }, 120);
+        } else {
+          setReadingAloud(false);
+          duckMusic(false);
+        }
+        return;
+      }
+      const u = new SpeechSynthesisUtterance(chunks[idx]);
+      u.lang = voice?.lang ?? 'en-US';
+      if (voice) u.voice = voice;
+      u.rate = ttsRate;
+      u.onend = () => speakChunk(idx + 1);
+      u.onerror = () => { if (ttsSession.current === mySession) stopReadAloud(); };
+      try {
+        window.speechSynthesis.speak(u);
+      } catch {
+        stopReadAloud();
+      }
+    };
+    try { window.speechSynthesis.cancel(); } catch {}
+    speakChunk(0);
+  };
   const pdf = book.pdf!;
   const loaded = shown?.page === page;
   const blocks = loaded ? shown.blocks : [];
@@ -335,9 +407,35 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
         </div>
         {snippet && (
           <div className="pdf-text">
-            <div className="eb-actions">
-              <Listen line={snippet} title="ฟังข้อความ" />
-              <Listen line={snippet} slow />
+            <div className="eb-actions pdf-read-bar">
+              <button
+                type="button"
+                className={'pdf-tts-btn' + (readingAloud ? ' is-playing' : '')}
+                aria-pressed={readingAloud}
+                onClick={toggleReadAloud}
+              >
+                <Icon name={readingAloud ? 'wave' : 'headset'} size={16} />
+                <span>{readingAloud ? 'หยุดอ่าน' : 'ฟังอ่านหน้านี้'}</span>
+              </button>
+              <button
+                type="button"
+                className="pdf-rate-btn"
+                title="ปรับความเร็วเสียงอ่าน"
+                onClick={() => setTtsRate(r => (r === 0.8 ? 1 : r === 1 ? 1.15 : 0.8))}
+              >
+                {ttsRate}×
+              </button>
+              {onSwipe && (
+                <button
+                  type="button"
+                  className={'pdf-autonext-btn' + (autoNextPage ? ' is-on' : '')}
+                  aria-pressed={autoNextPage}
+                  onClick={() => setAutoNextPage(v => !v)}
+                >
+                  พลิกอัตโนมัติ
+                </button>
+              )}
+              <Listen line={snippet} title="ฟังย่อหน้านี้" />
               <button className="eb-link" aria-pressed={blind} onClick={() => hide(!blind)}>
                 {blind ? 'แสดงข้อความ' : 'ซ่อนข้อความ'}
               </button>

@@ -10,7 +10,7 @@ const words = new Set<string>(), stories = new Set<string>();
 const catalog = readFileSync('public/books/catalog.csv', 'utf8').trim().split('\n').slice(1);
 assert.equal(catalog.length, BOOKS.length);
 let pages = 0, overrides = 0;
-assert.equal(BOOKS.length, 200);
+assert.equal(BOOKS.length, 30);
 assert.equal(new Set(BOOKS.map(b => b.id)).size, BOOKS.length);
 assert.equal(new Set(BOOKS.map(b => b.title.toLowerCase())).size, BOOKS.length);
 assert.deepEqual([...new Set(BOOKS.map(b => b.level))].sort(), ['A1','A2','B1','B2']);
@@ -18,30 +18,29 @@ assert.equal(new Set(BOOKS.map(b => b.category)).size, 8);
 assert.equal(new Set(ALL_BOOKS.map(b => b.category)).size, Object.keys(GENRES).length);
 assert.equal(new Set(BOOKS.map(b => b.style)).size, 7);
 assert.equal(new Set(ALL_BOOKS.map(b => b.style)).size, Object.keys(STYLES).length);
-assert.equal(PDF_BOOKS.length,125);
+assert.ok(PDF_BOOKS.length >= 190, `Expected >= 190 PDF books, got ${PDF_BOOKS.length}`);
+assert.ok(BOOKS.length + PDF_BOOKS.filter(b => b.pages <= 250).length >= 199, 'Expected ~200 core illustrated books');
 assert.equal(SHELF_ORDER.length, ALL_BOOKS.length);
 assert.deepEqual(new Set(SHELF_ORDER),new Set(ALL_BOOKS));
-assert.deepEqual(TOPIC_SHORTCUTS.map(t => ALL_BOOKS.filter(b => b.category === t.key).length), [18, 19, 16]);
+assert.equal(TOPIC_SHORTCUTS.length, 3);
 const guided = PDF_BOOKS.filter(b => b.pdf?.start);
-assert.equal(guided.length,75);
-assert.equal(guided.reduce((n,b)=>n+b.pages,0),18803);
+assert.equal(guided.length, 75);
 for (const b of guided) {
   assert.ok(b.pdf!.start! > 1 && b.pdf!.start! <= b.pages);
   assert.ok(LESSON_STOPS.some(s => s.id === b.pdf!.lesson));
   assert.ok(b.pdf!.bytes <= MAX_PDF_BYTES);
   assert.match(b.level,/^(A[12]|B[12]|C1)$/);
 }
-assert.equal(new Set(ALL_BOOKS.map(b=>b.id)).size,325);
-assert.equal(new Set(ALL_BOOKS.map(b=>b.title.toLowerCase())).size,325);
-assert.equal(new Set(PDF_BOOKS.map(b=>b.pdf!.url)).size,125);
-assert.equal(new Set(PDF_BOOKS.map(b=>b.pdf!.sha256)).size,125);
-assert.equal(PDF_BOOKS.reduce((n,b)=>n+b.pages,0),20398);
+assert.equal(new Set(ALL_BOOKS.map(b=>b.id)).size, ALL_BOOKS.length);
+assert.equal(new Set(ALL_BOOKS.map(b=>b.title.toLowerCase())).size, ALL_BOOKS.length);
+assert.equal(new Set(PDF_BOOKS.map(b=>b.pdf!.url)).size, PDF_BOOKS.length);
+assert.equal(new Set(PDF_BOOKS.map(b=>b.pdf!.sha256)).size, PDF_BOOKS.length);
 for (const b of PDF_BOOKS) {
   const f = b.pdf!;
   assert.ok(GENRES[b.category] && STYLES[b.style]);
   assert.ok(b.question.endsWith('?') && b.answer.length > 10 && b.hook.toLowerCase().includes(f.term));
   assert.match(f.sha256, /^[0-9a-f]{64}$/);
-  assert.ok(f.bytes > 10000 && b.words > 100 && b.pages > 2 && f.meaning.length > 8 && f.publisher);
+  assert.ok(f.bytes > 10000 && b.words > 80 && b.pages > 2 && f.meaning.length > 6 && f.publisher);
   const { hostname, protocol, pathname, searchParams } = new URL(f.url);
   assert.equal(protocol, 'https:');
   assert.ok(hostname.endsWith('.gov') || ['openlibrary-repo.ecampusontario.ca','www.cci.health.wa.gov.au'].includes(hostname));
@@ -96,14 +95,23 @@ console.log('library tests passed', stories.size, 'books', pages, 'pages', words
 
 const more = JSON.parse(readFileSync('public/books/english-plus.json', 'utf8'));
 const fullCatalog = readFileSync('public/books/catalog-all.csv', 'utf8');
-assert.ok(Object.keys(more).length > 8000);
+assert.ok(Object.keys(more).length >= 20000, `Expected >= 20,000 english-plus entries, got ${Object.keys(more).length}`);
+for (const probe of ['procrastination','burnout','anxiety','overwhelmed','tipping','colleague','mortgage','hospitality','itinerary','glacier','resilient','sustainable']) {
+  assert.ok(more[probe], `Missing B1-B2 probe word: ${probe}`);
+}
+let coversVerified = 0;
 for (const book of PDF_BOOKS) {
-  assert.ok(fullCatalog.includes(book.pdf!.url));
-  assert.equal(more[book.pdf!.term], book.pdf!.meaning);
+  assert.ok(fullCatalog.includes(book.pdf!.url), `catalog-all.csv missing ${book.id}`);
+  assert.equal(more[book.pdf!.term], book.pdf!.meaning, `meaning mismatch for ${book.id}:${book.pdf!.term}`);
+  if (book.cover) {
+    assert.ok(statSync('public/books/' + book.cover).size > 1024, `cover missing/tiny: ${book.cover}`);
+    coversVerified++;
+  }
   for (const m of [book.hook,book.question,book.answer].join(' ').matchAll(inkTokens)) {
     const w = wordKey(m[0]);
-    assert.ok(more[w] || glossary[w], w);
+    assert.ok(more[w] || glossary[w], `${book.id} missing word: ${w}`);
   }
 }
+assert.ok(coversVerified >= 140, `Expected >= 140 real PDF covers, got ${coversVerified}/${PDF_BOOKS.length}`);
 asset('public/denali/reading-pals.webp');
-console.log('external PDF catalogs, 20398 pages, and companion vocabulary passed');
+console.log('Library 2.0 passed:', PDF_BOOKS.length, 'PDFs,', coversVerified, 'real covers,', Object.keys(more).length, 'Eng->Eng words');

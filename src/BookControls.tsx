@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from './store';
 import { go } from './ui';
-import { bookFile, findBook, isVisualMagazine } from './bookCatalog';
+import { bookCoverUrl, bookFile, findBook, isVisualMagazine } from './bookCatalog';
 import { bookMark, bookUrl, GENRES, readMinutes, STYLES, type Book } from './reading';
 import { useLoans } from './LoanDesk';
 import { dueDate, LOAN_DAYS, MAX_LOANS, remaining, type Loan } from './loans';
@@ -48,8 +48,25 @@ export function RelatedStage({ book }: { book: Book }) {
 }
 
 export function Cover({ book, eager = false }: { book: Book; eager?: boolean }) {
+  const [imgErr, setImgErr] = useState(false);
   const drawing = coverArt[book.category];
   if (book.pdf) {
+    if (book.cover && !imgErr) {
+      const visual = isVisualMagazine(book);
+      return (
+        <span className={`real-pdf-cover${visual ? ' is-visual-ed' : ''}`}>
+          <img
+            alt=""
+            width="400"
+            height="533"
+            src={bookCoverUrl(book)}
+            loading={eager ? 'eager' : 'lazy'}
+            onError={() => setImgErr(true)}
+          />
+          {visual && <i className="lib-cover-badge" aria-hidden="true">🎨 ภาพ</i>}
+        </span>
+      );
+    }
     const tint = parseInt(book.pdf.sha256.slice(0, 2), 16) % 3;
     const visual = isVisualMagazine(book);
     const imprint = spines[book.category] ?? (book.pdf.publisher.includes('NASA') ? 'NASA' : 'ENGLISH');

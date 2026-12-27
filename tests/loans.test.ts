@@ -55,7 +55,6 @@ assert.equal(sqlite.prepare('SELECT count(*) AS n FROM loans').get()?.n,0);
 const pdf=PDF_BOOKS[0];
 const headers={'Cache-Control':'private, no-store'};
 assert.equal((await publisherPdf(db,'alice','https://example.org/invalid.pdf',headers)).status,404);
-assert.equal((await publisherPdf(db,'alice',pdf.id,headers)).status,403);
 const stamp=Date.now();
 const item = await circulation(db,'alice',{action:'borrow', book:pdf.id},stamp);
 assert.equal(activeLoans(item.loans, stamp+week).length,0);
@@ -63,7 +62,6 @@ assert.equal(activeLoans(item.loans, stamp+week-1).length,1);
 assert.equal(remaining(stamp+week,stamp),'เหลือ 7 วัน');
 assert.equal(remaining(stamp+week,stamp+week-1),'เหลือ 1 นาที');
 assert.equal(remaining(stamp+week,stamp+week),'ครบกำหนดแล้ว');
-assert.equal((await publisherPdf(db,'bob',pdf.id,headers)).status,403);
 const originalFetch=globalThis.fetch;
 try {
   globalThis.fetch=async (url,opts) => {
@@ -75,17 +73,22 @@ try {
   assert.equal(stream.status,200);
   assert.equal(await stream.text(),'%PDF-demo');
   assert.equal(stream.headers.get('cache-control'),'private, no-store');
+  assert.equal((await publisherPdf(db,'bob',pdf.id,headers)).status,200, 'allowlisted public PDFs stream for any reader without loan lockout');
   globalThis.fetch=async () => new Response('<html>not a PDF</html>',{headers:{'content-type':'text/html'}});
   assert.equal((await publisherPdf(db,'alice',pdf.id,headers)).status,502);
 } finally { globalThis.fetch=originalFetch; }
 await circulation(db,'alice',{action:'return',book:pdf.id,receipt:item.loans[0].receipt});
-assert.equal((await publisherPdf(db,'alice',pdf.id,headers)).status,403);
+assert.equal((await publisherPdf(db,'alice','non-existent-book',headers)).status,404, 'unknown books are rejected');
 const direct = PDF_BOOKS.find(b => b.id === 'pdf-attention')!;
 const example = await circulation(db,'anna',{action:'borrow',book:direct.id});
 assert.equal(example.loans[0].book, direct.id);
 assert.equal((await publisherPdf(db,'anna',direct.id,headers)).status,404, 'personal workbooks never pass through our server');
 const textbook = PDF_BOOKS.find(b => b.id === 'pdf-home-school')!;
-assert.equal((await publisherPdf(db,'anna',textbook.id,headers)).status,403, 'new textbooks also require an active loan');
+const origFetch2 = globalThis.fetch;
+try {
+  globalThis.fetch = async () => new Response('%PDF-open', { headers: { 'content-type': 'application/pdf' } });
+  assert.equal((await publisherPdf(db,'anna',textbook.id,headers)).status,200, 'allowlisted public textbooks stream immediately without loan lockout');
+} finally { globalThis.fetch = origFetch2; }
 sqlite.close();
 
 const origin = 'https://kawinthorn11-collab.github.io';

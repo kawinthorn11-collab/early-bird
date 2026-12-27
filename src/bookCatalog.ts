@@ -7,6 +7,11 @@ export const PDF_BOOKS = editions as Book[];
 export const BOOKS = [...PICTURE_BOOKS, ...PDF_BOOKS];
 export const findBook = (id: string) => BOOKS.find(b => b.id === id);
 export const bookFile = (id: string, file: string) => import.meta.env.BASE_URL + 'books/' + id + '/' + file;
+export const bookCoverUrl = (b: Book) => b.cover
+  ? import.meta.env.BASE_URL + 'books/' + b.cover
+  : b.pdf
+    ? import.meta.env.BASE_URL + 'books/covers/' + b.id + '.webp'
+    : bookFile(b.id, '0.jpg');
 export const pdfUrl = (id: string) => findBook(id)?.pdf?.url ?? bookFile(id, id + '.pdf');
 
 export const isTextbookRef = (b: Book) => !!b.pdf && b.pages > 250;
@@ -26,9 +31,10 @@ export const isIllustratedBook = (b: Book) => !b.pdf || isVisualMagazine(b);
 // Illustrated-first shelf ordering: engaging picture books & visual magazines first,
 // followed by practical guides/workbooks, micro warmups, and heavy BU reference textbooks last.
 const featuredIds = [
-  '0296', '0019', 'pdf-denali', '0124', 'pdf-kenai', '0101',
-  'pdf-more-water', '0021', 'pdf-first-flight', 'pdf-savings',
-  'pdf-procrastination', 'pdf-home-school',
+  'pdf-download-pdf', 'pdf-astrobiology-comic-issue-1', 'pdf-denali',
+  'pdf-journey-through-the-heliosph', 'pdf-hubble-focus-black-holes-int', 'pdf-kenai',
+  'pdf-guardians-ozone-heroes-lowre', 'pdf-to-boldly-go-ocean-explorati', '0296',
+  'pdf-christmas-among-crevasses-ho', '0019', 'pdf-first-flight',
 ];
 
 const richPictures = PICTURE_BOOKS.filter(b => !isMicroWarmup(b));

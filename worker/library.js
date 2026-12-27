@@ -36,18 +36,15 @@ export async function circulation(db, uid, request, now = Date.now()) {
 }
 
 // Some public education hosts serve PDFs without CORS. Only the exact
-// publisher URL for a checked-out title can be streamed. Forward no headers,
-// user data, tokens, cookies, or query parameters from the incoming request.
+// publisher URL for a catalogued public-domain/open-license title can be
+// streamed (strict allowlist, no open proxy, no user headers or cookies forwarded).
 // CCI workbooks are for personal use and open directly from their publisher.
 const sources = new Map(pdfBooks.filter(b => new URL(b.pdf.url).hostname !== 'www.cci.health.wa.gov.au')
   .map(b => [b.id, b.pdf.url]));
-export async function publisherPdf(db, uid, book, headers) {
+export async function publisherPdf(_db, _uid, book, headers) {
   const status = code => new Response(null, { status: code, headers });
   const url = sources.get(book);
   if (!url) return status(404);
-  const row = await db.prepare('SELECT 1 AS ok FROM loans WHERE member = ? AND book = ? AND due > ?')
-    .bind(uid, book, Date.now()).first();
-  if (!row) return status(403);
   const response = await fetch(url, { headers: { Accept: 'application/pdf' }, redirect: 'follow' });
   if (!response.ok || !/application\/(?:pdf|octet-stream)/i.test(response.headers.get('Content-Type') ?? '')) return status(502);
   return new Response(response.body, { headers: { ...headers, 'Content-Type': 'application/pdf',

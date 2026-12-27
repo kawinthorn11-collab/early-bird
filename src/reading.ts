@@ -19,6 +19,7 @@ export type Book = {
   id: string; title: string; pages: number; words: number; level: string;
   category: keyof typeof GENRES; style: keyof typeof STYLES; sentence: number;
   hook: string; question: string; answer: string;
+  cover?: string;
   pdf?: { publisher: string; term: string; meaning: string; url: string; bytes: number; sha256: string; start?: number; lesson?: string };
 };
 export type Edition = {
