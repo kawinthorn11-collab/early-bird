@@ -3,7 +3,7 @@ import { HAS_SERVER, playBlob, stopAll, TUTOR_API } from './audio';
 import { type ChatLine, coachContext, getMemory, useCoachId } from './coachMemory';
 import { idToken } from './membership';
 import { useStore } from './store';
-import { useRecorder } from './speech';
+import { transcribe, useRecorder } from './speech';
 import { recordPractice } from './reading';
 import { go } from './ui';
 import { todayISO } from './dates';
@@ -138,8 +138,8 @@ function useReplyViewport(finished:boolean) {
 }
 
 export function ResponseBox({ id, label, task, example, sound, hint, partner, followup, minimumWords = 1, reviewId, onRetry, onDone, onRecording }: Exercise) {
-  const { p, update } = useStore();
-  const rec = useRecorder(false);
+  const { p, s, update } = useStore();
+  const rec = useRecorder(true);
   const [waiting, setWaiting] = useState(false);
   const [writing, setWriting] = useState('');
   const [clip, setClip] = useState<{ blob: Blob; seconds: number }>();
@@ -164,7 +164,15 @@ export function ResponseBox({ id, label, task, example, sound, hint, partner, fo
       if (result.seconds < 0.5 || !result.blob.size || !result.timeline.some(n => n > -55)) {
         setNote('ยังไม่ได้ยินเสียง ลองพูดใกล้ไมค์ขึ้นหรือพิมพ์แทนได้');
       } else {
-        setClip(result); setNote('');
+        setClip(result);
+        const tr = await transcribe(result.blob, s, result.webText);
+        const heard = tr.text.trim();
+        if (heard) {
+          setWriting(prev => (prev.trim() ? `${prev.trim()} ${heard}` : heard));
+          setNote('ถอดเสียงเรียบร้อยแล้ว กดส่งเพื่อรับคำแนะนำจาก Mr.Pete ได้เลย!');
+        } else {
+          setNote('อัดเสียงแล้ว · พิมพ์เพิ่มสั้น ๆ ถ้าอยากให้ Mr.Pete ช่วยปรับประโยค');
+        }
       }
     } finally { setWaiting(false); onRecording?.(false); }
   };

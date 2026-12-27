@@ -4,6 +4,7 @@ import { episodeById, mocks, TRACKS } from './studyOutline';
 import { PATH, todayOf, type Stop } from './path';
 import { studyStreak } from './streak';
 import { dueStages, earned, rounds, units } from './microPractice';
+import { findBook } from './bookCatalog';
 import { todayISO, type ISODate } from './dates';
 import type { Progress } from './types';
 
@@ -26,17 +27,20 @@ export function tutorContext(p: Progress, from = '', date: ISODate = todayISO())
   ];
   const completed = rounds.filter(s => p.recall?.[s.id]).length;
   const due = dueStages(p, date);
-  const medals = units.filter(u => earned(p,u)).length;
+  const medals = units.filter(u => earned(p, u)).length;
   if (completed || due.length || Object.keys(p.recall ?? {}).length) {
-    lines.push('Denali restaurant English: ' + completed + '/' + rounds.length + ' stages, ' + medals + '/' + units.length + ' unit medals.');
+    const chapter = medals >= 8 || completed >= 42 ? 'Ch. 3 (Denali Aurora Celebration)'
+      : medals >= 3 || completed >= 15 ? 'Ch. 2 (First Shift at 49th State Brewing)'
+      : 'Ch. 1 (Preparing in Bangkok for Denali)';
+    lines.push('Denali restaurant English: ' + completed + '/' + rounds.length + ' stages, ' + medals + '/' + units.length + ' unit medals. Story chapter: ' + chapter + '.');
     if (due.length) lines.push('Due to review: ' + due.length + '. First: ' + due[0].title + ' (unit ' + due[0].unit + ').');
   }
   const onTrail = from.match(/^#\/(unit|guide|check|mini|shift)\/([a-z0-9-]+)$/);
   if (onTrail) {
-    const section = ['unit','guide','check'].includes(onTrail[1])
-      ? units.find(u=>String(u.id)===onTrail[2])
-      : units.find(u=>u.lessons.includes(onTrail[2]));
-    if(section) lines.push('Current Denali unit: ' + section.english + '. Target phrase: ' + section.guide.phrase);
+    const section = ['unit', 'guide', 'check'].includes(onTrail[1])
+      ? units.find(u => String(u.id) === onTrail[2])
+      : units.find(u => u.lessons.includes(onTrail[2]));
+    if (section) lines.push('Current Denali unit: ' + section.english + '. Target phrase: ' + section.guide.phrase);
   }
   const recent = PATH.filter((s) => eps[s.id]).sort((a, b) => eps[b.id].done.localeCompare(eps[a.id].done) || b.day - a.day).slice(0, 3);
   if (recent.length) lines.push(`Recently finished: ${recent.map((s) => `"${s.title}" (${eps[s.id].done}, quiz ${eps[s.id].best}%)`).join('; ')}.`);
@@ -52,11 +56,35 @@ export function tutorContext(p: Progress, from = '', date: ISODate = todayISO())
   if (tx) lines.push(`Latest full TOEIC mock ${tx.date}: ${tx.total} (listening ${tx.listening}, reading ${tx.reading}).`);
   const { current } = studyStreak(p, date);
   lines.push(`Study streak: ${current} day(s). XP: ${p.xp}.`);
+
+  // Active books being read or recently finished (helps Mr.Pete weave book context into practice)
+  const books = Object.entries(p.books ?? {})
+    .sort(([, a], [, b]) => b.at - a.at)
+    .slice(0, 3)
+    .map(([id, mark]) => {
+      const b = findBook(id);
+      if (!b) return null;
+      return mark.finished ? `"${b.title}" (${b.level}, finished)` : `"${b.title}" (${b.level}, p.${mark.page}/${b.pages})`;
+    })
+    .filter(Boolean);
+  if (books.length) lines.push('Books reading / read: ' + books.join('; ') + '.');
+
   const words = p.vocab.slice(-8).map((v) => v.word);
   if (words.length) lines.push(`Words saved recently: ${words.join(', ')}.`);
-  const library = Object.values(p.bookWords ?? {}).filter(w => 'word' in w).sort((a,b) => b.saved - a.saved).slice(0, 8);
-  if (library.length) lines.push('Saved English words and phrases: ' + library.map(w => w.word + (w.difficult ? ' (needs practice)' : '')).join(', '));
-  const practice = Object.values(p.practice ?? {}).sort((a,b) => b.at - a.at).slice(0, 3);
+  const library = Object.values(p.bookWords ?? {}).filter(w => 'word' in w).sort((a, b) => b.saved - a.saved).slice(0, 8);
+  if (library.length) {
+    lines.push('Saved English words and phrases: ' + library.map(w =>
+      w.word + (w.difficult ? ' (needs practice)' : '')
+    ).join(', '));
+  }
+
+  // Synced recurring mistakes from Layer 2 memory (never raw private practice responses)
+  const mistakes = (p.coachMemory?.mistakes ?? []).filter(m => !m.resolved).slice(0, 5);
+  if (mistakes.length) {
+    lines.push('Active mistake patterns to practice: ' + mistakes.map(m => `${m.pattern} (${m.count}x, e.g. "${m.fix}")`).join('; ') + '.');
+  }
+
+  const practice = Object.values(p.practice ?? {}).sort((a, b) => b.at - a.at).slice(0, 3);
   if (practice.length) lines.push('Recent speaking or writing tasks: ' + practice.map(r => r.label).join(', '));
   return lines.join('\n');
 }

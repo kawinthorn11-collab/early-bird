@@ -92,6 +92,51 @@ export function reviewWord(p: Progress, word: string, remembered: boolean, lesso
   addXp(p, remembered ? 5 : 1);
 }
 
+/** 3-tier sprint rating: 'again' resets, 'good' advances 1 stage, 'easy' jumps 2 stages. */
+export function reviewWordGrade(
+  p: Progress,
+  word: string,
+  grade: 'again' | 'good' | 'easy',
+  lesson?: string,
+  scene?: string,
+  role?: string,
+) {
+  if (grade === 'again') { reviewWord(p, word, false, lesson, scene, role); return; }
+  if (grade === 'good') { reviewWord(p, word, true, lesson, scene, role); return; }
+  const card = p.bookWords?.[cardKey(word, lesson, scene, role)];
+  const today = todayISO();
+  if (!card || !('word' in card) || card.due > today) return;
+  card.at = Date.now();
+  card.stage = Math.min(Math.max(card.stage + 2, 2), SRS_DAYS.length + 1);
+  card.difficult = false;
+  card.due = addDays(today, SRS_DAYS[card.stage - 1] ?? 30);
+  markDone(p, 'word-review');
+  markDone(p, 'rated:' + exampleKey(card) + ':' + card.due);
+  addXp(p, 7);
+}
+
+/** LingQ-style 4-stage visual familiarity for saved words. */
+export type Familiarity = 'unseen' | 'new' | 'learning' | 'familiar' | 'known';
+
+export function wordFamiliarity(card?: BookWord | { removed: true; at: number }): Familiarity {
+  if (!card || !('word' in card)) return 'unseen';
+  if (card.stage >= 4) return 'known';
+  if (card.stage === 3) return 'familiar';
+  if (card.stage >= 1 && !card.difficult) return 'learning';
+  return 'new';
+}
+
+export function knownWordCount(p: Progress): number {
+  return savedWords(p).filter(w => w.stage >= 2 && !w.difficult).length;
+}
+
+/** Estimated comfortable English reading time in minutes (for badges & 3-min carousels). */
+export function readMinutes(book: Book): number {
+  if (!book.pdf) return Math.max(1, Math.min(12, Math.round(book.words / 110)));
+  if (book.pages <= 24) return Math.max(2, Math.min(20, Math.round(book.words / 160)));
+  return Math.max(5, Math.min(45, Math.round(book.pages * 0.45)));
+}
+
 export function recordPractice(p: Progress, id: string, label: string, response: string, spoken: boolean) {
   const today = todayISO();
   const records = p.practice ??= {};

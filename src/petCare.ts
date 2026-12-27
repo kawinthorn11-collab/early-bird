@@ -134,7 +134,18 @@ export function petStatus(
       daysMissed: 1,
       shortLabel: 'น้องเริ่มหิว',
       headline: 'ท้องน้องร้องแล้วนะ…',
-      detail: 'วันนี้ยังไม่ได้เล่นเลย เล่น 1 ด่านเพื่อป้อนข้าวน้อง',
+      detail: 'วันนี้ยังไม่ได้เล่นเลย ลุยแค่ 90 วิเพื่อป้อนข้าวน้อง',
+      needsCare: true,
+    };
+  }
+
+  if (!lastActive && pantry(p).length === 0) {
+    return {
+      mood: 'hungry',
+      daysMissed: 0,
+      shortLabel: 'รอข้าวมื้อแรก',
+      headline: 'พร้อมลุยวันแรกกับน้องแล้ว!',
+      detail: 'เริ่มโฟกัสแค่ 90 วิ เพื่อเก็บขนมมื้อแรกให้น้องกัน 🍪',
       needsCare: true,
     };
   }
@@ -145,7 +156,9 @@ export function petStatus(
     daysMissed,
     shortLabel: 'น้องหิว ร้องไห้!',
     headline: 'ฮือ… น้องหิวจนร้องไห้แล้ว!',
-    detail: 'ไม่ได้เล่นนานแล้ว เล่นสัก 1 ด่านหรือป้อนข้าวให้น้องหยุดร้องหน่อยนะ',
+    detail: lastActive
+      ? 'ไม่ได้เล่นหลายวันแล้ว ลุยแค่ 30 วิหรือป้อนข้าวให้น้องหยุดร้องหน่อยนะ'
+      : 'มีอาหารรอในตู้ตั้งหลายจาน แวะมาป้อนให้น้องหยุดร้องหน่อยนะ',
     needsCare: true,
   };
 }

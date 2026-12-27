@@ -344,3 +344,115 @@
 .bound-cover .bound-emblem .field-art { transform:rotate(8deg); width:35cqw; height:35cqw; }
 .bound-cover>span:is(.bound-long,.bound-longer)+.bound-emblem:has(.field-art) { width:32cqw; height:27cqw; margin-bottom:12cqw; }
 .bound-cover>span:is(.bound-long,.bound-longer)+.bound-emblem .field-art { width:27cqw; height:27cqw; }
+
+/* V2 Library Hero Tools, Continue Reading Rail & Netflix-style Illustrated Carousels */
+.library-hero-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lib-known-pill {
+  display: inline-flex; align-items: center; padding: 6px 12px; min-height: 38px;
+  border-radius: 999px; font: 600 13px/1.3 var(--font-head);
+  background: color-mix(in srgb, var(--l-green, var(--green)) 12%, var(--l-card, var(--surface)));
+  color: var(--l-green, var(--sage-ink)); border: 1px solid var(--l-line, var(--line));
+}
+.continue-shelf { margin-bottom: 24px; }
+.continue-rail { grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr)); }
+.continue-card { border: 1px solid var(--l-line); transition: transform .18s, box-shadow .18s; }
+@media (hover: hover) {
+  .continue-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #152d2614; }
+}
+.continue-bar, .lib-book-progress {
+  display: block; width: 100%; height: 5px; border-radius: 99px;
+  background: var(--l-line, var(--line)); overflow: hidden; margin: 4px 0 3px;
+}
+.continue-bar i, .lib-book-progress i {
+  display: block; height: 100%; border-radius: 99px; background: var(--l-green, var(--green));
+}
+.lib-curated { display: grid; gap: 26px; margin: 18px 0 28px; }
+.lib-carousel-sec { min-width: 0; }
+.lib-carousel-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 12px;
+}
+.lib-carousel-head > div { min-width: 0; }
+.lib-carousel-head .eb-link { white-space: nowrap; flex-shrink: 0; }
+.lib-carousel-head h2 { margin: 2px 0 0; font: 700 clamp(19px, 2.3vw, 25px)/1.3 var(--font-head); color: var(--l-ink, var(--ink)); }
+.lib-carousel-track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(156px, 182px);
+  gap: 18px; overflow-x: auto; padding: 6px 4px 14px;
+  scroll-snap-type: x proximity; scrollbar-width: thin;
+}
+.lib-book.is-carousel-card { scroll-snap-align: start; }
+:root .cover-grid .lib-book-info,
+:root .lib-carousel-track .lib-book-info {
+  margin-top: 12px; gap: 5px; flex-wrap: nowrap; white-space: nowrap; overflow: hidden;
+  font: 500 12.5px/1.35 var(--font-body); color: var(--l-muted); justify-content: flex-start;
+}
+:root .cover-grid .lib-book-info span,
+:root .lib-carousel-track .lib-book-info span { white-space: nowrap; }
+
+/* V2 Editorial PDF Cover Upgrades & Illustrated Cover Badge */
+.bound-top-row {
+  display: flex; align-items: center; justify-content: flex-start;
+  margin: 10cqw 26cqw 0 11cqw;
+}
+.bound-top-row .bound-imprint { margin: 0; font: 700 4.8cqw/1.2 var(--font-head); color: var(--gold); letter-spacing: .14em; }
+.bound-footer {
+  display: flex; flex-direction: column; align-items: center; gap: 2.5cqw;
+  margin: 0 9cqw 8cqw 11cqw;
+}
+.bound-kind-pill {
+  font: 700 4.2cqw/1.2 var(--font-head); padding: 2cqw 5cqw; border-radius: 99px;
+  background: color-mix(in srgb, var(--gold) 20%, transparent);
+  color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  letter-spacing: .07em; white-space: nowrap;
+}
+.bound-cover.is-visual-ed {
+  background-image: radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--gold) 24%, transparent) 0%, transparent 48%);
+}
+.bound-cover .bound-pub {
+  font: 500 4.5cqw/1.25 var(--font-body); color: color-mix(in srgb, #fffbe8 78%, transparent);
+  max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.bound-cover .bound-emblem { margin-bottom: 5cqw; }
+.lib-cover-badge {
+  position: absolute; left: 8px; top: 8px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 3px;
+  width: auto; min-height: 0; padding: 3px 8px; border-radius: 99px;
+  background: #14281ee0; color: #fff8e8;
+  font: 600 10.5px/1.3 var(--font-head); font-style: normal; letter-spacing: .01em;
+  white-space: nowrap; max-width: calc(100% - 58px);
+  backdrop-filter: blur(4px); pointer-events: none;
+}
+
+/* V2 Direct Tap-on-PDF Interactive Word Layer & Stepped Zoom */
+.pdf-toolbar { gap: 10px; flex-wrap: wrap; }
+.pdf-zoom-group {
+  display: inline-flex; padding: 3px; gap: 2px; border-radius: 12px;
+  background: var(--l-paper, var(--sunk)); border: 1px solid var(--l-line, var(--line));
+}
+:root .pdf-zoom-btn {
+  min-height: 32px; padding: 3px 9px; border-radius: 9px; border: 0;
+  background: transparent; color: var(--l-muted, var(--muted));
+  font: 600 12px/1.2 var(--font-head); box-shadow: none;
+}
+:root .pdf-zoom-btn.is-on {
+  background: var(--l-card, var(--surface)); color: var(--l-green, var(--green));
+  box-shadow: 0 1px 4px #10241b1a;
+}
+.pdf-canvas-stage { position: relative; margin: 0 auto; line-height: 0; }
+.pdf-canvas-stage canvas { display: block; width: 100%; height: auto; }
+.pdf-word-layer { position: absolute; inset: 0; pointer-events: none; }
+:root .pdf-tap-word {
+  position: absolute; pointer-events: auto; padding: 0; margin: 0; min-height: 0; min-width: 0;
+  border: 0; border-radius: 3px; background: transparent; box-shadow: none; cursor: pointer;
+  transition: background-color .12s, box-shadow .12s;
+}
+:root .pdf-tap-word:hover, :root .pdf-tap-word:focus-visible {
+  background: #f5b94245; box-shadow: inset 0 -2px 0 #d97706; outline: none;
+}
+:root .pdf-tap-word[data-fam="new"] { background: #fbbf2433; box-shadow: inset 0 -2px 0 #d97706; }
+:root .pdf-tap-word[data-fam="learning"] { background: #fde68a38; box-shadow: inset 0 -2px 0 #ca8a04; }
+:root .pdf-tap-word[data-fam="familiar"] { box-shadow: inset 0 -1.5px 0 #15803d99; }
+
+@media (max-width: 760px) {
+  .lib-carousel-track { grid-auto-columns: minmax(138px, 152px); gap: 13px; }
+  .lib-cover-badge { font-size: 10px; padding: 2px 7px; left: 7px; top: 7px; }
+}

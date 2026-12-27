@@ -110,7 +110,6 @@ export function EpisodePlayer({ ep, onEnd, pauseId }: { ep: Episode; onEnd?: () 
   const [started, setStarted] = useState(false);
   const [rate, setRate] = useState(1);
   const [cc, setCc] = useState(true);
-  const [focus, setFocus] = useState(false);
   const [dur, setDur] = useState(4);
   const [silent, warn] = useState(false);
   // in-clip exam: the clip stops before the answer so the learner commits to one first (retrieval beats re-reading)
@@ -120,7 +119,6 @@ export function EpisodePlayer({ ep, onEnd, pauseId }: { ep: Episode; onEnd?: () 
   const picked = useRef<Record<number, number>>({});
   const run = useRef(0);
   const stage = useRef<HTMLDivElement>(null);
-  const focusBtn = useRef<HTMLButtonElement>(null);
   const playBtn = useRef<HTMLButtonElement>(null);
   const pause = () => {
     run.current++;
@@ -128,7 +126,6 @@ export function EpisodePlayer({ ep, onEnd, pauseId }: { ep: Episode; onEnd?: () 
     stopAll();
     setPlaying(false);
     setAsking(false);
-    setFocus(false);
   };
   useEffect(() => {
     addEventListener('eb-listen', pause);
@@ -195,7 +192,7 @@ export function EpisodePlayer({ ep, onEnd, pauseId }: { ep: Episode; onEnd?: () 
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (focus || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey ||
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey ||
         (e.target as HTMLElement).closest('input, textarea, select, button, a, summary, [contenteditable]')) return;
       if (e.key === ' ') { e.preventDefault(); playing ? pause() : playFrom(k); }
       if (e.key === 'ArrowRight') jumpScene(Math.min(ep.scenes.length - 1, step.scene + 1));
@@ -217,25 +214,17 @@ export function EpisodePlayer({ ep, onEnd, pauseId }: { ep: Episode; onEnd?: () 
           <img src={marco(!started ? 'calm' : scene.k === 'exam' ? 'think' : scene.k === 'tip' || scene.k === 'fix' || scene.k === 'title' ? 'wow' : 'talk')} alt="Marco" width={110} />
         </div>
         {cc && started && !asking && <Caption key={`c${k}`} step={step} dur={dur} paused={!playing} />}
-        {!playing && !focus && <button className="ep-big" onClick={() => playFrom(silent || (started && k < steps.length - 1) ? k : 0)} aria-label={started ? 'เล่นต่อ' : 'เล่น'}>
+        {!playing && <button className="ep-big" onClick={() => playFrom(silent || (started && k < steps.length - 1) ? k : 0)} aria-label={started ? 'เล่นต่อ' : 'เล่น'}>
           <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor" /></svg>
           <span>{silent ? 'ลองฟังอีกครั้ง' : !started ? 'เล่นตอนนี้' : k >= steps.length - 1 ? 'ดูอีกรอบ' : 'เล่นต่อ'}</span></button>}
-        {!playing && !started && !focus && <button ref={focusBtn} className="ep-focus-btn" onClick={() => {
-          dispatchEvent(new Event('eb-listen'));
-          setFocus(true);
-          stage.current?.scrollIntoView({block:'nearest'});
-        }}>โฟกัส 60 วินาทีก่อนเริ่ม</button>}
-        {focus && <FocusIntro ep={ep}
-          onClose={() => { setFocus(false); requestAnimationFrame(() => focusBtn.current?.focus({ preventScroll: true })); }}
-          onDone={() => { setFocus(false); playFrom(0); requestAnimationFrame(() => playBtn.current?.focus({ preventScroll: true })); }} />}
       </div>
       <div className="sr" aria-live="polite">{asking ? 'หยุดคลิปชั่วคราว มีคำถามให้ลองตอบก่อนฟังเฉลย' : ''}</div>
-      <div className="ep-bar" role="group" aria-label="ข้ามไปที่ฉาก" hidden={focus}>
+      <div className="ep-bar" role="group" aria-label="ข้ามไปที่ฉาก">
         <div className="ep-fill" style={{ transform: `scaleX(${(k + (playing ? 1 : 0)) / steps.length})` }} />
         {chapters.map((c) => <button key={c.i} className="ep-tick" style={{ left: `${c.at * 100}%` }} title={c.name} aria-label={`ไปที่ ${c.name}`} onClick={() => jumpScene(c.i)} />)}
       </div>
       {silent && <p className="eb-audio-error" role="alert">เล่นเสียงไม่ได้ กดเล่นเพื่อลองประโยคเดิมอีกครั้ง หรือเปิด CC เพื่ออ่านตาม</p>}
-      <div className="ep-ctrl" hidden={focus}>
+      <div className="ep-ctrl">
         <button onClick={() => jumpScene(Math.max(0, step.scene - 1))} aria-label="ฉากก่อนหน้า"><Icon name="prev" /></button>
         <button ref={playBtn} className="primary" onClick={() => (playing ? pause() : playFrom(!silent && k >= steps.length - 1 ? 0 : k))}>{playing ? <><Icon name="pause" />หยุด</> : <><Icon name="play" />เล่น</>}</button>
         <button onClick={() => jumpScene(Math.min(ep.scenes.length - 1, step.scene + 1))} aria-label="ฉากถัดไป"><Icon name="next" /></button>
@@ -245,7 +234,7 @@ export function EpisodePlayer({ ep, onEnd, pauseId }: { ep: Episode; onEnd?: () 
         <button className={`ghost ${cc ? 'on' : ''}`} aria-pressed={cc} onClick={() => setCc(!cc)}>CC</button>
         <button className="ghost" aria-label="เต็มจอ" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : stage.current?.requestFullscreen?.())}><Icon name="expand" /></button>
       </div>
-      <details className="ep-chapters" hidden={focus}>
+      <details className="ep-chapters">
         <summary>บทในตอนนี้ ({ep.scenes.length})</summary>
         <ol>{chapters.map((c) => <li key={c.i}><button className={`link ${c.i === step.scene ? 'now' : ''}`} onClick={() => jumpScene(c.i)}>{c.name}</button></li>)}</ol>
       </details>
@@ -300,57 +289,6 @@ function PicCredits({ id }: { id: string }) {
       <summary>เครดิตภาพประกอบ ({list.length})</summary>
       <ul>{list.map((p) => <li key={p.file}><a href={p.page} target="_blank" rel="noopener noreferrer">{p.title}</a> โดย {p.creator} · {p.license}</li>)}</ul>
     </details>
-  );
-}
-
-/** 60-second settle-in: slow breathing, an intention, and a preview of the chapters, then the clip starts. */
-function FocusIntro({ ep, onDone, onClose }: { ep: Episode; onDone: () => void; onClose: () => void }) {
-  const BREATHS = 4, IN = 4, OUT = 6;
-  const total = BREATHS * (IN + OUT) + 20;
-  const [t, setT] = useState(0);
-  const dialog = useRef<HTMLDialogElement>(null);
-  useLayoutEffect(() => {
-    const box = dialog.current;
-    if (!box) return;
-    if (!box.open) box.showModal();
-    return () => { if (box.open) box.close(); };
-  }, []);
-  useEffect(() => { const id = setInterval(() => setT((x) => x + 1), 1000); return () => clearInterval(id); }, []);
-  useEffect(() => { if (t >= total) onDone(); }, [t]);
-  const breathing = t < BREATHS * (IN + OUT);
-  const inCycle = t % (IN + OUT);
-  const inhale = inCycle < IN;
-  return (
-    <dialog
-      ref={dialog}
-      className="ep-focus"
-      aria-label="โฟกัสก่อนเริ่ม"
-      style={{
-        position: 'fixed',
-        inset: 0,
-        margin: 'auto',
-        width: 'min(640px, calc(100% - 24px))',
-        height: 'min(480px, calc(100dvh - 32px))',
-        maxWidth: 'none',
-        maxHeight: 'none',
-        border: '3px solid #1c1a20',
-        borderRadius: 'var(--r-lg)',
-      }}
-      onCancel={(e) => { e.preventDefault(); onClose(); }}
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
-    >
-      <img className="focus-marco" src={marco('calm')} alt="" />
-      {breathing ? <>
-        <div className={`fbreath ${inhale ? 'in' : 'out'}`} style={{ '--d': `${inhale ? IN : OUT}s` } as CSSProperties} key={Math.floor(t / (IN + OUT)) * 2 + (inhale ? 0 : 1)} />
-        <p className="focus-say" role="status">{inhale ? 'หายใจเข้า… ช้า ๆ' : 'หายใจออก… ปล่อยเรื่องอื่นไว้ก่อน'}</p>
-        <small>รอบที่ {Math.min(BREATHS, Math.floor(t / (IN + OUT)) + 1)}/{BREATHS} · วางมือถือให้นิ่ง ปิดแจ้งเตือน</small>
-      </> : <div className="focus-preview">
-        <p className="focus-say">อีก {total - t} วินาทีเริ่ม · ลองตั้งเป้าสั้น ๆ</p>
-        <p className="focus-goal">“{ep.goal_th}”</p>
-        <ol>{ep.scenes.filter((s) => s.head).slice(0, 6).map((s, i) => <li key={i}>{s.head}</li>)}</ol>
-      </div>}
-      <button className="ghost" autoFocus onClick={onDone}>ข้าม →</button>
-    </dialog>
   );
 }
 

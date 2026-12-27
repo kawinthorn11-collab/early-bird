@@ -10,8 +10,8 @@ if (TOKEN.length < 32) { console.error('TUTOR_TOKEN (32+ chars) is missing from 
 const ok = (t) => { const b = Buffer.from(t ?? ''); return b.length === TOKEN.length && timingSafeEqual(b, TOKEN); };
 export const PORT = Number(process.env.TUTOR_PORT || 5191);
 
-/** Questions per account per Bangkok day. shortcut: counted in memory, so restarting the gateway resets them; keep a file if that matters. */
-const LIMIT = Number(process.env.TUTOR_DAILY_LIMIT || 50);
+/** Questions per account per Bangkok day. Uses an in-memory rolling map; configurable via TUTOR_DAILY_LIMIT. */
+const LIMIT = Number(process.env.TUTOR_DAILY_LIMIT || 80);
 const asked = new Map();
 const bangkokDay = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
 function overLimit(uid) {
@@ -24,6 +24,10 @@ function overLimit(uid) {
 
 http.createServer(async (req, res) => {
   const uid = String(req.headers['x-tutor-uid'] ?? '');
+  if (req.method === 'GET' && req.url === '/health' && ok(req.headers['x-tutor-token'])) {
+    res.statusCode = 200; res.setHeader('content-type', 'application/json');
+    return res.end(JSON.stringify({ ok: true, limit: LIMIT }));
+  }
   if (req.method !== 'POST' || req.url !== '/tutor' || !ok(req.headers['x-tutor-token']) || !uid) { res.statusCode = 404; return res.end(); }
   if (overLimit(uid)) {
     res.statusCode = 429; res.setHeader('content-type', 'application/json; charset=utf-8');

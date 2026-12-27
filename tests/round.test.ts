@@ -19,6 +19,12 @@ const old: Progress = {
 };
 delete old.round;
 const clean = currentProgress(old);
+const fromRound2 = currentProgress({ ...old, round: 2 });
+assert.equal(fromRound2.round, STUDY_ROUND);
+assert.equal(fromRound2.xp, 0);
+assert.equal(Object.keys(fromRound2.days).length, 0);
+assert.equal(fromRound2.pet?.name, old.pet?.name);
+assert.equal(grownPoints(fromRound2), grownPoints(old));
 assert.equal(mergeSettings(defaultSettings(),0,{avatar:'cat'},0).avatar,'cat');
 assert.equal(mergeSettings({...defaultSettings(), avatar:'husky'},7,{avatar:'cat'},5).avatar,'husky');
 assert.equal(clean.round, STUDY_ROUND);

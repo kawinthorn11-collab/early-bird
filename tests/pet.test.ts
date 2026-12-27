@@ -30,9 +30,13 @@ assert.equal(moodOf(fed.pet, 3, '2026-12-05'), 'ok');
 assert.equal(moodOf(fed.pet, 3, '2026-12-09'), 'hungry');
 assert.equal(moodOf(undefined, 0, '2026-12-09'), 'ok', 'a brand-new pet with nothing earned is not hungry');
 
-// petStatus: happy when played/fed today, hungry after 1 missed day, crying after 2+ days or never played
+// petStatus: happy when played/fed today, hungry on day-0 fresh or 1 missed day, crying after 2+ days or neglected pantry
 assert.equal(petStatus({ ...p, days: { '2026-12-09': { xp: 10, done: ['mini-snack'] } } }, '2026-12-09').mood, 'happy');
 assert.equal(petStatus({ ...p, days: {}, pet: { ate: [], lastFed: '2026-12-09' } }, '2026-12-09').mood, 'happy');
+const fresh = petStatus({ days: {}, pet: { ate: [] } }, '2026-12-09');
+assert.equal(fresh.mood, 'hungry', 'brand-new day-0 user waiting for first meal is gently hungry, not crying');
+assert.equal(fresh.daysMissed, 0);
+assert.equal(fresh.needsCare, true);
 const hungry = petStatus({ ...p, days: { '2026-12-08': { xp: 10, done: ['mini-snack'] } }, pet: { ate: [] } }, '2026-12-09');
 assert.equal(hungry.mood, 'hungry');
 assert.equal(hungry.daysMissed, 1);
@@ -41,5 +45,5 @@ const crying = petStatus({ ...p, days: { '2026-12-05': { xp: 10, done: ['mini-sn
 assert.equal(crying.mood, 'crying');
 assert.equal(crying.daysMissed, 4);
 assert.equal(crying.needsCare, true);
-assert.equal(petStatus({ ...p, days: {}, pet: { ate: [] } }, '2026-12-09').mood, 'crying');
+assert.equal(petStatus({ ...p, days: {}, pet: { ate: [] } }, '2026-12-09').mood, 'crying', 'unfed pantry dishes left waiting triggers crying');
 console.log('pet tests passed');

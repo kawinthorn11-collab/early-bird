@@ -310,43 +310,170 @@ function breathe(c: AudioContext, out: AudioNode): Stop {
 }
 
 export const FOCUS_EVENT = 'eb-focus-sound';
-export const FOCUS_GAIN = 0.075; // 1.5% amplitude at the ordinary 0.4 setting, 3.75% maximum.
+export const FOCUS_GAIN = 0.075; // Kept exported for compatibility & tests.
+
+export type FocusPreset = 'off' | 'whisper' | 'soft' | 'cozy';
+export const FOCUS_PRESETS: Record<FocusPreset, { label: string; vol: number }> = {
+  off: { label: 'ปิด', vol: 0 },
+  whisper: { label: 'เบามาก', vol: 0.25 },
+  soft: { label: 'เบา', vol: 0.55 },
+  cozy: { label: 'สบายๆ', vol: 0.85 },
+};
+
+export function focusPresetFor(music: boolean, track: TrackId, vol: number): FocusPreset {
+  if (!music || track !== 'focus' || vol <= 0) return 'off';
+  if (vol <= 0.35) return 'whisper';
+  if (vol <= 0.7) return 'soft';
+  return 'cozy';
+}
+
+export function focusPresetSettings(preset: FocusPreset): { music: boolean; musicTrack: TrackId; musicVol?: number } {
+  if (preset === 'off') return { music: false, musicTrack: 'focus' };
+  return { music: true, musicTrack: 'focus', musicVol: FOCUS_PRESETS[preset].vol };
+}
+
+function localFocusUrl() {
+  const base = (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? '/';
+  return (base.endsWith('/') ? base : base + '/') + 'audio/focus-freq.mp3';
+}
+
+// Perceptual calibration for the -20 LUFS normalized local focus-freq.mp3:
+// `master` applies volume * 0.5, so boosting the track node to 0.42 yields:
+// - whisper (vol 0.25): ~0.052 linear (~-25.6 dB) — subtle, genuinely audible focus floor
+// - default (vol 0.40): ~0.084 linear (~-21.5 dB) — cozy soft undertone
+// - soft    (vol 0.55): ~0.115 linear (~-18.8 dB)
+// - cozy    (vol 0.85): ~0.178 linear (~-15.0 dB)
+const LOCAL_FOCUS_TRIM = 0.42;
+let decodedFocus: AudioBuffer | null = null;
+
 function quietStream(c: AudioContext, out: AudioNode): Stop {
-  const proxy = (import.meta.env.VITE_NOTION_PROXY as string | undefined)?.replace(/\/$/, '');
+  const proxy = (import.meta as { env?: { VITE_NOTION_PROXY?: string } }).env?.VITE_NOTION_PROXY?.replace(/\/$/, '');
+  const localUrl = localFocusUrl();
   let disposed = false;
+  let audioEl: HTMLAudioElement | null = null;
+  let mediaSrc: MediaElementAudioSourceNode | null = null;
+  let bufferSrc: AudioBufferSourceNode | null = null;
+  const fade = c.createGain();
+  fade.gain.setValueAtTime(0.0001, c.currentTime);
+  fade.connect(out);
+
   const fail = () => { if (!disposed) dispatchEvent(new Event(FOCUS_EVENT)); };
-  if (!proxy) { queueMicrotask(fail); return () => { disposed = true; }; }
-  const audio = new Audio();
-  audio.crossOrigin = 'anonymous';
-  audio.preload = 'none'; audio.loop = true;
-  const soft = c.createGain();
-  soft.gain.value = FOCUS_GAIN;
-  const src = c.createMediaElementSource(audio);
-  src.connect(soft).connect(out);
-  audio.src = proxy + '/focus';
-  const start = () => {
+  const fadeIn = (target: number) => {
     if (disposed) return;
-    c.resume().catch(() => {});
-    audio.play().catch(e => {
-      if (disposed) return;
-      if (e.name === 'NotAllowedError') window.addEventListener('click', start, { once: true });
-      else fail();
-    });
+    const now = c.currentTime;
+    fade.gain.cancelScheduledValues(now);
+    fade.gain.setValueAtTime(Math.max(0.0001, fade.gain.value), now);
+    fade.gain.linearRampToValueAtTime(target, now + 1.2);
   };
-  audio.onerror = fail;
-  start();
+
+  const startBuffer = (buf: AudioBuffer) => {
+    if (disposed) return;
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+    src.connect(fade);
+    bufferSrc = src;
+    const kick = () => {
+      if (disposed) return;
+      c.resume().catch(() => {});
+    };
+    try {
+      src.start(0);
+      fadeIn(LOCAL_FOCUS_TRIM);
+      kick();
+    } catch {
+      startElement(localUrl, LOCAL_FOCUS_TRIM, true);
+    }
+  };
+
+  const startElement = (url: string, targetGain: number, allowRemoteFallback: boolean) => {
+    if (disposed) return;
+    const audio = new Audio();
+    audio.crossOrigin = 'anonymous';
+    audio.preload = 'auto';
+    audio.loop = true;
+    audioEl = audio;
+    try {
+      mediaSrc = c.createMediaElementSource(audio);
+      mediaSrc.connect(fade);
+    } catch {
+      // Fallback: play element directly at calibrated volume if MediaElementSource fails.
+      audio.volume = Math.min(1, Math.max(0.02, volume * 0.25));
+    }
+    audio.src = url;
+    const start = () => {
+      if (disposed) return;
+      c.resume().catch(() => {});
+      audio.play().then(() => {
+        fadeIn(targetGain);
+      }).catch(e => {
+        if (disposed) return;
+        if (e.name === 'NotAllowedError') window.addEventListener('click', start, { once: true });
+        else if (allowRemoteFallback && proxy) {
+          audio.onerror = null;
+          audio.pause();
+          mediaSrc?.disconnect(); mediaSrc = null;
+          startElement(proxy + '/focus', FOCUS_GAIN * 2.2, false);
+        } else fail();
+      });
+    };
+    audio.onerror = () => {
+      if (disposed) return;
+      if (allowRemoteFallback && proxy) {
+        audio.onerror = null;
+        audio.pause();
+        mediaSrc?.disconnect(); mediaSrc = null;
+        startElement(proxy + '/focus', FOCUS_GAIN * 2.2, false);
+      } else fail();
+    };
+    start();
+  };
+
+  // Prefer gapless Web Audio decoded buffer of the bundled local MP3 (zero 502s, works offline, zero loop gap).
+  if (decodedFocus) {
+    startBuffer(decodedFocus);
+  } else if (typeof fetch === 'function' && typeof c.decodeAudioData === 'function') {
+    fetch(localUrl)
+      .then(r => { if (!r.ok) throw new Error('local-missing'); return r.arrayBuffer(); })
+      .then(ab => c.decodeAudioData(ab))
+      .then(buf => {
+        decodedFocus = buf;
+        startBuffer(buf);
+      })
+      .catch(() => {
+        if (disposed) return;
+        if (proxy) startElement(proxy + '/focus', FOCUS_GAIN * 2.2, false);
+        else startElement(localUrl, LOCAL_FOCUS_TRIM, false);
+      });
+  } else {
+    startElement(localUrl, LOCAL_FOCUS_TRIM, true);
+  }
+
   return () => {
     disposed = true;
-    window.removeEventListener('click', start);
-    audio.onerror = null; audio.pause(); audio.removeAttribute('src'); audio.load();
-    src.disconnect(); soft.disconnect();
+    try {
+      const now = c.currentTime;
+      fade.gain.cancelScheduledValues(now);
+      fade.gain.setTargetAtTime(0.0001, now, 0.08);
+    } catch {}
+    if (bufferSrc) {
+      const s = bufferSrc; bufferSrc = null;
+      setTimeout(() => { try { s.stop(); s.disconnect(); } catch {} }, 350);
+    }
+    if (audioEl) {
+      const a = audioEl; audioEl = null;
+      a.onerror = null; a.pause(); a.removeAttribute('src'); a.load();
+    }
+    setTimeout(() => {
+      try { mediaSrc?.disconnect(); fade.disconnect(); } catch {}
+    }, 400);
   };
 }
 
 export const TRACKS: Record<TrackId, Track> = {
   focus: {
-    name_th: '🎧 Denali · เสียงพื้นหลังเบามาก',
-    note_th: 'สตรีมเสียงโฟกัสจากไฟล์ MP3 ใช้อินเทอร์เน็ต และเงียบลงเมื่อเปิดไมค์',
+    name_th: '🎧 Denali · เสียงความถี่เบามาก',
+    note_th: 'เสียงพื้นหลังความถี่เบามาก เล่นได้ทันทีแบบออฟไลน์ วนลูปนุ่มนวล และลดเสียงอัตโนมัติเมื่อฟังเสียงอ่านหรือเปิดไมค์ ช่วยให้โฟกัส',
     start: quietStream,
   },
   xmas: {
@@ -416,24 +543,57 @@ let master: GainNode | null = null;
 let stopCurrent: Stop | null = null;
 let volume = 0.4;
 let ducked = false;
+let speechDucked = false;
+let speechWatch: number | undefined;
+let speechReleaseTimer: number | undefined;
 
-const level = () => (ducked ? 0 : volume * 0.5);
+// Perceptual curve + automatic speech ducking (-10 dB ≈ 0.32x) and full mic mute.
+const level = () => {
+  if (ducked) return 0;
+  const base = Math.pow(Math.max(0, Math.min(1, volume)), 1.15) * 0.5;
+  return speechDucked ? base * 0.32 : base;
+};
 
-function apply() {
-  if (ctx && master) master.gain.setTargetAtTime(level(), ctx.currentTime, 0.15);
+function apply(tau = 0.18) {
+  if (ctx && master) master.gain.setTargetAtTime(level(), ctx.currentTime, tau);
+}
+
+function updateSpeechWatch(active: boolean) {
+  if (typeof window === 'undefined') return;
+  if (!active) {
+    if (speechWatch) { window.clearInterval(speechWatch); speechWatch = undefined; }
+    if (speechReleaseTimer) { window.clearTimeout(speechReleaseTimer); speechReleaseTimer = undefined; }
+    speechDucked = false;
+    return;
+  }
+  if (speechWatch) return;
+  speechWatch = window.setInterval(() => {
+    const speaking = (typeof document !== 'undefined' && !!document.querySelector('.eb-play[aria-pressed="true"]'))
+      || ('speechSynthesis' in window && window.speechSynthesis.speaking);
+    if (speaking) {
+      if (speechReleaseTimer) { window.clearTimeout(speechReleaseTimer); speechReleaseTimer = undefined; }
+      if (!speechDucked) { speechDucked = true; apply(0.12); }
+    } else if (speechDucked && !speechReleaseTimer) {
+      speechReleaseTimer = window.setTimeout(() => {
+        speechReleaseTimer = undefined;
+        speechDucked = false;
+        apply(0.28);
+      }, 400);
+    }
+  }, 220);
 }
 
 /** Start a track, or stop when `track` is null. Safe to call repeatedly. */
 export function playMusic(track: TrackId | null, vol = volume) {
   volume = vol;
   stopCurrent?.(); stopCurrent = null;
-  if (!track) return;
+  if (!track) { updateSpeechWatch(false); return; }
   if (typeof AudioContext === 'undefined') { queueMicrotask(() => dispatchEvent(new Event(FOCUS_EVENT))); return; }
   ctx ??= new AudioContext();
   if (!master) { master = ctx.createGain(); master.gain.value = level(); master.connect(ctx.destination); }
   apply();
-  try { stopCurrent = TRACKS[track].start(ctx, master); }
-  catch { queueMicrotask(() => dispatchEvent(new Event(FOCUS_EVENT))); }
+  try { stopCurrent = TRACKS[track].start(ctx, master); updateSpeechWatch(true); }
+  catch { updateSpeechWatch(false); queueMicrotask(() => dispatchEvent(new Event(FOCUS_EVENT))); }
   // browsers keep audio suspended until the first tap
   if (ctx.state === 'suspended') { ctx.resume().catch(() => {}); addEventListener('pointerdown', () => ctx?.resume(), { once: true }); }
 }
@@ -441,4 +601,7 @@ export function playMusic(track: TrackId | null, vol = volume) {
 export function setMusicVolume(v: number) { volume = v; apply(); }
 
 /** Silence the music while the microphone is recording so it never leaks into the transcript. */
-export function duckMusic(on: boolean) { ducked = on; apply(); }
+export function duckMusic(on: boolean) { ducked = on; apply(0.1); }
+
+/** Softly duck music (-10 dB) while narration or TTS speaks. */
+export function duckForSpeech(on: boolean) { speechDucked = on; apply(on ? 0.12 : 0.25); }

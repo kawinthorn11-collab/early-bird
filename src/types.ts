@@ -96,6 +96,38 @@ export type PracticeEntry = {
   label: string; date: ISODate; at: number; response: string; spoken: boolean; due?: ISODate;
 };
 
+export type CoachMistake = {
+  id: string;
+  pattern: string;
+  wrong: string;
+  fix: string;
+  source?: string;
+  count: number;
+  lastSeen: string;
+  resolved?: boolean;
+};
+
+export type CoachEpisode = {
+  id: string;
+  date: ISODate;
+  summary: string;
+  topics?: string[];
+  at: number;
+};
+
+export type CoachMemoryState = {
+  nickname?: string;
+  goal?: string;
+  notes?: string;
+  adhdStyle?: 'bite-sized' | 'encouraging' | 'challenge';
+  english?: boolean;
+  remember?: boolean;
+  recent?: string;
+  updatedAt?: number;
+  mistakes?: CoachMistake[];
+  episodes?: CoachEpisode[];
+};
+
 export type Progress = {
   round?: number;
   createdAt: number;
@@ -131,6 +163,8 @@ export type Progress = {
   notionLogged?: string[];
   /** Mini-game best score and number of plays. */
   games?: Partial<Record<import('./gamePool').GameId, { best: number; plays: number }>>;
+  /** Synced 3-layer AI Coach memory (profile, recurring mistakes, episodic summaries). */
+  coachMemory?: CoachMemoryState;
 };
 
 export type RecordingMeta = {

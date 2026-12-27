@@ -15,6 +15,7 @@ import { FocusSound } from './FocusSound';
 import { asset, stopAll } from './audio';
 
 import { StudyMethods } from './StudyMethods';
+import './shift-beat.css';
 
 const clock = (s: number) => [Math.floor(s / 60), s % 60].map(n => String(n).padStart(2, '0')).join(':');
 const isGuest = (category: string) => category !== 'ทำงานเป็นทีม';
@@ -73,6 +74,7 @@ function ProgressLog() {
 export function Shift({ id }: { id?: string }) {
   const { s, p, setSettings } = useStore();
   const [scene, choose] = useState(() => scenes.find(x => x.id === id) ?? scenariosForDay(p));
+  const [catFilter, setCatFilter] = useState<string>('ทั้งหมด');
   const [done, setDone] = useState(false);
   const [recording, setRecording] = useState(false);
   const [round, bump] = useState(0);
@@ -125,15 +127,59 @@ export function Shift({ id }: { id?: string }) {
   }, [running, countdown, rest, timed]);
   useEffect(() => { if (!seconds) run(false); }, [seconds]);
   useEffect(() => () => stopAll(), []);
+  const categories = ['ทั้งหมด', ...Array.from(new Set(scenes.map(x => x.category)))];
+  const visibleScenes = catFilter === 'ทั้งหมด' ? scenes.slice(0, 12) : scenes.filter(x => x.category === catFilter);
   return <div className="eb-shift">
     <header className="eb-between shift-bar">
       <div className="shift-title">
         <img alt="" src={asset('denali/pete-punch.webp')} width="1536" height="1024"/>
-        <div><h1>เข้ากะที่เดนาลี</h1>
-          <span className="eb-kicker">ฝึกแล้ว {count}/{scenes.length} สถานการณ์</span></div>
+        <div><h1>Denali Shift Studio</h1>
+          <span className="eb-kicker">49th State Brewing · ฝึกแล้ว {count}/{scenes.length} สถานการณ์</span></div>
       </div>
       <div className="eb-actions"><FocusSound /><StudyFocus/></div>
     </header>
+    <section className="shift-v2-hero" aria-label="เริ่มฝึกพูดแบบ V2">
+      <div className="shift-v2-card primary-card">
+        <span className="eb-kicker">🔥 แนะนำสำหรับสมาธิสั้น · 4 จังหวะจบใน 90 วิ</span>
+        <h2>ลุยเข้ากะแบบ 90 วิ (ไมค์ + AI สด)</h2>
+        <p>ฟังสดไม่ดูซับ → พูดตามวัดความชัดด้วยไมค์ → เสิร์ฟลูกค้า AI จริง → รับทิปและป้อนน้อง!</p>
+        <div className="sb-btn-row">
+          <button className="sb-cta" data-start-audio onClick={() => go('/shift-loop/' + scene.id)}>
+            ▶ ลุยเข้ากะแบบ 90 วิ (ไมค์ + AI สด)
+          </button>
+          <button className="sb-cta-soft" onClick={() => go('/shift-loop/rescue')}>😴 ช่วยน้อง 30 วิ</button>
+          <button className="sb-cta-soft" onClick={() => go('/shift-loop/blitz')}>⚡ ทวนคำพลาด 90 วิ</button>
+        </div>
+      </div>
+      <div className="shift-v2-card">
+        <span className="eb-kicker">🎧 แฮนด์ฟรี (Mr.Phoops #8)</span>
+        <h2>โหมดฟังเดินเล่น</h2>
+        <p>เปิดฟังเสียงโจทย์ → เว้น 4 วิให้พูดออกเสียง → เฉลยแบบเนทีฟ อัตโนมัติขณะเดินหรือออกกำลังกาย</p>
+        <div className="sb-btn-row">
+          <button className="sb-cta-soft" onClick={() => go('/radio')}>🎧 เปิดโหมดฟังเดินเล่น →</button>
+        </div>
+      </div>
+    </section>
+    <section className="eb-paper" style={{ padding: '16px 18px', marginBottom: 16 }}>
+      <div className="eb-between" style={{ flexWrap: 'wrap', gap: 8 }}>
+        <strong>เลือกสถานการณ์ในร้าน (แตะเพื่อเริ่มกะ 90 วิ หรือซ้อมด้านล่าง)</strong>
+        <div className="sb-btn-row">
+          {categories.map(cat => (
+            <button key={cat} className="sb-cta-soft" style={{ minHeight: 36, padding: '6px 12px', fontSize: 13 }}
+              aria-pressed={catFilter === cat} onClick={() => setCatFilter(cat)}>{cat}</button>
+          ))}
+        </div>
+      </div>
+      <div className="shift-scenario-grid">
+        {visibleScenes.map(item => (
+          <button key={item.id} type="button" className={`shift-scenario-tile ${item.id === scene.id ? 'active' : ''}`}
+            onClick={() => change(item)}>
+            <small>{item.category} · {item.level}{p.practice?.['shift-' + item.id + '/' + today] ? ' · ✓ วันนี้แล้ว' : ''}</small>
+            <b>{item.goal}</b>
+          </button>
+        ))}
+      </div>
+    </section>
     <div className="shift-layout">
       <aside className="shift-side">
         <DenaliPhoto />

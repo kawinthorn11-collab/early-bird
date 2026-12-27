@@ -2,7 +2,7 @@
 // either device is never lost, because each field keeps the union or the better value rather than the newer copy.
 import { practiceCredit } from './dialoguePractice';
 import { currentProgress } from './freshStart';
-import type { Progress, Settings } from './types';
+import type { CoachEpisode, CoachMemoryState, CoachMistake, Progress, Settings } from './types';
 
 const maxBy = <T,>(a: T | undefined, b: T | undefined, score: (x: T) => number) => (a === undefined ? b : b === undefined ? a : score(b) > score(a) ? b : a);
 const earlier = (a?: string, b?: string) => (!a ? b : !b ? a : a < b ? a : b);
@@ -119,7 +119,49 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
   if (logged.length) out.notionLogged = logged; else delete out.notionLogged;
   const games = byKey(a.games as Record<string, { best: number; plays: number }>, b.games as Record<string, { best: number; plays: number }>, (x, y) => (!x ? y : !y ? x : { best: Math.max(x.best, y.best), plays: Math.max(x.plays, y.plays) }));
   if (Object.keys(games).length) out.games = games; else delete out.games;
+  if (a.coachMemory || b.coachMemory) out.coachMemory = mergeCoachMemory(a.coachMemory, b.coachMemory);
+  else delete out.coachMemory;
   return out;
+}
+
+function mergeCoachMemory(a?: CoachMemoryState, b?: CoachMemoryState): CoachMemoryState {
+  if (!a) return b!;
+  if (!b) return a;
+  const pick = (b.updatedAt ?? 0) > (a.updatedAt ?? 0) ? b : a;
+  const other = pick === a ? b : a;
+  const mistakeMap = new Map<string, CoachMistake>();
+  for (const m of [...(a.mistakes ?? []), ...(b.mistakes ?? [])]) {
+    const prev = mistakeMap.get(m.id);
+    if (!prev) mistakeMap.set(m.id, m);
+    else {
+      const newer = m.lastSeen >= prev.lastSeen ? m : prev;
+      mistakeMap.set(m.id, {
+        ...newer,
+        count: Math.max(prev.count, m.count),
+        lastSeen: later(prev.lastSeen, m.lastSeen)!,
+        resolved: prev.lastSeen === m.lastSeen ? !!(prev.resolved || m.resolved) : newer.resolved,
+      });
+    }
+  }
+  const mistakes = [...mistakeMap.values()]
+    .sort((x, y) => y.lastSeen.localeCompare(x.lastSeen) || y.count - x.count || x.id.localeCompare(y.id))
+    .slice(0, 40);
+  const episodeMap = new Map<string, CoachEpisode>();
+  for (const ep of [...(a.episodes ?? []), ...(b.episodes ?? [])]) {
+    const prev = episodeMap.get(ep.id);
+    if (!prev || ep.at >= prev.at) episodeMap.set(ep.id, ep);
+  }
+  const episodes = [...episodeMap.values()]
+    .sort((x, y) => y.at - x.at || x.id.localeCompare(y.id))
+    .slice(0, 20);
+  const merged: CoachMemoryState = {
+    ...other,
+    ...pick,
+    updatedAt: Math.max(a.updatedAt ?? 0, b.updatedAt ?? 0),
+  };
+  if (mistakes.length) merged.mistakes = mistakes; else delete merged.mistakes;
+  if (episodes.length) merged.episodes = episodes; else delete merged.episodes;
+  return merged;
 }
 
 /** Settings that follow the account. Device choices (theme, sound, speech engine) and the private details form stay on each device. */

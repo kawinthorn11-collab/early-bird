@@ -18,7 +18,7 @@
 :root[data-look] .top .me-badge { border-radius:50%; }
 :root[data-look] .top .me-badge img { border-radius:50%; }
 :root[data-look] .study-dock {
-  position:fixed; inset:auto 0 0; z-index:35; display:grid; grid-template-columns:repeat(6,minmax(0,1fr));
+  position:fixed; inset:auto 0 0; z-index:35; display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
   gap:6px; height:var(--dock-height);
   padding:7px max(12px, calc((100% - 856px)/2), env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(12px, calc((100% - 856px)/2), env(safe-area-inset-left));
   background:var(--l-card); border-top:1px solid var(--l-line); box-shadow:0 -6px 24px #133c2708;
@@ -33,9 +33,9 @@
 :root[data-look] .study-dock button.on { font-weight:600; color:var(--l-green); background:var(--l-tag); }
 :root[data-look] .study-dock button.on svg { stroke-width:2.2; }
 :root[data-look] .study-dock :focus-visible { outline:3px solid var(--l-green); outline-offset:-2px; }
-:root[data-look]:is(.ink-quiet,[data-route=run]) .study-dock { display:none; }
-:root[data-look]:not(.ink-quiet,[data-route=run]) main.wrap { padding-bottom:calc(32px + var(--dock-height)); }
-:root[data-look]:not(.ink-quiet) .eb-reader:has(.pdf-spread) .ink-nav { bottom:calc(var(--dock-height) + 8px); }
+:root[data-look]:is(.ink-quiet,[data-route=run],[data-focus=studio]) .study-dock { display:none; }
+:root[data-look]:not(.ink-quiet,[data-route=run],[data-focus=studio]) main.wrap { padding-bottom:calc(32px + var(--dock-height)); }
+:root[data-look]:not(.ink-quiet,[data-focus=studio]) .eb-reader:has(.pdf-spread) .ink-nav { bottom:calc(var(--dock-height) + 8px); }
 :root[data-look] .tutor-fab { bottom:calc(var(--dock-height) + 12px); }
 :root[data-look] .foot { padding-bottom:calc(var(--dock-height) + 18px); }
 :root[data-look] main.wrap:has(+ .foot) { padding-bottom:28px; }
@@ -326,7 +326,7 @@
  .app-shell.docked {
   display:grid; grid-template-columns:220px minmax(0,1fr); grid-template-rows:auto minmax(0,1fr);
  }
- :root[data-look]:is(.ink-quiet,[data-route=run]) .app-shell.docked { grid-template-columns:minmax(0,1fr); }
+ :root[data-look]:is(.ink-quiet,[data-route=run],[data-focus=studio]) .app-shell.docked { grid-template-columns:minmax(0,1fr); }
  :root[data-look] .docked .top {
   grid-column:1 / -1; grid-row:1; position:relative; top:auto;
   padding-inline:max(20px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-right));
@@ -347,7 +347,7 @@
  :root[data-look] .docked .study-dock button.on { font-weight:600; color:var(--l-green); background:var(--l-tag); }
  :root[data-look] .docked .study-dock button.on::after { display:none; }
  .docked .study-viewport { grid-column:2; grid-row:2; }
- :root[data-look]:is(.ink-quiet,[data-route=run]) .docked .study-viewport { grid-column:1 / -1; }
+ :root[data-look]:is(.ink-quiet,[data-route=run],[data-focus=studio]) .docked .study-viewport { grid-column:1 / -1; }
  :root[data-look] .tutor-fab { bottom:20px; right:24px; }
 }
 /* Focus must not move a button between pointerdown and click. */

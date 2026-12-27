@@ -3,7 +3,7 @@ import type { Progress } from './types';
 
 // Learning rounds are intentionally independent of the calendar, the client
 // clock and the date a particular learner first comes back to the app.
-export const STUDY_ROUND = 2;
+export const STUDY_ROUND = 3;
 export const PROGRESS_KEY = `progress:${STUDY_ROUND}`;
 export const ROUND_PREFIX = `early-bird-study-${STUDY_ROUND}:`;
 

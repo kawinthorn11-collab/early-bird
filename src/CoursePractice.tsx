@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import type { MCQ } from './types';
 import { QuestionCard } from './Quiz';
 import { shuffle } from './shuffle';
@@ -12,9 +12,8 @@ type Props = {
   onDone: (ok: number, total: number) => void; rest: () => void;
 };
 
-export function CoursePractice({ id, draft, items, onDone, rest }: Props) {
+export function CoursePractice({ id, draft, items, onDone }: Props) {
   const { update } = useStore();
-  const [paused, setPaused] = useState(false);
   const { cursor, picks } = draft;
   const q = items[cursor];
   const order = useMemo(() => {
@@ -26,7 +25,6 @@ export function CoursePractice({ id, draft, items, onDone, rest }: Props) {
   const answered = picks.length > cursor;
   const right = scoreOf(items, picks);
   const end = cursor === items.length - 1;
-  const checkpoint = !end && (cursor+1)%4===0;
   const advance = () => {
     if (end) return onDone(right, items.length);
     update(p=>{
@@ -34,19 +32,8 @@ export function CoursePractice({ id, draft, items, onDone, rest }: Props) {
       if (current && current.cursor===cursor && current.picks.length===cursor+1)
         saveRun(p,id,{...current,cursor:cursor+1});
     });
-    setPaused(checkpoint);
     scrollStudy();
   };
-  if (paused) return <div className="cw-rest">
-    <Icon name="coffee" size={36}/>
-    <h2>จบชุดที่ {Math.ceil(cursor/4)} แล้ว</h2>
-    <p>ตอบไป {picks.length} จาก {items.length} ข้อ · ถูก {right} ข้อ</p>
-    <p>พักตรงนี้ได้เลย กลับมาจะเริ่มที่ข้อ {cursor+1}</p>
-    <div className="cw-actions">
-      <button className="eb-primary" onClick={()=>setPaused(false)}>ต่ออีก {Math.min(4,items.length-cursor)} ข้อ <Icon name="arrow" size={17}/></button>
-      <button className="eb-tool" onClick={rest}>พักก่อน</button>
-    </div>
-  </div>;
   return <div className="cw-quiz">
     <div className="cw-quiz-meter">
       <span aria-live="polite">ข้อ {cursor+1} / {items.length}</span>
@@ -64,6 +51,6 @@ export function CoursePractice({ id, draft, items, onDone, rest }: Props) {
       });
     }}/>
     {answered && <div className="cw-foot"><button className="eb-primary" onClick={advance}>
-      {end?'ดูผลด่านนี้':checkpoint?'จบชุดนี้':'ข้อต่อไป'} <Icon name="arrow" size={16}/></button></div>}
+      {end?'ดูผลด่านนี้':'ข้อต่อไป'} <Icon name="arrow" size={16}/></button></div>}
   </div>;
 }

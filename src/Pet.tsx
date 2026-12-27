@@ -1,5 +1,5 @@
-// The pet page: feed dishes earned from study, watch the pet grow, and see every level's reward.
-import { useState } from 'react';
+// The pet page, home companion bento card, header status pill, and live Focus Studio sidekick.
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useStore } from './store';
 import { PET_LEVELS, grownPoints, pantry, petLevel, petStatus, type Food, type PetMood } from './petCare';
 import { AVATARS, avatarSrc } from './avatars';
@@ -14,6 +14,12 @@ const MOOD_BADGE: Record<PetMood, string> = {
   hungry: '🥣 เริ่มหิว',
   crying: '😢 หิวมาก',
 };
+
+const NUDGES = [
+  'ยังอยู่มั้ย? กดฟังอีกทีก็ได้นะ 🎧',
+  'ตอบสั้นๆ ก่อนเลย ไม่ต้องเป๊ะก็ได้นะ ✨',
+  'ฮึบ! อีกนิดเดียวเดี๋ยวได้ขนมแล้ว 🍪',
+];
 
 function Tears() {
   return (
@@ -33,7 +39,10 @@ export function PetView({ size = 220, mood }: { size?: number; mood?: PetMood })
   const resolvedMood = mood ?? petStatus(p).mood;
   const stage = PET_LEVELS.filter((l) => l.reward.kind === 'stage' && l.level <= lv.level).length;
   return (
-    <div className={`pet-pic frame-${lv.frame} stage-${stage} pet-mood-${resolvedMood}`} style={{ width: size, height: size }}>
+    <div
+      className={`pet-pic frame-${lv.frame} stage-${stage} pet-mood-${resolvedMood}`}
+      style={{ width: size, height: size, '--pet-size': `${size}px` } as CSSProperties}
+    >
       {src ? <img src={src} alt="สัตว์เลี้ยงของฉัน" /> : <span className="pet-egg" aria-hidden="true">🥚</span>}
       {resolvedMood === 'crying' && <Tears />}
       {stage >= 4 && <span className="pet-hat" aria-hidden="true">{stage >= 6 ? '👑' : '🎓'}</span>}
@@ -66,42 +75,229 @@ export function PetStatusPill() {
   );
 }
 
-/** Prominent companion card on the Today dashboard showing whether the pet is happy, hungry, or crying. */
-export function PetCompanionCard({ nextPath }: { nextPath: string }) {
-  const { p, s } = useStore();
-  const st = petStatus(p);
+/** Live corner companion inside Focus Studio & ShiftBeatEngine: cheers in Mali font, gently nudges after 25s idle, and offers 1-tap feed. */
+export function PetSidekick({
+  moodOverride,
+  cheer,
+  onQuickFeed,
+}: {
+  moodOverride?: PetMood;
+  cheer?: string;
+  onQuickFeed?: () => void;
+}) {
+  const { p, s, update } = useStore();
+  const today = todayISO();
   const food = pantry(p);
-  const lv = petLevel(grownPoints(p));
-  const animal = AVATARS.find(([id]) => id === s.avatar)?.[1];
-  const name = p.pet?.name || animal || 'น้องสัตว์เลี้ยง';
-  const actionLabel = food.length > 0
-    ? `🍽️ ป้อนอาหารให้น้อง (${food.length} จาน)`
-    : st.needsCare
-      ? 'ไปเล่น 1 ด่าน ป้อนข้าวน้อง →'
-      : 'ดูน้องสัตว์เลี้ยง →';
-  const actionTarget = food.length > 0 ? '/pet' : st.needsCare ? nextPath : '/pet';
+  const points = grownPoints(p);
+  const lv = petLevel(points);
+  const st = petStatus(p, today);
+  const [minimized, setMinimized] = useState(false);
+  const [nudge, setNudge] = useState<string | null>(null);
+  const [fedNote, setFedNote] = useState<string | null>(null);
+  const [eating, setEating] = useState<string | null>(null);
+  const nudgeIdx = useRef(0);
 
-  return (
-    <section className={`pet-companion mood-${st.mood}`} aria-label={`สถานะ${name}`}>
-      <button type="button" className="pet-companion-art" onClick={() => go('/pet')} aria-label={`เปิดหน้า${name}`}>
-        <PetView size={92} mood={st.mood} />
-      </button>
-      <div className="pet-companion-body">
-        <div className="pet-companion-meta">
-          <b>{name}</b>
-          <span className="pet-lv-tag">Lv.{lv.level}</span>
-          {st.daysMissed >= 2 && <span className="pet-missed-tag">ไม่ได้เล่น {st.daysMissed} วัน</span>}
-        </div>
-        <h2 className="pet-companion-h">{st.headline}</h2>
-        <p className="pet-companion-p">{st.detail}</p>
-      </div>
+  useEffect(() => {
+    setNudge(null);
+    let timer = window.setTimeout(() => {
+      setNudge(NUDGES[nudgeIdx.current % NUDGES.length]);
+      nudgeIdx.current += 1;
+    }, 25000);
+    const reset = () => {
+      setNudge(null);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        setNudge(NUDGES[nudgeIdx.current % NUDGES.length]);
+        nudgeIdx.current += 1;
+      }, 25000);
+    };
+    window.addEventListener('pointerdown', reset, { passive: true });
+    window.addEventListener('keydown', reset, { passive: true });
+    window.addEventListener('input', reset, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('pointerdown', reset);
+      window.removeEventListener('keydown', reset);
+      window.removeEventListener('input', reset);
+    };
+  }, [cheer]);
+
+  const activeMood: PetMood = eating || fedNote ? 'happy' : (moodOverride ?? st.mood);
+  const animal = AVATARS.find(([id]) => id === s.avatar)?.[1];
+  const name = p.pet?.name || animal || 'น้อง';
+  const bubble = fedNote
+    || cheer
+    || nudge
+    || (activeMood === 'crying'
+      ? 'หิวจัง… ช่วยลุยสักนิดนะ 😢'
+      : activeMood === 'hungry'
+        ? 'นั่งเฝ้าอยู่ข้างๆ นะ สู้ๆ! 🐾'
+        : 'กำลังโฟกัสเยี่ยมเลย! ✨');
+
+  const quickFeed = () => {
+    if (!food.length) return;
+    const dish = food[0];
+    const before = lv.level;
+    const after = petLevel(points + dish.pts).level;
+    setEating(dish.emoji);
+    setFedNote(`งั่มๆ ${dish.th} อร่อยมาก! +${dish.pts}`);
+    update((pp) => {
+      const pet = (pp.pet ??= { ate: [] });
+      pet.ate.push(dish.id);
+      pet.lastFed = today;
+    });
+    if (after > before) {
+      sfx('level');
+      celebrate(true);
+    } else {
+      sfx('ok');
+    }
+    onQuickFeed?.();
+    window.setTimeout(() => setEating(null), 850);
+    window.setTimeout(() => setFedNote(null), 3200);
+  };
+
+  if (minimized) {
+    return (
       <button
         type="button"
-        className={`pet-companion-cta mood-${st.mood}`}
-        onClick={() => go(actionTarget)}
+        className={`pet-sidekick-mini mood-${activeMood}`}
+        onClick={() => setMinimized(false)}
+        aria-label={`เปิด${name}ข้างจอ`}
+        title={`เปิด${name}ข้างจอ`}
       >
-        {actionLabel}
+        <PetView size={40} mood={activeMood} />
+        {food.length > 0 && <b className="pet-pill-count">{food.length}</b>}
       </button>
+    );
+  }
+
+  return (
+    <aside className={`pet-sidekick mood-${activeMood} ${cheer || fedNote ? 'is-cheering' : ''}`} aria-label={`เพื่อนร่วมเรียน ${name}`}>
+      <button type="button" className="pet-sidekick-avatar" onClick={() => go('/pet')} title={`ดู${name} (Lv.${lv.level})`}>
+        <PetView size={56} mood={activeMood} />
+        {eating && <span className="pet-sidekick-bite" aria-hidden="true">{eating}</span>}
+      </button>
+      <div className="pet-sidekick-body">
+        <div className="pet-sidekick-head">
+          <b>{name}</b>
+          <span className="pet-lv-tag">Lv.{lv.level}</span>
+          <button
+            type="button"
+            className="pet-sidekick-hide"
+            onClick={() => setMinimized(true)}
+            aria-label="ย่อตัวช่วยข้างจอ"
+            title="ย่อไว้ก่อน"
+          >
+            –
+          </button>
+        </div>
+        <p className="pet-sidekick-bubble" role="status" aria-live="polite">{bubble}</p>
+        {food.length > 0 && (
+          <button type="button" className="pet-sidekick-feed" onClick={quickFeed}>
+            <span aria-hidden="true">{food[0].emoji}</span>
+            <span>ป้อนเลย (+{food[0].pts})</span>
+            {food.length > 1 && <small>· เหลือ {food.length}</small>}
+          </button>
+        )}
+      </div>
+    </aside>
+  );
+}
+
+/** Cozy Bento Companion Card on Home: pet mood + Mali speech + Today's 3-Bag Piece-Rate Lego Progress + 1-tap feed/play CTA. */
+export function PetCompanionCard({ nextPath }: { nextPath: string }) {
+  const { p, s, update } = useStore();
+  const today = todayISO();
+  const st = petStatus(p, today);
+  const food = pantry(p);
+  const points = grownPoints(p);
+  const lv = petLevel(points);
+  const [fedFlash, setFedFlash] = useState<string | null>(null);
+  const animal = AVATARS.find(([id]) => id === s.avatar)?.[1];
+  const name = p.pet?.name || animal || 'น้องสัตว์เลี้ยง';
+
+  const doneToday = p.days[today]?.done ?? [];
+  const bagsDone = Math.min(3, doneToday.length);
+  const bagLabels = ['กะที่ 1', 'กะที่ 2', 'กะที่ 3'];
+
+  const handlePrimary = () => {
+    if (food.length > 0) {
+      const dish = food[0];
+      const before = lv.level;
+      const after = petLevel(points + dish.pts).level;
+      update((pp) => {
+        const pet = (pp.pet ??= { ate: [] });
+        pet.ate.push(dish.id);
+        pet.lastFed = today;
+      });
+      setFedFlash(`งั่มๆ ${dish.emoji} ${dish.th} อร่อยมาก!`);
+      if (after > before) {
+        sfx('level');
+        celebrate(true);
+      } else {
+        sfx('ok');
+      }
+      window.setTimeout(() => setFedFlash(null), 2600);
+      return;
+    }
+    go(st.needsCare ? nextPath : '/pet');
+  };
+
+  const actionLabel = food.length > 0
+    ? `🍽️ ป้อน ${food[0].emoji} ให้น้อง (${food.length} จาน)`
+    : st.needsCare
+      ? '▶ ลุย 90 วิ ป้อนข้าวน้อง'
+      : 'ดูตู้อาหารน้อง →';
+
+  return (
+    <section className={`pet-companion bento-pet mood-${fedFlash ? 'happy' : st.mood}`} aria-label={`สถานะ${name}`}>
+      <div className="pet-companion-top">
+        <button type="button" className="pet-companion-art" onClick={() => go('/pet')} aria-label={`เปิดหน้า${name}`}>
+          <PetView size={88} mood={fedFlash ? 'happy' : st.mood} />
+        </button>
+        <div className="pet-companion-body">
+          <div className="pet-companion-meta">
+            <b>{name}</b>
+            <span className="pet-lv-tag">Lv.{lv.level}</span>
+            {st.daysMissed >= 2 && <span className="pet-missed-tag">ไม่ได้เล่น {st.daysMissed} วัน</span>}
+          </div>
+          <p className="pet-speech-mali">{fedFlash || `“${st.headline}”`}</p>
+          <p className="pet-companion-p">{st.detail}</p>
+        </div>
+      </div>
+
+      <div className="piece-rate-bags" aria-label={`เป้าหมายชิ้นงานวันนี้ ${bagsDone} จาก 3 กะ`}>
+        <div className="piece-rate-head">
+          <span>เป้าหมายวันนี้ (Piece-Rate)</span>
+          <b>{bagsDone}/3 กะ {bagsDone >= 3 ? '🎉 ครบแล้ว!' : ''}</b>
+        </div>
+        <ol className="bag-slots">
+          {bagLabels.map((label, idx) => {
+            const filled = idx < bagsDone;
+            const current = idx === bagsDone;
+            return (
+              <li key={label} className={filled ? 'filled' : current ? 'next' : ''}>
+                <i aria-hidden="true">{filled ? <Icon name="check" size={14} /> : idx + 1}</i>
+                <span>{label}</span>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      <div className="pet-companion-actions">
+        <button
+          type="button"
+          className={`pet-companion-cta mood-${fedFlash ? 'happy' : st.mood}`}
+          onClick={handlePrimary}
+        >
+          {actionLabel}
+        </button>
+        <button type="button" className="eb-link pet-open-room" onClick={() => go('/pet')}>
+          ห้องสัตว์เลี้ยง <Icon name="next" size={15} />
+        </button>
+      </div>
     </section>
   );
 }
@@ -167,15 +363,15 @@ export function PetPage() {
               {food.length > 40 && <p className="small muted">และอีก {food.length - 40} จาน</p>}
               <button className="pet-feed-all" onClick={() => feed(food)}>🍽️ ป้อนทั้งหมด (+{food.reduce((n, f) => n + f.pts, 0)} แต้ม)</button>
             </>
-          ) : <p className="pet-empty">ตู้ว่าง ไปเรียนบทวันนี้หรือฝึกคลิปสักคลิปแล้วกลับมาป้อนนะ <button className="link" onClick={() => go('/')}>ไปเรียน →</button></p>}
-          {!p.days[today]?.done.includes('mini-snack') && <button className="eb-tool pet-mini" onClick={()=>go('/mini')}>🧁 ฝึก 3 นาที รับมัฟฟิน</button>}
+          ) : <p className="pet-empty">ตู้ว่าง ไปลุยเข้ากะ 90 วิหรืออ่านสักหน้าแล้วกลับมาป้อนนะ <button className="link" onClick={() => go('/shift-loop')}>ไปลุยเลย →</button></p>}
+          {!p.days[today]?.done.includes('mini-snack') && <button className="eb-tool pet-mini" onClick={()=>go('/shift-loop')}>🧁 ลุย 90 วิ รับมัฟฟิน</button>}
           <details className="pet-menu">
             <summary>อาหารได้มาจากไหน</summary>
             <ul>
               <li>🍎🍪🥕🍓🍩🍱🍣 บทเรียนตามเส้นทาง 1 จาน = 1 แต้ม (ได้ 80% ขึ้นไป 2 แต้ม)</li>
               <li>🎂 ข้อสอบจำลอง 4 แต้ม (80% ขึ้นไป 6 แต้ม)</li>
               <li>🥛 ฝึกคลิป YouTube ครบ 1 คลิป 1 แต้ม</li>
-              <li>🧁 จบรอบฝึก 3 นาที ได้ 2 แต้ม วันละ 1 ชิ้น</li>
+              <li>🧁 จบรอบฝึก 90 วิ / 3 นาที ได้ 2 แต้ม วันละ 1 ชิ้น</li>
               <li>🍬 เล่นมินิเกม 1 แต้ม (วันละ 1 ชิ้นต่อเกม)</li>
               <li>🥧 ทำแบบทดสอบวัดระดับ 3 แต้ม</li>
               <li>🍱 สอบจำลอง TOEIC เต็มชุด 10 แต้ม (ครึ่งชุด 5 แต้ม)</li>

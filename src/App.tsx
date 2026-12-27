@@ -1,10 +1,11 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Icon, type SymbolName } from './Icon';
-import { PetStatusPill } from './Pet';
+import { PetSidekick, PetStatusPill } from './Pet';
 import { LoanDesk } from './LoanDesk';
 import { useTheme } from './useTheme';
 import { useStore, level } from './store';
 import { ErrorBoundary } from './ErrorBoundary';
+import { FocusFlowBar } from './StudyFocus';
 const DailyPage = lazy(() => import('./pages').then((m) => ({ default: m.DailyPage })));
 const PlanPage = lazy(() => import('./pages').then((m) => ({ default: m.PlanPage })));
 const CalendarPage = lazy(() => import('./pages').then((m) => ({ default: m.CalendarPage })));
@@ -53,36 +54,37 @@ const VideoPage = lazy(() => import('./Videos').then((m) => ({ default: m.VideoP
 const VocabPage = lazy(() => import('./Videos').then((m) => ({ default: m.VocabPage })));
 const LearnPage = lazy(() => import('./Learn').then((m) => ({ default: m.LearnPage })));
 const QuickRun = lazy(() => import('./QuickRun').then((m) => ({ default: m.QuickRun })));
+const ShiftBeatEngine = lazy(() => import('./ShiftBeatEngine').then((m) => ({ default: m.ShiftBeatEngine })));
+const WalkRadio = lazy(() => import('./WalkRadio').then((m) => ({ default: m.WalkRadio })));
 import { Disclaimer, celebrate, go, scrollStudy } from './ui';
 import { reducedMotion } from './motion';
 import { useStudyTimer } from './studyTimer';
 import { Season, Snow } from './SeasonDecor';
 import { SoundStatus } from './FocusSound';
-const Library = lazy(() => import('./Library').then(m => ({ default: m.Library })));
-const Reader = lazy(() => import('./Reader').then(m => ({ default: m.Reader })));
-const Words = lazy(() => import('./Words').then(m => ({ default: m.Words })));
-const Guide = lazy(()=>import('./Guide').then(m=>({default:m.Guide})));
-const Checkpoint = lazy(() => import('./Checkpoint').then(m=>({default:m.Checkpoint})));
-const Journal = lazy(() => import('./Journal').then(m=>({default:m.Journal})));
-const Micro = lazy(() => import('./Micro').then(m => ({ default: m.Micro })));
-const Shift = lazy(() => import('./Shift').then(m => ({ default: m.Shift })));
+const Library = lazy(() => import('./Library').then((m) => ({ default: m.Library })));
+const Reader = lazy(() => import('./Reader').then((m) => ({ default: m.Reader })));
+const Words = lazy(() => import('./Words').then((m) => ({ default: m.Words })));
+const Guide = lazy(() => import('./Guide').then((m) => ({ default: m.Guide })));
+const Checkpoint = lazy(() => import('./Checkpoint').then((m) => ({ default: m.Checkpoint })));
+const Journal = lazy(() => import('./Journal').then((m) => ({ default: m.Journal })));
+const Micro = lazy(() => import('./Micro').then((m) => ({ default: m.Micro })));
+const Shift = lazy(() => import('./Shift').then((m) => ({ default: m.Shift })));
 import { startMemberSync } from './membership';
 
 export const APP_NAME = 'Early Bird';
 
 function useHash() {
-  // A list can refine its URL in place. Remount on real navigation even if
-  // the new hash happens to equal the one that first mounted the list.
-  const [entry, setEntry] = useState({ path:location.hash.slice(1) || '/', key:0 });
+  const [entry, setEntry] = useState({ path: location.hash.slice(1) || '/', key: 0 });
   useEffect(() => {
     const f = () => {
-      const path=location.hash.slice(1) || '/';
-      setEntry(e=>({path,key:e.key+1})); scrollStudy();
+      const path = location.hash.slice(1) || '/';
+      setEntry((e) => ({ path, key: e.key + 1 })); scrollStudy();
       const still = reducedMotion();
       document.querySelector('main.wrap')?.animate(
         still ? [{ opacity: 1 }, { opacity: 1 }]
           : [{ opacity: .6, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
-        { duration: still ? 0 : 190, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+        { duration: still ? 0 : 190, easing: 'cubic-bezier(.2, .8, .2, 1)' },
+      );
     };
     addEventListener('hashchange', f); return () => removeEventListener('hashchange', f);
   }, []);
@@ -115,24 +117,107 @@ function XpChip({ xp }: { xp: number }) {
   );
 }
 
+/** Clean 4-Tab Primary IA (zero cognitive overload). Secondary pages live in the Profile/Tools menu. */
 const TABS: { path: string; icon: SymbolName; label: string; match: string[] }[] = [
-  { path: '', icon: 'home', label: 'วันนี้', match: ['', 'unit', 'mini', 'guide', 'check'] },
-  { path: 'path', icon: 'trail', label: 'บทเรียน', match: ['path', 'b2', 'clips', 'toeic', 'games', 'ep', 'mock', 'clip', 'course', 'lesson', 'plan', 'calendar', 'advisor', 'learn', 'run', 'daily', 'placement', 'videos', 'video', 'vocab'] },
+  { path: '', icon: 'home', label: 'วันนี้', match: ['', 'unit', 'more', 'pet', 'journal', 'portfolio', 'notion-done', 'account', 'settings', 'friends', 'plan', 'calendar', 'privacy', 'admin'] },
+  { path: 'path', icon: 'trail', label: 'เส้นทาง', match: ['path', 'b2', 'clips', 'toeic', 'games', 'ep', 'mock', 'clip', 'course', 'lesson', 'advisor', 'learn', 'run', 'daily', 'placement', 'videos', 'video', 'vocab', 'guide', 'check'] },
+  { path: 'shift', icon: 'speech', label: 'ฝึกพูด & AI', match: ['shift', 'shift-loop', 'radio', 'mini', 'speak', 'survival', 'interview', 'builder', 'tutor', 'calm', 'voice-progress'] },
   { path: 'books', icon: 'book', label: 'ห้องสมุด', match: ['books', 'read', 'words'] },
-  { path: 'shift', icon: 'speech', label: 'ฝึกพูด', match: ['shift', 'speak', 'survival', 'interview', 'builder', 'tutor', 'calm', 'voice-progress'] },
-  { path: 'journal', icon: 'journal', label: 'บันทึก', match: ['journal', 'portfolio', 'notion-done'] },
-  { path: 'more', icon: 'more', label: 'เพิ่มเติม', match: [] },
 ];
+
+const FOCUS_ROUTES = new Set(['shift-loop', 'ep', 'read', 'shift', 'mini', 'guide', 'check', 'radio', 'run']);
+
+const HUB_ITEMS: { to: string; icon: SymbolName; label: string; hint: string }[] = [
+  { to: '/journal', icon: 'journal', label: 'บันทึก & Notion', hint: 'ดูสถิติและซิงก์ Notion' },
+  { to: '/pet', icon: 'paw', label: 'สัตว์เลี้ยงของฉัน', hint: 'ป้อนอาหารและรางวัล' },
+  { to: '/account', icon: 'user', label: 'บัญชี & ซิงก์คลาวด์', hint: 'จัดการบัญชีและสำรองข้อมูล' },
+  { to: '/tutor', icon: 'headset', label: 'คุยกับ Mr.Pete', hint: 'ติวเตอร์ AI ส่วนตัว' },
+  { to: '/games', icon: 'game', label: 'มินิเกม & TOEIC', hint: 'เกมฝึกไวและข้อสอบจำลอง' },
+  { to: '/plan', icon: 'path', label: 'แผนเรียน BU 4 ปี', hint: 'วิชาลงทะเบียน & ปฏิทิน' },
+  { to: '/calendar', icon: 'calendar', label: 'ปฏิทินการศึกษา', hint: 'วันเปิดภาคและกำหนดการ' },
+  { to: '/friends', icon: 'group', label: 'เพื่อน & แฟ้มผลงาน', hint: 'อันดับเพื่อนและพอร์ตยื่นทุน' },
+  { to: '/settings', icon: 'filter', label: 'ตั้งค่า & เมนูทั้งหมด', hint: 'เสียง ธีม และเครื่องมืออื่น' },
+];
+
+function ProfileHubMenu({ open, onToggle, onClose }: { open: boolean; onToggle: () => void; onClose: () => void }) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onDocClick = (e: MouseEvent) => {
+      if (boxRef.current && !boxRef.current.contains(e.target as Node)) onClose();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('mousedown', onDocClick);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDocClick);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open, onClose]);
+
+  return (
+    <div className="profile-hub" ref={boxRef}>
+      <button
+        type="button"
+        className={`hub-trigger ${open ? 'on' : ''}`}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label="เมนูเพิ่มเติม บัญชี และตั้งค่า"
+        title="บัญชี บันทึก Notion และตั้งค่า"
+        onClick={onToggle}
+      >
+        <Icon name={open ? 'close' : 'more'} size={18} />
+      </button>
+      {open && (
+        <div className="hub-popover eb-paper" role="menu" aria-label="เมนูเพิ่มเติม">
+          <div className="hub-grid">
+            {HUB_ITEMS.map((item) => (
+              <button
+                type="button"
+                role="menuitem"
+                key={item.to}
+                className="hub-item"
+                onClick={() => { onClose(); go(item.to); }}
+              >
+                <i><Icon name={item.icon} size={18} /></i>
+                <span>
+                  <b>{item.label}</b>
+                  <small>{item.hint}</small>
+                </span>
+              </button>
+            ))}
+          </div>
+          <div className="hub-foot">
+            <button type="button" className="eb-link" onClick={() => { onClose(); go('/portfolio'); }}>
+              แฟ้มผลงาน
+            </button>
+            <button type="button" className="eb-link" onClick={() => { onClose(); go('/toeic'); }}>
+              สอบ TOEIC
+            </button>
+            <button type="button" className="eb-link" onClick={() => { onClose(); go('/more'); }}>
+              ดูทั้งหมด →
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function App() {
   const { ready, p, s, syncError, setSettings } = useStore();
-  const {path:h,key:entry} = useHash();
+  const { path: h, key: entry } = useHash();
   const xmas = useTheme();
   useStudyTimer();
   useEffect(startMemberSync, []);
   useSpotlight();
   useTilt();
   const [pal, setPal] = useState(false);
+  const [hubOpen, setHubOpen] = useState(false);
+  const [showFocusNav, setShowFocusNav] = useState(false);
+
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       const typing = (e.target as HTMLElement).closest?.('input, textarea, select, [contenteditable="true"]');
@@ -141,24 +226,42 @@ export default function App() {
     };
     addEventListener('keydown', key); return () => removeEventListener('keydown', key);
   }, []);
-  useEffect(() => { setPal(false); }, [h]);
+
   const [, a = '', b, c, d] = h.split('/');
   const route = a.replace(/[^a-z0-9-]/g, '') || 'home';
+  const rolePractice = route === 'path' && b === 'roles' && !!c && (c !== 'denali' || !!d);
+  const isFocusRoute = FOCUS_ROUTES.has(route) || rolePractice;
+  const inFocusStudio = isFocusRoute && !showFocusNav;
+
+  useEffect(() => {
+    setPal(false);
+    setHubOpen(false);
+    setShowFocusNav(false);
+  }, [h]);
+
   useEffect(() => { document.documentElement.dataset.route = route; }, [route]);
+  useEffect(() => {
+    document.documentElement.dataset.focus = inFocusStudio ? 'studio' : '';
+    return () => { document.documentElement.dataset.focus = ''; };
+  }, [inFocusStudio]);
+
   if (!ready) return <div className="center pad">กำลังโหลด…</div>;
+
   let page;
   switch (a) {
     case '': page = <TodayPage />; break;
-    case 'unit': page = <TodayPage unit={b}/>; break;
-    case 'guide': page = <Guide key={b} id={b}/>; break;
-    case 'check': page = <Checkpoint key={b} id={b}/>; break;
-    case 'journal': page = <Journal/>; break;
-    case 'path': page = b==='review' ? <CourseReview/> : b==='roles' ? <RoleShelf selected={c} jobKey={d}/> : b==='videos' ? <VideoShelf selected={c} /> : <PathPage key={b} listing={b==='find'} weekParam={Number(b==='find'?c:b)} />; break;
+    case 'unit': page = <TodayPage unit={b} />; break;
+    case 'guide': page = <Guide key={b} id={b} />; break;
+    case 'check': page = <Checkpoint key={b} id={b} />; break;
+    case 'journal': page = <Journal />; break;
+    case 'path': page = b === 'review' ? <CourseReview /> : b === 'roles' ? <RoleShelf selected={c} jobKey={d} /> : b === 'videos' ? <VideoShelf selected={c} /> : <PathPage key={b} listing={b === 'find'} weekParam={Number(b === 'find' ? c : b)} />; break;
     case 'books': page = <Library subject={b} />; break;
     case 'read': page = <Reader id={b} start={c} />; break;
     case 'words': page = <Words start={b} />; break;
     case 'mini': page = <Micro key={b} id={b} />; break;
     case 'shift': page = <Shift id={b} />; break;
+    case 'shift-loop': page = <ShiftBeatEngine mode={b} />; break;
+    case 'radio': page = <WalkRadio />; break;
     case 'more': page = <MorePage find={() => setPal(true)} />; break;
     case 'account': page = <AccountPage section={b} bookId={c} />; break;
     case 'notion-done': page = <NotionDonePage payload={h.slice('/notion-done/'.length)} />; break;
@@ -168,7 +271,7 @@ export default function App() {
     case 'daily': page = <DailyPage />; break;
     case 'b2': page = <B2Page />; break;
     case 'portfolio': page = <PortfolioPage />; break;
-    case 'ep': page = <EpisodePage key={b} id={b} minute={c==='minute'} />; break;
+    case 'ep': page = <EpisodePage key={b} id={b} minute={c === 'minute'} />; break;
     case 'clip': page = <ClipPage key={b} id={b} />; break;
     case 'clips': page = <ClipsPage />; break;
     case 'placement': page = <PlacementPage />; break;
@@ -196,59 +299,87 @@ export default function App() {
     case 'tutor': page = <TutorPage temporary={b === 'quick'} />; break;
     default: page = <TodayPage />;
   }
-  const tab = TABS.find((t) => t.match.includes(a)) ?? TABS[TABS.length - 1];
-  const practice = (route==='path' && b==='roles' && !!c && (c!=='denali'||!!d)) || ['ep', 'read', 'words', 'shift', 'mini', 'guide', 'check', 'tutor'].includes(route);
-  const hideTutorFab = ['home','unit','journal','books','tutor','more','account','privacy','path','pet','ep','mock','toeic','placement','games','lesson','run','settings','friends','course','interview','daily','survival','calm'].includes(route);
+
+  const tab = TABS.find((t) => t.match.includes(a)) ?? TABS[0];
+  const practice = isFocusRoute || ['words', 'tutor'].includes(route);
+  const hideTutorFab = ['home', 'unit', 'journal', 'books', 'tutor', 'more', 'account', 'privacy', 'path', 'pet', 'ep', 'mock', 'toeic', 'placement', 'games', 'lesson', 'run', 'settings', 'friends', 'course', 'interview', 'daily', 'survival', 'calm', 'shift-loop', 'radio'].includes(route);
+  const mountFloatingSidekick = inFocusStudio && route !== 'read';
+
   return (
     <ErrorBoundary scope="app" resetKey={h}>
-      <div className="app-shell docked">
-      <a href="#main" className="sr-skip">ข้ามไปยังเนื้อหาหลัก</a>
-      <header className="top">
-        <button className="brand" onClick={() => go('/')}><span className="early-symbol" aria-hidden="true">
-          <svg width="37" height="37" viewBox="0 0 40 40" fill="none"><path d="M4 21Q6 9 18 13C21 2 35 6 34 17Q36 30 23 34Q10 37 4 21" fill="#c72f49" />
-          <path d="M2 17q9 5 21 4-4 11-14 6Z" fill="#f68d63"/><path d="m32 15 7 4-7 3Z" fill="#efa527"/><circle fill="#fff6de" cx="27" cy="15" r="4"/><circle fill="#44222a" cx="28" cy="15" r="2"/><path d="m15 33-1 4m10-4 1 4" stroke="#ae5c23" strokeWidth="2" strokeLinecap="round"/></svg>
-          </span>{APP_NAME}<small className="brand-sub">BU</small></button>
-        <button className="find-btn" onClick={() => setPal(true)} aria-label="ค้นหาด่วน" aria-haspopup="dialog" aria-expanded={pal} title="ค้นหาด่วน (⌘K หรือ /)"><Icon name="search" size={19}/><span>ค้นหาด่าน คลิป หรือหนังสือ</span><kbd>{/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K'}</kbd></button>
-        <div className="top-tools">
-          <span className="sound-spot">
-            <button className={`sound-toggle ${s.music ? 'on' : ''}`} aria-pressed={s.music} title={s.music ? 'ปิดเสียงประกอบ' : 'เปิดเสียงประกอบ'} onClick={() => setSettings({ music: !s.music })}>
-              <span className="eq" aria-hidden="true"><i /><i /><i /></span><span className="sr">เสียงประกอบ</span>
-            </button>
+      <div className={`app-shell docked${inFocusStudio ? ' focus-studio' : ''}`}>
+        <a href="#main" className="sr-skip">ข้ามไปยังเนื้อหาหลัก</a>
 
-          </span>
-          <PetStatusPill />
-          <XpChip xp={p.xp} />
-          <MeBadge />
+        {isFocusRoute && (
+          <FocusFlowBar
+            route={route}
+            navVisible={showFocusNav}
+            onToggleNav={() => setShowFocusNav((v) => !v)}
+          />
+        )}
+
+        <header className="top">
+          <button className="brand" onClick={() => go('/')}><span className="early-symbol" aria-hidden="true">
+            <svg width="37" height="37" viewBox="0 0 40 40" fill="none"><path d="M4 21Q6 9 18 13C21 2 35 6 34 17Q36 30 23 34Q10 37 4 21" fill="#c72f49" />
+              <path d="M2 17q9 5 21 4-4 11-14 6Z" fill="#f68d63" /><path d="m32 15 7 4-7 3Z" fill="#efa527" /><circle fill="#fff6de" cx="27" cy="15" r="4" /><circle fill="#44222a" cx="28" cy="15" r="2" /><path d="m15 33-1 4m10-4 1 4" stroke="#ae5c23" strokeWidth="2" strokeLinecap="round" /></svg>
+          </span>{APP_NAME}<small className="brand-sub">BU</small></button>
+          <button className="find-btn" onClick={() => setPal(true)} aria-label="ค้นหาด่วน" aria-haspopup="dialog" aria-expanded={pal} title="ค้นหาด่วน (⌘K หรือ /)"><Icon name="search" size={19} /><span>ค้นหาด่าน คลิป หรือหนังสือ</span><kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd></button>
+          <div className="top-tools">
+            <span className="sound-spot">
+              <button className={`sound-toggle ${s.music ? 'on' : ''}`} aria-pressed={s.music} title={s.music ? 'ปิดเสียงประกอบ' : 'เปิดเสียงประกอบ'} onClick={() => setSettings({ music: !s.music })}>
+                <span className="eq" aria-hidden="true"><i /><i /><i /></span><span className="sr">เสียงประกอบ</span>
+              </button>
+            </span>
+            <PetStatusPill />
+            <XpChip xp={p.xp} />
+            <MeBadge />
+            <ProfileHubMenu open={hubOpen} onToggle={() => setHubOpen((v) => !v)} onClose={() => setHubOpen(false)} />
+          </div>
+          {xmas && s.season === 'on' && <Season />}
+        </header>
+
+        <div className="fx-scroll" aria-hidden="true" />
+        <div className="fx-bg" aria-hidden="true"><i /><i /><i /></div>
+        {xmas && s.season === 'on' && !practice && route !== 'tutor' && <Snow />}
+        <SoundStatus practice={practice || route === 'home' || route === 'unit' || route === 'books'} />
+        {pal && <Suspense fallback={null}><Palette onClose={() => setPal(false)} /></Suspense>}
+        <NotionAutoLog />
+        {TUTOR_API && !practice && !hideTutorFab && <button className="tutor-fab" onClick={() => { sessionStorage.setItem('eb-tutor-from', location.hash); go('/tutor'); }} title="ถาม Mr.Pete"><span aria-hidden="true">🎓</span><b>ถาม Mr.Pete</b></button>}
+
+        <div className="study-viewport">
+          <LoanDesk view={['home', 'unit', 'books', 'read'].includes(route) ? h : null}>
+            <main id="main" tabIndex={-1} className="wrap">
+              {syncError && route !== 'account' && (
+                <div className="eb-paper eb-between" role="status" style={{ marginBottom: 12, padding: '10px 14px', gap: 12 }}>
+                  <small>{syncError === 'size' ? 'ข้อมูลเกินพื้นที่ซิงก์ ควรสำรองเป็นไฟล์ไว้ในเครื่อง' : 'ยังซิงก์ขึ้นคลาวด์ไม่สำเร็จ ข้อมูลในเครื่องยังอยู่ครบ'}</small>
+                  <button type="button" className="eb-link" onClick={() => go('/account')}>ดูบัญชี <Icon name="next" size={14} /></button>
+                </div>
+              )}
+              <ErrorBoundary scope="page" resetKey={h}>
+                <div className="page-in" key={entry}><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></div>
+              </ErrorBoundary>
+            </main>
+          </LoanDesk>
+          {!practice && <footer className="foot">
+            <Disclaimer />
+            <p>เตรียมตัวจากรายละเอียดหลักสูตร สาขาวิชาภาษาอังกฤษ (V.67.3), Year Plan 2570 และปฏิทินการศึกษา 2570 ที่มหาวิทยาลัยเผยแพร่ เนื้อหาจริงในห้องขึ้นกับอาจารย์ผู้สอน วันที่อาจเปลี่ยนตามประกาศของมหาวิทยาลัย</p>
+            <p className="small">เว็บนี้ใช้ reCAPTCHA ป้องกันบอต ภายใต้<a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">นโยบายความเป็นส่วนตัว</a>และ<a href="https://policies.google.com/terms" target="_blank" rel="noreferrer">ข้อกำหนด</a>ของ Google</p>
+          </footer>}
         </div>
-        {xmas && s.season === 'on' && <Season />}
-      </header>
-      <div className="fx-scroll" aria-hidden="true" />
-      <div className="fx-bg" aria-hidden="true"><i /><i /><i /></div>
-      {xmas && s.season === 'on' && !practice && route !== 'tutor' && <Snow />}
-      <SoundStatus practice={practice || route === 'home' || route === 'unit' || route === 'books'} />
-      {pal && <Suspense fallback={null}><Palette onClose={() => setPal(false)} /></Suspense>}
-      <NotionAutoLog />
-      {TUTOR_API && !practice && !hideTutorFab && <button className="tutor-fab" onClick={() => { sessionStorage.setItem('eb-tutor-from', location.hash); go('/tutor'); }} title="ถาม Mr.Pete"><span aria-hidden="true">🎓</span><b>ถาม Mr.Pete</b></button>}
-      <div className="study-viewport">
-      <LoanDesk view={['home','unit','books','read'].includes(route) ? h : null}><main id="main" tabIndex={-1} className="wrap">
-        {syncError && route !== 'account' && (
-          <div className="eb-paper eb-between" role="status" style={{ marginBottom: 12, padding: '10px 14px', gap: 12 }}>
-            <small>{syncError === 'size' ? 'ข้อมูลเกินพื้นที่ซิงก์ ควรสำรองเป็นไฟล์ไว้ในเครื่อง' : 'ยังซิงก์ขึ้นคลาวด์ไม่สำเร็จ ข้อมูลในเครื่องยังอยู่ครบ'}</small>
-            <button type="button" className="eb-link" onClick={() => go('/account')}>ดูบัญชี <Icon name="next" size={14} /></button>
+
+        {mountFloatingSidekick && (
+          <div className="focus-sidekick-dock">
+            <PetSidekick />
           </div>
         )}
-        <ErrorBoundary scope="page" resetKey={h}>
-          <div className="page-in" key={entry}><Suspense fallback={<div className="center pad">กำลังโหลด…</div>}>{page}</Suspense></div>
-        </ErrorBoundary>
-      </main></LoanDesk>
-      {!practice && <footer className="foot">
-        <Disclaimer />
-        <p>เตรียมตัวจากรายละเอียดหลักสูตร สาขาวิชาภาษาอังกฤษ (V.67.3), Year Plan 2570 และปฏิทินการศึกษา 2570 ที่มหาวิทยาลัยเผยแพร่ เนื้อหาจริงในห้องขึ้นกับอาจารย์ผู้สอน วันที่อาจเปลี่ยนตามประกาศของมหาวิทยาลัย</p>
-        <p className="small">เว็บนี้ใช้ reCAPTCHA ป้องกันบอต ภายใต้<a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">นโยบายความเป็นส่วนตัว</a>และ<a href="https://policies.google.com/terms" target="_blank" rel="noreferrer">ข้อกำหนด</a>ของ Google</p>
-      </footer>}
-      </div>
+
         <nav className="study-dock" aria-label="เมนูหลัก">
-          {TABS.map((t) => <button key={t.path} className={tab === t ? 'on' : ''} aria-current={tab === t ? 'page' : undefined} onClick={() => go(`/${t.path}`)}><span aria-hidden="true"><Icon name={t.icon} size={23}/></span>{t.label}</button>)}
+          {TABS.map((t) => (
+            <button key={t.path} className={tab === t ? 'on' : ''} aria-current={tab === t ? 'page' : undefined} onClick={() => go(`/${t.path}`)}>
+              <span aria-hidden="true"><Icon name={t.icon} size={23} /></span>
+              {t.label}
+            </button>
+          ))}
         </nav>
       </div>
     </ErrorBoundary>

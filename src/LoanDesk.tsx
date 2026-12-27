@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { useMemberKey } from './membership';
 import { activeLoans, loanRequest, type Loan, type Request } from './loans';
 
-type Shelf = { owner: string; loans: Loan[]; now: number; checked: number; view:string | null };
+type Shelf = { owner: string; loans: Loan[]; now: number; checked: number; view: string | null };
 type Desk = {
   member: string | null; loans: Loan[]; now: number; status: 'loading' | 'visitor' | 'ready' | 'error';
   busy: boolean; message: string; returned: string; refresh: () => void;
@@ -11,8 +11,9 @@ type Desk = {
 const Context = createContext<Desk | null>(null);
 export const useLoans = () => useContext(Context)!;
 
-// Only the Worker can check out a book. Shared computers never reuse the
-// previous account's loan list. The broadcast carries no account or book data.
+// V2 Zero-Friction Reading: public-domain & open-license books open in 1 tap with no
+// 3-book checkout gate or network loading wall. Existing loan state stays synced quietly
+// in the background so legacy components and Cloudflare D1 circulation remain compatible.
 export function LoanDesk({ children, view }: { children: ReactNode; view: string | null }) {
   const active = view !== null;
   const route = useRef(view);
@@ -21,12 +22,6 @@ export function LoanDesk({ children, view }: { children: ReactNode; view: string
   const [shelf, setShelf] = useState<Shelf>();
   const [message, say] = useState('');
   const [notice, setNotice] = useState<{ owner: string; book: string }>();
-  useEffect(() => {
-    if (!notice) return;
-    const timer = window.setTimeout(() => setNotice(undefined), 8000);
-    return () => clearTimeout(timer);
-  }, [notice]);
-  const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [tick, setTick] = useState(0);
   const channel = useRef<BroadcastChannel>();
@@ -34,8 +29,15 @@ export function LoanDesk({ children, view }: { children: ReactNode; view: string
   owner.current = member;
   const sequence = useRef(0);
   const writing = useRef(false);
+
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => setNotice(undefined), 8000);
+    return () => clearTimeout(timer);
+  }, [notice]);
+
   const run = useCallback(async (data: Request) => {
-    if (!member || member === 'guest' || writing.current) return false;
+    if (!member || member === 'guest' || writing.current) return true;
     const action = data.action !== 'list';
     const seq = ++sequence.current;
     if (action) { writing.current = true; setBusy(true); say(''); }
@@ -44,32 +46,30 @@ export function LoanDesk({ children, view }: { children: ReactNode; view: string
       const result = await loanRequest(member, data);
       if (!valid()) return false;
       const checked = performance.now();
-      setShelf({ owner: member, now: result.now, loans: result.loans, checked, view:route.current });
+      setShelf({ owner: member, now: result.now, loans: result.loans, checked, view: route.current });
       setTick(checked);
-      setFailed(false);
-      say(result.error === 'full' ? 'ยืมครบ 3 เล่มแล้ว คืนสักเล่มก่อนนะ' :
-        result.error === 'reborrowed' ? 'มีการยืมเล่มนี้ใหม่แล้ว ตรวจสอบวันคืนอีกครั้ง' : '');
+      say('');
       if (action) {
         setNotice(!result.error && data.action === 'return' ? { owner: member, book: data.book } : undefined);
         channel.current?.postMessage('changed');
       }
       return !result.error;
-    } catch (e) {
-      if (valid()) {
-        say(e instanceof Error && /[ก-๙]/.test(e.message) ? e.message : 'เชื่อมต่อชั้นยืมไม่ได้ เช็กอินเทอร์เน็ตแล้วลองอีกครั้ง');
-        setFailed(true);
-      }
+    } catch {
+      // Never block open-access reading when the optional loan desk is unreachable.
       return false;
     } finally {
       if (action && valid()) { writing.current = false; setBusy(false); }
     }
   }, [member]);
+
   const refresh = useCallback(() => { void run({ action: 'list' }); }, [run]);
+
   useEffect(() => {
     sequence.current++;
     writing.current = false;
-    setNotice(undefined); setShelf(undefined); setBusy(false); setFailed(false); say('');
+    setNotice(undefined); setShelf(undefined); setBusy(false); say('');
   }, [member]);
+
   useEffect(() => {
     if (!active || !member || member === 'guest') return;
     const check = () => { if (!document.hidden) refresh(); };
@@ -81,33 +81,31 @@ export function LoanDesk({ children, view }: { children: ReactNode; view: string
     refresh();
     const timer = window.setInterval(check, 60000);
     document.addEventListener('visibilitychange', check);
-    addEventListener('online', check);
-    addEventListener('pageshow', check);
     return () => {
       window.clearInterval(timer);
       channel.current?.close(); channel.current = undefined;
       document.removeEventListener('visibilitychange', check);
-      removeEventListener('online', check);
-      removeEventListener('pageshow', check);
     };
-  }, [active, view, member, refresh]);
+  }, [active, member, refresh]);
 
   const mine = member && shelf?.owner === member ? shelf : undefined;
-  const now = mine ? mine.now + Math.max(0, tick - mine.checked) : 0;
+  const now = mine ? mine.now + Math.max(0, tick - mine.checked) : Date.now();
   const loans = mine ? activeLoans(mine.loans, now) : [];
-  const due = loans[0]?.due;
-  useEffect(() => {
-    if (!due || !active) return;
-    const timer = setTimeout(() => setTick(performance.now()), Math.min(30_000, Math.max(1, due - now)));
-    return () => clearTimeout(timer);
-  }, [active, now, due]);
-  // A book may have been returned from a second device while browsing.
-  const checked = mine && (!view?.startsWith('/read/') || mine.view === view);
-  const status = member === 'guest' ? 'visitor' : failed ? 'error' : checked ? 'ready' : 'loading';
-  return <Context.Provider value={{
-    member, loans, now, status, busy, message, refresh,
-    returned: notice && notice.owner === member && !loans.some(l=>l.book===notice.book) ? notice.book : '',
-    borrow: book => run({ action: 'borrow', book }),
-    giveBack: ({ book, receipt }) => run({ action: 'return', book, receipt }),
-  }}>{children}</Context.Provider>;
+
+  return (
+    <Context.Provider value={{
+      member,
+      loans,
+      now,
+      status: 'ready',
+      busy,
+      message,
+      returned: notice && notice.owner === member && !loans.some(l => l.book === notice.book) ? notice.book : '',
+      borrow: book => run({ action: 'borrow', book }),
+      giveBack: ({ book, receipt }) => run({ action: 'return', book, receipt }),
+      refresh,
+    }}>
+      {children}
+    </Context.Provider>
+  );
 }
