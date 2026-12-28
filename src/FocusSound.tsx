@@ -11,7 +11,44 @@ const INFO = {
   sky: 'เปียโนช้า ๆ · อ่านหนังสือ',
   focus: 'เสียงพื้นหลังเบามาก · ไม่มีทำนอง',
 };
-const trackName = (id: TrackId) => id === 'focus' ? 'เสียงโฟกัส' : TRACKS[id]?.name_th ?? 'เพลง';
+export const trackName = (id: TrackId) => id === 'focus' ? 'เสียงโฟกัส' : TRACKS[id]?.name_th ?? 'เพลง';
+
+export function MusicControls({ more = false }: { more?: boolean }) {
+  const { s, setSettings } = useStore();
+  const active = s.music && s.musicVol > 0;
+  const pick = (track: TrackId) => {
+    if (active && s.musicTrack === track) setSettings({ music: false });
+    else setSettings({ music: true, musicTrack:track, musicVol:s.musicVol || 0.35 });
+  };
+  const extra = (Object.keys(TRACKS) as TrackId[]).filter(id => !CHOICES.some(t => t === id));
+  const volume = Math.round((s.musicVol || .35) * 100);
+  return <>
+    <div className="camp-tracks">
+      {CHOICES.map(id => {
+        const playing = active && id === s.musicTrack;
+        return <button type="button" key={id} aria-pressed={playing} onClick={() => pick(id)}>
+          <i><Icon name={playing ? 'wave' : 'play'} size={18} filled={!playing}/></i>
+          <span><b>{trackName(id)}</b><small>{INFO[id]}</small></span>
+          {playing && <Icon name="check" size={19}/>}
+        </button>;
+      })}
+    </div>
+    {more && <label className="pref-field">เสียงอื่น ๆ
+      <select value={extra.includes(s.musicTrack) ? s.musicTrack : ''}
+        onChange={e => pick(e.target.value as TrackId)}>
+        <option value="" disabled>บรรยากาศธรรมชาติและเพลงตามฤดูกาล</option>
+        {extra.map(id => <option key={id} value={id}>{trackName(id)}</option>)}
+      </select>
+      {extra.includes(s.musicTrack) && <small>{TRACKS[s.musicTrack].note_th}</small>}
+    </label>}
+    <label className="camp-volume">
+      <span>ความดัง</span>
+      <input type="range" min={5} max={100} step={5} value={volume} aria-label="ความดังเพลง" aria-valuetext={volume + '%'}
+        onChange={e => setSettings({musicVol:Number(e.target.value)/100})}/>
+      <output>{volume}%</output>
+    </label>
+  </>;
+}
 
 export function FocusAudioPill() {
   const { s, setSettings } = useStore();
@@ -19,10 +56,6 @@ export function FocusAudioPill() {
   const title = useId();
   const active = s.music && s.musicVol > 0;
   const name = trackName(s.musicTrack);
-  const pick = (track: TrackId) => {
-    if (active && s.musicTrack === track) setSettings({ music: false });
-    else setSettings({ music: true, musicTrack:track, musicVol:s.musicVol || 0.35 });
-  };
   return <>
     <button type="button" className="camp-sound" data-on={active} aria-haspopup="dialog"
       aria-label={'เพลงประกอบ · ' + (active ? name : 'ปิด')} title="เพลงประกอบและระดับเสียง"
@@ -43,25 +76,10 @@ export function FocusAudioPill() {
             <p>เพลงจะเบาลงตอนฟังเสียงอ่าน และเงียบตอนใช้ไมค์</p>
           </div>
         </div>
-        <div className="camp-tracks">
-          {CHOICES.map(id => {
-            const playing = active && id === s.musicTrack;
-            return <button type="button" key={id} aria-pressed={playing} onClick={() => pick(id)}>
-              <i><Icon name={playing ? 'wave' : 'play'} size={18} filled={!playing}/></i>
-              <span><b>{trackName(id)}</b><small>{INFO[id]}</small></span>
-              {playing && <Icon name="check" size={19}/>}
-            </button>;
-          })}
-        </div>
-        <label className="camp-volume">
-          <span>ความดัง</span>
-          <input type="range" min={5} max={100} step={5} value={Math.round(s.musicVol*100)}
-            onChange={e => setSettings({musicVol:Number(e.target.value)/100})}/>
-          <output>{Math.round(s.musicVol*100)}%</output>
-        </label>
+        <MusicControls/>
         <div className="camp-row">
           <button type="button" className="camp-quiet" onClick={() => setSettings({music:false})}
-            disabled={!active}>{active ? 'ปิดเพลง' : 'ปิดเสียงอยู่'}</button>
+            disabled={!active && !s.focusAuto}>{active ? 'ปิดเพลง' : s.focusAuto ? 'ปิดเล่นอัตโนมัติ' : 'ปิดเสียงอยู่'}</button>
           <button type="button" className="camp-action" onClick={() => dialog.current?.close()}>กลับไปเรียน</button>
         </div>
       </div>

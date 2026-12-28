@@ -27,7 +27,7 @@
   outline:3px solid var(--camp-ring);outline-offset:3px
 }
 :root[data-look] .docked .study-viewport {scrollbar-gutter:stable;scrollbar-color:var(--l-line) transparent}
-:root[data-look]:is([data-route=home],[data-route=pet],[data-route=books],[data-route=path],[data-route=journal],[data-route=more]) .docked main.wrap {
+:root[data-look]:is([data-route=home],[data-route=pet],[data-route=books],[data-route=path],[data-route=journal],[data-route=more],[data-route=settings]) .docked main.wrap {
   width:100%;max-width:1216px;margin:0 auto;padding:24px clamp(22px,3.1vw,46px) 32px;
 }
 :root[data-look] .app-shell.docked .top {
@@ -75,7 +75,7 @@
   :root[data-look] .app-shell.docked .top .find-btn {background:none;border:none;justify-content:center;flex:none;min-width:40px;width:40px;padding:0;margin:0}
   :root[data-look] .docked .top .find-btn :is(span,kbd),:root[data-look] .docked .top .lv {display:none}
   :root[data-look] .docked .top .brand{margin-right:auto}
-  :root[data-look]:is([data-route=home],[data-route=pet],[data-route=books],[data-route=path],[data-route=journal],[data-route=more]) .docked main.wrap{padding:14px clamp(12px,3.6vw,20px) 22px}
+  :root[data-look]:is([data-route=home],[data-route=pet],[data-route=books],[data-route=path],[data-route=journal],[data-route=more],[data-route=settings]) .docked main.wrap{padding:14px clamp(12px,3.6vw,20px) 22px}
   :root[data-look] .app-shell.docked .top .top-tools {gap:2px}
   :root[data-look] .app-shell.docked .top .brand small {display:none}
   :root[data-look] .app-shell.docked .top .hub-trigger {border:0;min-width:38px;width:38px;padding:0;justify-content:center}
@@ -170,6 +170,17 @@
   padding:16px clamp(12px,1.45vw,22px);border-radius:18px;line-height:1.45;color:var(--l-ink);
 }
 .camp-game i{display:grid;place-items:center;width:53px;height:53px;flex:none;border-radius:17px;background:#def0ff;color:#225782}
+.camp-game[data-icon=cutlery] i {background:#ffe8e4;color:#aa3b27}
+@media (min-width:701px) {
+  .camp-games:has(>.camp-game:nth-child(4)) {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1190px) {
+  .camp-games:has(>.camp-game:nth-child(4)) {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  :root[data-look] .camp-games:has(>.camp-game:nth-child(4)) .camp-game {gap:11px;padding:14px}
+  .camp-games:has(>.camp-game:nth-child(4)) .camp-game i{width:44px;height:44px;border-radius:14px}
+  .camp-games:has(>.camp-game:nth-child(4)) .camp-game small{font-size:13px}
+  .camp-games:has(>.camp-game:nth-child(4)) .camp-game>svg{display:none}
+}
 .camp-game[data-icon=speak] i {background:#ffedd5;color:#984810}
 .camp-game[data-icon=speech] i {background:#eae6ff;color:#564495}
 .camp-game>svg{margin-left:auto;flex:none;color:var(--l-muted)}
@@ -179,19 +190,18 @@
 .camp-overview {display:grid;grid-template-columns:minmax(0,2.05fr) minmax(300px,1fr);gap:var(--gap);align-items:start;margin-top:4px}
 .camp-overview .camp-stack {min-width:0}
 .camp-shelf .camp-row{margin-bottom:16px}
-.camp-picks {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.3vw,20px)}
+.camp-picks {display:grid;gap:clamp(12px,1.3vw,20px)}
 :root[data-look] .camp-picks button {
   display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:0;background:none;gap:0;
   border-radius:9px;box-shadow:none;padding:0;min-width:0;color:var(--l-ink);
 }
 .camp-book {border-radius:6px 11px 11px 6px;display:block;position:relative;width:100%;aspect-ratio:3/4;background:var(--l-tag);overflow:hidden;box-shadow:0 1px 1px #0000000d,0 4px 9px #00000012;transition:transform .3s var(--camp-timing)}
 .camp-book:after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0002,#fff2 2%,#0001 4%,transparent 6%);pointer-events:none}
-.camp-book :is(.lib-cover,.bound-cover,.real-pdf-cover,.lib-cover img,.real-pdf-cover img){display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0;transform:none}
-.camp-book .lib-cover-badge{display:none}
+.camp-book .spine-img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0;transform:none}
 .camp-picks b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font:600 15px/1.4 var(--font-head);margin:12px 0 3px}
-:root[data-look] .camp-reading,:root[data-look] .camp-review>button{display:flex;width:100%;padding:11px 0;gap:10px;background:none;color:var(--l-green);border:0;border-radius:0;box-shadow:none;border-top:1px solid var(--l-line);font:500 15px/1.5 var(--font-head)}
-.camp-reading b,.camp-review b{color:var(--l-ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.camp-reading span,.camp-review button span{margin-left:auto;color:var(--l-muted);font:400 14px/1.4 var(--font-body)}
+:root[data-look] .camp-review>button{display:flex;width:100%;padding:11px 0;gap:10px;background:none;color:var(--l-green);border:0;border-radius:0;box-shadow:none;border-top:1px solid var(--l-line);font:500 15px/1.5 var(--font-head)}
+.camp-review b{color:var(--l-ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.camp-review button span{margin-left:auto;color:var(--l-muted);font:400 14px/1.4 var(--font-body)}
 .camp-review .camp-row{margin-bottom:8px}
 .camp-week {display:flex;justify-content:space-between;gap:3px;list-style:none;margin:15px 0;padding:0}
 .camp-week li {display:grid;gap:7px;justify-items:center;font:500 13px/1.2 var(--font-head);color:var(--l-muted)}
@@ -255,9 +265,8 @@
   .camp-overview{margin-top:0}
   .camp-page .camp-paper{padding:15px}
   .camp-shelf .camp-row {margin-bottom:10px}
-  .camp-picks{grid-template-columns:repeat(4, minmax(112px,32%));overflow-x:auto;scroll-snap-type:x proximity;padding:4px 0 8px;scrollbar-width:thin}
-  .camp-picks button {scroll-snap-align:start}
-  .camp-picks b{font-size:14px}
+  .camp-picks{padding:4px 0}
+  .camp-picks b{font-size:14px;hyphens:auto}
   .camp-picks small {font-size:13px}
 }
 @media(max-width:384px){
@@ -362,13 +371,14 @@
 :root[data-look] .camp-room-info input {min-height:46px;min-width:0;flex:1;border:1px solid var(--l-line);border-radius:12px;background:var(--l-paper);color:var(--l-ink);font:400 16px/1.6 var(--font-body);padding:8px 12px}
 .camp-custom>p,.camp-pantry>p {margin-top:6px}
 .camp-custom .camp-picker{margin:17px 0 20px}
-.camp-poses {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:11px 0}
+.camp-poses {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:11px 0}
 :root[data-look] .camp-poses button,:root[data-look] .camp-dishes button{
   gap:4px;flex-direction:column;justify-content:center;background:none;border-radius:11px;
   border:1px solid transparent;box-shadow:none;font:500 12px/1.4 var(--font-head);padding:6px 2px;color:var(--l-ink);overflow-wrap:anywhere;
 }
+:root[data-look] .camp-poses button{font-size:13px;background:var(--l-paper)}
 :root[data-look] .camp-poses button[aria-pressed=true]{border-color:var(--l-green);background:var(--l-tag);color:var(--l-green)}
-.camp-poses img {width:100%;max-width:66px;aspect-ratio:1;height:auto;transition:translate .24s var(--camp-timing)}
+.camp-poses img {width:100%;max-width:57px;aspect-ratio:1;height:auto;transition:translate .24s var(--camp-timing)}
 .camp-dishes {display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
 :root[data-look] .camp-dishes button {padding:6px 12px;background:var(--l-paper);border-color:var(--l-line)}
 .camp-dishes button span{font-size:25px}
@@ -391,7 +401,6 @@
 :root[data-look] .focus-sidekick-dock {width:auto;max-width:calc(100% - 36px)}
 :root[data-look] .focus-sidekick-dock :is(.camp-corner,.camp-helper){pointer-events:auto}
 @media(max-width:940px){
- .camp-poses{grid-template-columns:repeat(3,minmax(0,1fr))}
  .camp-poses img{width:50px}
  .camp-room-info{padding:17px}
 }
@@ -563,4 +572,58 @@
 @media(prefers-reduced-motion:no-preference) {
   .postcard-scene {animation:camp-fade-in .35s var(--camp-timing) both}
   @keyframes camp-fade-in {from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:none}}
+}
+
+/* Today keeps the last open page above a changeable selection of covers. */
+.camp-shelf {container-type:inline-size}
+.camp-shelf > .camp-row {margin-bottom:9px}
+:root[data-look] .camp-shelf .camp-link {text-decoration:none;display:inline-flex;gap:4px;align-items:center}
+.shelf-options {display:flex;gap:5px;margin-bottom:9px;align-items:center}
+:root[data-look] .shelf-options button {
+  padding:7px 11px;min-height:40px;border-radius:11px;border:0;box-shadow:none;
+  background:transparent;color:var(--l-muted);font:500 14px/1.4 var(--font-head);white-space:nowrap
+}
+:root[data-look] .shelf-options button:is([aria-pressed=true],:hover) {color:var(--l-green);background:var(--l-tag)}
+:root[data-look] .shelf-options button.shelf-rotate {display:grid;place-items:center;margin-left:auto;color:var(--l-green);
+  min-width:40px;padding:0;border:1px solid var(--l-line)}
+:root[data-look] .shelf-continue,:root[data-look] .shelf-loans button {display:grid;align-items:center;
+  color:var(--l-green);box-shadow:none;border:0;border-radius:13px;
+  font:500 15px/1.45 var(--font-head);text-align:left;gap:12px;width:100%;min-height:45px}
+:root[data-look] .shelf-continue {grid-template-columns:auto minmax(0,1fr) auto;padding:10px 13px;background:var(--l-tag);margin-bottom:9px}
+.shelf-continue b,.shelf-loans span {color:var(--l-ink);font-weight:500;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.shelf-continue small,.shelf-loans small {font:500 13px/1.45 var(--font-body)}
+:root[data-look] .shelf-loans button {background:none;border-bottom:1px solid var(--l-line);grid-template-columns:minmax(0,1fr) auto;
+  padding:6px;border-radius:0}
+.shelf-loans {margin-bottom:10px}
+.spine-title {display:grid;grid-template-rows:auto minmax(0,1fr) auto;text-align:left;align-items:center;gap:6px;
+  width:100%;height:100%;padding:10% 11%;color:#fff6df;background:#245454;container-type:inline-size}
+.spine-title svg {color:#f5cc79}
+.spine-title[data-shelf="psychology"] {background:#68415c}
+.spine-title[data-shelf="money"] {background:#254b40}
+.spine-title>span {display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;
+  font:600 clamp(12px,13cqw,21px)/1.22 var(--font-head);overflow-wrap:anywhere}
+.camp-book .spine-title small {color:inherit;font-size:12px}
+@container (max-width:430px){
+  .shelf-options {gap:3px;justify-content:space-between}
+  :root[data-look] .shelf-options button {font-size:13px;padding-inline:4px}
+  :root[data-look] .shelf-options button.shelf-rotate {margin-left:0}
+}
+@container (max-width:345px) {
+  .camp-picks{gap:10px}
+  :root[data-look] .shelf-options button {padding-inline:3px}
+  .camp-picks .spine-title {padding:8% 10%;gap:3px}
+  .spine-title>span {-webkit-line-clamp:3}
+  .spine-title svg {width:18px;height:18px}
+  .camp-book .spine-title small {font-size:10px}
+}
+@container (max-width:289px) {
+  .shelf-options {display:grid;grid-template-columns:1fr 1fr 40px}
+  :root[data-look] .shelf-options button.shelf-rotate {grid-row:1/3;grid-column:3;height:100%}
+  :root[data-look] .shelf-options button {justify-content:center;padding-inline:2px;text-align:center}
+}
+@media(prefers-reduced-motion:no-preference){
+  .camp-picks .camp-book {animation:camp-fade-in .3s var(--camp-timing) backwards}
+  .camp-picks button:nth-child(2) .camp-book {animation-delay:35ms}
+  .camp-picks button:nth-child(3) .camp-book {animation-delay:70ms}
+  .camp-picks button:nth-child(4) .camp-book {animation-delay:105ms}
 }

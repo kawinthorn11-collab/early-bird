@@ -96,6 +96,7 @@ export function TodayLesson({ next, draft, gated, done }: {
 export function ShortPractices({ id }: { id?:string }) {
   const picks = [
     { icon: 'headset', title: 'ฟังแล้วเลือก', hint: 'เกมจับความหมาย', length: '3 ข้อ', to: id ? '/ear/' + id : '/ear' },
+    { icon: 'cutlery', title: 'ฟังแล้วเสิร์ฟ', hint: 'จัดถาดตามเสียง', length: '3 โต๊ะ', to: '/games/orders' },
     { icon: 'speak', title: 'ซ้อมพูดที่ร้าน', hint: 'ฟังแล้วพูดตาม', length: '90 วิ', to: '/shift-loop' },
     { icon: 'speech', title: 'คุยกับ Mr.Pete', hint: 'ซ้อมบทสนทนากับ AI', length: 'อิสระ', to: '/tutor' },
   ] as const;

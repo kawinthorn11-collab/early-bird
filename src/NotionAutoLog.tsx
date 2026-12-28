@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from './store';
 import { logActivity, notionLink, NotionFailure, sameLink, useNotion } from './notion';
-import { markLogged, receipt, unlogged } from './notionActivity';
 import { companionName } from './avatars';
 import { studyStreak } from './streak';
 import { todayISO } from './dates';
@@ -45,13 +44,18 @@ export function NotionAutoLog() {
       if(busy.current || !sameLink(link)) return;
       expedite.current=false;
       const animal = companionName(s.avatar);
-      const todo = unlogged(latest.current,animal,db).slice(0,BATCH);
-      if(!todo.length) { report('ready'); return; }
-      if (!navigator.onLine) { report('failed'); return; }
       busy.current=true;
-      report('syncing');
       let failed=false;
+      let more=false;
       try {
+        // The log needs full book and lesson details. Keep those off the launch
+        // path, especially for readers who haven't connected a notebook.
+        const { markLogged, receipt, unlogged } = await import('./notionActivity');
+        if (!sameLink(link) || notionLink()?.paused) return;
+        const todo = unlogged(latest.current,animal,db).slice(0,BATCH);
+        if(!todo.length) return;
+        if(!navigator.onLine) { failed=true; return; }
+        report('syncing');
         for(const a of todo) {
           if(!sameLink(link) || notionLink()?.paused) break;
           if(latest.current.notionLogged?.includes(receipt(a.key,db))) continue;
@@ -63,6 +67,7 @@ export function NotionAutoLog() {
           retryAt.current=0;
           await new Promise(resolve=>setTimeout(resolve,GAP_MS));
         }
+        more=unlogged(latest.current,animal,db).length>0;
       } catch(e) {
         failed=true;
         const after=e instanceof NotionFailure?e.retryAfter:0;
@@ -72,7 +77,7 @@ export function NotionAutoLog() {
         busy.current=false;
         const active=sameLink(link) && !notionLink()?.paused;
         report(active && failed ? 'failed' : 'ready');
-        if(!active || unlogged(latest.current,animal,db).length) setRetry(n=>n+1);
+        if(!active || more || (failed && navigator.onLine)) setRetry(n=>n+1);
       }
     },delay);
     return ()=>clearTimeout(timer);

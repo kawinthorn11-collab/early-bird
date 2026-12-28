@@ -12,7 +12,7 @@ The original Early Bird software code that the maintainer has the right to licen
 
 ## เริ่มใช้งาน
 
-[เปิด Early Bird](https://kawinthorn11-collab.github.io/early-bird/) เลือกฟังตัวอย่างของบทที่กำลังเรียน หรือกด **ฝึก 3 นาที** เพื่อซ้อมในร้านก่อน แว่นขยายด้านบนค้นได้ทั้งเลขด่าน รหัสคลิป วลี ชื่อหนังสือ และเมนู กด ⌘ K, Ctrl K หรือ / เพื่อเปิดจากแป้นพิมพ์
+[เปิด Early Bird](https://kawinthorn11-collab.github.io/early-bird/) เลือกฟังตัวอย่างของบทที่กำลังเรียน หรือเลือก **ฟังแล้วเสิร์ฟ** ในหัวข้อฝึกรอบสั้นเพื่อซ้อมรับออเดอร์ที่ร้าน แว่นขยายด้านบนค้นได้ทั้งเลขด่าน รหัสคลิป วลี ชื่อหนังสือ และเมนู กด ⌘ K, Ctrl K หรือ / เพื่อเปิดจากแป้นพิมพ์
 
 - [แผนที่บทเรียน](https://kawinthorn11-collab.github.io/early-bird/#/path) มี 246 ด่านใน 52 สัปดาห์และข้อสอบจำลอง 10 ชุด ฟังฉากสั้น จับวลี ดูคลิป เช็กความเข้าใจ แล้วฝึกใช้ทีละ 4 ข้อ กดพักหรือเลือกโฟกัสได้ มีบทสอนเต็มและชีท A4 ประจำด่าน
 - [สมุดฝึกฟัง A4 ด่านละหน้า](https://kawinthorn11-collab.github.io/early-bird/sheets/fieldbook.pdf) แตะหรือสแกน QR เพื่อฟังสถานการณ์ ลองตอบด้วยคำของตัวเอง มี [สรุปบทเรียนพร้อมแบบฝึกและเฉลย](https://kawinthorn11-collab.github.io/early-bird/sheets/all.pdf) ครบ 52 สัปดาห์
@@ -20,10 +20,11 @@ The original Early Bird software code that the maintainer has the right to licen
 - [สวมบทสนทนา](https://kawinthorn11-collab.github.io/early-bird/#/path/roles) 250 ฉากครบ 246 ด่าน ฟัง เลือกตัวละคร ลองตอบนอกบท แล้วเทียบกับตัวอย่าง หรือเริ่มที่ [สั่งเครื่องดื่ม](https://kawinthorn11-collab.github.io/early-bird/#/path/roles/T03-1)
 - [คลิปประจำด่าน](https://kawinthorn11-collab.github.io/early-bird/#/path/videos) 246 เรื่อง รวม [คลิปสั้นไม่เกิน 3 นาที](https://kawinthorn11-collab.github.io/early-bird/#/path/videos/short) 196 เรื่อง ชมผ่านตัวเล่น YouTube และเลือกฉบับ MP4 ที่ผู้จัดทำเผยแพร่ใน 193 บท
 - [ห้องสมุด](https://kawinthorn11-collab.github.io/early-bird/#/books) หนังสืออังกฤษ 500 เล่มใน 23 หมวด แบ่งเป็นหนังสือภาพพร้อมเสียง 212 เล่มและ PDF จากผู้จัดทำ 288 เล่ม ยืมได้ครั้งละ 3 เล่ม เล่มละ 7 วัน แตะคำเพื่อเก็บความหมายภาษาอังกฤษและตัวอย่าง
+- [ฟังแล้วเสิร์ฟ](https://kawinthorn11-collab.github.io/early-bird/#/games/orders) รับออเดอร์ 3 โต๊ะต่อรอบ ฝึกจาก 42 สถานการณ์ที่แต่งขึ้น สองระดับ เลือกซ้ำเฉพาะข้อที่พลาดได้
 - [ฟังแล้วเลือก](https://kawinthorn11-collab.github.io/early-bird/#/ear/C01) ฝึกจับใจความ เรียงวลี และตอบจากสถานการณ์ในบทเรียน 246 ด่าน หรือเล่น [เกมฝึกภาษา](https://kawinthorn11-collab.github.io/early-bird/#/games) แล้วฟังประโยคที่พลาดซ้ำ
 - [เข้ากะที่เดนาลี](https://kawinthorn11-collab.github.io/early-bird/#/shift) ฟังก่อนตอบ 60 สถานการณ์ ฝึกพูดตามและรับคำถามต่อเนื่อง เลือก [รอบสั้น](https://kawinthorn11-collab.github.io/early-bird/#/shift-loop/rescue) หรือ [เปิดวิทยุเดินฟัง](https://kawinthorn11-collab.github.io/early-bird/#/radio)
 - [Denali Stories](https://kawinthorn11-collab.github.io/early-bird/#/read/9101) อ่านเรื่องแรก A Glass of Water พร้อมเสียงทีละหน้า เก็บคำและทำแบบฝึกท้ายเล่ม
-- [เพื่อนร่วมเรียน](https://kawinthorn11-collab.github.io/early-bird/#/pet) เลือกหมู ชิบะ หรือฮัสกี้ เปิดเพลงจากไอคอนคลื่นเสียงด้านบน เพลงจะเบาลงขณะฟังบทเรียนและเงียบขณะอัดเสียง
+- [เพื่อนร่วมเรียน](https://kawinthorn11-collab.github.io/early-bird/#/pet) เลือกหมู ชิบะ หรือฮัสกี้ ตัวละ 9 ท่า เปิดเพลงจากไอคอนคลื่นเสียงด้านบนหรือ[หน้าตั้งค่า](https://kawinthorn11-collab.github.io/early-bird/#/settings) เพลงจะเบาลงขณะฟังบทเรียนและเงียบขณะอัดเสียง
 - [บันทึกการเรียน](https://kawinthorn11-collab.github.io/early-bird/#/journal) รวมรอบทวนด่าน คำศัพท์ และข้อฝึกที่ถึงกำหนด เชื่อม Notion ได้ตามต้องการ ดู [วิธีฝึกและแหล่งที่มา](DENALI.md)
 
 ## เตรียมตัวเรียนที่ BU

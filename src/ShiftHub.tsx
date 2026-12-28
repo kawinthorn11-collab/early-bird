@@ -11,6 +11,7 @@ import { go } from './ui';
 const kinds = ['ทั้งหมด', ...new Set(rounds.map(r => r.category))];
 const tools = [
   ['headset','ฟังแล้วเลือก','30 วินาที · 1 ฉาก','/shift-loop/rescue'],
+  ['cutlery','ฟังแล้วเสิร์ฟ','จัดถาดและทวนออเดอร์','/games/orders'],
   ['speak','ทวน 6 ข้อ','เลือกจับเวลาได้','/shift-loop/blitz'],
   ['speech','วิทยุเดินเล่น','ฟัง เว้นจังหวะ แล้วพูดตาม','/radio'],
 ] as const;

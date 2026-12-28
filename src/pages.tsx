@@ -1,21 +1,16 @@
 import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
 // Home teaser for the A2→B2 course, kept out of the first download
 const B2Teaser = lazy(() => import('./B2Page').then((m) => ({ default: m.B2Teaser })));
-import { useStore, dateKey, defaultSettings } from './store';
+import { useStore, dateKey } from './store';
 import { usePlan, readiness } from './usePlan';
-import { COHORTS, TRACKS, ESTIMATE_NOTE, SLOTS, SLOT_RULE_TH, calendar, courseByCode, defaultTermDates, itemCode, slotOptions, termOfCourse, totalCredits, type Cohort, type PlanItem, type Term, type Track } from './curriculum';
-import { unitById } from './courses';
+import { TRACKS, ESTIMATE_NOTE, SLOTS, SLOT_RULE_TH, calendar, courseByCode, itemCode, slotOptions, termOfCourse, totalCredits, type PlanItem, type Term } from './curriculum';
+import { unitHeading } from './courseOutline';
 import { timetable, nextClass, DAY_TH } from './timetable';
-import { daysBetween, thaiDate, thaiRange, isISODate } from './dates';
+import { daysBetween, thaiDate, thaiRange } from './dates';
 import type { TermStatus } from './schedule';
 import { Pip } from './characters';
-import { DailyQuestion } from './Speak';
-import { PROGRESS_KEY, emptyProgress } from './freshStart';
-import { exportAll, importAll, idbSet } from './db';
-import { signOutNow, useSignedIn } from './membership';
-import { Back, Card, Check, go } from './ui';
-import { setSfx, sfx, HAS_SERVER } from './audio';
-import { TRACKS as SOUNDS, type TrackId } from './music';
+import { Card, Check, go } from './ui';
+import { sfx } from './audio';
 import { reducedMotion } from './motion';
 
 const PIP_LINES = ['วันนี้ไม่ต้องเก่ง แค่เริ่ม', 'เตรียมโจทย์ไว้ 6 ข้อแล้ว', 'มีข้อพูดด้วย 1 ประโยค'];
@@ -129,14 +124,14 @@ function PrepCard() {
   const paceText = pace && (pace.perDay > 1 ? `วันละ ${pace.perDay} หน่วย` : pace.everyDays > 1 ? `1 หน่วยทุก ${pace.everyDays} วัน` : 'วันละ 1 หน่วย');
   if (first) {
     const todo = sched.todayUnits.filter((q) => !p.units[q.unitId]);
-    const u = unitById((todo[0] ?? first).unitId);
+    const u = unitHeading((todo[0] ?? first).unitId);
     const after = sched.queue.find((q) => !p.units[q.unitId] && !sched.todayUnits.includes(q));
     if (!todo.length) return (
       <div className="prep done">
         <span className="eyebrow">เตรียมวันนี้</span>
         <p className="prep-title"><Check size={22} /> หน่วยของวันนี้เสร็จแล้ว</p>
         <p className="small muted">ตามแผน {paceText} ก็ทันเปิดภาค</p>
-        {after && <button onClick={() => unitLink(after.unitId, after.code)}>ทำล่วงหน้าอีกหน่วย: {after.code} {unitById(after.unitId)?.title_th}</button>}
+        {after && <button onClick={() => unitLink(after.unitId, after.code)}>ทำล่วงหน้าอีกหน่วย: {after.code} {unitHeading(after.unitId)?.title_th}</button>}
       </div>
     );
     const q = todo[0];
@@ -155,7 +150,7 @@ function PrepCard() {
     <div className="prep rest">
       <span className="eyebrow">เตรียมวันนี้</span>
       <p className="prep-title">วันนี้ไม่มีหน่วยใหม่ พักได้</p>
-      <p className="small muted">หน่วยถัดไป {nextUnit.code} {unitById(nextUnit.unitId)?.title_th} ถึงคิว{sched.nextDue ? ` ${thaiDate(sched.nextDue, false)}` : ''} · แผน {paceText}</p>
+      <p className="small muted">หน่วยถัดไป {nextUnit.code} {unitHeading(nextUnit.unitId)?.title_th} ถึงคิว{sched.nextDue ? ` ${thaiDate(sched.nextDue, false)}` : ''} · แผน {paceText}</p>
       <button onClick={() => unitLink(nextUnit.unitId, nextUnit.code)}>ทำล่วงหน้าเลยก็ได้</button>
     </div>
   );
@@ -173,10 +168,6 @@ export function Ready({ r }: { r: number | null }) {
   if (r === null) return <span className="ready none">ยังไม่มีเนื้อหา</span>;
   const pct = Math.round(r * 100);
   return <span className={`ready ${pct === 100 ? 'full' : ''}`} style={{ '--r': r } as CSSProperties} aria-label={`พร้อม ${pct}%`}><i aria-hidden="true" /><b>{pct}%</b></span>;
-}
-
-export function DailyPage() {
-  return <div className="daily-page"><Back /><h1 className="sr">คำถามประจำวัน</h1><DailyQuestion /></div>;
 }
 
 /* ---------------- แผน 4 ปี ---------------- */
@@ -403,104 +394,6 @@ export function CalendarPage() {
         </tbody>
       </table>
       <p className="small muted">วันสอบกลางภาค ปลายภาค และวันปฐมนิเทศไม่อยู่ในปฏิทินนี้ ดูประกาศของมหาวิทยาลัยหรือ registration.bu.ac.th</p>
-    </div>
-  );
-}
-
-/* ---------------- ตั้งค่า ---------------- */
-export function SettingsPage() {
-  const { s, setSettings } = useStore();
-  const { terms } = usePlan();
-  const signed = useSignedIn();
-  const [models, setModels] = useState<string[]>([]);
-  const [status, setStatus] = useState<{ mlxWhisper: boolean; elevenlabs: boolean; routerKey: boolean } | null>(null);
-  const [msg, setMsg] = useState('');
-  useEffect(() => { if (HAS_SERVER) fetch('/api/status').then((r) => r.json()).then((d) => { setModels(d.routerModels); setStatus(d); }).catch(() => setStatus(null)); }, []);
-  const profile = s.profile;
-  const setProfile = (patch: Partial<typeof profile>) => setSettings({ profile: { ...profile, ...patch } });
-  const setDate = (t: Term, k: 'start' | 'end', v: string) => {
-    if (!isISODate(v)) return;
-    setProfile({ termDates: { ...profile.termDates, [t.id]: { start: t.start, end: t.end, [k]: v } } });
-  };
-  const resetDate = (id: string) => { const { [id]: _, ...rest } = profile.termDates; setProfile({ termDates: rest }); };
-  return (
-    <div>
-      <h1 className="page-title">ตั้งค่า</h1>
-      <div className="settings stagger">
-        <Card>
-          <h3>แผนการเรียนของฉัน</h3>
-          <label className="field">ชื่อเล่น <input value={s.name} onChange={(e) => setSettings({ name: e.target.value })} /></label>
-          <div className="field-row">
-            <label className="field">รุ่น <select value={profile.cohort} onChange={(e) => setProfile({ cohort: e.target.value as Cohort })}>{COHORTS.map((c) => <option key={c} value={c}>รุ่น {c}</option>)}</select></label>
-            <label className="field">แผนการเรียน <select value={profile.track} onChange={(e) => setProfile({ track: e.target.value as Track })}>{(Object.keys(TRACKS) as Track[]).map((t) => <option key={t} value={t}>{TRACKS[t]}</option>)}</select></label>
-          </div>
-          <p className="small muted">รวม {totalCredits(terms)} หน่วยกิต ใน {terms.length} ภาค</p>
-        </Card>
-        <Card>
-          <h3>วันเปิดและปิดภาค</h3>
-          <p className="small muted">ปี 1 ใช้วันจากตารางเรียนประจำภาค 1/2570 ของรุ่น 1/1: ภาค 1/1 เรียน 7 มิ.ย. ถึง 31 ก.ค. 2570 ภาค 1/2 เรียน 16 ส.ค. ถึง 4 ธ.ค. 2570 ภาค 2 และฤดูร้อนใช้ปฏิทินการศึกษา 2570 ปี 2 ถึง 4 เลื่อนไปปีละ 1 ปี ({ESTIMATE_NOTE}) แก้ได้เมื่อมหาวิทยาลัยประกาศ</p>
-          <ol className="date-list">
-            {terms.map((t) => (
-              <li key={t.id} className="date-row">
-                <span className="date-label"><b>{t.label}</b>{t.estimate && <span className="est-tag">ค่าประมาณ</span>}{t.edited && <span className="edited-tag">แก้แล้ว</span>}</span>
-                <label><span className="sr">วันเปิด {t.label}</span><input type="date" value={t.start} onChange={(e) => setDate(t, 'start', e.target.value)} /></label>
-                <span aria-hidden="true">ถึง</span>
-                <label><span className="sr">วันปิด {t.label}</span><input type="date" value={t.end} onChange={(e) => setDate(t, 'end', e.target.value)} /></label>
-                {t.edited && <button className="link" onClick={() => resetDate(t.id)}>คืนค่า ({thaiRange(defaultTermDates(t.id).start, defaultTermDates(t.id).end)})</button>}
-              </li>
-            ))}
-          </ol>
-        </Card>
-        <Card>
-          <h3>หน้าตาและเสียง</h3>
-          <label className="field">ธีม <select value={s.theme} onChange={(e) => setSettings({ theme: e.target.value as never })}><option value="auto">ตามเครื่อง</option><option value="light">สว่าง</option><option value="dark">มืด</option></select></label>
-          <label className="field">หน้าตาแอป <select value={s.look ?? '3d'} onChange={(e) => setSettings({ look: e.target.value as never })}><option value="3d">3D</option><option value="modern">โมเดิร์น</option><option value="scrapbook">สมุดภาพ (แบบเดิม)</option></select></label>
-          <label className="field">ธีมคริสต์มาส <select value={s.season} onChange={(e) => setSettings({ season: e.target.value as never })}><option value="auto">อัตโนมัติ (1 ธ.ค.–6 ม.ค.)</option><option value="on">เปิด</option><option value="off">ปิด</option></select></label>
-          <label className="check"><input type="checkbox" checked={s.sfx} onChange={(e) => { setSettings({ sfx: e.target.checked }); setSfx(e.target.checked); }} /> เสียงเอฟเฟกต์</label>
-          <label className="check"><input type="checkbox" checked={s.music} onChange={(e) => setSettings({ music: e.target.checked })} /> เสียงประกอบตอนเรียน</label>
-          <div className="sound-list" role="radiogroup" aria-label="แนวเสียง">
-            {(Object.keys(SOUNDS) as TrackId[]).map((id) => (
-              <label key={id} className={`sound ${s.musicTrack === id ? 'on' : ''}`}>
-                <input type="radio" name="track" checked={s.musicTrack === id} onChange={() => setSettings({ musicTrack: id, music: true })} />
-                <span><b>{SOUNDS[id].name_th}</b><span className="small muted">{SOUNDS[id].note_th}</span></span>
-              </label>
-            ))}
-          </div>
-          <label className="field">ความดัง <input type="range" min="0.05" max="1" step="0.05" value={s.musicVol} onChange={(e) => setSettings({ musicVol: Number(e.target.value) })} /></label>
-          <p className="small muted">เลือกเพลงบรรเลงสำหรับฝึกฟัง ซ้อมพูด หรืออ่านหนังสือ แอปจะจำเพลงที่เลือกไว้และเริ่มเล่นอีกครั้งเมื่อคุณกดเริ่มเรียน ปิดเพลงได้ตลอดจากแถบด้านบน เสียงจะเงียบเองตอนอัดเสียงพูด อ่านเพิ่มที่ <a href="#/learn">วิธีเรียนให้จำ</a></p>
-        </Card>
-        {HAS_SERVER && (
-          <Card>
-            <h3>เสียงและ AI (เฉพาะตอนรันในเครื่อง)</h3>
-            <label className="field">ระบบถอดเสียงพูด <select value={s.stt} onChange={(e) => setSettings({ stt: e.target.value as never })}>
-              <option value="auto">อัตโนมัติ (ในเครื่องก่อน)</option><option value="local">MLX Whisper ในเครื่อง {status?.mlxWhisper ? '(พร้อม)' : '(ไม่พบ)'}</option>
-              <option value="eleven">ElevenLabs Speech-to-Text {status?.elevenlabs ? '(พร้อม)' : '(ไม่มี key)'}</option><option value="webspeech">Web Speech ของเบราว์เซอร์</option></select></label>
-            <label className="field">โมเดล AI สำหรับคำถามต่อเนื่องและผลตอบกลับ <select value={s.aiModel} onChange={(e) => setSettings({ aiModel: e.target.value })}>
-              <option value="">ไม่ใช้ AI (ใช้ชุดคำถามที่เตรียมไว้)</option>{models.map((m) => <option key={m} value={m}>{m}</option>)}</select></label>
-            {!models.length && <p className="small muted">ไม่พบ 9Router แอปยังใช้ได้ครบโดยไม่ต้องมี AI</p>}
-          </Card>
-        )}
-        <Card>
-          <h3>สำรองข้อมูล</h3>
-          <p className="small muted">ความคืบหน้าเก็บในเครื่องนี้และซิงก์เมื่อเข้าสู่ระบบ ควรส่งออกสำรองก่อนเปลี่ยนเครื่องหรือล้างเบราว์เซอร์</p>
-          {signed === true && <p className="small muted">คุณกำลังเข้าสู่ระบบอยู่ การล้างข้อมูลในเครื่องจะออกจากระบบก่อนเพื่อไม่ให้ข้อมูลบนคลาวด์ซิงก์กลับมาทับ</p>}
-          <div className="row">
-            <button onClick={async () => { const blob = new Blob([await exportAll()], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `early-bird-backup-${dateKey()}.json`; a.click(); }}>ส่งออก (Export)</button>
-            <label className="button">นำเข้า (Import) <input type="file" accept=".json" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { await importAll(await f.text()); setMsg('นำเข้าแล้ว กำลังโหลดใหม่…'); setTimeout(() => location.reload(), 800); } catch (err) { setMsg((err as Error).message); } }} /></label>
-            <button className="danger" onClick={async () => {
-              const promptText = signed === true
-                ? 'ล้างความคืบหน้าและออกจากระบบบนเครื่องนี้? ข้อมูลบนคลาวด์ยังอยู่ แต่ควรส่งออกไฟล์สำรองไว้ก่อน'
-                : 'ล้างความคืบหน้าทั้งหมดบนเครื่องนี้? (แนะนำให้ส่งออกไฟล์สำรองไว้ก่อน)';
-              if (!confirm(promptText)) return;
-              if (signed === true) await signOutNow().catch(() => {});
-              await idbSet(PROGRESS_KEY, emptyProgress());
-              await idbSet('settings', defaultSettings());
-              location.reload();
-            }}>ล้างข้อมูลในเครื่อง</button>
-          </div>
-          {msg && <p role="status">{msg}</p>}
-        </Card>
-      </div>
     </div>
   );
 }

@@ -30,7 +30,7 @@ for (const [id] of AVATARS) {
     drawn.add(file.toString('base64'));
   }
 }
-assert.equal(drawn.size,18);
+assert.equal(drawn.size,27);
 assert.equal(CAMP_MUSIC.length,3);
 for (const song of CAMP_MUSIC) {
   assert.ok(TRACKS[song].name_th);
@@ -85,4 +85,4 @@ assert.equal(searchBooks({...defaults,shelf:'reading'},p.books).length,0);
 mark.at=1;
 assert.equal(searchBooks({...defaults,shelf:'reading'},p.books).length,1);
 assert.deepEqual('Our café.'.match(inkTokens),['Our','café']);
-console.log('Camp passed: 18 companion illustrations, 3 soundtracks, 246 listening games, daily credit, vocabulary and shelves');
+console.log('Camp passed: 27 companion illustrations, 3 soundtracks, 246 listening games, daily credit, vocabulary and shelves');

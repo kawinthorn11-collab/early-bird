@@ -48,13 +48,21 @@ export default defineConfig(({ mode }) => ({
       name: 'lesson-outlines',
       enforce: 'pre',
       transform(source, id) {
+        if (id.endsWith('.json?spines')) {
+          const titles = JSON.parse(source) as import('./src/reading').Book[];
+          return JSON.stringify(titles.map(b => [
+            b.id, b.title, b.level, b.category, b.pages,
+            b.original ? 'story' : !b.pdf ? 'picture' : b.cover ? 'cover' : 'type',
+            b.alternateOf || '', b.pdf?.prefersRelay ? 1 : 0,
+          ]));
+        }
         if (id.endsWith('/clips.json?summaries')) {
           const clips = JSON.parse(source) as Record<string,unknown>[];
           return JSON.stringify(clips.map(({id,title_th,kind,channel,level,minutes})=>({id,title_th,kind,channel,level,minutes})));
         }
         if (id.endsWith('.json?headings')) {
-          const course = JSON.parse(source);
-          return JSON.stringify(course.units.map((unit: { id:string; title_th:string }) => [unit.id, unit.title_th]));
+          const {code,units} = JSON.parse(source) as import('./src/courses').CourseFile;
+          return JSON.stringify({code,units:units.map(({id,title_th,title_en,minutes})=>({id,title_th,title_en,minutes}))});
         }
         if (id.endsWith('.json?roles')) {
           // Make each phrase searchable while the full script, quiz and definitions stay in the lesson chunk.

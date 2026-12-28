@@ -1,5 +1,6 @@
 // Minimal IndexedDB key-value store: progress, settings and voice recordings (Blobs) stay on this device.
-import { currentProgress, PROGRESS_KEY } from './freshStart';
+import { currentProgress, PROGRESS_KEY, STUDY_ROUND } from './freshStart';
+import { todayISO } from './dates';
 import type { Progress } from './types';
 
 const DB = 'bu-english';
@@ -69,17 +70,66 @@ export async function exportAll(): Promise<string> {
   return JSON.stringify({ app: 'bu-english', v: 1, at: new Date().toISOString(), data: out });
 }
 
-export async function importAll(json: string) {
-  const parsed = JSON.parse(json);
-  if (parsed?.app !== 'bu-english' || typeof parsed.data !== 'object') throw new Error('ไฟล์นี้ไม่ใช่ไฟล์สำรองของ Early Bird');
-  for (const [k, v] of Object.entries(parsed.data as Record<string, unknown>)) {
-    if (k === 'progress' || k === PROGRESS_KEY) {
-      if (k === 'progress' && PROGRESS_KEY in parsed.data) continue;
-      await idbSet(PROGRESS_KEY, currentProgress(v as Progress));
+export async function downloadBackup() {
+  const blob = new Blob([await exportAll()], { type:'application/json' });
+  const url = URL.createObjectURL(blob);
+  try {
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `early-bird-backup-${todayISO()}.json`;
+    link.click();
+  } finally { setTimeout(() => URL.revokeObjectURL(url), 30000); }
+}
+
+// A bad file or a storage quota error must never leave a half-restored profile.
+export async function putTogether(entries:[string, unknown][]) {
+  const database = await db();
+  return new Promise<void>((resolve,reject)=>{
+    const transaction = database.transaction(STORE,'readwrite');
+    transaction.oncomplete = ()=>resolve();
+    transaction.onabort = ()=>reject(transaction.error ?? new Error('บันทึกไม่สำเร็จ'));
+    const store = transaction.objectStore(STORE);
+    try { for (const [k,v] of entries) store.put(v,k); }
+    catch (error) { transaction.abort(); reject(error); }
+  });
+}
+
+const record = (value:unknown):value is Record<string,unknown> =>
+  !!value && typeof value === 'object' && !Array.isArray(value);
+
+export async function backupEntries(json:string) {
+  const invalid = new Error('ไฟล์สำรอง Early Bird ไม่สมบูรณ์ ข้อมูลในเครื่องยังเหมือนเดิม');
+  let parsed:unknown;
+  try { parsed = JSON.parse(json); } catch { throw invalid; }
+  if (!record(parsed) || parsed.app !== 'bu-english' || !record(parsed.data)) throw invalid;
+  const data = parsed.data;
+  const entries:[string,unknown][] = [];
+  const progress = Object.hasOwn(data,PROGRESS_KEY) ? data[PROGRESS_KEY] : data.progress;
+  if (!record(progress) || !Number.isFinite(progress.xp) || !record(progress.days) ||
+      !Array.isArray(progress.attempts)) throw invalid;
+  if (progress.round===STUDY_ROUND && (!record(progress.lessons) || !record(progress.units) ||
+      !record(progress.srs) || !record(progress.speak) || !Array.isArray(progress.vocab))) throw invalid;
+  entries.push([PROGRESS_KEY,currentProgress(progress as Progress)]);
+  for (const [k,v] of Object.entries(data)) {
+    if (retired(k) || k===PROGRESS_KEY) continue;
+    if (k==='settings') {
+      if (!record(v) || (v.profile!=null && !record(v.profile))) throw invalid;
+    } else if (k==='recmeta:2') {
+      if (!Array.isArray(v) || !v.every(record)) throw invalid;
+    } else if (k==='checklist:2') {
+      if (!record(v)) throw invalid;
+    } else if (k.startsWith('rec2:')) {
+      if (!record(v) || typeof v.__blob!=='string' ||
+        !/^data:(?:audio\/[\w.+-]+|video\/webm|application\/octet-stream)?(?:;codecs=[\w.,-]+)?;base64,/i.test(v.__blob)) throw invalid;
+      try { entries.push([k,await (await fetch(v.__blob)).blob()]); }
+      catch { throw invalid; }
       continue;
-    }
-    if (retired(k)) continue;
-    const blob = (v as { __blob?: string })?.__blob;
-    await idbSet(k, blob ? await (await fetch(blob)).blob() : v);
+    } else continue;
+    entries.push([k,v]);
   }
+  return entries;
+}
+
+export async function importAll(json:string) {
+  await putTogether(await backupEntries(json));
 }

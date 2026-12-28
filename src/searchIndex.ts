@@ -27,6 +27,7 @@ const pages: Hit[] = [
   { kind:'page', to:'/path', mark:'trail', label:'บทเรียนหลัก', note:'แผนที่ด่าน BU และข้อสอบจำลอง' },
   { kind:'page', to:minutePath(LESSON_STOPS[0].id), mark:'clock', label:'ฝึก 1 นาที', note:'ฟัง เรียงคำ แล้วตอบเอง · ด่านแรก', extra:'minute สั้น เรียงประโยค' },
   { kind:'page', to:'/path/review', mark:'repeat', label:'ทวนบทเรียน', note:'นัดทวนข้อฝึกจากด่านหลัก', extra:'srs review' },
+  { kind:'page', to:'/games/orders', mark:'cutlery', label:'ฟังแล้วเสิร์ฟ', note:'ฟังลูกค้า จัดถาด และทวนออเดอร์ 3 โต๊ะ', extra:'อาหาร ร้านอาหาร รับออร์เดอร์ ออเดอร์ diner orders food menu work travel denali' },
   { kind:'page', to:'/ear', mark:'headset', label:'เกมฝึกฟัง', note:'ฟังและตอบ 3 ข้อในบทเรียน', extra:'listening ฝึกฟัง' },
   { kind:'page', to:'/shift-loop', mark:'cutlery', label:'ซ้อมกะที่ร้าน', note:'ฝึกบทสนทนาในร้านอาหาร · 60 ฉาก', extra:'denali alaska' },
   { kind:'page', to:'/shift-loop/rescue', mark:'clock', label:'ฟัง 30 วินาที', note:'ฟังแล้วเลือกใจความ 1 ข้อ' },

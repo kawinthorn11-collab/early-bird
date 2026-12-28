@@ -9,9 +9,7 @@ import { useStore, recordAnswer, markDone } from './store';
 import skills from '../content/skills.json';
 import type { MCQ } from './types';
 
-// A hint needs only the name of the skill or unit, not the other courses' question banks.
-const units = new Map(Object.values(import.meta.glob<[string,string][]>('../content/courses/*.json',
-  {eager:true,query:'?headings',import:'default'})).flat());
+import { unitHeading } from './courseOutline';
 const skillName = (id:string) => skills.find(s=>s.id===id)?.name_th ?? id;
 
 /** Feedback panel shown after every answer: why the right one is right AND why each wrong option is wrong. */
@@ -30,7 +28,7 @@ export function Explain({ q, picked }: { q: MCQ; picked: number }) {
           {q.options.map((o, i) => i !== q.answer && <li key={i}><b>{o}</b>: {q.why_wrong[i]}</li>)}
         </ul>
       )}
-      <div className="muted small">{units.has(q.skill) ? `หน่วย: ${units.get(q.skill)}` : `กฎ: ${skillName(q.skill)}`}</div>
+      <div className="muted small">{unitHeading(q.skill) ? `หน่วย: ${unitHeading(q.skill)?.title_th}` : `กฎ: ${skillName(q.skill)}`}</div>
     </div>
   );
 }

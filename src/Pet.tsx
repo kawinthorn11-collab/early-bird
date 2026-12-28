@@ -108,6 +108,7 @@ export function PetPage() {
   const [levelUp, setLevelUp] = useState<number>();
   const preferred = s.petStyle ?? 'hello';
   const pose = reaction ? 'win' : !s.petStyle && food.length && status.needsCare ? 'hungry' : preferred;
+  const atDiner = (['menu','server','chef'] as PetPose[]).includes(preferred);
   const give = (list: Food[]) => setLevelUp(feed(list));
   return <div className="camp-room camp-page">
     <div className="camp-heading">
@@ -117,7 +118,7 @@ export function PetPage() {
     <div className="camp-room-grid">
       <section className="camp-pet-home camp-paper">
         <div className="camp-pet-view" data-frame={lv.frame} data-rank={Math.floor((lv.level-1)/5)}>
-          <img className="camp-vista" src={asset('camp/denali.webp')} alt=""/>
+          <img className="camp-vista" src={asset(atDiner ? 'camp/scenes/shift.webp' : 'camp/denali.webp')} alt=""/>
           <p className="camp-bubble" role="status">{reaction ? 'อร่อยมาก! +' + reaction.total + ' แต้ม' : status.headline}</p>
           <Companion size={248} pose={pose} interactive />
           {reaction && <i className="camp-bite" aria-hidden="true">{reaction.dish.emoji}</i>}
@@ -139,7 +140,7 @@ export function PetPage() {
           <AvatarPicker/>
           <h3>ท่าประจำตัว</h3>
           <div className="camp-poses" role="group" aria-label="ท่าประจำตัว">
-            {(Object.keys(POSES) as PetPose[]).map(k => <button key={k} aria-pressed={k === pose}
+            {(Object.keys(POSES) as PetPose[]).map(k => <button key={k} aria-pressed={k === preferred}
               onClick={() => setSettings({ petStyle:k })} title={POSES[k]}>
               <img src={avatarSrc(s.avatar, k, true)} alt="" width={62} height={62}/>
               <span>{POSES[k]}</span>
@@ -160,6 +161,7 @@ export function PetPage() {
             </> :
             <p>{reaction || p.pet?.lastFed === todayISO() ? 'อิ่มแล้ว ขอบคุณนะ' : 'จบบทเรียนหรือเล่นเกมเพื่อรับของว่าง'}</p>}
           <div className="camp-row">
+            <button className="camp-link" onClick={() => go('/games/orders')}><Icon name="cutlery" size={18}/> ฟังแล้วเสิร์ฟ</button>
             <button className="camp-link" onClick={() => go('/ear')}><Icon name="headset" size={18}/> เกมฝึกฟัง</button>
             <button className="camp-link" onClick={() => go('/shift-loop')}><Icon name="clock" size={18}/> ฝึก 90 วินาที</button>
           </div>

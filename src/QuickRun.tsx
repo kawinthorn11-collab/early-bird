@@ -1,15 +1,21 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { buildRun, score, ROUND_SECONDS, RUN_FINISH_XP, SAY_XP, type Round } from './run';
+import { fallbackSources, unitSource, buildRun, score, ROUND_SECONDS, RUN_FINISH_XP, SAY_XP, type Round } from './run';
 import { useStore, recordAnswer, addXp, markDone, dateKey } from './store';
 import { lessons, interview } from './content';
 import { shuffle } from './shuffle';
 import { unitById, courseOfUnit } from './courses';
-import { usePlan, runSources } from './usePlan';
+import { usePlan } from './usePlan';
 import { daysBetween } from './dates';
 import { speak, stopAll, sfx, interviewerFor } from './audio';
 import { Pip, Villain, Interviewer } from './characters';
 import { CountUp, announceAnswer, reducedMotion } from './motion';
 import { Check, Icon, celebrate, comfort, go, rich } from './ui';
+
+/** Quick Run material: every open unit; before any exists, the opening grammar lessons. */
+function runSources(unlocked: Set<string>) {
+  const open = [...unlocked].flatMap((id) => unitById(id) ?? []).map(unitSource);
+  return open.length ? open : fallbackSources();
+}
 
 const KIND_LABEL: Record<Round['kind'], string> = {
   pick: 'เลือก 1 จาก 4',

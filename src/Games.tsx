@@ -29,6 +29,14 @@ export function GamesHub() {
       <h1>เกมฝึกภาษา</h1>
       <button className="camp-link" onClick={()=>go('/words')}><Icon name="save" size={17}/> สมุดศัพท์</button>
     </div>
+    <div className="play-featured">
+    <button className="play-hero play-diner" type="button" data-start-audio onClick={()=>go('/games/orders')}>
+      <img src={asset('camp/scenes/shift.webp')} alt=""/>
+      <span><small>ร้านจำลอง · Denali</small><b>ฟังแล้วเสิร์ฟ</b>
+        <em>จัดถาดตามเสียง แล้วพูดทวนออเดอร์</em>
+        <strong><Icon name="cutlery" size={17}/> เล่น 3 โต๊ะ</strong></span>
+      <Companion pose="server" size={142}/>
+    </button>
     <button className="play-hero" type="button" data-start-audio onClick={() => go('/ear')}>
       <img src={asset('camp/scenes/sound.webp')} alt=""/>
       <span><small>ฟังให้จบก่อนเปิดคำตอบ</small><b>ฟังแล้วเลือก</b>
@@ -36,6 +44,7 @@ export function GamesHub() {
         <strong><Icon name="play" size={17} filled/> เล่น 3 ข้อ</strong></span>
       <Companion pose="listen" size={150}/>
     </button>
+    </div>
     <div className="camp-row play-heading">
       <h2>ทวนจากบทเรียน</h2>
       <div role="group" aria-label="ภาษาคำใบ้" className="play-switch">

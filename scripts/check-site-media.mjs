@@ -12,7 +12,7 @@ const expected = new Set(['index.html', 'audio/focus-freq.mp3', 'books/meanings.
   'books/english-plus.json', 'books/catalog-all.csv', 'camp/denali.webp', 'pdfjs/LICENSE']);
 for (const name of Object.values(json(join(dir, 'audio/manifest.json')))) expected.add('audio/' + name);
 for (const pet of ['pig', 'shiba', 'husky']) {
-  for (const pose of ['hello', 'hike', 'listen', 'read', 'win', 'hungry']) {
+  for (const pose of ['hello', 'hike', 'listen', 'read', 'win', 'hungry', 'menu', 'server', 'chef']) {
     for (const folder of ['camp','thumbs']) expected.add(folder + '/' + pet + '-' + pose + '.webp');
   }
 }
@@ -26,6 +26,12 @@ for (const id of Object.keys(json('content/b2/fieldwork.json'))) {
   for (const key of ['prompt', 'reply']) expected.add('denali/minute/' + id + '-' + key + '.webm');
   const illustrations = art[id]?.length ? art[id] : pics[id].filter(Boolean).map(p => 'pics/' + p.file.replace(/\.jpg$/, '.webp'));
   for (const file of illustrations) expected.add(file);
+}
+expected.add('camp/diner-menu.webp');
+const diner=json('content/diner.json');
+for (const name of Object.keys(diner.menu)) expected.add('denali/shift/diner-'+name+'.webm');
+for (const { id } of diner.orders) {
+  for (const part of ['line','answer','meaning']) expected.add('denali/shift/'+id+'-'+part+'.webm');
 }
 for (const { id } of json('content/shift.json')) {
   for (const key of ['line', 'answer', 'meaning', 'next-line', 'next-answer']) expected.add('denali/shift/' + id + '-' + key + '.webm');

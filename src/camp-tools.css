@@ -311,3 +311,18 @@
 .coach-lesson svg {flex:none}
 :root[data-look] .coach-lesson button {background:var(--l-tag);padding:7px 13px}
 .coach-lesson a:hover span {text-decoration:underline}
+
+/* The two featured games keep the controls visible at tablet widths. */
+.play-featured {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+:root[data-look] .play-featured .play-hero {padding:clamp(20px,2.1vw,30px);min-height:235px}
+.play-featured .play-hero .camp-buddy {right:5%;bottom:14%;max-width:32%}
+.play-featured .play-hero span b {font-size:clamp(26px,2.35vw,35px)}
+.play-featured .play-hero>span:not(.camp-buddy) {max-width:69%}
+.play-diner>img{object-position:26% center}
+.play-diner:before{background:linear-gradient(98deg,#381e16fa 4%,#53331ef0 36%,#64321b55 88%)}
+@media (max-width:770px) {
+  .play-featured{grid-template-columns:minmax(0,1fr);gap:12px}
+  :root[data-look] .play-featured .play-hero{min-height:178px;padding:18px}
+  .play-featured .play-hero span b {font-size:25px}
+  .play-featured .play-hero .camp-buddy{right:3%}
+}

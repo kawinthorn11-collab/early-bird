@@ -400,6 +400,10 @@ const BRAVE = [
 ];
 
 /** One interview question per day, rotating through the bank, so speaking happens daily rather than once a week. */
+export function DailyPage() {
+  return <div className="daily-page"><Back /><h1 className="sr">คำถามประจำวัน</h1><DailyQuestion /></div>;
+}
+
 export function DailyQuestion() {
   const { p, update } = useStore();
   const day = Math.max(0, daysBetween('2026-01-01', dateKey()));

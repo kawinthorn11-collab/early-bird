@@ -10,14 +10,9 @@ import { courseDraft } from './courseProgress';
 import { go } from './ui';
 import { thaiDate, todayISO, addDays } from './dates';
 import { recommendedUnit, units } from './microPractice';
-import { BOOKS, PICTURE_BOOKS, findBook } from './bookCatalog';
-import { Cover } from './BookControls';
-import { bookUrl, savedWords, readingChoice } from './reading';
-import { useLoans } from './LoanDesk';
-import { remaining } from './loans';
+import { TodayShelf } from './TodayShelf';
+import { savedWords } from './reading';
 import { PetCompanionCard } from './Pet';
-import { GENRES } from './reading';
-import { ILLUSTRATED_QUICK_PICKS } from './bookCatalog';
 import { useState, type ReactNode } from 'react';
 
 const weekdays = ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'];
@@ -57,16 +52,12 @@ export function Lodge({ extras, unitId }: { extras: ReactNode; unitId?: string }
   const { p, s } = useStore();
   const [showExtras, revealExtras] = useState(false);
   const signed = useSignedIn();
-  const { loans, now } = useLoans();
   const day = todayISO();
   const core = continueAt(p, (stop) => signed !== false || stop.day <= FREE_DAYS);
   const unit = units.find((u) => String(u.id) === unitId) ?? recommendedUnit(p, day);
   const words = savedWords(p);
   const due = words.filter((w) => w.due <= day).length;
   const waiting = due + useCourseQueue().due.length;
-  const loan = [...loans].sort((a, b) => (p.books?.[b.book]?.at ?? 0) - (p.books?.[a.book]?.at ?? 0))[0];
-  const reading = (loan && findBook(loan.book)) || readingChoice(PICTURE_BOOKS, p);
-  const page = p.books?.[reading.id]?.page;
   const doneCount = LESSON_STOPS.filter((stop) => p.b2?.eps[stop.id]).length;
 
 
@@ -101,10 +92,6 @@ export function Lodge({ extras, unitId }: { extras: ReactNode; unitId?: string }
     );
   }
 
-  const picks = [...new Set([
-    ...loans.map(l => findBook(l.book)), ...['9101', '9102', '9103', '9104'].map(findBook),
-    reading, ...ILLUSTRATED_QUICK_PICKS,
-  ].filter((b): b is typeof reading => !!b))].slice(0, 4);
   return <div className="camp-today camp-page">
     <div className="camp-home-head camp-row">
       <div><Icon name="sun" size={22}/><strong>{s.name ? 'สวัสดี ' + s.name : 'เรียนวันนี้'}</strong>
@@ -116,20 +103,7 @@ export function Lodge({ extras, unitId }: { extras: ReactNode; unitId?: string }
     <ShortPractices id={core.kind === 'ep' && (signed || core.day <= FREE_DAYS) ? core.id : undefined} />
     <div className="camp-overview">
       <div className="camp-stack">
-        <section className="camp-paper camp-shelf" aria-labelledby="camp-shelf-h">
-          <div className="camp-row"><h2 id="camp-shelf-h">{loan ? 'อ่านต่อจากชั้นของคุณ' : 'หนังสือภาพพร้อมเสียง'}</h2>
-            <button className="camp-link" onClick={() => go('/books')}>ทั้งหมด {BOOKS.length} เล่ม <Icon name="next" size={16}/></button>
-          </div>
-          {loan && <button className="camp-reading" onClick={() => go(bookUrl(reading.id))}>
-            <Icon name="book" size={18}/><b>{reading.title}</b><span>{page ? 'หน้า ' + page + ' · ' : ''}{remaining(loan.due, now)}</span>
-          </button>}
-          <div className="camp-picks">
-            {picks.map(book => <button key={book.id} onClick={() => go(bookUrl(book.id))} title={book.title}>
-              <span className="camp-book"><Cover book={book}/></span>
-              <b lang="en">{book.title}</b><small>{book.level} · {GENRES[book.category]}</small>
-            </button>)}
-          </div>
-        </section>
+        <TodayShelf day={day}/>
         <section className="camp-paper camp-review">
           <div className="camp-row"><h2>ฝึกให้จำได้</h2>
             <button className="camp-link" onClick={() => go('/journal')}>บันทึกและ Notion <Icon name="next" size={16}/></button></div>

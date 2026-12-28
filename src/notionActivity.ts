@@ -3,6 +3,7 @@
 import { episodeById, mockById } from './studyOutline';
 import { roleKey, rolePath } from './dialoguePractice';
 import followups from '../content/shift-followup.json';
+import { dinerKey, dinerPath, findOrder } from './diner';
 import { firstShift } from './firstShift';
 import { minutePath, PATH } from './path';
 import { clipById, KINDS } from './clipIndex';
@@ -38,6 +39,12 @@ export function activitiesOf(p: Progress, animal?: string): Activity[] {
       if (scene) out.push({key:k + ':' + date, kind:'ฝึกใช้ภาษา', title:'ฟังสั้น · ' + scene.goal,
         level:scene.level, date, path:'/shift-loop/rescue/' + scene.id, detail:scene.line,
         next:'ลองพูดตอบโดยใช้คำของตัวเอง'});
+      continue;
+    }
+    if (k === dinerKey) {
+      out.push({key:'diner:'+date, kind:'ฝึกใช้ภาษา', title:'ฟังแล้วเสิร์ฟ · 3 โต๊ะ', date,
+        path:dinerPath(), due:addDays(date,1), detail:'ฟังออเดอร์ จัดถาด และฝึกทวนกับลูกค้า',
+        next:'ลองฟังโดยไม่เปิดข้อความ แล้วทวนจำนวนและชื่อเมนูให้ครบ'});
       continue;
     }
     if (k === 'game-blitz') {
@@ -78,6 +85,13 @@ export function activitiesOf(p: Progress, animal?: string): Activity[] {
       continue;
     }
     if (card.scene !== undefined) {
+      const order = findOrder(card.scene);
+      if (order) {
+        out.push({key:'word:'+key,kind:'คำศัพท์',title:order.focus,date:todayISO(card.saved),
+          level:order.level,at:card.saved,due:todayISO(card.saved),next:'ฟังคำสั่งซื้ออีกครั้งแล้วพูดทวนให้ครบ',
+          detail:'ฟังแล้วเสิร์ฟ · '+order.line,path:dinerPath(order.id)});
+        continue;
+      }
       const scene = rounds.find(s=>s.id===card.scene);
       if (!scene) continue;
       out.push({ key: 'word:' + key, kind:'คำศัพท์', title:card.word, date:todayISO(card.saved), level:scene.level, at:card.saved,

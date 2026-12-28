@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { emptyProgress, PROGRESS_KEY } from './freshStart';
 import { idbGet, idbSet, loadProgress } from './db';
 import type { MCQ, Progress, Settings } from './types';
-import { defaultProfile } from './curriculum';
+import { defaultProfile } from './profileDefaults';
 import { todayISO } from './dates';
 import { FRESH_START } from './streak';
 import { useSignedIn } from './membership';

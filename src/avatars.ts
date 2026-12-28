@@ -4,6 +4,7 @@ export const AVATARS = [['pig', 'หมูน้อย'], ['shiba', 'ชิบ�
 export type AvatarId = (typeof AVATARS)[number][0];
 export const POSES = {
   hello: 'ทักทาย', hike: 'นักเดินทาง', listen: 'ฟังเพลง', read: 'อ่านหนังสือ', win: 'ดีใจ', hungry: 'หิวแล้ว',
+  menu: 'เลือกเมนู', server: 'พนักงานเสิร์ฟ', chef: 'เชฟน้อย',
 } as const;
 export type PetPose = keyof typeof POSES;
 

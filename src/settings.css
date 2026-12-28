@@ -1,0 +1,82 @@
+/* The player is the same one used from the top bar. */
+.preferences{max-width:1056px;margin-inline:auto;--pref-label:500 15px/1.5 var(--font-head)}
+.pref-grid,.pref-fields,.pref-themes,.pref-jumps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.pref-grid>.camp-stack>.pref-sound,.pref-grid>.camp-stack>.pref-panel:last-child{flex:1;align-content:start}
+.pref-panel{display:grid;gap:15px;grid-template-columns:minmax(0,1fr);container-type:inline-size}
+.pref-panel h2,.pref-link,.pref-check,.pref-dates summary,.pref-backup{display:flex;align-items:center;gap:10px}
+.pref-panel h2 svg,.pref-link svg,.pref-dates summary svg{color:var(--l-green)}
+.pref-panel p,.pref-panel small{font:400 15px/1.58 var(--font-body);color:var(--l-muted);overflow-wrap:anywhere}
+.pref-panel [role=alert],:root[data-look] .pref-backup+details button.camp-link{color:var(--l-red)}
+:root[data-look] .preferences .pref-link{gap:7px;font:var(--pref-label);color:var(--l-green);text-decoration:none;min-height:37px}
+.pref-link:hover{ text-decoration:underline!important;text-underline-offset:4px }
+:root[data-look] .pref-power{display:inline-flex;align-items:center;gap:8px;border:0;box-shadow:none;background:none;
+  min-height:42px;font:var(--pref-label);padding:3px;color:var(--l-muted)}
+.pref-power span{display:block;width:42px;height:24px;border-radius:15px;background:var(--l-muted);padding:3px}
+.pref-power span:before {content:"";display:block;width:18px;height:18px;border-radius:50%;background:var(--l-card)}
+:root[data-look] .pref-power[aria-pressed=true]{color:var(--l-green)}
+.pref-power[aria-pressed=true] span{background:var(--l-green)}
+.pref-power[aria-pressed=true] span:before{transform:translateX(18px)}
+.pref-record{display:flex;position:relative;align-items:center;gap:15px;border-radius:16px;
+  padding:14px clamp(12px,4cqw,25px);background:linear-gradient(118deg,var(--l-tag),var(--camp-wash));min-height:119px}
+.pref-record strong,.pref-record small{display:block}
+.pref-record strong{font:600 clamp(17px,4.2cqw,21px)/1.32 var(--font-head);overflow-wrap:anywhere}
+.pref-record .camp-bars{margin-left:auto;color:var(--l-green)}
+:root[data-look] .pref-record .camp-pat{flex:none;width:auto}
+.pref-sound .camp-volume{min-height:44px;padding:0 3px}
+:root[data-look] .pref-sound input[type=range]{height:32px;background:none;border:0;box-shadow:none}
+.pref-check{font:var(--pref-label);border-top:1px solid var(--l-line);padding-top:15px;cursor:pointer;min-height:44px}
+:root[data-look] .pref-check input{width:20px;height:20px;accent-color:var(--l-green);margin:0}
+.pref-themes,.pref-jumps{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+:root[data-look] .pref-themes button{display:grid;position:relative;gap:6px;padding:6px;box-shadow:none;border-radius:14px;
+  border:1px solid var(--l-line);background:var(--l-card);color:var(--l-muted);font:var(--pref-label)}
+.pref-themes b{font-weight:500}
+.pref-themes button>svg{position:absolute;right:10px;top:10px;color:white;background:var(--camp-pin);border-radius:50%;padding:2px}
+:root[data-look] .pref-themes button[aria-pressed=true]{border-color:var(--l-green);box-shadow:inset 0 0 0 1px var(--l-green);color:var(--l-green)}
+.pref-themes span {width:100%;border-radius:8px;display:grid;align-content:center;gap:6px;height:64px;padding:0 15%;
+  --split:100%;background:linear-gradient(108deg,#edf3ef var(--split),#0e2223 var(--split))}
+.pref-themes span[data-palette=auto]{--split:50%}
+.pref-themes span[data-palette=dark]{--split:0%}
+.pref-themes i{height:5px;border-radius:3px;background:linear-gradient(108deg,#97b2aa var(--split),#85a5a2 var(--split))}
+.pref-themes i:first-child {width:74%;height:8px;background:#2a9573}
+.pref-themes i:last-child {width:55%}
+.pref-fields{gap:12px}
+.pref-field{display:grid;gap:6px;min-width:0;font:var(--pref-label)}
+:root[data-look] .pref-field :is(input,select){
+  color:var(--l-ink);font:400 16px/1.5 var(--font-body);margin:0;min-width:0;max-width:100%;width:100%;box-shadow:none;
+  border:1px solid var(--l-line);border-radius:12px;background-color:var(--l-paper);padding:9px 11px;min-height:46px;text-overflow:ellipsis}
+:root[data-look] .pref-field select{padding-right:25px}
+:root[data-look][data-resolved-theme=dark] .pref-field :is(input,select){color-scheme:dark}
+.pref-field input::placeholder{color:var(--l-muted)}
+.pref-dates{border-top:1px solid var(--l-line);padding-top:6px;min-width:0}
+.pref-dates summary{font:var(--pref-label);min-height:45px;cursor:pointer;list-style:none}
+.pref-dates summary svg:last-child{margin-left:auto}
+.pref-dates[open] summary svg:last-child{transform:rotate(180deg)}
+.pref-dates summary::-webkit-details-marker{display:none}
+.pref-dates fieldset{border:0;padding:8px 0 12px;margin:17px 0 0;min-width:0}
+.pref-dates legend{font:var(--pref-label);padding:0}
+.pref-dates legend small{margin-left:9px;background:var(--l-tag);color:var(--l-green);font-size:13px;padding:3px 8px;border-radius:8px}
+:root[data-look] .pref-dates fieldset input{padding-inline:8px}
+.pref-jumps .pref-link{padding:11px 14px;background:var(--l-paper);border-radius:13px}
+.pref-jumps svg:last-child{margin-left:auto}
+.pref-backup{flex-wrap:wrap}
+@container (max-width:640px){.pref-jumps{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:377px){
+  .pref-fields{grid-template-columns:minmax(0,1fr)}
+  .pref-record{padding:10px;gap:11px;min-height:95px}
+  .pref-record .camp-buddy{max-width:69px}
+  .pref-record .camp-bars{display:none}
+  .pref-themes{gap:6px}
+  :root[data-look] .pref-themes button {font-size:14px}
+  :root[data-look] .pref-sound .camp-tracks button {gap:9px;padding:10px 4px}
+}
+@media (max-width:840px){
+  .preferences{max-width:620px}
+  .pref-grid{grid-template-columns:minmax(0,1fr)}
+  .pref-panel{gap:12px}
+  .pref-grid>div:first-child{display:contents}
+  .pref-grid>div:first-child>.pref-panel:nth-child(2){order:2}
+}
+@media (prefers-reduced-motion:no-preference){
+  .pref-power span:before{transition:transform .2s var(--camp-timing)}
+  .pref-dates summary svg:last-child{transition:transform .2s var(--camp-timing)}
+}

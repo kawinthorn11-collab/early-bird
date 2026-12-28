@@ -52,7 +52,7 @@ export type Profile = {
   /** The elective advisor's questions: dream careers, interests and skills to grow (ids from content/advisor/goals.json). */
   advisor?: { dreams: string[]; interests: string[]; skills: string[] };
 };
-export const defaultProfile = (): Profile => ({ cohort: '1/1', track: 'coop', termDates: {}, slots: {} });
+export { defaultProfile } from './profileDefaults';
 
 /** Year Plan term ids end in the season: y1t1-1, y1t1-2, y1t2, y1s, y2t1 ... */
 export type Season = 't1-1' | 't1-2' | 't1' | 't2' | 's';

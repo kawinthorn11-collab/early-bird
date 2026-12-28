@@ -14,6 +14,7 @@ import { rounds, shiftAudio } from './microPractice';
 import { Coach, Listen } from './Response';
 import { sfx, stopAll } from './audio';
 import { celebrate, go } from './ui';
+import { findOrder, dinerPath } from './diner';
 import { firstShift } from './firstShift';
 import { rolePath } from './dialoguePractice';
 import { roleDefinition, roleRecording, usageVoice } from './roleWord';
@@ -37,6 +38,7 @@ const sourceTitle = (card: BookWord) => card.role !== undefined
   ? (card.guided ? 'กะแรก · ' : 'สวมบท · ') + card.role + ' · ' + ((card.guided ? firstShift.find(j => j.key === card.role)?.title : undefined) ?? episodeById(card.role.split('-')[0])?.title_th ?? '')
   : card.lesson !== undefined
     ? 'ด่านที่ ' + stageNumber(card.lesson) + ' · ' + (episodeById(card.lesson)?.title_th ?? card.lesson)
+    : findOrder(card.scene) ? 'ฟังแล้วเสิร์ฟ · ' + findOrder(card.scene)!.level
     : card.scene !== undefined ? 'ฝึกพูด · ' + (rounds.find(r => r.id === card.scene)?.goal ?? card.scene)
       : (findBook(card.book)?.title ?? 'หนังสือ') + ' · หน้า ' + card.page;
 
@@ -81,7 +83,7 @@ function WordStarter() {
 }
 
 function WordAudio({ card }: { card: BookWord }) {
-  const src = card.role ? roleDefinition(card) : card.scene && shiftCues[card.scene as keyof typeof shiftCues]?.meaning === card.meaning
+  const src = card.role ? roleDefinition(card) : card.scene && (findOrder(card.scene) ?? shiftCues[card.scene as keyof typeof shiftCues])?.meaning === card.meaning
     ? shiftAudio(card.scene, 'meaning')
     : card.lesson && fieldNotes[card.lesson]?.meaning === card.meaning ? meaningVoice(card.lesson) : undefined;
   return <Listen line={card.meaning} src={src} title="ฟังความหมาย" />;
@@ -91,6 +93,7 @@ function Source({ card }: { card: BookWord }) {
   const href = card.role !== undefined
     ? rolePath(card.role, card.guided)
     : card.lesson !== undefined ? '/ep/' + card.lesson
+      : findOrder(card.scene) ? dinerPath(card.scene)
       : card.scene !== undefined ? '/shift/' + card.scene
         : bookUrl(card.book, card.page);
   return (

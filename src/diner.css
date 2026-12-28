@@ -1,0 +1,187 @@
+/* A short service with no time limit. The order and the tray stay in view together. */
+:root[data-look][data-route=games] .docked.focus-studio main.wrap:has(.diner) {
+  width:100%;max-width:1040px;margin:0 auto;padding:19px clamp(22px,3vw,38px) 32px;
+}
+.diner {--space:clamp(14px,1.5vw,21px);--gap:var(--space);--plate:var(--l-paper)}
+.diner>header{gap:8px}
+.diner h1{font-size:clamp(25px,2.4vw,34px)}
+.diner-levels,.diner-steps,.diner-actions,.diner fieldset,.diner-delivery {display:flex;align-items:center;gap:9px}
+.diner-levels{padding:4px;gap:3px;border-radius:15px;background:var(--l-card);border:1px solid var(--l-line)}
+:root[data-look] .diner-levels button {font:600 14px/1.5 var(--font-head);min-height:39px;padding:7px 17px;background:none;
+  color:var(--l-muted);box-shadow:none;border:none;border-radius:11px}
+:root[data-look] .diner-levels button[aria-pressed=true]{background:var(--camp-pin);color:white}
+.diner-steps i{display:grid;place-items:center;width:34px;height:34px;
+  background:var(--l-card);color:var(--l-muted);border:1px solid var(--l-line);border-radius:50%;font:600 14px/1 var(--font-head)}
+.diner-steps i[data-current=true]{border:2px solid var(--l-green);color:var(--l-green);background:var(--l-tag)}
+.diner-steps i[data-done=true]{background:var(--camp-pin);color:white}
+.diner-board {display:grid;grid-template-columns:minmax(0, 1fr) minmax(0,1.34fr);
+  grid-template-rows:auto auto 1fr;grid-template-areas:"guest board" "hint board" "tray board";column-gap:var(--space);align-items:start}
+.diner-board[data-served=true]{grid-template-columns:minmax(0,1fr) minmax(0,1.34fr)}
+.diner-guest{grid-area:guest;overflow:hidden}
+:root[data-look] .diner .diner-guest{padding:0}
+.diner-booth {position:relative;isolation:isolate;display:flex;align-items:end;justify-content:center;
+  height:clamp(159px,24vh,240px);background:linear-gradient(#ffda9d,#a96242)}
+.diner-booth>img:first-child {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:13% 50%;z-index:-1}
+.diner-booth:after {content:'';position:absolute;bottom:-1px;left:0;right:0;height:9%;background:linear-gradient(#f0b879 0 13%,#bb7540 14% 42%,#91512e 45% 100%);box-shadow:0 -2px 4px #4e1a1524}
+.diner-number {position:absolute;left:16px;top:14px;padding:6px 11px;
+  background:#fff6df;color:#52311d;border-radius:12px;font:600 14px/1.45 var(--font-head);box-shadow:0 2px 4px #40142725;z-index:1}
+.diner-customer{height:90%;width:auto;max-width:74%;object-fit:contain;filter:drop-shadow(0 5px 3px #34180b47);transform-origin:50% 88%}
+.diner-speech {display:grid;justify-items:center;gap:11px;padding:17px 15px 12px}
+.diner fieldset {margin:0;padding:0;border:0;min-width:0;flex-wrap:wrap}
+.diner .diner-hear{justify-content:center}
+:root[data-look] .diner fieldset .eb-tool{min-height:44px;gap:7px;padding:8px 15px;border-radius:13px;
+  border:1px solid var(--l-line);font:500 15px/1.45 var(--font-head);color:var(--l-green);background:var(--l-card);box-shadow:none}
+:root[data-look] .diner fieldset .eb-tool:first-child{background:var(--camp-pin);color:white;border-color:var(--camp-pin);box-shadow:0 3px 0 #084b3c}
+.diner .diner-quote {font:500 17px/1.55 var(--font-head);color:var(--l-ink);text-wrap:pretty;padding:3px 4px 7px}
+.diner-quote mark {padding:0 3px;border-radius:4px;background:var(--camp-gold);color:#2f2110}
+.diner-hint {grid-area:hint;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:4px;margin-top:10px;padding:6px 13px;border-radius:12px;color:var(--l-ink);font:500 15px/1.5 var(--font-body);background:var(--camp-coral)}
+.diner small,.diner footer{color:var(--l-muted);font:400 15px/1.5 var(--font-body)}
+.diner-menu,.diner-ticket{grid-area:board}
+.diner-menu {display:flex;flex-direction:column;align-self:stretch;gap:16px;container-type:inline-size}
+.diner-dishes{display:grid;flex:1;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+:root[data-look] .diner-dishes button {
+  width:100%;position:relative;display:grid;justify-items:center;align-content:center;text-align:center;gap:6px;
+  padding:10px 4px;color:var(--l-ink);background:var(--plate);border:1px solid var(--l-line);
+  border-radius:17px;box-shadow:0 3px 0 var(--l-line);font:500 16px/1.3 var(--font-head);opacity:1;touch-action:manipulation;
+}
+:root[data-look] .diner-dishes button:disabled {opacity:1;filter:none;cursor:default}
+.diner-dishes[data-ready=false] .diner-food {opacity:.82}
+:root[data-look] .diner-dishes button:not([data-quantity="0"]){background:var(--l-tag);border-color:var(--l-green)}
+.diner-dishes button b {position:absolute;top:6px;right:6px;min-width:23px;line-height:23px;border-radius:50%;
+  background:var(--camp-pin);color:white;font-size:14px}
+.diner-food {display:block;width:clamp(67px,19cqw,103px);max-width:100%;aspect-ratio:1;background-size:310% auto;
+  background-repeat:no-repeat;filter:drop-shadow(0 3px 2px #43230b1a);pointer-events:none}
+.diner-food[data-dish=water]{background-position:1% 0}
+.diner-food[data-dish=coffee]{background-position:50% 0}
+.diner-food[data-dish=tea]{background-position:97.5% 0}
+.diner-food[data-dish=burger]{background-position:1% 50%}
+.diner-food[data-dish=sandwich]{background-position:50% 50%}
+.diner-food[data-dish=muffin]{background-position:98% 50%}
+.diner-food[data-dish=fries]{background-position:0% 98%}
+.diner-food[data-dish=salad]{background-position:47% 98%}
+.diner-food[data-dish=soup]{background-position:96% 98%}
+.diner-tray{grid-area:tray;margin-top:var(--space);align-self:end;container-type:inline-size}
+.diner-tray-row,.diner-plates {display:flex;align-items:center;gap:9px}
+.diner-tray-row{margin-top:12px;justify-content:space-between}
+.diner-plates{gap:7px}
+:root[data-look] .diner-plates button,.diner-plates>i{
+  position:relative;display:grid;place-items:center;width:clamp(40px,18cqw,65px);aspect-ratio:1;min-height:0;
+  padding:4px;border-radius:14px;background:var(--l-paper);color:var(--l-muted);border:2px dashed var(--l-line);box-shadow:none;
+  line-height:1;font-weight:500;font-size:19px;font-style:normal
+}
+:root[data-look] .diner-plates button{border:1px solid var(--l-green);background:var(--l-tag)}
+.diner-plates button svg {position:absolute;right:-4px;top:-5px;padding:2px;border-radius:50%;background:var(--camp-pin);color:white}
+.diner-plates .diner-food{width:100%}
+:root[data-look] .diner-tray button.camp-action {min-height:50px;padding:9px clamp(11px,4.5cqw,22px)}
+:root[data-look] .diner-tray button.camp-action:disabled {background:var(--l-paper);opacity:1;color:var(--l-muted);box-shadow:none}
+.diner footer {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px 15px;font-size:14px}
+
+.diner-ticket,.diner-receipt {display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+.diner-ticket header {display:flex;align-items:center;justify-content:space-between;gap:9px;
+  padding-bottom:13px;border-bottom:2px dashed var(--l-line);flex-wrap:wrap}
+.diner-delivery{gap:5px}
+.diner-delivery .diner-food {width:47px}
+.diner-good {display:inline-flex;align-items:center;gap:6px;color:var(--l-green);
+  background:var(--l-tag);font:500 15px/1.5 var(--font-head);padding:7px 12px;border-radius:13px}
+.diner-ticket blockquote {padding:0 0 0 13px;border:0;border-left:4px solid var(--l-green);border-radius:0;margin:0;
+  color:var(--l-ink);background:none;font:500 clamp(19px,1.8vw,24px)/1.5 var(--font-head);text-wrap:pretty}
+.diner-ticket .diner-actions {flex-wrap:wrap}
+.diner-ticket .diner-actions+small{margin-top:-8px;font-size:14px}
+.diner-ticket .diner-actions meter{width:90px}
+.diner-ticket h2:focus,.diner-receipt h2:focus {outline:none}
+.diner-note{padding:14px 17px;background:var(--camp-wash);border-radius:15px}
+.diner-note strong{font:600 19px/1.4 var(--font-head)}
+.diner-note p{font-size:17px}
+.diner-note .diner-actions{margin-top:8px;justify-content:space-between}
+:root[data-look] .diner-note fieldset .eb-tool:first-child {color:var(--l-green);background:var(--l-card);
+  border-color:var(--l-line);font-size:14px;min-height:38px;padding:7px 10px;box-shadow:none}
+:root[data-look] .diner .camp-link:disabled {opacity:1;color:var(--l-muted)}
+.diner-receipt {max-width:560px;margin:auto;width:100%;text-align:center;justify-items:center}
+.diner-receipt h2{font-size:clamp(21px,2vw,26px)}
+.diner-receipt h2+p{margin-top:-9px}
+.diner-friends{display:flex;justify-content:center;align-items:center}
+.diner-friends img{width:min(105px,24vw);height:auto;filter:drop-shadow(0 4px 3px #44271e23)}
+.diner-receipt ol{width:100%;display:grid;list-style:none;padding:0;text-align:left;border-block:1px dashed var(--l-line)}
+.diner-receipt li{display:grid;gap:3px;padding:13px 0}
+.diner-receipt li+li {border-top:1px solid var(--l-line)}
+.diner-receipt li div {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.diner-receipt b {font:600 17px/1.4 var(--font-head)}
+.diner-receipt .diner-actions{justify-content:space-evenly;width:100%;flex-wrap:wrap}
+.diner-receipt .camp-action,.diner-receipt .camp-quiet{width:100%}
+@media (hover:hover) {
+  :root[data-look] .diner-dishes button:not(:disabled):hover{border-color:var(--l-green);background:var(--l-tag)}
+}
+@media (min-width:751px) and (max-width:885px) {
+  :root[data-look] .diner .camp-paper:not(.diner-guest){padding:15px}
+  .diner-dishes{gap:9px}
+  .diner-speech{padding-inline:8px}
+  .diner-number{top:9px;left:9px}
+  .diner-tray-row,.diner-plates{gap:6px}
+  .diner-tray .camp-action svg{display:none}
+}
+@media (max-width:750px) {
+  :root[data-look][data-route=games] .docked.focus-studio main.wrap:has(.diner){max-width:542px;padding:11px clamp(12px,3.7vw,20px) calc(18px + env(safe-area-inset-bottom))}
+  .diner{--space:12px}
+  .diner-levels{padding:3px;gap:2px;border-radius:14px}
+  :root[data-look] .diner-levels button{font-size:13px;min-height:36px;padding:6px 10px}
+  .diner h1{font-size:23px}
+  .diner-board,.diner-board[data-served=true]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;
+    grid-template-areas:"guest" "hint" "board" "tray"}
+  .diner-guest {display:grid;grid-template-columns:31% minmax(0,1fr);align-items:stretch}
+  .diner-booth {height:100%;min-height:139px;object-position:16% center}
+  .diner-number {top:7px;left:50%;transform:translateX(-50%);font-size:12px;padding:4px 9px;white-space:nowrap}
+  .diner-customer{position:absolute;bottom:5%;height:auto;max-width:100%;max-height:75%;width:125px}
+  .diner-speech {padding:12px 6px 7px;gap:6px;align-content:center}
+  .diner-speech h2 {font-size:17px}
+  .diner .diner-hear {gap:6px}
+  :root[data-look] .diner .diner-hear .eb-tool{font-size:14px;padding:8px 11px;gap:5px;min-height:42px}
+  .diner .diner-quote {font-size:15px;padding:3px 6px 7px}
+  .diner-hint {padding:4px 9px;margin-top:8px;font-size:14px}
+  :root[data-look] .diner .diner-menu{margin-top:var(--space);padding:13px 14px 16px;gap:9px}
+  .diner-menu .camp-row small{font-size:14px}
+  .diner-dishes{gap:9px}
+  :root[data-look] .diner-dishes button{border-radius:14px;gap:2px;font-size:14px;padding:6px 3px;min-height:72px;box-shadow:0 2px 0 var(--l-line)}
+  .diner-dishes .diner-food{width:min(19cqw,7.45dvh,74px)}
+  .diner-dishes button b{top:3px;right:4px;min-width:19px;line-height:19px;font-size:12px}
+  :root[data-look] .diner .diner-tray {position:sticky;bottom:0;z-index:1;box-shadow:0 -4px 21px #1125210c;
+    padding:10px 14px max(12px,env(safe-area-inset-bottom));margin-top:12px}
+  .diner-tray .camp-row {display:none}
+  .diner-tray-row {margin-top:0}
+  .diner-tray-row .diner-plates{gap:8px}
+  :root[data-look] .diner-plates button,.diner-plates>i {width:clamp(44px,16cqw,61px);border-radius:12px}
+  :root[data-look] .diner-tray button.camp-action{padding:8px 16px;min-height:44px;gap:6px}
+  .diner-ticket {margin-top:12px;scroll-margin-top:9px;gap:12px}
+  .diner-ticket header{padding-bottom:9px}
+  .diner-ticket h2{font-size:18px}
+  .diner-ticket .diner-delivery .diner-food{width:36px}
+  .diner footer{font-size:13px}
+  .diner-note {padding:12px}
+}
+@media(max-width:359px){
+  .diner{--space:9px}
+  :root[data-look] .diner-levels button{padding-inline:7px;font-size:12px}
+  .diner h1{font-size:21px}
+  .diner .diner-hear button span[aria-hidden=true]{display:none}
+  .diner .diner-speech h2{font-size:16px}
+  :root[data-look] .diner .diner-menu{padding:10px 11px 13px}
+  .diner-dishes{gap:7px}
+  :root[data-look] .diner-tray button.camp-action{padding-inline:12px}
+  :root[data-look] .diner-tray button.camp-action svg{display:none}
+  .diner-ticket .diner-delivery .diner-food{width:31px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .diner-customer{animation:diner-arrive .46s var(--camp-timing)}
+  .diner-booth[data-playing=true] .diner-customer{animation:diner-talk .55s ease-in-out infinite alternate}
+  .diner-dishes .diner-food{transition:transform .22s var(--camp-timing)}
+  .diner-dishes button:not(:disabled):hover .diner-food{transform:translateY(-2px) rotate(-4deg) scale(1.06)}
+  .diner-dishes button:not(:disabled):active .diner-food{transform:translateY(1px) scale(.88)}
+  .diner-plates .diner-food,.diner-delivery .diner-food{animation:diner-place .3s var(--camp-timing) backwards}
+  .diner-ticket,.diner-receipt{animation:diner-arrive .32s var(--camp-timing)}
+  .diner-friends img {animation:diner-arrive .5s var(--camp-timing) backwards}
+  .diner-friends img:nth-child(2),.diner-delivery .diner-food:nth-child(2){animation-delay:.07s}
+  .diner-friends img:nth-child(3),.diner-delivery .diner-food:nth-child(3){animation-delay:.14s}
+}
+@keyframes diner-arrive {from{translate:0 15px;opacity:0} to{translate:0 0;opacity:1}}
+@keyframes diner-talk {from{translate:0 0;rotate:-1deg} to{translate:0 -4px;rotate:1deg}}
+@keyframes diner-place{0%{transform:translateY(-16px) rotate(-7deg) scale(.75)}75%{transform:translateY(1px) rotate(1deg) scale(1.07)}100%{transform:none}}

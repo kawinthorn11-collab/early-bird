@@ -5,8 +5,7 @@ import type { User } from 'firebase/auth';
 import { useStore } from './store';
 import { activitiesOf, markLogged } from './notionActivity';
 import { LogPanel } from './LogPanel';
-import { exportAll } from './db';
-import { todayISO } from './dates';
+import { downloadBackup } from './db';
 import { memberStats, bangkokDay, type MemberRow } from './adminStats';
 import { deleteMyAccount, useSignedIn, accountReady, FREE_DAYS, loadMembers, finishSignInLink, sendSignInLink, signInWithGoogle, signOutNow, watchUser } from './membership';
 import { Back, go } from './ui';
@@ -21,12 +20,6 @@ import { bookUrl } from './reading';
 import { avatarSrc } from './avatars';
 
 const EMPTY_ME: Me = { university: '', major: '', year: '', goal: '' };
-
-async function downloadBackup() {
-  const blob = new Blob([await exportAll()], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = `early-bird-backup-${todayISO()}.json`; a.click();
-}
 
 function SignIn({ returnTo }: { returnTo?:string }) {
   const [user, setUser] = useState<User | null>(null);
@@ -338,7 +331,7 @@ export function PrivacyPage() {
           <li>เมื่อกดถาม Mr.Pete หรือขอคำแนะนำ AI เว็บส่งข้อความของแบบฝึกหรือบทสนทนาล่าสุดไม่เกิน 12 ข้อความ สรุปการเรียน และความจำที่คุณตั้งไว้ เช่น ชื่อเล่น เป้าหมาย บันทึก และหัวข้อก่อนหน้า ผ่าน 9Router ไปยัง NVIDIA NIM ผู้ให้บริการมีนโยบายข้อมูลของตนเอง อย่าส่งข้อมูลลับ</li>
           <li>แชตหลักเก็บ 40 ข้อความล่าสุดในเบราว์เซอร์ แยกตามบัญชี เมื่อเข้าสู่ระบบ ชื่อเล่น เป้าหมาย วิธีสอนและบันทึกที่ตั้งใน Mr.Pete รวมถึงหัวข้อและประโยคที่เก็บจะซิงก์กับความคืบหน้า ปิดการจำหัวข้อและประโยคแยกกัน หรือลบรายการได้ในหน้าความจำของ Mr.Pete</li>
           <li>ถ้าเลือกซ้อมชั่วคราว เว็บจะส่งเฉพาะข้อความรอบนี้ให้ AI โดยไม่แนบความจำและไม่บันทึกไว้ในแชตหลัก ตัวกลางนับจำนวนคำถามรายวัน ไม่บันทึกแชตไว้ในฐานข้อมูลของแอป</li>
-          <li>แบบฝึกเล่าเรื่องและตอบลูกค้าเก็บเสียงอัดไว้ชั่วคราวเฉพาะในหน้านั้น ไม่มีการส่งเสียงให้ AI การดูคำศัพท์พื้นฐานใช้พจนานุกรมที่มากับแอป ส่วนเสียงประกอบ Denali สตรีมจาก Google Drive ผ่านตัวกลางเมื่อเปิดใช้งาน</li>
+          <li>แบบฝึกเล่าเรื่องและตอบลูกค้าเก็บเสียงอัดไว้ชั่วคราวเฉพาะในหน้านั้น ไม่มีการส่งเสียงให้ AI การดูคำศัพท์พื้นฐานใช้พจนานุกรมที่มากับแอป เพลงประกอบและเสียงโฟกัสโหลดจากเว็บนี้เมื่อเปิดฟัง หากเปิดไฟล์เสียงโฟกัสไม่ได้ แอปจะลองสตรีมไฟล์จาก Google Drive ผ่านตัวกลาง</li>
           <li>ลบบัญชีและข้อมูลทั้งหมดบนเซิร์ฟเวอร์ได้เองที่หน้าบัญชี (ลบถาวร) และส่งออกความคืบหน้าเป็นไฟล์ได้ก่อนลบ</li>
           <li>ไม่ขาย ไม่แชร์ และไม่ใช้ข้อมูลเพื่อโฆษณา</li>
         </ul>

@@ -22,6 +22,13 @@ assert.equal(body.properties['เสร็จ'].checkbox, true, 'done is always 
 assert.equal(body.parent.database_id, 'db1');
 assert.equal(body.properties['คะแนนควิซ (%)'].number, 88);
 
+for (const [path,expected] of [['/games/orders',true],['/games/orders/diner-23',true],['/games/orders/diner-42',true],
+  ['/games/orders/diner-43',false],['/games/orders/diner-00',false],['/games/orders/extra',false]]) {
+  const result=await post('/log',{token:'t',db:'db1',entry:{lesson:'Diner',kind:'ฝึกใช้ภาษา',detail:'Listen again',path}});
+  assert.equal(result.status,200);
+  assert.equal(sent.at(-1).init.body.includes(APP+'/early-bird/#'+path),expected,path);
+}
+
 const yesterday = new Date(Date.now() + 7 * 3600e3 - 86400e3).toISOString().slice(0, 10);
 r = await post('/log', { token: 't', db: 'db1', entry: { lesson: 'แบบทดสอบวัดระดับ', kind: 'วัดระดับ', date: yesterday, detail: 'B1 · 47/100' } });
 let lb = JSON.parse(sent.at(-1).init.body);

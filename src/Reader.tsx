@@ -455,8 +455,8 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
       {!preview && (
         <>
           <header className="reader-studio-bar">
-            <button type="button" className="eb-link reader-back" aria-label="กลับห้องสมุด" onClick={() => go('/books')}>
-              ← <span className="reader-back-label">ห้องสมุด</span>
+            <button type="button" className="eb-link reader-back" aria-label={history.state?.ebBack==='/' ? 'กลับชั้นหนังสือวันนี้' : 'กลับห้องสมุด'} onClick={() => go(history.state?.ebBack==='/' ? '/' : '/books')}>
+              ← <span className="reader-back-label">{history.state?.ebBack==='/' ? 'ชั้นหนังสือ' : 'ห้องสมุด'}</span>
             </button>
             <div className="reader-studio-title">
               <strong lang="en">{book.title}</strong>
