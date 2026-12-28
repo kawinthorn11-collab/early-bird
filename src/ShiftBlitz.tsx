@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { asset, sfx, stopAll } from './audio';
 import { Companion } from './Companion';
-import { getMemory, useCoachId } from './coachMemory';
+import { learningMemory, useCoachId } from './coachMemory';
 import { todayISO } from './dates';
 import { Icon } from './Icon';
 import { Listen } from './Listen';
@@ -21,8 +21,8 @@ export function ShiftBlitz() {
 function BlitzRound({ uid, run, replay }: { uid: string | null; run: number; replay: () => void }) {
   const { p, update } = useStore();
   const [deck] = useState(() => {
-    const memory = uid ? getMemory(uid) : undefined;
-    return makeBlitz(p, memory?.remember ? memory.mistakes : [], run);
+    const memory = uid ? learningMemory(uid,p) : undefined;
+    return makeBlitz(p, memory?.corrections ? memory.mistakes : [], run);
   });
   const [phase, setPhase] = useState<Phase>('ready');
   const [timed, setTimed] = useState(true);

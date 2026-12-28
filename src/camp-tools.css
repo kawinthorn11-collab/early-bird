@@ -94,8 +94,19 @@
 :root[data-look] .tutor-mode .tutor-speed button {padding:6px 13px;min-height:37px}
 :root[data-look] .tutor-head .sb-page-sub {font-size:15px;margin-top:2px}
 :root[data-look] .tutor-log .tutor-hi>p {font:600 21px/1.42 var(--font-head)}
-:root[data-look] .tutor-chips button {padding:12px 15px;background:var(--l-card);color:var(--l-ink);border-radius:15px;font:500 16px/1.5 var(--font-body)}
-:root[data-look] .tutor .tutor-box textarea {color:var(--l-ink);background:var(--l-card);font:400 17px/1.45 var(--font-body);border:1px solid var(--l-line)}
+:root[data-look] .tutor .tutor-chips button {padding:10px 15px;grid-template-columns:23px minmax(0,1fr) 16px;
+  background:var(--l-card);color:var(--l-green);border-radius:15px;box-shadow:none;white-space:normal;min-width:0}
+:root[data-look] .tutor .tutor-chips button:first-child {background:var(--l-tag)}
+:root[data-look] .tutor .tutor-chips button:nth-child(8) {grid-column:1/-1}
+:root[data-look] .tutor .tutor-chips button strong {display:block;color:var(--l-ink);font:500 16px/1.46 var(--font-head)}
+:root[data-look] .tutor .tutor-chips button small {display:block;font:400 14px/1.45 var(--font-body);color:var(--l-muted)}
+:root[data-look] .tutor .tutor-chips button:disabled {opacity:.74}
+:root[data-look] .tutor .tutor-chips button:enabled:is(:hover,:focus-visible) {border-color:var(--l-green);box-shadow:var(--camp-shadow)}
+:root[data-look] .tutor .tutor-bub .eb-remember {display:flex;gap:5px;align-items:center;margin-top:4px;
+  min-height:35px;text-decoration:none;font:500 14px/1.4 var(--font-head)}
+:root[data-look] .tutor .tutor-bub .eb-remember:hover {text-decoration:underline}
+:root[data-look] .tutor .tutor-msg.assistant .tutor-bub {max-width:min(600px,calc(100% - 45px))}
+:root[data-look] .tutor .tutor-box textarea {color:var(--l-ink);field-sizing:content;height:auto;min-height:52px;max-height:min(150px,20dvh);background:var(--l-card);font:400 17px/1.45 var(--font-body);border:1px solid var(--l-line)}
 @media(hover:hover) {
   :root[data-look] .play-cards button.camp-paper:hover {border-color:var(--l-green);translate:0 -2px;box-shadow:var(--camp-shadow)}
 }
@@ -217,3 +228,86 @@
 :root[data-look] .gm.gm-play button.primary:disabled {background:var(--l-line);color:var(--l-muted);box-shadow:none;opacity:1;cursor:not-allowed}
 :root[data-look] .gm.gm-play .gm-cols button:disabled:not(.ok) {background:var(--l-paper)}
 :root[data-look] .gm.gm-play .gm-cols button.shake:disabled {color:var(--l-red);background:var(--camp-coral)}
+
+/* The chat dock stays available as the memory panel grows. */
+:root[data-look] .tutor .coach-panel {padding:5px 16px;min-width:0;margin:0;border-radius:17px}
+:root[data-look] .tutor .coach-panel[open] {padding-bottom:10px}
+:root[data-look] .coach-panel summary {list-style:none;display:flex;align-items:center;justify-content:space-between;
+  min-height:44px;font:500 16px/1.5 var(--font-head);cursor:pointer;color:var(--l-ink)}
+.coach-panel summary::-webkit-details-marker {display:none}
+.coach-panel summary>span {display:flex;align-items:center;gap:9px}
+.coach-panel summary svg {color:var(--l-green);flex:none}
+.coach-panel[open]>summary>svg,.coach-panel details[open] summary>svg {transform:rotate(180deg)}
+.coach-panel .coach-switch {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;
+  border-radius:14px;padding:4px;background:var(--l-paper);margin:8px 0 15px}
+:root[data-look] .tutor .coach-panel button {font:500 14px/1.5 var(--font-head);border:0;min-height:42px;
+  border-radius:11px;background:none;padding:8px 10px;box-shadow:none;color:var(--l-green);display:inline-flex;
+  align-items:center;justify-content:center;gap:5px;min-width:0}
+:root[data-look] .tutor .coach-switch button {padding:3px 0;color:var(--l-muted);white-space:nowrap}
+:root[data-look] .tutor .coach-switch button[aria-pressed=true] {color:var(--l-green);background:var(--l-card);box-shadow:var(--camp-shadow)}
+.coach-settings,.coach-items {display:grid;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr)}
+:root[data-look] .tutor .coach-settings label {margin:0;font:500 15px/1.5 var(--font-head);color:var(--l-ink)}
+:root[data-look] .tutor .coach-settings :is(input:not([type=checkbox]),textarea,select) {font:400 16px/1.5 var(--font-body);
+  display:block;width:100%;border:1px solid var(--l-line);color:var(--l-ink);background:var(--l-paper);
+  border-radius:12px;padding:9px 12px;min-height:44px;resize:vertical;box-sizing:border-box;margin-top:5px}
+.coach-options {display:grid}
+:root[data-look] .coach-options label {display:flex;align-items:center;gap:11px;min-height:44px;cursor:pointer}
+:root[data-look] .coach-options input[type=checkbox] {margin:0;flex:none;accent-color:var(--camp-pin);width:20px;height:20px}
+:root[data-look] .tutor .coach-panel :is(p,small) {display:block;font:400 15px/1.6 var(--font-body);color:var(--l-muted);margin:0;overflow-wrap:anywhere}
+.coach-topic {display:grid;gap:5px;grid-template-columns:minmax(0,1fr);padding:13px;background:var(--l-paper);border-radius:15px}
+.coach-topic strong {font:500 16px/1.6 var(--font-head);overflow-wrap:anywhere;color:var(--l-ink)}
+.coach-topic>div,.coach-options-foot {display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.coach-options-foot {border-top:1px solid var(--l-line);margin-top:12px;padding-top:7px;justify-content:space-between}
+:root[data-look] .tutor .coach-topic button:first-child:not(:only-child) {background:var(--l-tag)}
+:root[data-look] .tutor .coach-topic button:last-child {margin-left:auto}
+:root[data-look] .tutor .coach-options-foot button:first-child {padding-inline:0;color:var(--l-muted)}
+:root[data-look] .tutor .coach-options-foot button:last-child {background:var(--camp-pin);color:white;padding-inline:16px}
+:root[data-look] .tutor .tutor-box button.primary {color:white;background:var(--camp-pin);box-shadow:none;min-height:46px}
+:root[data-look] .tutor .tutor-box button:disabled {opacity:.6}
+:root[data-look] .tutor .tutor-box button.primary:hover:not(:disabled) {background:#064e40}
+@media (min-width:620px) {
+  .coach-settings {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .coach-settings>label:nth-child(2),.coach-settings>label:nth-child(4),.coach-settings>div,.coach-settings>small {grid-column:1/-1}
+  .coach-settings>label:nth-child(3){grid-column:2;grid-row:1}
+}
+@media (max-width:375px) {
+  :root[data-look] .tutor .coach-panel {padding-inline:12px}
+  :root[data-look] .tutor .coach-switch button {font-size:13px}
+}
+
+/* Weekly review uses the same progress targets as Denali and Mr.Pete. */
+.eb-log .denali-score {display:grid;gap:6px;padding:16px;border-radius:16px;margin:14px 0;
+  background:var(--l-paper);color:var(--l-ink);border:1px solid var(--l-line)}
+.eb-log .denali-score>div {display:grid;grid-template-columns:minmax(0,1.75fr) minmax(40px,1fr) 37px;
+  gap:9px;align-items:center;font:400 14px/1.5 var(--font-body)}
+.eb-log .denali-score>div:first-child {grid-template-columns:1fr auto;font:500 16px/1.4 var(--font-head)}
+.eb-log .denali-score>div>b {font:600 22px/1.3 var(--font-head);color:var(--l-green)}
+.eb-log .denali-score>div>small {text-align:right;color:var(--l-ink);font-variant-numeric:tabular-nums}
+.eb-log .denali-score progress {width:100%;height:7px;accent-color:var(--l-green)}
+:root[data-look] .eb-log details.week-preview {padding:0;border:1px solid var(--l-line);
+  border-radius:16px;max-height:none;overflow:visible;background:var(--l-card);color:var(--l-ink)}
+.eb-log .week-preview summary {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;
+  list-style:none;min-height:52px;padding:8px 14px;font:500 15px/1.48 var(--font-head);cursor:pointer;color:var(--l-green)}
+.eb-log .week-preview summary::-webkit-details-marker {display:none}
+.eb-log .week-preview[open] summary svg:last-child {transform:rotate(180deg)}
+.eb-log .week-preview>div {padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;
+  border-top:1px solid var(--l-line);font:400 15px/1.55 var(--font-body);overflow-wrap:anywhere}
+:root[data-look] .eb-log .week-preview :is(p,ul,ol) {margin:0;color:var(--l-ink);font:400 15px/1.53 var(--font-body)}
+.eb-log .week-preview :is(ul,ol) {padding-left:20px}
+.eb-log .week-preview li {padding-block:3px}
+.eb-log .week-preview li::marker {color:var(--l-green);font-weight:600}
+.eb-log .week-preview label {display:flex;align-items:center;gap:10px;cursor:pointer;min-height:45px;
+  font:500 15px/1.5 var(--font-head);border-top:1px solid var(--l-line)}
+:root[data-look] .eb-log .week-preview input {accent-color:var(--l-green);margin:0;flex:none;width:19px;height:19px}
+.eb-log :is(.denali-score,.week-preview) small {font:400 14px/1.48 var(--font-body);color:var(--l-muted)}
+.eb-log .denali-score>small {margin-bottom:5px}
+.eb-log .denali-score>small:last-child {margin:6px 0 0}
+
+.coach-lesson {display:flex;align-items:center;gap:6px 12px;margin-block:1px;flex-wrap:wrap;justify-content:space-between}
+:root[data-look] .coach-lesson :is(a,button) {display:flex;gap:5px;align-items:center;min-height:42px;
+  font:500 14px/1.5 var(--font-head);color:var(--l-green);text-align:left;border:0;border-radius:13px;
+  text-decoration:none;min-width:0;white-space:normal}
+.coach-lesson a {flex:1 1 165px;overflow-wrap:anywhere}
+.coach-lesson svg {flex:none}
+:root[data-look] .coach-lesson button {background:var(--l-tag);padding:7px 13px}
+.coach-lesson a:hover span {text-decoration:underline}

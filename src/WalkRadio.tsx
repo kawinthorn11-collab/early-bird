@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { asset, sfx, speak, stopAll } from './audio';
-import { getMemory, useCoachId } from './coachMemory';
+import { learningMemory, useCoachId } from './coachMemory';
 import { Companion } from './Companion';
 import { Icon } from './Icon';
 import { courseVoice } from './lessonMedia';
@@ -48,9 +48,9 @@ export function WalkRadio() {
   const playing = phase === 'cue' || phase === 'gap' || phase === 'model';
   const words = useMemo(() => savedWords(p),[p.bookWords]);
   const fixes = useMemo(() => {
-    const memory = uid ? getMemory(uid) : undefined;
-    return memory?.remember ? memory.mistakes.filter(m=>!m.resolved && m.fix && m.wrong) : [];
-  }, [uid]);
+    const memory = uid ? learningMemory(uid,p) : undefined;
+    return memory?.corrections ? memory.mistakes.filter(m=>!m.resolved && m.fix && m.wrong) : [];
+  }, [uid,p.coachMemory?.updatedAt]);
   const tracks = useMemo<Track[]>(() => {
     if (source === 'words') return words.map(w => ({
       id:exampleKey(w),tag:'คำจากสมุดศัพท์',cue:w.sentence,
@@ -77,6 +77,14 @@ export function WalkRadio() {
     addEventListener('eb-listen', cancel);
     return () => { removeEventListener('eb-listen', cancel); run.current?.abort(); stopAll(); };
   }, [uid]);
+  useEffect(() => {
+    // A remote removal must stop the affected queue, but leave regular audio running.
+    if (source === 'mistakes') {
+      if (run.current) stop();
+      select(0);
+      reveal(false);
+    }
+  }, [fixes]);
   const play = async (start: number) => {
     dispatchEvent(new Event('eb-listen'));
     stopAll();

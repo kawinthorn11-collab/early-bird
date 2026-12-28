@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { HAS_SERVER, playBlob, stopAll, TUTOR_API } from './audio';
-import { type ChatLine, coachContext, extractMistakesFromReply, getMemory, useCoachId } from './coachMemory';
+import { type ChatLine, coachContext, currentCoachId, extractMistakesFromReply, getMemory, hydrateCoachMemoryFromProgress, toSyncedCoachMemory, useCoachId } from './coachMemory';
 import { idToken } from './membership';
 import { useStore } from './store';
 import { hasVoice, transcribe, useRecorder } from './speech';
@@ -13,9 +13,15 @@ export { Listen };
 
 type Partner = 'guest' | 'coworker';
 
-export function Coach({ task, mode = 'feedback', partner, learnerText }: { task: string; learnerText?:string; mode?: 'meaning' | 'feedback'; partner?: Partner }) {
+type CoachProps = { task: string; learnerText?:string; mode?: 'meaning' | 'feedback'; partner?: Partner; bookId?:string };
+export function Coach(props: CoachProps) {
   const uid = useCoachId();
-  const { p } = useStore();
+  if (!TUTOR_API || !uid) return null;
+  return <CoachChat key={uid} uid={uid} {...props}/>;
+}
+
+function CoachChat({ task, mode = 'feedback', partner, learnerText, uid, bookId }: CoachProps & { uid:string }) {
+  const { p, update } = useStore();
   const [answer, set] = useState('');
   const [chat, setChat] = useState<ChatLine[]>([]);
   const [reply, setReply] = useState('');
@@ -23,8 +29,10 @@ export function Coach({ task, mode = 'feedback', partner, learnerText }: { task:
   const [error, setError] = useState('');
   const controller = useRef<AbortController>();
   useEffect(() => () => controller.current?.abort(), []);
-  if (!TUTOR_API || !uid) return null;
-  if (!HAS_SERVER && uid === 'guest') return <div className="eb-coach"><button className="eb-link" onClick={() => go('/account')}>เข้าสู่ระบบเพื่อถาม Mr.Pete</button></div>;
+  if (!HAS_SERVER && uid === 'guest') return <div className="eb-coach">
+    {bookId && <small>คัดลอกคำตอบก่อนออกจากหน้านี้ ถ้าต้องการนำไปถามหลังเข้าสู่ระบบ</small>}
+    <button className="eb-link" onClick={() => go(bookId ? '/account/books/'+bookId : '/account')}>เข้าสู่ระบบเพื่อถาม Mr.Pete</button>
+  </div>;
   const ask = async (message = '') => {
     if (busy) return;
     const follow = message.trim();
@@ -37,11 +45,13 @@ export function Coach({ task, mode = 'feedback', partner, learnerText }: { task:
     const timeout = setTimeout(() => aborter.abort(), 45000);
     setError(''); setBusy(true); set('');
     try {
+      const profile = uid !== 'guest' && currentCoachId() === uid
+        ? hydrateCoachMemoryFromProgress(uid, p.coachMemory) : getMemory(uid);
       const token = HAS_SERVER ? null : await idToken();
       const res = await fetch(TUTOR_API, {
         method: 'POST', signal: aborter.signal,
         headers: { 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}) },
-        body: JSON.stringify({ mode: follow ? 'continue' : mode, partner, context: coachContext(p, getMemory(uid)),
+        body: JSON.stringify({ mode: follow ? 'continue' : mode, partner, context: coachContext(p, profile, location.hash),
           messages: turns.length > 9 ? [turns[0], ...turns.slice(-8)] : turns }),
       });
       if (!res.ok) {
@@ -60,9 +70,12 @@ export function Coach({ task, mode = 'feedback', partner, learnerText }: { task:
         set(result);
       }
       if (!result.trim()) throw new Error();
+      if (aborter.signal.aborted) return;
       const sample = follow || learnerText;
-      if (learnerText && sample && !aborter.signal.aborted && getMemory(uid).remember) {
-        extractMistakesFromReply(sample, result, 'Denali', uid);
+      if (learnerText && sample && !aborter.signal.aborted && profile.corrections && currentCoachId() === uid
+          && extractMistakesFromReply(sample, result, 'Denali', uid) && uid !== 'guest') {
+        const state = toSyncedCoachMemory(getMemory(uid));
+        update(pp => { pp.coachMemory = state; });
       }
       setChat([...turns, { role: 'assistant', content: result }]);
       set(''); setReply('');
@@ -90,7 +103,9 @@ export function Coach({ task, mode = 'feedback', partner, learnerText }: { task:
         <button className="eb-tool" disabled={busy || !reply.trim()}>{busy ? 'กำลังตอบ…' : 'ตอบ Mr.Pete →'}</button></div>
     </form>}
     {error && <p role="alert">{error}</p>}
-    {!chat.length && !answer && <small>ส่งข้อความกับบริบทการเรียนให้ AI เมื่อกดเท่านั้น</small>}
+    {!chat.length && !answer && <small>{bookId
+      ? 'เมื่อกดถาม จะส่งคำถาม คำตอบ และบริบทการเรียนให้ AI ไม่ส่งไฟล์ PDF'
+      : 'ส่งข้อความกับบริบทการเรียนให้ AI เมื่อกดเท่านั้น'}</small>}
   </div>;
 }
 

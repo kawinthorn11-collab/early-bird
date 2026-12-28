@@ -3,7 +3,8 @@
 import { episodeById, mocks, TRACKS } from './studyOutline';
 import { PATH, todayOf, type Stop } from './path';
 import { studyStreak } from './streak';
-import { dueStages, earned, rounds, units } from './microPractice';
+import { dueStages, rounds, units } from './microPractice';
+import { computeDenaliReadiness } from './denaliReview';
 import { findBook } from './bookCatalog';
 import { todayISO, type ISODate } from './dates';
 import type { Progress } from './types';
@@ -15,6 +16,12 @@ const describe = (st: Stop) => {
   return `day ${st.day} (week ${st.week}) mock test "${m?.title_th ?? st.title}"`;
 };
 
+export function tutorLesson(from:string) {
+  const opened = from.match(/^#\/(ep|ear|mock)\/([a-zA-Z0-9_-]+)(?:\/minute)?$/);
+  if (!opened) return;
+  return PATH.find(s => s.id === opened[2] && s.kind === (opened[1] === 'mock' ? 'mock' : 'ep'));
+}
+
 /** `from` is the app address the learner was on when they opened Mr.Pete, such as "#/ep/G05". */
 export function tutorContext(p: Progress, from = '', date: ISODate = todayISO()): string {
   const t = todayOf(p, date);
@@ -25,28 +32,32 @@ export function tutorContext(p: Progress, from = '', date: ISODate = todayISO())
       ? `Today's lesson is finished: ${describe(t.now)}.${t.next ? ` Next (tomorrow): ${describe(t.next)}.` : ''}`
       : `Today's lesson, not finished yet: ${describe(t.now)}.${t.next ? ` After it: ${describe(t.next)}.` : ''}`,
   ];
-  const completed = rounds.filter(s => p.recall?.[s.id]).length;
+  const { shiftDone, medals, overall, chapter, stations } = computeDenaliReadiness(p);
   const due = dueStages(p, date);
-  const medals = units.filter(u => earned(p, u)).length;
-  if (completed || due.length || Object.keys(p.recall ?? {}).length) {
-    const chapter = medals >= 8 || completed >= 42 ? 'Ch. 3 (Denali Aurora Celebration)'
-      : medals >= 3 || completed >= 15 ? 'Ch. 2 (First Shift at 49th State Brewing)'
-      : 'Ch. 1 (Preparing in Bangkok for Denali)';
-    lines.push('Denali restaurant English: ' + completed + '/' + rounds.length + ' stages, ' + medals + '/' + units.length + ' unit medals. Story chapter: ' + chapter + '.');
-    if (due.length) lines.push('Due to review: ' + due.length + '. First: ' + due[0].title + ' (unit ' + due[0].unit + ').');
+  const story = ['Preparing in Bangkok for Denali', 'First Shift at 49th State Brewing', 'Denali Aurora Celebration'][chapter-1];
+  lines.push('Denali restaurant English: ' + shiftDone + '/' + rounds.length + ' stages, ' + medals + '/' + units.length +
+    ' unit medals. Story chapter: Ch. ' + chapter + ' (' + story + ').');
+  lines.push('Practice goals completed (not a proficiency or job assessment): ' + overall + '%. ' +
+    stations.map(s => s.id + ' ' + s.pct + '%').join(', ') + '.');
+  if (due.length) lines.push('Due to review: ' + due.length + '. First: ' + due[0].title + ' (unit ' + due[0].unit + ').');
+  const reading = from.match(/^#\/read\/([a-z0-9-]+)(?:\/(\d{1,4}))?$/);
+  const activeBook = reading && findBook(reading[1]);
+  if (activeBook) {
+    const number = Number(reading?.[2]) || p.books?.[activeBook.id]?.page;
+    lines.unshift('Current book: ' + activeBook.title + ' (' + activeBook.level +
+      (number && number > 0 && number <= activeBook.pages ? ', page ' + number : '') + '). Practice question: ' + activeBook.question);
   }
-  const onTrail = from.match(/^#\/(unit|guide|check|mini|shift)\/([a-z0-9-]+)$/);
+  const onTrail = from.match(/^#\/(unit|guide|check|mini|shift|shift-loop)\/(?:rescue\/)?([a-z0-9-]+)$/);
   if (onTrail) {
     const section = ['unit', 'guide', 'check'].includes(onTrail[1])
       ? units.find(u => String(u.id) === onTrail[2])
       : units.find(u => u.lessons.includes(onTrail[2]));
-    if (section) lines.push('Current Denali unit: ' + section.english + '. Target phrase: ' + section.guide.phrase);
+    if (section) lines.unshift('Current Denali unit: ' + section.english + '. Target phrase: ' + section.guide.phrase);
   }
   const recent = PATH.filter((s) => eps[s.id]).sort((a, b) => eps[b.id].done.localeCompare(eps[a.id].done) || b.day - a.day).slice(0, 3);
   if (recent.length) lines.push(`Recently finished: ${recent.map((s) => `"${s.title}" (${eps[s.id].done}, quiz ${eps[s.id].best}%)`).join('; ')}.`);
-  const opened = from.match(/^#\/(ep|mock)\/([\w-]+)/);
-  const here = opened && PATH.find((s) => s.id === opened[2]);
-  if (here) lines.push(`The student opened Mr.Pete from this lesson page: ${describe(here)}.`);
+  const here = tutorLesson(from);
+  if (here) lines.unshift(`The student opened Mr.Pete from this lesson page: ${describe(here)}.`);
   const pl = p.placement?.at(-1);
   if (pl) {
     const sk = Object.entries(pl.skills).sort((a, b) => a[1] - b[1]);
@@ -59,6 +70,7 @@ export function tutorContext(p: Progress, from = '', date: ISODate = todayISO())
 
   // Active books being read or recently finished (helps Mr.Pete weave book context into practice)
   const books = Object.entries(p.books ?? {})
+    .filter(([, b]) => b.at || b.read?.length)
     .sort(([, a], [, b]) => b.at - a.at)
     .slice(0, 3)
     .map(([id, mark]) => {
@@ -79,7 +91,7 @@ export function tutorContext(p: Progress, from = '', date: ISODate = todayISO())
   }
 
   // Synced recurring mistakes from Layer 2 memory (never raw private practice responses)
-  const mistakes = (p.coachMemory?.mistakes ?? []).filter(m => !m.resolved).slice(0, 5);
+  const mistakes = !(p.coachMemory?.corrections ?? p.coachMemory?.remember ?? true) ? [] : (p.coachMemory?.mistakes ?? []).filter(m => !m.resolved).slice(0, 5);
   if (mistakes.length) {
     lines.push('Active mistake patterns to practice: ' + mistakes.map(m => `${m.pattern} (${m.count}x, e.g. "${m.fix}")`).join('; ') + '.');
   }

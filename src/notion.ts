@@ -4,18 +4,14 @@ import { useEffect, useState } from 'react';
 import { STUDY_ROUND } from './freshStart';
 import type { Activity } from './notionActivity';
 import { useSignedIn, watchUser } from './membership';
-import { earned, rounds, units } from './microPractice';
-import { studyStreak } from './streak';
-import { addDays, todayISO } from './dates';
-import type { Progress } from './types';
-import { getCoachMistakes } from './coachMemory';
+import type { WeeklyReviewPayload } from './denaliReview';
 
 const PROXY = (import.meta.env.VITE_NOTION_PROXY as string | undefined)?.replace(/\/$/, '');
 export const notionReady = !!PROXY;
 
 type Choice = { id: string; date?: string };
 export type NotionLink = { t: string; db: string | null; ws: string; choices?: Choice[]; templateId?: string; owner?: string; paused?: boolean };
-const KEY = 'eb-notion', EVENT = 'eb-notion';
+const KEY = 'eb-notion', EVENT = 'eb-notion', PULL_KEY = 'eb-notion-pulled';
 const owner = () => localStorage.getItem('eb-signed-in') ? localStorage.getItem('eb-sync-uid') ?? 'pending' : 'guest';
 const read = (): NotionLink | null => { try { return JSON.parse(localStorage.getItem(KEY) ?? 'null'); } catch { return null; } };
 
@@ -24,6 +20,8 @@ export const notionLink = () => {
   return l && (l.owner ?? localStorage.getItem('eb-sync-uid') ?? 'guest') === owner() ? l : null;
 };
 const setLink = (l: NotionLink | null) => {
+  const previous = read();
+  if (!previous || !l || previous.t !== l.t || previous.owner !== l.owner || previous.db !== l.db) localStorage.removeItem(PULL_KEY);
   if (l) localStorage.setItem(KEY, JSON.stringify({ ...l, owner: l.owner ?? owner() }));
   else localStorage.removeItem(KEY);
   dispatchEvent(new Event(EVENT));
@@ -189,102 +187,15 @@ export async function logActivity(a:Activity,streak?:number) {
   return !!(await logToNotion(asLog(a,streak)));
 }
 
-export type DenaliStation = { id: string; label: string; pct: number };
-export type DenaliReadiness = {
-  overall: number;
-  chapter: 1 | 2 | 3;
-  chapterTitle: string;
-  stations: DenaliStation[];
-};
-
-export function computeDenaliReadiness(p: Progress): DenaliReadiness {
-  const shiftDone = rounds.filter(r => p.recall?.[r.id]).length;
-  const medals = units.filter(u => earned(p, u)).length;
-  const shiftPct = Math.min(100, Math.round((shiftDone / Math.max(1, rounds.length)) * 100));
-  const speakCount = Object.values(p.practice ?? {}).filter(x => x.spoken || x.response).length;
-  const speakPct = Math.min(100, Math.round((speakCount / 25) * 100));
-  const booksRead = Object.values(p.books ?? {}).reduce((sum, b) => sum + (b.read?.length ?? 0), 0);
-  const readPct = Math.min(100, Math.round((booksRead / 40) * 100));
-  const words = Object.values(p.bookWords ?? {}).filter(w => 'word' in w);
-  const vocabPct = Math.min(100, Math.round((words.length / 40) * 100));
-  const lessonsDone = Object.keys(p.b2?.eps ?? {}).length;
-  const listenPct = Math.min(100, Math.round(((lessonsDone + medals * 2) / 30) * 100));
-
-  const stations: DenaliStation[] = [
-    { id: 'shifts', label: 'เข้ากะ 49th State Brewing (Shifts)', pct: shiftPct },
-    { id: 'speaking', label: 'พูด/ตอบลูกค้าคล่องปาก (Speaking)', pct: speakPct },
-    { id: 'listening', label: 'ฟังสำเนียง & บทเรียน (Listening)', pct: listenPct },
-    { id: 'reading', label: 'อ่านหนังสืออังกฤษ (Reading)', pct: readPct },
-    { id: 'vocab', label: 'คลังศัพท์ Eng→Eng (Vocab)', pct: vocabPct },
-  ];
-  const overall = Math.round(stations.reduce((s, x) => s + x.pct, 0) / stations.length);
-  const chapter: 1 | 2 | 3 = overall >= 75 || medals >= 8 ? 3 : overall >= 30 || medals >= 3 || shiftDone >= 10 ? 2 : 1;
-  const chapterTitle = chapter === 3
-    ? 'บทที่ 3 · ชนแก้วใต้แสงเหนือ อะแลสกา'
-    : chapter === 2
-      ? 'บทที่ 2 · กะแรกในร้าน 49th State Brewing'
-      : 'บทที่ 1 · เตรียมตัวจากกรุงเทพฯ สู่เดนาลี';
-  return { overall, chapter, chapterTitle, stations };
-}
-
-export type WeeklyReviewPayload = {
-  readiness: number;
-  chapter: string;
-  streak: number;
-  minutes: number;
-  stations: { label: string; pct: number }[];
-  mistakes: { pattern: string; fix: string; count: number }[];
-  words: { word: string; meaning: string }[];
-  plan: string[];
-};
-
-export function buildWeeklyReview(p: Progress): WeeklyReviewPayload {
-  const today = todayISO();
-  const weekStart = addDays(today, -6);
-  const minutes = Object.entries(p.days)
-    .filter(([d]) => d >= weekStart && d <= today)
-    .reduce((sum, [, day]) => sum + (day.min ?? 0), 0);
-  const { current: streak } = studyStreak(p, today);
-  const readiness = computeDenaliReadiness(p);
-  const activeMistakes = (p.coachMemory?.mistakes ?? getCoachMistakes())
-    .filter(m => !m.resolved)
-    .slice(0, 5)
-    .map(m => ({ pattern: m.pattern, fix: m.fix, count: m.count }));
-  const savedWords = Object.values(p.bookWords ?? {})
-    .filter(w => 'word' in w)
-    .sort((a, b) => b.saved - a.saved)
-    .slice(0, 6)
-    .map(w => ({ word: w.word, meaning: w.meaning }));
-  const weakest = [...readiness.stations].sort((a, b) => a.pct - b.pct)[0];
-  const plan = [
-    `วันละ 3 นาที: เข้ากะจำลอง 49th State Brewing 1 ฉากแล้วพูดออกเสียง`,
-    `เน้นจุดอ่อนสัปดาห์นี้: ${weakest.label} (ตอนนี้ ${weakest.pct}%)`,
-    activeMistakes[0]
-      ? `แก้จุดพลาดประจำ: ${activeMistakes[0].pattern} — ลองแต่ง 1 ประโยคด้วย "${activeMistakes[0].fix}"`
-      : `อ่านหนังสือภาพ 2 หน้าแล้วเก็บศัพท์ Eng→Eng อย่างน้อย 2 คำ`,
-    `คุยกับ Mr.Pete ด้วยเสียง 2 นาทีแบบไม่ต้องกลัวผิด`,
-  ];
-  return {
-    readiness: readiness.overall,
-    chapter: readiness.chapterTitle,
-    streak,
-    minutes,
-    stations: readiness.stations.map(s => ({ label: s.label, pct: s.pct })),
-    mistakes: activeMistakes,
-    words: savedWords,
-    plan,
-  };
-}
-
-export async function pushWeeklyReviewToNotion(p: Progress): Promise<{ page: string; url: string | null } | null> {
+export async function pushWeeklyReviewToNotion(report: WeeklyReviewPayload, expected: NotionLink): Promise<{ page: string; url: string | null } | null> {
   const link = notionLink();
-  if (!PROXY || !link?.db) return null;
+  if (!PROXY || !link?.db || !sameLink(expected, link)) return null;
   const r = await fetch(`${PROXY}/notion/weekly`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ token: link.t, db: link.db, report: buildWeeklyReview(p) }),
+    body: JSON.stringify({ token: link.t, db: link.db, report }),
   });
-  if (r.status === 401) { setLink(null); throw new Error('สิทธิ์ Notion หมดอายุ กรุณาเชื่อมใหม่'); }
+  if (r.status === 401) { if (sameLink(link)) setLink(null); throw new Error('สิทธิ์ Notion หมดอายุ กรุณาเชื่อมใหม่'); }
   if (!r.ok) throw new Error('ส่งสรุปรายสัปดาห์เข้า Notion ไม่สำเร็จ');
   return (await r.json()) as { page: string; url: string | null };
 }
@@ -299,26 +210,37 @@ export type PulledNotionItem = {
   editedAt: string;
 };
 
-const PULL_KEY = 'eb-notion-pulled';
+export const visibleNotionNotes = (items:PulledNotionItem[]) =>
+  items.filter(x => x.reviewed || x.note || x.feeling);
+
 export function getPulledNotionNotes(): PulledNotionItem[] {
   try {
-    const raw = JSON.parse(localStorage.getItem(PULL_KEY) ?? '[]');
-    return Array.isArray(raw) ? raw : [];
+    const link = notionLink();
+    if (!link?.owner || !link.db) return [];
+    const raw = JSON.parse(localStorage.getItem(PULL_KEY) ?? 'null');
+    // Legacy, unscoped notes can only be restored by pulling them from the current table again.
+    if (raw?.owner !== link.owner || raw.db !== link.db || raw.round !== STUDY_ROUND) return [];
+    return Array.isArray(raw.items) ? raw.items : [];
   } catch { return []; }
 }
 
-export async function pullFromNotion(since?: string): Promise<PulledNotionItem[]> {
+export async function pullFromNotion(expected: NotionLink, since?: string): Promise<PulledNotionItem[]> {
   const link = notionLink();
-  if (!PROXY || !link?.db) return [];
+  if (!PROXY || !link?.db || !sameLink(expected,link)) return [];
   const r = await fetch(`${PROXY}/notion/pull`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ token: link.t, db: link.db, since }),
   });
-  if (r.status === 401) { setLink(null); throw new Error('สิทธิ์ Notion หมดอายุ กรุณาเชื่อมใหม่'); }
+  if (r.status === 401) { if (sameLink(link)) setLink(null); throw new Error('สิทธิ์ Notion หมดอายุ กรุณาเชื่อมใหม่'); }
   if (!r.ok) throw new Error('ดึงข้อมูลจาก Notion ไม่สำเร็จ');
   const { items } = (await r.json()) as { items?: PulledNotionItem[] };
-  const clean = Array.isArray(items) ? items : [];
-  try { localStorage.setItem(PULL_KEY, JSON.stringify(clean.slice(0, 30))); } catch {}
+  if (!sameLink(link)) return [];
+  const clean = Array.isArray(items) ? items.slice(0,30) : [];
+  try {
+    localStorage.setItem(PULL_KEY, JSON.stringify({
+      owner: link.owner, db: link.db, round: STUDY_ROUND, items: visibleNotionNotes(clean),
+    }));
+  } catch { /* the current view still works without browser storage */ }
   return clean;
 }

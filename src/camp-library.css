@@ -274,3 +274,12 @@
 .local-edition .eb-tool {display:flex;align-items:center;gap:7px;justify-content:center;min-height:44px}
 .local-edition [role=status] {max-width:38ch;text-wrap:pretty;font:400 14px/1.5 var(--font-body);color:var(--l-muted)}
 .local-edition input[hidden] {display:none}
+
+.eb-reader .pdf-feedback {margin:10px 0 16px;max-width:100%;overflow-wrap:anywhere}
+.eb-reader .pdf-feedback .eb-coach {margin-top:4px;display:grid;gap:7px;grid-template-columns:minmax(0,1fr);justify-items:start}
+.eb-reader .pdf-feedback .eb-coach-text {width:100%;min-width:0;color:var(--l-ink);background:var(--l-tag);border-radius:15px}
+.eb-reader .pdf-feedback .eb-coach-text p {font:400 17px/1.55 var(--font-body)}
+.eb-reader .pdf-feedback .eb-coach-text.user {background:var(--l-paper)}
+.eb-reader .pdf-feedback .eb-follow {width:100%}
+.eb-reader .pdf-feedback .eb-coach small {font:400 14px/1.55 var(--font-body);color:var(--l-muted)}
+.eb-reader .pdf-feedback .eb-link {min-height:42px;text-align:left;color:var(--l-green)}

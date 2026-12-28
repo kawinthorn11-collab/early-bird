@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import scenarios from '../content/shift.json';
 import { asset, stopAll } from './audio';
 import { daysBetween, todayISO } from './dates';
-import { computeDenaliReadiness } from './notion';
+import { computeDenaliReadiness } from './denaliReview';
 import { dueStages, shiftAudio } from './microPractice';
 import { Icon } from './Icon';
 import { Listen } from './Listen';
@@ -42,6 +42,10 @@ export function DenaliPhoto({ home = false }: { home?: boolean }) {
         <img loading="lazy" src={asset(chapter.image)} width={id === 2 ? 1600 : 1254} height={id === 2 ? 1066 : 622}
           alt={chapter.alt} className="postcard-backdrop" />
         {id === 2 && <img loading="lazy" src={asset('denali/pete-punch.webp')} alt="" width="1536" height="1024" className="postcard-pigs"/>}
+        {id === 2 && <a className="postcard-credit" href="https://commons.wikimedia.org/wiki/File:Interior_of_the_49th_State_Brewing_Co_-_Denali.jpg"
+          target="_blank" rel="noreferrer" aria-label="เครดิตภาพร้านโดย EllenMal บน Wikimedia Commons ภาพผสมใช้สัญญาอนุญาต CC BY-SA 4.0">
+          EllenMal · CC BY-SA 4.0 ↗
+        </a>}
         <a className="postcard-save" href={asset(wallpaper)} download title={id === 2 ? 'ดาวน์โหลดภาพพื้นหลังมือถือ' : 'ดาวน์โหลดภาพนี้'}
           aria-label={'ดาวน์โหลด' + (id === 2 ? 'ภาพพื้นหลังมือถือ' : 'ภาพ') + ' ' + chapter.title}>
           <Icon name="download" size={18}/>

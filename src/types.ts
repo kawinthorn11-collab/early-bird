@@ -94,6 +94,7 @@ export type WordExample = { word: string; meaning: string; sentence: string } & 
 export type BookWord = WordExample & {
   saved: number; at: number; due: ISODate; stage: number; difficult?: boolean;
   own?: string;
+  notionReview?: { checked: boolean; editedAt: number };
 };
 export type PracticeEntry = {
   label: string; date: ISODate; at: number; response: string; spoken: boolean; due?: ISODate;
@@ -107,6 +108,7 @@ export type CoachMistake = {
   source?: string;
   count: number;
   lastSeen: string;
+  updatedAt?: number;
   resolved?: boolean;
 };
 
@@ -119,6 +121,9 @@ export type CoachEpisode = {
 };
 
 export type CoachMemoryState = {
+  clearedAt?: number;
+  removed?: Record<string, number>;
+  corrections?: boolean;
   nickname?: string;
   goal?: string;
   notes?: string;

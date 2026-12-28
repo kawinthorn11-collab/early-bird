@@ -378,7 +378,7 @@ async function writeWeeklyReview(token, db, rpt, h) {
   const today = bangkokDay();
   const readiness = num(rpt.readiness, 0, 100) ?? 0;
   const streak = num(rpt.streak, 0, 10000) ?? 0;
-  const minutes = num(rpt.minutes, 0, 600) ?? 0;
+  const minutes = num(rpt.minutes, 0, 7 * 24 * 60) ?? 0;
   const title = `สรุปรายสัปดาห์ & คะแนนพร้อมลุยเดนาลี (${readiness}%) · ${today}`;
   const stations = Array.isArray(rpt.stations) ? rpt.stations.slice(0, 6) : [];
   const mistakes = Array.isArray(rpt.mistakes) ? rpt.mistakes.slice(0, 6) : [];
@@ -401,7 +401,7 @@ async function writeWeeklyReview(token, db, rpt, h) {
       })),
     ] : []),
     ...(mistakes.length ? [
-      { object: 'block', type: 'heading_2', heading_2: { rich_text: text('สมุดแก้จุดพลาดที่ AI ตรวจพบ (Top Mistakes)', 120) } },
+      { object: 'block', type: 'heading_2', heading_2: { rich_text: text('ประโยคที่เลือกนำกลับมาทวน', 120) } },
       ...mistakes.map(m => ({
         object: 'block', type: 'bulleted_list_item',
         bulleted_list_item: { rich_text: text(`${String(m.pattern ?? '').slice(0, 80)} — แก้เป็น: "${String(m.fix ?? '').slice(0, 140)}" (พบ ${num(m.count, 1, 999) ?? 1} ครั้ง)`, 300) },
@@ -415,7 +415,7 @@ async function writeWeeklyReview(token, db, rpt, h) {
       })),
     ] : []),
     ...(plan.length ? [
-      { object: 'block', type: 'heading_2', heading_2: { rich_text: text('แผนฝึก 5 นาที/วัน สำหรับสัปดาห์หน้า (ADHD-Friendly)', 120) } },
+      { object: 'block', type: 'heading_2', heading_2: { rich_text: text('แผนฝึกวันละ 5 นาทีสำหรับสัปดาห์หน้า', 120) } },
       ...plan.map(step => ({
         object: 'block', type: 'to_do',
         to_do: { checked: false, rich_text: text(String(step ?? '').slice(0, 220), 220) },
@@ -467,7 +467,7 @@ async function pullFromNotionDb(token, db, since, h) {
       feeling: p['ความรู้สึก']?.select?.name ?? '',
       editedAt: page.last_edited_time ?? '',
     };
-  }).filter(x => x.reviewed || x.note || x.feeling);
+  }).filter(x => x.reviewed || x.note || x.feeling || /^\d+:word:/.test(x.key));
   return json({ items, pulledAt: new Date().toISOString() }, 200, { ...h, 'Cache-Control': 'private, no-store' });
 }
 

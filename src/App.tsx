@@ -239,6 +239,7 @@ export default function App() {
   }, []);
 
   const [, a = '', b, c, d] = h.split('/');
+  const tutorFrom = useRef('');
   const route = a.replace(/[^a-z0-9-]/g, '') || 'home';
   const rolePractice = route === 'path' && b === 'roles' && !!c && (c !== 'denali' || !!d);
   const isFocusRoute = (route === 'games' && !!b) || (FOCUS_ROUTES.has(route) && (route !== 'shift' || !!b)) || rolePractice;
@@ -248,7 +249,9 @@ export default function App() {
     setPal(false);
     setHubOpen(false);
     setShowFocusNav(false);
-  }, [h]);
+    if (route !== 'tutor') tutorFrom.current =
+      /^(?:ep|ear|mock|guide|check|unit|shift-loop|shift|mini|read)$/.test(route) ? '#' + h : '';
+  }, [h, route]);
 
   useEffect(() => { document.documentElement.dataset.route = route; }, [route]);
   useEffect(() => {
@@ -308,7 +311,7 @@ export default function App() {
     case 'vocab': page = <VocabPage />; break;
     case 'settings': page = <SettingsPage />; break;
     case 'learn': page = <LearnPage />; break;
-    case 'tutor': page = <TutorPage temporary={b === 'quick'} />; break;
+    case 'tutor': page = <TutorPage temporary={b === 'quick'} from={tutorFrom.current} />; break;
     default: page = <TodayPage />;
   }
 
@@ -352,7 +355,7 @@ export default function App() {
         <SoundStatus practice={practice || route === 'home' || route === 'unit' || route === 'books'} />
         {pal && <Suspense fallback={null}><Palette onClose={() => setPal(false)} /></Suspense>}
         <NotionAutoLog />
-        {TUTOR_API && !practice && !hideTutorFab && <button className="tutor-fab" onClick={() => { sessionStorage.setItem('eb-tutor-from', location.hash); go('/tutor'); }} title="ถาม Mr.Pete"><span aria-hidden="true">🎓</span><b>ถาม Mr.Pete</b></button>}
+        {TUTOR_API && !practice && !hideTutorFab && <button className="tutor-fab" onClick={() => go('/tutor')} title="ถาม Mr.Pete"><span aria-hidden="true">🎓</span><b>ถาม Mr.Pete</b></button>}
 
         <div className="study-viewport">
           <LoanDesk view={['home', 'unit', 'books', 'read'].includes(route) ? h : null}>

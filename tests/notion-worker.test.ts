@@ -53,6 +53,24 @@ r = await post('/note', { token: 't', page: 'p1', feeling: 'hack', note: 'สน
 const nb = JSON.parse(sent.at(-1).init.body);
 assert.equal(nb.properties['ความรู้สึก'], undefined, 'unknown feeling ignored');
 assert.equal(nb.properties['หมายเหตุ'].rich_text[0].text.content, 'สนุกมาก');
+r = await post('/notion/weekly', { token:'t', db:'db1', report:{ minutes:840, readiness:55,
+  mistakes:[{pattern:'Article',fix:'Could I have a refill?',wrong:'PRIVATE',count:1}], words:[], plan:['Listen.'] } });
+assert.equal(r.status,200);
+const weekly = JSON.parse(sent.at(-1).init.body);
+assert.equal(weekly.properties['เวลาที่ใช้ (นาที)'].number,840);
+assert.doesNotMatch(JSON.stringify(weekly),/PRIVATE/);
+assert.match(JSON.stringify(weekly.children),/Could I have a refill/);
+{
+  const prev = globalThis.fetch;
+  globalThis.fetch = async () => Response.json({results:['3:word:en-refill','3:practice:sample'].map((key,i)=>({
+    id:'page-'+i, properties:{'รหัสกิจกรรม':{rich_text:[{plain_text:key}]},'ทวนแล้ว':{checkbox:false}},
+  }))});
+  r = await post('/notion/pull',{token:'t',db:'db1'});
+  assert.equal(r.status,200);
+  const {items}=await r.json();
+  assert.deepEqual(items.map(item=>[item.key,item.reviewed]),[['3:word:en-refill',false]]);
+  globalThis.fetch = prev;
+}
 console.log('worker tests passed');
 globalThis.fetch = realFetch;
 {

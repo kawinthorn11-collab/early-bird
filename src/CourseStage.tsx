@@ -174,6 +174,7 @@ export function CourseStage({ep, items, openClass, sheet, finish}:Props) {
       <button className="eb-link cw-short" onClick={()=>go(minutePath(id))}><Icon name="clock" size={17}/> ฝึก 1 นาที</button>
       <button className="eb-link" onClick={openClass}><Icon name="book" size={17}/> บทสอนเต็มและเฉลย</button>
       {sheet}
+      {step > 0 && step < 4 && <button className="eb-link" onClick={()=>go('/tutor')}><Icon name="speech" size={17}/> ซ้อมกับ Mr.Pete</button>}
       {prev && reached<4 && <button className="eb-link" onClick={()=>move(4)}>ทำแบบฝึกซ้ำ</button>}
       {saved && <button className="eb-link" onClick={leave}><Icon name="save" size={16}/> พักไว้แล้วกลับ{fromFind?'ผลค้นหา':'แผนที่'}</button>}
     </div>

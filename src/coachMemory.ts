@@ -2,11 +2,15 @@ export { useMemberKey as useCoachId } from './membership';
 import { todayISO } from './dates';
 import type { CoachEpisode, CoachMemoryState, CoachMistake, Progress } from './types';
 import { tutorContext } from './tutorContext';
+import { mergeCoachMemory, nextEdit, receiptFor } from './coachMerge';
 
 export type { CoachMistake, CoachEpisode, CoachMemoryState };
-export type ChatLine = { role: 'assistant' | 'user'; content: string };
+export type ChatLine = { role: 'assistant' | 'user'; content: string; skipTopic?: boolean; topicSaved?: boolean };
 export type TutorTask = 'fast' | 'meaning' | 'coach' | 'weekly';
 export type Memory = {
+  removed?: Record<string,number>;
+  clearedAt?: number;
+  corrections: boolean;
   nickname: string;
   goal: string;
   notes: string;
@@ -29,6 +33,7 @@ export const blankMemory = (): Memory => ({
   english: false,
   recent: '',
   remember: true,
+  corrections: true,
   mistakes: [],
   episodes: [],
   updatedAt: 0,
@@ -69,7 +74,7 @@ const notifyMemory = () => {
 };
 
 export function conversation(uid: string, temporary: boolean) {
-  if (temporary) return { memory: { ...blankMemory(), english: true, remember: false }, messages: [] as ChatLine[] };
+  if (temporary) return { memory: { ...blankMemory(), english: true, remember: false, corrections: false }, messages: [] as ChatLine[] };
   return { memory: getMemory(uid), messages: getChat(uid) };
 }
 
@@ -109,6 +114,7 @@ export function getMemory(uid: string): Memory {
     return {
       ...base,
       ...raw,
+      corrections: raw.corrections ?? raw.remember ?? true,
       adhdStyle: raw.adhdStyle === 'encouraging' || raw.adhdStyle === 'challenge' ? raw.adhdStyle : 'bite-sized',
       mistakes: Array.isArray(raw.mistakes) ? raw.mistakes : [],
       episodes: Array.isArray(raw.episodes) ? raw.episodes : [],
@@ -120,9 +126,10 @@ export function getMemory(uid: string): Memory {
 }
 
 export function setMemory(uid: string, data: Memory) {
-  const stamped: Memory = { ...data, updatedAt: Date.now() };
+  const stamped: Memory = { ...data, updatedAt: nextEdit(data) };
   writeRaw(prefix(uid) + 'profile', JSON.stringify(stamped));
   notifyMemory();
+  return stamped;
 }
 
 export function getChat(uid: string): ChatLine[] {
@@ -143,9 +150,9 @@ export function previousTopic(msgs: ChatLine[]) {
   return msgs.filter(m => m.role === 'user').slice(-3).map(m => m.content.slice(0, 140)).join(' · ');
 }
 
-function mistakeId(pattern: string, wrong: string): string {
-  const key = (pattern.trim().toLowerCase() || wrong.trim().toLowerCase()).replace(/[^a-z0-9ก-๙]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
-  return key || 'mistake-' + Date.now().toString(36);
+function mistakeId(fix: string, wrong: string): string {
+  const attempt = (wrong || fix).toLowerCase().replace(/[^a-z0-9ก-๙]+/g,' ').trim();
+  return receiptFor('mistake', attempt);
 }
 
 /** Shared contract: records or increments a recurring mistake pattern in Layer 2 Memory. */
@@ -153,24 +160,26 @@ export function recordCoachMistake(
   m: { pattern: string; wrong: string; fix: string; source?: string },
   uid = currentCoachId(),
 ): void {
+  const mem = getMemory(uid);
+  if (!mem.corrections) return;
   const pattern = m.pattern.trim().slice(0, 80);
   const wrong = m.wrong.trim().slice(0, 180);
   const fix = m.fix.trim().slice(0, 180);
   if (!pattern && !fix) return;
-  const mem = getMemory(uid);
-  const id = mistakeId(pattern || fix, wrong);
+  const updatedAt = nextEdit(mem);
+  const id = mistakeId(fix || pattern, wrong);
   const today = todayISO();
   const existing = mem.mistakes.find(x => x.id === id || (wrong && x.wrong.toLowerCase() === wrong.toLowerCase()));
   let next: CoachMistake[];
   if (existing) {
     next = mem.mistakes.map(x =>
       x.id === existing.id
-        ? { ...x, pattern: pattern || x.pattern, wrong: wrong || x.wrong, fix: fix || x.fix, source: m.source ?? x.source, count: x.count + 1, lastSeen: today, resolved: false }
+        ? { ...x, pattern: pattern || x.pattern, wrong: wrong || x.wrong, fix: fix || x.fix, source: m.source ?? x.source, count: x.count + 1, lastSeen: today, updatedAt, resolved: false }
         : x
     );
   } else {
     next = [
-      { id, pattern: pattern || 'Natural phrasing', wrong, fix, source: m.source, count: 1, lastSeen: today, resolved: false },
+      { id, pattern: pattern || 'Natural phrasing', wrong, fix, source: m.source, count: 1, lastSeen: today, updatedAt, resolved: false },
       ...mem.mistakes,
     ].slice(0, 40);
   }
@@ -184,13 +193,14 @@ export function getCoachMistakes(uid = currentCoachId()): CoachMistake[] {
 
 export function resolveCoachMistake(id: string, resolved = true, uid = currentCoachId()): void {
   const mem = getMemory(uid);
-  const mistakes = mem.mistakes.map(m => (m.id === id ? { ...m, resolved, lastSeen: todayISO() } : m));
+  const mistakes = mem.mistakes.map(m => (m.id === id ? { ...m, resolved, updatedAt: nextEdit(mem), lastSeen: todayISO() } : m));
   setMemory(uid, { ...mem, mistakes });
 }
 
 export function removeCoachMistake(id: string, uid = currentCoachId()): void {
   const mem = getMemory(uid);
-  setMemory(uid, { ...mem, mistakes: mem.mistakes.filter(m => m.id !== id) });
+  const removed = { ...mem.removed, [receiptFor('mistake', id)]: nextEdit(mem) };
+  setMemory(uid, { ...mem, removed, mistakes: mem.mistakes.filter(m => m.id !== id) });
 }
 
 /** Layer 3: records a compact episodic conversation summary. */
@@ -199,10 +209,17 @@ export function recordCoachEpisode(summary: string, topics: string[] = [], uid =
   if (!clean) return;
   const mem = getMemory(uid);
   const date = todayISO();
-  const id = `ep-${date}-${clean.slice(0, 24).toLowerCase().replace(/[^a-z0-9ก-๙]+/g, '-')}`;
+  const id = 'ep-' + date + '-' + receiptFor('topic', clean.toLowerCase());
   const filtered = mem.episodes.filter(e => e.id !== id);
-  const episodes: CoachEpisode[] = [{ id, date, summary: clean, topics: topics.slice(0, 4), at: Date.now() }, ...filtered].slice(0, 20);
+  const episodes: CoachEpisode[] = [{ id, date, summary: clean, topics: topics.slice(0, 4), at: nextEdit(mem) }, ...filtered].slice(0, 20);
   setMemory(uid, { ...mem, episodes });
+}
+
+export function recordStudyTopics(summary:string, uid:string) {
+  if (!getMemory(uid).remember) return;
+  for (const topic of summary.split(' · ').reverse()) {
+    if (topic) recordCoachEpisode(topic,['chat'],uid);
+  }
 }
 
 export function getCoachEpisodes(uid = currentCoachId()): CoachEpisode[] {
@@ -211,21 +228,30 @@ export function getCoachEpisodes(uid = currentCoachId()): CoachEpisode[] {
 
 export function removeCoachEpisode(id: string, uid = currentCoachId()): void {
   const mem = getMemory(uid);
-  setMemory(uid, { ...mem, episodes: mem.episodes.filter(e => e.id !== id) });
+  const removed = { ...mem.removed, [receiptFor('topic', id)]: nextEdit(mem) };
+  const item = mem.episodes.find(e=>e.id===id);
+  const recent = item && mem.recent.startsWith(item.summary) ? '' : mem.recent;
+  setMemory(uid, { ...mem, removed, recent, episodes: mem.episodes.filter(e => e.id !== id) });
 }
 
 /** Lightweight heuristic extractor that detects when Mr.Pete corrects an English phrase and logs it to Layer 2. */
 export function extractMistakesFromReply(userText: string, assistantText: string, source = 'Mr.Pete chat', uid = currentCoachId()): boolean {
   const u = userText.trim();
   const a = assistantText.trim();
-  if (!u || !a || !/[a-z]{3,}/i.test(u)) return false;
-  const quoted = u.match(/["“']([^"”']{4,120})["”']/)?.[1] ?? (u.length <= 120 && !/[ก-๙]/.test(u) ? u : '');
+  if (!u || !a || !/[a-z]{3,}/i.test(u) || !getMemory(uid).corrections) return false;
+  const quoted = u.match(/["“]([^"”]{4,120})["”]/)?.[1] ?? u.match(/^'(.{4,120})'$/)?.[1]
+    ?? (u.length <= 120 && !/[ก-๙]/.test(u) ? u : '');
+  // Requests for advice or examples are not the learner's own attempts.
+  const sensitive = /@|https?:|(?:\d[\s.-]*){6}|\b(?:pass(?:word|code)|phone number|home address|credit card number|my name is)\b/i;
+  const instruction = /(?:^|[.!?]\s+)(?:in (?:simple )?english[ ,]+)?(?:how (?:can|do|should|would) i |what (?:is|does|are) |please (?:explain|give|help|show|write|translate)|(?:tell|give|show|help|ask|teach) me |(?:can|could|would) you (?:give|help|show|explain|translate|teach)|you are the customer|act as |let['’]s (?:practice|practise)|translate |explain )/i;
+  if (!quoted || !/[a-z]{2,}/i.test(quoted) || sensitive.test(quoted) || (u === quoted && instruction.test(u))) return false;
   const fixMatch =
     a.match(/(?:better|natural|try saying|say|more natural|use instead|แก้เป็น|พูดว่า|ลองพูดว่า|ใช้ว่า)\s*[:：\-—]\s*["“'*]*([A-Za-z][^.\n!?*]{3,130}[.!?]?)/i)
     ?? a.match(/→\s*["“'*]*([A-Za-z][^.\n!?*]{3,130}[.!?]?)/);
   if (!fixMatch) return false;
   const fix = fixMatch[1].replace(/[*"]+$/g, '').trim();
-  if (!fix || fix.toLowerCase() === quoted.toLowerCase()) return false;
+  const normalized = (s:string) => s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  if (!fix || sensitive.test(fix) || normalized(fix) === normalized(quoted)) return false;
   const pattern =
     /\b(a|an|the)\b/i.test(fix) && !/\b(a|an|the)\b/i.test(quoted) ? 'Articles (a/an/the)'
     : /\b(am|is|are)\s+agree\b/i.test(u) ? 'Verb "agree" (no be-verb)'
@@ -245,6 +271,9 @@ export function toSyncedCoachMemory(mem: Memory): CoachMemoryState {
     adhdStyle: mem.adhdStyle,
     english: mem.english,
     remember: mem.remember,
+    corrections: mem.corrections,
+    ...(mem.removed && { removed: mem.removed }),
+    ...(mem.clearedAt && { clearedAt: mem.clearedAt }),
     recent: mem.recent,
     updatedAt: mem.updatedAt || Date.now(),
   };
@@ -257,39 +286,34 @@ export function toSyncedCoachMemory(mem: Memory): CoachMemoryState {
 export function hydrateCoachMemoryFromProgress(uid: string, remote?: CoachMemoryState): Memory {
   const local = getMemory(uid);
   if (!remote) return local;
-  const mistakeMap = new Map<string, CoachMistake>();
-  for (const m of [...local.mistakes, ...(remote.mistakes ?? [])]) {
-    const prev = mistakeMap.get(m.id);
-    if (!prev || m.lastSeen > prev.lastSeen || m.count > prev.count) {
-      mistakeMap.set(m.id, prev ? { ...m, count: Math.max(prev.count, m.count) } : m);
-    }
-  }
-  const epMap = new Map<string, CoachEpisode>();
-  for (const e of [...local.episodes, ...(remote.episodes ?? [])]) {
-    const prev = epMap.get(e.id);
-    if (!prev || e.at >= prev.at) epMap.set(e.id, e);
-  }
-  const useRemoteProfile = (remote.updatedAt ?? 0) > local.updatedAt;
-  const merged: Memory = {
-    nickname: (useRemoteProfile ? remote.nickname : local.nickname) ?? local.nickname ?? remote.nickname ?? '',
-    goal: (useRemoteProfile ? remote.goal : local.goal) ?? local.goal ?? remote.goal ?? '',
-    notes: (useRemoteProfile ? remote.notes : local.notes) ?? local.notes ?? remote.notes ?? '',
-    adhdStyle: (useRemoteProfile ? remote.adhdStyle : local.adhdStyle) ?? 'bite-sized',
-    english: useRemoteProfile ? !!remote.english : local.english,
-    remember: useRemoteProfile ? (remote.remember ?? true) : local.remember,
-    recent: (useRemoteProfile ? remote.recent : local.recent) ?? local.recent ?? '',
-    mistakes: [...mistakeMap.values()].sort((a, b) => b.lastSeen.localeCompare(a.lastSeen) || b.count - a.count).slice(0, 40),
-    episodes: [...epMap.values()].sort((a, b) => b.at - a.at).slice(0, 20),
-    updatedAt: Math.max(local.updatedAt, remote.updatedAt ?? 0),
-  };
+  if ((remote.clearedAt ?? 0) > (local.clearedAt ?? 0)) setChat(uid, []);
+  const selected = mergeCoachMemory(local, remote);
+  const merged: Memory = { ...blankMemory(), ...selected,
+    corrections: selected.corrections ?? selected.remember ?? true,
+    mistakes: selected.mistakes ?? [], episodes: selected.episodes ?? [],
+    updatedAt: selected.updatedAt ?? 0 };
   writeRaw(prefix(uid) + 'profile', JSON.stringify(merged));
   return merged;
 }
 
+export function learningMemory(uid:string, p:Progress) {
+  const local = getMemory(uid);
+  if (uid === 'guest' || currentCoachId() !== uid || !p.coachMemory) return local;
+  const active = mergeCoachMemory(local, p.coachMemory);
+  return { ...active, corrections:active.corrections ?? active.remember ?? true, mistakes:active.mistakes ?? [] };
+}
+
+export function clearCoachMemory(uid: string) {
+  const before = getMemory(uid);
+  const clearedAt = nextEdit(before);
+  setChat(uid, []);
+  return setMemory(uid, { ...blankMemory(), remember:before.remember, corrections:before.corrections, clearedAt, updatedAt:clearedAt });
+}
+
 export function coachContext(p: Progress, data: Memory, from = '', chat = false) {
-  const activeMistakes = (data.mistakes ?? []).filter(m => !m.resolved).slice(0, 5);
+  const activeMistakes = !data.corrections ? [] : (data.mistakes ?? []).filter(m => !m.resolved).slice(0, 5);
   const recentEpisodes = chat && data.remember ? (data.episodes ?? []).slice(0, 3) : [];
-  const personal = [
+  const identity = [
     data.nickname && 'Preferred name: ' + data.nickname.slice(0, 32),
     'Learning goal: ' + (data.goal ? data.goal.slice(0, 180) : DEFAULT_IDENTITY_GOAL),
     'Coaching style (ADHD-friendly): ' + (
@@ -298,9 +322,13 @@ export function coachContext(p: Progress, data: Memory, from = '', chat = false)
       : 'bite-sized (2-3 crisp lines max), active prompts, zero walls of text'
     ),
     data.notes && 'Learner notes: ' + data.notes.slice(0, 480),
+  ].filter(Boolean).join('\n');
+  const practice = [
     activeMistakes.length && 'Recurring mistakes to gently weave into practice: ' + activeMistakes.map(m => `${m.pattern} ("${m.wrong}" -> "${m.fix}", seen ${m.count}x)`).join('; '),
     recentEpisodes.length && 'Past session memory: ' + recentEpisodes.map(e => `[${e.date}] ${e.summary}`).join(' | '),
     chat && data.remember && data.recent && 'Previous questions (background only): ' + data.recent.slice(0, 430),
   ].filter(Boolean).join('\n');
-  return [personal, tutorContext(p, from)].filter(Boolean).join('\n').slice(0, 3400);
+  // Keep the source lesson or book in the request even with a full notebook.
+  const [current,...progress] = tutorContext({ ...p, coachMemory: undefined }, from).split('\n');
+  return [identity, current, practice, ...progress].filter(Boolean).join('\n').slice(0,3400);
 }

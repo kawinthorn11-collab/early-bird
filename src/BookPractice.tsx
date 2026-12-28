@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { audioKey } from './audio';
 import { RelatedStage } from './BookControls';
 import { Listen } from './Listen';
+import { Coach } from './Response';
 import type { Book } from './reading';
 
 const recording = (line:string, voice='liam') => 'books/voice/' + audioKey(voice,line) + '.webm';
@@ -9,6 +10,9 @@ const recording = (line:string, voice='liam') => 'books/voice/' + audioKey(voice
 /** The lesson stays available even when the publisher requires its own reader. */
 export function BookPractice({book, renderText}:{book:Book; renderText:(text:string)=>ReactNode}) {
   const [show, reveal] = useState(false);
+  const [draft, write] = useState('');
+  const answer = draft.trim();
+  const english = /[A-Za-z]{2}/.test(answer) && !/[ก-๙]/.test(answer);
   const pdf = book.pdf!;
   const definition = pdf.term + '. ' + pdf.meaning;
   return <div className="pdf-notes" tabIndex={-1} id="pdf-practice">
@@ -25,9 +29,16 @@ export function BookPractice({book, renderText}:{book:Book; renderText:(text:str
       </div>
       {show && <p className="ink-line" lang="en">{renderText(book.question)}</p>}
       <label className="pdf-draft">ลองพูดหรือพิมพ์คำตอบของตัวเอง
-        <textarea lang="en" rows={2} maxLength={400} placeholder="My answer…" />
-        <small>ช่องฝึกนี้จะล้างเมื่อออกจากเล่ม</small>
+        <textarea lang="en" rows={2} maxLength={400} placeholder="My answer…" value={draft}
+          onChange={event=>write(event.target.value)}/>
+        <small>{answer && !english ? 'ลองเขียนเป็นอังกฤษสั้น ๆ สักประโยค' : 'คำตอบนี้อยู่ในช่องฝึกจนกว่าจะออกจากเล่ม'}</small>
       </label>
+      {english && <div className="pdf-feedback">
+        <Listen line={answer} title="ฟังประโยคที่พิมพ์" />
+        <Coach key={answer} bookId={book.id}
+          task={['Reading practice in simple English. Use the book question, not the full book.',
+            'Book: ' + book.title, 'Question: ' + book.question, 'My answer: ' + answer].join('\n')}/>
+      </div>}
       <details>
         <summary>ดูตัวอย่างคำตอบ</summary>
         <p className="ink-line" lang="en">{renderText(book.answer)}</p>

@@ -169,6 +169,7 @@ function LessonRoom({ep}:{ep:Episode}) {
       </div>
       <p><Emphasis note={note}/></p>
       <CourseMeaning id={ep.id} note={note}/>
+      <button className="camp-link" onClick={()=>go('/tutor')}><Icon name="speech" size={18}/> ซ้อมต่อกับ Mr.Pete</button>
     </section>
     <section className="camp-paper camp-recall">
       <TeachBack ep={ep} />
