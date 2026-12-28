@@ -34,21 +34,25 @@ export function StudyFocus({ compact = false }: { compact?: boolean }) {
 }
 
 const EXIT_TARGET: Record<string, string> = {
+  games: '/games',
+  ear: '/',
   read: '/books',
   words: '/books',
   ep: '/path',
   guide: '/path',
   check: '/path',
-  shift: '/',
-  'shift-loop': '/',
-  radio: '/',
+  shift: '/shift',
+  'shift-loop': '/shift',
+  radio: '/shift',
   mini: '/',
   run: '/',
 };
 
 const ROUTE_LABEL: Record<string, string> = {
-  'shift-loop': 'เข้ากะเดนาลี 90 วิ',
+  'shift-loop': 'ฝึกที่ร้านเดนาลี',
   radio: 'วิทยุฝึกฟังเดินเล่น',
+  games: 'มินิเกม',
+  ear: 'เกมฝึกฟัง',
   ep: 'บทเรียนหลัก',
   read: 'ห้องอ่านหนังสือ',
   shift: 'ฝึกพูดเดนาลี',

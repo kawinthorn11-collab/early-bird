@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
-import { PICTURE_BOOKS as BOOKS, BOOKS as ALL_BOOKS, PDF_BOOKS, SHELF_ORDER, TOPIC_SHORTCUTS } from '../src/bookCatalog';
+import { ALTERNATE_EDITIONS, findBook, relatedEditions, PICTURE_BOOKS as BOOKS, BOOKS as ALL_BOOKS, PDF_BOOKS, SHELF_ORDER, TOPIC_SHORTCUTS } from '../src/bookCatalog';
 import { GENRES, STYLES, inkTokens, wordKey, type Edition } from '../src/reading';
 import { LESSON_STOPS } from '../src/path';
 import { MAX_PDF_BYTES } from '../src/pdfStream';
@@ -10,33 +10,46 @@ const words = new Set<string>(), stories = new Set<string>();
 const catalog = readFileSync('public/books/catalog.csv', 'utf8').trim().split('\n').slice(1);
 assert.equal(catalog.length, BOOKS.length);
 let pages = 0, overrides = 0;
-assert.equal(BOOKS.length, 30);
+assert.ok(BOOKS.length >= 212);
+assert.ok(ALL_BOOKS.length >= 500);
+assert.equal(BOOKS.filter(b => b.original).length, 12);
+assert.equal(PDF_BOOKS.filter(b => b.series === 'field').length, 96);
 assert.equal(new Set(BOOKS.map(b => b.id)).size, BOOKS.length);
 assert.equal(new Set(BOOKS.map(b => b.title.toLowerCase())).size, BOOKS.length);
 assert.deepEqual([...new Set(BOOKS.map(b => b.level))].sort(), ['A1','A2','B1','B2']);
-assert.equal(new Set(BOOKS.map(b => b.category)).size, 8);
+assert.equal(new Set(BOOKS.filter(b => !b.original).map(b => b.category)).size, 8);
 assert.equal(new Set(ALL_BOOKS.map(b => b.category)).size, Object.keys(GENRES).length);
 assert.equal(new Set(BOOKS.map(b => b.style)).size, 7);
 assert.equal(new Set(ALL_BOOKS.map(b => b.style)).size, Object.keys(STYLES).length);
-assert.ok(PDF_BOOKS.length >= 190, `Expected >= 190 PDF books, got ${PDF_BOOKS.length}`);
+assert.ok(PDF_BOOKS.length >= 288, `Expected >= 288 PDF books, got ${PDF_BOOKS.length}`);
 assert.ok(BOOKS.length + PDF_BOOKS.filter(b => b.pages <= 250).length >= 199, 'Expected ~200 core illustrated books');
 assert.equal(SHELF_ORDER.length, ALL_BOOKS.length);
 assert.deepEqual(new Set(SHELF_ORDER),new Set(ALL_BOOKS));
 assert.equal(TOPIC_SHORTCUTS.length, 3);
 const guided = PDF_BOOKS.filter(b => b.pdf?.start);
-assert.equal(guided.length, 75);
+assert.equal(guided.length, 95);
+assert.equal(ALTERNATE_EDITIONS.length, 5);
+for (const alternate of ALTERNATE_EDITIONS) {
+  const main = findBook(alternate.alternateOf!)!;
+  assert.ok(ALL_BOOKS.includes(main) && !ALL_BOOKS.includes(alternate));
+  assert.equal(findBook(alternate.id),alternate);
+  assert.ok(relatedEditions(main).includes(alternate));
+  assert.ok(relatedEditions(alternate).includes(main));
+}
 for (const b of guided) {
   assert.ok(b.pdf!.start! > 1 && b.pdf!.start! <= b.pages);
   assert.ok(LESSON_STOPS.some(s => s.id === b.pdf!.lesson));
-  assert.ok(b.pdf!.bytes <= MAX_PDF_BYTES);
   assert.match(b.level,/^(A[12]|B[12]|C1)$/);
 }
 assert.equal(new Set(ALL_BOOKS.map(b=>b.id)).size, ALL_BOOKS.length);
 assert.equal(new Set(ALL_BOOKS.map(b=>b.title.toLowerCase())).size, ALL_BOOKS.length);
 assert.equal(new Set(PDF_BOOKS.map(b=>b.pdf!.url)).size, PDF_BOOKS.length);
 assert.equal(new Set(PDF_BOOKS.map(b=>b.pdf!.sha256)).size, PDF_BOOKS.length);
-for (const b of PDF_BOOKS) {
+for (const b of [...PDF_BOOKS,...ALTERNATE_EDITIONS]) {
   const f = b.pdf!;
+  assert.ok(!b.hook.includes('with clear pictures and everyday English') && !b.answer.includes('explains key facts'), b.id);
+  if (f.lesson) assert.ok(LESSON_STOPS.some(s=>s.id===f.lesson), b.id);
+  assert.ok(f.bytes <= MAX_PDF_BYTES, b.id + ' is larger than the reader limit');
   assert.ok(GENRES[b.category] && STYLES[b.style]);
   assert.ok(b.question.endsWith('?') && b.answer.length > 10 && b.hook.toLowerCase().includes(f.term));
   assert.match(f.sha256, /^[0-9a-f]{64}$/);
@@ -55,6 +68,18 @@ for (const book of BOOKS) {
   const folder = 'public/books/' + book.id + '/';
   const edition = JSON.parse(readFileSync(folder + 'pages.json', 'utf8')) as Edition;
   assert.equal(edition.id, book.id);
+  if (book.original) {
+    assert.equal(edition.author, 'Early Bird');
+    assert.equal(edition.pages.length, 6);
+    assert.ok(edition.phrase && edition.meaning && edition.practice);
+    assert.ok(!edition.asp);
+    for (const file of ['phrase','question','answer']) {
+      assert.ok(readFileSync(folder + file + '.webm').subarray(0, 1200).includes('OpusHead'));
+    }
+    for (let n = 1; n <= book.pages; n++) {
+      assert.ok(readFileSync(folder + n + '.webm').subarray(0, 1200).includes('OpusHead'));
+    }
+  }
   assert.ok(edition.author && edition.illustrator && edition.rights && edition.file);
   assert.ok(GENRES[book.category] && STYLES[book.style]);
   assert.ok(book.hook && book.question && book.answer);
@@ -95,6 +120,7 @@ console.log('library tests passed', stories.size, 'books', pages, 'pages', words
 
 const more = JSON.parse(readFileSync('public/books/english-plus.json', 'utf8'));
 const fullCatalog = readFileSync('public/books/catalog-all.csv', 'utf8');
+assert.equal(fullCatalog.trim().split('\n').length, ALL_BOOKS.length + 1);
 assert.ok(Object.keys(more).length >= 20000, `Expected >= 20,000 english-plus entries, got ${Object.keys(more).length}`);
 for (const probe of ['procrastination','burnout','anxiety','overwhelmed','tipping','colleague','mortgage','hospitality','itinerary','glacier','resilient','sustainable']) {
   assert.ok(more[probe], `Missing B1-B2 probe word: ${probe}`);

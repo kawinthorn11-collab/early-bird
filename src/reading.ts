@@ -20,11 +20,15 @@ export type Book = {
   category: keyof typeof GENRES; style: keyof typeof STYLES; sentence: number;
   hook: string; question: string; answer: string;
   cover?: string;
-  pdf?: { publisher: string; term: string; meaning: string; url: string; bytes: number; sha256: string; start?: number; lesson?: string };
+  original?: boolean;
+  series?: 'field';
+  alternateOf?: string;
+  pdf?: { publisher: string; year?: number; prefersRelay?: boolean; directOnly?: boolean; rights?: string; term: string; meaning: string; url: string; bytes: number; sha256: string; start?: number; lesson?: string };
 };
 export type Edition = {
   id: string; pages: string[]; senses?: Record<number, Record<string, string>>; author: string; illustrator: string; other: string;
-  rights: string; file: string; asp: number;
+  rights: string; file: string; asp?: number;
+  phrase?: string; meaning?: string; practice?: string;
 };
 
 export function initialPage(book: Book, mark?: BookMark, requested?: number) {
@@ -64,6 +68,21 @@ export function savedWords(p: Progress) {
     .sort((a, b) => b.saved - a.saved);
 }
 export const wordKey = (word: string) => word.toLowerCase().replaceAll('’', "'");
+export function clozeSentence(sentence: string, word: string) {
+  const needle = wordKey(word.trim());
+  if (!needle || !sentence) return null;
+  const src = wordKey(sentence);
+  let at = src.indexOf(needle);
+  while (at >= 0) {
+    const end = at + needle.length;
+    if (!/[a-z0-9'À-ÿ]/i.test(src[at - 1] || '') && !/[a-z0-9'À-ÿ]/i.test(src[end] || '')) {
+      return { before:sentence.slice(0,at), match:sentence.slice(at,end), after:sentence.slice(end) };
+    }
+    at = src.indexOf(needle,at+1);
+  }
+  return null;
+}
+
 // A prefix also distinguishes vocabulary such as "constructor" from Object properties.
 // The same word can have a different meaning in a story and in a lesson.
 export const cardKey = (word: string, lesson?: string, scene?: string, role?:string) =>
@@ -143,7 +162,9 @@ export function recordPractice(p: Progress, id: string, label: string, response:
   const records = p.practice ??= {};
   const key = id + '/' + today;
   const credit = practiceCredit(key);
-  if (!records[credit] && (!credit.startsWith('role-') || !records['job-'+credit.slice(5)])) addXp(p, 10);
+  const other = credit.startsWith('role-') ? 'job-' + credit.slice(5) :
+    credit.startsWith('shift-') ? 'table-' + credit.slice(6) : undefined;
+  if (!records[credit] && !(other && records[other])) addXp(p, 10);
   records[key] = { ...records[key], label, date: today, at: Date.now(), response: response.trim().slice(0, 400), spoken };
   markDone(p, id);
 }
@@ -164,7 +185,7 @@ export function readingChoice(books: Book[], p: Progress) {
 }
 
 export const bookUrl = (id: string, page?: number) => '/read/' + id + (page ? '/' + page : '');
-export const inkTokens = /[a-zA-Z]+(?:['’][a-zA-Z]+)*/g;
+export const inkTokens = /[a-zA-ZéÉ]+(?:['’][a-zA-ZéÉ]+)*/g;
 
 export function sentenceAt(text: string, offset: number) {
   const parts = text.matchAll(/[^.!?]+[.!?]*["”]?/g);

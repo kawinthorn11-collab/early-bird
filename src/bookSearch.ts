@@ -1,0 +1,66 @@
+import { ALTERNATE_EDITIONS, SHELF_ORDER, needsPublisherReader, relatedEditions, isNewBook, isVisualMagazine, isTextbookRef, isMicroWarmup } from './bookCatalog';
+import { GENRES, STYLES, type Book } from './reading';
+import type { Progress } from './types';
+
+export const sections = {
+  all: 'ทั้งหมด', denali: 'Denali Stories', recent: 'มาใหม่', audio: 'ภาพพร้อมเสียง',
+  inline: 'อ่านในเว็บได้โดยไม่ต้องเข้าสู่ระบบ', pdf: 'PDF จากผู้จัดทำ', favorite: 'เล่มโปรด', reading: 'อ่านต่อ', finished: 'อ่านจบ',
+  warmup: 'เรื่องสั้น 1 นาที', reference: 'ตำราเล่มใหญ่', visual: 'คู่มือภาพ',
+};
+export type Shelf = keyof typeof sections;
+export const shelves = Object.keys(sections) as Shelf[];
+export type Filters = { q: string; genre: string; style: string; level: string; shelf: Shelf; limit: number; sort: string };
+export const defaults: Filters = { q: '', genre: '', style: '', level: '', shelf: 'all', limit: 24, sort: 'pick' };
+
+const aliases: Partial<Record<Book['category'], string>> = {
+  english: 'เรียนภาษาอังกฤษ grammar ภาษาอังกฤษพื้นฐาน ไวยากรณ์',
+  money: 'การเงิน การออม ธุรกิจ finance financial เงิน budget savings',
+  psychology: 'จิตวิทยา psychology mind',
+  service: 'ร้านอาหาร restaurant งานบริการ บริการโรงแรม hotel hospitality',
+  career: 'ทำงาน อาชีพ workplace job work and travel',
+  alaska: 'เดนาลี อลาสก้า อะแลสกา denali alaska',
+};
+
+function normalize(s: string) {
+  return s.toLowerCase().replace(/é/g, 'e').replace(/[’'ʻ]/g, '').replace(/[^ก-๙a-z0-9]+/g, ' ').trim();
+}
+const editions = [...SHELF_ORDER, ...ALTERNATE_EDITIONS];
+export const shelfItems = (shelf:Shelf) =>
+  shelf === 'reading' || shelf === 'finished' || shelf === 'favorite' ? editions : SHELF_ORDER;
+const index = new Map(editions.map(b => [b.id, normalize([
+  b.title, ...relatedEditions(b).map(x => x.title), b.category, GENRES[b.category], b.style, STYLES[b.style], aliases[b.category], b.level,
+  b.hook, b.pdf?.publisher, b.pdf?.term, b.pdf ? 'pdf' : 'pdf เสียง audio ภาพ',
+  b.original ? 'denali stories เดนาลี อลาสก้า early bird pig shiba husky หมู ชิบะ ฮัสกี้' : '',
+].join(' '))]));
+
+export function onShelf(b: Book, shelf: Shelf, books: Progress['books']) {
+  const m = books?.[b.id];
+  switch (shelf) {
+    case 'denali': return !!b.original;
+    case 'recent': return !!isNewBook(b);
+    case 'audio': return !b.pdf;
+    case 'inline': return !needsPublisherReader(b);
+    case 'pdf': return !!b.pdf;
+    case 'favorite': return !!m?.favorite;
+    case 'reading': return !!m?.at && !m.finished;
+    case 'finished': return !!m?.finished;
+    case 'warmup': return isMicroWarmup(b);
+    case 'reference': return isTextbookRef(b);
+    case 'visual': return isVisualMagazine(b) && !isTextbookRef(b);
+    default: return true;
+  }
+}
+
+export function searchBooks(f: Filters, books: Progress['books']) {
+  const query = normalize(f.q).split(' ').filter(Boolean);
+  const result = shelfItems(f.shelf).filter(b =>
+    (!f.level || b.level === f.level) && (!f.genre || b.category === f.genre)
+      && (!f.style || b.style === f.style) && onShelf(b, f.shelf, books)
+      && query.every(word => index.get(b.id)?.includes(word)));
+  if (f.sort === 'short') result.sort((a,b) => a.words - b.words || a.pages - b.pages);
+  else if (f.sort === 'title') result.sort((a,b) => a.title.localeCompare(b.title));
+  else if (f.sort === 'level') result.sort((a,b) => a.level.localeCompare(b.level) || a.words - b.words);
+  else if (f.shelf === 'reading' || f.shelf === 'finished') result.sort((a,b) => (books?.[b.id]?.at ?? 0) - (books?.[a.id]?.at ?? 0));
+  else if (f.shelf === 'favorite') result.sort((a,b) => (books?.[b.id]?.favoriteAt ?? 0) - (books?.[a.id]?.favoriteAt ?? 0));
+  return result;
+}

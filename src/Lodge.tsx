@@ -2,7 +2,7 @@ import { useStore } from './store';
 import { DenaliPhoto } from './Denali';
 import { Trail } from './Trail';
 import { Icon } from './Icon';
-import { TodayLesson, EnergyPicker } from './TodayLesson';
+import { TodayLesson, ShortPractices } from './TodayLesson';
 import { FREE_DAYS, useSignedIn } from './membership';
 import { continueAt, LESSON_STOPS } from './path';
 import { useCourseQueue } from './courseQueue';
@@ -16,8 +16,9 @@ import { bookUrl, savedWords, readingChoice } from './reading';
 import { useLoans } from './LoanDesk';
 import { remaining } from './loans';
 import { PetCompanionCard } from './Pet';
-import { asset } from './audio';
-import type { ReactNode } from 'react';
+import { GENRES } from './reading';
+import { ILLUSTRATED_QUICK_PICKS } from './bookCatalog';
+import { useState, type ReactNode } from 'react';
 
 const weekdays = ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'];
 
@@ -30,12 +31,12 @@ export function Week() {
     return { label, d, active: !!(day?.done.length || day?.min), min: day?.min ?? 0 };
   });
   return (
-    <div className="diary eb-paper">
-      <div className="eb-between">
+    <div className="camp-diary camp-paper">
+      <div className="camp-row">
         <h2>สัปดาห์นี้</h2>
-        <small>{week.filter((d) => d.active).length}/7 วัน · {week.reduce((sum, d) => sum + d.min, 0)} นาที</small>
+        <button className="camp-link" onClick={() => go('/journal')}>ดูบันทึก <Icon name="next" size={15}/></button>
       </div>
-      <ol className="week-dots">
+      <ol className="camp-week">
         {week.map((d) => (
           <li
             key={d.d}
@@ -47,12 +48,14 @@ export function Week() {
           </li>
         ))}
       </ol>
+      <p>เรียนแล้ว <b>{week.filter(d => d.active).length} วัน</b> · {week.reduce((sum, d) => sum + d.min, 0)} นาที</p>
     </div>
   );
 }
 
 export function Lodge({ extras, unitId }: { extras: ReactNode; unitId?: string }) {
   const { p, s } = useStore();
+  const [showExtras, revealExtras] = useState(false);
   const signed = useSignedIn();
   const { loans, now } = useLoans();
   const day = todayISO();
@@ -65,7 +68,7 @@ export function Lodge({ extras, unitId }: { extras: ReactNode; unitId?: string }
   const reading = (loan && findBook(loan.book)) || readingChoice(PICTURE_BOOKS, p);
   const page = p.books?.[reading.id]?.page;
   const doneCount = LESSON_STOPS.filter((stop) => p.b2?.eps[stop.id]).length;
-  void extras;
+
 
   // Dedicated /unit/:id view keeps the full interactive Denali Trail
   if (unitId) {
@@ -98,88 +101,63 @@ export function Lodge({ extras, unitId }: { extras: ReactNode; unitId?: string }
     );
   }
 
-  // Zero-Friction Cozy Bento Home
-  return (
-    <div className="lodge cabin-home">
-      <TodayLesson
-        next={core}
-        draft={courseDraft(p, core.id)}
-        gated={signed === false && core.day > FREE_DAYS}
-        done={!!p.b2?.eps[core.id]}
-      />
-
-      <EnergyPicker />
-
-      <div className="cabin-bento">
-        <div className="cabin-bento-left">
-          <PetCompanionCard nextPath="/shift-loop" />
-          <Week />
-        </div>
-        <aside className="cabin-bento-right">
-          <div className="denali-postcard eb-paper cabin-postcard">
-            <div className="cabin-postcard-head">
-              <span className="eyeline"><Icon name="mountain" size={15} /> เป้าหมายปีใหม่ของเรา</span>
-              <span className="cabin-date-chip">{thaiDate(day, false)}</span>
-            </div>
-            <DenaliPhoto />
-            <div className="cabin-postcard-foot">
-              <a className="lodge-address" href="https://www.49thstatebrewing.com/denali/" target="_blank" rel="noreferrer">
-                <Icon name="pin" size={15} /> 49th State Brewing · Denali ↗
-              </a>
-              <button type="button" className="eb-link" onClick={() => go('/journal')}>
-                {waiting ? `รอทวน ${waiting}` : 'บันทึก & Notion'} <Icon name="next" size={14} />
-              </button>
-            </div>
-            {s.focusNext && <p className="cabin-focus-note">“{s.focusNext}”</p>}
-          </div>
-        </aside>
-      </div>
-
-      <section className="cabin-explore" aria-labelledby="today-topics">
-        <div className="lodge-section-title">
-          <h2 id="today-topics">ไปต่อที่ไหนดี</h2>
-          <button type="button" className="eb-link" onClick={() => go('/shift-loop/blitz')}>
-            ⚡ ทวนศัพท์ไว 90 วิ <Icon name="arrow" size={15} />
-          </button>
-        </div>
-        <div className="lodge-cards">
-          <button type="button" className="home-tile eb-paper" onClick={() => go('/path')}>
-            <i className="tile-image"><img src={asset('denali/morning.webp')} alt="" loading="lazy" /></i>
-            <span>
-              <small>เส้นทางเดนาลี & BU · สัปดาห์ {core.week}</small>
-              <b>ผ่านแล้ว {doneCount}/{LESSON_STOPS.length} ด่าน</b>
-              <em>เปิดแผนที่ <Icon name="arrow" size={15} /></em>
-            </span>
-          </button>
-
-          <button type="button" className="home-tile eb-paper tile-library" onClick={() => go(loan ? bookUrl(reading.id) : '/books')}>
-            <i className="tile-image">
-              {loan ? <Cover book={reading} eager /> : <img src={asset('denali/reading-pals.webp')} alt="" loading="lazy" />}
-            </i>
-            <span>
-              <small>{loan ? `อ่านค้างไว้ · ${remaining(loan.due, now)}` : `ห้องสมุดภาพ · ${BOOKS.length} เล่ม`}</small>
-              <b>{loan ? reading.title : 'หยิบหนังสือภาพอ่านเพลิน'}</b>
-              <em>{loan ? 'อ่านต่อ' + (page ? ' หน้า ' + page : '') : 'เปิดอ่านทันที'} <Icon name="arrow" size={15} /></em>
-            </span>
-          </button>
-
-          <button type="button" className="home-tile eb-paper tile-words" onClick={() => go(due ? '/words/review' : '/words')}>
-            <i className="tile-image"><span className="vocab-slip">Aa<Icon name="save" size={17} /></span></i>
-            <span>
-              <small>คลังศัพท์ Eng → Eng · {words.length} คำ</small>
-              <b>{due ? `ถึงรอบทวน ${due} คำ` : 'สะสมศัพท์จากการอ่าน'}</b>
-              <em>{due ? 'ลุยทวนเลย' : 'เปิดคลังศัพท์'} <Icon name="arrow" size={15} /></em>
-            </span>
-          </button>
-        </div>
-      </section>
-
-      <div className="lodge-foot">
-        <button type="button" className="eb-link" onClick={() => go('/account')}>
-          {signed ? 'จัดการบัญชีและเชื่อม Notion' : 'เข้าบัญชีเพื่อซิงก์การเรียนข้ามเครื่อง'} <Icon name="arrow" size={16} />
-        </button>
-        <button type="button" className="eb-link" onClick={() => go('/privacy')}>ความเป็นส่วนตัว</button>
-      </div>
+  const picks = [...new Set([
+    ...loans.map(l => findBook(l.book)), ...['9101', '9102', '9103', '9104'].map(findBook),
+    reading, ...ILLUSTRATED_QUICK_PICKS,
+  ].filter((b): b is typeof reading => !!b))].slice(0, 4);
+  return <div className="camp-today camp-page">
+    <div className="camp-home-head camp-row">
+      <div><Icon name="sun" size={22}/><strong>{s.name ? 'สวัสดี ' + s.name : 'เรียนวันนี้'}</strong>
+        <span>{thaiDate(day, false)}</span></div>
+      <button className="camp-link" onClick={() => go('/path')}>ผ่านแล้ว {doneCount} / {LESSON_STOPS.length} ด่าน <Icon name="next" size={16}/></button>
     </div>
-  );
+    <TodayLesson next={core} draft={courseDraft(p, core.id)}
+      gated={signed === false && core.day > FREE_DAYS} done={!!p.b2?.eps[core.id]} />
+    <ShortPractices id={core.kind === 'ep' && (signed || core.day <= FREE_DAYS) ? core.id : undefined} />
+    <div className="camp-overview">
+      <div className="camp-stack">
+        <section className="camp-paper camp-shelf" aria-labelledby="camp-shelf-h">
+          <div className="camp-row"><h2 id="camp-shelf-h">{loan ? 'อ่านต่อจากชั้นของคุณ' : 'หนังสือภาพพร้อมเสียง'}</h2>
+            <button className="camp-link" onClick={() => go('/books')}>ทั้งหมด {BOOKS.length} เล่ม <Icon name="next" size={16}/></button>
+          </div>
+          {loan && <button className="camp-reading" onClick={() => go(bookUrl(reading.id))}>
+            <Icon name="book" size={18}/><b>{reading.title}</b><span>{page ? 'หน้า ' + page + ' · ' : ''}{remaining(loan.due, now)}</span>
+          </button>}
+          <div className="camp-picks">
+            {picks.map(book => <button key={book.id} onClick={() => go(bookUrl(book.id))} title={book.title}>
+              <span className="camp-book"><Cover book={book}/></span>
+              <b lang="en">{book.title}</b><small>{book.level} · {GENRES[book.category]}</small>
+            </button>)}
+          </div>
+        </section>
+        <section className="camp-paper camp-review">
+          <div className="camp-row"><h2>ฝึกให้จำได้</h2>
+            <button className="camp-link" onClick={() => go('/journal')}>บันทึกและ Notion <Icon name="next" size={16}/></button></div>
+          <button onClick={() => go(due ? '/words/review' : '/words')}>
+            <Icon name="save" size={21}/><b>สมุดศัพท์</b>
+            <span>{due ? 'ถึงรอบทวน ' + due + ' คำ' : words.length + ' คำ · English to English'}</span>
+            <Icon name="next" size={16}/>
+          </button>
+          <button onClick={() => go(waiting > due ? '/path/review' : '/radio')}>
+            <Icon name={waiting > due ? 'repeat' : 'wave'} size={21}/><b>{waiting > due ? 'บทเรียนที่ต้องทวน' : 'วิทยุเดนาลี'}</b>
+            <span>{waiting > due ? waiting - due + ' ข้อ' : 'ฟังต่อเนื่อง'}</span><Icon name="next" size={16}/>
+          </button>
+          {s.focusNext && <p>{s.focusNext}</p>}
+        </section>
+      </div>
+      <aside className="camp-stack">
+        <PetCompanionCard />
+        <Week/>
+      </aside>
+    </div>
+    <DenaliPhoto home/>
+    <details className="camp-paper camp-more-practice" onToggle={e => revealExtras(e.currentTarget.open)}>
+      <summary>แผนวันนี้และสำนวนเพิ่มเติม</summary>
+      {showExtras && extras}
+    </details>
+    <div className="camp-row camp-home-foot">
+      <button className="camp-link" onClick={() => go('/account')}>{signed ? 'บัญชีและการซิงก์' : 'เข้าสู่ระบบเพื่อบันทึกข้ามเครื่อง'}</button>
+      <button className="camp-link" onClick={() => go('/privacy')}>ความเป็นส่วนตัว</button>
+    </div>
+  </div>;
 }

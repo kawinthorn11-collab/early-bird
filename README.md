@@ -19,8 +19,11 @@ The original Early Bird software code that the maintainer has the right to licen
 - [กะแรกที่เดนาลี](https://kawinthorn11-collab.github.io/early-bird/#/path/roles/denali) ฝึก 7 งานพร้อมโจทย์เปลี่ยนสถานการณ์และ [สมุดฝึก A4 กรอกได้](https://kawinthorn11-collab.github.io/early-bird/sheets/first-shift.pdf)
 - [สวมบทสนทนา](https://kawinthorn11-collab.github.io/early-bird/#/path/roles) 250 ฉากครบ 246 ด่าน ฟัง เลือกตัวละคร ลองตอบนอกบท แล้วเทียบกับตัวอย่าง หรือเริ่มที่ [สั่งเครื่องดื่ม](https://kawinthorn11-collab.github.io/early-bird/#/path/roles/T03-1)
 - [คลิปประจำด่าน](https://kawinthorn11-collab.github.io/early-bird/#/path/videos) 246 เรื่อง รวม [คลิปสั้นไม่เกิน 3 นาที](https://kawinthorn11-collab.github.io/early-bird/#/path/videos/short) 196 เรื่อง ชมผ่านตัวเล่น YouTube และเลือกฉบับ MP4 ที่ผู้จัดทำเผยแพร่ใน 193 บท
-- [ห้องสมุด](https://kawinthorn11-collab.github.io/early-bird/#/books) หนังสือภาพพร้อมเสียง 200 เล่มและ PDF จากผู้จัดทำ 125 เล่ม ยืมได้ครั้งละ 3 เล่ม เล่มละ 7 วัน แตะคำเพื่อเก็บความหมายภาษาอังกฤษและตัวอย่าง
-- [เข้ากะที่เดนาลี](https://kawinthorn11-collab.github.io/early-bird/#/shift) ฝึกฟังก่อนตอบ 60 สถานการณ์ เลือกหนึ่งคำตอบหรือจับเวลา ฟังความหมายและเก็บวลีจากบทสนทนา แล้วลองพูดหรือพิมพ์ก่อนดูตัวอย่าง
+- [ห้องสมุด](https://kawinthorn11-collab.github.io/early-bird/#/books) หนังสืออังกฤษ 500 เล่มใน 23 หมวด แบ่งเป็นหนังสือภาพพร้อมเสียง 212 เล่มและ PDF จากผู้จัดทำ 288 เล่ม ยืมได้ครั้งละ 3 เล่ม เล่มละ 7 วัน แตะคำเพื่อเก็บความหมายภาษาอังกฤษและตัวอย่าง
+- [ฟังแล้วเลือก](https://kawinthorn11-collab.github.io/early-bird/#/ear/C01) ฝึกจับใจความ เรียงวลี และตอบจากสถานการณ์ในบทเรียน 246 ด่าน หรือเล่น [เกมฝึกภาษา](https://kawinthorn11-collab.github.io/early-bird/#/games) แล้วฟังประโยคที่พลาดซ้ำ
+- [เข้ากะที่เดนาลี](https://kawinthorn11-collab.github.io/early-bird/#/shift) ฟังก่อนตอบ 60 สถานการณ์ ฝึกพูดตามและรับคำถามต่อเนื่อง เลือก [รอบสั้น](https://kawinthorn11-collab.github.io/early-bird/#/shift-loop/rescue) หรือ [เปิดวิทยุเดินฟัง](https://kawinthorn11-collab.github.io/early-bird/#/radio)
+- [Denali Stories](https://kawinthorn11-collab.github.io/early-bird/#/read/9101) อ่านเรื่องแรก A Glass of Water พร้อมเสียงทีละหน้า เก็บคำและทำแบบฝึกท้ายเล่ม
+- [เพื่อนร่วมเรียน](https://kawinthorn11-collab.github.io/early-bird/#/pet) เลือกหมู ชิบะ หรือฮัสกี้ เปิดเพลงจากไอคอนคลื่นเสียงด้านบน เพลงจะเบาลงขณะฟังบทเรียนและเงียบขณะอัดเสียง
 - [บันทึกการเรียน](https://kawinthorn11-collab.github.io/early-bird/#/journal) รวมรอบทวนด่าน คำศัพท์ และข้อฝึกที่ถึงกำหนด เชื่อม Notion ได้ตามต้องการ ดู [วิธีฝึกและแหล่งที่มา](DENALI.md)
 
 ## เตรียมตัวเรียนที่ BU

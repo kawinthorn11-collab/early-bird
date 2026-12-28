@@ -10,11 +10,11 @@ import { todayISO } from './dates';
 import { memberStats, bangkokDay, type MemberRow } from './adminStats';
 import { deleteMyAccount, useSignedIn, accountReady, FREE_DAYS, loadMembers, finishSignInLink, sendSignInLink, signInWithGoogle, signOutNow, watchUser } from './membership';
 import { Back, go } from './ui';
-import { asset } from './audio';
 import { PATH, LESSON_STOPS, stageTitle } from './path';
 import { asLog, sameLink, connectNotion, finishNotion, FEELINGS, logToNotion, noteToNotion, notionReady, useNotion, type LogEntry } from './notion';
 import type { Me } from './types';
-import { AvatarPicker, ResultCard } from './Placement';
+import { AvatarPicker, Companion } from './Companion';
+import { ResultCard } from './Placement';
 import { Icon } from './Icon';
 import { findBook } from './bookCatalog';
 import { bookUrl } from './reading';
@@ -107,11 +107,11 @@ export function AccountPage({ section,bookId }: { section?:string; bookId?:strin
       {section!=='pet' && login}
       <section className="acc-card acc-me">
         <details open={section==='pet'} className="animal-pick">
-          <summary>{avatarSrc(s.avatar) ? <img width={47} height={47} src={avatarSrc(s.avatar)!} alt=""/> : <Icon name="paw" size={24}/>}
+          <summary><img width={47} height={47} src={avatarSrc(s.avatar)} alt=""/>
             <span>{s.avatar ? 'สัตว์เลี้ยงของฉัน' : 'เลือกสัตว์เลี้ยง'}<small>ตั้งเป็นอวาตาร์และให้อาหารจากการเรียน</small></span>
           </summary>
           <AvatarPicker />
-          {s.avatar && <button className="eb-tool" onClick={()=>go('/pet')}>ไปหาน้อง <Icon name="arrow" size={16}/></button>}
+          <button className="eb-tool" onClick={()=>go('/pet')}>ปรับแต่งและให้อาหาร <Icon name="arrow" size={16}/></button>
         </details>
       </section>
 
@@ -176,7 +176,7 @@ export function LoginGate({ day, checking, back }: { day: number; checking: bool
       <Back to={back ?? (history.state?.ebBack==='/path/find' ? '/path/find' : stop ? '/path/' + stop.week : '/path')} />
       <section className="gate-card">
         <span className="sb-tape sb-tape-l" aria-hidden="true" />
-        <img className="gate-pals" src={asset('denali/pete-punch.webp')} alt="" width={180} height={120} />
+        <div className="gate-pals"><Companion pose="hello" size={138}/></div>
         {checking ? <p className="gate-h">กำลังตรวจสอบการเข้าสู่ระบบ…</p> : <>
           <p className="gate-badge">ทดลองเรียนได้ {FREE_DAYS} ด่านแรก</p>
           <h1 className="gate-h">เข้าสู่ระบบเพื่อเปิด{stop ? stageTitle(stop) : 'บทเรียน'}</h1>

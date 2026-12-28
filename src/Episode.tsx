@@ -11,7 +11,11 @@ import { CountUp } from './motion';
 import { PATH, ICON, weekRoute, stageTitle } from './path';
 import { FREE_DAYS, useSignedIn } from './membership';
 import { LoginGate, NotionAfterLesson } from './Account';
-import { FoodEarned } from './Pet';
+import { Companion } from './Companion';
+import { Icon } from './Icon';
+import { CourseMeaning, Emphasis } from './CoursePhrase';
+import { courseVoice, fieldNotes } from './lessonMedia';
+import { Listen } from './Listen';
 import { DISH } from './petCare';
 import type { LogEntry } from './notion';
 import { studyStreak } from './streak';
@@ -74,6 +78,15 @@ function LessonRoom({ep}:{ep:Episode}) {
   const [phase, setPhase] = useState<'stage' | 'watch' | 'done'>('stage');
   const [missed, setMissed] = useState<number[]>([]);
   const [review, setReview] = useState(0);
+  const [retry, showRetry] = useState(false);
+  const retryPanel = useRef<HTMLDivElement>(null);
+  const note = fieldNotes[ep.id];
+  useLayoutEffect(() => {
+    if (retry) {
+      retryPanel.current?.focus({preventScroll:true});
+      retryPanel.current?.scrollIntoView({block:'nearest'});
+    }
+  }, [retry,review]);
   useLayoutEffect(() => { scrollStudy(); return () => stopAll(); },[phase]);
   const opened = useRef(Date.now());
   const [logged, setLogged] = useState<LogEntry | null>(null);
@@ -95,7 +108,7 @@ function LessonRoom({ep}:{ep:Episode}) {
   const finish = (ok: number, n: number) => {
     const picks=courseDraft(p,id)?.picks ?? [];
     setMissed(picks.flatMap((answer,i)=>items[i]?.answer===answer?[]:[i]));
-    setReview(0);
+    setReview(0); showRetry(false);
     setFirst(!p.b2?.eps[ep.id]);
     setScore([ok, n]); setPhase('done'); celebrate(ok / Math.max(1, n) >= 0.8);
     const today = todayISO();
@@ -114,29 +127,57 @@ function LessonRoom({ep}:{ep:Episode}) {
   };
   if (phase === 'stage') return <CourseStage ep={ep} items={items} openClass={showFull}
     sheet={<SheetLink id={id} label="ชีท A4"/>} finish={finish}/>;
-  if (phase === 'done') return <div className="ep-page cw-finished">
-    <Back to={back}/>
-    <Card className="center finish">
-      <span className="eb-kicker">{stop && stageTitle(stop)} · {ep.level}</span>
-      <h1>{ep.title_th}</h1>
-      <ScoreReveal ok={score[0]} n={score[1]} />
-      <p>{!missed.length?'ถูกครบทุกข้อ เก็บวลีที่ชอบไปใช้สักประโยค': 'เก็บข้อที่พลาดไว้ทวนแล้ว ลองอีกครั้งได้โดยไม่เปลี่ยนคะแนนด่านนี้'}</p>
-      {first && <FoodEarned emoji={DISH[ep.track][0]} th={DISH[ep.track][1]} />}
-      <div className="row center">
-        {following && <button className="eb-primary" onClick={()=>go(following.to)}>ไป{stageTitle(following)} →</button>}
-        <button className="eb-tool" onClick={()=>go(weekRoute(ep.week))}>กลับแผนที่</button>
+  if (phase === 'done') return <div className="camp-page cw-finished camp-finish">
+    <nav className="camp-row">
+      <button className="camp-link" onClick={()=>go(back)}><Icon name="left" size={17}/> กลับแผนที่</button>
+      <span>{stop && stageTitle(stop)} · {ep.level}</span>
+    </nav>
+    <section className="camp-paper camp-report">
+      <div className="camp-result-top">
+        <ScoreReveal ok={score[0]} n={score[1]} />
+        <div>
+          <span className="camp-flag"><Icon name="check" size={16}/> จบด่านแล้ว</span>
+          <h1>{ep.title_th}</h1>
+          <p>{missed.length ? 'มี ' + missed.length + ' ข้อให้ทวน เก็บไว้ในรอบทบทวนแล้ว' : 'ถูกครบทุกข้อ ลองใช้วลีที่ได้ยินแต่งประโยคเองดูนะ'}</p>
+        </div>
+        <Companion size={135} pose={score[0]/score[1]>=.8?'win':'hello'}/>
       </div>
+      <div className="camp-report-stats">
+        <span><Icon name="target" size={18}/> ดีที่สุด {prev?.best ?? 0}%</span>
+        {first && <span><Icon name="reward" size={18}/> โบนัสจบด่าน +{60 + score[0]*5} XP</span>}
+        {first && <button className="camp-link" onClick={()=>go('/pet')}><Icon name="paw" size={17}/> ได้{DISH[ep.track][1]} <Icon name="next" size={15}/></button>}
+      </div>
+      <div className="camp-report-actions">
+        {missed.length > 0 && <button className="camp-quiet" aria-controls="lesson-retry" aria-expanded={retry}
+          onClick={()=>showRetry(!retry)}><Icon name="repeat" size={17}/>
+          {review===missed.length?'ทวนครบแล้ว':retry?'ซ่อนข้อที่ทวน':'ทวนข้อที่พลาด'} · {review}/{missed.length}</button>}
+        {following && <button className="camp-action" onClick={()=>go(following.to)}>ไป{stageTitle(following)} <Icon name="arrow" size={17}/></button>}
+        {!following && <button className="camp-action" onClick={()=>go('/path/review')}>ไปทบทวน <Icon name="arrow" size={17}/></button>}
+      </div>
+      {missed.length>0 && <div className="cw-revise" hidden={!retry} id="lesson-retry" tabIndex={-1} ref={retryPanel}>
+        {review<missed.length ? <>
+          <p>ทวนข้อ {missed[review]+1} · ฝึกซ้ำได้โดยคะแนนเดิมคงอยู่</p>
+          <Retry key={review} item={items[missed[review]]} next={()=>{stopAll(); setReview(review+1);}}/>
+        </> : <p role="status">ทวนครบ {missed.length} ข้อแล้ว รอบถัดไปลองตอบจากความจำอีกครั้ง</p>}
+      </div>}
       {logged && <NotionAfterLesson entry={logged} logKey={'ep:'+ep.id}/>}
-      {missed.length>0 && <details className="cw-revise">
-        <summary>{review===missed.length?'ทวนครบแล้ว':'ลองข้อที่พลาดอีกครั้ง'} · {review}/{missed.length}</summary>
-        {review<missed.length && <Retry key={review} item={items[missed[review]]} next={()=>setReview(review+1)}/>}
-      </details>}
-      <TeachBack ep={ep} />
-      <div className="row center"><SheetLink id={ep.id} label="เก็บชีทสรุป A4"/>
-        <button onClick={()=>{opened.current=Date.now();startQuiz();}}>ทำแบบฝึกซ้ำ</button>
-        <button onClick={()=>setPhase('stage')}>ฟังฉากแรกอีกครั้ง</button>
+    </section>
+    <section className="camp-paper camp-takeaway">
+      <div className="camp-row">
+        <h2>วลีประจำด่าน</h2>
+        <Listen line={note.line} src={courseVoice(ep.id)} title="ฟังอีกครั้ง"/>
       </div>
-    </Card>
+      <p><Emphasis note={note}/></p>
+      <CourseMeaning id={ep.id} note={note}/>
+    </section>
+    <section className="camp-paper camp-recall">
+      <TeachBack ep={ep} />
+    </section>
+    <div className="camp-report-actions">
+      <SheetLink id={ep.id} label="เก็บชีทสรุป A4"/>
+      <button className="camp-link" onClick={()=>{opened.current=Date.now();startQuiz();}}><Icon name="repeat" size={17}/> ทำแบบฝึกซ้ำ</button>
+      <button className="camp-link" onClick={()=>setPhase('stage')}><Icon name="headset" size={17}/> ฟังฉากแรกอีกครั้ง</button>
+    </div>
   </div>;
   return <div className="ep-page cw-full">
     <nav className="episode-links" aria-label="บทสอนเต็ม">
@@ -171,17 +212,15 @@ function Retry({item,next}:{item:ReturnType<typeof lessonQuestion>;next:()=>void
   </div>;
 }
 
-/** Lesson result: a ring fills while the score counts up, then a grade stamp lands. */
+/** Lesson result: a ring fills while the score counts up. */
 function ScoreReveal({ ok, n }: { ok: number; n: number }) {
   const pct = Math.round((100 * ok) / Math.max(1, n));
   const [id] = useState(() => `score-${Math.random()}`);
-  const grade = pct === 100 ? 'PERFECT' : pct >= 80 ? 'A' : pct >= 60 ? 'B' : 'C';
+
   return (
-    <div className={`score-reveal g-${grade}`} style={{ '--p': pct } as CSSProperties}>
+    <div className="score-reveal" style={{ '--p': pct } as CSSProperties}>
       <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" /><circle className="fill" cx="60" cy="60" r="50" pathLength={100} /></svg>
       <div className="score-num"><b><CountUp to={ok} id={id} ms={900} /></b><small>/ {n}</small></div>
-      <span className="grade-stamp" aria-label={`เกรด ${grade}`}>{grade}</span>
-      <img className="score-marco" src={asset(`art/marco-${pct >= 80 ? 'wow' : 'think'}.png`)} alt="" width={84} />
     </div>
   );
 }

@@ -1,0 +1,273 @@
+/* Stage player. The scene is scenery, essential instructions always remain ordinary text. */
+:root[data-look][data-route=ep] .app-shell main.wrap:has(.course-room) {width:100%;max-width:1020px;padding-block:14px 30px}
+:root[data-look] .course-room[data-subject] {max-width:875px;--stage-pad:clamp(20px,2.8vw,30px)}
+:root[data-look] .course-room[data-subject] .cw-card {
+  padding:var(--stage-pad);box-shadow:var(--camp-shadow);border-color:var(--l-line);
+  color:var(--l-ink);border-radius:24px;outline:none;
+}
+:root[data-look] .cw-inner .cw-intro {display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+.camp-chapter {
+  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,65%) 1fr;
+  align-items:center;gap:10px;overflow:hidden;min-height:181px;border-radius:23px 23px 0 0;
+  margin:calc(var(--stage-pad) * -1) calc(var(--stage-pad) * -1) 8px;
+  padding:25px var(--stage-pad);background:var(--l-card);--wash:var(--l-card);
+}
+.camp-scene-photo {width:100%;height:100%;position:absolute;inset:0;z-index:-2;object-fit:cover;object-position:82% 56%}
+.camp-chapter::after {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,var(--wash) 2%,color-mix(in srgb,var(--wash) 98%,transparent) 34%,color-mix(in srgb,var(--wash) 87%,transparent) 55%,transparent 77%);
+}
+.camp-chapter .cw-lead {max-width:98%}
+:root[data-look] .course-room .camp-chapter .cw-lead h1 {
+  text-align:left;margin:5px 0;font:600 clamp(26px,2.65vw,35px)/1.35 var(--font-head);letter-spacing:-.025em;color:var(--l-ink);text-wrap:pretty
+}
+.camp-chapter .cw-lead p {color:color-mix(in srgb,var(--l-ink) 81%,transparent);font:600 18px/1.45 var(--font-body)}
+:root[data-look] .camp-lesson-pal.cw-scene-art {position:absolute;display:flex;align-items:flex-end;justify-content:center;right:12%;bottom:5px;
+  height:auto;max-height:none;width:17.8%;aspect-ratio:auto;z-index:0}
+.camp-lesson-pal .camp-buddy {filter:drop-shadow(0 5px 5px #12231e35)}
+:root[data-look] .cw-track{gap:7px;margin-bottom:9px}
+:root[data-look] .cw-track button {align-content:center;gap:7px;min-height:49px}
+:root[data-look] .cw-track button:disabled{opacity:1;color:var(--l-muted)}
+:root[data-look] .cw-track button span{display:inline-flex;align-items:center;justify-content:center;gap:3px}
+:root[data-look] .cw-track i{height:6px;overflow:hidden}
+:root[data-look] .cw-track .done i{background:var(--l-green)}
+:root[data-look] .cw-track .active{color:var(--l-green)}
+:root[data-look] .cw-track .active i {background:var(--camp-gold);position:relative}
+.cw-track .active i:after{content:"";display:block;background:var(--l-green);height:100%;width:52%;border-radius:inherit;transform-origin:left}
+:root[data-look] .cw-card .cw-replay.cw-scene {border-radius:18px;background:var(--l-tag);padding:14px 23px 20px}
+:root[data-look] .cw-scene .cw-line{margin:7px 0 11px;align-items:center;line-height:1.54;min-height:78px}
+:root[data-look] .cw-scene .cw-actions{gap:9px;max-width:440px;width:100%;margin:0 auto}
+:root[data-look] .cw-scene .cw-actions .eb-play {border:1px solid color-mix(in srgb,var(--l-green) 18%,transparent);
+  font:600 15px/1.45 var(--font-head);min-height:47px;color:var(--l-green);background:var(--l-card);box-shadow:none;padding:8px 4px}
+:root[data-look] .cw-scene button.eb-play.cw-three,:root[data-look] .cw-replay .eb-play:first-child {background:var(--camp-pin);color:#fff}
+:root[data-look] .cw-scene .cw-actions .eb-play[aria-pressed=true] {color:#122f31;background:var(--camp-gold);border-color:transparent}
+.cw-scene .camp-listen-meter {display:block;margin:0 auto 16px;height:4px;max-width:440px;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--l-green) 12%,transparent)}
+.camp-listen-meter i{height:100%;display:block;background:var(--l-green);border-radius:inherit;transform:scaleX(0);transform-origin:left}
+.cw-scene[data-listening=true] .camp-listen-meter i{will-change:transform}
+:root[data-look] .cw-scene .cw-sequence {list-style:none;padding:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:17px;margin:16px auto 0;font:500 14px/1.45 var(--font-head)}
+.cw-sequence li{display:flex;align-items:center;gap:6px;color:var(--l-muted)}
+.cw-sequence li i {border-radius:50%;width:21px;height:21px;display:grid;place-items:center;background:var(--l-card);font:600 12px/1 var(--font-head)}
+.cw-sequence li[aria-current],.cw-sequence li[data-done=true]{color:var(--l-green)}
+.cw-sequence li[aria-current] i{background:var(--camp-gold);color:#132f30}
+.cw-sequence li[data-done=true] i{background:var(--camp-pin);color:#fff}
+:root[data-look] .cw-intro .cw-goal-more{background:transparent;border:0;margin:0;padding:0;grid-column:1/-1;}
+.cw-goal-more summary {cursor:pointer;min-height:39px}
+:root[data-look] .course-room .cw-foot{padding-top:16px;margin-top:16px;gap:14px;align-items:center}
+:root[data-look] .cw-foot>span{font:500 14px/1.5 var(--font-head);color:var(--l-muted)}
+:root[data-look] :is(.cw-card,.way-next,.minute-card,.camp-ear) button.eb-primary {background:var(--camp-pin);color:#fff;border:1px solid transparent;min-height:47px;
+  box-shadow:0 3px 0 #074939;border-radius:14px;font:600 16px/1.45 var(--font-head);transition:translate .2s var(--camp-timing),background .2s}
+:root[data-look] :is(.cw-card,.way-next,.minute-card,.camp-ear) button.eb-primary:disabled {color:var(--l-muted);background:var(--l-paper);border-color:var(--l-line);box-shadow:none;opacity:1}
+:root[data-look] .cw-inner .cw-focus{font:600 clamp(24px,2.6vw,31px)/1.5 var(--font-body);margin:12px 0 17px;text-wrap:pretty}
+:root[data-look] :is(.cw-focus,.cw-line,.cw-result,.camp-built,.camp-match,.camp-won) mark{color:#12302b;background:var(--camp-gold);border-radius:5px;padding:0 .1em;box-shadow:none}
+.camp-examples {padding:8px 0;border-top:1px solid var(--l-line);margin:0}
+.camp-examples summary {display:flex;align-items:center;gap:9px;font:500 16px/1.45 var(--font-head);color:var(--l-green);min-height:44px;cursor:pointer;list-style:none}
+.camp-examples summary svg:last-child {margin-left:auto;transition:transform .2s}
+.camp-examples[open] summary svg:last-child{transform:rotate(180deg)}
+.camp-check-head {display:flex;align-items:center;gap:9px}
+:root[data-look] .camp-check-head h3{margin:0}
+:root[data-look] .cw-below{gap:5px 14px}
+:root[data-look] .cw-below :is(button,a){min-height:42px;font:500 14px/1.45 var(--font-head)}
+:root[data-look] .cw-below .eb-link:first-child{background:var(--l-tag);padding-inline:15px;border-radius:14px;border:0}
+:root[data-look] :is(.cw-inner,.cw-card) .cw-choice{min-height:58px;border-radius:14px}
+:root[data-look] .course-room .cw-teach{background:var(--camp-coral);color:var(--l-ink)}
+:root[data-look] .cw-teach>span{color:var(--l-ink)}
+@media(hover:hover){
+  :root[data-look] :is(.cw-card,.way-next,.minute-card) :is(button.eb-primary,.cw-three):not(:disabled):hover{background:#055644;color:white;translate:0 -2px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .camp-chapter .camp-scene-photo {animation:camp-scene 1.1s var(--camp-timing)}
+  .cw-track .active i:after{animation:camp-fill .48s var(--camp-timing)}
+  .cw-inner{animation:camp-panel .32s var(--camp-timing)}
+  .cw-scene[data-passed=true] .cw-sequence li i{animation:camp-circle .33s var(--camp-timing)}
+  .cw-scene[data-passed=true] .cw-sequence li:nth-child(2) i{animation-delay:.075s}
+  .cw-scene[data-passed=true] .cw-sequence li:nth-child(3) i{animation-delay:.15s}
+  @keyframes camp-scene{from{transform:scale(1.06)}to{transform:none}}
+  @keyframes camp-fill{from{transform:scaleX(.08)}to{transform:none}}
+  @keyframes camp-panel{from{opacity:.18;transform:translateY(5px)}to{opacity:1;transform:none}}
+  @keyframes camp-circle{0%{transform:scale(.9)}60%{transform:scale(1.2)}100%{transform:none}}
+}
+
+@media(max-width:720px) {
+  :root[data-look][data-route=ep] .app-shell main.wrap:has(.course-room){padding:10px 12px 26px}
+  :root[data-look] .course-room[data-subject]{--stage-pad:14px}
+  :root[data-look] .course-room[data-subject] .cw-card{border-radius:20px}
+  .camp-chapter{min-height:152px;padding-block:16px;border-radius:19px 19px 0 0;margin-bottom:0;grid-template-columns:68% 1fr}
+  :root[data-look] .camp-lesson-pal.cw-scene-art {right:3%;width:29%;max-width:126px;bottom:6%}
+  .camp-chapter .camp-scene-photo{object-position:79% center}
+  .camp-chapter:after{background:linear-gradient(90deg,var(--wash) 4%,color-mix(in srgb,var(--wash) 96%,transparent) 39%,color-mix(in srgb,var(--wash) 83%,transparent) 61%,transparent 90%)}
+  :root[data-look] .course-room .camp-chapter .cw-lead h1{font-size:clamp(21px,5.8vw,26px);text-wrap:balance;margin:5px 0}
+  .camp-chapter .cw-lead p{font-size:15px}
+  :root[data-look] .cw-track{margin:0 0 5px;gap:4px}
+  :root[data-look] .cw-track button{font-size:12px;min-height:45px}
+  :root[data-look] .cw-track i{height:5px}
+  :root[data-look] .cw-scene .cw-actions{gap:6px}
+  :root[data-look] .cw-card .cw-replay.cw-scene{padding:9px 13px 15px}
+  :root[data-look] .cw-scene .cw-line{min-height:70px;font-size:23px;margin:7px 0}
+  .cw-scene .camp-listen-meter{margin-bottom:11px}
+  :root[data-look] .cw-scene .cw-actions .eb-play{min-height:45px;font-size:14px;gap:4px}
+  :root[data-look] .cw-scene .cw-sequence{gap:12px;font-size:12px}
+  .cw-sequence li{gap:4px}
+  .cw-sequence li i{width:18px;height:18px;font-size:11px}
+  :root[data-look] .course-room .cw-foot{flex-wrap:nowrap;gap:10px;margin-top:9px;padding-top:13px}
+  :root[data-look] .cw-foot>.camp-input-help {max-width:160px;font-size:12px;gap:5px}
+  .cw-foot>.camp-input-help svg{flex-shrink:0}
+  :root[data-look] .cw-foot>button.eb-primary {font-size:14px;min-width:118px;flex:none;padding-inline:11px;gap:4px}
+  :root[data-look] .cw-below {display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch;justify-content:stretch}
+  :root[data-look] .course-room .cw-below :is(button,a){font-size:13px;background:var(--l-card);border:1px solid var(--l-line);border-radius:13px;padding:7px;gap:5px;justify-content:center;text-align:center;display:inline-flex;align-items:center;min-height:44px}
+  :root[data-look] .cw-below :is(button,a):only-child{grid-column:1/-1}
+  :root[data-look] .cw-below .eb-link:first-child{background:var(--l-tag)}
+  .minute-heading>.camp-buddy{max-width:25%}
+}
+@media(max-width:365px) {
+  :root[data-look] .course-room[data-subject]{--stage-pad:10px}
+  :root[data-look] .cw-card .cw-replay.cw-scene{padding-inline:9px}
+  :root[data-look] .cw-scene .cw-sequence{font-size:11px;gap:8px}
+  :root[data-look] .cw-scene .cw-actions .eb-play{padding-inline:2px;font-size:12px}
+  :root[data-look] .cw-track button{font-size:11px}
+  :root[data-look] .course-room .cw-below :is(button,a){padding-inline:4px;font-size:12px}
+  :root[data-look] .cw-task>span {font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){
+ .camp-scene-photo,.cw-wave i,.cw-inner,.cw-sequence li i,.cw-scene .camp-listen-meter i {animation:none!important;transition:none!important}
+}
+
+/* Weekly map */
+:root[data-look] .course-map .trail-head {min-height:143px;background:#143f3a}
+:root[data-look] .course-map .trail-head:before {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,#133e38 0%,#133e38ec 39%,#163e397d 62%,transparent 84%);
+}
+.camp-map-land {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:84% 52%;z-index:-2}
+.camp-map-pal {position:absolute;bottom:4px;right:5%;width:22%;max-width:130px}
+.camp-map-pal .camp-buddy{display:block;filter:drop-shadow(0 4px 8px #18281533)}
+:root[data-look] .course-map .trail-copy {max-width:73%;min-height:143px;display:flex;flex-direction:column;justify-content:center}
+:root[data-look] .course-map .trail-copy h2{letter-spacing:-.015em;text-wrap:pretty}
+:root[data-look] .course-map .trail-meter{margin-top:9px}
+:root[data-look] .course-map .trail-meter .filled {background:var(--camp-gold)}
+:root[data-look] .course-map .alpine-steps .current:not(.locked) .station {--face:#0b705b;--line:#075846;--paint:#fff;--edge:#084e41}
+:root[data-look] .course-map .alpine-steps .current .station-name {box-shadow:0 4px 0 #07534315,0 5px 16px #183a3333;
+  background:var(--l-card);border:2px solid var(--l-green);color:var(--l-green)}
+:root[data-look] .course-map .alpine-steps .current .station-name small {color:var(--l-green)}
+:root[data-look] .course-map .alpine-steps .current .station-name b {color:var(--l-ink)}
+:root[data-look] .course-map .current .medallion::after{border-color:#d48823;box-shadow:0 0 0 2px #ffedbc}
+:root[data-look] .alpine-steps .station-name {border-radius:14px}
+:root[data-look] .course-map .station-name b {font-size:17px;line-height:1.4;letter-spacing:-.01em}
+:root[data-look] .course-map .alpine {--row:104px}
+:root[data-look] .way-next>.way-picture {display:flex;justify-content:center;align-items:flex-end;min-width:0;overflow:hidden}
+:root[data-look] .way-next .way-picture .camp-buddy {max-width:85%;max-height:100%;width:100%;aspect-ratio:1;display:grid;place-items:center}
+:root[data-look] .way-next .camp-buddy img{width:100%;height:100%;padding:5px;object-fit:contain}
+:root[data-look] .camp-try{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 16px;margin-top:9px}
+:root[data-look] .camp-try button.camp-sample{padding:6px 0;min-height:40px;gap:6px;background:none;box-shadow:none;color:var(--l-green);font-size:14px;font-weight:500}
+.camp-quiz-cheer {display:flex;align-items:center;justify-content:center;margin:8px auto 10px;gap:9px;
+  background:linear-gradient(95deg,var(--camp-wash),var(--l-tag));padding:3px 14px;font:500 15px/1.45 var(--font-head);color:var(--l-ink);border-radius:14px}
+:root[data-look] .cw-quiz-meter div i.current {background:var(--camp-gold);box-shadow:inset 0 0 0 1px #85530838}
+:root[data-look] .cw-card .camp-examples{padding:3px 13px;margin-top:12px;border:1px solid var(--l-line);border-radius:15px;box-shadow:none;background:var(--l-card)}
+:root[data-look] .cw-card .cw-clue{box-shadow:none;border-radius:15px}
+:root[data-look] .cw-theater .cw-cover{border-radius:0;background:#183337}
+:root[data-look] .cw-cover .cw-press {background:var(--camp-pin)}
+:root[data-look] .cw-cover img {opacity:.70;filter:brightness(.64)}
+:root[data-look] :is(.cinema-spot,.review-banner,.gate-pals,.minute-heading) .camp-buddy img {width:100%;height:auto;display:block}
+:root[data-look] .review-banner>.camp-buddy{max-width:32%}
+:root[data-look] .cinema-spot>.camp-buddy{max-width:21%;flex:none}
+:root[data-look] .gate-pals{display:flex;justify-content:center}
+:root[data-look] .wayfinder :is(.eb-primary,.sb-all){background:var(--camp-pin);color:#fff;border-color:transparent;box-shadow:0 3px 0 #074939;border-radius:13px}
+:root[data-look] .wayfinder .way-next .eb-primary{white-space:normal}
+:root[data-look] .wayfinder .week-nav button.eb-tool {box-shadow:var(--l-shadow);border-radius:13px}
+:root[data-look] .wayfinder .week-nav select {box-shadow:var(--l-shadow);border-radius:13px}
+:root[data-look] .wayfinder .way-toggle {border-radius:16px}
+:root[data-look] .wayfinder .way-toggle button[aria-pressed=true]{color:#fff;background:var(--camp-pin)}
+@media(prefers-reduced-motion:no-preference){
+  .course-map .route-line path:not(.travelled) {animation:campPath 12s linear infinite}
+  .course-map .trail-head .camp-map-land{animation:camp-scene 1s var(--camp-timing)}
+  .course-map .alpine-steps li {animation:camp-panel .4s var(--camp-timing) both}
+  .course-map .alpine-steps li:nth-child(2){animation-delay:.05s}
+  .course-map .alpine-steps li:nth-child(3){animation-delay:.1s}
+  .course-map .alpine-steps li:nth-child(4){animation-delay:.15s}
+  .course-map .alpine-steps li:nth-child(5){animation-delay:.2s}
+  .camp-quiz-cheer {animation:camp-panel .23s var(--camp-timing)}
+  @keyframes campPath{to{stroke-dashoffset:-52}}
+}
+@media(max-width:940px){
+  :root[data-look] .course-map .alpine {--row:96px}
+  :root[data-look] .course-map .station-name b {font-size:16px}
+}
+@media(max-width:640px){
+  :root[data-look] .course-map :is(.trail-copy,.trail-head){min-height:125px}
+  :root[data-look] .course-map .trail-copy {padding:15px 0 15px 18px;max-width:70%}
+  :root[data-look] .course-map .trail-head:before{background:linear-gradient(90deg,#133e38 4%,#133e38e8 41%,#133e38a1 65%,transparent)}
+  .camp-map-pal {width:29%;right:1%}
+  .camp-map-pal .camp-buddy img{width:100%;height:auto}
+  :root[data-look] .course-map .trail-copy h2{line-height:1.3;font-size:22px}
+  :root[data-look] .course-map .trail-meter{gap:7px}
+  :root[data-look] .course-map .trail-meter small {font-size:12px}
+  :root[data-look] .course-map .trail-meter>div{max-width:43%}
+  :root[data-look] .course-map .station-name b {font-size:15px}
+  :root[data-look] .course-map .alpine-steps .station-name {padding:7px 9px}
+  :root[data-look] .way-next>.way-picture{align-self:stretch;height:auto}
+  :root[data-look] .way-next .way-picture .camp-buddy{max-width:100%;align-self:center}
+  :root[data-look] .camp-try{gap:11px}
+  :root[data-look] .camp-try :is(button.camp-link,button.camp-sample){font-size:13px}
+}
+@media(max-width:380px) {
+  :root[data-look] .course-map .station-name b{font-size:14px}
+  :root[data-look] .course-map .trail-meter small{font-size:11px}
+  :root[data-look] .wayfinder .way-toggle button{padding-inline:5px;gap:4px}
+  :root[data-look] .cinema-spot>.camp-buddy{display:none}
+  :root[data-look] .camp-try{gap:6px}
+  :root[data-look] .camp-try svg{display:none}
+}
+
+/* One clear next step, plus a short recall prompt without leaving the result. */
+.camp-finish {max-width:850px;margin:0 auto;--gap:16px;padding-bottom:15px}
+.camp-finish>nav {color:var(--l-muted);font:500 15px/1.5 var(--font-head)}
+.camp-finish .camp-paper {padding:24px 27px}
+.camp-finish .camp-report {background:linear-gradient(120deg,var(--l-card) 45%,var(--l-tag) 140%)}
+.camp-result-top {display:grid;align-items:center;grid-template-columns:132px minmax(0,1fr) minmax(92px,18%);gap:19px}
+.camp-result-top .camp-flag {display:inline-flex;align-items:center;gap:6px;color:var(--l-green);font:600 14px/1.5 var(--font-head)}
+.camp-result-top p {font-size:16px;color:var(--l-muted)}
+.camp-result-top .score-reveal {width:100%;height:auto;aspect-ratio:1;margin:0}
+.camp-result-top .score-reveal svg {display:block}
+.camp-result-top .score-reveal circle {stroke:var(--l-tag);stroke-width:9}
+.camp-result-top .score-reveal .fill {stroke:var(--l-green)}
+.camp-result-top .score-num {font:600 16px/1.35 var(--font-head);color:var(--l-muted);text-align:center}
+.camp-result-top .score-num b {display:block;font:600 40px/1.2 var(--font-head);color:var(--l-ink)}
+.camp-result-top .score-num small {font:500 14px/1.2 var(--font-head)}
+.camp-report-stats,.camp-report-actions {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px 13px}
+.camp-report-stats {margin:20px 0;padding:10px 0;border-block:1px solid var(--l-line)}
+.camp-report-stats>span {font:500 15px/1.55 var(--font-body);display:flex;gap:7px;align-items:center}
+.camp-report-stats>span svg {color:var(--l-green)}
+:root[data-look] .camp-report-actions .camp-action {margin-left:auto}
+.camp-report .cw-revise {margin:18px 0 0;padding:12px;background:var(--l-paper);border-radius:16px;outline:none}
+.camp-report .cw-revise>p {color:var(--l-muted);font-size:15px;line-height:1.64}
+.camp-report .cw-revise[hidden] {display:none}
+:root[data-look] .camp-finish .teach-back {background:none;box-shadow:none;padding:0;margin:0;border:none;display:grid;gap:10px;align-items:start;justify-items:start}
+:root[data-look] .camp-finish .teach-back :is(h3,p) {margin:0}
+:root[data-look] .camp-finish .teach-back h3 {font:600 20px/1.5 var(--font-head)}
+:root[data-look] .camp-finish .teach-back textarea {padding:13px;width:100%;font:400 17px/1.57 var(--font-body);border:1px solid var(--l-line);border-radius:14px;color:var(--l-ink);background:var(--l-paper)}
+:root[data-look] .camp-finish .teach-back button {min-height:44px;color:white;background:var(--camp-pin);border:0;box-shadow:none;border-radius:13px}
+.camp-takeaway>p {margin:14px 0;font:600 clamp(20px,2.7vw,26px)/1.48 var(--font-body);text-wrap:balance}
+.camp-takeaway mark {background:var(--l-tag);color:var(--l-green);border-radius:5px;padding-inline:2px}
+:root[data-look] .camp-takeaway .cw-meaning {margin:0;padding:14px 18px;border:none;background:var(--l-paper);text-align:left}
+.camp-takeaway .cw-meaning .cw-actions {justify-content:flex-start;margin:12px 0 0}
+.camp-takeaway .cw-meaning p {margin:4px 0 0}
+@media(max-width:690px) {
+  .camp-finish .camp-paper {padding:17px}
+  .camp-result-top {grid-template-columns:minmax(0,1fr) 92px;gap:12px}
+  .camp-result-top .camp-buddy {grid-column:2;grid-row:1;width:92px!important;justify-self:end}
+  .camp-result-top .score-reveal {grid-column:1;grid-row:1;width:100px}
+  .camp-result-top>div:nth-child(2) {grid-column:1/-1;grid-row:2}
+  .camp-result-top .score-num b {font-size:32px}
+  :root[data-look] .camp-result-top h1 {margin:3px 0 5px;font-size:22px}
+  .camp-result-top p {font-size:15px}
+  .camp-report-stats {margin:14px 0;gap:2px 8px;padding-bottom:5px}
+  .camp-report-stats>span {font-size:14px}
+  .camp-report-actions {gap:10px}
+  :root[data-look] .camp-report-actions :is(button.camp-quiet,button.camp-action) {padding-inline:12px;gap:6px;flex:auto;font-size:14px}
+  :root[data-look] .camp-report .cw-revise {padding:11px}
+  .camp-takeaway .cw-meaning .cw-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+}
+@media(max-width:370px) {
+  :root[data-look] .camp-report-actions :is(button.camp-quiet,button.camp-action){width:100%}
+  .camp-finish .camp-paper {padding:13px}
+  .camp-finish .camp-row h2 {font-size:18px}
+}

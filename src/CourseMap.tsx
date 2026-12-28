@@ -7,7 +7,9 @@ import { COURSE_WEEKS, LESSON_STOPS, PATH, continueAt, stageNumber, stageTitle, 
 import { courseDraft, progressLabel } from './courseProgress';
 import { WEEK_TITLES } from './courseWeeks';
 import { TRACKS, episodeById, mockById, type Track } from './studyOutline';
-import { DenaliSky, Meadow } from './DenaliSky';
+import { Companion } from './Companion';
+import { Preview } from './TodayLesson';
+import { Meadow } from './DenaliSky';
 import { Icon, type SymbolName } from './Icon';
 import { go, listState, openFromList, scrollStudy } from './ui';
 import { asset } from './audio';
@@ -52,6 +54,13 @@ export function PathPage({weekParam,listing=false}:{weekParam?:number; listing?:
   const examCount=PATH.filter(s=>s.kind==='mock'&&done[s.id]).length;
   const countWeek=(n:number)=>PATH.filter(s=>s.week===n&&done[s.id]).length;
   const inWeek=PATH.filter(s=>s.week===week);
+  const weeklyLessons = inWeek.flatMap(s=>episodeById(s.id) ?? []);
+  const levels = Array.from(new Set(weeklyLessons.map(s=>s.level))).sort().join(' · ');
+  const currentLesson=episodeById(next.id);
+  const here=weeklyLessons.find(ep=>!done[ep.id]) ?? weeklyLessons[0];
+  const scene=here?.track ?? 'ielts';
+  const [previewing, preview] = useState(false);
+  const unlocked = signed === true || next.day<=FREE_DAYS;
   const filtered=PATH.filter(s=>{
     if (!listing) return false;
     const ep=episodeById(s.id);
@@ -107,11 +116,12 @@ export function PathPage({weekParam,listing=false}:{weekParam?:number; listing?:
             <button className="eb-tool" disabled={week>=COURSE_WEEKS.length} aria-label="สัปดาห์ถัดไป" onClick={()=>openWeek(week+1)}><Icon name="arrow" size={19}/></button>
             {week!==next.week && <button className="eb-link way-back" onClick={()=>openWeek(next.week)}>กลับสัปดาห์ที่ {next.week}</button>}
           </nav>}
-        {!listing ? <div className="trail-board eb-paper course-map">
+        {!listing ? <div key={week} className="trail-board eb-paper course-map">
           <div className="trail-head">
-            <DenaliSky/>
+            <img src={asset('camp/scenes/' + scene + '.webp')} className="camp-map-land" alt=""/>
+            <div className="camp-map-pal"><Companion pose={countWeek(week)===inWeek.length?'win':'hike'} size={130}/></div>
             <div className="trail-copy">
-              <span>สัปดาห์ที่ {week} · {week<=8?'A2 → B1':week<=15?'B1 → B2':week<=27?'B2':'C1'}</span>
+              <span>สัปดาห์ที่ {week} · {levels || 'สอบจำลอง'}</span>
               <h2>{WEEK_TITLES[week-1]}</h2>
               <div className="trail-meter"><div>{inWeek.map(s=><i key={s.id} className={done[s.id]?'filled':''}/>)}</div>
                 <small>{countWeek(week)} / {inWeek.length} ผ่านแล้ว</small></div>
@@ -131,10 +141,10 @@ export function PathPage({weekParam,listing=false}:{weekParam?:number; listing?:
                 const pos=zig(i,inWeek.length), run=courseDraft(p,s.id), score=done[s.id];
                 const now=next.id===s.id, mock=s.kind==='mock', gate=s.day>FREE_DAYS && signed===false;
                 const status=gate?'เข้าสู่ระบบ':run?progressLabel(run):score?score.best+'%':now?'เริ่มตรงนี้':mock?s.note.split(' · ').pop():episodeById(s.id)?.level;
-                const mark=gate?'lock':now?'play':score?'check':marks[tone(s)];
+                const mark=gate?'lock':score?'check':now?'play':marks[tone(s)];
                 return <li key={s.id} style={{'--place':pos+'%'} as CSSProperties}
                   className={[pos>50?'west':'',score?'passed':'',mock?'gate':'',now?'current':'',gate?'locked':''].join(' ')}>
-                  <button className="station" aria-current={now?'step':undefined} onClick={()=>go(s.to)} title={s.title}
+                  <button className="station" data-start-audio aria-current={now?'step':undefined} onClick={()=>go(s.to)} title={s.title}
                     aria-label={stageTitle(s)+' '+s.title+' · '+status}>
                     <i className="medallion"><Icon name={mark} filled={mark==='play'} size={27}/></i>
                     <span className="station-name"><small>{mock?'สอบจำลอง':stageNumber(s.id)+' · '+briefTrack(episodeById(s.id)!.track)} · {status}</small><b>{shortTitle(s.title)}</b></span>
@@ -171,13 +181,19 @@ export function PathPage({weekParam,listing=false}:{weekParam?:number; listing?:
       <aside className="way-side">
         <article className="eb-paper way-next">
           <div className="way-picture">
-            <img className="way-landscape" src={asset('denali/morning.webp')} alt=""/>
-            <img src={asset('denali/listen-pals.webp')} alt="พีทกับพั้นช์กำลังฝึกฟัง"/>
+            <img className="way-landscape" src={asset('camp/denali.webp')} alt=""/>
+            <Companion pose={previewing?'listen':'read'} size={148}/>
           </div>
           <div><span className="eb-kicker">{stageTitle(next)} · {next.note}</span>
             <h2>{next.title}</h2>
-            <p>{next.kind==='ep'?'ฟังฉากสั้น จับจุด ดูคลิป แล้วลองตอบ':mockById(next.id)?.intro_th}</p>
-            <button className="eb-primary" onClick={()=>go(next.to)}><Icon name="play" filled size={16}/>{start}</button>
+            <p lang={currentLesson ? 'en' : 'th'}>{currentLesson?.title_en ?? mockById(next.id)?.intro_th}</p>
+            <button className="eb-primary" data-start-audio onClick={()=>go(next.to)}><Icon name={unlocked?'play':'lock'} filled size={16}/>{start}</button>
+            {currentLesson && unlocked && <div className="camp-try">
+              <Preview key={next.id} id={next.id} onChange={preview}/>
+              <button type="button" className="camp-link" data-start-audio onClick={()=>go('/ear/' + next.id)}>
+                <Icon name="game" size={17}/> เกมฝึกฟัง
+              </button>
+            </div>}
           </div>
         </article>
         <section className="eb-paper way-record">

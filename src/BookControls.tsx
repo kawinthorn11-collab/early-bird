@@ -1,15 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useStore } from './store';
 import { go } from './ui';
-import { bookCoverUrl, bookFile, findBook, isVisualMagazine } from './bookCatalog';
-import { bookMark, bookUrl, GENRES, readMinutes, STYLES, type Book } from './reading';
+import { bookCoverUrl, findBook, isVisualMagazine } from './bookCatalog';
+import { bookMark, type Book } from './reading';
 import { useLoans } from './LoanDesk';
 import { dueDate, LOAN_DAYS, MAX_LOANS, remaining, type Loan } from './loans';
 import { Icon, type SymbolName } from './Icon';
 import { FieldArt, type Drawing } from './FieldArt';
-import { GoogleButton } from './Account';
-import { accountReady } from './membership';
-import { Listen } from './Response';
 import { LESSON_STOPS, stageTitle } from './path';
 
 const emblems: Partial<Record<Book['category'], SymbolName>> = {
@@ -33,7 +30,8 @@ function editionKindLabel(book: Book) {
   if (book.style === 'magazine') return 'VISUAL MAG';
   if (book.category === 'alaska') return 'ALASKA GUIDE';
   if (book.style === 'recipe') return 'COOKBOOK';
-  if (book.pages > 250) return 'BU REFERENCE';
+  if (book.style === 'report') return 'REPORT';
+  if (book.pages > 250) return 'REFERENCE';
   if (book.style === 'guide') return 'GUIDE';
   return 'WORKBOOK';
 }
@@ -63,7 +61,6 @@ export function Cover({ book, eager = false }: { book: Book; eager?: boolean }) 
             loading={eager ? 'eager' : 'lazy'}
             onError={() => setImgErr(true)}
           />
-          {visual && <i className="lib-cover-badge" aria-hidden="true">🎨 ภาพ</i>}
         </span>
       );
     }
@@ -93,10 +90,9 @@ export function Cover({ book, eager = false }: { book: Book; eager?: boolean }) 
     );
   }
   return (
-    <span className={`lib-cover lib-${book.category}`}>
-      <img alt="" width="380" height="380" src={bookFile(book.id, '0.jpg')} loading={eager ? 'eager' : 'lazy'} />
-      <i className="lib-cover-badge" aria-hidden="true">🎨 ภาพ</i>
-      <span lang="en">{book.title}</span>
+    <span className={`lib-cover lib-${book.category}${book.original ? " denali-edition" : ""}`}>
+      <img alt="" width="380" height="380" src={bookCoverUrl(book)} loading={eager ? 'eager' : 'lazy'} />
+      {!book.original && <span lang="en">{book.title}</span>}
     </span>
   );
 }
@@ -142,10 +138,10 @@ export function ReturnBook({ loan, onReturn }: { loan: Loan; onReturn?: () => vo
   const [error, setError] = useState(false);
   return <>
     <button type="button" className="eb-link desk-return" disabled={busy} aria-label={'คืนหนังสือ ' + title}
-      onClick={() => { setError(false); dialog.current?.showModal(); }}>นำออกจากชั้น</button>
-    <dialog ref={dialog} className="eb-dialog desk-dialog" aria-label="ยืนยันนำออกจากชั้น" onCancel={e => { if (busy) e.preventDefault(); }}>
+      onClick={() => { setError(false); dialog.current?.showModal(); }}>คืนหนังสือ</button>
+    <dialog ref={dialog} className="eb-dialog desk-dialog" aria-label="ยืนยันคืนหนังสือ" onClick={e => { if (e.target === dialog.current && !busy) dialog.current?.close(); }} onCancel={e => { if (busy) e.preventDefault(); }}>
       <div>
-        <span className="eb-kicker">จัดชั้นหนังสือ</span>
+        <span className="eb-kicker">คืนหนังสือเล่มนี้</span>
         <h2 lang="en">{title}</h2>
         <p>หน้าที่อ่านและคำศัพท์ที่เก็บไว้ยังอยู่ครบ กลับมาเปิดอ่านต่อได้ทุกเมื่อ</p>
         {error && <p role="alert">{message || 'ทำรายการไม่สำเร็จ ลองอีกครั้ง'}</p>}
@@ -154,138 +150,62 @@ export function ReturnBook({ loan, onReturn }: { loan: Loan; onReturn?: () => vo
           <button className="eb-primary" disabled={busy} onClick={async () => {
             if (await giveBack(loan)) { dialog.current?.close(); onReturn?.(); }
             else setError(true);
-          }}>{busy ? 'กำลังบันทึก…' : 'ยืนยัน'}</button>
+          }}>{busy ? 'กำลังคืน…' : 'ยืนยันคืนหนังสือ'}</button>
         </div>
       </div>
     </dialog>
   </>;
 }
 
-export function LoanStrip({ loan }: { loan: Loan }) {
-  const { now } = useLoans();
-  return <div className="desk-strip">
-    <span><Icon name="clock" size={16} /> {remaining(loan.due, now)} · {dueDate(loan.due)}</span>
-    <ReturnBook loan={loan} onReturn={() => go('/books')} />
+
+/** Active on both the library shelf and reader. At most one return dialog per book. */
+export function LoanStatus({ book }: { book: Book }) {
+  const { now, loans, busy, status, borrow, returned } = useLoans();
+  const current = loans.find(l => l.book === book.id);
+  return <div className="camp-loan-row">
+    <div className="camp-loan-tools" aria-live="polite">
+      {current ? <>
+        <span><Icon name="calendar" size={16}/> คืนภายใน {dueDate(current.due)} · {remaining(current.due, now)}</span>
+        <ReturnBook loan={current}/>
+      </> : <>
+        <span>{returned === book.id ? 'คืนหนังสือแล้ว' : 'ยืมได้ครั้งละ ' + LOAN_DAYS + ' วัน'} · สูงสุด {MAX_LOANS} เล่ม</span>
+        {status === 'visitor'
+          ? <button className="camp-link" onClick={() => go('/account/books/' + book.id)}>เข้าสู่ระบบเพื่อยืม</button>
+          : status === 'loading' ? <span>กำลังเช็กชั้นยืม…</span>
+          : status === 'ready' && (loans.length >= MAX_LOANS
+              ? <button className="camp-link" onClick={() => go('/books/loans')}>ชั้นเต็ม · ไปคืนหนังสือ</button>
+              : <button className="camp-link" disabled={busy} onClick={() => void borrow(book.id)}>
+                  <Icon name="book" size={16}/>{busy ? 'กำลังยืม…' : 'ยืมเล่มนี้'}
+                </button>)}
+      </>}
+    </div>
+    <DeskNotice/>
   </div>;
 }
 
-/** V2 Zero-Friction Continue Reading rail (replaces the old 3-slot loan lockout shelf). */
-export function LoanShelf({ onReturn }: { onReturn?: (title: string) => void } = {}) {
-  const { p } = useStore();
-  void onReturn;
-  const active = Object.entries(p.books ?? {})
-    .filter(([, m]) => m.at > 0 && !m.finished)
-    .sort(([, a], [, b]) => b.at - a.at)
-    .slice(0, 6)
-    .map(([id, mark]) => ({ book: findBook(id), mark }))
-    .filter((x): x is { book: Book; mark: NonNullable<typeof p.books>[string] } => !!x.book);
-
-  if (!active.length) return null;
-
-  return (
-    <section className="loan-shelf continue-shelf" id="loans" aria-label="อ่านต่อจากเดิม">
-      <div className="loan-line">
-        <span className="loan-title"><Icon name="book" /> อ่านต่อจากเดิม</span>
-        <span className="loan-amount">กำลังอ่าน {active.length} เล่ม · เปิดอ่านทันทีไม่ต้องยืม</span>
+export function LoanShelf({ open }: { open: (book: Book) => void }) {
+  const { loans, now, returned } = useLoans();
+  return <>
+    <DeskNotice/>
+    {returned && <p className="camp-returned" role="status">คืนหนังสือ <b lang="en">{findBook(returned)?.title}</b> แล้ว หน้าที่อ่านและคำศัพท์ยังอยู่ครบ</p>}
+    {!!loans.length && <section className="camp-loans camp-paper" aria-label="หนังสือที่ยืม">
+      <div className="camp-row">
+        <h2>กำลังยืม <small>{loans.length} / {MAX_LOANS} เล่ม</small></h2>
+        <small>คืนอัตโนมัติใน {LOAN_DAYS} วัน</small>
       </div>
-      <div className="loan-items continue-rail">
-        {active.map(({ book, mark }) => {
-          const pct = Math.min(100, Math.round(((mark.read.length || mark.page) / Math.max(1, book.pages)) * 100));
-          return (
-            <article key={book.id} className="loan-item continue-card">
-              <button
-                type="button"
-                className="loan-turn"
-                data-start-audio
-                onClick={() => go(bookUrl(book.id, mark.page))}
-              >
-                <Cover book={book} eager />
-                <span>
-                  <b lang="en">{book.title}</b>
-                  <small>{book.level} · หน้า {mark.page}/{book.pages} · ⏱ {readMinutes(book)} นาที</small>
-                  <span className="continue-bar" aria-hidden="true"><i style={{ width: `${Math.max(8, pct)}%` }} /></span>
-                  <strong>อ่านต่อหน้า {mark.page} <Icon name="arrow" size={14} /></strong>
-                </span>
-              </button>
-            </article>
-          );
+      <div className="camp-loan-list">
+        {loans.map(loan => {
+          const book = findBook(loan.book);
+          return <article key={loan.receipt}>
+            {book && <button type="button" className="camp-loan-open" onClick={() => open(book)}>
+              <span className="camp-book"><Cover book={book} eager/></span>
+              <b lang="en">{book.title}</b>
+            </button>}
+            <small>{remaining(loan.due, now)} · {dueDate(loan.due)}</small>
+            <ReturnBook loan={loan}/>
+          </article>;
         })}
       </div>
-    </section>
-  );
-}
-
-/** Kept exported for backward compatibility; opens straight into the reader in 1 tap. */
-export function Checkout({ book, preview }: { book: Book; preview?: React.ReactNode }) {
-  const { p } = useStore();
-  const { status } = useLoans();
-  const [show, setShow] = useState(false);
-  const sample = useRef<HTMLHeadingElement>(null);
-  const previewButton = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (!show) return;
-    sample.current?.focus({ preventScroll: true });
-    sample.current?.scrollIntoView({ block: 'start' });
-  }, [show]);
-  const mark = p.books?.[book.id];
-  const visitor = status === 'visitor';
-  return (
-    <div className="checkout">
-      <button className="eb-link" onClick={() => go('/books')}><Icon name="left" size={17} /> กลับห้องสมุด</button>
-      <section className="checkout-main eb-paper">
-        <div className="checkout-cover"><Cover book={book} eager /></div>
-        <div className="checkout-info">
-          <div className="checkout-title">
-            <div className="eb-between">
-              <span className="eb-kicker">{book.level} · {GENRES[book.category]} · {STYLES[book.style]}</span>
-              <Favorite book={book} />
-            </div>
-            <h1 lang="en">{book.title}</h1>
-            <div className="desk-meta">
-              {book.pages} หน้า · ⏱ ~{readMinutes(book)} นาที · {book.pdf ? 'PDF ต้นฉบับ' : 'หนังสือภาพ + เสียงอ่าน'}
-            </div>
-          </div>
-          <p className="checkout-hook" lang="en">{book.hook}</p>
-          {book.pdf && <small className="desk-meta" lang="en">{book.pdf.publisher}</small>}
-          <div className="eb-actions">
-            <Listen line={book.hook} title="ฟังคำแนะนำ" />
-            {preview && <button ref={previewButton} className="eb-tool" aria-expanded={show} onClick={() => setShow(!show)}>{show ? 'ปิดตัวอย่าง' : 'ลองอ่านหน้าแรก'}</button>}
-          </div>
-          <button
-            type="button"
-            data-start-audio
-            className="eb-primary borrow-button"
-            onClick={() => go(bookUrl(book.id, mark?.page || 1))}
-          >
-            <Icon name="book" /> {mark?.at && !mark.finished ? `อ่านต่อหน้า ${mark.page}` : 'เปิดอ่านทันที'} <Icon name="arrow" />
-          </button>
-          {visitor && (
-            <div className="desk-signin">
-              <p>เข้าสู่ระบบเพื่อซิงก์หน้าที่อ่านและคำศัพท์ข้ามเครื่อง ({MAX_LOANS}–{LOAN_DAYS} วันไม่จำกัด)</p>
-              {accountReady && <GoogleButton />}
-            </div>
-          )}
-          {book.pdf && (
-            <div className="desk-sample">
-              <span>{book.pdf.start && <>หน้าแนะนำ {book.pdf.start} · </>}คำศัพท์ประจำเล่ม</span>
-              <p lang="en"><b>{book.pdf.term}</b> · {book.pdf.meaning}</p>
-              <small lang="en">{book.question}</small>
-              <RelatedStage book={book} />
-            </div>
-          )}
-        </div>
-      </section>
-      {show && (
-        <div className="checkout-preview">
-          <h2 tabIndex={-1} ref={sample}>ตัวอย่างหน้าแรก</h2>
-          {preview}
-          <button className="eb-tool" onClick={() => {
-            setShow(false);
-            previewButton.current?.focus({ preventScroll: true });
-            previewButton.current?.scrollIntoView({ block: 'center' });
-          }}>กลับไปที่ปก</button>
-        </div>
-      )}
-    </div>
-  );
+    </section>}
+  </>;
 }

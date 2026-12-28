@@ -1,4 +1,5 @@
 // Voice playback: pre-generated ElevenLabs files when present, Web Speech otherwise. SFX are synthesized (no files). Background music lives in music.ts.
+import { duckForSpeech } from './music';
 /** Only the local dev server has /api (Whisper, 9Router, subtitles). The GitHub Pages build is static. */
 export const HAS_SERVER = import.meta.env.DEV;
 const PROXY = (import.meta.env.VITE_NOTION_PROXY as string | undefined)?.replace(/\/$/, '');
@@ -33,6 +34,7 @@ const loadManifest = () => manifest ??= fetch(asset('audio/manifest.json'))
 
 // One shared element for every clip: iOS Safari lets an element play without a fresh tap only after a tap has started it once.
 const player = typeof Audio === 'undefined' ? null : new Audio();
+
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
 let unlocked = false;
 export function unlockAudio() {
@@ -47,6 +49,7 @@ let current: HTMLAudioElement | null = null;
 let audioEpoch = 0;
 let releaseAudio: (() => void) | null = null;
 export function stopAll() {
+  duckForSpeech(false);
   audioEpoch++; releaseAudio?.(); releaseAudio = null;
   current?.pause(); current = null;
   if ('speechSynthesis' in window) speechSynthesis.cancel();
@@ -61,7 +64,13 @@ export function playBlob(b: Blob): Promise<void> {
   a.src = url; a.defaultPlaybackRate = a.playbackRate = 1;
   current = a;
   return new Promise((res) => {
-    const done = () => { URL.revokeObjectURL(url); a.onpause = null; res(); };
+    a.onplaying = () => duckForSpeech(true);
+    const done = () => {
+      URL.revokeObjectURL(url);
+      duckForSpeech(false);
+      a.onpause = a.onended = a.onerror = a.onplaying = null;
+      res();
+    };
     a.onended = a.onerror = a.onpause = done;
     a.play().catch(done);
   });
@@ -73,7 +82,7 @@ export async function hasFile(voice: Voice, text: string, slow = false) {
 
 /** Speak text. Resolves when playback ends. */
 /** `alt`: another voice whose recorded file may be used when `voice` has none (before falling back to the browser voice). */
-type SpeakOpts = { onUnavailable?:()=>void; src?: string; onProgress?: (seconds:number|null)=>void; slow?: boolean; lang?: 'en' | 'th'; rate?: number; onStart?: (seconds: number) => void; alt?: Voice };
+type SpeakOpts = { onUnavailable?:()=>void; onEnded?:()=>void; src?: string; onProgress?: (seconds:number|null)=>void; slow?: boolean; lang?: 'en' | 'th'; rate?: number; onStart?: (seconds: number) => void; alt?: Voice };
 // Reading metadata tells us a duration, not whether the browser let the learner hear it.
 // The same player handles lesson recordings, quiz examples and the portable classroom.
 function playRecording(a:HTMLAudioElement, file:string, rate:number, opts:SpeakOpts) {
@@ -95,6 +104,7 @@ function playRecording(a:HTMLAudioElement, file:string, rate:number, opts:SpeakO
       if(releaseAudio!==cancel)return;
       releaseAudio=null;
       clearTimeout(timeout);
+      duckForSpeech(false);
       a.onplaying=a.onended=a.onerror=a.onwaiting=a.onstalled=null;
       if(frame)cancelAnimationFrame(frame);
       opts.onProgress?.(null);
@@ -112,12 +122,13 @@ function playRecording(a:HTMLAudioElement, file:string, rate:number, opts:SpeakO
       clearTimeout(timeout);
       if(started)return;
       started=true;
+      duckForSpeech(true);
       opts.onStart?.(a.duration/rate);
       if(opts.onProgress)tick();
     };
     a.onwaiting=stalled;
     a.onstalled=()=>{if(!started || a.readyState<3)stalled();};
-    a.onended=()=>done(started?'done':'unavailable');
+    a.onended=()=>{ if (started) opts.onEnded?.(); done(started?'done':'unavailable'); };
     a.onerror=failed;
     stalled();
     a.play().catch(error=>{
@@ -165,14 +176,15 @@ function webSpeak(text: string, voice: Voice, opts: SpeakOpts) {
       if(releaseAudio!==cancel)return;
       clearTimeout(timeout);
       releaseAudio=null;
+      duckForSpeech(false);
       u.onstart=u.onend=u.onerror=null;
       if(failed){speechSynthesis.cancel();opts.onUnavailable?.();}
       resolve();
     };
     const cancel=()=>done(false);
     releaseAudio=cancel;
-    u.onstart=()=>{started=true;opts.onStart?.(est);};
-    u.onend=()=>done(!started);
+    u.onstart=()=>{duckForSpeech(true);started=true;opts.onStart?.(est);};
+    u.onend=()=>{ if (started) opts.onEnded?.(); done(!started); };
     u.onerror=()=>done(true);
     const timeout=setTimeout(()=>done(true),Math.max(5000,3000+est*(opts.slow?2800:1900)));
     speechSynthesis.speak(u);

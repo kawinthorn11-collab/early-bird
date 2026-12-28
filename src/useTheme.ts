@@ -37,11 +37,11 @@ export function useTheme() {
     if (xmas) document.documentElement.dataset.season = 'christmas'; else delete document.documentElement.dataset.season;
     // only after saved settings load, or this write would replace them with defaults
     if (ready && xmas && s.xmasYear !== seasonYear()) setSettings({ xmasYear: seasonYear() });
-    // a track saved before the list was trimmed to music boxes plays as the waltz
-    if (ready && !SOUNDS[s.musicTrack]) setSettings({ musicTrack: 'xmas' });
+    // Keep older choices if possible.
+    if (ready && !SOUNDS[s.musicTrack]) setSettings({ musicTrack: 'trail' });
   }, [ready, xmas, s.xmasYear, s.musicTrack]);
 
-  useEffect(() => { playMusic(s.music ? (SOUNDS[s.musicTrack] ? s.musicTrack : 'xmas') : null, s.musicVol); }, [s.music, s.musicTrack]);
+  useEffect(() => { playMusic(s.music ? (SOUNDS[s.musicTrack] ? s.musicTrack : 'trail') : null, s.musicVol); }, [s.music, s.musicTrack]);
   // a volume change alone must not restart the piece from bar 1
   useEffect(() => { setMusicVolume(s.musicVol); }, [s.musicVol]);
   return xmas;

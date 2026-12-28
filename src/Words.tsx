@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useStore } from './store';
 import { todayISO, thaiDate } from './dates';
 import {
-  bookUrl, exampleKey as keyOf, knownWordCount, reviewWordGrade, savedWords, wordFamiliarity,
+  bookUrl, clozeSentence, exampleKey as keyOf, saveWord, wordKey, knownWordCount, reviewWordGrade, savedWords, wordFamiliarity,
   type Familiarity,
 } from './reading';
 import { findBook } from './bookCatalog';
@@ -17,6 +17,9 @@ import { celebrate, go } from './ui';
 import { firstShift } from './firstShift';
 import { rolePath } from './dialoguePractice';
 import { roleDefinition, roleRecording, usageVoice } from './roleWord';
+import { Icon } from './Icon';
+import { Companion } from './Companion';
+import { Emphasis } from './CoursePhrase';
 import type { BookWord } from './types';
 
 const FAM_TH: Record<Familiarity, string> = {
@@ -37,21 +40,44 @@ const sourceTitle = (card: BookWord) => card.role !== undefined
     : card.scene !== undefined ? 'ฝึกพูด · ' + (rounds.find(r => r.id === card.scene)?.goal ?? card.scene)
       : (findBook(card.book)?.title ?? 'หนังสือ') + ' · หน้า ' + card.page;
 
-function escapeRe(s: string) {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-function clozeSentence(sentence: string, word: string): { before: string; match: string; after: string } | null {
-  const clean = word.trim();
-  if (!clean || !sentence) return null;
-  const re = new RegExp(`\\b(${escapeRe(clean)}[a-z']*)\\b`, 'i');
-  const m = re.exec(sentence);
-  if (!m || m.index === undefined) return null;
-  return {
-    before: sentence.slice(0, m.index),
-    match: m[1],
-    after: sentence.slice(m.index + m[1].length),
-  };
+const starters = ['C01','G01','T01'];
+function WordStarter() {
+  const { update }=useStore();
+  const [index, choose]=useState(0);
+  const lesson = starters[index];
+  const note = fieldNotes[lesson];
+  const word = note.focus;
+  return <section className="camp-paper word-starter">
+    <div className="camp-row">
+      <div>
+        <span className="camp-cap">วลีเริ่มต้น {index+1}/{starters.length}</span>
+        <h2>ลองเก็บวลีแรก</h2>
+      </div>
+      <Companion size={88} pose="read"/>
+    </div>
+    <div key={lesson} className="word-demo">
+      <div className="camp-row">
+        <h3 lang="en">{word}</h3>
+        <Listen line={note.line} src={courseVoice(lesson)} title="ฟังประโยค"/>
+      </div>
+      <p lang="en">{note.meaning}</p>
+      <blockquote><Emphasis note={note}/></blockquote>
+    </div>
+    <div className="word-starter-actions">
+      <button className="camp-quiet" onClick={()=>{stopAll();choose((index+1)%starters.length);}}>
+        <Icon name="repeat" size={17}/> เปลี่ยนวลี</button>
+      <button className="camp-action" onClick={()=>{
+        stopAll();
+        update(pp=>saveWord(pp,{lesson,word,meaning:note.meaning,sentence:note.line}));
+      }}><Icon name="save" size={17}/> เก็บลงสมุด</button>
+    </div>
+    <p className="word-start-tip">เมื่อเจอคำที่ชอบในหนังสือหรือบทเรียน แตะเก็บไว้พร้อมประโยคจริง แล้วกลับมาทวนที่นี่ได้</p>
+    <div className="word-more">
+      <button className="camp-link" onClick={()=>go('/books')}><Icon name="book" size={17}/> หนังสือ</button>
+      <button className="camp-link" onClick={()=>go('/path')}><Icon name="trail" size={17}/> บทเรียน</button>
+      <button className="camp-link" onClick={()=>go('/path/roles')}><Icon name="speech" size={17}/> สวมบท</button>
+    </div>
+  </section>;
 }
 
 function WordAudio({ card }: { card: BookWord }) {
@@ -145,7 +171,8 @@ function ClozeSprintCard({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).closest('input,textarea')) return;
+      if (e.repeat || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || document.querySelector('dialog[open]') ||
+        (e.target as HTMLElement).closest('input,textarea,select,button,a,summary,[contenteditable="true"]')) return;
       if (!show && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); reveal(true); }
       else if (show && e.key === '1') { e.preventDefault(); rate('again'); }
       else if (show && e.key === '2') { e.preventDefault(); rate('good'); }
@@ -155,24 +182,25 @@ function ClozeSprintCard({
     return () => removeEventListener('keydown', onKey);
   }, [show, card]);
 
-  const exactMatch = guess.trim().toLowerCase() === card.word.toLowerCase();
+  const normalize = (value:string) => wordKey(value).replace(/[,.!?]+$/,'').trim().replace(/\s+/g,' ');
+  const exactMatch = normalize(guess) === normalize(card.word);
 
   return (
     <div className="eb-paper word-recall sprint-card">
       <div className="sprint-hud">
-        <span className="sprint-pill">⚡ เหลือ {remaining} คำ</span>
+        <span className="sprint-pill">เหลือ {remaining} คำ</span>
         <span className={'sprint-pill' + (combo >= 2 ? ' is-fire' : '')}>
-          {combo >= 2 ? `🔥 Combo ×${combo}` : `✨ +${sprintXp} XP`}
+          {combo >= 2 ? `ติดกัน ${combo}` : `+${sprintXp} XP`}
         </span>
         <span className="sprint-pill" aria-label="เวลาสปรินต์">
-          ⏱ {secondsLeft > 0 ? `${secondsLeft} วิ` : 'ต่อรอบได้'}
+          {secondsLeft > 0 ? `${secondsLeft} วิ` : 'ไม่จับเวลา'}
         </span>
       </div>
-      <div className="sprint-timer-bar" aria-hidden="true">
+      <div hidden={!secondsLeft} className="sprint-timer-bar" aria-hidden="true">
         <i style={{ width: `${Math.max(0, Math.min(100, (secondsLeft / 60) * 100))}%` }} />
       </div>
 
-      <span className="eb-kicker">Cloze in Context · Eng→Eng (เติมคำจากประโยคจริง)</span>
+      <span className="eb-kicker">เติมคำจากประโยคที่เก็บไว้</span>
 
       <blockquote className="sprint-cloze" lang="en">
         {cloze ? (
@@ -184,12 +212,12 @@ function ClozeSprintCard({
             {cloze.after}
           </>
         ) : (
-          show ? card.sentence : 'Listen to the meaning & recall the word…'
+          show ? card.sentence : 'Listen to the meaning. Which phrase is it?'
         )}
       </blockquote>
 
       <div className="sprint-hint-box">
-        <small>ความหมายภาษาอังกฤษ (Eng→Eng)</small>
+        <small>ความหมายภาษาอังกฤษ</small>
         <p className="ink-meaning" lang="en">{card.meaning}</p>
         <div className="eb-actions sprint-audio-row">
           <WordAudio card={card} />
@@ -204,7 +232,7 @@ function ClozeSprintCard({
             aria-label="พิมพ์คำที่หายไป หรือเว้นว่างแล้วเปิดเฉลย"
             maxLength={80}
             autoComplete="off"
-            placeholder="Type the missing word (or tap Reveal)…"
+            placeholder="Type the missing word…"
             value={guess}
             onChange={e => setGuess(e.target.value)}
           />
@@ -228,13 +256,13 @@ function ClozeSprintCard({
           </div>
           <div className="sprint-grades" role="group" aria-label="ประเมินความจำ">
             <button type="button" className="eb-tool grade-again" onClick={() => rate('again')}>
-              <b>อีกครั้ง</b><small>พรุ่งนี้ · 1</small>
+              <b>อีกครั้ง</b><small>พรุ่งนี้ · +1 XP</small>
             </button>
             <button type="button" className="eb-primary grade-good" onClick={() => rate('good')}>
-              <b>จำได้ ✓</b><small>+5 XP · 2</small>
+              <b>จำได้</b><small>+5 XP</small>
             </button>
             <button type="button" className="eb-tool grade-easy" onClick={() => rate('easy')}>
-              <b>ง่ายมาก ⚡</b><small>+7 XP · 3</small>
+              <b>ง่ายมาก</b><small>+7 XP</small>
             </button>
           </div>
         </div>
@@ -258,6 +286,7 @@ export function Words({ start }: { start?: string }) {
   const [bestCombo, setBestCombo] = useState(0);
   const [sprintXp, setSprintXp] = useState(0);
   const [secondsLeft, setSecondsLeft] = useState(60);
+  const [speedRound, setSpeed] = useState(false);
   const [max, setMax] = useState(24);
   const [open, setOpen] = useState('');
 
@@ -279,39 +308,40 @@ export function Words({ start }: { start?: string }) {
   useEffect(() => () => stopAll(), []);
 
   useEffect(() => {
-    if (!review || !due.length) return;
-    const t = window.setInterval(() => setSecondsLeft(s0 => (s0 > 0 ? s0 - 1 : 0)), 1000);
+    if (speedRound && secondsLeft===0) stopAll();
+    if (!review || !due.length || !speedRound || secondsLeft===0) return;
+    const t = window.setInterval(() => { if (!document.hidden) setSecondsLeft(s0 => Math.max(0,s0 - 1)); }, 1000);
     return () => window.clearInterval(t);
-  }, [review, due.length > 0]);
+  }, [review, speedRound, secondsLeft===0, due.length>0]);
 
   return (
     <div className="eb-words">
       <button className="eb-link" onClick={() => go('/books')}>← ห้องสมุด</button>
       <header className="lib-heading">
-        <h1>สมุดคำศัพท์ <small>{all.length} คำ · จำได้แล้ว {knownTotal} คำ</small></h1>
+        <h1>สมุดคำศัพท์ <small>{all.length} คำ · ผ่านระดับ 2 ขึ้นไป {knownTotal} คำ</small></h1>
         <span className="eb-kicker">English → English</span>
       </header>
 
       {!all.length ? (
-        <section className="eb-paper eb-empty">
-          <h2>เริ่มจากคำเดียวในหนังสือที่ชอบ</h2>
-          <p>แตะคำในหนังสือภาพหรือ PDF เพื่อดูความหมาย Eng→Eng และเก็บพร้อมประโยคจริง</p>
-          <div className="eb-actions">
-            <button className="eb-primary" onClick={() => go('/books')}>เลือกหนังสืออ่านเลย →</button>
-            <button className="eb-tool" onClick={() => go('/path')}>เลือกด่าน →</button>
-            <button className="eb-tool" onClick={() => go('/path/roles')}>สวมบทสนทนา →</button>
-          </div>
-        </section>
+        <WordStarter/>
       ) : (
         <>
           {review && due.length ? (
             <>
-              <ClozeSprintCard
+              {speedRound && !secondsLeft && <div className="word-clock-result camp-paper" role="status">
+                <h2>ครบ 1 นาที · ทวนไป {rated} คำ</h2>
+                <p>เหลือ {due.length} คำ เลือกจังหวะที่อยากฝึกต่อได้เลย</p>
+                <div className="word-starter-actions">
+                  <button className="camp-quiet" onClick={()=>setSpeed(false)}>ทวนแบบไม่จับเวลา</button>
+                  <button className="camp-action" onClick={()=>{setRated(0); setKnown(0); setCombo(0); setBestCombo(0); setSprintXp(0); setSecondsLeft(60);}}>อีก 1 นาที</button>
+                </div>
+              </div>}
+              {(!speedRound || !!secondsLeft) && <ClozeSprintCard
                 key={keyOf(due[0])}
                 card={due[0]}
                 remaining={due.length}
                 combo={combo}
-                secondsLeft={secondsLeft}
+                secondsLeft={speedRound ? secondsLeft : 0}
                 sprintXp={sprintXp}
                 onRated={grade => {
                   const ok = grade !== 'again';
@@ -330,8 +360,8 @@ export function Words({ start }: { start?: string }) {
                     celebrate();
                   }
                 }}
-              />
-              <button className="eb-link" onClick={() => setReview(false)}>พักก่อน · กลับสมุดคำศัพท์</button>
+              />}
+              <button className="eb-link" onClick={() => { stopAll(); setReview(false); }}>พักก่อน · กลับสมุดคำศัพท์</button>
             </>
           ) : (
             <>
@@ -340,9 +370,9 @@ export function Words({ start }: { start?: string }) {
                   <div>
                     <h2>
                       {due.length
-                        ? `⚡ สปรินต์ทวนศัพท์ 60 วิ · ${due.length} คำรออยู่`
+                        ? `${due.length} คำรออยู่`
                         : rated
-                          ? `🎉 สปรินต์จบ ${rated} คำ! (+${sprintXp} XP${bestCombo >= 2 ? ` · Combo ×${bestCombo}` : ''})`
+                          ? `ทวนแล้ว ${rated} คำ! (+${sprintXp} XP${bestCombo >= 2 ? ` · ติดกัน ${bestCombo}` : ''})`
                           : filtered ? 'กลุ่มนี้ทวนครบแล้ว' : 'วันนี้ทวนครบแล้ว ✓'}
                     </h2>
                     {!due.length && !!rated && (
@@ -352,22 +382,24 @@ export function Words({ start }: { start?: string }) {
                     )}
                     <small>
                       {due.length
-                        ? 'เติมคำจากประโยคจริงในหนังสือ + ฟังเสียง Eng→Eng · เว้นระยะ 1, 3, 7, 16 และ 30 วัน'
+                        ? 'ฟังความหมายแล้วเติมคำจากประโยคจริง'
                         : next ? 'พบกันรอบถัดไป ' + thaiDate(next, false) : 'เลือกกลุ่มอื่นเพื่อทวนต่อ'}
                     </small>
                   </div>
                   {due.length ? (
+                    <div className="word-starter-actions">
+                    <label className="word-round-control"><input type="checkbox" checked={speedRound} onChange={e=>setSpeed(e.currentTarget.checked)}/> จับเวลา 60 วิ</label>
                     <button
-                      className="eb-primary"
+                      className="camp-action"
                       data-start-audio
                       onClick={() => {
                         setOpen(''); setRated(0); setKnown(0); setCombo(0); setBestCombo(0); setSprintXp(0); setSecondsLeft(60); setReview(true);
                       }}
                     >
-                      ⚡ เริ่มสปรินต์ 60 วิ →
-                    </button>
+                      {speedRound ? 'เริ่มทวน 60 วิ' : 'เริ่มทวน'} →
+                    </button></div>
                   ) : (
-                    <button className="eb-primary" onClick={() => go('/books')}>อ่านหนังสือเก็บศัพท์ต่อ →</button>
+                    <button className="camp-action" onClick={() => go('/books')}>อ่านหนังสือเก็บศัพท์ต่อ →</button>
                   )}
                 </div>
               )}

@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { asset, stopAll } from './audio';
+import type { Track } from './lessonTracks';
 import { Icon } from './Icon';
 import { cacheKey, clipTime, downloadLessonVideo, VIDEO_CACHE, youtubePlayer, youtubeThumb, youtubeWatch, type FieldNote } from './lessonMedia';
 
 type Source = 'poster' | 'youtube' | 'publisher' | 'local';
-export function CourseVideo({ note, back }: { note: FieldNote; back: () => void }) {
+export function CourseVideo({ note, track, back }: { note: FieldNote; track: Track; back: () => void }) {
   const video = note.video;
+  const art = asset('camp/scenes/' + track + '.webp');
   const { file } = video;
   const [src, setSource] = useState<Source>('poster');
   const [fallback, setFallback] = useState(false);
@@ -51,9 +53,9 @@ export function CourseVideo({ note, back }: { note: FieldNote; back: () => void 
   return <div className="course-video">
     <div className="cw-cue"><Icon name="headset" size={22}/><span><b>ลองฟังให้เจอ</b> {note.cue}</span></div>
     <div className="cw-theater">
-      {src === 'poster' && <button className="cw-cover" onClick={()=>pick(primary)}>
-        <img src={fallback||local?asset('denali/morning.webp'):youtubeThumb(video)}
-          referrerPolicy="no-referrer" onError={()=>setFallback(true)} alt=""/>
+      {src === 'poster' && <button className="cw-cover" style={{ backgroundImage: 'linear-gradient(#12333085,#0e2a2bb8),url(' + art + ')', backgroundSize: 'cover', backgroundPosition: 'center' }} onClick={()=>pick(primary)}>
+        {!fallback && !local && <img src={youtubeThumb(video)}
+          referrerPolicy="no-referrer" onError={()=>setFallback(true)} alt=""/>}
         <span className="cw-press"><Icon name="play" size={29} filled/></span>
         <span>{local ? 'เล่นจากเครื่อง' : 'เปิด YouTube'} · {clipTime(local && file ? file.seconds : video.seconds)}</span>
       </button>}

@@ -1,47 +1,21 @@
-import { StudyFocus } from './StudyFocus';
+import { ShiftHub } from './ShiftHub';
 import { useEffect, useRef, useState } from 'react';
 import { guidePath, practicePath, rounds, units, shiftAudio } from './microPractice';
 import scenes from '../content/shift.json';
-import cues from '../content/shift-listening.json';
-import { ListenFirst } from './ListenFirst';
-import { exampleKey, saveWord } from './reading';
+import { ShiftLine } from './ShiftLine';
 import { Icon } from './Icon';
 import { todayISO, thaiDate, addDays } from './dates';
 import { go, scrollStudy } from './ui';
 import { useStore } from './store';
 import { DenaliPhoto, scenariosForDay } from './Denali';
-import { Listen, ResponseBox } from './Response';
-import { FocusSound } from './FocusSound';
-import { asset, stopAll } from './audio';
+import { ResponseBox } from './Response';
+import { stopAll } from './audio';
 
 import { StudyMethods } from './StudyMethods';
-import './shift-beat.css';
+import './camp-shift.css';
 
 const clock = (s: number) => [Math.floor(s / 60), s % 60].map(n => String(n).padStart(2, '0')).join(':');
 const isGuest = (category: string) => category !== 'ทำงานเป็นทีม';
-
-function ShiftLine({scene,recording,begin}:{scene:typeof scenes[number];recording:boolean;begin:()=>void}) {
-  const {p,update}=useStore();
-  const {line,id}=scene;
-  const {question,focus,meaning}=cues[id as keyof typeof cues];
-  const at=line.indexOf(focus);
-  const phrase={scene:id, word:focus, meaning, sentence:line};
-  const saved=p.bookWords?.[exampleKey(phrase)];
-  const speaker=isGuest(scene.category)?'ลูกค้า':'เพื่อนร่วมงาน';
-  return <ListenFirst line={line} question={question} file={shiftAudio(id,'line')}
-    speaker={speaker} recording={recording} onListen={begin}
-    phrase={<details className="shift-phrase">
-      <summary>ความหมายของ <b lang="en">{focus}</b></summary>
-      <p lang="en">{meaning}</p>
-      <div className="eb-actions">
-        <Listen line={meaning} src={shiftAudio(id,'meaning')} title="ฟังความหมาย"/>
-        {saved && 'word' in saved ? <button className="eb-link" onClick={()=>go('/words')}><Icon name="check" size={17}/> เปิดสมุดศัพท์</button>
-          : <button className="eb-link" onClick={()=>update(pp=>saveWord(pp,phrase))}><Icon name="save" size={17}/> เก็บลงสมุดศัพท์</button>}
-      </div>
-    </details>}>
-    {line.slice(0,at)}<mark>{focus}</mark>{line.slice(at+focus.length)}
-  </ListenFirst>;
-}
 
 export function Routine() {
   const { s, setSettings } = useStore();
@@ -72,9 +46,14 @@ function ProgressLog() {
 }
 
 export function Shift({ id }: { id?: string }) {
+  if (!id || !scenes.some(x=>x.id===id)) return <ShiftHub/>;
+  return <FreeSession id={id}/>;
+}
+
+function FreeSession({ id }: { id:string }) {
   const { s, p, setSettings } = useStore();
   const [scene, choose] = useState(() => scenes.find(x => x.id === id) ?? scenariosForDay(p));
-  const [catFilter, setCatFilter] = useState<string>('ทั้งหมด');
+  const [ready, setReady] = useState(false);
   const [done, setDone] = useState(false);
   const [recording, setRecording] = useState(false);
   const [round, bump] = useState(0);
@@ -87,8 +66,6 @@ export function Shift({ id }: { id?: string }) {
   const [started, start] = useState(false);
   const content = useRef<HTMLDivElement>(null);
   const today = todayISO();
-  const history = Object.entries(p.practice ?? {}).filter(([key]) => key.startsWith('shift-'));
-  const count = new Set(history.map(([key]) => key.split('/')[0])).size;
   const unit = units.find(u=>u.lessons.includes(scene.id))!;
   const completed = timed ? seconds === 0 : done;
   const trial = scene.id + '-' + round;
@@ -101,7 +78,7 @@ export function Shift({ id }: { id?: string }) {
   const change = (next: typeof scene) => {
     dispatchEvent(new Event('eb-listen')); stopAll(); setCountdown(0); setDone(false); setRest(0); bump(v => v + 1);
     if (!timed || !seconds) { time(minutes * 60); run(false); start(false); }
-    choose(next);
+    setReady(false); choose(next);
     window.history.replaceState(window.history.state, '', '#/shift/' + next.id);
     scrollStudy(0);
   };
@@ -127,59 +104,13 @@ export function Shift({ id }: { id?: string }) {
   }, [running, countdown, rest, timed]);
   useEffect(() => { if (!seconds) run(false); }, [seconds]);
   useEffect(() => () => stopAll(), []);
-  const categories = ['ทั้งหมด', ...Array.from(new Set(scenes.map(x => x.category)))];
-  const visibleScenes = catFilter === 'ทั้งหมด' ? scenes.slice(0, 12) : scenes.filter(x => x.category === catFilter);
-  return <div className="eb-shift">
-    <header className="eb-between shift-bar">
-      <div className="shift-title">
-        <img alt="" src={asset('denali/pete-punch.webp')} width="1536" height="1024"/>
-        <div><h1>Denali Shift Studio</h1>
-          <span className="eb-kicker">49th State Brewing · ฝึกแล้ว {count}/{scenes.length} สถานการณ์</span></div>
-      </div>
-      <div className="eb-actions"><FocusSound /><StudyFocus/></div>
+  return <div className="eb-shift counter-free">
+    <header className="camp-row">
+      <h1>ตอบอิสระ · {scene.level}</h1>
+      <button className="camp-link" onClick={() => go('/shift-loop/' + scene.id)} disabled={recording}>
+        ฝึกทีละขั้น <Icon name="next" size={16}/>
+      </button>
     </header>
-    <section className="shift-v2-hero" aria-label="เริ่มฝึกพูดแบบ V2">
-      <div className="shift-v2-card primary-card">
-        <span className="eb-kicker">🔥 แนะนำสำหรับสมาธิสั้น · 4 จังหวะจบใน 90 วิ</span>
-        <h2>ลุยเข้ากะแบบ 90 วิ (ไมค์ + AI สด)</h2>
-        <p>ฟังสดไม่ดูซับ → พูดตามวัดความชัดด้วยไมค์ → เสิร์ฟลูกค้า AI จริง → รับทิปและป้อนน้อง!</p>
-        <div className="sb-btn-row">
-          <button className="sb-cta" data-start-audio onClick={() => go('/shift-loop/' + scene.id)}>
-            ▶ ลุยเข้ากะแบบ 90 วิ (ไมค์ + AI สด)
-          </button>
-          <button className="sb-cta-soft" onClick={() => go('/shift-loop/rescue')}>😴 ช่วยน้อง 30 วิ</button>
-          <button className="sb-cta-soft" onClick={() => go('/shift-loop/blitz')}>⚡ ทวนคำพลาด 90 วิ</button>
-        </div>
-      </div>
-      <div className="shift-v2-card">
-        <span className="eb-kicker">🎧 แฮนด์ฟรี (Mr.Phoops #8)</span>
-        <h2>โหมดฟังเดินเล่น</h2>
-        <p>เปิดฟังเสียงโจทย์ → เว้น 4 วิให้พูดออกเสียง → เฉลยแบบเนทีฟ อัตโนมัติขณะเดินหรือออกกำลังกาย</p>
-        <div className="sb-btn-row">
-          <button className="sb-cta-soft" onClick={() => go('/radio')}>🎧 เปิดโหมดฟังเดินเล่น →</button>
-        </div>
-      </div>
-    </section>
-    <section className="eb-paper" style={{ padding: '16px 18px', marginBottom: 16 }}>
-      <div className="eb-between" style={{ flexWrap: 'wrap', gap: 8 }}>
-        <strong>เลือกสถานการณ์ในร้าน (แตะเพื่อเริ่มกะ 90 วิ หรือซ้อมด้านล่าง)</strong>
-        <div className="sb-btn-row">
-          {categories.map(cat => (
-            <button key={cat} className="sb-cta-soft" style={{ minHeight: 36, padding: '6px 12px', fontSize: 13 }}
-              aria-pressed={catFilter === cat} onClick={() => setCatFilter(cat)}>{cat}</button>
-          ))}
-        </div>
-      </div>
-      <div className="shift-scenario-grid">
-        {visibleScenes.map(item => (
-          <button key={item.id} type="button" className={`shift-scenario-tile ${item.id === scene.id ? 'active' : ''}`}
-            onClick={() => change(item)}>
-            <small>{item.category} · {item.level}{p.practice?.['shift-' + item.id + '/' + today] ? ' · ✓ วันนี้แล้ว' : ''}</small>
-            <b>{item.goal}</b>
-          </button>
-        ))}
-      </div>
-    </section>
     <div className="shift-layout">
       <aside className="shift-side">
         <DenaliPhoto />
@@ -219,17 +150,18 @@ export function Shift({ id }: { id?: string }) {
             <button className="eb-tool" onClick={() => setRest(0)}>กลับมาฝึกต่อ</button>
           </div>}
           <div hidden={!!rest}>
-            <ShiftLine key={trial} scene={scene} recording={recording} begin={begin}/>
-            {!done && !recording && !started && <div className="eb-actions shift-321">
+            <ShiftLine key={trial} scene={scene} recording={recording} begin={() => setReady(true)} read={() => setReady(true)}/>
+            {!ready && <p className="counter-note">ฟังให้จบหรือเปิดข้อความเพื่อเริ่มตอบ</p>}
+            {ready && !done && !recording && !started && <div className="eb-actions shift-321">
               <button className="eb-link" data-start-audio onClick={() => setCountdown(countdown ? 0 : 3)}>{countdown ? 'ยกเลิก' : 'นับ 3 แล้วเริ่มตอบ'}</button>
               <strong role="status">{countdown || ''}</strong>
             </div>}
-            <ResponseBox key={trial} id={'shift-' + scene.id} label={scene.goal} task={scene.line} example={scene.answer}
+            {ready && <ResponseBox key={trial} id={'shift-' + scene.id} label={scene.goal} task={scene.line} example={scene.answer}
               partner={isGuest(scene.category) ? 'guest' : 'coworker'}
-              hint={scene.hint} sound={shiftAudio(scene.id, 'answer')} onRecording={setRecording} onDone={() => {
+              hint={scene.hint} sound={shiftAudio(scene.id, 'answer')} onRecording={value => { setRecording(value); if (value && !started) begin(); }} onDone={() => {
                 dispatchEvent(new Event('eb-listen')); stopAll();
                 setCountdown(0); setDone(true); if (!started) begin();
-              }} />
+              }} />}
             {completed && <div className="shift-reward" role="status"><b>{timed ? 'ครบเวลาฝึกแล้ว' : 'ถึงเป้าวันนี้แล้ว'}</b>
               <span>{s.focusReward || 'พักฟังเพลงโปรดสักเพลงได้เลย'}</span></div>}
             <div className="eb-between shift-next">

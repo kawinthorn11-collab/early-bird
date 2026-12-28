@@ -2,6 +2,7 @@
 // in the app is missed and each activity has one stable key; progress remembers which keys Notion already has.
 import { episodeById, mockById } from './studyOutline';
 import { roleKey, rolePath } from './dialoguePractice';
+import followups from '../content/shift-followup.json';
 import { firstShift } from './firstShift';
 import { minutePath, PATH } from './path';
 import { clipById, KINDS } from './clipIndex';
@@ -25,6 +26,25 @@ export function activitiesOf(p: Progress, animal?: string): Activity[] {
       due:addDays(r.done,1), next:'ทวนข้อที่พลาดแล้วอธิบายว่าทำไมตัวเลือกอื่นไม่เหมาะ' });
   }
   for (const [date, d] of Object.entries(p.days)) for (const k of d.done) {
+    if (k.startsWith('ear:')) {
+      const ep = episodeById(k.slice(4));
+      if (ep) out.push({ key: k + ':' + date, kind:'ฝึกใช้ภาษา', title:'เกมฝึกฟัง · ' + ep.title_th, date,
+        level:ep.level, path:'/ear/' + ep.id, next:'ฟังรอบแรกโดยปิดข้อความ แล้วลองตอบด้วยคำของตัวเอง',
+        detail:'จับใจความ เรียงประโยค และฝึกตอบกลับ' });
+      continue;
+    }
+    if (k.startsWith('catch:')) {
+      const scene = rounds.find(r => r.id === k.slice(6));
+      if (scene) out.push({key:k + ':' + date, kind:'ฝึกใช้ภาษา', title:'ฟังสั้น · ' + scene.goal,
+        level:scene.level, date, path:'/shift-loop/rescue/' + scene.id, detail:scene.line,
+        next:'ลองพูดตอบโดยใช้คำของตัวเอง'});
+      continue;
+    }
+    if (k === 'game-blitz') {
+      out.push({key:'blitz:' + date, kind:'ทวนศัพท์', title:'ทวน 6 ข้อผ่านแล้ว', date, path:'/shift-loop/blitz',
+        detail:'ทวนประโยคจากสถานการณ์ในร้านและคลังคำของฉัน', next:'ใช้วลีที่ทวนแต่งประโยคใหม่'});
+      continue;
+    }
     if (!k.startsWith('clip-')) continue;
     const c = clipById(k.slice(5));
     if (c) out.push({ key: `clip:${c.id}`, kind: 'คลิปฝึก', title: c.title_th, date, level: c.level, path:'/clip/'+c.id, next:'ฟังอีกครั้งโดยปิดคำบรรยาย แล้วพูดตามหนึ่งช่วง', detail: `${KINDS[c.kind].th} · ${c.channel} · ${c.minutes} นาที` });
@@ -106,6 +126,16 @@ export function activitiesOf(p: Progress, animal?: string): Activity[] {
         title:job ? 'กะแรก · '+job.title : 'สวมบท · '+ep.title_th+' · ฉาก '+turn, level:ep.level,
         detail:'ฟังคู่สนทนา · '+mode+'ตอบนอกบท', path:practicePath(key),
         next:job ? job.tip : 'ลองสลับตัวละครแล้วตอบโดยไม่เปิดบทพูด'});
+      continue;
+    }
+    if (action.startsWith('table-')) {
+      const round = rounds.find(r => r.id === action.slice(6));
+      if (round) {
+        const follow = followups[round.id as keyof typeof followups];
+        out.push({ key:'practice:'+key, kind:'ฝึกใช้ภาษา', title:'ซ้อมกะ · ' + round.goal,
+          date:entry.date, at:entry.at, level:round.level, detail:mode + 'ตอบต่อ · ' + follow.line,
+          path:practicePath(key), next:follow.hint, due:entry.due });
+      }
       continue;
     }
     if (action.startsWith('minute-')) {

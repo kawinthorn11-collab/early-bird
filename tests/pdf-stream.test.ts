@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { readPublisherPdf, MAX_PDF_BYTES } from '../src/pdfStream';
-import { readingBlocks } from '../src/pdfText';
+import { checkLocalEdition, readPublisherPdf, MAX_PDF_BYTES } from '../src/pdfStream';
+import { readingBlocks, spacedPdfItems, speechSegments } from '../src/pdfText';
 import { initialPage, bookMark } from '../src/reading';
 import { findBook } from '../src/bookCatalog';
 import { emptyProgress } from '../src/store';
@@ -11,6 +11,13 @@ assert.deepEqual(readingBlocks('A pen costs $1.25, e.g. the blue one.','prices')
 assert.deepEqual(readingBlocks('----'.repeat(8),'empty'), []);
 assert.ok(readingBlocks('long entries '.repeat(100),'table').every(t=>t.length<=430));
 assert.deepEqual(readingBlocks('We walked to\nDenali.','story'), ['We walked to Denali.']);
+const layer = [{str:'Iwanttea.'},{str:'Shewantscoffee.'}];
+const fingerprint = [...'IwantteaShewantscoffee'].reduce((h,c)=>(h*33+c.charCodeAt(0))>>>0,5381);
+assert.deepEqual(spacedPdfItems(layer,[fingerprint,[1,5,11,16]]),[{str:'I want tea.'},{str:'She wants coffee.'}]);
+assert.equal(spacedPdfItems(layer,[fingerprint+1,[1,5]]),layer);
+assert.equal(spacedPdfItems(layer),layer);
+assert.equal(speechSegments('The bill is $3.25. Please pay here.').join(' '),'The bill is $3.25. Please pay here.');
+assert.ok(speechSegments('X'.repeat(400)).every(line=>line.length<=170));
 const book = findBook('pdf-home-school')!;
 assert.equal(initialPage(book), 9);
 const p = emptyProgress();
@@ -30,6 +37,13 @@ const stream = (chunks:string[], headers?:Record<string,string>) => new Response
     controller.close();
   },
 }), { headers });
+const local = new Blob(['%PDF-camp']);
+const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', await local.arrayBuffer()));
+const edition = { bytes: local.size, sha256: Buffer.from(digest).toString('hex') };
+assert.equal(await checkLocalEdition(local, edition), true);
+assert.equal(await checkLocalEdition(new Blob(['%PDF-same']), edition), false, 'wrong title of the same size');
+assert.equal(await checkLocalEdition(new Blob(['<invalid>']), edition), false);
+assert.equal(await checkLocalEdition(new Blob(['%PDF-']), edition), false);
 const sizes: number[] = [];
 const bytes = await readPublisherPdf(stream(['%P', 'D', 'F-abc']), 7, n => sizes.push(n));
 assert.equal(new TextDecoder().decode(bytes), '%PDF-abc');

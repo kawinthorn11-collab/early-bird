@@ -1,93 +1,75 @@
-import { useEffect, useRef, useState } from 'react';
-import { FOCUS_EVENT, FOCUS_PRESETS, focusPresetFor, focusPresetSettings, type FocusPreset } from './music';
+import { useEffect, useId, useRef, useState } from 'react';
+import { FOCUS_EVENT, TRACKS, CAMP_MUSIC, type TrackId } from './music';
 import { useStore } from './store';
+import { Icon } from './Icon';
+import { avatarSrc } from './avatars';
 
-const ORDER: FocusPreset[] = ['off', 'whisper', 'soft', 'cozy'];
+const CHOICES = [...CAMP_MUSIC, 'focus'] as const;
+const INFO = {
+  trail: 'มาริมบาจังหวะสนุก · เล่นเกม',
+  cafe: 'กีตาร์บอสซาโนวา · ซ้อมพูด',
+  sky: 'เปียโนช้า ๆ · อ่านหนังสือ',
+  focus: 'เสียงพื้นหลังเบามาก · ไม่มีทำนอง',
+};
+const trackName = (id: TrackId) => id === 'focus' ? 'เสียงโฟกัส' : TRACKS[id]?.name_th ?? 'เพลง';
 
-/** Compact 1-tap preset pill (`ปิด / เบามาก / เบา / สบายๆ`) for Focus Flow Bar, Reader & Library. */
 export function FocusAudioPill() {
   const { s, setSettings } = useStore();
-  const preset = focusPresetFor(s.music, s.musicTrack, s.musicVol);
-  const [open, setOpen] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: PointerEvent) => {
-      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
-    addEventListener('pointerdown', onDown);
-    addEventListener('keydown', onKey);
-    return () => { removeEventListener('pointerdown', onDown); removeEventListener('keydown', onKey); };
-  }, [open]);
-
-  const pick = (next: FocusPreset) => {
-    setSettings(focusPresetSettings(next));
-    setOpen(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const title = useId();
+  const active = s.music && s.musicVol > 0;
+  const name = trackName(s.musicTrack);
+  const pick = (track: TrackId) => {
+    if (active && s.musicTrack === track) setSettings({ music: false });
+    else setSettings({ music: true, musicTrack:track, musicVol:s.musicVol || 0.35 });
   };
-
-  const active = preset !== 'off';
-  return (
-    <div className="eb-audio-pill-wrap" ref={box}>
-      <button
-        type="button"
-        className={'eb-audio-pill' + (active ? ' is-on' : '')}
-        aria-expanded={open}
-        aria-haspopup="menu"
-        title="เสียงความถี่โฟกัสเบามาก (แตะเพื่อเลือกระดับ)"
-        onClick={() => setOpen(v => !v)}
-      >
-        <span className={'eb-audio-bars' + (active ? ' is-live' : '')} aria-hidden="true">
-          <i /><i /><i />
-        </span>
-        <span className="eb-audio-pill-text">
-          <span className="eb-audio-prefix">เสียงโฟกัส · </span>
-          <span>{FOCUS_PRESETS[preset].label}</span>
-        </span>
-      </button>
-      {open && (
-        <div className="eb-audio-menu" role="menu" aria-label="ระดับเสียงโฟกัส">
-          <div className="eb-audio-menu-head">
-            <span>🎧 เสียงความถี่โฟกัส</span>
-            <small>ลดเสียงเองเมื่อฟังคำอ่าน</small>
-          </div>
-          <div className="eb-audio-presets">
-            {ORDER.map(key => (
-              <button
-                key={key}
-                type="button"
-                role="menuitemradio"
-                aria-checked={preset === key}
-                className={preset === key ? 'is-active' : ''}
-                onClick={() => pick(key)}
-              >
-                {FOCUS_PRESETS[key].label}
-              </button>
-            ))}
+  return <>
+    <button type="button" className="camp-sound" data-on={active} aria-haspopup="dialog"
+      aria-label={'เพลงประกอบ · ' + (active ? name : 'ปิด')} title="เพลงประกอบและระดับเสียง"
+      onClick={() => dialog.current?.showModal()}>
+      <span className="camp-bars" aria-hidden="true"><i/><i/><i/><i/><i/></span>
+      <span>{active ? name : 'เพลงประกอบ'}</span>
+    </button>
+    <dialog ref={dialog} className="camp-songs" aria-labelledby={title}
+      onClick={e => { if (e.target === dialog.current) dialog.current?.close(); }}>
+      <div className="camp-page">
+        <div className="camp-row">
+          <h2 id={title}>เพลงประกอบ</h2>
+          <button type="button" className="camp-link" aria-label="ปิดหน้าต่างเพลง" onClick={() => dialog.current?.close()}><Icon name="close" size={21}/></button>
+        </div>
+        <div className="camp-record">
+          <img loading="lazy" src={avatarSrc(s.avatar,'listen', true)} alt="" width={82} height={82}/>
+          <div><strong>{active ? name : 'เลือกเพลงที่อยากฟัง'}</strong>
+            <p>เพลงจะเบาลงตอนฟังเสียงอ่าน และเงียบตอนใช้ไมค์</p>
           </div>
         </div>
-      )}
-    </div>
-  );
+        <div className="camp-tracks">
+          {CHOICES.map(id => {
+            const playing = active && id === s.musicTrack;
+            return <button type="button" key={id} aria-pressed={playing} onClick={() => pick(id)}>
+              <i><Icon name={playing ? 'wave' : 'play'} size={18} filled={!playing}/></i>
+              <span><b>{trackName(id)}</b><small>{INFO[id]}</small></span>
+              {playing && <Icon name="check" size={19}/>}
+            </button>;
+          })}
+        </div>
+        <label className="camp-volume">
+          <span>ความดัง</span>
+          <input type="range" min={5} max={100} step={5} value={Math.round(s.musicVol*100)}
+            onChange={e => setSettings({musicVol:Number(e.target.value)/100})}/>
+          <output>{Math.round(s.musicVol*100)}%</output>
+        </label>
+        <div className="camp-row">
+          <button type="button" className="camp-quiet" onClick={() => setSettings({music:false})}
+            disabled={!active}>{active ? 'ปิดเพลง' : 'ปิดเสียงอยู่'}</button>
+          <button type="button" className="camp-action" onClick={() => dialog.current?.close()}>กลับไปเรียน</button>
+        </div>
+      </div>
+    </dialog>
+  </>;
 }
 
-export function FocusSound() {
-  const { s, setSettings } = useStore();
-  const preset = focusPresetFor(s.music, s.musicTrack, s.musicVol);
-  const on = preset !== 'off';
-  return (
-    <button
-      type="button"
-      className="eb-tool eb-focus-sound"
-      aria-pressed={on}
-      title="เปิด/ปิดเสียงความถี่โฟกัสเบามาก"
-      onClick={() => setSettings(focusPresetSettings(on ? 'off' : 'whisper'))}
-    >
-      <span aria-hidden="true">♫</span> {on ? `เสียงโฟกัส (${FOCUS_PRESETS[preset].label})` : 'เสียงโฟกัส'}
-    </button>
-  );
-}
+export const FocusSound = FocusAudioPill;
 
 /** Only a learner's own tap can start background sound. Respect an explicit mute. */
 export function SoundStatus({ practice }: { practice: boolean }) {
@@ -100,10 +82,10 @@ export function SoundStatus({ practice }: { practice: boolean }) {
   }, []);
   useEffect(() => {
     if (s.music) set(false);
-    if (!practice || s.music || s.focusAuto === false) return;
+    if (!practice || s.music || s.focusAuto !== true) return;
     const start = (e: Event) => {
       if (!e.isTrusted || !(e.target as HTMLElement).closest('[data-start-audio]')) return;
-      setSettings({ musicTrack: 'focus', music: true, musicVol: s.musicVol > 0 ? Math.min(s.musicVol, 0.4) : 0.25 });
+      setSettings({ music: true });
     };
     addEventListener('click', start, { capture: true });
     return () => removeEventListener('click', start, { capture: true });

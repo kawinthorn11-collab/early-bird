@@ -5,6 +5,7 @@ import { HAS_SERVER, TUTOR_API, TUTOR_HEAR, TUTOR_VOICE, playBlob, speak, stopAl
 import { idToken } from './membership';
 import { go } from './ui';
 import { Icon } from './Icon';
+import { Companion } from './Companion';
 import { useRecorder } from './speech';
 import { useStore } from './store';
 import { Listen } from './Response';
@@ -43,7 +44,7 @@ const STARTERS = [
   GUEST_PRACTICE,
   'Help me use a word I saved from a book in a Denali restaurant sentence.',
   'ทบทวนจุดผิดที่ผมพลาดบ่อย ๆ ให้หน่อย ขอแบบสั้น ๆ 1 โจทย์',
-  'ช่วยแก้ประโยคนี้หน่อย: I am agree with you.',
+  'ช่วยแก้ประโยค “I am agree with you.” ให้หน่อย',
   'present perfect ใช้ตอนไหน แบบเข้าใจใน 30 วิ',
   'ช่วงนี้เบื่อและหลุดโฟกัสง่าย ขอแผนฝึกแค่ 2 นาทีหน่อย',
   'ตอนนี้ผมพร้อมไปเดนาลีแค่ไหนแล้ว ควรทวนอะไร',
@@ -334,10 +335,10 @@ function Chat({ uid, temporary }: { uid: string; temporary: boolean }) {
     <div className="tutor">
       <div className="tutor-thread" role="region" aria-label="บทสนทนากับ Mr.Pete">
         <div className="tutor-head">
-          <span className="tutor-face pete-icon" aria-hidden="true" />
+          <Companion pose={busy ? "read" : talk ? "listen" : "hello"} size={62}/>
           <div>
             <h1 className="sb-page-h">Mr.Pete</h1>
-            <p className="sb-page-sub">{temporary ? 'ซ้อมชั่วคราว · English only' : 'AI Coach 2.0 · จำบริบทและจุดพลาดของคุณ'}</p>
+            <p className="sb-page-sub">{temporary ? 'ซ้อมชั่วคราว · English only' : 'ติวเตอร์ภาษาอังกฤษส่วนตัว'}</p>
           </div>
           {msgs.length > 0 && !busy && !talk && <button className="link" onClick={() => {
             const topic = memory.remember ? previousTopic(msgs) : '';
@@ -347,12 +348,12 @@ function Chat({ uid, temporary }: { uid: string; temporary: boolean }) {
           }}>เริ่มคุยใหม่</button>}
         </div>
 
-        <div className="tutor-mode" style={{ flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+        <div className="tutor-mode">
           <a aria-current={!temporary ? 'page' : undefined} href="#/tutor">แชตหลัก</a>
           <a aria-current={temporary ? 'page' : undefined} href="#/tutor/quick">ซ้อมชั่วคราว</a>
-          <div role="group" aria-label="เลือกความเร็วโมเดล" style={{ marginLeft: 'auto', display: 'flex', gap: 4 }}>
-            <button type="button" className={tier === 'fast' ? 'eb-primary' : 'eb-tool'} style={{ padding: '4px 10px', fontSize: 12, minHeight: 30 }} onClick={() => setTier('fast')}>⚡ ตอบไว (8B)</button>
-            <button type="button" className={tier === 'coach' ? 'eb-primary' : 'eb-tool'} style={{ padding: '4px 10px', fontSize: 12, minHeight: 30 }} onClick={() => setTier('coach')}>🎯 โค้ชละเอียด</button>
+          <div role="group" aria-label="รูปแบบการตอบ" className="tutor-speed">
+            <button type="button" aria-pressed={tier==='fast'} onClick={() => setTier('fast')}>ตอบไว</button>
+            <button type="button" aria-pressed={tier==='coach'} onClick={() => setTier('coach')}>ติวละเอียด</button>
           </div>
         </div>
 
@@ -360,20 +361,20 @@ function Chat({ uid, temporary }: { uid: string; temporary: boolean }) {
 
         {!temporary && <details className="eb-memory eb-paper">
           <summary>
-            🧠 สิ่งที่ Mr.Pete จำได้ (Memory Inspector)
+            ความจำของ Mr.Pete
             {activeMistakes.length ? ` · ${activeMistakes.length} จุดพลาด` : ''}
             {episodes.length ? ` · ${episodes.length} ความทรงจำ` : ''}
             {memory.english ? ' · English only' : ''}
           </summary>
-          <p>{guest ? 'ตั้งค่าความจำไว้ก่อนได้เลย (เก็บในเครื่องนี้ และจะซิงก์ข้ามเครื่อง Mac ↔ มือถือเมื่อเข้าสู่ระบบ)' : 'ความจำ 3 ชั้นซิงก์ข้ามเครื่อง (Mac ↔ มือถือ) ผ่านบัญชีของคุณ Mr.Pete จะดึงคำศัพท์จากหนังสือ หนังสือที่กำลังอ่าน และจุดพลาดประจำมาช่วยฝึกให้อัตโนมัติ'}</p>
+          <p>{guest ? 'ตั้งค่าความจำไว้ก่อนได้เลย (เก็บในเครื่องนี้ และจะซิงก์ข้ามเครื่อง Mac ↔ มือถือเมื่อเข้าสู่ระบบ)' : 'Mr.Pete ใช้เป้าหมาย บทเรียน และคำที่เก็บไว้ช่วยปรับการสอน เลือกสิ่งที่ให้จำหรือลบออกได้ที่นี่'}</p>
 
           <fieldset style={{ border: '1px solid var(--line, #d8d3c5)', borderRadius: 10, padding: '8px 10px', marginBottom: 10 }}>
-            <legend style={{ fontWeight: 700, fontSize: 13 }}>ชั้นที่ 1 · ตัวตน & สไตล์การสอน (ADHD-Friendly)</legend>
+            <legend style={{ fontWeight: 700, fontSize: 13 }}>เป้าหมายและวิธีสอน</legend>
             <label>ให้เรียกว่าอะไร<input maxLength={32} value={memory.nickname} onChange={e => remember({ nickname: e.target.value })} placeholder="Pete / พีท" /></label>
             <label>เป้าหมาย<input value={memory.goal} maxLength={180} onChange={e => remember({ goal: e.target.value })} placeholder={DEFAULT_IDENTITY_GOAL} /></label>
             <label>สไตล์การติว
               <select value={memory.adhdStyle} onChange={e => remember({ adhdStyle: e.target.value as Memory['adhdStyle'] })}>
-                <option value="bite-sized">สั้น กระชับ 2–3 บรรทัด (เหมาะกับสมาธิสั้น)</option>
+                <option value="bite-sized">สั้น กระชับ 2–3 บรรทัด</option>
                 <option value="encouraging">อบอุ่น ค่อย ๆ พาทำทีละก้าว</option>
                 <option value="challenge">ท้าทายไว ๆ ถามกลับทันที</option>
               </select>
@@ -428,7 +429,7 @@ function Chat({ uid, temporary }: { uid: string; temporary: boolean }) {
         <div className="tutor-log" aria-live="polite">
           {!msgs.length && (
             <div className="tutor-hi">
-              <p>{temporary ? 'ลองคุยเป็นภาษาอังกฤษสักรอบ' : 'วันนี้อยากซ้อมอะไรกับ Mr.Pete ดีครับ (เริ่มสั้น ๆ แค่ 1 ประโยคได้เลย!)'}</p>
+              <p>{temporary ? 'ลองคุยเป็นภาษาอังกฤษสักรอบ' : 'เริ่มฝึกเรื่องไหนดีครับ'}</p>
               <div className="tutor-chips">{(temporary ? QUICK_STARTERS : STARTERS).map((s, i) =>
                 <button key={s} onClick={() => ask(s)} disabled={!TUTOR_API || guest}>
                   <Icon name={i === 0 ? 'cutlery' : i === 1 ? 'book' : 'speech'} size={18} />
@@ -477,8 +478,8 @@ function Chat({ uid, temporary }: { uid: string; temporary: boolean }) {
         </div>
       ) : (
         <form className="tutor-box" onSubmit={(e) => { e.preventDefault(); ask(q); }}>
-          {canTalk && <button type="button" className="tutor-mic" onClick={startTalk} disabled={!TUTOR_API || busy || guest} aria-label="คุยกับ Mr.Pete ด้วยเสียง" title={TUTOR_HEAR ? 'คุยด้วยเสียง' : 'คุยด้วยเสียงฟรี (Web Speech)'}>🎤</button>}
-          <textarea value={q} rows={2} placeholder={temporary ? 'Type a reply…' : 'พิมพ์หรือกด 🎤 พูดกับ Mr.Pete…'} aria-label="คำถามถึง Mr.Pete" maxLength={2000} disabled={!TUTOR_API || guest}
+          {canTalk && <button type="button" className="tutor-mic" onClick={startTalk} disabled={!TUTOR_API || busy || guest} aria-label="คุยกับ Mr.Pete ด้วยเสียง" title={TUTOR_HEAR ? 'คุยด้วยเสียง' : 'คุยด้วยเสียงฟรี (Web Speech)'}><Icon name="speak" size={21}/></button>}
+          <textarea value={q} rows={2} placeholder={temporary ? 'Type a reply…' : 'ถามหรือซ้อมตอบเป็นอังกฤษ…'} aria-label="คำถามถึง Mr.Pete" maxLength={2000} disabled={!TUTOR_API || guest}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); ask(q); } }} />
           {busy
@@ -486,7 +487,7 @@ function Chat({ uid, temporary }: { uid: string; temporary: boolean }) {
             : <button type="submit" className="primary" disabled={!q.trim() || !TUTOR_API || guest}>ส่ง</button>}
         </form>
       )}
-      <p className="small muted tutor-terms">คำถามส่งให้ AI (9Router + NVIDIA NIM) ซึ่งอาจตอบผิดได้ · <a href="#/privacy">ความเป็นส่วนตัว</a></p>
+      <p className="small muted tutor-terms">คำถามส่งให้ AI ซึ่งอาจตอบผิดได้ · <a href="#/privacy">ความเป็นส่วนตัว</a></p>
     </div>
   );
 }

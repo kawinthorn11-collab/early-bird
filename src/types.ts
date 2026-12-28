@@ -60,8 +60,11 @@ export type Settings = {
   me?: Me;
   /** The first-visit welcome page has been answered (signed in or chose to try first). */
   welcomed?: boolean;
-  /** Animal avatar id, a file in public/avatars. */
+  /** Animal avatar id. Unknown legacy ids are mapped for display only. */
   avatar?: string;
+  /** Preferred illustration on this device. Practice activities can supply a temporary reaction. */
+  petStyle?: import('./avatars').PetPose;
+  gameLanguage?: 'en' | 'th';
   /** Friends turned on, and this learner's friend code. */
   friendsOn?: boolean;
   friendCode?: string;

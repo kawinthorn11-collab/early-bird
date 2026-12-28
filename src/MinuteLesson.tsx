@@ -1,6 +1,7 @@
 import { PracticeSheet } from './StudySheets';
 import { useLayoutEffect, useRef, useState } from 'react';
-import { asset, sfx, stopAll } from './audio';
+import { Companion } from './Companion';
+import { sfx, stopAll } from './audio';
 import { Icon } from './Icon';
 import { go, scrollStudy } from './ui';
 import { todayISO } from './dates';
@@ -180,7 +181,7 @@ export default function MinuteLesson({stop,member}:{stop:Stop;member:boolean}) {
           <span className="eb-kicker">ด่าน {stageNumber(id)} · {stop.title}</span>
           <h1 id="minute-title" tabIndex={-1} ref={title}>{titles[done?3:step]}</h1>
         </div>
-        <img alt="" src={asset('denali/'+(step===1?'reading-pals':'listen-pals')+'.webp')}/>
+        <Companion size={92} pose={done?'win':step===1?'read':step===0?'listen':'hello'}/>
       </div>
       {step===0 && <Catch id={id} advance={()=>set(1)}/>}
       {step===1 && <Rebuild id={id} advance={()=>set(2)}/>}

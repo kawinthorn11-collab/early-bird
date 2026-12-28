@@ -79,6 +79,9 @@ try {
 } finally { globalThis.fetch=originalFetch; }
 await circulation(db,'alice',{action:'return',book:pdf.id,receipt:item.loans[0].receipt});
 assert.equal((await publisherPdf(db,'alice','non-existent-book',headers)).status,404, 'unknown books are rejected');
+for (const book of PDF_BOOKS.filter(b=>b.pdf?.directOnly)) {
+  assert.equal((await publisherPdf(db,'anna',book.id,headers)).status,404, book.id + ' must open with the publisher');
+}
 const direct = PDF_BOOKS.find(b => b.id === 'pdf-attention')!;
 const example = await circulation(db,'anna',{action:'borrow',book:direct.id});
 assert.equal(example.loans[0].book, direct.id);

@@ -1,0 +1,63 @@
+// Check the final Pages directory, including media generated or pruned by Vite.
+// Source catalog tests alone cannot catch a missing WebP or stale audio manifest.
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { readerJobs } from './tts/reader-jobs.mjs';
+
+const dir = process.argv[2] ?? 'dist';
+const json = path => JSON.parse(readFileSync(path, 'utf8'));
+const expected = new Set(['index.html', 'audio/focus-freq.mp3', 'books/meanings.json',
+  'thumbs/denali.webp', 'camp/pete-punch-study.webp', 'camp/pete-punch-aurora.webp', 'denali/pete-punch.webp',
+  'denali/interior.webp', 'denali/Pete-Punch-Phone.png',
+  'books/english-plus.json', 'books/catalog-all.csv', 'camp/denali.webp', 'pdfjs/LICENSE']);
+for (const name of Object.values(json(join(dir, 'audio/manifest.json')))) expected.add('audio/' + name);
+for (const pet of ['pig', 'shiba', 'husky']) {
+  for (const pose of ['hello', 'hike', 'listen', 'read', 'win', 'hungry']) {
+    for (const folder of ['camp','thumbs']) expected.add(folder + '/' + pet + '-' + pose + '.webp');
+  }
+}
+for (const track of ['cafe', 'sky', 'trail']) expected.add('camp/' + track + '.mp3');
+for (const scene of ['grammar', 'ielts', 'shift', 'slang', 'sound', 'talk', 'toeic', 'vocab']) expected.add('camp/scenes/' + scene + '.webp');
+
+const pics = json('content/b2/pics.json'), art = json('content/b2/art.json');
+for (const id of Object.keys(json('content/b2/fieldwork.json'))) {
+  expected.add('sheets/' + id + '.pdf');
+  for (const key of ['course', 'meanings']) expected.add('denali/' + key + '/' + id + '.webm');
+  for (const key of ['prompt', 'reply']) expected.add('denali/minute/' + id + '-' + key + '.webm');
+  const illustrations = art[id]?.length ? art[id] : pics[id].filter(Boolean).map(p => 'pics/' + p.file.replace(/\.jpg$/, '.webp'));
+  for (const file of illustrations) expected.add(file);
+}
+for (const { id } of json('content/shift.json')) {
+  for (const key of ['line', 'answer', 'meaning', 'next-line', 'next-answer']) expected.add('denali/shift/' + id + '-' + key + '.webm');
+}
+for (const { id, pages, original } of json('content/library.json')) {
+  expected.add('thumbs/' + id + '.webp');
+  const prefix = 'books/' + id + '/';
+  for (const key of ['pages.json', id + '.pdf', '0.jpg']) expected.add(prefix + key);
+  for (let n = 1; n <= pages; n++) {
+    expected.add(prefix + n + '.jpg');
+    expected.add(prefix + n + '.webm');
+  }
+  if (original) for (const key of ['phrase', 'question', 'answer']) expected.add(prefix + key + '.webm');
+}
+const editions = json('content/editions.json');
+for (const { out } of readerJobs(editions)) expected.add(out.slice('public/'.length));
+for (const { id, pdf, cover } of editions) {
+  if (cover) expected.add('books/' + cover);
+  if (pdf.url.startsWith('https://files.eric.ed.gov/')) expected.add('books/spacing/' + id + '.json');
+}
+
+const files = new Map();
+function walk(folder) {
+  for (const entry of readdirSync(join(dir, folder), { withFileTypes: true })) {
+    const path = folder + entry.name;
+    if (entry.isDirectory()) walk(path + '/');
+    else if (entry.isFile()) files.set(path, statSync(join(dir, path)).size);
+  }
+}
+walk('');
+const missing = [...expected].filter(path => !files.get(path));
+if (missing.length) throw Error(missing.length + ' missing/empty site files:\n' + missing.slice(0, 30).join('\n'));
+const bytes = [...files.values()].reduce((a, b) => a + b, 0);
+console.log('Verified ' + expected.size + ' required paths in ' + files.size + ' files, ' + (bytes / 1e6).toFixed(1) + ' MB.');
+if (bytes > 1_000_000_000) throw Error('Site exceeds the 1 GB GitHub Pages size budget.');

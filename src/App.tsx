@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Icon, type SymbolName } from './Icon';
-import { PetSidekick, PetStatusPill } from './Pet';
+import { PetPage, PetSidekick, PetStatusPill } from './Pet';
 import { LoanDesk } from './LoanDesk';
 import { useTheme } from './useTheme';
 import { useStore, level } from './store';
@@ -24,7 +24,6 @@ const AccountPage = lazy(() => import('./Account').then((m) => ({ default: m.Acc
 const NotionDonePage = lazy(() => import('./Account').then((m) => ({ default: m.NotionDonePage })));
 const AdminPage = lazy(() => import('./Account').then((m) => ({ default: m.AdminPage })));
 const PrivacyPage = lazy(() => import('./Account').then((m) => ({ default: m.PrivacyPage })));
-import { MeBadge } from './MeBadge';
 import { Ticker, useSpotlight, useTilt } from './fx';
 const Palette = lazy(() => import('./Palette'));
 const TutorPage = lazy(() => import('./Tutor').then((m) => ({ default: m.TutorPage })));
@@ -34,10 +33,10 @@ const GamePage = lazy(() => import('./Games').then((m) => ({ default: m.GamePage
 const ToeicHome = lazy(() => import('./ToeicMock').then((m) => ({ default: m.ToeicHome })));
 const ToeicExam = lazy(() => import('./ToeicMock').then((m) => ({ default: m.ToeicExam })));
 const FriendsPage = lazy(() => import('./Friends').then((m) => ({ default: m.FriendsPage })));
-const PetPage = lazy(() => import('./Pet').then((m) => ({ default: m.PetPage })));
 const PlacementPage = lazy(() => import('./Placement').then((m) => ({ default: m.PlacementPage })));
 const ClipPage = lazy(() => import('./Clip').then((m) => ({ default: m.ClipPage })));
 const ClipsPage = lazy(() => import('./Clip').then((m) => ({ default: m.ClipsPage })));
+const EarGame = lazy(() => import('./EarGame'));
 const EpisodePage = lazy(() => import('./Episode').then((m) => ({ default: m.EpisodePage })));
 const CoursePage = lazy(() => import('./Course').then((m) => ({ default: m.CoursePage })));
 const UnitPlayer = lazy(() => import('./Course').then((m) => ({ default: m.UnitPlayer })));
@@ -60,7 +59,7 @@ import { Disclaimer, celebrate, go, scrollStudy } from './ui';
 import { reducedMotion } from './motion';
 import { useStudyTimer } from './studyTimer';
 import { Season, Snow } from './SeasonDecor';
-import { SoundStatus } from './FocusSound';
+import { SoundStatus, FocusAudioPill } from './FocusSound';
 const Library = lazy(() => import('./Library').then((m) => ({ default: m.Library })));
 const Reader = lazy(() => import('./Reader').then((m) => ({ default: m.Reader })));
 const Words = lazy(() => import('./Words').then((m) => ({ default: m.Words })));
@@ -117,26 +116,38 @@ function XpChip({ xp }: { xp: number }) {
   );
 }
 
-/** Clean 4-Tab Primary IA (zero cognitive overload). Secondary pages live in the Profile/Tools menu. */
+/** Shared navigation across the phone dock and desktop rail. */
 const TABS: { path: string; icon: SymbolName; label: string; match: string[] }[] = [
-  { path: '', icon: 'home', label: 'วันนี้', match: ['', 'unit', 'more', 'pet', 'journal', 'portfolio', 'notion-done', 'account', 'settings', 'friends', 'plan', 'calendar', 'privacy', 'admin'] },
-  { path: 'path', icon: 'trail', label: 'เส้นทาง', match: ['path', 'b2', 'clips', 'toeic', 'games', 'ep', 'mock', 'clip', 'course', 'lesson', 'advisor', 'learn', 'run', 'daily', 'placement', 'videos', 'video', 'vocab', 'guide', 'check'] },
-  { path: 'shift', icon: 'speech', label: 'ฝึกพูด & AI', match: ['shift', 'shift-loop', 'radio', 'mini', 'speak', 'survival', 'interview', 'builder', 'tutor', 'calm', 'voice-progress'] },
+  { path: '', icon: 'home', label: 'วันนี้', match: ['', 'unit', 'more', 'pet', 'portfolio', 'notion-done', 'account', 'settings', 'friends', 'plan', 'calendar', 'privacy', 'admin'] },
+  { path: 'path', icon: 'trail', label: 'บทเรียน', match: ['path', 'b2', 'clips', 'toeic', 'games', 'ep', 'mock', 'clip', 'course', 'lesson', 'advisor', 'learn', 'run', 'daily', 'placement', 'videos', 'video', 'vocab', 'guide', 'check'] },
+  { path: 'shift', icon: 'speech', label: 'ฟังพูด', match: ['ear', 'shift', 'shift-loop', 'radio', 'mini', 'speak', 'survival', 'interview', 'builder', 'tutor', 'calm', 'voice-progress'] },
   { path: 'books', icon: 'book', label: 'ห้องสมุด', match: ['books', 'read', 'words'] },
+  { path: 'journal', icon: 'journal', label: 'บันทึก', match: ['journal'] },
 ];
 
-const FOCUS_ROUTES = new Set(['shift-loop', 'ep', 'read', 'shift', 'mini', 'guide', 'check', 'radio', 'run']);
+const SHORTCUTS = [
+  { path: 'words', icon: 'save', label: 'สมุดศัพท์' },
+  { path: 'radio', icon: 'wave', label: 'วิทยุเดนาลี' },
+  { path: 'games', icon: 'game', label: 'เกมฝึกภาษา' },
+  { path: 'tutor', icon: 'speech', label: 'ถาม Mr.Pete' },
+  { path: 'pet', icon: 'paw', label: 'เพื่อนร่วมเรียน' },
+  { path: 'plan', icon: 'calendar', label: 'แผนเรียน BU' },
+] as const;
+
+const FOCUS_ROUTES = new Set(['ear', 'shift-loop', 'ep', 'read', 'shift', 'mini', 'guide', 'check', 'radio', 'run']);
 
 const HUB_ITEMS: { to: string; icon: SymbolName; label: string; hint: string }[] = [
+  { to: '/more', icon: 'layers', label: 'เมนูทั้งหมด', hint: 'ค้นหาเครื่องมือและแบบฝึก' },
+  { to: '/words', icon: 'save', label: 'สมุดศัพท์', hint: 'เก็บและทวนคำศัพท์' },
   { to: '/journal', icon: 'journal', label: 'บันทึก & Notion', hint: 'ดูสถิติและซิงก์ Notion' },
-  { to: '/pet', icon: 'paw', label: 'สัตว์เลี้ยงของฉัน', hint: 'ป้อนอาหารและรางวัล' },
+  { to: '/pet', icon: 'paw', label: 'เพื่อนร่วมเรียน', hint: 'ป้อนอาหารและรางวัล' },
   { to: '/account', icon: 'user', label: 'บัญชี & ซิงก์คลาวด์', hint: 'จัดการบัญชีและสำรองข้อมูล' },
   { to: '/tutor', icon: 'headset', label: 'คุยกับ Mr.Pete', hint: 'ติวเตอร์ AI ส่วนตัว' },
-  { to: '/games', icon: 'game', label: 'มินิเกม & TOEIC', hint: 'เกมฝึกไวและข้อสอบจำลอง' },
+  { to: '/games', icon: 'game', label: 'เกมฝึกภาษา', hint: 'เกมฝึกไวและข้อสอบจำลอง' },
   { to: '/plan', icon: 'path', label: 'แผนเรียน BU 4 ปี', hint: 'วิชาลงทะเบียน & ปฏิทิน' },
   { to: '/calendar', icon: 'calendar', label: 'ปฏิทินการศึกษา', hint: 'วันเปิดภาคและกำหนดการ' },
   { to: '/friends', icon: 'group', label: 'เพื่อน & แฟ้มผลงาน', hint: 'อันดับเพื่อนและพอร์ตยื่นทุน' },
-  { to: '/settings', icon: 'filter', label: 'ตั้งค่า & เมนูทั้งหมด', hint: 'เสียง ธีม และเครื่องมืออื่น' },
+  { to: '/settings', icon: 'filter', label: 'ตั้งค่าเสียงและธีม', hint: 'เสียง ธีม และเครื่องมืออื่น' },
 ];
 
 function ProfileHubMenu({ open, onToggle, onClose }: { open: boolean; onToggle: () => void; onClose: () => void }) {
@@ -207,7 +218,7 @@ function ProfileHubMenu({ open, onToggle, onClose }: { open: boolean; onToggle: 
 }
 
 export default function App() {
-  const { ready, p, s, syncError, setSettings } = useStore();
+  const { ready, p, s, syncError } = useStore();
   const { path: h, key: entry } = useHash();
   const xmas = useTheme();
   useStudyTimer();
@@ -230,7 +241,7 @@ export default function App() {
   const [, a = '', b, c, d] = h.split('/');
   const route = a.replace(/[^a-z0-9-]/g, '') || 'home';
   const rolePractice = route === 'path' && b === 'roles' && !!c && (c !== 'denali' || !!d);
-  const isFocusRoute = FOCUS_ROUTES.has(route) || rolePractice;
+  const isFocusRoute = (route === 'games' && !!b) || (FOCUS_ROUTES.has(route) && (route !== 'shift' || !!b)) || rolePractice;
   const inFocusStudio = isFocusRoute && !showFocusNav;
 
   useEffect(() => {
@@ -259,8 +270,9 @@ export default function App() {
     case 'read': page = <Reader id={b} start={c} />; break;
     case 'words': page = <Words start={b} />; break;
     case 'mini': page = <Micro key={b} id={b} />; break;
-    case 'shift': page = <Shift id={b} />; break;
-    case 'shift-loop': page = <ShiftBeatEngine mode={b} />; break;
+    case 'shift': page = <Shift key={b} id={b} />; break;
+    case 'ear': page = <EarGame chosen={b} key={b} />; break;
+    case 'shift-loop': page = <ShiftBeatEngine key={h} mode={b} initial={c} />; break;
     case 'radio': page = <WalkRadio />; break;
     case 'more': page = <MorePage find={() => setPal(true)} />; break;
     case 'account': page = <AccountPage section={b} bookId={c} />; break;
@@ -301,9 +313,10 @@ export default function App() {
   }
 
   const tab = TABS.find((t) => t.match.includes(a)) ?? TABS[0];
+  const activeShortcut = route === 'settings' || SHORTCUTS.some(t=>t.path===route);
   const practice = isFocusRoute || ['words', 'tutor'].includes(route);
-  const hideTutorFab = ['home', 'unit', 'journal', 'books', 'tutor', 'more', 'account', 'privacy', 'path', 'pet', 'ep', 'mock', 'toeic', 'placement', 'games', 'lesson', 'run', 'settings', 'friends', 'course', 'interview', 'daily', 'survival', 'calm', 'shift-loop', 'radio'].includes(route);
-  const mountFloatingSidekick = inFocusStudio && route !== 'read';
+  const hideTutorFab = ['ear', 'read', 'home', 'unit', 'journal', 'books', 'tutor', 'more', 'account', 'privacy', 'path', 'pet', 'ep', 'mock', 'toeic', 'placement', 'games', 'lesson', 'run', 'settings', 'friends', 'course', 'interview', 'daily', 'survival', 'calm', 'shift', 'shift-loop', 'radio'].includes(route);
+  const mountFloatingSidekick = inFocusStudio && !['read', 'ear', 'ep', 'shift-loop', 'shift', 'radio', 'games'].includes(route);
 
   return (
     <ErrorBoundary scope="app" resetKey={h}>
@@ -325,14 +338,9 @@ export default function App() {
           </span>{APP_NAME}<small className="brand-sub">BU</small></button>
           <button className="find-btn" onClick={() => setPal(true)} aria-label="ค้นหาด่วน" aria-haspopup="dialog" aria-expanded={pal} title="ค้นหาด่วน (⌘K หรือ /)"><Icon name="search" size={19} /><span>ค้นหาด่าน คลิป หรือหนังสือ</span><kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd></button>
           <div className="top-tools">
-            <span className="sound-spot">
-              <button className={`sound-toggle ${s.music ? 'on' : ''}`} aria-pressed={s.music} title={s.music ? 'ปิดเสียงประกอบ' : 'เปิดเสียงประกอบ'} onClick={() => setSettings({ music: !s.music })}>
-                <span className="eq" aria-hidden="true"><i /><i /><i /></span><span className="sr">เสียงประกอบ</span>
-              </button>
-            </span>
-            <PetStatusPill />
+            <FocusAudioPill />
             <XpChip xp={p.xp} />
-            <MeBadge />
+            <PetStatusPill />
             <ProfileHubMenu open={hubOpen} onToggle={() => setHubOpen((v) => !v)} onClose={() => setHubOpen(false)} />
           </div>
           {xmas && s.season === 'on' && <Season />}
@@ -374,12 +382,23 @@ export default function App() {
         )}
 
         <nav className="study-dock" aria-label="เมนูหลัก">
+          <b className="camp-rail-label">การเรียน</b>
           {TABS.map((t) => (
-            <button key={t.path} className={tab === t ? 'on' : ''} aria-current={tab === t ? 'page' : undefined} onClick={() => go(`/${t.path}`)}>
+            <button key={t.path} className={tab === t ? (activeShortcut ? "on camp-parent" : "on") : ""} aria-current={a === t.path ? 'page' : undefined} onClick={() => go(`/${t.path}`)}>
               <span aria-hidden="true"><Icon name={t.icon} size={23} /></span>
               {t.label}
             </button>
           ))}
+          <div className="camp-rail-extra">
+            <b className="camp-rail-label">ทางลัด</b>
+            {SHORTCUTS.map(t => <button key={t.path} className={route === t.path ? 'on' : ''}
+              aria-current={route === t.path ? 'page' : undefined} onClick={() => go('/' + t.path)}>
+              <span aria-hidden="true"><Icon name={t.icon} size={20}/></span>{t.label}
+            </button>)}
+            <button className={"camp-rail-settings" + (route==="settings"?" on":"")} aria-current={route==="settings"?"page":undefined} onClick={() => go('/settings')}>
+              <span aria-hidden="true"><Icon name="filter" size={20}/></span>ตั้งค่า
+            </button>
+          </div>
         </nav>
       </div>
     </ErrorBoundary>

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useStore } from './store';
 import { logActivity, notionLink, NotionFailure, sameLink, useNotion } from './notion';
 import { markLogged, receipt, unlogged } from './notionActivity';
-import { AVATARS } from './avatars';
+import { companionName } from './avatars';
 import { studyStreak } from './streak';
 import { todayISO } from './dates';
 
@@ -44,7 +44,7 @@ export function NotionAutoLog() {
     const timer=setTimeout(async()=>{
       if(busy.current || !sameLink(link)) return;
       expedite.current=false;
-      const animal = AVATARS.find(([id])=>id===s.avatar)?.[1];
+      const animal = companionName(s.avatar);
       const todo = unlogged(latest.current,animal,db).slice(0,BATCH);
       if(!todo.length) { report('ready'); return; }
       if (!navigator.onLine) { report('failed'); return; }

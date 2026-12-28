@@ -33,9 +33,9 @@ export default defineConfig(({ mode }) => ({
     {
       name: 'site-media-and-pdf-decoder',
       apply: 'build',
-      writeBundle({ dir }) {
+      async writeBundle({ dir }) {
         if (!dir) throw Error('A directory is required to stage the lesson media');
-        stagePublicFiles(dir);
+        await stagePublicFiles(dir);
         // Local assets are fetched on demand by the PDF worker. No CDNs.
         for (const item of ['standard_fonts', 'wasm', 'LICENSE']) {
           cpSync(`node_modules/pdfjs-dist/${item}`, `${dir}/pdfjs/${item}`, { recursive: true });

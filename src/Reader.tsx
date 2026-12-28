@@ -1,21 +1,24 @@
+import { LocalEdition } from './LocalEdition';
+import { BookPractice } from './BookPractice';
+import { useLoans } from './LoanDesk';
 import { StudyFocus } from './StudyFocus';
 import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, type TouchEvent as ReactTouchEvent } from 'react';
 import { asset, sfx, speak, stopAll } from './audio';
 import { useStore } from './store';
 import { go, scrollStudy } from './ui';
-import { bookFile, findBook, pdfUrl } from './bookCatalog';
+import { bookFile, findBook, needsPublisherReader, pdfUrl, relatedEditions } from './bookCatalog';
 import {
   bookUrl, cardKey, firstUnread, initialPage, GENRES, inkTokens, knownWordCount,
   openPage, readPage, savedWords, saveWord, sentenceAt, STYLES, wordFamiliarity, wordKey,
   type Book, type Edition, type Familiarity,
 } from './reading';
 import { Icon } from './Icon';
-import { Cover, Favorite } from './BookControls';
+import { Cover, Favorite, LoanStatus } from './BookControls';
 const PdfSpread = lazy(() => import('./PdfSpread'));
 import { Coach, Listen, ResponseBox } from './Response';
-import { FocusAudioPill } from './FocusSound';
+import { Companion } from './Companion';
 
-type Selection = { word: string; sentence: string };
+type Selection = { word: string; sentence: string; page?: number };
 type Gloss = Record<string, string>;
 let dictionary: Gloss | null = null;
 let extra: Gloss | null = null;
@@ -37,7 +40,7 @@ const FAM_LABEL: Record<Familiarity, string> = {
 /** Lemmatize basic English inflections when an exact dictionary headword isn't found. */
 function lookupGloss(raw: string, sources: (Gloss | null | undefined)[]): string {
   const key = wordKey(raw).replace(/'s$/, '');
-  const candidates = [key];
+  const candidates = [...new Set([wordKey(raw), key])];
   if (key.endsWith('ies') && key.length > 4) candidates.push(key.slice(0, -3) + 'y');
   if (key.endsWith('ied') && key.length > 4) candidates.push(key.slice(0, -3) + 'y');
   if (key.endsWith('es') && key.length > 3) candidates.push(key.slice(0, -2), key.slice(0, -1));
@@ -55,7 +58,7 @@ function lookupGloss(raw: string, sources: (Gloss | null | undefined)[]): string
   if (key.endsWith('ly') && key.length > 4) candidates.push(key.slice(0, -2));
   for (const cand of candidates) {
     for (const src of sources) {
-      if (src?.[cand]) return src[cand];
+      if (src && Object.hasOwn(src, cand) && typeof src[cand] === 'string') return src[cand];
     }
   }
   return '';
@@ -151,7 +154,7 @@ function WordPopover({ pick, meaning, book, page, close }: {
           </>
         ) : (
           <button type="button" className="eb-primary" disabled={!canSave} onClick={handleSave}>
-            💾 เซฟคำศัพท์ + ประโยคหน้านี้
+            เก็บคำพร้อมประโยค
           </button>
         )}
         <button type="button" className="eb-link" onClick={() => go('/words')}>สมุดคำศัพท์</button>
@@ -170,7 +173,7 @@ function Ink({ text, onWord }: { text: string; onWord: (pick: Selection) => void
   const { p } = useStore();
   const [active, setActive] = useState(0);
   const btns = useRef<(HTMLButtonElement | null)[]>([]);
-  useEffect(() => { setActive(0); btns.current = []; }, [text]);
+  useEffect(() => { setActive(0); }, [text]);
   const matches = Array.from(text.matchAll(inkTokens));
   const total = matches.length;
   const onKey = (e: ReactKeyboardEvent<HTMLButtonElement>, idx: number) => {
@@ -192,10 +195,12 @@ function Ink({ text, onWord }: { text: string; onWord: (pick: Selection) => void
     const word = match[0];
     const card = p.bookWords?.[cardKey(word)];
     const fam = wordFamiliarity(card);
+    const before = text.slice(end, index);
+    const lead = before.match(/[“‘(]+$/)?.[0] ?? '';
+    const tail = text.slice(index + word.length).match(/^[.,!?…”’:)]+/)?.[0] ?? '';
     parts.push(
-      text.slice(end, index),
-      <button
-        key={index}
+      before.slice(0, before.length - lead.length),
+      <span key={index} className="ink-token">{lead}<button
         ref={el => { btns.current[idx] = el; }}
         type="button"
         tabIndex={idx === Math.min(active, Math.max(0, total - 1)) ? 0 : -1}
@@ -206,14 +211,20 @@ function Ink({ text, onWord }: { text: string; onWord: (pick: Selection) => void
         onClick={() => { setActive(idx); onWord({ word, sentence: sentenceAt(text, index) }); }}
       >
         {word}
-      </button>,
+      </button>{tail}</span>,
     );
-    end = index + word.length;
+    end = index + word.length + tail.length;
   });
   return <>{parts}{text.slice(end)}</>;
 }
 
 function Credits({ detail, book }: { detail: Edition; book: Book }) {
+  if (book.original) return <details className="ink-credit">
+    <summary>Denali Stories · Early Bird · {book.words} คำ</summary>
+    <p>เรื่องแต่งสำหรับฝึกภาษาอังกฤษโดย Early Bird · ภาพประกอบสร้างด้วย AI · เสียงอ่านจาก Kokoro</p>
+    <p>ระดับ {book.level} โดยประมาณ · เฉลี่ย {book.sentence} คำต่อประโยค · ใน PDF มีหน้าฝึกพูดพร้อมเฉลยท้ายเรื่อง</p>
+    <a href={pdfUrl(book.id)} download>ดาวน์โหลด PDF พร้อมแบบฝึกหัด</a>
+  </details>;
   return (
     <details className="ink-credit">
       <summary>ผู้สร้างหนังสือ · {detail.author} · {book.words.toLocaleString()} คำ</summary>
@@ -238,7 +249,7 @@ function Missing({ retry }: { retry?: () => void }) {
   );
 }
 
-/** V2 Zero-Friction Reader: 1 tap opens ANY book (illustrated or PDF, guest or signed-in) immediately. */
+/** Reading and borrowing are independent. */
 export function Reader({ id, start }: { id: string; start?: string }) {
   const book = findBook(id);
   if (!book) return <Missing />;
@@ -281,16 +292,28 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
   const [scrollMode, setScrollMode] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [autoPlaying, setAutoPlaying] = useState(false);
+  const [readError, setReadError] = useState(false);
   const [pdfReady, setReady] = useState(0);
+  const [localCopy, setLocalCopy] = useState<File>();
   const top = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<HTMLDivElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const autoRun = useRef(0);
 
+  const openCopy = (file: File) => {
+    stopAll();
+    setReady(0);
+    setLocalCopy(file);
+    scrollStudy(0);
+    top.current?.focus({preventScroll:true});
+  };
   const text = detail?.pages[page - 1] ?? '';
   const count = mark?.read.length ?? 0;
   const words = savedWords(p);
   const known = knownWordCount(p);
+  const editions = relatedEditions(book);
+  const { member } = useLoans();
+  const external = !localCopy && needsPublisherReader(book) && (!member || member === 'guest');
   const mine = words.filter(w => w.book === id);
   const total = pages;
   const scale = s.readingSize ?? 1;
@@ -325,8 +348,8 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
 
   useEffect(() => {
     if (!preview && (page > 1 || mark?.at) && (!book.pdf || pdfReady === page)) update(pp => openPage(pp, id, page));
-    return () => { autoRun.current++; stopAll(); };
   }, [page, id, preview, pdfReady]);
+  useEffect(() => () => { autoRun.current++; stopAll(); }, [page,id]);
 
   const move = (n: number) => {
     autoRun.current++;
@@ -349,32 +372,36 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
     else { stopAll(); setAutoPlaying(false); setEnd(true); scrollStudy(); }
   };
 
-  // Lazy Listen-Read Auto-Next Page loop for picture books
+  // A stopped or unavailable recording never earns reading credit or advances the page.
   useEffect(() => {
     if (!autoNext || !autoPlaying || book.pdf || !detail || end || scrollMode || pick) return;
     const runId = ++autoRun.current;
     const line = detail.pages[page - 1] ?? '';
     const src = `books/${id}/${page}.webm`;
-    void speak(line, 'will', { src }).then(() => {
+    let finished = false;
+    let timer = 0;
+    setReadError(false);
+    void speak(line, 'will', { src,
+      onEnded: () => { finished = true; },
+      onUnavailable: () => { if (autoRun.current === runId) setReadError(true); },
+    }).then(() => {
       if (autoRun.current !== runId) return;
-      window.setTimeout(() => {
+      if (!finished) { setAutoPlaying(false); return; }
+      timer = window.setTimeout(() => {
         if (autoRun.current !== runId) return;
+        if (page === pages) { next(); return; }
         update(pp => readPage(pp, book, page));
-        if (page < pages) {
-          setBroken(false);
-          setPage(p0 => Math.min(pages, p0 + 1));
-        } else {
-          setAutoPlaying(false);
-          setEnd(true);
-        }
-      }, 950);
+        setBroken(false);
+        setPage(page + 1);
+        if (Number.isInteger(start)) history.replaceState(history.state, '', '#' + bookUrl(id, page + 1));
+      }, 700);
     });
-    return () => { autoRun.current++; };
+    return () => { autoRun.current++; window.clearTimeout(timer); stopAll(); };
   }, [autoNext, autoPlaying, page, book.pdf, detail, end, scrollMode, pick]);
 
   useEffect(() => {
     const keys = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || pick || preview || end || scrollMode || document.querySelector('dialog[open]') || e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement).closest('input,select,textarea,dialog,.ink-line')) return;
+      if (e.defaultPrevented || external || pick || preview || end || scrollMode || document.querySelector('dialog[open]') || e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement).closest('input,select,textarea,dialog,.ink-line')) return;
       if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
       if (e.key === 'ArrowLeft' && page > 1) { e.preventDefault(); move(page - 1); }
     };
@@ -402,11 +429,12 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
   };
 
   const missing = firstUnread({ page, at: 0, read: [...(mark?.read ?? []), page] }, pages);
+  const pickedPage = pick?.page ?? page;
   const definitionKey = pick && wordKey(pick.word);
   const meaning = pick
     ? (book.pdf && book.pdf.term === definitionKey
       ? book.pdf.meaning
-      : lookupGloss(pick.word, [detail?.senses?.[page], gloss, more]))
+      : lookupGloss(pick.word, [detail?.senses?.[pickedPage], gloss, more]))
     : '';
 
   const typeSize = (
@@ -427,7 +455,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
       {!preview && (
         <>
           <header className="reader-studio-bar">
-            <button type="button" className="eb-link reader-back" onClick={() => go('/books')}>
+            <button type="button" className="eb-link reader-back" aria-label="กลับห้องสมุด" onClick={() => go('/books')}>
               ← <span className="reader-back-label">ห้องสมุด</span>
             </button>
             <div className="reader-studio-title">
@@ -454,10 +482,6 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                       <span>ขนาดตัวอักษร</span>
                       {typeSize}
                     </div>
-                    <div className="reader-set-row">
-                      <span>เสียงโฟกัส</span>
-                      <FocusAudioPill />
-                    </div>
                     {!book.pdf && (
                       <>
                         <label className="reader-set-check">
@@ -470,7 +494,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                               if (!on) { setAutoPlaying(false); stopAll(); }
                             }}
                           />
-                          <span>🎧 อ่านจบหน้าแล้วพลิกหน้าอัตโนมัติ</span>
+                          <span>ฟังจบแล้วพลิกหน้าอัตโนมัติ</span>
                         </label>
                         <label className="reader-set-check">
                           <input
@@ -482,7 +506,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                               stopAll();
                             }}
                           />
-                          <span>📜 โหมดเลื่อนอ่านต่อเนื่อง</span>
+                          <span>เลื่อนอ่านต่อเนื่อง</span>
                         </label>
                       </>
                     )}
@@ -509,28 +533,39 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
         </>
       )}
 
+      {readError && autoNext && <p role="alert">เล่นเสียงหน้านี้ไม่ได้ ลองกดฟังอีกครั้งหรือพลิกหน้าเอง</p>}
       {end ? (
         <section className="eb-paper ink-done">
+          <Companion pose="win" size={118}/>
           <span className="eb-kicker">✓ อ่านจบ {pages} หน้า · เก็บ {mine.length} คำ · รู้จักแล้ว {known} คำ</span>
           <h2>ลองเล่าโดยไม่เปิดหนังสือ</h2>
           <p className="ink-question" lang="en">{book.question}</p>
-          <Listen line={book.question} title="ฟังคำถาม" />
+          <Listen line={book.question} src={book.original ? "books/" + id + "/question.webm" : undefined} title="ฟังคำถาม" />
           <ResponseBox
             id={'retell-' + id}
             label={book.title}
             task={book.question}
             example={book.answer}
+            sound={book.original ? "books/" + id + "/answer.webm" : undefined}
             hint={mine.length ? 'Try using ' + mine[0].word + ' in your answer.' : 'Think about who was there and what happened.'}
           />
+          {detail?.phrase && <section className="folio-say">
+            <h3>ลองพูดในสถานการณ์ใหม่</h3>
+            <strong lang="en">{detail.phrase}</strong>
+            <p lang="en">{detail.meaning}</p>
+            <Listen line={detail.phrase} src={'books/' + id + '/phrase.webm'} title="ฟังแล้วพูดตาม"/>
+            <p lang="en"><b>Your turn</b> · {detail.practice}</p>
+          </section>}
           <div className="eb-actions">
             <button className="eb-tool" onClick={() => move(1)}>อ่านอีกครั้ง</button>
-            <button className="eb-tool" onClick={() => go('/words/review')}>⚡ สปรินต์ทวนศัพท์</button>
+            <button className="eb-tool" onClick={() => go('/words/review')}>ทวนคำศัพท์</button>
             <button className="eb-tool" onClick={() => go('/books')}>เลือกเล่มต่อไป →</button>
           </div>
         </section>
       ) : (
         <>
-          {book.pdf?.start && (
+          {book.pdf?.year && <small className="edition-year">เอกสารปี {book.pdf.year} · ใช้ฝึกภาษา ข้อมูลบริการและราคาอาจเปลี่ยนไปแล้ว</small>}
+          {book.pdf?.start && !external && (
             <nav className="read-start" aria-label="ทางลัดในหนังสือ">
               {page === book.pdf.start
                 ? <span><Icon name="save" size={16} /> หน้าแนะนำ {page} · <b lang="en">{book.pdf.term}</b></span>
@@ -539,10 +574,29 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
             </nav>
           )}
 
-          {book.pdf ? (
+          {book.pdf && external ? (
+            <section className="publisher-room">
+              <div className="publisher-intro camp-paper">
+                <span className="camp-book"><Cover book={book} eager/></span>
+                <div>
+                  <small>{book.pdf.publisher} · {pages} หน้า</small>
+                  <h2 lang="en">{book.title}</h2>
+                  <p>เปิดอ่านฟรีที่เว็บไซต์ผู้จัดทำ หรือเข้าสู่ระบบเพื่ออ่านทีละหน้าและแตะคำศัพท์ใน Early Bird</p>
+                  <div className="eb-actions">
+                    <a className="eb-primary" href={book.pdf.url + '#page=' + page} target="_blank" rel="noreferrer">เปิด PDF หน้า {page} ↗</a>
+                    <button className="camp-link" onClick={()=>go('/account/books/'+id)}>เข้าสู่ระบบ</button>
+                  </div>
+                </div>
+                <LocalEdition book={book} onOpen={openCopy}/>
+              </div>
+              <BookPractice book={book} renderText={renderText}/>
+            </section>
+          ) : book.pdf ? (
             <Suspense fallback={<div className="pad center" role="status">เปิดตัวอ่าน PDF…</div>}>
               <PdfSpread
                 book={book}
+                localCopy={localCopy}
+                onOpen={openCopy}
                 page={page}
                 scale={scale}
                 onReady={setReady}
@@ -569,7 +623,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                         <Listen line={pgText} src={pgSound} slow />
                       </div>
                       <p lang="en" className="ink-line" style={{ fontSize: `calc(${scale} * clamp(${pgText.length > 280 ? 18 : 21}px, 2.3vw, ${pgText.length > 280 ? 21 : 27}px))` }}>
-                        <Ink text={pgText} onWord={setPick} />
+                        <Ink text={pgText} onWord={choice => setPick({ ...choice, page: pgNum })} />
                       </p>
                     </div>
                   </article>
@@ -580,6 +634,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                   type="button"
                   className="eb-primary"
                   onClick={() => {
+                    stopAll(); setPick(undefined);
                     update(pp => { for (let n = 1; n <= pages; n++) readPage(pp, book, n); });
                     setEnd(true);
                     scrollStudy();
@@ -633,6 +688,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                     type="button"
                     className="eb-link"
                     aria-pressed={autoNext}
+                    data-start-audio
                     title="ฟังจบหน้าแล้วพลิกหน้าอัตโนมัติ"
                     onClick={() => {
                       const nextVal = !autoNext;
@@ -641,7 +697,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                       else { autoRun.current++; stopAll(); setAutoPlaying(false); }
                     }}
                   >
-                    {autoNext ? '🔁 อัตโนมัติ: เปิด' : '🔁 พลิกหน้าเอง'}
+                    <Icon name="repeat" size={16}/> {autoNext ? 'ปิดเล่นต่อเนื่อง' : 'เล่นต่อเนื่อง'}
                   </button>
                   <button className="eb-link" aria-pressed={blind} onClick={() => setBlind(!blind)}>
                     {blind ? 'ดูข้อความ' : 'ซ่อนข้อความ'}
@@ -662,14 +718,13 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                   </p>
                 )}
                 <div className="eb-between ink-type">
-                  <small>แตะคำเพื่อดูความหมาย Eng→Eng · ปัดซ้าย/ขวาเพื่อเปลี่ยนหน้า</small>
-                  {typeSize}
+                  <small>แตะคำเพื่อดูความหมายภาษาอังกฤษและบันทึก</small>
                 </div>
               </div>
             </div>
           )}
 
-          {!preview && !scrollMode && (
+          {!preview && !scrollMode && !external && (
             <>
               <nav className="ink-nav" aria-label="เปลี่ยนหน้า">
                 <button className="eb-tool" disabled={page === 1} onClick={() => move(page - 1)}>← ก่อนหน้า</button>
@@ -700,11 +755,19 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
         </>
       )}
 
+      {!preview && <LoanStatus book={book}/>}
       {detail && <Credits book={book} detail={detail} />}
+      {editions.length > 0 && <nav className="ink-versions camp-paper" aria-label="ฉบับอื่นของหนังสือ">
+        <b>ฉบับอื่นของเรื่องนี้</b>
+        {editions.map(ed => <a href={'#/read/' + ed.id} key={ed.id}>
+          <span lang="en">{ed.title}</span><small>{ed.pages} หน้า · {p.books?.[ed.id]?.at ? 'อ่านต่อ' : 'เปิดอ่าน'} ↗</small>
+        </a>)}
+      </nav>}
       {book.pdf && (
         <details className="ink-credit">
           <summary>{book.pdf.publisher} · ที่มาและพจนานุกรม</summary>
           <p>เอกสารภาษาอังกฤษจาก <a href={book.pdf.url} target="_blank" rel="noreferrer">{book.pdf.publisher}</a> · ระดับโดยประมาณ {book.level} · ประมาณ {book.words.toLocaleString()} คำ · ตัวอย่างและคำถามฝึกเขียนโดย Early Bird</p>
+          {book.pdf.rights && <p lang="en">{book.pdf.rights}</p>}
           <p>คำอธิบายบางส่วนคัดเลือกจาก <a href="https://en-word.net/" target="_blank" rel="noreferrer">Open English Wordnet 2025</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></p>
         </details>
       )}
@@ -713,7 +776,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
         <WordPopover
           pick={pick}
           meaning={typeof meaning === 'string' ? meaning : ''}
-          page={page}
+          page={pickedPage}
           book={book}
           close={() => setPick(undefined)}
         />

@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { HAS_SERVER, playBlob, stopAll, TUTOR_API } from './audio';
-import { type ChatLine, coachContext, getMemory, useCoachId } from './coachMemory';
+import { type ChatLine, coachContext, extractMistakesFromReply, getMemory, useCoachId } from './coachMemory';
 import { idToken } from './membership';
 import { useStore } from './store';
-import { transcribe, useRecorder } from './speech';
+import { hasVoice, transcribe, useRecorder } from './speech';
 import { recordPractice } from './reading';
 import { go } from './ui';
 import { todayISO } from './dates';
@@ -13,7 +13,7 @@ export { Listen };
 
 type Partner = 'guest' | 'coworker';
 
-export function Coach({ task, mode = 'feedback', partner }: { task: string; mode?: 'meaning' | 'feedback'; partner?: Partner }) {
+export function Coach({ task, mode = 'feedback', partner, learnerText }: { task: string; learnerText?:string; mode?: 'meaning' | 'feedback'; partner?: Partner }) {
   const uid = useCoachId();
   const { p } = useStore();
   const [answer, set] = useState('');
@@ -60,6 +60,10 @@ export function Coach({ task, mode = 'feedback', partner }: { task: string; mode
         set(result);
       }
       if (!result.trim()) throw new Error();
+      const sample = follow || learnerText;
+      if (learnerText && sample && !aborter.signal.aborted && getMemory(uid).remember) {
+        extractMistakesFromReply(sample, result, 'Denali', uid);
+      }
       setChat([...turns, { role: 'assistant', content: result }]);
       set(''); setReply('');
     } catch {
@@ -143,6 +147,9 @@ export function ResponseBox({ id, label, task, example, sound, hint, partner, fo
   const [waiting, setWaiting] = useState(false);
   const [writing, setWriting] = useState('');
   const [clip, setClip] = useState<{ blob: Blob; seconds: number }>();
+  // Keep typed edits, replacing only the unedited transcript on another take.
+  const transcript = useRef<{before:string; after:string}>();
+  const stopping = useRef(false);
   const [note, setNote] = useState('');
   const [finished, setFinished] = useState(false);
   const section=useReplyViewport(finished);
@@ -158,23 +165,28 @@ export function ResponseBox({ id, label, task, example, sound, hint, partner, fo
   const valid = (text.match(/[a-z]+(?:['’][a-z]+)*/gi)?.length ?? 0) >= minimumWords && !/[\u0E00-\u0E7F]/.test(text);
   const ready = !rec.rec && !waiting && (valid || (!!clip && !text));
   const stopRecord = async () => {
+    if (stopping.current) return;
+    stopping.current = true;
     setWaiting(true);
     try {
       const result = await rec.stop();
-      if (result.seconds < 0.5 || !result.blob.size || !result.timeline.some(n => n > -55)) {
+      if (!hasVoice(result)) {
         setNote('ยังไม่ได้ยินเสียง ลองพูดใกล้ไมค์ขึ้นหรือพิมพ์แทนได้');
       } else {
         setClip(result);
         const tr = await transcribe(result.blob, s, result.webText);
         const heard = tr.text.trim();
         if (heard) {
-          setWriting(prev => (prev.trim() ? `${prev.trim()} ${heard}` : heard));
-          setNote('ถอดเสียงเรียบร้อยแล้ว กดส่งเพื่อรับคำแนะนำจาก Mr.Pete ได้เลย!');
+          const before = writing.trim();
+          const after = (before ? before + ' ' + heard : heard).slice(0,400);
+          transcript.current = {before, after};
+          setWriting(after);
+          setNote('ถอดเสียงแล้ว ตรวจข้อความก่อนส่งได้เลย');
         } else {
           setNote('อัดเสียงแล้ว · พิมพ์เพิ่มสั้น ๆ ถ้าอยากให้ Mr.Pete ช่วยปรับประโยค');
         }
       }
-    } finally { setWaiting(false); onRecording?.(false); }
+    } finally { stopping.current = false; setWaiting(false); onRecording?.(false); }
   };
   useEffect(() => {
     if (!rec.rec) return;
@@ -194,7 +206,7 @@ export function ResponseBox({ id, label, task, example, sound, hint, partner, fo
   return <section ref={section} className="eb-response">
     {!finished && <>
       <label className="eb-say">ตอบเป็นภาษาอังกฤษสั้น ๆ ก็ได้
-        <textarea lang="en" placeholder="Type a reply or record your voice…" rows={2} disabled={rec.rec} value={writing} maxLength={400}
+        <textarea lang="en" placeholder="Type a reply or record your voice…" rows={2} disabled={rec.rec || waiting} value={writing} maxLength={400}
           onChange={e => setWriting(e.target.value)} /></label>
       {canPlan && (autoReview ? <small className="planned-review">ระบบจะนัดทวนพรุ่งนี้เมื่อส่งคำตอบ</small> :
         <label className="review-choice"><input type="checkbox" checked={again} onChange={e=>setAgain(e.currentTarget.checked)}/>
@@ -205,7 +217,14 @@ export function ResponseBox({ id, label, task, example, sound, hint, partner, fo
         <button type="button" className="eb-tool" disabled={waiting} aria-pressed={rec.rec} onClick={async () => {
           if (rec.rec) return stopRecord();
           dispatchEvent(new Event('eb-listen')); stopAll(); setNote(''); setWaiting(true);
-          try { await rec.start(); } finally { setWaiting(false); }
+          try {
+            if (await rec.start()) {
+              const last = transcript.current;
+              if (last && writing === last.after) setWriting(last.before);
+              transcript.current = undefined;
+              setClip(undefined);
+            }
+          } finally { setWaiting(false); }
         }}>{rec.rec ? '■ หยุดอัด' : waiting ? 'รอสักครู่…' : clip ? '● อัดใหม่' : '● อัดเสียง'}</button>
         {rec.rec && <meter aria-label="ความดัง" min="-70" max="0" value={Math.max(-70, rec.db)} />}
         {clip && !rec.rec && <button className="eb-link" onClick={() => playBlob(clip.blob)}>ฟังตัวเอง · {clip.seconds.toFixed(1)} วิ</button>}
@@ -214,7 +233,7 @@ export function ResponseBox({ id, label, task, example, sound, hint, partner, fo
       </div>
       {help && <p lang="en" className="eb-note">{hint}</p>}
       {(rec.err || note) && <p role="alert">{rec.err ? 'ใช้ไมค์ไม่ได้ ลองตรวจสิทธิ์ไมโครโฟนหรือพิมพ์แทน' : note}</p>}
-      <small>เสียงอยู่แค่หน้านี้ อัดได้ 60 วินาที · เก็บคำตอบที่พิมพ์ในประวัติการฝึก</small>
+      <small>อัดได้ 60 วินาที · ระบบถอดเสียงอาจส่งเสียงไปประมวลผล เก็บเฉพาะข้อความที่ส่งในประวัติฝึก</small>
       {previous && !rec.rec && <details><summary>ดูที่ตอบไปวันนี้</summary><p lang="en">{previous.response || 'บันทึกว่าฝึกด้วยเสียงแล้ว'}</p></details>}
     </>}
     {finished && <div className="eb-compare">
@@ -226,7 +245,7 @@ export function ResponseBox({ id, label, task, example, sound, hint, partner, fo
       <div className="eb-actions"><Listen line={example} src={sound} title="ฟังแล้วพูดตาม" />
         <button className="eb-link" onClick={() => { setFinished(false); setClip(undefined); setHelp(false); onRetry?.(); }}>ลองตอบอีกแบบ</button></div>
       {followup}
-      {valid && <Coach partner={partner} task={`English practice. Situation or question: ${task}\nLearner's reply: ${text}\nOne possible model answer (other answers can be correct): ${example}`} />}
+      {valid && <Coach partner={partner} learnerText={id.startsWith("table-") ? text : undefined} task={`English practice. Situation or question: ${task}\nLearner's reply: ${text}\nOne possible model answer (other answers can be correct): ${example}`} />}
     </div>}
   </section>;
 }

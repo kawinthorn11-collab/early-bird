@@ -11,6 +11,6 @@ export function shuffled(q: MCQ): MCQ {
 // Keep the tiles still while the learner taps. A random shuffle may otherwise offer the answer in order.
 export function chunkDeck(chunks:string[]) {
   const deck=shuffle(chunks);
-  if (deck.every((tile,i)=>tile===chunks[i])) deck.push(deck.shift()!);
+  if (deck.length > 1 && deck.every((tile,i)=>tile===chunks[i])) deck.push(deck.shift()!);
   return deck;
 }

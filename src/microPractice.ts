@@ -30,6 +30,7 @@ export function practicePath(key:string) {
   if (handle.startsWith('mini-')) return stagePath(handle.slice(5));
   if (handle.startsWith('guide-')) return guidePath(Number(handle.slice(6)));
   if (handle.startsWith('final-')) return checkPath(Number(handle.slice(6)));
+  if (handle.startsWith('table-')) return '/shift-loop/' + handle.slice(6);
   if (handle.startsWith('shift-')) return '/shift/' + handle.slice(6);
   if (handle.startsWith('retell-')) return '/read/' + handle.slice(7);
   return '/journal';

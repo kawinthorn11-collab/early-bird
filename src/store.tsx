@@ -14,7 +14,7 @@ export const SRS_DAYS = [1, 3, 7, 16];
 export const dateKey = todayISO;
 
 export const defaultSettings = (): Settings => ({
-  profile: defaultProfile(), name: '', theme: 'auto', music: false, musicTrack: 'focus', musicVol: 0.4, sfx: true, season: 'auto',
+  profile: defaultProfile(), name: '', theme: 'auto', music: false, musicTrack: 'trail', musicVol: 0.35, focusAuto: false, sfx: true, season: 'auto',
   stt: 'auto', aiModel: 'nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b',
 });
 
@@ -76,7 +76,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       try { localStorage.setItem(S_AT, String(Date.now())); } catch {}
     }
     setS((old) => { const next = { ...old, ...patch };
-      if ('music' in patch) next.focusAuto = !!patch.music && next.musicTrack === 'focus';
+      if ('music' in patch) next.focusAuto = !!patch.music;
       void idbSet('settings', next).catch(() => {}); return next; });
   };
 

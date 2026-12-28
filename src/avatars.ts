@@ -1,10 +1,15 @@
-// The animal avatars a learner can pick; images are public/avatars/<id>.jpg, drawn with Google Flow for this app.
 import { asset } from './audio';
 
-export const AVATARS = [
-  ['husky', 'ไซบีเรียน'], ['cat', 'แมวส้ม'], ['dog', 'โกลเด้น'], ['rabbit', 'กระต่าย'], ['fox', 'จิ้งจอก'], ['panda', 'แพนด้า'], ['koala', 'โคอาล่า'],
-  ['owl', 'นกฮูก'], ['penguin', 'เพนกวิน'], ['redpanda', 'แพนด้าแดง'], ['otter', 'นาก'], ['hedgehog', 'เม่น'], ['elephant', 'ช้าง'],
-  ['tiger', 'เสือ'], ['lion', 'สิงโต'], ['bear', 'หมี'], ['deer', 'กวางเรนเดียร์'], ['raccoon', 'แรคคูน'], ['sloth', 'สลอธ'], ['frog', 'กบ'], ['hamster', 'แฮมสเตอร์'],
-] as const;
+export const AVATARS = [['pig', 'หมูน้อย'], ['shiba', 'ชิบะ'], ['husky', 'ฮัสกี้']] as const;
 export type AvatarId = (typeof AVATARS)[number][0];
-export const avatarSrc = (id?: string) => (id && AVATARS.some(([a]) => a === id) ? asset(`avatars/${id}.jpg`) : null);
+export const POSES = {
+  hello: 'ทักทาย', hike: 'นักเดินทาง', listen: 'ฟังเพลง', read: 'อ่านหนังสือ', win: 'ดีใจ', hungry: 'หิวแล้ว',
+} as const;
+export type PetPose = keyof typeof POSES;
+
+// Older accounts still own their name, food and rewards. Only the drawing changes.
+export const companionId = (id?: string): AvatarId =>
+  id === 'husky' ? 'husky' : ['dog', 'fox', 'shiba'].includes(id ?? '') ? 'shiba' : 'pig';
+export const companionName = (id?: string) => AVATARS.find(([a]) => a === companionId(id))![1];
+export const avatarSrc = (id?: string, pose: PetPose = 'hello', small = false) =>
+  asset((small && import.meta.env.PROD ? 'thumbs/' : 'camp/') + companionId(id) + '-' + (Object.hasOwn(POSES, pose) ? pose : 'hello') + '.webp');

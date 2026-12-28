@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { speak, stopAll } from './audio';
+import { speak, stopAll, type Voice } from './audio';
 
-export function Listen({ line, src, slow = false, title, onListen, onProgress }: {
-  line: string; src?: string; slow?: boolean; title?: string; onListen?: () => void; onProgress?: (seconds:number|null)=>void;
+export function Listen({ line, src, voice = 'will', slow = false, title, onListen, onProgress, onEnded, onUnavailable }: {
+  line: string; src?: string; voice?: Voice; slow?: boolean; title?: string; onListen?: () => void; onEnded?: () => void; onUnavailable?: () => void; onProgress?: (seconds:number|null)=>void;
 }) {
   const [playing, set] = useState(false);
   const [error, warn] = useState(false);
@@ -13,16 +13,17 @@ export function Listen({ line, src, slow = false, title, onListen, onProgress }:
     addEventListener('eb-listen', reset);
     return () => { removeEventListener('eb-listen', reset); run.current++; };
   }, [line, src]);
-  return <><button type="button" className="eb-tool eb-play" aria-pressed={playing} onClick={async () => {
+  return <><button type="button" className="eb-tool eb-play" data-start-audio aria-pressed={playing} onClick={async () => {
     dispatchEvent(new Event('eb-listen'));
     stopAll();
     if (playing) return;
     const id = ++run.current;
     set(true);
     try {
-      await speak(line, 'will', {
+      await speak(line, voice, {
         slow, src, onProgress, onStart: () => { if (run.current === id) onListen?.(); },
-        onUnavailable: () => { if (run.current === id) warn(true); },
+        onEnded: () => { if (run.current === id) onEnded?.(); },
+        onUnavailable: () => { if (run.current === id) { warn(true); onUnavailable?.(); } },
       });
     }
     finally { if (run.current === id) set(false); }

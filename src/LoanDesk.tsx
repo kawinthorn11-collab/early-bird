@@ -11,9 +11,8 @@ type Desk = {
 const Context = createContext<Desk | null>(null);
 export const useLoans = () => useContext(Context)!;
 
-// V2 Zero-Friction Reading: public-domain & open-license books open in 1 tap with no
-// 3-book checkout gate or network loading wall. Existing loan state stays synced quietly
-// in the background so legacy components and Cloudflare D1 circulation remain compatible.
+// Borrowing a book is an explicit action. Opening it never occupies a loan slot.
+// The server is authoritative for the three slots, due dates and receipts.
 export function LoanDesk({ children, view }: { children: ReactNode; view: string | null }) {
   const active = view !== null;
   const route = useRef(view);
@@ -37,7 +36,7 @@ export function LoanDesk({ children, view }: { children: ReactNode; view: string
   }, [notice]);
 
   const run = useCallback(async (data: Request) => {
-    if (!member || member === 'guest' || writing.current) return true;
+    if (!member || member === 'guest' || writing.current) return false;
     const action = data.action !== 'list';
     const seq = ++sequence.current;
     if (action) { writing.current = true; setBusy(true); say(''); }
@@ -48,14 +47,15 @@ export function LoanDesk({ children, view }: { children: ReactNode; view: string
       const checked = performance.now();
       setShelf({ owner: member, now: result.now, loans: result.loans, checked, view: route.current });
       setTick(checked);
-      say('');
+      say(result.error === 'full' ? 'ชั้นยืมเต็มแล้ว คืนสักเล่มก่อนยืมเพิ่ม'
+        : result.error === 'reborrowed' ? 'มีการยืมเล่มนี้ใหม่แล้ว โปรดตรวจวันคืนอีกครั้ง' : '');
       if (action) {
         setNotice(!result.error && data.action === 'return' ? { owner: member, book: data.book } : undefined);
         channel.current?.postMessage('changed');
       }
       return !result.error;
     } catch {
-      // Never block open-access reading when the optional loan desk is unreachable.
+      if (valid()) say('เชื่อมต่อชั้นยืมไม่ได้ คุณยังเปิดอ่านหนังสือได้');
       return false;
     } finally {
       if (action && valid()) { writing.current = false; setBusy(false); }
@@ -80,9 +80,11 @@ export function LoanDesk({ children, view }: { children: ReactNode; view: string
     }
     refresh();
     const timer = window.setInterval(check, 60000);
+    const clock = window.setInterval(() => { if (!document.hidden) setTick(performance.now()); }, 15000);
     document.addEventListener('visibilitychange', check);
     return () => {
       window.clearInterval(timer);
+      window.clearInterval(clock);
       channel.current?.close(); channel.current = undefined;
       document.removeEventListener('visibilitychange', check);
     };
@@ -97,7 +99,7 @@ export function LoanDesk({ children, view }: { children: ReactNode; view: string
       member,
       loans,
       now,
-      status: 'ready',
+      status: member === 'guest' ? 'visitor' : !member ? 'loading' : mine ? 'ready' : message ? 'error' : 'loading',
       busy,
       message,
       returned: notice && notice.owner === member && !loans.some(l => l.book === notice.book) ? notice.book : '',

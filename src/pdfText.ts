@@ -31,3 +31,46 @@ export function readingBlocks(lines: string, book: string) {
   if(chunk)blocks.push(chunk);
   return blocks;
 }
+
+/** Preserve punctuation, even in tables, and cap text passed to the device voice. */
+export function speechSegments(block: string) {
+  const max = 170;
+  const sentences = typeof Intl.Segmenter === 'function'
+    ? Array.from(new Intl.Segmenter('en',{granularity:'sentence'}).segment(block), x=>x.segment)
+    : block.split(/(?<=[.!?])\s+/);
+  const result:string[]=[];
+  for (const sentence of sentences) {
+    let rest = sentence.trim();
+    while (rest.length > max) {
+      const space = rest.lastIndexOf(' ',max);
+      const end = space > 0 ? space : max;
+      result.push(rest.slice(0,end));
+      rest=rest.slice(end).trimStart();
+    }
+    if (rest) result.push(rest);
+  }
+  return result;
+}
+
+export type SpacingHints = Record<number, [number, number[]]>;
+
+/** Restore only missing spaces in a matching OCR layer. Never change a letter. */
+export function spacedPdfItems<T extends {str:string}>(items:T[], hint?:SpacingHints[number]):T[] {
+  if (!hint) return items;
+  const letters = items.map(item => item.str).join('').replace(/[^a-zA-Z0-9]/g,'');
+  let hash = 5381;
+  for (let i=0; i<letters.length; i++) hash = (hash*33 + letters.charCodeAt(i)) >>> 0;
+  if (hash !== hint[0]) return items;
+  const offsets = new Set(hint[1]);
+  let pos=0;
+  return items.map(item=>{
+    let str='';
+    for (const char of item.str) {
+      if (/[a-zA-Z0-9]/.test(char)) {
+        if (offsets.has(pos++) && str && !/\s$/.test(str)) str+=' ';
+      }
+      str+=char;
+    }
+    return str===item.str ? item : {...item,str};
+  });
+}

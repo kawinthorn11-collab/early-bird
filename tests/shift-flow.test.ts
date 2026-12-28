@@ -1,0 +1,91 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import followups from '../content/shift-followup.json';
+import { addDays, todayISO } from '../src/dates';
+import { rounds, practicePath } from '../src/microPractice';
+import { activitiesOf } from '../src/notionActivity';
+import { pantry } from '../src/petCare';
+import { emptyProgress } from '../src/store';
+import { saveWord, recordPractice } from '../src/reading';
+import { gap, finishCatch, finishBlitz, finishExchange, followup, makeBlitz, nextVoice, restaurantDrill, suggestShift, helped } from '../src/shiftSession';
+import { mergeProgress } from '../src/syncMerge';
+import { hasVoice, tokens, unheard } from '../src/speech';
+import { isPracticeRoute } from '../src/studyTimer';
+
+const today = todayISO();
+assert.deepEqual(Object.keys(followups).sort(), rounds.map(r=>r.id).sort());
+assert.equal(new Set(rounds.map(r=>followup(r).line)).size, 60);
+for (const r of rounds) {
+  const turn = followup(r);
+  assert.ok(turn.line !== r.line && turn.answer !== r.answer && turn.hint);
+  assert.doesNotMatch(turn.line + turn.answer + turn.hint, /[ก-๙]/);
+  for (const part of ['answer','line'] as const) {
+    const audio = readFileSync('public/' + nextVoice(r.id,part));
+    assert.ok(audio.includes('OpusHead') && audio.length > 2500);
+  }
+  const exercise = restaurantDrill(r);
+  assert.equal(exercise.prompt.replace('_____', exercise.answer), r.answer);
+  assert.equal(new Set(exercise.options).size, 3);
+  assert.ok(exercise.options.includes(exercise.answer));
+  assert.equal(practicePath('table-' + r.id + '/' + today), '/shift-loop/' + r.id);
+}
+assert.equal(hasVoice({ seconds:0.8, timeline:[-80,-70,-90,-89], blob:new Blob(['silence']) }), false);
+assert.equal(hasVoice({ seconds:0.9, timeline:[-58,-19,-24,-28], blob:new Blob(['voice']) }), true);
+assert.deepEqual(tokens("I’ll see."), ["i'll","see"]);
+assert.equal(unheard("I’ll check.", "I'll check!").size, 0);
+assert.equal(gap('The price of ice.', 'ice'), 'The price of _____.');
+assert.equal(gap('The price!', 'ice'), undefined);
+assert.equal(gap("Where’s the cafe?", "where's"), '_____ the cafe?');
+
+const p = emptyProgress();
+const first = suggestShift(p,true);
+finishExchange(p,first.id,false);
+assert.equal(p.xp,0);
+assert.equal(p.recall?.[first.id], undefined);
+finishCatch(p,first.id);
+finishCatch(p,first.id);
+assert.equal(p.xp,5);
+assert.notEqual(suggestShift(p,true).id, first.id);
+assert.equal(helped(p,first.id),false);
+assert.equal(pantry(p).length,1);
+assert.equal(activitiesOf(p).filter(i=>i.key.startsWith('catch:')).length,1);
+assert.ok(!p.practice || !Object.keys(p.practice).length);
+
+const m = {id:'abc', pattern:'Verb form', wrong:'I am agree', fix:'I agree', count:1, lastSeen:today};
+saveWord(p,{word:'ice', sentence:'They want ice.', meaning:'Frozen water.'});
+const deck = makeBlitz(p,[m,{...m,id:'xyz',resolved:true}]);
+assert.equal(deck.length,6);
+assert.equal(deck.filter(i=>i.id.startsWith('fix-')).length,1);
+assert.ok(deck.some(i=>i.prompt === 'They want _____.'));
+assert.ok(deck.every(c=>c.options.includes(c.answer) && new Set(c.options).size===3));
+assert.deepEqual(deck,makeBlitz(p,[m]));
+assert.notDeepEqual(deck,makeBlitz(p,[m],1));
+finishBlitz(p,5,5);
+finishBlitz(p,6,3);
+assert.equal(p.xp,5);
+finishBlitz(p,6,4);
+finishBlitz(p,6,6);
+assert.equal(p.xp,15);
+assert.equal(pantry(p).length,2);
+assert.equal(activitiesOf(p).filter(i=>i.path === '/shift-loop/blitz').length,1);
+
+const a=emptyProgress(), b=emptyProgress();
+const writePractice = (state: typeof a, prefix:string) => recordPractice(state,prefix+first.id,'lesson','PRIVATE ANSWER',false);
+writePractice(a,'table-');
+writePractice(b,'shift-');
+assert.equal(mergeProgress(a,b).xp,10);
+finishExchange(a,first.id,true);
+assert.equal(a.recall?.[first.id].due,addDays(today,1));
+assert.equal(a.practice?.['table-'+first.id+'/'+today].due,addDays(today,1));
+assert.equal(pantry(a).length,1);
+writePractice(a,'shift-');
+writePractice(b,'table-');
+finishExchange(a,first.id,false);
+assert.equal(a.xp,10);
+assert.equal(b.xp,10);
+assert.equal(helped(a,first.id),true);
+const logs = activitiesOf(a);
+assert.ok(logs.some(i=>i.path==='/shift-loop/'+first.id && i.detail?.includes(followup(first).line)));
+assert.doesNotMatch(JSON.stringify(logs),/PRIVATE ANSWER/);
+for (const path of ['#/shift-loop','#/shift-loop/rescue/welcome','#/shift-loop/blitz','#/radio']) assert.ok(isPracticeRoute(path));
+console.log('60 follow-up conversations, 120 audio files, review decks and daily rewards passed');

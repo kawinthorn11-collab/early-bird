@@ -1,7 +1,7 @@
-// The focus MP3 streams from the same Worker as the learning log. Other tracks are synthesized locally.
+// Download only the selected instrumental. Other sounds use the local focus file or Web Audio.
 // Every track is wordless on purpose: lyrics are what interferes with reading (Vasilev et al. 2018 meta-regression).
 
-export type TrackId = 'focus' | 'xmas' | 'snow' | 'fireside' | 'hearth' | 'silent' | 'green' | 'candle' | 'star' | 'flakes' | 'alpha' | 'theta' | 'breathe';
+export type TrackId = 'trail' | 'cafe' | 'sky' | 'focus' | 'xmas' | 'snow' | 'fireside' | 'hearth' | 'silent' | 'green' | 'candle' | 'star' | 'flakes' | 'alpha' | 'theta' | 'breathe';
 type Stop = () => void;
 /** `bpm`: quarter notes per minute for the composed pieces. */
 type Track = { name_th: string; note_th: string; start: (c: AudioContext, out: AudioNode) => Stop; bpm?: number };
@@ -470,7 +470,63 @@ function quietStream(c: AudioContext, out: AudioNode): Stop {
   };
 }
 
+export const CAMP_MUSIC = ['trail', 'cafe', 'sky'] as const;
+type CampTrack = (typeof CAMP_MUSIC)[number];
+
+function campTrack(id: CampTrack) {
+  return (c: AudioContext, out: AudioNode): Stop => {
+    // A single decoded loop avoids range requests and tiny gaps on every repeat.
+    const controller = new AbortController();
+    const song = c.createBufferSource();
+    const gain = c.createGain();
+    gain.gain.value = 0;
+    const base = (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? '/';
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
+    let closed = false;
+    void (async () => {
+      try {
+        const res = await fetch(base + 'camp/' + id + '.mp3', { signal:controller.signal });
+        if (!res.ok) throw new Error('missing track');
+        const buffer = await c.decodeAudioData(await res.arrayBuffer());
+        if (closed) return;
+        song.buffer = buffer;
+        song.loop = true;
+        song.connect(gain).connect(out);
+        gain.gain.setTargetAtTime(0.72, c.currentTime, 0.25);
+        song.start();
+      } catch {
+        if (!closed) dispatchEvent(new Event(FOCUS_EVENT));
+      } finally { window.clearTimeout(timeout); }
+    })();
+    return () => {
+      closed = true;
+      controller.abort();
+      window.clearTimeout(timeout);
+      if (song.buffer) {
+        gain.gain.setTargetAtTime(0, c.currentTime, 0.045);
+        song.stop(c.currentTime + 0.24);
+      }
+      window.setTimeout(() => { song.disconnect(); gain.disconnect(); }, 300);
+    };
+  };
+}
+
 export const TRACKS: Record<TrackId, Track> = {
+  trail: {
+    name_th: 'Morning Trail',
+    note_th: 'มาริมบาจังหวะสนุกสำหรับเกมฝึกฟัง แต่งใหม่ให้โฟกัสกับประโยคสั้น ๆ',
+    start: campTrack('trail'),
+  },
+  cafe: {
+    name_th: 'Denali Café',
+    note_th: 'กีตาร์และเปียโนไฟฟ้าจังหวะเบา แต่งใหม่ให้ผ่อนคลายระหว่างซ้อมบทสนทนา',
+    start: campTrack('cafe'),
+  },
+  sky: {
+    name_th: 'Northern Lights',
+    note_th: 'เปียโนช้า ๆ แต่งใหม่สำหรับช่วงอ่านหนังสืออย่างสงบ',
+    start: campTrack('sky'),
+  },
   focus: {
     name_th: '🎧 Denali · เสียงความถี่เบามาก',
     note_th: 'เสียงพื้นหลังความถี่เบามาก เล่นได้ทันทีแบบออฟไลน์ วนลูปนุ่มนวล และลดเสียงอัตโนมัติเมื่อฟังเสียงอ่านหรือเปิดไมค์ ช่วยให้โฟกัส',
@@ -544,18 +600,26 @@ let stopCurrent: Stop | null = null;
 let volume = 0.4;
 let ducked = false;
 let speechDucked = false;
+let narrating = false;
+let videoActive = false;
+let hidden = false;
 let speechWatch: number | undefined;
 let speechReleaseTimer: number | undefined;
 
-// Perceptual curve + automatic speech ducking (-10 dB ≈ 0.32x) and full mic mute.
+// Perceptual curve, voice priority and full mic mute.
 const level = () => {
-  if (ducked) return 0;
+  if (ducked || videoActive || hidden) return 0;
   const base = Math.pow(Math.max(0, Math.min(1, volume)), 1.15) * 0.5;
-  return speechDucked ? base * 0.32 : base;
+  return speechDucked || narrating ? base * 0.24 : base;
 };
 
 function apply(tau = 0.18) {
   if (ctx && master) master.gain.setTargetAtTime(level(), ctx.currentTime, tau);
+}
+
+function updateVisibility() {
+  hidden = document.hidden;
+  apply(hidden ? 0.01 : 0.22);
 }
 
 function updateSpeechWatch(active: boolean) {
@@ -563,11 +627,18 @@ function updateSpeechWatch(active: boolean) {
   if (!active) {
     if (speechWatch) { window.clearInterval(speechWatch); speechWatch = undefined; }
     if (speechReleaseTimer) { window.clearTimeout(speechReleaseTimer); speechReleaseTimer = undefined; }
-    speechDucked = false;
+    document.removeEventListener('visibilitychange', updateVisibility);
+    speechDucked = videoActive = false;
     return;
   }
   if (speechWatch) return;
+  document.addEventListener('visibilitychange', updateVisibility);
+  updateVisibility();
   speechWatch = window.setInterval(() => {
+    // Embedded YouTube media cannot be inspected cross-origin. Stay quiet while its player is open.
+    const video = !!document.querySelector('iframe[src*="youtube"]')
+      || [...document.querySelectorAll('video,audio')].some(el => el instanceof HTMLMediaElement && !el.paused && !el.muted);
+    if (video !== videoActive) { videoActive = video; apply(video ? 0.02 : 0.25); }
     const speaking = (typeof document !== 'undefined' && !!document.querySelector('.eb-play[aria-pressed="true"]'))
       || ('speechSynthesis' in window && window.speechSynthesis.speaking);
     if (speaking) {
@@ -601,7 +672,7 @@ export function playMusic(track: TrackId | null, vol = volume) {
 export function setMusicVolume(v: number) { volume = v; apply(); }
 
 /** Silence the music while the microphone is recording so it never leaks into the transcript. */
-export function duckMusic(on: boolean) { ducked = on; apply(0.1); }
+export function duckMusic(on: boolean) { ducked = on; apply(on ? 0.006 : 0.20); }
 
-/** Softly duck music (-10 dB) while narration or TTS speaks. */
-export function duckForSpeech(on: boolean) { speechDucked = on; apply(on ? 0.12 : 0.25); }
+/** Softly duck music while narration or TTS speaks. */
+export function duckForSpeech(on: boolean) { narrating = on; apply(on ? 0.035 : 0.28); }

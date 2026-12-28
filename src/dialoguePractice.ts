@@ -12,7 +12,7 @@ export const rolePath=(key:string,denali=false)=>'/path/roles/'+(denali?'denali/
 export const roleId=(key:string,guided=false)=>(guided?'job-':'role-')+key;
 export const roleKey=(id:string)=>/^(?:role|job)-([A-Z]\d\d-[1-3])(?:\/|$)/.exec(id)?.[1];
 // Keep separate replies to the two prompts, with one daily reward for the shared scene.
-export const practiceCredit=(key:string)=>key.replace(/^job-/, 'role-');
+export const practiceCredit=(key:string)=>key.replace(/^job-/, 'role-').replace(/^table-/, 'shift-');
 export const jobVoice=(key:string,part:'prompt'|'answer'|'variation'|'model')=>'denali/usage/'+key+'-job-'+part+'.mp3';
 export const roleVoice=(key:string,part:'answer'|'extra'|number)=>'denali/partners/'+key+'-'+part+'.mp3';
 export function roleRounds(ep:Episode):Round[] {

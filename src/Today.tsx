@@ -17,11 +17,11 @@ export function TodayPage({ unit }: { unit?: string }) {
   return <Lodge unitId={unit} extras={<Suspense fallback={null}><DayPlan stop={t.now} lessonDone={t.doneToday} /><Phrases /></Suspense>} />;
 }
 
-/** Today's list: the path lesson plus one shadowing clip, one teaching clip and one song. */
+/** Today's list: the path lesson plus one shadowing clip and one teaching clip. */
 function DayPlan({ stop, lessonDone }: { stop: Stop; lessonDone: boolean }) {
   const { p } = useStore();
   const today = todayISO();
-  const clips = clipsForDay(stop.day);
+  const clips = clipsForDay(stop.day).filter(c => c.kind !== 'song');
   if (!clips.length) return null;
   const done = [lessonDone, ...clips.map((c) => clipDone(p, c.id, today))];
   return (
@@ -58,22 +58,21 @@ export function MorePage({ find }: { find: () => void }) {
     history.replaceState({ ...history.state, ebMenu: i }, '');
   };
   return (
-    <div className="study-map">
+    <div className="study-map camp-page">
       <div className="eb-between">
-        <h1>ศูนย์รวมเครื่องมือ</h1>
+        <h1>เมนูทั้งหมด</h1>
         <button type="button" className="eb-tool" onClick={find}><Icon name="search" size={18} /> ค้นหาทั้งเว็บ</button>
       </div>
 
-      <div className="more-v2-strip">
-        <button type="button" className="eb-paper more-v2-card" onClick={() => go('/shift-loop')}>
-          <span aria-hidden="true">⚡</span>
-          <span><b>เข้ากะเดนาลี 90 วิ</b><small>โหมดโฟกัส ฟัง-พูดไมค์-AI สด</small></span>
-          <Icon name="next" size={16} />
+      <div className="camp-games">
+        <button type="button" className="camp-paper camp-game" onClick={() => go('/ear')}>
+          <i><Icon name="headset" size={23}/></i><span><b>ฟังแล้วเลือก</b><small>เกมฟัง 3 ข้อ</small></span><Icon name="next" size={16}/>
         </button>
-        <button type="button" className="eb-paper more-v2-card" onClick={() => go('/radio')}>
-          <span aria-hidden="true">🎧</span>
-          <span><b>วิทยุฝึกฟังเดินเล่น</b><small>ฟัง-พูดตามแบบไม่ต้องมองจอ</small></span>
-          <Icon name="next" size={16} />
+        <button type="button" className="camp-paper camp-game" data-icon="speak" onClick={() => go('/shift-loop')}>
+          <i><Icon name="cutlery" size={23}/></i><span><b>ซ้อมกะที่ร้าน</b><small>ฟัง พูดตาม แล้วตอบเอง</small></span><Icon name="next" size={16}/>
+        </button>
+        <button type="button" className="camp-paper camp-game" data-icon="speech" onClick={() => go('/radio')}>
+          <i><Icon name="wave" size={23}/></i><span><b>วิทยุเดินเล่น</b><small>ฟังต่อเนื่อง เว้นช่วงให้ตอบ</small></span><Icon name="next" size={16}/>
         </button>
       </div>
 

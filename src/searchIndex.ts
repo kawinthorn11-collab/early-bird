@@ -27,6 +27,11 @@ const pages: Hit[] = [
   { kind:'page', to:'/path', mark:'trail', label:'บทเรียนหลัก', note:'แผนที่ด่าน BU และข้อสอบจำลอง' },
   { kind:'page', to:minutePath(LESSON_STOPS[0].id), mark:'clock', label:'ฝึก 1 นาที', note:'ฟัง เรียงคำ แล้วตอบเอง · ด่านแรก', extra:'minute สั้น เรียงประโยค' },
   { kind:'page', to:'/path/review', mark:'repeat', label:'ทวนบทเรียน', note:'นัดทวนข้อฝึกจากด่านหลัก', extra:'srs review' },
+  { kind:'page', to:'/ear', mark:'headset', label:'เกมฝึกฟัง', note:'ฟังและตอบ 3 ข้อในบทเรียน', extra:'listening ฝึกฟัง' },
+  { kind:'page', to:'/shift-loop', mark:'cutlery', label:'ซ้อมกะที่ร้าน', note:'ฝึกบทสนทนาในร้านอาหาร · 60 ฉาก', extra:'denali alaska' },
+  { kind:'page', to:'/shift-loop/rescue', mark:'clock', label:'ฟัง 30 วินาที', note:'ฟังแล้วเลือกใจความ 1 ข้อ' },
+  { kind:'page', to:'/shift-loop/blitz', mark:'repeat', label:'ทวน 6 ข้อ', note:'ทวนจุดพลาด คำศัพท์ และวลีที่ใช้ในร้าน' },
+  { kind:'page', to:'/radio', mark:'headset', label:'วิทยุเดินเล่น', note:'ฟังต่อเนื่องและเว้นช่วงตอบ', extra:'walk radio' },
   ...MORE.map(item => ({ kind:'page' as const, ...item })),
   { kind:'page', to:'/path/videos/short', mark:'play', label:'คลิปสั้น', note:'ฝึกฟังไม่เกิน 3 นาที' },
   ...TOPIC_SHORTCUTS.map(({key,label,icon}):Hit=>({

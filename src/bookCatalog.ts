@@ -3,19 +3,32 @@ import editions from '../content/editions.json';
 import type { Book } from './reading';
 
 export const PICTURE_BOOKS = catalog as Book[];
-export const PDF_BOOKS = editions as Book[];
+const allPdfs = editions as Book[];
+export const PDF_BOOKS = allPdfs.filter(b => !b.alternateOf);
+export const ALTERNATE_EDITIONS = allPdfs.filter(b => b.alternateOf);
+/** Keep old bookmarks, loans and word links attached to their own page numbers. */
+export function relatedEditions(b: Book) {
+  if (!b.pdf) return [];
+  const title = b.alternateOf ?? b.id;
+  return allPdfs.filter(x => x !== b && (x.alternateOf ?? x.id) === title);
+}
 export const BOOKS = [...PICTURE_BOOKS, ...PDF_BOOKS];
-export const findBook = (id: string) => BOOKS.find(b => b.id === id);
+export const findBook = (id: string) => BOOKS.find(b => b.id === id) ?? ALTERNATE_EDITIONS.find(b => b.id === id);
 export const bookFile = (id: string, file: string) => import.meta.env.BASE_URL + 'books/' + id + '/' + file;
 export const bookCoverUrl = (b: Book) => b.cover
   ? import.meta.env.BASE_URL + 'books/' + b.cover
   : b.pdf
     ? import.meta.env.BASE_URL + 'books/covers/' + b.id + '.webp'
-    : bookFile(b.id, '0.jpg');
+    : import.meta.env.PROD ? import.meta.env.BASE_URL + 'thumbs/' + b.id + '.webp' : bookFile(b.id, '0.jpg');
 export const pdfUrl = (id: string) => findBook(id)?.pdf?.url ?? bookFile(id, id + '.pdf');
 
+// Access policies can vary between titles on the same host, including ERIC.
+export function needsPublisherReader(book:Book) {
+  return !!book.pdf?.prefersRelay;
+}
+
 export const isTextbookRef = (b: Book) => !!b.pdf && b.pages > 250;
-export const isMicroWarmup = (b: Book) => !b.pdf && b.words < 80;
+export const isMicroWarmup = (b: Book) => !b.pdf && !b.original && b.words < 80;
 export const isVisualMagazine = (b: Book) =>
   !!b.pdf && (
     b.style === 'magazine'
@@ -29,11 +42,18 @@ export const isVisualMagazine = (b: Book) =>
 export const isIllustratedBook = (b: Book) => !b.pdf || isVisualMagazine(b);
 
 // Illustrated-first shelf ordering: engaging picture books & visual magazines first,
-// followed by practical guides/workbooks, micro warmups, and heavy BU reference textbooks last.
+// followed by practical guides/workbooks, micro warmups, and long reference textbooks last.
+export const DENALI_STORIES = PICTURE_BOOKS.filter(b => b.original);
+export const FIELD_EDITION = PDF_BOOKS.filter(b => b.series === 'field');
+export const isNewBook = (b: Book) => b.original || b.series === 'field';
 const featuredIds = [
+  '9101', '9102', '9103', '9104', '9105', '9106',
+  'pdf-lake-clark', 'pdf-speak-up', 'pdf-each-payday', 'pdf-food-beverage-esl',
+  '9107', '9108', '9109', '9110', '9111', '9112',
+  'pdf-living-interview', 'pdf-money-get-paid', 'pdf-arches-desert', 'pdf-yellowstone-bison', 'pdf-housekeeping-esl', 'pdf-budget-basics',
   'pdf-download-pdf', 'pdf-astrobiology-comic-issue-1', 'pdf-denali',
   'pdf-journey-through-the-heliosph', 'pdf-hubble-focus-black-holes-int', 'pdf-kenai',
-  'pdf-guardians-ozone-heroes-lowre', 'pdf-to-boldly-go-ocean-explorati', '0296',
+  'pdf-living-restaurant', 'pdf-to-boldly-go-ocean-explorati', '0296',
   'pdf-christmas-among-crevasses-ho', '0019', 'pdf-first-flight',
 ];
 

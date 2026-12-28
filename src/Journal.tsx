@@ -14,8 +14,8 @@ import { checkPath, dueStages, earned, finalId, nextInUnit, recommendedUnit, rou
 import { savedWords } from './reading';
 import { Icon, type SymbolName } from './Icon';
 import { petStatus } from './petCare';
-import { asset } from './audio';
-import { AVATARS } from './avatars';
+import { Companion } from './Companion';
+import { companionName } from './avatars';
 import './journal.css';
 
 const marks:Record<Activity['kind'],SymbolName>={
@@ -51,7 +51,7 @@ function ReviewPlan() {
           {first?'ทวนด่านนี้':due.length?'ทวนคำศัพท์':questions?'ทวนบทเรียน':graduated?'เรียนต่อหลักสูตร BU':gate?'เริ่มด่านท้ายหน่วย':'ฝึก 3 นาที'} <Icon name="arrow" size={18}/>
         </button>
       </div>
-      <img src={asset('denali/reading-pals.webp')} alt="หมูน้อยพีทกับพั้นช์กำลังอ่านหนังสือ" width="256" height="180"/>
+      <Companion size={169} pose="read"/>
     </div>
     {!!total && <div className="review-items">
       {!!questions && <button onClick={()=>go('/path/review')}><Icon name="trail"/><span>ข้อทวนจากบทเรียน · {questions} ข้อ</span><Icon name="next" size={16}/></button>}
@@ -115,7 +115,7 @@ function Timeline({list,db}:{list:Activity[];db?:string|null}) {
 export function Journal() {
   const {p,s}=useStore();
   const link=useNotion();
-  const list=useMemo(()=>activitiesOf(p,AVATARS.find(([id])=>id===s.avatar)?.[1])
+  const list=useMemo(()=>activitiesOf(p,companionName(s.avatar))
     .sort((a,b)=>b.date.localeCompare(a.date)||(b.at??0)-(a.at??0)),[p,s.avatar]);
   const passed=rounds.filter(r=>p.recall?.[r.id]).length;
   const medals=units.filter(u=>earned(p,u));

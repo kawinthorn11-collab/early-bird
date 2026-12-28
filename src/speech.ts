@@ -36,12 +36,12 @@ export function useRecorder(recognize = true) {
   }
 
   async function start() {
-    if (!mounted.current || starting.current || stream.current) return;
+    if (!mounted.current || starting.current || stream.current || document.hidden) return false;
     starting.current = true;
     setErr('');
     try {
       const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
-      if (!mounted.current) { s.getTracks().forEach(t => t.stop()); return; }
+      if (!mounted.current || document.hidden) { s.getTracks().forEach(t => t.stop()); return false; }
       stream.current = s;
       duckMusic(true);
       const c = new AudioContext(); ctx.current = c;
@@ -53,8 +53,7 @@ export function useRecorder(recognize = true) {
         an.getFloatTimeDomainData(buf);
         let sum = 0; for (const v of buf) sum += v * v;
         const d = 20 * Math.log10(Math.sqrt(sum / buf.length) + 1e-9);
-        setDb(d);
-        if (t - last > 50) { timeline.current.push(d); last = t; }
+        if (t - last >= 49) { setDb(d); timeline.current.push(d); last = t; }
         raf.current = requestAnimationFrame(tick);
       };
       raf.current = requestAnimationFrame(tick);
@@ -65,9 +64,11 @@ export function useRecorder(recognize = true) {
       m.start(250); mr.current = m; startT.current = Date.now();
       asr.current = recognize ? webSpeechListen() : null;
       setRec(true);
+      return true;
     } catch (e) {
       stopTracks();
       setErr(location.protocol === 'http:' && location.hostname !== 'localhost' ? 'มือถือต้องเปิดผ่าน https หรือ localhost ถึงจะใช้ไมค์ได้ (ดู README)' : 'เปิดไมค์ไม่ได้: ' + (e as Error).message);
+      return false;
     } finally { starting.current = false; }
   }
 
@@ -104,12 +105,12 @@ function webSpeechListen() {
 export type Analysis = { transcript: string; engine: string; words: string[]; wpm: number; pauses: number; fillers: number; loudOk: number; speechSec: number };
 
 const FILLERS = new Set(['um', 'umm', 'uh', 'uhh', 'er', 'erm', 'ah', 'hmm', 'mm', 'uhm']);
-export const tokens = (s: string) => s.toLowerCase().replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
+export const tokens = (s: string) => s.toLowerCase().replaceAll('’', "'").replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
 
 export async function transcribe(blob: Blob, s: Settings, webText: string): Promise<{ text: string; engine: string }> {
   if (HAS_SERVER && s.stt !== 'webspeech') {
     try {
-      const r = await fetch(`/api/transcribe?engine=${s.stt === 'auto' ? 'auto' : s.stt === 'local' ? 'local' : 'eleven'}`, { method: 'POST', body: blob });
+      const r = await fetch(`/api/transcribe?engine=${s.stt === 'auto' ? 'auto' : s.stt === 'local' ? 'local' : 'eleven'}`, { method: 'POST', body: blob, signal: AbortSignal.timeout(15000) });
       if (r.ok) { const d = await r.json(); return { text: d.text, engine: d.engine }; }
     } catch {}
   }
@@ -185,4 +186,8 @@ export async function feedback(a: Analysis, ctx: { target?: string; question?: s
     : 'ลองเน้นเสียงคำสำคัญ เช่น ชื่อ ความสนใจ หรือเหตุผล ให้คนฟังจำได้';
   const better = ctx.target ?? ctx.sample?.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ') ?? '';
   return { good, fix, better };
+}
+
+export function hasVoice(clip: { blob: Blob; seconds: number; timeline: number[] }) {
+  return clip.seconds >= 0.5 && clip.blob.size > 0 && clip.timeline.filter(n => n > -55).length >= 3;
 }

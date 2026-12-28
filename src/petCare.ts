@@ -34,6 +34,15 @@ export function earnedFood(p: Pick<Progress, 'b2' | 'days' | 'placement' | 'toei
 export const pantry = (p: Pick<Progress, 'b2' | 'days' | 'placement' | 'toeic' | 'pet'>) => { const ate = new Set(p.pet?.ate); return earnedFood(p).filter((f) => !ate.has(f.id)); };
 export const grownPoints = (p: Pick<Progress, 'b2' | 'days' | 'placement' | 'toeic' | 'pet'>) => { const ate = new Set(p.pet?.ate); return earnedFood(p).filter((f) => ate.has(f.id)).reduce((n, f) => n + f.pts, 0); };
 
+export function feedPet(p: Pick<Progress, 'b2' | 'days' | 'placement' | 'toeic' | 'pet'>, ids: string[], date: ISODate = todayISO()) {
+  const requested = new Set(ids);
+  const dishes = pantry(p).filter(f => requested.has(f.id));
+  if (!dishes.length) return;
+  const pet = (p.pet ??= { ate: [] });
+  pet.ate.push(...dishes.map(f => f.id));
+  pet.lastFed = date;
+}
+
 export type RewardKind = 'title' | 'frame' | 'sticker' | 'stage';
 export type PetLevel = { level: number; need: number; stage: string; reward: { kind: RewardKind; value: string; th: string } };
 
@@ -109,16 +118,12 @@ export function petStatus(
   const day = p.days[today];
   const playedToday = (day?.done?.length ?? 0) > 0 || (day?.min ?? 0) > 0;
   const fedToday = p.pet?.lastFed === today;
-  if (playedToday || fedToday) {
-    return {
-      mood: 'happy',
-      daysMissed: 0,
-      shortLabel: 'น้องอิ่มดี',
-      headline: 'น้องอิ่มและมีความสุขมาก!',
-      detail: 'วันนี้เล่นแล้ว น้องแฮปปี้สุดๆ',
-      needsCare: false,
-    };
-  }
+  if (playedToday || fedToday) return {
+    mood: 'happy', daysMissed: 0, needsCare: false,
+    shortLabel: fedToday ? 'อิ่มแล้ว' : 'เรียนด้วยกันแล้ว',
+    headline: fedToday ? 'อิ่มแล้ว ขอบคุณนะ' : 'วันนี้เราได้เรียนด้วยกันแล้ว',
+    detail: fedToday ? 'มาเล่นกันอีกเมื่อไหร่ก็ได้' : 'ลองดูในตู้อาหารว่ามีอะไรให้ชิมบ้าง',
+  };
 
   let lastActive: ISODate | undefined = p.pet?.lastFed && p.pet.lastFed <= today ? p.pet.lastFed : undefined;
   for (const [date, entry] of Object.entries(p.days)) {
@@ -128,37 +133,13 @@ export function petStatus(
     }
   }
 
-  if (lastActive && daysBetween(lastActive, today) <= 1) {
-    return {
-      mood: 'hungry',
-      daysMissed: 1,
-      shortLabel: 'น้องเริ่มหิว',
-      headline: 'ท้องน้องร้องแล้วนะ…',
-      detail: 'วันนี้ยังไม่ได้เล่นเลย ลุยแค่ 90 วิเพื่อป้อนข้าวน้อง',
-      needsCare: true,
-    };
-  }
-
-  if (!lastActive && pantry(p).length === 0) {
-    return {
-      mood: 'hungry',
-      daysMissed: 0,
-      shortLabel: 'รอข้าวมื้อแรก',
-      headline: 'พร้อมลุยวันแรกกับน้องแล้ว!',
-      detail: 'เริ่มโฟกัสแค่ 90 วิ เพื่อเก็บขนมมื้อแรกให้น้องกัน 🍪',
-      needsCare: true,
-    };
-  }
-
   const daysMissed = lastActive ? daysBetween(lastActive, today) : 0;
+  const first = !lastActive && !pantry(p).length;
   return {
-    mood: 'crying',
-    daysMissed,
-    shortLabel: 'น้องหิว ร้องไห้!',
-    headline: 'ฮือ… น้องหิวจนร้องไห้แล้ว!',
-    detail: lastActive
-      ? 'ไม่ได้เล่นหลายวันแล้ว ลุยแค่ 30 วิหรือป้อนข้าวให้น้องหยุดร้องหน่อยนะ'
-      : 'มีอาหารรอในตู้ตั้งหลายจาน แวะมาป้อนให้น้องหยุดร้องหน่อยนะ',
-    needsCare: true,
+    mood: first || daysMissed === 1 ? 'hungry' : 'crying',
+    daysMissed, needsCare: true,
+    shortLabel: first ? 'พร้อมเรียน' : 'รอของว่าง',
+    headline: first ? 'ยินดีที่ได้รู้จักนะ' : 'ดีใจที่ได้เจอกันอีกนะ',
+    detail: first ? 'เริ่มจากประโยคสั้น ๆ ด้วยกันนะ' : 'เริ่มใหม่ทีละประโยคได้เสมอ',
   };
 }

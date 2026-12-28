@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Icon } from './Icon';
-import { FieldArt, type Drawing } from './FieldArt';
+import { Companion } from './Companion';
+import { useStore } from './store';
 import { asset, speak, stopAll } from './audio';
 import { episodeById } from './studyOutline';
 import { stageTitle, type Stop } from './path';
 import { progressLabel, type CourseDraft } from './courseProgress';
 import { go } from './ui';
 
-function Preview({ id }: { id: string }) {
+export function Preview({ id, onChange }: { id: string; onChange:(v:boolean)=>void }) {
   const [playing, play] = useState(false);
+  useEffect(() => { onChange(playing); }, [playing, onChange]);
   const [unavailable, warn] = useState(false);
   useEffect(() => {
     if (!playing) return;
@@ -38,7 +40,7 @@ function Preview({ id }: { id: string }) {
   return (
     <button
       type="button"
-      className="start-sample"
+      className="camp-sample"
       title={label}
       aria-label={label}
       aria-pressed={playing}
@@ -54,141 +56,61 @@ function Preview({ id }: { id: string }) {
   );
 }
 
-/** Zero-Friction Hero Ignition Card: 1 big focus CTA + 30s lazy rescue + gentle link to BU stage. */
-export function TodayLesson({
-  next,
-  draft,
-  gated,
-  done,
-}: {
+
+export function TodayLesson({ next, draft, gated, done }: {
   next: Stop;
   draft?: CourseDraft;
   gated: boolean;
   done: boolean;
 }) {
   const lesson = episodeById(next.id);
-  const title = lesson?.title_th ?? next.title;
-  const topic = title.length > 44 ? title.split(/[:：]/)[0] : title;
-  const stageAction = gated
-    ? 'เข้าสู่ระบบเรียนต่อ'
-    : draft
-      ? `เรียนต่อ · ${progressLabel(draft)}`
-      : done
-        ? `ทวน ${stageTitle(next)}`
-        : `${stageTitle(next)}: ${topic}`;
-
-  return (
-    <section className="today-lesson cabin-hero" aria-labelledby="today-lesson-title">
-      <img className="today-scenery" src={asset('denali/morning.webp')} alt="" width="1920" height="640" />
-      <img
-        className="today-pair"
-        src={asset('denali/listen-pals.webp')}
-        width="896"
-        height="598"
-        alt="พีทและพั้นช์สวมหูฟัง ฝึกภาษาอังกฤษไปด้วยกัน"
-      />
-      <div className="today-lead">
-        <span className="hero-kicker">
-          <Icon name="mountain" size={15} /> โหมดโฟกัสเดนาลี · ไม่ต้องเลือกเยอะ
-        </span>
-        <h1 id="today-lesson-title" className={topic.length > 31 ? 'long-topic' : ''} title={title}>
-          พร้อมลุยรอบสั้นวันนี้ไหม?
-        </h1>
-        <p className="hero-sub">
-          กดปุ่มเดียวเข้าโหมดโฟกัสเต็มจอ ฟังเสียงจริง พูดโต้ตอบ แล้วป้อนขนมให้น้องเลย
-        </p>
-        <div className="today-controls">
-          <button type="button" className="start-main" data-start-audio onClick={() => go('/shift-loop')}>
-            <Icon name="play" size={18} filled />
-            <span>เริ่มโฟกัส 90 วิ (3-2-1 ลุยเลย)</span>
-          </button>
-          <button type="button" className="start-minute start-rescue" data-start-audio onClick={() => go('/shift-loop/rescue')}>
-            <span aria-hidden="true">😴</span>
-            <span>ขี้เกียจมาก (ช่วยน้อง 30 วิ)</span>
-          </button>
-        </div>
-        <div className="hero-secondary-row">
-          <button type="button" className="today-link" onClick={() => go(next.to)}>
-            <Icon name={gated ? 'lock' : 'trail'} size={15} />
-            <span>{stageAction}</span>
-            <Icon name="next" size={14} />
-          </button>
-          {lesson && !gated && <Preview id={next.id} />}
-        </div>
+  const [playing, setPlaying] = useState(false);
+  const { s } = useStore();
+  const action = gated ? 'เข้าสู่ระบบเรียนต่อ' : draft ? 'เรียนต่อ' : done ? 'ทบทวนบทเรียน' : lesson ? 'เริ่มบทเรียน' : 'เริ่มสอบจำลอง';
+  return <section className="camp-hero" aria-labelledby="today-lesson-title">
+    <img className="camp-vista" src={asset('camp/denali.webp')}
+      srcSet={import.meta.env.PROD ? asset('thumbs/denali.webp') + ' 1152w, ' + asset('camp/denali.webp') + ' 2172w' : undefined}
+      sizes="(max-width: 620px) 560px, (min-width: 1250px) 1120px, 100vw"
+      alt="" width="2172" height="724" />
+    <div className="camp-intro">
+      <button className="camp-tag" type="button" onClick={() => go('/path')} title="ดูเส้นทางทั้งหมด">
+        <Icon name="trail" size={17}/> {stageTitle(next)} <span>·</span> {next.note} <Icon name="next" size={14}/>
+      </button>
+      <h1 id="today-lesson-title" data-long={next.title.length > 40}>{next.title}</h1>
+      {draft ? <p>{progressLabel(draft)}</p> :
+        <p lang="en">{lesson?.title_en ?? 'Check your progress'}</p>}
+      <div className="camp-start">
+        <button type="button" className="camp-action" data-start-audio onClick={() => go(next.to)}>
+          <Icon name={gated ? 'lock' : 'play'} size={19} filled/>{action}
+        </button>
+        {lesson && !gated && <Preview id={next.id} onChange={setPlaying} />}
       </div>
-    </section>
-  );
+    </div>
+    <div className="camp-traveller">
+      <Companion pose={playing || s.music ? 'listen' : s.petStyle ?? 'hike'} size={260} interactive/>
+    </div>
+  </section>;
 }
 
-/** ADHD Energy-Matched 3-Pill Launcher directly below the Hero card. */
-export function EnergyPicker() {
-  const picks: { emoji: string; battery: string; title: string; hint: string; to: string; tone: string }[] = [
-    {
-      emoji: '🎧',
-      battery: 'แบต 10%',
-      title: 'ฟังชิลๆ',
-      hint: 'วิทยุเดนาลีเดินฟังเพลินๆ',
-      to: '/radio',
-      tone: 'low',
-    },
-    {
-      emoji: '⚡',
-      battery: 'แบต 50%',
-      title: 'ลุยด่าน 90 วิ',
-      hint: 'ฟัง + พูดไมค์ + ป้อนขนม',
-      to: '/shift-loop',
-      tone: 'mid',
-    },
-    {
-      emoji: '🗣️',
-      battery: 'แบต 100%',
-      title: 'คุยกับ AI',
-      hint: 'ฝึกโต้ตอบสดกับ Mr.Pete',
-      to: '/tutor',
-      tone: 'high',
-    },
-  ];
-  return (
-    <nav className="energy-picker" aria-label="เลือกตามพลังวันนี้">
-      {picks.map((item) => (
-        <button
-          type="button"
-          key={item.to}
-          className={`energy-pill tone-${item.tone}`}
-          data-start-audio={item.to !== '/tutor' ? '' : undefined}
-          onClick={() => go(item.to)}
-        >
-          <span className="energy-emoji" aria-hidden="true">{item.emoji}</span>
-          <span className="energy-copy">
-            <small>{item.battery}</small>
-            <b>{item.title}</b>
-            <em>{item.hint}</em>
-          </span>
-          <Icon name="next" size={16} />
-        </button>
-      ))}
-    </nav>
-  );
-}
-
-/** Legacy export kept for compatibility if referenced elsewhere. */
-export function Shortcuts({ due, words, mini }: { due: number; words: number; mini: string }) {
-  const picks: [Drawing, string, string, string][] = [
-    ['coffee', 'ฝึก 90 วิ', 'เข้ากะเดนาลี', '/shift-loop'],
-    ['film', 'ฟังชิลๆ', 'วิทยุเดินเล่น', '/radio'],
-    ['words', due ? 'ทวนศัพท์' : 'สมุดศัพท์', due ? due + ' คำรอทวน' : words ? 'เก็บแล้ว ' + words + ' คำ' : 'อังกฤษเป็นอังกฤษ', due ? '/words/review' : '/words'],
-    ['chat', 'ถาม Mr.Pete', 'คุยกับติวเตอร์ AI', '/tutor'],
-  ];
-  void mini;
-  return (
-    <nav className="today-quick" aria-label="ทางลัดฝึกภาษา">
-      {picks.map(([art, title, hint, to]) => (
-        <button type="button" key={art} onClick={() => go(to)}>
-          <FieldArt name={art} />
-          <span><b>{title}</b><small>{hint}</small></span>
-          <Icon name="next" size={16} />
-        </button>
-      ))}
-    </nav>
-  );
+/** Simple choices with a visible task and a known end. */
+export function ShortPractices({ id }: { id?:string }) {
+  const picks = [
+    { icon: 'headset', title: 'ฟังแล้วเลือก', hint: 'เกมจับความหมาย', length: '3 ข้อ', to: id ? '/ear/' + id : '/ear' },
+    { icon: 'speak', title: 'ซ้อมพูดที่ร้าน', hint: 'ฟังแล้วพูดตาม', length: '90 วิ', to: '/shift-loop' },
+    { icon: 'speech', title: 'คุยกับ Mr.Pete', hint: 'ซ้อมบทสนทนากับ AI', length: 'อิสระ', to: '/tutor' },
+  ] as const;
+  return <section className="camp-practice" aria-labelledby="camp-short-title">
+    <div className="camp-row">
+      <h2 id="camp-short-title">ฝึกรอบสั้น</h2>
+      <button className="camp-link" onClick={() => go('/shift-loop/rescue')}>มีแค่ 30 วินาที <Icon name="arrow" size={17}/></button>
+    </div>
+    <div className="camp-games">
+      {picks.map(item => <button className="camp-paper camp-game" key={item.to} data-icon={item.icon}
+        onClick={() => go(item.to)}>
+        <i><Icon name={item.icon} size={25}/></i>
+        <span><b>{item.title}</b><small>{item.hint} · {item.length}</small></span>
+        <Icon name="next" size={17}/>
+      </button>)}
+    </div>
+  </section>;
 }

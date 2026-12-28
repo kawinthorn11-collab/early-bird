@@ -1,9 +1,6 @@
-// Curates the Early Bird Library 2.0: 30 best illustrated A1-A2 picture books + ~170 real illustrated B1-B2 PDFs
-// (+ keeps existing >250p BU Reference textbooks separately in editions.json).
-// Usage:
-//   node scripts/curate-library-200.mjs --apply   (prunes old folders, verifies & adds new PDFs, rebuilds CSVs/meanings)
-//   node scripts/curate-library-200.mjs --check   (fast offline integrity check)
-import { readFile, writeFile, rm, stat, mkdir } from 'node:fs/promises';
+// Update the catalogue without ever pruning existing books or their stable loan IDs.
+// --check validates the collection. --catalog only rebuilds CSVs. --apply also imports PDF candidates.
+import { readFile, writeFile, stat, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,12 +20,11 @@ const CANDIDATES_PATH = '/tmp/eb-pdf-candidates.json';
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36';
 const BASE_SITE = 'https://kawinthorn11-collab.github.io/early-bird';
 
-const TARGET_PICTURE_COUNT = 30;
-const TARGET_NON_TEXTBOOK_PDFS = 170; // 30 picture + 170 illustrated/practical PDFs = 200 core books!
-const MAX_BYTES = 35 * 1024 * 1024;
-const MUST_KEEP_PICS = new Set(['0296', '0019', '0124', '0101', '0021']);
+const MIN_PICTURE_COUNT = 200;
+const TARGET_NON_TEXTBOOK_PDFS = 170;
+const MAX_BYTES = 32_000_000; // Keep in sync with src/pdfStream.ts
 
-const INK_TOKENS = /[A-Za-z]+(?:['’][A-Za-z]+)?/g;
+const INK_TOKENS = /[A-Za-z]+(?:['’][A-Za-z]+)*/g;
 const wordKey = (w) => w.toLowerCase().replace(/’/g, "'").replace(/^'+|'+$/g, '');
 const csvCell = (v) => {
   const s = String(v ?? '').replace(/\r?\n/g, ' ').trim();
@@ -52,7 +48,8 @@ if (process.argv.includes('--check')) {
   const lib = JSON.parse(await readFile(LIB_PATH, 'utf8'));
   const ed = JSON.parse(await readFile(ED_PATH, 'utf8'));
   const plus = JSON.parse(await readFile(PLUS_PATH, 'utf8'));
-  const nonTextbook = ed.filter(b => b.pages <= 250);
+  const titles = ed.filter(b => !b.alternateOf);
+  const nonTextbook = titles.filter(b => b.pages <= 250);
   let missingCovers = 0, stampedCovers = 0;
   for (const b of ed) {
     if (b.cover) {
@@ -62,17 +59,19 @@ if (process.argv.includes('--check')) {
     }
   }
   console.log(JSON.stringify({
+    uniqueTitles: lib.length + titles.length,
     pictureBooks: lib.length,
-    totalPdfBooks: ed.length,
-    coreIllustratedPdfBooks: nonTextbook.length,
+    totalPdfBooks: titles.length,
+    alternateEditions: ed.length - titles.length,
+    shorterPdfs: nonTextbook.length,
     coreTotal: lib.length + nonTextbook.length,
-    buRefTextbooks: ed.length - nonTextbook.length,
+    referenceBooks: titles.length - nonTextbook.length,
     stampedCovers,
     missingCovers,
     englishPlusWords: Object.keys(plus).length,
   }, null, 2));
-  if (lib.length !== TARGET_PICTURE_COUNT) throw new Error(`Expected ${TARGET_PICTURE_COUNT} picture books, got ${lib.length}`);
-  if (lib.length + nonTextbook.length < 199) throw new Error(`Expected >= 199 core books, got ${lib.length + nonTextbook.length}`);
+  if (lib.length < MIN_PICTURE_COUNT) throw new Error(`Expected at least ${MIN_PICTURE_COUNT} picture books, got ${lib.length}`);
+  if (lib.length + titles.length < 500) throw new Error('Expected at least 500 distinct books');
   if (missingCovers > 0) throw new Error(`Missing ${missingCovers} stamped PDF cover.webp files`);
   if (stampedCovers < 140) throw new Error(`Expected >= 140 real covers, got ${stampedCovers}`);
   if (Object.keys(plus).length < 20000) throw new Error(`Expected >= 20000 english-plus words`);
@@ -80,8 +79,8 @@ if (process.argv.includes('--check')) {
   process.exit(0);
 }
 
-if (!process.argv.includes('--apply')) {
-  console.log('Pass --apply or --check');
+if (!process.argv.includes('--apply') && !process.argv.includes('--catalog')) {
+  console.log('Pass --apply, --catalog or --check');
   process.exit(1);
 }
 
@@ -93,38 +92,13 @@ const allEd = JSON.parse(await readFile(ED_PATH, 'utf8'));
 const oldMeanings = JSON.parse(await readFile(MEANINGS_PATH, 'utf8'));
 const plus = JSON.parse(await readFile(PLUS_PATH, 'utf8'));
 
-// 1. Select 30 best illustrated picture books (idempotent if already pruned!)
-const keptIds = new Set();
-const keptPics = [];
-if (allLib.length <= TARGET_PICTURE_COUNT) {
-  for (const b of allLib) { keptIds.add(b.id); keptPics.push(b); }
-  console.log(`Picture books already pruned: keeping all ${keptPics.length}.`);
-} else {
-  const addPic = (b) => {
-    if (!b || keptIds.has(b.id) || keptPics.length >= TARGET_PICTURE_COUNT) return;
-    keptIds.add(b.id);
-    keptPics.push(b);
-  };
-  for (const id of MUST_KEEP_PICS) addPic(allLib.find(b => b.id === id));
-  const byQuality = [...allLib].sort((a, b) => {
-    const score = (x) => (x.words >= 150 && x.words <= 900 ? 500 : 0) + (x.pages >= 8 && x.pages <= 20 ? 100 : 0) + Math.min(x.words, 1000) / 5;
-    return score(b) - score(a);
-  });
-  for (const lvl of ['A1', 'A2', 'B1', 'B2']) addPic(byQuality.find(b => b.level === lvl && !keptIds.has(b.id)));
-  for (const cat of Object.keys(allLib.reduce((a, b) => ((a[b.category] = 1), a), {}))) addPic(byQuality.find(b => b.category === cat && !keptIds.has(b.id)));
-  for (const sty of Object.keys(allLib.reduce((a, b) => ((a[b.style] = 1), a), {}))) addPic(byQuality.find(b => b.style === sty && !keptIds.has(b.id)));
-  for (const b of byQuality) { if (keptPics.length >= TARGET_PICTURE_COUNT) break; addPic(b); }
-  let removedCount = 0;
-  for (const b of allLib) {
-    if (!keptIds.has(b.id)) {
-      await rm(path.join(BOOKS_DIR, b.id), { recursive: true, force: true });
-      removedCount++;
-    }
-  }
-  console.log(`Removed ${removedCount} unused picture book folders from public/books/.`);
+const keptPics = allLib;
+if (process.argv.includes('--catalog')) {
+  await buildCatalog(allEd);
+  process.exit(0);
 }
 
-// Rebuild clean meanings.json matching ONLY tokens inside the 30 kept picture books
+// Rebuild clean meanings.json matching ONLY tokens inside the picture books
 const cleanMeanings = {};
 for (const book of keptPics) {
   const ed = JSON.parse(await readFile(path.join(BOOKS_DIR, book.id, 'pages.json'), 'utf8'));
@@ -143,13 +117,13 @@ await writeFile(LIB_PATH, JSON.stringify(keptPics, null, 2) + '\n');
 console.log(`Rebuilt meanings.json: ${Object.keys(sortedMeanings).length} clean tokens across ${keptPics.length} books.`);
 
 // ---------------------------------------------------------------------------
-// 2. Expand editions.json from 97 non-textbooks -> 170 real illustrated B1-B2 PDFs
+// 2. Only admit individually reviewed titles. Do not infer rights or lessons from a domain.
 // ---------------------------------------------------------------------------
 const existingUrls = new Set(allEd.map(e => e.pdf.url));
 const existingHashes = new Set(allEd.map(e => e.pdf.sha256));
 const existingTitles = new Set([...keptPics, ...allEd].map(b => b.title.toLowerCase()));
 const existingIds = new Set([...keptPics, ...allEd].map(b => b.id));
-const currentNonTb = allEd.filter(e => e.pages <= 250).length;
+const currentNonTb = allEd.filter(e => !e.alternateOf && e.pages <= 250).length;
 const need = Math.max(0, TARGET_NON_TEXTBOOK_PDFS - currentNonTb);
 console.log(`Existing editions: ${allEd.length} (${currentNonTb} <=250p). Need ${need} more illustrated PDFs to reach ${TARGET_NON_TEXTBOOK_PDFS}.`);
 
@@ -186,37 +160,6 @@ function slugId(title) {
   return id;
 }
 
-function cleanTitle(raw, url) {
-  let t = (raw || '')
-    .replace(/&[a-z0-9#]+;/gi, ' ')
-    .replace(/\.pdf$/i, '')
-    .replace(/\b(508|web|final|v\d+|rev\d*|eng|english|accessible|compliant|compressed|print|single)\b/gi, ' ')
-    .replace(/[_]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  if (t.length < 6 || /^[0-9 -]+$/.test(t)) {
-    t = path.basename(new URL(url).pathname, '.pdf').replace(/[_-]+/g, ' ').replace(/\b508\b/gi, '').trim();
-  }
-  // Title-case if ALL CAPS or all lowercase
-  if (t === t.toLowerCase() || t === t.toUpperCase()) {
-    t = t.toLowerCase().replace(/\b([a-z])/g, (_, ch) => ch.toUpperCase());
-  }
-  return t.slice(0, 72).trim();
-}
-
-function pickTerm(text) {
-  const counts = new Map();
-  for (const m of text.toLowerCase().matchAll(/\b[a-z]{5,14}\b/g)) {
-    const w = m[0];
-    if (!plus[w] || plus[w].length < 10) continue;
-    counts.set(w, (counts.get(w) || 0) + 1);
-  }
-  const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
-  const preferred = sorted.find(([w]) => w.length >= 6 && w.length <= 12 && !/^(about|there|their|which|where|these|those|other|would|could|should|while|using|every|first|after|before|between|through|under|above|being|because)$/.test(w));
-  const best = preferred?.[0] ?? sorted[0]?.[0] ?? 'explore';
-  return { term: best, meaning: plus[best] || sortedMeanings[best] || 'to travel through and learn about a place or topic' };
-}
-
 function calibrateLevel(avgSentenceLen, wordCount) {
   if (avgSentenceLen >= 18 || wordCount > 8000) return 'B2';
   if (avgSentenceLen >= 11 || wordCount > 1800) return 'B1';
@@ -232,6 +175,19 @@ for (let i = 0; i < prioritized.length && added.length < need; i += BATCH) {
   const slice = prioritized.slice(i, i + BATCH);
   const results = await Promise.all(slice.map(async (c) => {
     try {
+      if (!['title','term','meaning','hook','question','answer','publisher','url'].every(key => typeof c[key] === 'string' && c[key].trim())
+          || !c.question.endsWith('?') || c.answer.length <= 10 || c.meaning.length < 7
+          || c.term !== wordKey(c.term) || !c.hook.toLowerCase().includes(c.term)
+          || !Object.hasOwn(GENRES_TH,c.category) || !Object.hasOwn(STYLES_TH,c.style)
+          || !(c.rights || c.license)) return rej('needs-editing');
+      if (plus[c.term] && plus[c.term] !== c.meaning) return rej('review-definition');
+      if ([c.hook,c.question,c.answer].join(' ').match(INK_TOKENS)?.some(w => {
+        const k=wordKey(w);
+        return k!==c.term && !plus[k] && !cleanMeanings[k];
+      })) return rej('missing-gloss');
+      const source = new URL(c.url);
+      if (source.protocol !== 'https:' || !(source.hostname.endsWith('.gov') ||
+          ['openlibrary-repo.ecampusontario.ca','www.cci.health.wa.gov.au'].includes(source.hostname))) return rej('publisher');
       const res = await fetch(c.url, { headers: { 'User-Agent': UA, Accept: 'application/pdf' }, signal: AbortSignal.timeout(18000) });
       if (!res.ok) return rej(`http-${res.status}`);
       const ct = res.headers.get('content-type') || '';
@@ -267,32 +223,26 @@ for (let i = 0; i < prioritized.length && added.length < need; i += BATCH) {
       if (sampleWords < 80) return rej('too-few-words');
       const estWords = Math.max(sampleWords, Math.round((sampleWords / sampleCount) * pages * 0.85));
 
-      const title = cleanTitle(c.title, c.url);
-      if (!title || existingTitles.has(title.toLowerCase())) return rej('dup-title');
+      const title = c.title.trim();
+      if (!title || existingTitles.has(title.toLowerCase()) || existingHashes.has(sha256)) return rej('duplicate');
 
-      const styleKey = STYLES_TH[c.style] ? c.style : 'magazine';
-      const styleWord = styleKey === 'workbook' ? 'workbook' : styleKey === 'guide' ? 'guide' : styleKey === 'narrative' ? 'story' : 'magazine';
-      const { term, meaning } = pickTerm(cleanedText);
+      const { term, meaning, hook, answer, question } = c;
       const sentences = cleanedText.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length >= 28 && s.length <= 155);
       const avgLen = sentences.length ? sentences.reduce((a, s) => a + s.split(/\s+/).length, 0) / sentences.length : 13;
       const level = calibrateLevel(avgLen, estWords);
-      const hook = `This illustrated ${styleWord} explores ${term} with clear pictures and everyday English.`;
-      const answer = `It explains key facts about ${term} in ${pages} illustrated pages.`;
-      const question = `What does ${term} mean in this ${styleWord}?`;
-
       const id = slugId(title);
-      await writeFile(path.join(PDF_CACHE, `${id}.pdf`), buf);
       existingHashes.add(sha256);
       existingTitles.add(title.toLowerCase());
       existingIds.add(id);
       existingUrls.add(c.url);
+      await writeFile(path.join(PDF_CACHE, `${id}.pdf`), buf);
 
       return {
         id,
         title,
         level,
-        category: GENRES_TH[c.category] ? c.category : 'earth',
-        style: styleKey,
+        category: c.category,
+        style: c.style,
         hook,
         question,
         answer,
@@ -302,9 +252,11 @@ for (let i = 0; i < prioritized.length && added.length < need; i += BATCH) {
         pdf: {
           url: c.url,
           publisher: c.publisher,
-          license: 'Public domain (U.S. Government)',
-          rights: 'Public domain work published by ' + c.publisher + '.',
-          source: c.url,
+          license: c.license,
+          rights: c.rights,
+          source: c.source || c.url,
+          directOnly: c.directOnly !== false || source.hostname === 'www.cci.health.wa.gov.au',
+          prefersRelay: c.prefersRelay === true && c.directOnly === false && source.hostname !== 'www.cci.health.wa.gov.au',
           bytes: buf.length,
           sha256,
           term,
@@ -318,6 +270,8 @@ for (let i = 0; i < prioritized.length && added.length < need; i += BATCH) {
 
   for (const r of results) {
     if (r && added.length < need) {
+      if (plus[r.pdf.term] && plus[r.pdf.term] !== r.pdf.meaning) { rej('review-definition'); continue; }
+      plus[r.pdf.term] = r.pdf.meaning;
       added.push(r);
       console.log(`+ [${added.length}/${need}] ${r.id} (${r.level}/${r.category}/${r.pages}p/${Math.round(r.pdf.bytes/1024)}KB) — ${r.title}`);
     }
@@ -327,11 +281,14 @@ for (let i = 0; i < prioritized.length && added.length < need; i += BATCH) {
 console.log('Final reject stats:', JSON.stringify(rejects));
 
 const nextEditions = [...allEd, ...added];
+if (added.length) await writeFile(PLUS_PATH, JSON.stringify(plus) + '\n');
 await writeFile(ED_PATH, JSON.stringify(nextEditions, null, 2) + '\n');
 
 // ---------------------------------------------------------------------------
 // 3. Rebuild public/books/catalog.csv & public/books/catalog-all.csv
 // ---------------------------------------------------------------------------
+await buildCatalog(nextEditions);
+async function buildCatalog(nextEditions) {
 const BOM = '\uFEFF';
 const picRows = [
   'ลำดับ,ชื่อหนังสือ,ระดับโดยประมาณ,หมวดหนังสือ,สไตล์การเขียน,หน้าเนื้อเรื่อง,จำนวนคำ,คำต่อประโยคโดยเฉลี่ย,ตัวอย่างเนื้อหา,เปิดอ่านพร้อมเสียง,ดาวน์โหลด PDF,ผู้เขียน,ผู้วาดภาพประกอบ,ที่มาของเรื่อง,สัญญาอนุญาต',
@@ -341,7 +298,9 @@ for (const [idx, b] of keptPics.entries()) {
   picRows.push([
     idx + 1, b.title, b.level, GENRES_TH[b.category] ?? b.category, STYLES_TH[b.style] ?? b.style,
     b.pages, b.words, b.sentence, b.hook, `${BASE_SITE}/#/read/${b.id}`, `${BASE_SITE}/books/${b.id}/${b.id}.pdf`,
-    ed.author, ed.illustrator, ed.source ?? '', ed.rights ?? '',
+    ed.author, ed.illustrator,
+    ed.source ?? ('https://github.com/global-asp/asp-source/blob/master/en/' + encodeURIComponent(ed.file)),
+    ed.license ?? 'https://creativecommons.org/licenses/by/3.0/',
   ].map(csvCell).join(','));
 }
 await writeFile(CATALOG_CSV, BOM + picRows.join('\n') + '\n');
@@ -350,7 +309,7 @@ const allRows = [
   'ลำดับ,ชื่อหนังสือ,ระดับโดยประมาณ,หมวดหนังสือ,สไตล์การเขียน,จำนวนหน้า,จำนวนคำโดยประมาณ,คำต่อประโยคโดยเฉลี่ย,ตัวอย่างเนื้อหา,เปิดใน Early Bird,PDF จากผู้จัดทำ,ผู้เขียน,ผู้วาดภาพประกอบ,ที่มาของเรื่อง,สัญญาอนุญาต',
   ...picRows.slice(1),
 ];
-for (const [idx, b] of nextEditions.entries()) {
+for (const [idx, b] of nextEditions.filter(b => !b.alternateOf).entries()) {
   allRows.push([
     keptPics.length + idx + 1, b.title, b.level, GENRES_TH[b.category] ?? b.category, STYLES_TH[b.style] ?? b.style,
     b.pages, b.words, b.sentence, b.hook, `${BASE_SITE}/#/read/${b.id}`, b.pdf.url,
@@ -358,5 +317,6 @@ for (const [idx, b] of nextEditions.entries()) {
   ].map(csvCell).join(','));
 }
 await writeFile(CATALOG_ALL_CSV, BOM + allRows.join('\n') + '\n');
+}
 
 console.log(`\nDONE! Kept ${keptPics.length} picture books, added ${added.length} new verified PDFs (total editions: ${nextEditions.length}, core illustrated: ${keptPics.length + nextEditions.filter(e=>e.pages<=250).length}).`);

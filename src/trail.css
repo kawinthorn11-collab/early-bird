@@ -118,14 +118,6 @@
 .trail-aside { display:grid; gap:17px; min-width:0; }
 :root[data-look] .trail-aside .eb-paper,:root[data-look] .journal-page .diary { padding:19px 20px; border-radius:21px; min-width:0; }
 :root[data-look] .trail-aside .denali-postcard { padding:9px 9px 13px; }
-:root .trail-aside .den-photo { transform:none; padding:0; margin:0; border-radius:14px; box-shadow:none; overflow:hidden; background:var(--l-paper); }
-.trail-aside .den-photo::before { display:none; }
-.trail-aside .den-view { aspect-ratio:1.94; border-radius:14px; }
-.trail-aside .den-team { width:66%; left:17%; }
-.trail-aside .den-photo figcaption { padding:1px 8px; font-size:13px; color:var(--l-ink); }
-.trail-aside .den-photo figcaption :is(a,svg) { color:var(--l-muted); }
-.trail-aside .den-photo figcaption .den-credit a { font-size:10px; }
-.trail-aside .den-credit { gap:1px 7px; }
 .trail-aside .lodge-address { display:flex; justify-content:center; gap:6px; margin:11px 3px 0; font:500 14px/1.36 var(--font-head); color:var(--l-green); }
 :root[data-look] .trail-aside h2 { font-size:19px; }
 :root[data-look] .lodge .trail-goals .tick-line { display:grid; gap:0; margin-top:10px; }
@@ -176,7 +168,6 @@
 @media(max-width:1060px) {
   .trail-layout { gap:17px; }
   .trail-copy { padding-inline:23px; }
-  .trail-aside .den-photo figcaption .den-credit a {font-size:9px;}
   .denali-sky { width:56%; }
   .trail-copy p { max-width:250px; }
   .trail-head { background:linear-gradient(90deg,#123f38 0 95%,#28574e); }

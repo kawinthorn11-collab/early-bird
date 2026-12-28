@@ -1,0 +1,562 @@
+/* Early Bird · Denali field guide */
+:root[data-look][data-resolved-theme] {
+  --l-paper:#f4f7f6; --l-card:#fff; --l-ink:#122f31; --l-muted:#52696b;
+  --l-line:#dae5e3; --l-green:#08634f; --l-tag:#e0f3ea; --l-hero:#dbf1eb;
+  --l-red:#b52848; --l-accent:#bf2847;
+  --l-shadow:0 2px 3px #09241e04,0 6px 22px -12px #21493f18;
+  --camp-shadow:0 8px 22px -12px #2351443d;
+  --camp-gold:#ffcf70; --camp-pin:#0d6653; --camp-radius:21px;
+  --camp-wash:#edf7ff; --camp-coral:#fff0e7; --camp-lilac:#f1edff;
+  --camp-copy:"Sarabun",system-ui,sans-serif;
+  --ink:var(--l-ink); --muted:var(--l-muted); --paper:var(--l-paper); --surface:var(--l-card);
+  --font-body:var(--camp-copy); --font-head:"Prompt",var(--camp-copy);
+  --camp-timing:cubic-bezier(.2,.75,.24,1);
+  --camp-ring:#08795b;
+}
+:root[data-look][data-resolved-theme=dark] {
+  --l-paper:#101d20; --l-card:#192b2d; --l-ink:#f4faf6; --l-muted:#b0c7c4;
+  --l-line:#334849; --l-green:#8ce4c3; --l-tag:#193e38; --l-hero:#1c403c;
+  --l-red:#ffadba; --l-accent:#d03858; --l-shadow:0 4px 18px #030a0b25;
+  --camp-shadow:0 8px 24px -10px #0005; --camp-wash:#20384b; --camp-coral:#432e28;
+  --camp-lilac:#353047; --camp-ring:#88ecc1;
+}
+:root[data-look] body {background:var(--l-paper);color:var(--l-ink);-webkit-font-smoothing:antialiased}
+:root[data-look] .docked .fx-bg {display:none}
+:root[data-look] .docked :where(button,a,summary,input,select,textarea):focus-visible,
+:root[data-look] .camp-picker input:focus-visible + span {
+  outline:3px solid var(--camp-ring);outline-offset:3px
+}
+:root[data-look] .docked .study-viewport {scrollbar-gutter:stable;scrollbar-color:var(--l-line) transparent}
+:root[data-look]:is([data-route=home],[data-route=pet],[data-route=books],[data-route=path],[data-route=journal],[data-route=more]) .docked main.wrap {
+  width:100%;max-width:1216px;margin:0 auto;padding:24px clamp(22px,3.1vw,46px) 32px;
+}
+:root[data-look] .app-shell.docked .top {
+  border:0;border-bottom:1px solid var(--l-line);background:var(--l-card);
+  box-shadow:none;backdrop-filter:none;gap:20px;min-height:72px;
+}
+:root[data-look] .docked .top .brand {padding:0;letter-spacing:-.04em;white-space:nowrap}
+:root[data-look] .docked .top .brand small{letter-spacing:.055em;border-radius:6px}
+:root[data-look] .docked .top .find-btn {
+  color:var(--l-muted);border:1px solid var(--l-line);background:var(--l-paper);
+  box-shadow:none;border-radius:13px;padding:0 14px;gap:10px;margin-right:auto;min-height:44px;
+}
+:root[data-look] .docked .top .lv {
+  font:600 14px/1.45 var(--font-head);border:0;background:none;box-shadow:none;color:var(--l-green);white-space:nowrap;
+}
+:root[data-look] .camp-pet-pill {
+  flex:none;position:relative;gap:5px;padding:2px 12px 2px 3px;border-radius:30px;color:var(--l-ink);
+  font:500 14px/1.45 var(--font-head);background:var(--l-paper);border:1px solid var(--l-line);box-shadow:none;
+}
+.camp-pet-pill span {max-width:100px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.camp-pet-pill b {position:absolute;top:-4px;right:-4px;font:600 11px/19px var(--font-head);min-width:19px;border-radius:12px;padding-inline:4px;background:var(--camp-gold);color:#42290e}
+:root[data-look] .top .hub-trigger{border-color:var(--l-line);color:var(--l-muted);background:none;box-shadow:none}
+:root[data-look] .docked .study-dock {grid-template-columns:repeat(5,minmax(0,1fr));width:100%;background:var(--l-card)}
+.camp-rail-label,.camp-rail-extra {display:none}
+@media screen and (min-width:1024px) {
+  :root[data-look]:not(.ink-quiet):not([data-route=run]) .app-shell.docked:not(.focus-studio) {grid-template-columns:clamp(196px,16vw,231px) minmax(0,1fr)}
+  :root[data-look] .docked .top .brand {min-width:calc(clamp(196px,16vw,231px) - 20px)}
+  :root[data-look] .docked .study-dock {padding:22px 14px 16px;gap:5px;scrollbar-width:thin}
+  .camp-rail-label {display:block;color:var(--l-muted);font:500 13px/1.5 var(--font-head);padding:0 13px 8px}
+  .camp-rail-extra {display:flex;flex:1;flex-direction:column;gap:4px;margin-top:14px;padding-top:19px;border-top:1px solid var(--l-line)}
+  :root[data-look] .docked .study-dock .camp-rail-extra button {font-size:14px;min-height:42px;padding-block:8px}
+  :root[data-look] .docked .study-dock .camp-rail-settings {margin-top:auto}
+  :root[data-look] .app-shell .study-dock button {border-radius:12px;flex-shrink:0}
+  :root[data-look] .app-shell .study-dock button.on {background:var(--camp-pin);color:#fff;box-shadow:0 3px 10px #24584f1a}
+  :root[data-look] .study-dock:has(.camp-rail-extra .on) > button.on {color:var(--l-muted);background:transparent;box-shadow:none;font-weight:500}
+}
+@media(max-width:1023px) {
+  :root[data-look] .docked .study-dock{gap:3px;padding-inline:6px}
+  :root[data-look] .docked .study-dock button.on{color:var(--l-green);background:var(--l-tag)}
+  :root[data-look] .camp-pet-pill span {display:none}
+  :root[data-look] .camp-pet-pill{padding:2px;border:0;background:none;min-width:42px;justify-content:center}
+}
+@media(max-width:760px) {
+  :root[data-look] .app-shell.docked .top {min-height:60px;gap:5px;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+  :root[data-look] .app-shell.docked .top .find-btn {background:none;border:none;justify-content:center;flex:none;min-width:40px;width:40px;padding:0;margin:0}
+  :root[data-look] .docked .top .find-btn :is(span,kbd),:root[data-look] .docked .top .lv {display:none}
+  :root[data-look] .docked .top .brand{margin-right:auto}
+  :root[data-look]:is([data-route=home],[data-route=pet],[data-route=books],[data-route=path],[data-route=journal],[data-route=more]) .docked main.wrap{padding:14px clamp(12px,3.6vw,20px) 22px}
+  :root[data-look] .app-shell.docked .top .top-tools {gap:2px}
+  :root[data-look] .app-shell.docked .top .brand small {display:none}
+  :root[data-look] .app-shell.docked .top .hub-trigger {border:0;min-width:38px;width:38px;padding:0;justify-content:center}
+}
+@media(max-width:380px) {
+  :root[data-look] .app-shell.docked .top{padding-inline:6px;gap:1px}
+  :root[data-look] .app-shell.docked .top .brand{font-size:17px;gap:3px}
+  :root[data-look] .app-shell.docked .top .top-tools {gap:0}
+}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.camp-page {--gap:21px;display:grid;gap:var(--gap);color:var(--l-ink);font:400 16px/1.6 var(--font-body)}
+.camp-page :where(h1,h2,h3,p,ul,ol) {margin:0}
+.camp-page :is(h1,h2,h3) {color:var(--l-ink);font-family:var(--font-head);font-weight:600;line-height:1.42;letter-spacing:-.015em}
+.camp-page h1 {font-size:clamp(25px,2.5vw,36px)}
+.camp-page h2 {font-size:20px}
+.camp-page h3 {font-size:16px}
+.camp-page :where(section,div,button,aside,span,h1,h2,h3){min-width:0}
+.camp-page button,.camp-link,.camp-action,.camp-quiet,.camp-pat {transition:background .18s,color .18s,border-color .18s,box-shadow .22s,translate .22s var(--camp-timing)}
+.camp-row,.camp-heading {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.camp-row h2 {text-wrap:balance}
+.camp-cap {font:600 12px/1.4 var(--font-head);letter-spacing:.12em;color:var(--l-green)}
+.camp-paper {background:var(--l-card);border:1px solid var(--l-line);border-radius:var(--camp-radius);box-shadow:var(--l-shadow);padding:22px}
+.camp-stack {display:flex;flex-direction:column;align-items:stretch;gap:var(--gap)}
+:root[data-look] button.camp-link {
+  display:inline-flex;justify-content:center;align-items:center;text-align:left;gap:4px;
+  min-height:37px;padding:3px 0;border:0;border-radius:6px;background:none;box-shadow:none;
+  font:500 14px/1.5 var(--font-head);color:var(--l-green);transform:none;
+}
+:root[data-look] :is(button.camp-action,button.camp-quiet,button.camp-sample) {
+  display:inline-flex;align-items:center;justify-content:center;padding:11px 19px;gap:9px;min-height:48px;
+  border-radius:14px;border:1px solid transparent;font:600 16px/1.5 var(--font-head);text-decoration:none;
+}
+:root[data-look] button.camp-action {color:white;background:var(--camp-pin);box-shadow:0 3px 0 #084e41,0 8px 16px #0f63551a}
+:root[data-look] button.camp-quiet {color:var(--l-green);background:var(--l-tag);box-shadow:none;font-size:15px}
+:root[data-look] button.camp-sample {color:#133f39;border-color:#184e4729;background:#ffffffcc;box-shadow:0 2px 4px #08261508}
+:root[data-look] button.camp-sample[aria-pressed=true]{background:#fdf2c9}
+:root[data-look] .camp-page summary{font:500 16px/1.6 var(--font-head);cursor:pointer;color:var(--l-ink)}
+:root[data-look] .camp-page button svg {flex-shrink:0}
+:root[data-look] :is(.camp-page,.camp-helper) button:disabled {opacity:.67;cursor:default}
+@media(hover:hover) {
+  :root[data-look] button.camp-action:not(:disabled):hover{background:#075142;translate:0 -2px}
+  :root[data-look] :is(.camp-link,.camp-quiet,.camp-sample):hover {text-decoration:underline;text-underline-offset:4px}
+  :root[data-look] .camp-link:hover svg:last-child {translate:2px 0}
+  :root[data-look] .camp-page button.camp-paper:hover {translate:0 -3px;box-shadow:var(--camp-shadow);border-color:color-mix(in srgb,var(--l-green) 25%,var(--l-line))}
+}
+:root[data-look] .camp-page button:not(:disabled):active{translate:0 2px}
+@media(max-width:760px){
+  .camp-page{--gap:15px;--camp-radius:17px}
+  .camp-page h2{font-size:18px}
+  .camp-paper{padding:16px}
+  :root[data-look] .camp-page button.camp-link{font-size:13px}
+}
+
+/* Today's trailhead */
+.camp-home-head {margin-bottom:-7px}
+.camp-home-head>div {display:flex;align-items:center;gap:10px}
+.camp-home-head strong {font:600 23px/1.4 var(--font-head);text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.camp-home-head>div svg {color:#bc6b14;stroke-width:2;flex:none}
+.camp-home-head>div>span {color:var(--l-muted);font:500 14px/1.35 var(--font-head);border-left:1px solid var(--l-line);padding-left:12px;white-space:nowrap}
+.camp-home-head button {white-space:nowrap;flex:none}
+.camp-hero {
+  position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;
+  min-height:clamp(276px,23.5vw,318px);padding:34px 4%;
+  background:#e0f0f7;border-radius:26px;box-shadow:var(--l-shadow);
+}
+.camp-vista {position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;object-fit:cover;object-position:68% 54%;user-select:none;pointer-events:none}
+.camp-hero::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(92deg,#eff9fd 0%,#eef8fbf5 22%,#eef8fbe3 36%,#edf7fa7a 51%,#e6f4ff00 68%);
+}
+.camp-hero:after {content:"";inset:0;position:absolute;box-shadow:inset 0 0 0 1px #28525913;border-radius:inherit;pointer-events:none}
+.camp-intro {position:relative;z-index:1;width:58%}
+:root[data-look] button.camp-tag {border:1px solid #d0e4df;border-radius:99px;color:#125441;background:#fbfffde5;box-shadow:0 2px 6px #00000004;padding:7px 12px;gap:7px;font:500 14px/1.4 var(--font-head);min-height:36px}
+:root[data-look] button.camp-tag span{color:#448372}
+:root[data-look] .camp-intro h1 {font:600 clamp(30px,2.85vw,42px)/1.36 var(--font-head);letter-spacing:-.028em;margin:16px 0 2px;color:#0d3434;text-wrap:balance;overflow-wrap:break-word}
+:root[data-look] .camp-intro h1[data-long=true]{font-size:clamp(25px,2.25vw,33px)}
+.camp-intro p {font:500 clamp(16px,1.4vw,20px)/1.5 var(--font-head);color:#335960;text-wrap:balance}
+.camp-start {display:flex;gap:11px;margin-top:24px;align-items:center;flex-wrap:wrap}
+:root[data-look] .camp-start button.camp-action{min-width:164px}
+.camp-traveller {position:absolute;bottom:1%;right:9%;width:25%;max-width:253px;display:grid;place-items:end center}
+.camp-traveller:before,.camp-pet-view:after {content:"";width:70%;height:7%;background:#4c2d1344;position:absolute;bottom:7%;border-radius:50%;filter:blur(4px);z-index:-1}
+:root[data-resolved-theme=dark] .camp-hero::before {background:linear-gradient(94deg,#102f36 1%,#14333af7 28%,#14333ae0 41%,#0c262e45 72%,#15293025)}
+:root[data-resolved-theme=dark] .camp-intro h1 {color:#f6fcfc}
+:root[data-resolved-theme=dark] .camp-intro p {color:#c8e8ed}
+:root[data-look][data-resolved-theme=dark] button.camp-tag{background:#13352e;border-color:#518575;color:#d9fff4}
+:root[data-look][data-resolved-theme=dark] .camp-start button.camp-action{background:#ffe190;color:#1b332f;box-shadow:0 3px 0 #c0953b}
+:root[data-look][data-resolved-theme=dark] .camp-start button.camp-sample{background:#173433dc;color:white;border-color:#82a79a}
+.camp-practice>.camp-row,.camp-shelf>.camp-row{margin-bottom:10px}
+.camp-games {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+:root[data-look] .camp-games .camp-game {
+  display:flex;align-items:center;text-align:left;min-height:98px;gap:14px;
+  padding:16px clamp(12px,1.45vw,22px);border-radius:18px;line-height:1.45;color:var(--l-ink);
+}
+.camp-game i{display:grid;place-items:center;width:53px;height:53px;flex:none;border-radius:17px;background:#def0ff;color:#225782}
+.camp-game[data-icon=speak] i {background:#ffedd5;color:#984810}
+.camp-game[data-icon=speech] i {background:#eae6ff;color:#564495}
+.camp-game>svg{margin-left:auto;flex:none;color:var(--l-muted)}
+.camp-game span {display:flex;flex-direction:column;gap:4px}
+.camp-game b {font:600 clamp(15px,1.24vw,18px)/1.42 var(--font-head)}
+.camp-game small,.camp-picks small{display:block;color:var(--l-muted);font:400 14px/1.45 var(--font-body)}
+.camp-overview {display:grid;grid-template-columns:minmax(0,2.05fr) minmax(300px,1fr);gap:var(--gap);align-items:start;margin-top:4px}
+.camp-overview .camp-stack {min-width:0}
+.camp-shelf .camp-row{margin-bottom:16px}
+.camp-picks {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.3vw,20px)}
+:root[data-look] .camp-picks button {
+  display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:0;background:none;gap:0;
+  border-radius:9px;box-shadow:none;padding:0;min-width:0;color:var(--l-ink);
+}
+.camp-book {border-radius:6px 11px 11px 6px;display:block;position:relative;width:100%;aspect-ratio:3/4;background:var(--l-tag);overflow:hidden;box-shadow:0 1px 1px #0000000d,0 4px 9px #00000012;transition:transform .3s var(--camp-timing)}
+.camp-book:after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0002,#fff2 2%,#0001 4%,transparent 6%);pointer-events:none}
+.camp-book :is(.lib-cover,.bound-cover,.real-pdf-cover,.lib-cover img,.real-pdf-cover img){display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0;transform:none}
+.camp-book .lib-cover-badge{display:none}
+.camp-picks b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font:600 15px/1.4 var(--font-head);margin:12px 0 3px}
+:root[data-look] .camp-reading,:root[data-look] .camp-review>button{display:flex;width:100%;padding:11px 0;gap:10px;background:none;color:var(--l-green);border:0;border-radius:0;box-shadow:none;border-top:1px solid var(--l-line);font:500 15px/1.5 var(--font-head)}
+.camp-reading b,.camp-review b{color:var(--l-ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.camp-reading span,.camp-review button span{margin-left:auto;color:var(--l-muted);font:400 14px/1.4 var(--font-body)}
+.camp-review .camp-row{margin-bottom:8px}
+.camp-week {display:flex;justify-content:space-between;gap:3px;list-style:none;margin:15px 0;padding:0}
+.camp-week li {display:grid;gap:7px;justify-items:center;font:500 13px/1.2 var(--font-head);color:var(--l-muted)}
+.camp-week i {display:grid;place-items:center;width:clamp(27px,2.25vw,34px);aspect-ratio:1;background:var(--l-paper);border-radius:50%;font:500 13px/1 var(--font-head)}
+.camp-week .active i {background:var(--camp-pin);color:white}
+.camp-week .now i {outline:2px solid var(--l-green);outline-offset:2px}
+.camp-diary p {font-size:14px;text-align:center;color:var(--l-muted)}
+.camp-more-practice {padding-block:12px}
+.camp-more-practice summary{padding-block:7px}
+.camp-home-foot {margin-top:-9px}
+@media(hover:hover){
+  .camp-picks button:hover .camp-book{transform:translateY(-5px) rotate(-1deg)}
+  .camp-picks button:hover b{color:var(--l-green)}
+  .camp-game:hover i svg{animation:campWiggle .45s var(--camp-timing)}
+}
+@media(max-width:1170px){
+  .camp-game>svg {display:none}
+  .camp-game i {width:43px;height:43px;border-radius:14px}
+  :root[data-look] .camp-games .camp-game {gap:11px}
+  .camp-game small {font-size:13px}
+  .camp-games {gap:11px}
+  .camp-overview {grid-template-columns:minmax(0,1fr) 286px}
+  .camp-page .camp-paper {padding:17px}
+}
+@media(max-width:820px) {
+  .camp-overview {grid-template-columns:minmax(0,1fr)}
+  .camp-overview aside {display:grid;grid-template-columns:1fr 1fr}
+  .camp-start{gap:9px}
+  :root[data-look] .camp-start button.camp-action{min-width:0}
+  :root[data-look] .camp-start button{padding:10px 15px;font-size:15px}
+  .camp-game span{gap:1px}
+  .camp-game small {font-size:13px}
+}
+@media(max-width:700px){
+  .camp-home-head{margin-bottom:-5px}
+  .camp-home-head>div{gap:6px}
+  .camp-home-head strong {font-size:18px}
+  .camp-home-head>div span {display:none}
+  .camp-home-head>div svg {width:18px}
+  .camp-hero{padding:24px 18px 20px;min-height:264px;border-radius:20px;align-items:stretch}
+  .camp-intro {width:100%;display:flex;flex-direction:column;align-items:flex-start}
+  :root[data-look] .camp-intro h1,:root[data-look] .camp-intro h1[data-long=true]{width:68%;font-size:clamp(22px,5.8vw,29px);margin:14px 0 3px;line-height:1.36}
+  :root[data-look] .camp-intro h1[data-long=true]{font-size:21px}
+  .camp-intro p {font-size:14px;max-width:65%;margin-bottom:18px}
+  :root[data-look] .camp-intro button.camp-tag {min-height:33px;font-size:12px;padding:6px 10px;gap:5px}
+  .camp-hero .camp-vista {object-position:68% center}
+  .camp-hero::before{background:linear-gradient(93deg,#f1fafffc 0%,#eef8fbea 29%,#edf8fbab 52%,#e3f4fa00 87%)}
+  .camp-traveller {bottom:25%;right:0;width:35%;max-width:176px;z-index:2}
+  .camp-start{width:100%;margin-top:auto;display:grid;grid-template-columns:1.15fr 1fr}
+  :root[data-look] .camp-start button {padding:9px 5px;gap:6px;min-height:46px;font-size:15px}
+  :root[data-look] .camp-start button.camp-sample{background:#fff}
+  .camp-games{grid-template-columns:1fr;gap:0;background:var(--l-card);overflow:hidden;border-radius:17px;box-shadow:var(--l-shadow);border:1px solid var(--l-line)}
+  :root[data-look] .camp-games .camp-game{padding:13px 15px;min-height:68px;border:0;border-radius:0;box-shadow:none;translate:none}
+  :root[data-look] .camp-games .camp-game+.camp-game{border-top:1px solid var(--l-line)}
+  .camp-game>svg{display:block}
+  .camp-game i{width:42px;height:42px}
+  .camp-game b {font-size:16px}
+  .camp-game small{font-size:14px}
+  .camp-practice>.camp-row{margin-bottom:6px}
+  .camp-overview aside{display:flex}
+  .camp-overview{margin-top:0}
+  .camp-page .camp-paper{padding:15px}
+  .camp-shelf .camp-row {margin-bottom:10px}
+  .camp-picks{grid-template-columns:repeat(4, minmax(112px,32%));overflow-x:auto;scroll-snap-type:x proximity;padding:4px 0 8px;scrollbar-width:thin}
+  .camp-picks button {scroll-snap-align:start}
+  .camp-picks b{font-size:14px}
+  .camp-picks small {font-size:13px}
+}
+@media(max-width:384px){
+  .camp-hero{padding-inline:13px}
+  .camp-page .camp-paper{padding:13px}
+  .camp-page h2 {font-size:16px}
+  .camp-start{gap:7px}
+  :root[data-look] .camp-start button {font-size:13px;gap:4px}
+  .camp-row {gap:6px}
+  .camp-review button span{font-size:13px}
+  :root[data-look] .camp-intro button.camp-tag{gap:3px}
+}
+
+/* The den. Drawings change with the activity, never stretched or morphed. */
+.camp-buddy {position:relative;display:block;max-width:100%;aspect-ratio:1;isolation:isolate}
+.camp-buddy img {display:block;max-width:100%;height:auto;object-fit:contain;user-select:none;filter:drop-shadow(0 5px 3px #1e302129);animation:campArrive .44s var(--camp-timing)}
+:root[data-look] button.camp-pat,:root[data-look] button.camp-corner{
+  position:relative;display:grid;place-items:center;max-width:100%;min-width:0;height:auto;min-height:0;background:none;border:0;
+  box-shadow:none;color:var(--l-ink);padding:0;margin:0;border-radius:45%;transform:none;
+}
+.camp-pat .camp-buddy {animation:campBreathe 4.8s ease-in-out 2 alternate}
+.camp-buddy[data-pose=win] img {animation:campHop .68s var(--camp-timing)}
+.camp-buddy[data-pose=listen] img {animation:campWiggle .78s ease-in-out 4}
+.camp-hearts {position:absolute;inset:0;pointer-events:none;color:#c93552;animation:campHearts 1.55s ease-out both}
+.camp-hearts i{position:absolute;top:25%;left:10%;font:700 24px/1 var(--font-head);filter:drop-shadow(0 1px 0 #fff)}
+.camp-hearts i:nth-child(2){left:82%;top:18%}
+.camp-hearts i:nth-child(3){left:68%;top:5%;font-size:17px}
+.camp-picker {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.camp-picker label {display:block;position:relative;cursor:pointer;min-width:0}
+.camp-picker input {position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;z-index:1;margin:0}
+.camp-candidate {
+  display:flex;flex-direction:column;position:relative;align-items:center;border:2px solid transparent;
+  background:var(--camp-coral);border-radius:17px;color:var(--l-ink);padding:8px;transition:box-shadow .18s,border .18s;
+}
+[data-animal=shiba] .camp-candidate {background:var(--l-cream)}
+[data-animal=husky] .camp-candidate {background:var(--camp-wash)}
+.camp-candidate b {font:500 15px/1.4 var(--font-head)}
+.camp-candidate i {position:absolute;display:grid;place-items:center;color:white;background:var(--camp-pin);width:21px;height:21px;border-radius:50%;top:-6px;right:-6px;box-shadow:0 0 0 2px var(--l-card)}
+.camp-picker input:checked + span {border-color:var(--l-green);box-shadow:inset 0 0 0 2px var(--l-card)}
+.camp-candidate img {max-width:100%;height:auto;display:block;transition:translate .24s var(--camp-timing)}
+.camp-picker.compact {margin:16px 0;gap:10px}
+.compact .camp-candidate {padding:4px}
+.compact .camp-candidate img {width:68px}
+.camp-pet-meter {display:flex;gap:12px;align-items:center;margin-block:16px}
+.camp-pet-meter>b {font:600 16px/1.5 var(--font-head);text-overflow:ellipsis;white-space:nowrap;max-width:45%;overflow:hidden}
+.camp-growth {display:grid;gap:5px;flex:1}
+.camp-growth>div {display:flex;align-items:center;justify-content:space-between;gap:8px;font:500 13px/1.4 var(--font-head);color:var(--l-muted)}
+.camp-growth>div b{color:var(--l-green)}
+.camp-growth progress {width:100%;border:0;border-radius:10px;overflow:hidden;background:var(--l-line);height:8px;accent-color:var(--l-green)}
+.camp-growth progress::-webkit-progress-bar {background:var(--l-line)}
+.camp-growth progress::-webkit-progress-value {background:var(--l-green);border-radius:10px;transition:width .5s ease}
+.camp-pet-card .camp-quiet {width:100%}
+@media(hover:hover) {
+  .camp-picker label:hover img,.camp-poses button:hover img{translate:0 -4px}
+}
+@keyframes campArrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes campBreathe{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes campHop{0%,100%{translate:0 0}32%{translate:0 -10%}65%{translate:0 0}82%{translate:0 -3%}}
+@keyframes campWiggle{0%,100%{rotate:0deg}24%{rotate:-4deg}70%{rotate:4deg}}
+@keyframes campHearts{0%{translate:0 12%;opacity:0}20%{opacity:1}100%{translate:0 -32%;opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  :root[data-look] :is(.camp-page,.camp-pat,.camp-buddy,.camp-corner,.camp-helper,.camp-picker) *,
+  :root[data-look] .camp-buddy{animation:none!important;transition:none!important;translate:none!important}
+}
+
+.camp-traveller {grid-template-columns:minmax(0,1fr)}
+:root[data-look] .camp-pat {grid-template-columns:minmax(0,1fr);width:100%}
+.camp-buddy img {width:100%;aspect-ratio:1}
+.camp-hero .camp-traveller {right:15%;bottom:0}
+@media(max-width:900px){.camp-hero .camp-traveller{right:10%;width:29%;bottom:3%}}
+@media(max-width:700px){
+  .camp-hero .camp-traveller{right:0;width:36%;bottom:74px}
+  .camp-hero .camp-traveller .camp-buddy {max-height:174px}
+}
+
+.camp-room-grid {display:grid;grid-template-columns:minmax(300px,.92fr) minmax(0,1.08fr);gap:var(--gap);align-items:start}
+.camp-room-grid p,.camp-room-grid li,.camp-rewards li {font-size:15px;line-height:1.6;color:var(--l-muted);overflow-wrap:anywhere}
+.camp-page .camp-pet-home{padding:0;overflow:hidden}
+.camp-pet-view {position:relative;isolation:isolate;display:flex;align-items:center;flex-direction:column;justify-content:space-between;overflow:hidden;padding:24px 18px 14px;gap:28px;min-height:300px;background:var(--l-tag)}
+.camp-pet-view .camp-vista {object-position:36% 50%}
+.camp-pet-view:before {content:"";inset:0;position:absolute;z-index:-1;background:linear-gradient(#c6eeff4f 0%,transparent 45%,#6154121a 92%)}
+.camp-pet-view:after{left:25%;width:50%;bottom:6%}
+.camp-pet-view[data-frame=kraft]{box-shadow:inset 0 0 0 8px #d3ad78}
+.camp-pet-view[data-frame=sky]{box-shadow:inset 0 0 0 8px #87d1ef}
+.camp-pet-view[data-frame=sage]{box-shadow:inset 0 0 0 8px #90bc8f}
+.camp-pet-view[data-frame=gold]{box-shadow:inset 0 0 0 8px #ffcb49}
+.camp-pet-view[data-frame=rainbow]{box-shadow:inset 0 0 0 4px #ffb891,inset 0 0 0 8px #fff184,inset 0 0 0 12px #77ecdd}
+.camp-pet-view[data-frame=snow]{box-shadow:inset 0 0 0 8px #effaff,inset 0 0 0 10px #aeebff}
+.camp-pet-view[data-rank="0"] .camp-buddy{max-width:min(206px,100%)}
+.camp-pet-view[data-rank="1"] .camp-buddy{max-width:min(228px,100%)}
+.camp-pet-view:is([data-rank="2"],[data-rank="3"],[data-rank="4"]) .camp-buddy{filter:drop-shadow(0 0 14px #fff7aa)}
+.camp-pet-view .camp-bubble {
+  margin:0;position:relative;font:700 18px/1.5 "Mali",var(--font-head);text-align:center;padding:11px 20px;border-radius:19px;color:#183833;background:#fff;box-shadow:0 4px 12px #103d5721;
+}
+.camp-bubble:after {content:"";position:absolute;left:calc(50% - 9px);bottom:-8px;rotate:45deg;width:19px;height:19px;border-radius:4px;background:#fff}
+.camp-bite {position:absolute;bottom:25%;left:42%;animation:campBite .8s var(--camp-timing) both;font:normal 58px/1 var(--font-head);pointer-events:none}
+@keyframes campBite{0%{translate:-110% 50%;scale:1.2}100%{scale:.2;translate:5% -53%;opacity:0}}
+.camp-award {position:absolute;right:20px;bottom:15px;font-style:normal;font-size:32px}
+.camp-room-info {display:grid;gap:14px;padding:22px}
+.camp-room-info h2 {overflow-wrap:anywhere;flex:1}
+.camp-room-info label {display:flex;align-items:center;gap:16px;color:var(--l-ink);font:500 15px/1.5 var(--font-head)}
+:root[data-look] .camp-room-info input {min-height:46px;min-width:0;flex:1;border:1px solid var(--l-line);border-radius:12px;background:var(--l-paper);color:var(--l-ink);font:400 16px/1.6 var(--font-body);padding:8px 12px}
+.camp-custom>p,.camp-pantry>p {margin-top:6px}
+.camp-custom .camp-picker{margin:17px 0 20px}
+.camp-poses {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:11px 0}
+:root[data-look] .camp-poses button,:root[data-look] .camp-dishes button{
+  gap:4px;flex-direction:column;justify-content:center;background:none;border-radius:11px;
+  border:1px solid transparent;box-shadow:none;font:500 12px/1.4 var(--font-head);padding:6px 2px;color:var(--l-ink);overflow-wrap:anywhere;
+}
+:root[data-look] .camp-poses button[aria-pressed=true]{border-color:var(--l-green);background:var(--l-tag);color:var(--l-green)}
+.camp-poses img {width:100%;max-width:66px;aspect-ratio:1;height:auto;transition:translate .24s var(--camp-timing)}
+.camp-dishes {display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+:root[data-look] .camp-dishes button {padding:6px 12px;background:var(--l-paper);border-color:var(--l-line)}
+.camp-dishes button span{font-size:25px}
+.camp-pantry .camp-row:not(:first-child){margin:14px 0}
+.camp-pantry details{border-top:1px solid var(--l-line);padding-top:12px}
+.camp-pantry ul{padding:12px 16px 0}
+.camp-rewards ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,354px),1fr));gap:13px;list-style:none;padding:20px 0 0}
+.camp-rewards li{display:flex;gap:11px;align-items:center;background:var(--l-paper);padding:12px;border-radius:12px}
+.camp-rewards li[data-got=true]{background:var(--l-tag);color:var(--l-green)}
+.camp-rewards li small{margin-left:auto;white-space:nowrap}
+.camp-level-up {max-width:min(400px,90vw);text-align:center;padding:27px;background:var(--l-card);border-radius:24px;color:var(--l-ink);border:0}
+.camp-level-up .camp-buddy {margin:0 auto 16px}
+.camp-level-up p {margin:8px 0 18px}
+.camp-level-up::backdrop {background:#06181599;backdrop-filter:blur(5px)}
+.camp-helper {display:flex;align-items:center;text-align:left;gap:9px;border-radius:19px;padding:14px 26px 14px 14px;position:relative;max-width:355px;background:var(--l-card);box-shadow:var(--camp-shadow);border:1px solid var(--l-line)}
+.camp-helper p {font:600 14px/1.55 var(--font-body);margin:2px 0;color:var(--l-muted)}
+.camp-helper b {font:600 15px/1.5 var(--font-head)}
+.camp-helper .camp-buddy {flex:none}
+:root[data-look] .camp-helper-close {position:absolute;right:0;top:0;border:0;background:none;min-height:36px;padding:9px;box-shadow:none;color:var(--l-muted)}
+:root[data-look] .focus-sidekick-dock {width:auto;max-width:calc(100% - 36px)}
+:root[data-look] .focus-sidekick-dock :is(.camp-corner,.camp-helper){pointer-events:auto}
+@media(max-width:940px){
+ .camp-poses{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .camp-poses img{width:50px}
+ .camp-room-info{padding:17px}
+}
+@media(max-width:740px){
+ .camp-room-grid{grid-template-columns:minmax(0,1fr)}
+ .camp-pet-view{padding:15px 10px 10px;min-height:222px;gap:8px}
+ .camp-pet-view .camp-pat .camp-buddy{max-width:160px}
+ .camp-room-info{gap:8px}
+ .camp-room-grid p{font-size:14px}
+ .camp-custom .camp-picker{gap:8px}
+ .camp-candidate b{font-size:14px}
+}
+
+/* One music control everywhere */
+:root[data-look] button.camp-sound {display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:43px;min-width:43px;max-width:198px;background:var(--l-card);border:1px solid var(--l-line);box-shadow:none;border-radius:40px;
+  font:500 14px/1.4 var(--font-head);padding:8px 13px;color:var(--l-muted);white-space:nowrap}
+:root[data-look] button.camp-sound[data-on=true] {color:var(--l-green);background:var(--l-tag);border-color:transparent}
+.camp-bars {height:20px;display:inline-flex;align-items:center;gap:2px;color:var(--l-green);flex:none}
+.camp-bars i {height:13px;width:3px;background:currentColor;border-radius:5px}
+.camp-bars i:first-child,.camp-bars i:last-child {height:7px}
+.camp-bars i:nth-child(3) {height:19px}
+[data-on=true] .camp-bars i{animation:campEq .68s ease-in-out infinite alternate}
+[data-on=true] .camp-bars i:nth-child(2n){animation-delay:-.55s}
+[data-on=true] .camp-bars i:nth-child(3){animation-delay:-.23s}
+@keyframes campEq{from{scale:1 .37}to{scale:1 1.08}}
+:root[data-look] dialog.camp-songs {padding:0;margin:auto;width:min(435px,calc(100vw - 24px));max-height:calc(100dvh - 36px);border:0;border-radius:23px;background:var(--l-card);color:var(--l-ink);box-shadow:0 24px 80px #08192142;overscroll-behavior:contain;white-space:normal;text-align:left}
+.camp-songs::backdrop{background:#061a2080;backdrop-filter:blur(6px)}
+.camp-songs .camp-page{padding:19px 23px 25px;gap:14px}
+.camp-songs[open] .camp-page {animation:campArrive .24s var(--camp-timing)}
+.camp-record {display:flex;align-items:center;padding:10px 13px;gap:13px;border-radius:17px;background:var(--l-tag)}
+.camp-record img {width:74px;flex:none;height:auto}
+.camp-record strong{font:600 17px/1.4 var(--font-head)}
+.camp-record p,.camp-tracks small{font:400 14px/1.5 var(--font-body);color:var(--l-muted)}
+.camp-tracks {display:grid;gap:4px}
+:root[data-look] .camp-tracks button {display:flex;gap:12px;align-items:center;padding:10px;text-align:left;background:none;box-shadow:none;border-radius:12px;border:1px solid transparent;color:var(--l-ink)}
+:root[data-look] .camp-tracks button:hover{background:var(--l-paper)}
+:root[data-look] .camp-tracks button[aria-pressed=true]{border-color:var(--l-green);color:var(--l-green)}
+.camp-tracks button i {height:38px;width:38px;display:grid;place-items:center;background:var(--l-paper);color:var(--l-green);border-radius:50%;flex:none}
+.camp-tracks button[aria-pressed=true] i{background:var(--camp-pin);color:white}
+.camp-tracks button>span{flex:1;display:grid;font:500 15px/1.5 var(--font-head)}
+.camp-volume {display:flex;align-items:center;gap:13px;font:500 14px/1.4 var(--font-head);min-height:36px}
+:root[data-look] .camp-volume input {accent-color:var(--l-green);min-width:0;flex:1;cursor:pointer;margin:0;padding:0}
+.camp-volume output{min-width:40px;text-align:right}
+@media(max-width:860px) {
+  :root[data-look] button.camp-sound{padding:7px;max-width:43px;border:0}
+  .camp-sound>span:last-child{display:none}
+  .camp-songs .camp-page {gap:9px;padding:16px}
+}
+@media(max-width:350px) {
+  :root[data-look] .camp-songs button:is(.camp-action,.camp-quiet){padding:8px 12px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ [data-on=true] .camp-bars i,.camp-songs[open] .camp-page{animation:none}
+}
+
+/* Listening studio */
+:root[data-look] .app-shell .focus-flow-bar {background:var(--l-card);border-bottom:1px solid var(--l-line);min-height:63px}
+:root[data-look] .focus-flow-bar :is(.focus-nav-toggle,.focus-exit-btn) {border:1px solid var(--l-line);min-height:42px;font:500 14px/1.4 var(--font-head)}
+:root[data-look] .focus-sidekick-dock {left:auto;pointer-events:none}
+:root[data-look] .app-shell:has(.focus-flow-bar):not(.focus-studio) .top {display:none}
+.camp-ear {max-width:710px;margin:0 auto;gap:12px}
+.camp-steps {display:flex;list-style:none;gap:17px;padding:0}
+.camp-steps li {display:grid;position:relative;place-items:center;border-radius:50%;width:34px;aspect-ratio:1;font:600 15px/1.4 var(--font-head);background:var(--l-card);border:1px solid var(--l-line);color:var(--l-muted)}
+.camp-steps li+li:before {content:"";position:absolute;width:17px;height:2px;background:var(--l-line);right:100%}
+.camp-steps .done {background:var(--camp-pin);border-color:var(--camp-pin);color:white}
+.camp-steps [aria-current] {border-color:var(--l-green);outline:2px solid var(--l-green);background:var(--l-tag);color:var(--l-green)}
+:root[data-look] .camp-page .camp-round {text-align:center;padding:clamp(17px,3.4vw,32px)}
+:root[data-look] .camp-round h1 {font:600 clamp(24px,3vw,31px)/1.4 var(--font-head);outline:none}
+.camp-play>p:first-child {font-size:16px;color:var(--l-muted);margin:4px auto 16px;text-wrap:balance}
+.camp-play,.camp-challenge,.camp-won {animation:campArrive .26s var(--camp-timing)}
+.camp-listening {display:flex;gap:24px;align-items:center;justify-content:center;background:var(--camp-wash);padding:14px;border-radius:18px;margin:0 0 4px}
+.camp-listening>div {display:grid;gap:12px}
+.camp-soundwave {display:flex;justify-content:center;align-items:center;gap:6px}
+.camp-soundwave i {width:5px;background:var(--l-green);opacity:.38;border-radius:5px}
+.camp-listening:has([aria-pressed=true]) .camp-soundwave i {animation:campEq .41s ease-in-out infinite alternate;opacity:.9}
+.camp-listening .camp-audio-controls {display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px}
+:root[data-look] .camp-ear .eb-play {background:var(--l-card);color:var(--l-green);border:1px solid var(--l-line);border-radius:12px;min-height:44px;box-shadow:none;font:500 15px/1.45 var(--font-head)}
+:root[data-look] .camp-listening .eb-play:first-child,:root[data-look] .camp-ear .eb-play[aria-pressed=true]{color:white;border-color:var(--camp-pin);background:var(--camp-pin)}
+.camp-caption {padding:10px 4px 15px;font:600 20px/1.5 var(--font-body)}
+.camp-challenge {display:grid;gap:13px;margin-top:9px}
+.camp-challenge h2[lang=en] {font:600 23px/1.4 var(--font-body)}
+.camp-options {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+:root[data-look] .camp-options button,:root[data-look] .camp-parts button,:root[data-look] .camp-built button {
+  display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:12px;
+  padding:12px 16px;color:var(--l-ink);font:600 18px/1.45 var(--font-body);
+  border:1px solid var(--l-line);background:var(--l-card);border-radius:14px;box-shadow:0 3px 0 var(--l-line);overflow-wrap:anywhere;
+}
+.camp-options i{display:grid;place-items:center;width:32px;aspect-ratio:1;flex:none;border-radius:50%;font:500 15px/1.4 var(--font-head);background:var(--l-paper);color:var(--l-green)}
+:root[data-look] .camp-options button[data-picked=true]{background:var(--camp-coral);border-color:#e8a16a;color:var(--l-ink)}
+:root[data-look] .camp-options button[data-picked=true]:disabled {opacity:1;background:var(--l-tag);color:var(--l-green);border-color:var(--l-green)}
+.camp-hint,.camp-match {padding:16px;border-radius:15px;text-align:left;color:var(--l-ink);background:var(--camp-coral);font:400 16px/1.65 var(--font-body)}
+.camp-match {background:var(--l-tag);animation:campArrive .2s var(--camp-timing)}
+.camp-match b {display:flex;gap:7px;align-items:center;color:var(--l-green);font:600 16px/1.6 var(--font-head);margin-bottom:6px}
+.camp-built,.camp-parts {display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:12px 0}
+.camp-built {min-height:83px;background:var(--l-paper);border:1.5px dashed var(--l-line);padding:13px;border-radius:16px;font:600 19px/1.5 var(--font-body)}
+.camp-built>span[lang=th]{color:var(--l-muted);font-size:15px}
+.camp-built[data-complete=true]{border-color:var(--l-green);border-style:solid}
+.camp-built mark {background:var(--camp-gold);color:#12302b;padding:0 4px;border-radius:4px}
+.camp-challenge>.camp-action {scroll-margin-block:20px}
+:root[data-look] .camp-built button,:root[data-look] .camp-parts button {padding:9px 12px;font-size:17px;border-radius:11px}
+:root[data-look] .camp-parts button:disabled{opacity:.32;box-shadow:none;background:var(--l-paper)}
+:root[data-look] .camp-built button{background:var(--l-tag);color:var(--l-green)}
+.camp-match .cw-meaning,.camp-won .cw-meaning {margin:12px auto 0}
+.camp-challenge>.camp-action {justify-self:end}
+.camp-example {background:var(--camp-wash);padding:16px;border-radius:15px;display:grid;justify-items:center;gap:8px;width:100%}
+.camp-won {display:grid;justify-items:center;gap:13px;margin-top:14px}
+.camp-won p,.camp-match p[lang=en],.camp-match span[lang=en] {font:600 18px/1.5 var(--font-body)}
+.camp-won .camp-start{margin:3px 0;justify-content:center}
+:root[data-look] .camp-ear mark{background:#ffdf8a;color:#102f29;padding:1px 4px;border-radius:4px}
+:root[data-look] .camp-game-spot {width:100%;justify-content:center;color:var(--l-ink);background:var(--camp-wash);text-align:left;gap:16px;border:1px solid var(--l-line);border-radius:18px;margin:16px auto}
+.camp-game-spot>span:last-child {display:grid;gap:4px}
+.camp-game-spot small {font:400 16px/1.45 var(--font-body)}
+@media(max-width:600px) {
+ .camp-listening{gap:7px;padding:10px}
+ .camp-listening .camp-buddy{max-width:27%;flex:none}
+ .camp-soundwave{gap:4px}
+ .camp-soundwave i{width:4px;max-height:28px}
+ .camp-listening .camp-audio-controls{gap:5px}
+ :root[data-look] .camp-listening .eb-play {padding:6px 9px;font-size:13px;gap:4px}
+ .camp-options{grid-template-columns:1fr;gap:9px}
+ :root[data-look] .camp-options button{padding:10px;font-size:17px}
+ :root[data-look] .camp-challenge .camp-row .camp-action{font-size:14px;padding:9px 12px}
+ .camp-challenge>.camp-action{width:100%}
+ .camp-won .camp-start{display:flex}
+ .camp-won .camp-start button{flex:1}
+}
+@media(prefers-reduced-motion:reduce) {
+ .camp-listening:has([aria-pressed=true]) .camp-soundwave i{animation:none;scale:1}
+}
+
+/* Pete & Punch. The restaurant is a photograph with the two pig characters in front. */
+.postcard {container-type:inline-size;min-width:0}
+.postcard-body {display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:12px;margin:0}
+.postcard-scene {overflow:hidden;border-radius:14px;isolation:isolate;position:relative;aspect-ratio:1.86;background:var(--l-tag)}
+.postcard-scene img {position:absolute;display:block;pointer-events:none}
+.postcard-backdrop {width:100%;height:100%;object-fit:cover;inset:0}
+.postcard-pigs {width:68%;left:16%;bottom:2%;height:auto;filter:drop-shadow(0 3px 2px #23171166)}
+:root[data-look] .postcard-scene a.postcard-save {position:absolute;display:grid;place-items:center;right:7px;top:7px;height:44px;width:44px;
+  color:white;background:#112e2bd9;border-radius:50%;backdrop-filter:blur(8px)}
+.postcard-body figcaption {display:grid;min-width:0;gap:12px;color:var(--l-ink)}
+.postcard-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:14px;padding:4px;background:var(--l-paper);border:1px solid var(--l-line)}
+:root[data-look] .postcard-tabs button {display:block;color:var(--l-muted);font:500 14px/1.5 var(--font-head);background:none;
+  width:100%;height:42px;min-width:0;border-radius:10px;text-align:center;padding:0 1px;box-shadow:none;border:none;white-space:nowrap}
+:root[data-look] .postcard-tabs button[aria-pressed=true] {color:var(--l-green);background:var(--l-card);box-shadow:0 1px 5px #052e2c22}
+:root[data-look] .postcard-copy h2 {margin:0 0 4px;font:600 19px/1.45 var(--font-head);color:var(--l-ink);text-align:left;text-wrap:balance}
+:root .postcard-copy :is(small,a) {font:400 14px/1.45 var(--font-body);display:flex;align-items:center;gap:4px;color:var(--l-muted);text-decoration:none}
+.postcard-copy a:hover {text-decoration:underline}
+.postcard-practice p {color:var(--l-ink);margin:0 0 10px;font:500 18px/1.55 var(--font-head)}
+.postcard-practice>div {display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+:root[data-look] .postcard-practice .eb-play {border-radius:12px;box-shadow:none;background:var(--camp-pin);color:white;
+  border:0;min-height:44px;font:500 15px/1.45 var(--font-head);padding:8px 16px}
+.postcard-practice .camp-link {display:inline-flex;align-items:center;gap:3px;text-decoration:none;color:var(--l-green);font:500 15px/1.45 var(--font-head);min-height:44px}
+@container (min-width:645px) {
+  .postcard-home .postcard-body {grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3cqw,42px)}
+  .postcard-home .postcard-scene {aspect-ratio:auto;height:100%;min-height:27cqw;max-height:358px}
+  .postcard-pigs {left:50%;transform:translateX(-50%);width:auto;height:90%;max-width:83%;object-fit:contain;object-position:center bottom}
+  :root[data-look] .postcard-home .postcard-copy h2 {font-size:clamp(21px,2.25cqw,26px)}
+}
+@container (max-width:270px) {
+  :root[data-look] .postcard-tabs button {font-size:12px}
+  .postcard-practice>div {gap:9px}
+  :root[data-look] .postcard-practice .eb-play {padding:8px 10px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .postcard-scene {animation:camp-fade-in .35s var(--camp-timing) both}
+  @keyframes camp-fade-in {from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:none}}
+}

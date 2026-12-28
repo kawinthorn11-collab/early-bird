@@ -1,0 +1,494 @@
+[
+  {
+    "id": "9101",
+    "title": "A Glass of Water",
+    "level": "A1",
+    "category": "service",
+    "style": "dialogue",
+    "cover": 6,
+    "color": "1A605D",
+    "hook": "Husky wants a drink on a sunny day. Pig has one small question.",
+    "question": "What does Husky want in the glass?",
+    "answer": "Just water, with no ice.",
+    "phrase": "Would you like ice?",
+    "meaning": "Ask this to find out if your guest wants ice in a drink.",
+    "practice": "Offer a slice of lemon instead.",
+    "pages": [
+      "“Good morning!” Pig smiles. “Welcome to our café.”",
+      "Husky puts up a paw. “May I have a glass of water?”",
+      "Pig gets the scoop. “Would you like ice?”",
+      "“No, thank you. Just water, please.”",
+      "Pig puts the scoop down and fills a glass.",
+      "“Here you go!” “Thank you,” says Husky. “Just right.”"
+    ],
+    "senses": {
+      "2": {
+        "glass": "a container you drink from",
+        "may": "used to ask politely for something"
+      },
+      "5": {
+        "glass": "a container you drink from",
+        "scoop": "a tool for picking up ice"
+      },
+      "3": {
+        "scoop": "a tool for picking up ice",
+        "like": "in “would you like,” want to have something",
+        "would": "part of a polite offer or request"
+      },
+      "6": {
+        "go": "in “here you go,” used when giving something to a person"
+      }
+    }
+  },
+  {
+    "id": "9102",
+    "title": "The Window Table",
+    "level": "A1",
+    "category": "service",
+    "style": "dialogue",
+    "cover": 6,
+    "color": "97492A",
+    "hook": "Two friends want a table with a view.",
+    "question": "Why does Husky ask for a different table?",
+    "answer": "Husky wants to see the mountains.",
+    "phrase": "A table for two, please.",
+    "meaning": "Use this when two people need seats together.",
+    "practice": "Ask the host for a table for three.",
+    "pages": [
+      "Shiba opens the door. “Good evening!”",
+      "Pig and Husky walk in. “A table for two, please.”",
+      "Shiba points to two chairs. “How about this table?”",
+      "Husky looks at the mountains. “Can we sit by the window?”",
+      "“Of course.” Shiba brings two menus.",
+      "The sky is pink. Their tea is hot. “What a view!”"
+    ],
+    "senses": {
+      "4": {
+        "looks": "turns the eyes toward something",
+        "by": "next to something",
+        "can": "used when asking for permission"
+      }
+    }
+  },
+  {
+    "id": "9103",
+    "title": "The Red Umbrella",
+    "level": "A1",
+    "category": "home",
+    "style": "narrative",
+    "cover": 1,
+    "color": "9F3044",
+    "hook": "Shiba cannot find a red umbrella after lunch.",
+    "question": "What does the yellow ribbon help Shiba do?",
+    "answer": "It helps Shiba spot the umbrella on the hook.",
+    "phrase": "Have you seen my umbrella?",
+    "meaning": "Ask if someone knows where a missing thing is.",
+    "practice": "Ask about a missing blue bag.",
+    "pages": [
+      "It is a rainy day. Shiba walks to the café.",
+      "Shiba leaves a red umbrella by the door.",
+      "After lunch, it is gone! “Have you seen my umbrella?”",
+      "Pig looks under the table. Shiba looks too. No umbrella.",
+      "“Here it is!” Husky points to a hook. “Look for the yellow ribbon.”",
+      "Shiba smiles. “Thanks! Come on, Pig. We can share.”"
+    ],
+    "senses": {
+      "1": {
+        "rainy": "with rain falling"
+      },
+      "2": {
+        "leaves": "puts something somewhere before going away"
+      },
+      "3": {
+        "gone": "no longer where it was"
+      },
+      "4": {
+        "looks": "tries to find something"
+      },
+      "5": {
+        "hook": "a curved piece that holds something on a wall"
+      }
+    }
+  },
+  {
+    "id": "9104",
+    "title": "One Muffin Left",
+    "level": "A1",
+    "category": "food",
+    "style": "dialogue",
+    "cover": 3,
+    "color": "304E7E",
+    "hook": "Two friends order the last blueberry muffin.",
+    "question": "How can both friends have a muffin?",
+    "answer": "Pig cuts the last muffin in half.",
+    "phrase": "Could we share it?",
+    "meaning": "Ask if two people can have part of the same thing.",
+    "practice": "Ask a friend to share a sandwich.",
+    "pages": [
+      "Pig bakes a tray of blueberry muffins.",
+      "By noon, there is only one left.",
+      "Shiba and Husky point at it. “That one, please!” They both laugh.",
+      "“Could we share it?” asks Shiba. Pig picks up a knife.",
+      "Pig cuts the muffin in half. Each half gets a plate.",
+      "“Two happy customers,” says Pig. “And one very small crumb!”"
+    ],
+    "senses": {
+      "2": {
+        "by": "at or before a particular time",
+        "left": "still there after the others are gone"
+      },
+      "4": {
+        "could": "used to suggest a plan in a polite way"
+      }
+    }
+  },
+  {
+    "id": "9105",
+    "title": "The Next Shuttle",
+    "level": "A2",
+    "category": "travel",
+    "style": "narrative",
+    "cover": 6,
+    "color": "276264",
+    "hook": "Husky misses the bus on the way to work. Shiba checks another route.",
+    "question": "How do the two friends get to work on time?",
+    "answer": "They take the green shuttle that stops outside the café.",
+    "phrase": "Does this bus stop at the café?",
+    "meaning": "Check whether a bus goes to the place you need.",
+    "practice": "Check if a shuttle stops at your hotel.",
+    "pages": [
+      "Husky wakes up to sunlight and a very quiet alarm clock.",
+      "“Oh no! My shift starts in half an hour.” Husky grabs a backpack and runs.",
+      "The blue shuttle pulls away just as Husky reaches the stop.",
+      "Shiba checks the schedule. “The green bus comes in five minutes.”",
+      "They wave to the driver. “Does this bus stop at the café?” “It sure does!”",
+      "They have time to enjoy the view. Tomorrow, Husky will set two alarms."
+    ],
+    "senses": {
+      "3": {
+        "pulls": "in “pulls away,” begins moving from a stop",
+        "stop": "a place where people wait for a bus"
+      },
+      "6": {
+        "set": "choose a time for an alarm to ring"
+      },
+      "5": {
+        "sure": "a friendly way to say yes or certainly"
+      }
+    }
+  },
+  {
+    "id": "9106",
+    "title": "The Lunch Rush",
+    "level": "A2",
+    "category": "career",
+    "style": "dialogue",
+    "cover": 3,
+    "color": "9D4931",
+    "hook": "Pig needs a hand when the lunch orders pile up.",
+    "question": "What does Pig ask Husky to do?",
+    "answer": "Pig asks Husky to take soup to table six.",
+    "phrase": "Could you give me a hand?",
+    "meaning": "A friendly way to ask someone to help you with a task.",
+    "practice": "Ask a coworker to clear a table.",
+    "pages": [
+      "At noon, orders fill the rail. Pig counts six tables still waiting for lunch.",
+      "Pig has three hot drinks to carry. Two bowls of soup are ready too.",
+      "“Husky, could you give me a hand? Please take the soup to table six.”",
+      "“I've got it!” Husky carries the soup over while Pig serves the drinks.",
+      "Pig sets out clean spoons and folds the last napkin. The rush is over.",
+      "“Thanks for helping,” says Pig. “Any time!” They share a high five."
+    ],
+    "senses": {
+      "1": {
+        "orders": "notes showing the food and drinks that guests have asked for",
+        "counts": "finds out how many there are",
+        "still": "continuing to wait"
+      },
+      "2": {
+        "drinks": "liquids that people can drink"
+      },
+      "4": {
+        "drinks": "liquids that people can drink",
+        "while": "during the time that something else happens",
+        "over": "finished or at an end"
+      },
+      "3": {
+        "hand": "in “give me a hand,” help with a task",
+        "could": "used to ask someone politely for help"
+      },
+      "5": {
+        "clean": "ready to use, with no dirt or food on them",
+        "last": "the only one that remains",
+        "rush": "a busy time when many people arrive at once",
+        "over": "finished or at an end"
+      },
+      "6": {
+        "five": "a “high five” is a quick clap of two people's hands to celebrate"
+      }
+    }
+  },
+  {
+    "id": "9107",
+    "title": "Say That Again",
+    "level": "A2",
+    "category": "career",
+    "style": "dialogue",
+    "cover": 6,
+    "color": "8F4432",
+    "hook": "Shiba misses part of an order in a noisy café.",
+    "question": "How does Shiba make sure the order is right?",
+    "answer": "Shiba asks Pig to repeat the order and then checks it aloud.",
+    "phrase": "Could you say that again, please?",
+    "meaning": "A polite way to ask someone to repeat something.",
+    "practice": "Ask a customer to repeat the table number.",
+    "pages": [
+      "On the first day at the counter, Shiba knows the menu by heart.",
+      "But the coffee machine is much louder than it was during practice.",
+      "Pig orders something sweet. Shiba hears “lemon” and nearly writes down “lemonade.”",
+      "Shiba takes a breath. “Sorry, could you say that again, please?”",
+      "“Lemon pie,” says Pig, pointing to the picture. “One slice?” Shiba checks.",
+      "“Exactly!” Pig smiles at the pie. Shiba is glad that a question saved the order."
+    ],
+    "senses": {
+      "1": {
+        "heart": "in “by heart,” from memory without looking"
+      },
+      "3": {
+        "orders": "asks for food or a drink"
+      },
+      "4": {
+        "could": "used to make a polite request",
+        "takes": "in “takes a breath,” pulls air into the lungs"
+      },
+      "6": {
+        "saved": "kept something from going wrong"
+      }
+    }
+  },
+  {
+    "id": "9108",
+    "title": "The Bike Jar",
+    "level": "A2",
+    "category": "money",
+    "style": "narrative",
+    "cover": 6,
+    "color": "225784",
+    "hook": "A picture on a jar reminds Husky of a goal every payday.",
+    "question": "Why does Husky use two jars?",
+    "answer": "One holds money for food. The other holds savings for a bike.",
+    "phrase": "set aside",
+    "meaning": "Keep something now so you can use it later.",
+    "practice": "Say what you would like to set money aside for.",
+    "pages": [
+      "Every morning Husky passes the same shop. A blue bike waits in the window.",
+      "On payday Husky counts the tips from the café. The bike still costs too much.",
+      "“I need money for food, too.” Husky puts an apple on one jar and a bike on another.",
+      "Each week Husky can set aside a little for the bike. Some weeks it is just one coin.",
+      "When the leaves turn red, the jar is nearly full. There is enough for a used bike.",
+      "The next morning Husky rides past the shop. This time the window is empty."
+    ],
+    "senses": {
+      "2": {
+        "costs": "has a price of a certain amount",
+        "still": "even now, after some time"
+      },
+      "4": {
+        "set": "in “set aside,” keep for later"
+      },
+      "5": {
+        "turn": "change color",
+        "used": "owned by someone else before"
+      },
+      "6": {
+        "rides": "travels on a bike",
+        "past": "from one side of a place to the other"
+      }
+    }
+  },
+  {
+    "id": "9109",
+    "title": "Which Way to the Lake?",
+    "level": "B1",
+    "category": "travel",
+    "style": "narrative",
+    "cover": 6,
+    "color": "155F70",
+    "hook": "A familiar bridge helps two friends make sense of an unfamiliar map.",
+    "question": "How do the friends decide which path to follow?",
+    "answer": "They turn the map until the river and bridge line up with what they see.",
+    "phrase": "Which way should we go?",
+    "meaning": "Ask for help choosing a direction when you have more than one option.",
+    "practice": "Explain how to get from the café to the bridge.",
+    "pages": [
+      "The trail splits just beyond the trees. “Which way should we go?” Shiba asks.",
+      "Pig studies the map. “The lake should be on our left, but there's nothing there except trees.”",
+      "“Look for something we can see both here and on the map.” Shiba points at a wooden bridge.",
+      "Pig turns the map around until the blue line matches the river. “Oh! I was holding it upside down.”",
+      "They follow the path across the bridge. This time, the mountains are exactly where they expect them to be.",
+      "At the lake Pig takes a picture of the reflection. “Now the mountains really are upside down!”"
+    ],
+    "senses": {
+      "2": {
+        "studies": "looks at something carefully to understand it",
+        "left": "the side opposite the right side",
+        "should": "used to say what is likely to be true"
+      },
+      "4": {
+        "line": "a long thin mark on a map",
+        "matches": "shows the same position or direction as something else"
+      },
+      "1": {
+        "should": "used to say what is likely to be true"
+      },
+      "6": {
+        "takes": "in “takes a picture,” makes a photograph"
+      }
+    }
+  },
+  {
+    "id": "9110",
+    "title": "A Gap in the Clouds",
+    "level": "B1",
+    "category": "alaska",
+    "style": "narrative",
+    "cover": 5,
+    "color": "433984",
+    "hook": "Husky waits for the northern lights but the sky refuses to clear.",
+    "question": "Why does Husky put the camera away at the end?",
+    "answer": "Husky prefers to watch the lights with Shiba while they last.",
+    "phrase": "give it another ten minutes",
+    "meaning": "Wait a little longer before deciding what to do next.",
+    "practice": "Ask a friend to wait a few more minutes for a bus.",
+    "pages": [
+      "Husky has borrowed a camera for the evening. Outside, a thick blanket of clouds covers the sky.",
+      "Shiba checks the clock. “We've been waiting for an hour. Shall we call it a night?”",
+      "“Let's give it another ten minutes,” says Husky. They share hot chocolate on the steps.",
+      "A single star appears through a gap. Then a pale green line stretches across the sky.",
+      "Pink and green ribbons dance above the lake. Husky puts the camera down to enjoy the moment with Shiba.",
+      "Back inside, Shiba sketches the lights from memory. Husky adds two tiny cups of chocolate."
+    ],
+    "senses": {
+      "1": {
+        "blanket": "a thick layer that covers a large area"
+      },
+      "2": {
+        "call": "in “call it a night,” decide to stop for the evening",
+        "shall": "used to suggest doing something together"
+      },
+      "3": {
+        "steps": "flat levels outside a door that you walk up or down"
+      },
+      "4": {
+        "line": "a long thin band of color",
+        "stretches": "reaches a long way across something"
+      },
+      "5": {
+        "ribbons": "long narrow bands of colored light",
+        "dance": "move lightly and quickly"
+      },
+      "6": {
+        "adds": "draws something extra in the picture"
+      }
+    }
+  },
+  {
+    "id": "9111",
+    "title": "The Mix-Up",
+    "level": "B1",
+    "category": "service",
+    "style": "dialogue",
+    "cover": 3,
+    "color": "10645B",
+    "hook": "Two similar bags get mixed up. Shiba listens before offering a solution.",
+    "question": "Why does Husky prepare a fresh salad?",
+    "answer": "Pig received a sandwich by mistake and needs the salad that was ordered.",
+    "phrase": "Let me make sure I've got this right.",
+    "meaning": "Say this before repeating a request to check that you understood it.",
+    "practice": "Repeat a guest's request and offer a solution.",
+    "pages": [
+      "At the pickup counter, two paper bags look almost identical. Only their stickers are different.",
+      "Pig opens the bag with the orange sticker. “Excuse me, I ordered a salad, but there's a sandwich in here.”",
+      "“Let me make sure I've got this right,” says Shiba. “You ordered a salad to go?” Pig nods.",
+      "Shiba checks the receipt. “I'm sorry we mixed up the orders. Would you mind waiting a couple of minutes?”",
+      "“That's fine. Thanks for checking.” In the kitchen, Husky prepares a fresh salad and adds a lid.",
+      "Shiba shows Pig the green sticker. “One salad to go, just as you ordered. Thanks for your patience.”"
+    ],
+    "senses": {
+      "2": {
+        "orange": "the color between red and yellow",
+        "ordered": "asked a restaurant to make a particular meal"
+      },
+      "3": {
+        "ordered": "asked a restaurant to make a particular meal",
+        "right": "correctly understood",
+        "go": "in “to go,” to take away and eat somewhere else"
+      },
+      "6": {
+        "ordered": "asked a restaurant to make a particular meal",
+        "go": "in “to go,” to take away and eat somewhere else"
+      },
+      "4": {
+        "orders": "the meals that customers asked for",
+        "couple": "two or a small number of something",
+        "mind": "feel unhappy about doing something",
+        "would": "in “would you mind,” used to ask politely for a favor"
+      },
+      "5": {
+        "fine": "acceptable, or not a problem",
+        "adds": "puts something extra with the meal",
+        "fresh": "made just now"
+      }
+    }
+  },
+  {
+    "id": "9112",
+    "title": "The Postcard Home",
+    "level": "B2",
+    "category": "career",
+    "style": "narrative",
+    "cover": 5,
+    "color": "603C63",
+    "hook": "On the last day of a summer job, Husky finds a postcard and remembers an unexpected lesson.",
+    "question": "What makes Husky realize how much has changed over the summer?",
+    "answer": "Showing Pig how to carry a tray reminds Husky of being a nervous beginner.",
+    "phrase": "Let me walk you through it.",
+    "meaning": "Offer to explain or demonstrate a process one step at a time.",
+    "practice": "Walk a new coworker through a task you know well.",
+    "pages": [
+      "Tucked between two sweaters in an open suitcase, Husky finds a postcard bought on the very first day in Alaska.",
+      "Back then, even stepping through the restaurant door took courage. Everyone seemed to know exactly where to stand and what to say.",
+      "When Husky struggled to balance a tray, Shiba quietly moved closer. “Let me walk you through it,” Shiba said.",
+      "Months later, as Pig reached for two wobbling cups, Husky heard those very same words coming out without a second thought.",
+      "Outside the café, the three friends squeeze together for one last hug. “You taught me more than you realize,” Husky tells Shiba.",
+      "On the train home, Husky finally fills in the postcard. “I came here to find my voice. I found it while helping someone else.”"
+    ],
+    "senses": {
+      "1": {
+        "tucked": "placed carefully in a small space"
+      },
+      "2": {
+        "stepping": "moving one foot forward to enter a place",
+        "took": "needed or required"
+      },
+      "3": {
+        "balance": "hold something steady so it does not fall",
+        "walk": "in “walk you through it,” show you how to do something step by step"
+      },
+      "4": {
+        "reached": "moved a hand or paw toward something",
+        "second": "in “without a second thought,” without needing to stop and think",
+        "thought": "a moment of thinking about something"
+      },
+      "5": {
+        "last": "final, just before leaving"
+      },
+      "6": {
+        "train": "a line of connected cars that takes people along rails",
+        "fills": "in “fills in,” writes words in an empty space",
+        "voice": "in “find my voice,” gain the confidence to speak",
+        "while": "during the time that something else happens"
+      }
+    }
+  }
+]

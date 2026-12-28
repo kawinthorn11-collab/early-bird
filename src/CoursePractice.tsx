@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import type { MCQ } from './types';
+import { Companion } from './Companion';
 import { QuestionCard } from './Quiz';
 import { shuffle } from './shuffle';
 import { useStore, recordAnswer } from './store';
@@ -25,6 +26,8 @@ export function CoursePractice({ id, draft, items, onDone }: Props) {
   const answered = picks.length > cursor;
   const right = scoreOf(items, picks);
   const end = cursor === items.length - 1;
+  let combo = 0;
+  for (let i = picks.length - 1; i >= 0 && items[i]?.answer === picks[i]; i--) combo++;
   const advance = () => {
     if (end) return onDone(right, items.length);
     update(p=>{
@@ -40,6 +43,10 @@ export function CoursePractice({ id, draft, items, onDone }: Props) {
       <div aria-hidden="true">{items.map((item,i)=><i key={item.id} className={i<picks.length ? item.answer===picks[i]?'ok':'no' : cursor===i?'current':''}/>)}</div>
       <span>ถูก {right}</span>
     </div>
+    {answered && <div key={q.id + '-cheer'} className="camp-quiz-cheer" role="status">
+      <Companion pose={combo ? 'win' : 'read'} size={62}/>
+      <span>{combo > 1 ? 'ถูกติดต่อกัน ' + combo + ' ข้อ' : combo === 1 ? 'เก็บได้อีกข้อแล้ว' : 'ฟังตัวอย่างแล้วลองพูดตาม'}</span>
+    </div>}
     <QuestionCard key={q.id} q={shown} selected={answered?order.indexOf(picks[cursor]):null} onAnswered={(ok,idx)=>{
       update(p=>{
         const prev=courseDraft(p,id);

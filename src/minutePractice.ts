@@ -2,7 +2,7 @@ import source from '../content/b2/minute.json';
 import type { Stop } from './path';
 import type { Progress } from './types';
 
-type Task = { chunks:string[]; prompt:string; hint:string; reply:string };
+type Task = { chunks:string[]; prompt:string; hint:string; reply:string; replyChunks:string[] };
 export const minuteLessons:Record<string,Task>=source;
 export const minuteVoice = (id:string,part:'prompt'|'reply')=>'denali/minute/'+id+'-'+part+'.webm';
 

@@ -1,0 +1,302 @@
+{
+  "welcome": {
+    "line": "Outside, please. Is there a table in the shade?",
+    "hint": "Offer to check for a shady table.",
+    "answer": "I'll check if we have a table in the shade."
+  },
+  "menus": {
+    "line": "Could we also see the kids' menu?",
+    "hint": "Offer to check for a children's menu.",
+    "answer": "Sure, let me see if we have one for the kids."
+  },
+  "name": {
+    "line": "It's under Moore. Do you need the spelling?",
+    "hint": "Ask them to spell the last name.",
+    "answer": "Yes, please. Could you spell your last name for me?"
+  },
+  "wait": {
+    "line": "Can we wait outside and come back in ten minutes?",
+    "hint": "Ask for a name and offer to check the wait.",
+    "answer": "May I have your name? Let me check the wait before you go outside."
+  },
+  "view": {
+    "line": "Inside is fine. Could we sit somewhere quiet?",
+    "hint": "Offer to look for a quieter spot.",
+    "answer": "Of course. Let me look for a quiet table for you."
+  },
+  "water": {
+    "line": "Just one with ice, please.",
+    "hint": "Repeat the order for both glasses.",
+    "answer": "One with ice and one without. Got it!"
+  },
+  "ice": {
+    "line": "Actually, could I change the lemonade to water?",
+    "hint": "Confirm both drinks after the change.",
+    "answer": "Sure. That's one iced tea and one water."
+  },
+  "onions": {
+    "line": "No, thanks. Can I still have the pickles?",
+    "hint": "Confirm what to keep and what to leave off.",
+    "answer": "Of course. Pickles on the burger, but no onions."
+  },
+  "recommend": {
+    "line": "Something light. What salads do you have today?",
+    "hint": "Offer to check which salads are available.",
+    "answer": "Let me check which salads we have today."
+  },
+  "together": {
+    "line": "We're ready now. Can we order drinks first?",
+    "hint": "Invite them to start with drinks.",
+    "answer": "Absolutely. What would you like to drink?"
+  },
+  "check": {
+    "line": "Could we get a printed receipt, too?",
+    "hint": "Confirm the request for a receipt.",
+    "answer": "Sure. I'll bring you a printed receipt as well."
+  },
+  "napkins": {
+    "line": "And could you bring an extra fork?",
+    "hint": "Repeat both items they need.",
+    "answer": "Of course. More napkins and an extra fork."
+  },
+  "refill": {
+    "line": "Yes, but no more ice, please.",
+    "hint": "Confirm the refill without ice.",
+    "answer": "Sure. I'll bring you more water without ice."
+  },
+  "clear": {
+    "line": "Actually, could you leave both plates for now?",
+    "hint": "Respect their request and offer to come back.",
+    "answer": "Of course. I'll leave both plates and come back later."
+  },
+  "box": {
+    "line": "Yes, please. Could we have two boxes instead of one?",
+    "hint": "Confirm the new number of boxes and the bag.",
+    "answer": "Sure. Two boxes and a bag, coming right up."
+  },
+  "split": {
+    "line": "No, we'd each like to pay for our own food.",
+    "hint": "Offer to check if separate checks are possible.",
+    "answer": "Let me see if we can make a separate check for each of you."
+  },
+  "repeat": {
+    "line": "Two soups and one salad. Did you get that?",
+    "hint": "Read the order back with the quantities.",
+    "answer": "Yes, two soups and one salad. Is that right?"
+  },
+  "sold": {
+    "line": "Could I see the menu again while I decide?",
+    "hint": "Offer the menu and give them time.",
+    "answer": "Of course. Here's the menu. Take your time."
+  },
+  "late": {
+    "line": "Can you tell us roughly how much longer it'll be?",
+    "hint": "Offer to get a time estimate without guessing.",
+    "answer": "Let me ask the kitchen for an estimate. I'll be right back."
+  },
+  "allergy": {
+    "line": "Could you ask if they use the same equipment for nuts?",
+    "hint": "Offer to check for cross-contact. Never promise a dish is safe.",
+    "answer": "I'll ask the chef and my manager about shared equipment before we place the order."
+  },
+  "wrong": {
+    "line": "I ordered the salad, not the sandwich.",
+    "hint": "Confirm the correct item and offer to fix the mix-up.",
+    "answer": "I'm sorry. You ordered the salad. I'll check with the kitchen right away."
+  },
+  "bill": {
+    "line": "See these two lines here? We only had one iced tea.",
+    "hint": "Acknowledge the duplicate and offer to check it.",
+    "answer": "I see both lines. Let me check the extra charge for you."
+  },
+  "tray": {
+    "line": "Table eight, by the window. Can you take it now?",
+    "hint": "Confirm the table and accept the task.",
+    "answer": "Sure, I'll take it to table eight by the window now."
+  },
+  "shift": {
+    "line": "Could you be here at ten thirty instead of eleven?",
+    "hint": "Confirm the revised start time.",
+    "answer": "Yes, I'll be here at ten thirty tomorrow."
+  },
+  "cover": {
+    "line": "Table four is waiting for dessert. Can you check on it?",
+    "hint": "Confirm the table and the request.",
+    "answer": "Got it. I'll check on dessert for table four."
+  },
+  "training": {
+    "line": "Sure. Do you want to try entering the next one yourself?",
+    "hint": "Accept and ask them to check your work.",
+    "answer": "Yes, please. Could you check it before I send it?"
+  },
+  "rush": {
+    "line": "Great. Can you start with the two tables near the door?",
+    "hint": "Confirm where you will start.",
+    "answer": "You got it. I'll clear the two tables by the door first."
+  },
+  "first": {
+    "line": "What do you hope to learn this summer?",
+    "hint": "Name one skill you want to improve.",
+    "answer": "I want to feel more confident speaking English with guests."
+  },
+  "where": {
+    "line": "What food do you miss most from home?",
+    "hint": "Name a favorite dish and describe it briefly.",
+    "answer": "I miss mango sticky rice. It's sweet and creamy."
+  },
+  "hike": {
+    "line": "The view at the top! Do you get much time to hike?",
+    "hint": "Respond warmly and mention a day off.",
+    "answer": "That sounds beautiful! I'm hoping to go on my next day off."
+  },
+  "photo": {
+    "line": "Could you take one more with the mountains behind us?",
+    "hint": "Agree and help them get ready for the photo.",
+    "answer": "Sure. Take a small step to your left. Ready?"
+  },
+  "highchair": {
+    "line": "Could you put it at this end of the table?",
+    "hint": "Offer to check the space and keep the aisle clear.",
+    "answer": "Let me make sure there's room and the aisle stays clear."
+  },
+  "patio": {
+    "line": "No problem. Is there a spot where we can wait with our dog?",
+    "hint": "Offer to ask the host where they can wait.",
+    "answer": "I'll ask the host where you can wait with your dog."
+  },
+  "dressing": {
+    "line": "Could you bring two cups of dressing, please?",
+    "hint": "Confirm the quantity and how the dressing will be served.",
+    "answer": "Sure. Two cups of dressing on the side."
+  },
+  "swap": {
+    "line": "Is there an extra charge for that?",
+    "hint": "Offer to check the price before changing the order.",
+    "answer": "Let me check the price before I make the change."
+  },
+  "shuttle": {
+    "line": "We're heading back to our hotel. Do you need its name?",
+    "hint": "Ask which hotel they are going to.",
+    "answer": "Yes, please. Which hotel are you staying at?"
+  },
+  "vegan": {
+    "line": "Could you also check whether the sauce has eggs?",
+    "hint": "Confirm that you will check both ingredients.",
+    "answer": "I'll ask the kitchen about eggs and dairy in the sauce."
+  },
+  "menuchange": {
+    "line": "If there's no pie, what other desserts are available?",
+    "hint": "Offer to bring today's dessert list.",
+    "answer": "I can bring you today's dessert menu while I check on the pie."
+  },
+  "spicy": {
+    "line": "If they can't change it, could I choose something else?",
+    "hint": "Offer to check before placing the order.",
+    "answer": "Of course. I'll check before I put your order in."
+  },
+  "describe": {
+    "line": "Would you say it's more sweet or more tart?",
+    "hint": "Compare the two flavors in a short sentence.",
+    "answer": "I'd say it's more tart than sweet."
+  },
+  "prep": {
+    "line": "They're on the top shelf. Do you need a hand?",
+    "hint": "Ask for help reaching the napkins.",
+    "answer": "Yes, please. Could you pass me the napkins?"
+  },
+  "stock": {
+    "line": "I can bring one now. Where should I put it?",
+    "hint": "Suggest a place for the rack.",
+    "answer": "Could you put it by the drink station, please?"
+  },
+  "break": {
+    "line": "Before you go, who is covering your tables?",
+    "hint": "Say you will confirm who is covering for you.",
+    "answer": "I'll check with the shift lead before I go."
+  },
+  "handoff": {
+    "line": "How many coffees, and is one of them decaf?",
+    "hint": "Offer to check the order before you leave.",
+    "answer": "Let me check the ticket so I can give you the right details."
+  },
+  "machine": {
+    "line": "Can you show me what happened when you tried to print?",
+    "hint": "Describe a problem without guessing the cause.",
+    "answer": "I pressed print, but no receipt came out."
+  },
+  "bus": {
+    "line": "Could you point out where we are on the map, too?",
+    "hint": "Show the starting point and the stop.",
+    "answer": "We're right here, and this is the nearest bus stop."
+  },
+  "luggage": {
+    "line": "One of the bags is quite large. Does that matter?",
+    "hint": "Ask about the size and offer to check for space.",
+    "answer": "How big is it? I'll check how much space we have."
+  },
+  "directions": {
+    "line": "Should I wait inside or outside the entrance?",
+    "hint": "Suggest a clear meeting point.",
+    "answer": "I'd wait just inside the entrance, near the front desk."
+  },
+  "lost": {
+    "line": "It's a dark blue jacket. What else would help you identify it?",
+    "hint": "Ask for one more detail about the jacket.",
+    "answer": "Does it have a logo or anything in the pockets?"
+  },
+  "ride": {
+    "line": "I'm leaving at nine. Where should I pick you up?",
+    "hint": "Confirm the time and suggest a meeting point.",
+    "answer": "Nine works for me. Could we meet by the main entrance?"
+  },
+  "delay": {
+    "line": "If it takes too long, can we get it to go?",
+    "hint": "Offer to check both the timing and takeout option.",
+    "answer": "I'll ask how soon it can be ready and whether we can pack it to go."
+  },
+  "cancel": {
+    "line": "If they've started it, could they pack it up for us?",
+    "hint": "Confirm what to ask the kitchen if it is too late to cancel.",
+    "answer": "Sure. If they've started it, I'll ask if they can pack it to go."
+  },
+  "complaint": {
+    "line": "Yes, but my friend can't manage stairs.",
+    "hint": "Acknowledge the need for a quiet table with step-free access.",
+    "answer": "Thanks for letting me know. I'll look for a quiet table with no stairs."
+  },
+  "refund": {
+    "line": "How many days will the refund take to show up?",
+    "hint": "Explain who can confirm the timing without promising a date.",
+    "answer": "My manager can check the refund timing for you. Let me ask."
+  },
+  "manager": {
+    "line": "Would you tell them we've already waited half an hour?",
+    "hint": "Confirm the wait time you will pass on.",
+    "answer": "Of course. I'll let the manager know you've been waiting for thirty minutes."
+  },
+  "event": {
+    "line": "Would it be easier if we sat at two tables next to each other?",
+    "hint": "Offer to check the seating options for all twelve guests.",
+    "answer": "Let me ask the host if we can seat all twelve at two nearby tables."
+  },
+  "local": {
+    "line": "It's the vegetables I'm curious about. Could you ask about those?",
+    "hint": "Narrow the question to the source of the vegetables.",
+    "answer": "Sure. I'll ask the chef where today's vegetables came from."
+  },
+  "tour": {
+    "line": "What if it starts raining while we wait?",
+    "hint": "Suggest an indoor alternative and allow time to return.",
+    "answer": "You could find a nearby cafe and set an alarm so you get back on time."
+  },
+  "feedback": {
+    "line": "Let's practice. What would you say if an order was running late?",
+    "hint": "Apologize and offer to get a reliable update.",
+    "answer": "I'm sorry about the wait. I'll check with the kitchen and get you an update."
+  },
+  "farewell": {
+    "line": "We'd love to come back next year. What should we try next time?",
+    "hint": "Welcome them back and suggest asking about seasonal dishes.",
+    "answer": "We'd love to see you again! Ask us about the seasonal specials next time."
+  }
+}

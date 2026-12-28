@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Companion } from './Companion';
 import { asset } from './audio';
 import { LoginGate } from './Account';
 import { CourseVideo } from './CourseVideo';
@@ -7,7 +8,7 @@ import { cacheKey, clipTime, fieldNotes, youtubeThumb, VIDEO_CACHE } from './les
 import { FREE_DAYS, useSignedIn } from './membership';
 import { LESSON_STOPS, stageNumber } from './path';
 import { CourseTabs } from './CourseTabs';
-import { episodes, TRACKS } from './studyOutline';
+import { episodeById, episodes, TRACKS } from './studyOutline';
 import { go, listState, openFromList, scrollStudy } from './ui';
 
 const defaults = { query:'', topic:'', level:'', mode:'', limit:12 };
@@ -30,7 +31,7 @@ function ClipRoom({ id }: {id:string}) {
     </div>
     <article className="cw-card eb-paper">
       <h1>{stop.title}</h1>
-      <CourseVideo note={note} back={()=>go(stop.to)}/>
+      <CourseVideo track={episodeById(id)!.track} note={note} back={()=>go(stop.to)}/>
       <div className="cw-foot">
         <button className="eb-link" onClick={()=>go('/path/videos')}>เลือกคลิปอื่น</button>
         <button className="eb-primary" onClick={()=>go(stop.to)}>เรียนด่านนี้ <Icon name="arrow" size={17}/></button>
@@ -100,7 +101,7 @@ function Collection({short}:{short:boolean}) {
       <CourseTabs active="videos"/>
     </header>
     <div className="cinema-spot">
-      <img width="150" height="100" src={asset('denali/listen-pals.webp')} alt=""/>
+      <Companion size={107} pose="listen"/>
       <div>
         <h2>วันนี้ฟังอะไรดี</h2>
         <p>{canPlay.length?'สุ่มจากคลิปที่เปิดได้ในรายการนี้':'ลองเปลี่ยนตัวกรองเพื่อสุ่มฟัง'}</p>

@@ -1,247 +1,187 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { asset, sfx, speak, stopAll } from './audio';
+import { getMemory, useCoachId } from './coachMemory';
+import { Companion } from './Companion';
 import { Icon } from './Icon';
-import { sfx, speak, stopAll } from './audio';
-import { getCoachMistakes } from './coachMemory';
+import { courseVoice } from './lessonMedia';
 import { rounds, shiftAudio } from './microPractice';
-import { savedWords } from './reading';
+import { exampleKey, savedWords, saveWord } from './reading';
+import { roleRecording } from './roleWord';
+import { followup, nextVoice, shiftCue } from './shiftSession';
 import { useStore } from './store';
 import { go } from './ui';
-import './shift-beat.css';
+import './walk-radio.css';
 
-type Source = 'denali' | 'words' | 'mistakes';
-type TrackItem = {
-  id: string;
-  tag: string;
-  cue: string;
-  cueSrc?: string;
-  model: string;
-  modelSrc?: string;
+type Track = {
+  id: string; tag: string; cue: string; cueSrc?: string;
+  model: string; modelSrc?: string; scene?: string;
 };
+const SOURCES = [['denali','ในร้าน'],['extra','คุยต่อ'],['words','คำที่เก็บ'],['mistakes','ทวนจุดพลาด']] as const;
+type Source = typeof SOURCES[number][0];
+type Phase = 'idle' | 'cue' | 'gap' | 'model' | 'end' | 'error';
+const STATUS:Record<Phase,string> = {idle:'พร้อมฟัง',cue:'ตั้งใจฟัง',gap:'ตาคุณตอบ',model:'ฟังตัวอย่าง',end:'ฟังครบแล้ว',error:'เล่นเสียงไม่ได้'};
+const initialTracks:Track[] = rounds.map(r=>({
+  id:r.id, tag:r.category + ' · ' + r.level, scene:r.id,
+  cue:r.line, cueSrc:shiftAudio(r.id,'line'), model:r.answer, modelSrc:shiftAudio(r.id,'answer'),
+}));
+const extraTracks:Track[] = rounds.map(r=>({
+  id:r.id, tag:r.category + ' · ' + r.level,
+  cue:followup(r).line, cueSrc:nextVoice(r.id,'line'), model:followup(r).answer, modelSrc:nextVoice(r.id,'answer'),
+}));
 
-const SPEEDS = [0.85, 1, 1.15];
-const GAPS = [3, 4, 6];
-
-/** Hands-Free Audio Shadowing Radio (Mr.Phoops #8 Dr. Tany — train while walking, running, or resting eyes). */
+/** Let the user answer before hearing the model. A stopped recording never advances the queue. */
 export function WalkRadio() {
-  const { p } = useStore();
+  const { p, update } = useStore();
+  const uid = useCoachId();
   const [source, setSource] = useState<Source>('denali');
-  const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const [phase, setPhase] = useState<'idle' | 'cue' | 'gap' | 'model'>('idle');
-  const [gapLeft, setGapLeft] = useState(0);
-  const [rate, setRate] = useState(1);
-  const [gapSec, setGapSec] = useState(4);
-  const [blind, setBlind] = useState(false);
-  const runId = useRef(0);
-  const live = useRef({ rate, gapSec });
-  live.current = { rate, gapSec };
-
-  const tracks = useMemo<TrackItem[]>(() => {
-    if (source === 'words') {
-      const list = savedWords(p);
-      if (list.length) {
-        return list.map((w, i) => ({
-          id: 'w-' + i,
-          tag: `💎 ศัพท์ที่เก็บไว้ · ${w.word}`,
-          cue: w.sentence,
-          model: `${w.word}. ${w.meaning}`,
-        }));
-      }
-    }
-    if (source === 'mistakes') {
-      const ms = getCoachMistakes();
-      if (ms.length) {
-        return ms.map((m) => ({
-          id: 'm-' + m.id,
-          tag: `🧠 แก้คำพลาด · ${m.pattern}`,
-          cue: `Try saying this naturally instead of: ${m.wrong}`,
-          model: m.fix,
-        }));
-      }
-    }
-    return rounds.map((r) => ({
-      id: r.id,
-      tag: `🏔️ เดนาลี · ${r.category} · ${r.level}`,
-      cue: r.line,
-      cueSrc: shiftAudio(r.id, 'line'),
-      model: r.answer,
-      modelSrc: shiftAudio(r.id, 'answer'),
+  const [index, select] = useState(0);
+  const [phase, set] = useState<Phase>('idle');
+  const [left, tick] = useState(0);
+  const [rate, speed] = useState(1);
+  const [gap, space] = useState(4);
+  const [hidden, hide] = useState(true);
+  const [repeat, loop] = useState(false);
+  const [revealed, reveal] = useState(false);
+  const live = useRef({ rate, gap, repeat });
+  live.current = { rate, gap, repeat };
+  const run = useRef<AbortController>();
+  const playing = phase === 'cue' || phase === 'gap' || phase === 'model';
+  const words = useMemo(() => savedWords(p),[p.bookWords]);
+  const fixes = useMemo(() => {
+    const memory = uid ? getMemory(uid) : undefined;
+    return memory?.remember ? memory.mistakes.filter(m=>!m.resolved && m.fix && m.wrong) : [];
+  }, [uid]);
+  const tracks = useMemo<Track[]>(() => {
+    if (source === 'words') return words.map(w => ({
+      id:exampleKey(w),tag:'คำจากสมุดศัพท์',cue:w.sentence,
+      cueSrc:w.role ? roleRecording(w) : w.scene ? shiftAudio(w.scene,'line') : w.lesson ? courseVoice(w.lesson) : undefined,
+      model:w.word + '. ' + w.meaning,
     }));
-  }, [source, p]);
-
-  const safeIdx = index % Math.max(1, tracks.length);
-  const current = tracks[safeIdx];
-
+    if (source === 'mistakes') return fixes.map(m=>({
+      id:m.id, tag:m.pattern, cue:'Try saying this another way. ' + m.wrong, model:m.fix,
+    }));
+    return source === 'extra' ? extraTracks : initialTracks;
+  }, [source,words,fixes]);
+  const pos = Math.min(index,Math.max(0,tracks.length-1));
+  const item = tracks[pos];
+  const scene = item?.scene ? rounds.find(r=>r.id===item.scene) : undefined;
+  const cue = scene ? shiftCue(scene) : undefined;
+  const phrase = scene && cue ? {scene:scene.id, word:cue.focus, meaning:cue.meaning, sentence:scene.line} : undefined;
+  const saved = phrase ? p.bookWords?.[exampleKey(phrase)] : null;
   const stop = () => {
-    runId.current++;
+    run.current?.abort(); run.current = undefined;
+    stopAll(); set('idle'); tick(0);
+  };
+  useEffect(() => {
+    const cancel = () => { if (run.current) stop(); };
+    addEventListener('eb-listen', cancel);
+    return () => { removeEventListener('eb-listen', cancel); run.current?.abort(); stopAll(); };
+  }, [uid]);
+  const play = async (start: number) => {
+    dispatchEvent(new Event('eb-listen'));
     stopAll();
-    setPlaying(false);
-    setPhase('idle');
-    setGapLeft(0);
+    const session = new AbortController();
+    run.current = session;
+    const signal = session.signal;
+    const wait = (ms: number) => new Promise<void>(resolve => {
+      const done = () => { clearTimeout(timer); signal.removeEventListener('abort', done); resolve(); };
+      const timer = setTimeout(done, ms);
+      signal.addEventListener('abort', done, {once:true});
+    });
+    const listen = async (text: string, src: string | undefined, model: boolean) => {
+      let ended = false;
+      await speak(text, model ? 'liam' : 'will', {src, rate:live.current.rate,
+        onEnded:() => { ended = true; }});
+      if (!signal.aborted && !ended) throw Error('No audio');
+    };
+    try {
+      let n = start;
+      while (!signal.aborted && tracks.length) {
+        const clip = tracks[n];
+        select(n); reveal(false); set('cue');
+        await listen(clip.cue, clip.cueSrc, false);
+        if (signal.aborted) return;
+        set('gap'); sfx('tap');
+        for (let sec=live.current.gap; sec>0; sec--) {
+          tick(sec); await wait(1000);
+          if (signal.aborted) return;
+        }
+        tick(0); set('model'); reveal(true);
+        await listen(clip.model, clip.modelSrc, true);
+        if (signal.aborted) return;
+        if (!live.current.repeat && n + 1 === tracks.length) { set('end'); return; }
+        await wait(900);
+        n = (n + 1) % tracks.length;
+      }
+    } catch {
+      if (!signal.aborted) { set('error'); hide(false); reveal(true); }
+    } finally { if (session === run.current) run.current = undefined; }
   };
-
-  useEffect(() => () => { runId.current++; stopAll(); }, []);
-
-  const sleepCountdown = async (sec: number, id: number) => {
-    for (let s = sec; s >= 1; s--) {
-      if (runId.current !== id) return false;
-      setGapLeft(s);
-      await new Promise((r) => setTimeout(r, 1000));
-    }
-    setGapLeft(0);
-    return runId.current === id;
-  };
-
-  const playFrom = async (startAt: number) => {
-    stop();
-    const id = ++runId.current;
-    setPlaying(true);
-    let cur = startAt;
-    while (runId.current === id && tracks.length) {
-      const item = tracks[cur % tracks.length];
-      setIndex(cur % tracks.length);
-
-      // 1. Cue
-      setPhase('cue');
-      await speak(item.cue, 'will', { src: item.cueSrc, rate: live.current.rate });
-      if (runId.current !== id) return;
-
-      // 2. Speaking Gap (Hands-free output!)
-      setPhase('gap');
-      sfx('tap');
-      const okGap = await sleepCountdown(live.current.gapSec, id);
-      if (!okGap) return;
-
-      // 3. Native Model Answer
-      setPhase('model');
-      await speak(item.model, 'jess', { src: item.modelSrc, rate: live.current.rate });
-      if (runId.current !== id) return;
-
-      // Short breather before next item
-      await new Promise((r) => setTimeout(r, 900));
-      cur = (cur + 1) % tracks.length;
-    }
-  };
-
-  const switchSource = (next: Source) => {
-    stop();
-    setSource(next);
-    setIndex(0);
-  };
-
   const jump = (delta: number) => {
-    const next = (safeIdx + delta + tracks.length) % tracks.length;
-    setIndex(next);
-    if (playing) void playFrom(next);
+    const i = (pos + delta + tracks.length) % tracks.length;
+    if (playing) void play(i);
+    else { stop(); select(i); reveal(false); }
   };
-
-  const wordsCount = savedWords(p).length;
-  const mistakesCount = getCoachMistakes().length;
-
-  return (
-    <div className="wr-shell">
-      <header className="sb-topbar">
-        <button className="eb-link" onClick={() => go('/shift')}><Icon name="left" size={17} /> กลับ</button>
-        <span className="sb-lego-pill">🎧 โหมดฟังเดินเล่น · Walk Radio</span>
-        <button className="eb-link" onClick={() => setBlind((b) => !b)}>{blind ? '👁️ แสดงข้อความ' : '🙈 ซ่อนข้อความ'}</button>
-      </header>
-
-      <div className="wr-tabs" role="tablist" aria-label="เลือกเพลย์ลิสต์เสียง">
-        <button className="sb-cta-soft" aria-pressed={source === 'denali'} onClick={() => switchSource('denali')}>
-          🏔️ เดนาลี ({rounds.length})
-        </button>
-        <button className="sb-cta-soft" aria-pressed={source === 'words'} onClick={() => switchSource('words')}>
-          💎 ศัพท์ที่เก็บ ({wordsCount})
-        </button>
-        <button className="sb-cta-soft" aria-pressed={source === 'mistakes'} onClick={() => switchSource('mistakes')}>
-          🧠 คำที่เคยพลาด ({mistakesCount})
-        </button>
+  return <section className="walk-room" data-phase={phase}>
+    <header className="camp-row">
+      <h1>วิทยุเดินเล่น</h1>
+      <button type="button" className="camp-link" aria-pressed={!hidden} onClick={() => hide(!hidden)}>
+        {hidden ? 'เปิดข้อความ' : 'ซ่อนข้อความ'}
+      </button>
+    </header>
+    <div className="walk-tabs" role="group" aria-label="ชุดฝึกฟัง">
+      {SOURCES.map(([id,name]) => <button key={id} aria-pressed={source===id} onClick={()=>{
+        if (id===source) return;
+        stop(); select(0); reveal(false); setSource(id);
+      }}>{name}</button>)}
+    </div>
+    {item ? <div className="walk-card camp-paper">
+      <div className="walk-art">
+        <img src={asset('camp/denali.webp')} alt=""/>
+        <Companion pose={phase==='end'?'win':phase==='gap'?'hello':'listen'} size={158}/>
+        <div><span>{item.tag}</span>
+          <h2 role="status">{STATUS[phase]}{phase==='gap' && <b> {left}</b>}</h2>
+          <small>ตอนที่ {pos+1} จาก {tracks.length}</small>
+        </div>
       </div>
-
-      {source === 'words' && !wordsCount && (
-        <p className="muted" style={{ margin: 0 }}>ยังไม่มีศัพท์ในคลัง — เล่นเพลย์ลิสต์เดนาลีแทนให้ก่อนนะ</p>
-      )}
-      {source === 'mistakes' && !mistakesCount && (
-        <p className="muted" style={{ margin: 0 }}>ยังไม่มีคำที่พลาดบันทึกไว้ — เล่นเพลย์ลิสต์เดนาลีแทนให้ก่อนนะ</p>
-      )}
-
-      {current && (
-        <section className="wr-card">
-          <span className="eb-kicker">{current.tag} · แทร็ก {safeIdx + 1}/{tracks.length}</span>
-
-          <span className={`wr-phase-badge ${phase === 'gap' ? 'gap' : ''}`} role="status">
-            {phase === 'cue' && '🎧 1. ฟังโจทย์'}
-            {phase === 'gap' && `🗣️ 2. ตาคุณพูดออกเสียง! (${gapLeft} วิ)`}
-            {phase === 'model' && '✨ 3. ฟังเฉลยแบบเนทีฟ'}
-            {phase === 'idle' && 'พร้อมเปิดฟังตอนเดิน ออกกำลังกาย หรือพักสายตา'}
-          </span>
-
-          {phase === 'gap' ? (
-            <div className="wr-gap-ring" aria-live="polite">{gapLeft}</div>
-          ) : (
-            <WaveBars playing={playing && (phase === 'cue' || phase === 'model')} />
-          )}
-
-          {!blind ? (
-            <div style={{ display: 'grid', gap: 10 }}>
-              <p className="sb-transcript" lang="en">“{current.cue}”</p>
-              <p style={{ margin: 0, color: 'var(--l-green)', fontWeight: 600 }} lang="en">
-                → {current.model}
-              </p>
-            </div>
-          ) : (
-            <p className="muted" style={{ margin: 0 }}>โหมดปิดข้อความ — ฟังด้วยหูแล้วพูดตามได้เลย</p>
-          )}
-
-          <div className="wr-controls">
-            <button className="wr-skip" onClick={() => jump(-1)} aria-label="ประโยคก่อนหน้า">
-              <Icon name="previous" size={22} />
-            </button>
-            <button
-              className="wr-play"
-              onClick={() => (playing ? stop() : void playFrom(safeIdx))}
-              aria-label={playing ? 'หยุดเล่น' : 'เริ่มเปิด Walk Radio'}
-            >
-              {playing ? (
-                <svg viewBox="0 0 24 24" width={28} height={28} fill="currentColor" aria-hidden="true">
-                  <rect x="6" y="4" width="4" height="16" rx="1.5" />
-                  <rect x="14" y="4" width="4" height="16" rx="1.5" />
-                </svg>
-              ) : (
-                <Icon name="play" size={30} filled />
-              )}
-            </button>
-            <button className="wr-skip" onClick={() => jump(1)} aria-label="ประโยคถัดไป">
-              <Icon name="next" size={22} />
-            </button>
-          </div>
-
-          <div className="sb-btn-row" style={{ justifyContent: 'center' }}>
-            <button
-              className="sb-cta-soft"
-              onClick={() => setRate((r) => SPEEDS[(SPEEDS.indexOf(r) + 1) % SPEEDS.length])}
-            >
-              ⚡ ความเร็ว {rate}×
-            </button>
-            <button
-              className="sb-cta-soft"
-              onClick={() => setGapSec((g) => GAPS[(GAPS.indexOf(g) + 1) % GAPS.length])}
-            >
-              ⏱ เว้นจังหวะพูด {gapSec} วิ
-            </button>
-          </div>
-        </section>
-      )}
-    </div>
-  );
-}
-
-function WaveBars({ playing }: { playing: boolean }) {
-  return (
-    <div className={`sb-wave-bars ${playing ? 'playing' : ''}`} aria-hidden="true">
-      {Array.from({ length: 23 }, (_, i) => (
-        <i key={i} style={{ height: `${10 + Math.round(Math.abs(Math.sin(i * 0.75)) * 32)}px` }} />
-      ))}
-    </div>
-  );
+      <div className="walk-deck">
+        <div className="walk-buttons">
+          <button aria-label="ประโยคก่อนหน้า" onClick={()=>jump(-1)}><Icon name="previous" size={26}/></button>
+          <button className="walk-play" aria-label={playing ? 'หยุดเล่น' : phase==='end' ? 'เริ่มใหม่' : 'เริ่มฟัง'}
+            data-start-audio onClick={() => playing ? stop() : void play(phase === 'end' ? 0 : pos)}>
+            {playing ? <span aria-hidden="true">Ⅱ</span> : <Icon name="play" size={29} filled/>}
+          </button>
+          <button aria-label="ประโยคถัดไป" onClick={()=>jump(1)}><Icon name="next" size={26}/></button>
+        </div>
+        {phase==='error' && <p role="alert">กดเล่นอีกครั้งหรือเปิดอ่านประโยคได้เลย</p>}
+        {hidden ? <p>ฟังโจทย์ · พูดเอง {gap} วินาที · ฟังตัวอย่าง</p> :
+          <div className="walk-script">
+            <b lang="en">{item.cue}</b>
+            {revealed ? <span lang="en">{item.model}</span> :
+              <button className="camp-link" onClick={() => reveal(true)}>ดูคำตอบตัวอย่าง</button>}
+          </div>}
+        <div className="walk-tools">
+          <label>ความเร็ว
+            <select value={rate} onChange={e=>speed(+e.target.value)}>{[0.76,0.9,1,1.15].map(r=><option key={r} value={r}>{r}×</option>)}</select>
+          </label>
+          <label>เวลาตอบ
+            <select value={gap} onChange={e=>space(+e.target.value)}>{[3,4,6,10].map(n=><option key={n} value={n}>{n} วิ</option>)}</select>
+          </label>
+          <button className="camp-link" aria-pressed={repeat} onClick={()=>loop(!repeat)}><Icon name="repeat" size={17}/>{repeat ? 'เล่นวน' : 'รอบเดียว'}</button>
+        </div>
+        <div className="camp-row">
+          {phrase && <button className="camp-link" onClick={() => saved && 'word' in saved ? go('/words') : update(pp=>saveWord(pp,phrase))}>
+            <Icon name={saved && 'word' in saved ? 'check' : 'save'} size={17}/>{saved && 'word' in saved ? 'เปิดสมุดศัพท์' : 'เก็บวลีนี้'}</button>}
+          {(source==='denali' || source==='extra') && <button className="camp-link" onClick={()=>go('/shift-loop/'+item.id)}>
+            ซ้อมฉากนี้ <Icon name="next" size={17}/></button>}
+        </div>
+        {(source==='mistakes'||source==='words') && <small>ใช้เสียงอ่านของเครื่องเมื่อไม่มีเสียงบันทึก</small>}
+      </div>
+    </div> : <div className="camp-paper walk-empty">
+      <Companion pose="read" size={124}/>
+      <h2>{source==='words'?'ยังไม่มีคำที่เก็บไว้':'ยังไม่มีจุดที่ต้องทวน'}</h2>
+      <p>{source==='words'?'กดเก็บวลีในชุด “ในร้าน” หรือเลือกคำจากหนังสือที่ชอบ':'เมื่อให้ Mr.Pete จดจำประโยคที่แก้ไว้ จะนำกลับมาฝึกได้ที่นี่'}</p>
+      <button className="camp-action" onClick={()=>setSource('denali')}>ฟังบทสนทนาที่ร้าน</button>
+    </div>}
+  </section>;
 }

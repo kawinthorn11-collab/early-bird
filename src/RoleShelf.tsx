@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { LoginGate } from './Account';
-import { asset, stopAll } from './audio';
+import { Companion } from './Companion';
+import { stopAll } from './audio';
 import { CourseTabs } from './CourseTabs';
 import { rolePath, roleRounds, type Round } from './dialoguePractice';
 import { FieldArt, type Drawing } from './FieldArt';
@@ -113,7 +114,7 @@ function Browse() {
       <CourseTabs active="roles"/>
     </header>
     <div className="cinema-spot role-lead">
-      <img width="150" height="100" src={asset('denali/pete-punch.webp')} alt=""/>
+      <Companion size={107} pose="hello"/>
       <div><h2>ฟังก่อน ลองพูดตาม</h2>
         <p>{available.length?'ซ้อมได้โดยไม่เปิดไมค์':'เข้าระบบหรือเปลี่ยนตัวกรองเพื่อสุ่ม'}</p></div>
       <button className="eb-primary" disabled={!available.length} onClick={draw}><Icon name="dice" size={20}/> สุ่มฉาก</button>

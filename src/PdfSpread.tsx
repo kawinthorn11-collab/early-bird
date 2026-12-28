@@ -3,20 +3,19 @@ import { getDocument, GlobalWorkerOptions, Util, type PDFDocumentProxy } from 'p
 import worker from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 import { Listen } from './Response';
 import { Icon } from './Icon';
-import { asset, stopAll } from './audio';
-import { duckMusic } from './music';
+import { asset, speak, stopAll } from './audio';
 import { postLibrary } from './loans';
 import { useLoans } from './LoanDesk';
 import { cardKey, inkTokens, sentenceAt, wordFamiliarity, type Book } from './reading';
 import { pdfUrl } from './bookCatalog';
-import { readingBlocks } from './pdfText';
+import { readingBlocks, spacedPdfItems, speechSegments, type SpacingHints } from './pdfText';
 import { readPublisherPdf } from './pdfStream';
-import { RelatedStage } from './BookControls';
+import { LocalEdition } from './LocalEdition';
+import { BookPractice } from './BookPractice';
 import { useStore } from './store';
 
 GlobalWorkerOptions.workerSrc = worker;
 const resources = new URL(import.meta.env.DEV ? '/node_modules/pdfjs-dist/' : asset('pdfjs/'), document.baseURI);
-const direct = new Set(['assets.science.nasa.gov', 'www.nps.gov', 'www.fdic.gov', 'www.nasa.gov', 'files.consumerfinance.gov']);
 
 type PdfWordSpan = {
   key: string;
@@ -32,29 +31,26 @@ const ZOOM_STEPS = [75, 100, 125, 150] as const;
 type ZoomPct = (typeof ZOOM_STEPS)[number];
 
 // Publisher URLs and the per-book relay only come from our reviewed catalog.
-// V2: Zero-friction — guests and signed-in readers try direct publisher access first when
-// allowed, and signed-in users transparently auto-register a loan only if the relay asks for one.
+// Reading is independent of circulation. Never take out a loan to retry a download.
 export async function publisherBytes(
   book: Book,
   member: string | null,
   outer: AbortSignal,
   progress: (percent: number) => void,
-  autoBorrow?: () => Promise<boolean>,
 ) {
   const { url, bytes } = book.pdf!;
   const host = new URL(url).hostname;
   const signed = !!member && member !== 'guest';
   const source = (signal: AbortSignal) => fetch(url, { referrerPolicy: 'no-referrer', credentials: 'omit', signal });
   const relay = (signal: AbortSignal) => postLibrary(member!, { action: 'pdf', book: book.id }, signal);
-  const order = host === 'www.cci.health.wa.gov.au'
+  const order = book.pdf?.directOnly || host === 'www.cci.health.wa.gov.au'
     ? [source]
     : !signed
       ? [source]
-      : direct.has(host)
+      : !book.pdf?.prefersRelay
         ? [source, relay]
         : [relay, source];
 
-  let triedBorrow = false;
   for (let idx = 0; idx < order.length; idx++) {
     const get = order[idx];
     if (outer.aborted) throw new Error('aborted');
@@ -68,10 +64,6 @@ export async function publisherBytes(
       const response = await get(controller.signal);
       if (!response.ok) {
         void response.body?.cancel().catch(() => {});
-        if (get === relay && response.status === 403 && !triedBorrow && autoBorrow) {
-          triedBorrow = true;
-          if (await autoBorrow()) { idx--; continue; }
-        }
         continue;
       }
       const buffer = await readPublisherPdf(response, bytes, n => {
@@ -94,6 +86,8 @@ export async function publisherBytes(
 
 type Props = {
   book: Book;
+  localCopy?: File;
+  onOpen: (file: File) => void;
   page: number;
   scale: number;
   onReady: (page: number) => void;
@@ -103,10 +97,11 @@ type Props = {
   onSwipe?: (dir: -1 | 1) => void;
 };
 
-export default function PdfSpread({ book, page, scale, onReady, renderText, changeSize, onWord, onSwipe }: Props) {
+export default function PdfSpread({ book, localCopy, onOpen, page, scale, onReady, renderText, changeSize, onWord, onSwipe }: Props) {
   const { p } = useStore();
-  const { member, borrow } = useLoans();
+  const { member } = useLoans();
   const [doc, setDoc] = useState<PDFDocumentProxy>();
+  const spacing = useRef<SpacingHints>();
   const [error, fail] = useState(false);
   const [retry, restart] = useState(0);
   const [percent, report] = useState(0);
@@ -119,73 +114,60 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
   const [readingAloud, setReadingAloud] = useState(false);
   const [ttsRate, setTtsRate] = useState<0.8 | 1 | 1.15>(1);
   const [autoNextPage, setAutoNextPage] = useState(false);
+  const [speechError, setSpeechError] = useState(false);
   const ttsSession = useRef(0);
+  const pendingPage = useRef<number>();
+  const nextEnabled = useRef(autoNextPage);
+  nextEnabled.current = autoNextPage;
+  const currentRate = useRef(ttsRate);
+  currentRate.current = ttsRate;
 
   const stopReadAloud = () => {
     ttsSession.current++;
+    pendingPage.current = undefined;
     setReadingAloud(false);
-    try { window.speechSynthesis?.cancel(); } catch {}
-    duckMusic(false);
-  };
-
-  useEffect(() => () => stopReadAloud(), []);
-  useEffect(() => {
-    // Stop previous page utterance unless auto-next continues onto the new page.
-    if (!autoNextPage && readingAloud) stopReadAloud();
-  }, [page]);
-
-  const pickEnglishVoice = () => {
-    try {
-      const voices = window.speechSynthesis?.getVoices() ?? [];
-      return voices.find(v => /en-US/i.test(v.lang) && /Samantha|Ava|Aria|Jenny|Google US|Natural/i.test(v.name))
-        ?? voices.find(v => /en-US/i.test(v.lang))
-        ?? voices.find(v => /^en/i.test(v.lang))
-        ?? null;
-    } catch { return null; }
-  };
-
-  const toggleReadAloud = () => {
-    if (readingAloud) { stopReadAloud(); return; }
-    const text = blocks.join(' ').trim();
-    if (!text || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     stopAll();
-    const mySession = ++ttsSession.current;
-    const chunks = text.match(/[^.!?]+[.!?]*/g)?.map(s => s.trim()).filter(Boolean) ?? [text];
-    const voice = pickEnglishVoice();
-    setReadingAloud(true);
-    duckMusic(true);
+  };
 
-    const speakChunk = (idx: number) => {
-      if (ttsSession.current !== mySession) return;
-      if (idx >= chunks.length) {
-        if (autoNextPage && onSwipe && page < book.pages) {
-          onSwipe(1);
-          setTimeout(() => {
-            if (ttsSession.current === mySession) {
-              setReadingAloud(false);
-              duckMusic(false);
-            }
-          }, 120);
-        } else {
-          setReadingAloud(false);
-          duckMusic(false);
-        }
-        return;
-      }
-      const u = new SpeechSynthesisUtterance(chunks[idx]);
-      u.lang = voice?.lang ?? 'en-US';
-      if (voice) u.voice = voice;
-      u.rate = ttsRate;
-      u.onend = () => speakChunk(idx + 1);
-      u.onerror = () => { if (ttsSession.current === mySession) stopReadAloud(); };
-      try {
-        window.speechSynthesis.speak(u);
-      } catch {
-        stopReadAloud();
-      }
+  useEffect(() => {
+    const reset = () => {
+      ttsSession.current++;
+      pendingPage.current = undefined;
+      setReadingAloud(false);
     };
-    try { window.speechSynthesis.cancel(); } catch {}
-    speakChunk(0);
+    addEventListener('eb-listen', reset);
+    return () => { removeEventListener('eb-listen',reset); ttsSession.current++; stopAll(); };
+  }, []);
+
+  const startReadAloud = async () => {
+    if (!blocks.length) return;
+    dispatchEvent(new Event('eb-listen'));
+    const run = ++ttsSession.current;
+    setSpeechError(false);
+    setReadingAloud(true);
+    try {
+      for (let i = 0; i < blocks.length; i++) {
+        setParagraph(i);
+        // Short utterances avoid browser voice timeouts in long PDF paragraphs.
+        for (const text of speechSegments(blocks[i])) {
+          let ended = false;
+          await speak(text, 'liam', {
+            rate:currentRate.current / .95,
+            onEnded: () => { ended = true; },
+            onUnavailable: () => { if (ttsSession.current === run) setSpeechError(true); },
+          });
+          if (ttsSession.current !== run || !ended) return;
+        }
+      }
+      if (onSwipe && nextEnabled.current) {
+        if (page < book.pages) pendingPage.current = page + 1;
+        onSwipe(1);
+      }
+    } catch {
+      if (ttsSession.current === run) setSpeechError(true);
+    } finally {
+      if (ttsSession.current === run) setReadingAloud(false);
+    }
   };
   const pdf = book.pdf!;
   const loaded = shown?.page === page;
@@ -193,6 +175,17 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
   const overlays = loaded ? shown.overlays : [];
   const snippet = blocks[paragraph] ?? '';
   const wide = zoomPct > 100;
+  useEffect(() => {
+    if (pendingPage.current !== page || error || !nextEnabled.current) {
+      pendingPage.current = undefined;
+      if (readingAloud) stopReadAloud();
+      return;
+    }
+    if (!loaded) return;
+    pendingPage.current = undefined;
+    if (blocks.length) void startReadAloud();
+  }, [page, loaded, error]);
+  useEffect(() => { setSpeechError(false); }, [page]);
 
   useEffect(() => {
     const abort = new AbortController();
@@ -200,9 +193,19 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
     let mounted = true;
     fail(false);
     setDoc(undefined);
-    publisherBytes(book, member, abort.signal, n => { if (mounted) report(n); }, () => borrow(book.id))
-      .then(data => {
+    show(undefined);
+    onReady(0);
+    report(localCopy ? 100 : 0);
+    const hints = pdf.url.startsWith('https://files.eric.ed.gov/')
+      ? fetch(asset('books/spacing/'+book.id+'.json'),{signal:abort.signal})
+        .then(r => r.ok ? r.json() as Promise<SpacingHints> : undefined).catch(()=>undefined)
+      : undefined;
+    const bytes = localCopy ? localCopy.arrayBuffer()
+      : publisherBytes(book, member, abort.signal, n => { if (mounted) report(n); });
+    Promise.all([bytes, hints])
+      .then(([data, hints]) => {
         if (!mounted) return;
+        spacing.current = hints;
         task = getDocument({
           data, useWasm: false,
           standardFontDataUrl: new URL('standard_fonts/', resources).href,
@@ -224,7 +227,7 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
       abort.abort();
       if (task) void task.destroy();
     };
-  }, [member, book, retry]);
+  }, [member, book, retry, localCopy]);
 
   useEffect(() => {
     const canvas = sheet.current;
@@ -248,10 +251,12 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
       if (!live) return;
       const text = await source.getTextContent().catch(() => null);
       if (!live) return;
-      const items = text?.items ?? [];
+      const items = spacedPdfItems((text?.items ?? []).filter(x=>'str' in x), spacing.current?.[page]);
       const plain = items.map(x => 'str' in x ? x.str + (x.hasEOL ? '\n' : ' ') : '').join('');
       const cleanBlocks = readingBlocks(plain, book.id);
       const fullContext = cleanBlocks.join(' ') || plain.replace(/\s+/g, ' ').trim();
+      const positions = Array.from(fullContext.matchAll(inkTokens));
+      let position = 0;
 
       // Build clickable word spans directly aligned with the rendered PDF canvas.
       const spans: PdfWordSpan[] = [];
@@ -275,7 +280,11 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
           const widthPct = (w / viewport.width) * 100;
           const heightPct = ((fontHeight * 1.18) / viewport.height) * 100;
           if (leftPct < -2 || topPct < -2 || leftPct > 100 || topPct > 100 || widthPct <= 0.2 || heightPct <= 0.2) continue;
-          const ctxOffset = fullContext.toLowerCase().indexOf(word.toLowerCase());
+          // A repeated word belongs with the sentence at this point on the page.
+          // Small lookahead only, so a repeated header cannot consume all later words.
+          const match = positions.slice(position,position+5).findIndex(token => token[0].toLowerCase() === word.toLowerCase());
+          const ctxOffset = match === -1 ? -1 : positions[position+match].index;
+          if (match !== -1) position += match+1;
           const sent = ctxOffset >= 0 ? sentenceAt(fullContext, ctxOffset) : raw.str.trim();
           spans.push({
             key: `${page}-${itemIdx}-${start}`,
@@ -317,7 +326,7 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
       <div className="pdf-left">
         <div className="eb-between pdf-toolbar">
           <small>
-            PDF · หน้า {page} / {book.pages}
+            {localCopy ? 'PDF ในเครื่อง' : 'PDF'} · หน้า {page} / {book.pages}
             {loaded && overlays.length > 0 && ' · แตะคำบนหน้า PDF ได้เลย'}
           </small>
           <div className="pdf-zoom-group" role="group" aria-label="ขนาดหน้า PDF">
@@ -351,7 +360,7 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
           )}
           {error && (
             <div className="pdf-load" role="alert">
-              <p>เว็บต้นทางยังไม่ส่งไฟล์ PDF ตรงเข้าหน้านี้ได้</p>
+              <p>{localCopy ? 'เปิดหน้านี้จากไฟล์ในเครื่องไม่ได้' : 'ยังเปิด PDF จากเว็บไซต์ผู้จัดทำไม่ได้'}</p>
               <div className="eb-actions">
                 <button className="eb-tool" onClick={() => { setDoc(undefined); show(undefined); fail(false); restart(n => n + 1); }}>
                   ลองโหลดใหม่
@@ -360,7 +369,11 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
                   เปิด PDF ต้นฉบับ ↗
                 </a>
               </div>
-              <small>คุณยังฝึกฟังและเก็บศัพท์ประจำเล่มจากแถบด้านข้างได้ทันที</small>
+              <LocalEdition book={book} onOpen={onOpen}/>
+              <button className="camp-link" onClick={() => {
+              const el = document.getElementById('pdf-practice');
+              el?.focus({preventScroll:true}); el?.scrollIntoView({block:'center'});
+            }}><Icon name="headset" size={17}/> ฝึกฟังและตอบจากเล่มนี้</button>
             </div>
           )}
           <div
@@ -405,6 +418,7 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
           <h2>อ่านและเก็บศัพท์ Eng→Eng</h2>
           {changeSize}
         </div>
+        {spacing.current && snippet && <small className="pdf-scan">ข้อความจากไฟล์สแกนอาจสะกดผิด ลองเทียบกับภาพต้นฉบับก่อนเก็บคำ</small>}
         {snippet && (
           <div className="pdf-text">
             <div className="eb-actions pdf-read-bar">
@@ -412,7 +426,8 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
                 type="button"
                 className={'pdf-tts-btn' + (readingAloud ? ' is-playing' : '')}
                 aria-pressed={readingAloud}
-                onClick={toggleReadAloud}
+                data-start-audio
+                onClick={() => readingAloud ? stopReadAloud() : void startReadAloud()}
               >
                 <Icon name={readingAloud ? 'wave' : 'headset'} size={16} />
                 <span>{readingAloud ? 'หยุดอ่าน' : 'ฟังอ่านหน้านี้'}</span>
@@ -440,6 +455,7 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
                 {blind ? 'แสดงข้อความ' : 'ซ่อนข้อความ'}
               </button>
             </div>
+            {speechError && <p className="eb-audio-error" role="status">เครื่องนี้ยังอ่านหน้านี้ไม่สำเร็จ ลองฟังคำและประโยคฝึกด้านล่างได้</p>}
             <div className="pdf-scroll" key={page + '-' + paragraph}>
               {blind ? (
                 <button className="ink-blind" onClick={() => hide(false)}>ฟังแล้วพูดตาม · แตะเพื่อดูข้อความ</button>
@@ -449,31 +465,16 @@ export default function PdfSpread({ book, page, scale, onReady, renderText, chan
             </div>
             {blocks.length > 1 && (
               <div className="pdf-para eb-between">
-                <button className="eb-link" disabled={!paragraph} onClick={() => { stopAll(); setParagraph(n => n - 1); }}>← ก่อนหน้า</button>
+                <button className="eb-link" aria-label="ย่อหน้าก่อนหน้า" disabled={!paragraph} onClick={() => { stopReadAloud(); setParagraph(n => n - 1); }}>← ก่อนหน้า</button>
                 <small>ข้อความ {paragraph + 1}/{blocks.length}</small>
-                <button className="eb-link" disabled={paragraph + 1 >= blocks.length} onClick={() => { stopAll(); setParagraph(n => n + 1); }}>ถัดไป →</button>
+                <button className="eb-link" aria-label="ย่อหน้าถัดไป" disabled={paragraph + 1 >= blocks.length} onClick={() => { stopReadAloud(); setParagraph(n => n + 1); }}>ถัดไป →</button>
               </div>
             )}
             <small>แตะคำบนหน้า PDF หรือในข้อความด้านบนเพื่อดูความหมายภาษาอังกฤษทันที</small>
           </div>
         )}
         {loaded && !snippet && <p>หน้านี้เป็นภาพหรือไม่มีข้อความให้เลือก ลองเก็บศัพท์จากประโยคฝึกด้านล่าง</p>}
-        <div className="pdf-notes">
-          <span className="eb-kicker">คำศัพท์ประจำเล่ม</span>
-          <p className="ink-line" lang="en">{renderText(pdf.term)} · {pdf.meaning}</p>
-          <p className="ink-line" lang="en">{renderText(book.hook)}</p>
-          <Listen line={book.hook} title="ฟังประโยคตัวอย่าง" />
-          <details>
-            <summary>ฝึกเล่าเป็นภาษาอังกฤษ</summary>
-            <p className="ink-line" lang="en">{renderText(book.question)}</p>
-            <details>
-              <summary>ดูตัวอย่างคำตอบ</summary>
-              <p className="ink-line" lang="en">{renderText(book.answer)}</p>
-              <Listen line={book.answer} title="ฟังแล้วพูดตาม" />
-            </details>
-          </details>
-          <RelatedStage book={book} />
-        </div>
+        <BookPractice book={book} renderText={renderText}/>
       </div>
     </section>
   );

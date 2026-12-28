@@ -1,8 +1,7 @@
-// The placement test page, the result card, and the avatar picker.
+// The placement test page, the result card.
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { useStore, addXp } from './store';
 import { CAN_DO, ITEMS, LEVELS, SKILLS, SKILL_TH, TEST_LENGTH, nextItem, resultOf, type Item, type PlacementResult, type Response } from './placementTest';
-import { AVATARS, avatarSrc } from './avatars';
 import { speak, stopAll } from './audio';
 import { todayISO } from './dates';
 import { go } from './ui';
@@ -148,28 +147,5 @@ function Review({ rs }: { rs: Response[] }) {
       <summary>ดูข้อที่ตอบผิด {wrong.length} ข้อ พร้อมเฉลย</summary>
       <ol>{wrong.map((i) => <li key={i.id}><p lang="en">{i.q}</p><p>✅ <b lang="en">{i.options[i.answer]}</b> · {i.why_th}</p></li>)}</ol>
     </details>
-  );
-}
-
-export function AvatarPicker() {
-  const { s, setSettings } = useStore();
-  const activeIdx = Math.max(0, AVATARS.findIndex(([id]) => s.avatar === id));
-  return (
-    <div className="av-grid" role="radiogroup" aria-label="เลือกอวาตาร์">
-      {AVATARS.map(([id, th], k) => (
-        <button
-          key={id}
-          role="radio"
-          aria-checked={s.avatar === id}
-          tabIndex={k === activeIdx ? 0 : -1}
-          className={`av ${s.avatar === id ? 'on' : ''}`}
-          onClick={() => setSettings({ avatar: id })}
-          onKeyDown={(e) => radioKeyMove(e, k, AVATARS.length, (next) => setSettings({ avatar: AVATARS[next][0] }))}
-          title={th}
-        >
-          <img src={avatarSrc(id)!} alt="" width={84} height={84} loading="lazy" /><small>{th}</small>
-        </button>
-      ))}
-    </div>
   );
 }
