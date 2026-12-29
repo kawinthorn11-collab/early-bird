@@ -10,6 +10,7 @@ export type FieldNote = {
 };
 export const fieldNotes: Record<string, FieldNote> = fieldwork;
 export const clipTime = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2,'0')}`;
+export const clipDuration = (v:LessonVideo) => v.file?.seconds ?? v.seconds;
 export const courseVoice = (id: string) => 'denali/course/' + id + '.webm';
 export const meaningVoice = (id: string) => 'denali/meanings/' + id + '.webm';
 export const youtubeThumb = (v: LessonVideo) => 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg';

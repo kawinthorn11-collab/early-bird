@@ -77,6 +77,10 @@ function MyPlan() {
           <strong>ดูปฏิทิน BU<Icon name="next"/></strong>
         </a>}
     </div>
+    <a href="#/plan/words" className="bu-words-open">
+      <Icon name="headset" size={22}/><span>คลังศัพท์ BU</span>
+      <small>ค้นคำและฟังประโยคตัวอย่าง</small><Icon name="next" size={17}/>
+    </a>
     <section className="bu-directory">
       <div className="camp-row">
         <h2>รายวิชาตามแผน</h2>

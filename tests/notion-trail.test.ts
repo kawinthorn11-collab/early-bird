@@ -8,8 +8,9 @@ import editions from '../content/editions.json';
 const today = new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
 const origin='https://example.test';
 const env={APP_ORIGINS:origin};
+// Keep this suite's simulated client separate from the other Notion client in the same test Worker.
 const post = (entry:object,db='example')=>worker.fetch(new Request('https://test.invalid/log',{
-  method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify({db,token:'test',entry}),
+  method:'POST',headers:{origin,'CF-Connecting-IP':'192.0.2.41','content-type':'application/json'},body:JSON.stringify({db,token:'test',entry}),
 }),env);
 const event={
   key:'practice:final-3/'+today, round:2, lesson:'Reservations', date:today, kind:'ผ่านหน่วย', due:addDays(today,1), next:'Listen again',
@@ -69,6 +70,7 @@ try {
   assert.equal(created['ทวนแล้ว'].checkbox,true);
   assert.deepEqual(calls,['POST /databases/example/query']);
   for(const path of [...firstShift.map(item=>'/path/roles/denali/'+item.key),'/path/roles/G03-1','/path/roles/T03-2','/path/roles/I46-3','/path/review','/guide/1','/guide/12','/mini/welcome','/unit/12','/ep/C01','/ep/C01/minute','/ep/V35/minute','/mock/M01','/clip/0l5c_7w-aUI','/words/review',
+    '/course/GE011/GE011-U1/term-1','/course/GE011/GE011-U1/term-8',
     ...Object.keys(campusPrompts).map(id=>'/course/'+id.split('-')[0]+'/'+id),
     ...scenes.map(r=>'/mini/'+r.id),...editions.map(b=>'/read/'+b.id+'/9')]) {
     // Vary the synthetic address so this URL-allowlist test is independent of the IP rate limiter.
@@ -79,7 +81,9 @@ try {
     assert.equal(r.status,200,path);
     assert.equal(created['เปิดแบบฝึก'].url,base+path);
   }
-  for(const path of ['/course/GE011/GE011-U1?private=1','/course/GE012/GE011-U1','/course/GE011/GE011-U999','/course/GE011/GE011-U1/extra','/course/constructor/constructor',
+  for(const path of ['/course/GE011/GE011-U1/term-9','/course/GE011/GE011-U1/term-0','/course/GE011/GE011-U1/term-01',
+    '/course/GE011/GE011-U1/term-1/profile','/course/GE011/GE011-U1/term-1?note=private',
+    '/course/GE011/GE011-U1?private=1','/course/GE012/GE011-U1','/course/GE011/GE011-U999','/course/GE011/GE011-U1/extra','/course/constructor/constructor',
     '/path/roles/denali/C01-1','/path/roles/denali/T03-2?text=private','/path/roles/G03-1?text=private','/path/roles/T03-4','/path/roles/G02-1/../','/path/roles/note','/ep/C01/minute?q=x','/ep/C01/minute/../','/ep/C001/minute','/path/review/../','/path/review?x=1','/read/pdf-../4','/check/13','/check/0','/read/1234?x=11','https://x.invalid/','/mini/../../','//shift/aaa']) {
     created=null;
     assert.equal((await post({...event,path,due:'2026-02-31'})).status,200);
@@ -98,7 +102,7 @@ try {
   assert.match(created['รายละเอียด'].rich_text[0].text.content,/Listen again/);
   assert.equal(created['รายละเอียด'].rich_text[1].text.link.url,base+event.path);
   const examine = ()=>worker.fetch(new Request('https://test.invalid/log-status',{
-    method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify({db:'demo',token:'test'}),
+    method:'POST',headers:{origin,'CF-Connecting-IP':'192.0.2.41','content-type':'application/json'},body:JSON.stringify({db:'demo',token:'test'}),
   }),env);
   const schema:Record<string,{type:string}>={};
   const readPaths:string[]=[];

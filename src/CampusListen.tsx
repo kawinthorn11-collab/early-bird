@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { listeningFor } from './campusListening';
+import { wordRecording, glossRecording } from './campusVoices';
 import { campusRecording } from './campusAudio';
 import { exampleKey, saveWord } from './reading';
 import { useStore } from './store';
@@ -74,7 +75,14 @@ export function CampusListen({unit,checked,onCheck,next,nextLabel}:Props) {
     {right && <section className="bu-heard" tabIndex={-1} ref={tip}>
       <p lang="en"><Icon name="check" size={18}/>{options[answer]}</p>
       <div>
-        <div lang="en"><b>{entry.word}</b><p>{entry.meaning}</p></div>
+        <div>
+          <b lang="en">{entry.word}</b>
+          <p lang="en">{entry.meaning}</p>
+          <div className="bu-audio">
+            <Listen line={entry.word} src={wordRecording(entry.word,entry.sentence)} title="ฟังวลี"/>
+            <Listen line={entry.meaning} src={glossRecording(entry.meaning)} title="ฟังความหมาย"/>
+          </div>
+        </div>
         <button className="camp-quiet" disabled={!!saved} onClick={()=>update(pp=>saveWord(pp,entry))}>
           <Icon name={saved?'check':'save'} size={16}/>{saved?'บันทึกแล้ว':'เก็บวลี'}
         </button>

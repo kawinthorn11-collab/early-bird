@@ -9,20 +9,28 @@ import { CountUp, reducedMotion } from './motion';
 import { Back, Card, Check, Listen as Speaker, celebrate, go, scrollStudy } from './ui';
 import { Companion } from './Companion';
 import { CampusListen } from './CampusListen';
-import { campusRecording } from './campusAudio';
+import { campusRecording, termIndex } from './campusAudio';
 import { campusLabel, freshCampus, saveCampus, CAMPUS_STEPS, type CampusDraft } from './campusProgress';
 import { beginCampusQuiz, resumeCampusQuiz } from './campusQuestions';
 import { Icon } from './Icon';
 import { Listen } from './Listen';
 import './bu-unit.css';
 
+const CampusTerms=lazy(()=>import('./CampusTerms'));
 const CampusQuiz=lazy(()=>import('./CampusQuiz'));
 const RecordPanel=lazy(()=>import('./Speak').then(m=>({default:m.RecordPanel})));
 
 
-export function UnitPlayer({code,file,unitId}:{code:string;file:CourseFile|null;unitId:string}) {
+export function UnitPlayer({code,file,unitId,term}:{code:string;file:CourseFile|null;unitId:string;term?:string}) {
   const u=file?.units.find(x=>x.id===unitId);
   if (!u || !file) return <div><Back to={'/course/'+code}/><Card>ไม่พบหน่วยนี้</Card></div>;
+  const index=termIndex(u.id,term);
+  if (term && index===undefined) return <div><Back to={'/course/'+code+'/'+unitId}/><Card>ไม่พบคำนี้ในหน่วยเรียน</Card></div>;
+  if (index!==undefined) return <div className="camp-page bu-page bu-unit">
+    <Suspense fallback={<p role="status">กำลังเปิดบัตรคำ…</p>}>
+      <CampusTerms unit={u} preview={index}/>
+    </Suspense>
+  </div>;
   return <Unit code={code} units={file.units} u={u}/>;
 }
 
@@ -135,15 +143,9 @@ function Unit({code,u,units}:{code:string;u:CourseUnit;units:CourseUnit[]}) {
         next={()=>reviewing?listenAgain(false):to(1)}/>}
       {step===1 && <CardDeck u={u} index={Math.min(draft.card,u.cards.length-1)}
         change={card=>save({...draft,card})} onDone={()=>to(2)}/>}
-      {step===2 && <section className="camp-paper bu-terms">
-        <h2>คำที่เจอในหน่วยนี้</h2>
-        <p className="bu-note">ฟังคำแล้วนึกความหมาย แตะคำเมื่อพร้อมดูคำอธิบายไทย</p>
-        <ul>{u.vocab.map(([en,th],i)=><li key={i}>
-          <button className="bu-say" onClick={()=>speak(en,'reader')} aria-label={'ฟัง '+en}><Icon name="wave"/></button>
-          <details><summary lang="en">{en}<Icon name="down" size={17}/></summary><p>{th}</p></details>
-        </li>)}</ul>
-        {waiting?loading:<button className="camp-action" onClick={()=>to(3)}>ไปฝึก<Icon name="next"/></button>}
-      </section>}
+      {step===2 && <Suspense fallback={<p role="status">กำลังเปิดบัตรคำ…</p>}>
+        <CampusTerms unit={u} session={{draft,save,practice:()=>to(3),loading:waiting?loading:null}}/>
+      </Suspense>}
       {step>=3 && waiting && loading}
       {quiz && <section className="bu-quiz">
         {quiz.changed && <p className="bu-note" role="status">ชุดคำถามมีการปรับปรุง เก็บคำตอบของข้อเดิมที่ยังใช้ได้แล้ว</p>}

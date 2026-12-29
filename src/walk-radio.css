@@ -5,6 +5,8 @@
 :root[data-look] .walk-tabs button {display:flex;justify-content:center;align-items:center;text-align:center;background:transparent;border:none;color:var(--l-muted);font:500 16px/1.45 var(--font-head);
   min-height:44px;padding:6px 2px;box-shadow:none;border-radius:12px;white-space:normal;min-width:0}
 :root[data-look] .walk-tabs button[aria-pressed=true],:root[data-look] .walk-tools .camp-link[aria-pressed=true]{background:var(--camp-pin);color:#fff}
+.walk-filter {display:flex;align-items:center;gap:10px;min-height:44px;font:500 15px/1.6 var(--font-body);cursor:pointer}
+:root[data-look] .walk-filter input {accent-color:var(--camp-pin);width:21px;height:21px;flex:none}
 .walk-card.camp-paper {padding:0;overflow:hidden}
 .walk-art {position:relative;isolation:isolate;min-height:195px;display:flex;align-items:center;padding:20px 32px;
   background:#153937;color:white;overflow:hidden}

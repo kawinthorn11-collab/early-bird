@@ -22,6 +22,7 @@ export const MORE: { to: string; mark: SymbolName; label: string; note: string }
   { to: '/run', mark: 'clock', label: 'ฝึกเร็ว 2 นาที', note: 'โจทย์ไว ๆ กับพูด 1 ประโยค' },
   { to: '/speak', mark: 'speak', label: 'ฝึกพูดในคลาส', note: 'ซ้อมสำหรับคลาส EN101 · ENL111' },
   { to: '/plan', mark: 'path', label: 'แผนเรียน BU', note: 'วิชาและหน่วยกิตตลอด 4 ปี' },
+  { to: '/plan/words', mark: 'headset', label: 'คลังศัพท์ BU', note: 'ฟังตัวอย่าง ค้นความหมาย และเก็บคำจากแต่ละวิชา' },
   { to: '/plan/week', mark: 'clock', label: 'ตารางเรียน BU', note: 'เวลาและห้องเรียนของรุ่น 1/1' },
   { to: '/calendar', mark: 'calendar', label: 'ปฏิทินการศึกษา', note: 'วันลงทะเบียน วันเปิดภาค' },
   { to: '/settings', mark: 'filter', label: 'ตั้งค่า', note: 'ชื่อ เสียง ธีม' },

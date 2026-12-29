@@ -313,3 +313,13 @@
   .bu-page .adv-main {flex-direction:column}
   :root[data-look] .bu-page.advisor .chip {padding:8px 12px;font-size:14px}
 }
+
+.bu-words-open {display:flex;align-items:center;gap:11px;flex-wrap:wrap;background:var(--l-card);border:var(--bu-rule);padding:14px 20px;border-radius:16px;text-decoration:none;font:500 16px/1.6 var(--font-head)}
+.bu-words-open svg:last-child {margin-left:auto}
+@media(hover:hover){.bu-words-open:hover {border-color:var(--l-green)}}
+@media(max-width:580px){
+  .bu-words-open {display:grid;grid-template-columns:23px 1fr auto;gap:0 12px;padding:11px 14px}
+  .bu-words-open svg {grid-row:1/3}
+  .bu-words-open svg:last-child {grid-column:3}
+  .bu-words-open small {grid-column:2}
+}

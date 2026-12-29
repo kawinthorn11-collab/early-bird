@@ -7,6 +7,7 @@ import { useStore, level } from './store';
 import { ErrorBoundary } from './ErrorBoundary';
 import { FocusFlowBar } from './StudyFocus';
 const DailyPage = lazy(() => import('./Speak').then((m) => ({ default: m.DailyPage })));
+const CampusWords = lazy(() => import('./CampusWords'));
 const PlanPage = lazy(() => import('./pages').then((m) => ({ default: m.PlanPage })));
 const CalendarPage = lazy(() => import('./pages').then((m) => ({ default: m.CalendarPage })));
 const SettingsPage = lazy(() => import('./SettingsPage'));
@@ -277,7 +278,7 @@ export default function App() {
     case 'shift': page = <Shift key={b} id={b} />; break;
     case 'ear': page = <EarGame chosen={b} key={b} />; break;
     case 'shift-loop': page = <ShiftBeatEngine key={h} mode={b} initial={c} />; break;
-    case 'radio': page = <WalkRadio />; break;
+    case 'radio': page = <WalkRadio start={b}/>; break;
     case 'more': page = <MorePage find={() => setPal(true)} />; break;
     case 'account': page = <AccountPage section={b} bookId={c} />; break;
     case 'notion-done': page = <NotionDonePage payload={h.slice('/notion-done/'.length)} />; break;
@@ -296,9 +297,9 @@ export default function App() {
     case 'games': page = b==='orders' ? <OrderCounter key={h} chosen={c}/> : b ? <GamePage key={b} id={b} /> : <GamesHub />; break;
     case 'toeic': page = b ? <ToeicExam key={`${b}/${c}`} id={b} mode={(c?.split('?')[0] ?? 'full') as never} /> : <ToeicHome />; break;
     case 'mock': page = <MockPage key={b} id={b} />; break;
-    case 'plan': page = <PlanPage week={b==='week'} />; break;
+    case 'plan': page = b==='words'?<CampusWords/>:<PlanPage week={b==='week'} />; break;
     case 'advisor': page = <AdvisorPage />; break;
-    case 'course': page = <CoursePage key={b} code={b} unitId={c}/>; break;
+    case 'course': page = <CoursePage key={b} code={b} unitId={c} term={d}/>; break;
     case 'lesson': page = <LessonPlayer key={b} id={b} />; break;
     case 'calendar': page = <CalendarPage />; break;
     case 'speak': page = <SpeakHub key={b} step={b ? Number(b) : undefined} />; break;
@@ -332,7 +333,7 @@ export default function App() {
           <FocusFlowBar
             route={route}
             exit={route==='course'
-              ? (['/','/plan','/plan/week','/advisor','/calendar','/words'].includes(history.state?.ebBack) ? history.state.ebBack : '/course/'+b)
+              ? (['/','/plan','/plan/week','/plan/words','/advisor','/calendar','/words'].includes(history.state?.ebBack) ? history.state.ebBack : '/course/'+b)
               : undefined}
             navVisible={showFocusNav}
             onToggleNav={() => setShowFocusNav((v) => !v)}
@@ -344,7 +345,7 @@ export default function App() {
             <svg width="37" height="37" viewBox="0 0 40 40" fill="none"><path d="M4 21Q6 9 18 13C21 2 35 6 34 17Q36 30 23 34Q10 37 4 21" fill="#c72f49" />
               <path d="M2 17q9 5 21 4-4 11-14 6Z" fill="#f68d63" /><path d="m32 15 7 4-7 3Z" fill="#efa527" /><circle fill="#fff6de" cx="27" cy="15" r="4" /><circle fill="#44222a" cx="28" cy="15" r="2" /><path d="m15 33-1 4m10-4 1 4" stroke="#ae5c23" strokeWidth="2" strokeLinecap="round" /></svg>
           </span>{APP_NAME}<small className="brand-sub">BU</small></button>
-          <button className="find-btn" onClick={() => setPal(true)} aria-label="ค้นหาด่วน" aria-haspopup="dialog" aria-expanded={pal} title="ค้นหาด่วน (⌘K หรือ /)"><Icon name="search" size={19} /><span>ค้นหาบทเรียน หนังสือ หรือวิชา BU</span><kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd></button>
+          <button className="find-btn" onClick={() => setPal(true)} aria-label="ค้นหาด่วน" aria-haspopup="dialog" aria-expanded={pal} title="ค้นหาด่วน (⌘K หรือ /)"><Icon name="search" size={19} /><span>ค้นหาด่าน หนังสือ หรือศัพท์ BU</span><kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd></button>
           <div className="top-tools">
             <FocusAudioPill />
             <XpChip xp={p.xp} />

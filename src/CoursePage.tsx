@@ -25,7 +25,7 @@ function BackToPlan() {
   return <button className="camp-link" onClick={()=>go(path)}><Icon name="previous" size={17}/>{name}</button>;
 }
 
-export default function CoursePage({code,unitId}:{code:string;unitId?:string}) {
+export default function CoursePage({code,unitId,term}:{code:string;unitId?:string;term?:string}) {
   const c=courseByCode(code);
   const [file,setFile]=useState<CourseFile|null>();
   const [failed,setFailed]=useState(false);
@@ -46,7 +46,7 @@ export default function CoursePage({code,unitId}:{code:string;unitId?:string}) {
       </> : 'กำลังเปิดวิชา '+code+'…'}
     </section>
   </div>;
-  if (unitId) return <UnitPlayer key={unitId} code={code} file={file} unitId={unitId}/>;
+  if (unitId) return <UnitPlayer key={unitId+'/'+(term??'')} code={code} file={file} unitId={unitId} term={term}/>;
   return <Overview c={c} file={file}/>;
 }
 

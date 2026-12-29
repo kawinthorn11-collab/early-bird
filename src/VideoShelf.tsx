@@ -4,7 +4,7 @@ import { asset } from './audio';
 import { LoginGate } from './Account';
 import { CourseVideo } from './CourseVideo';
 import { Icon } from './Icon';
-import { cacheKey, clipTime, fieldNotes, youtubeThumb, VIDEO_CACHE } from './lessonMedia';
+import { cacheKey, clipDuration, clipTime, fieldNotes, youtubeThumb, VIDEO_CACHE } from './lessonMedia';
 import { FREE_DAYS, useSignedIn } from './membership';
 import { LESSON_STOPS, stageNumber } from './path';
 import { CourseTabs } from './CourseTabs';
@@ -78,7 +78,7 @@ function Collection({short}:{short:boolean}) {
   const list = catalogue.filter(c=>{
     if(f.topic && c.ep.track!==f.topic || f.level && c.ep.level!==f.level) return false;
     if(f.mode==='available'&&!c.video.file || f.mode==='stored'&&!stored.has(c.ep.id) ||
-        f.mode==='short'&&c.video.seconds>180 || f.mode==='free'&&c.day>FREE_DAYS) return false;
+        f.mode==='short'&&clipDuration(c.video)>180 || f.mode==='free'&&c.day>FREE_DAYS) return false;
     return /^\d+$/.test(q) ? c.number===+q : q.split(/\s+/).every(word=>c.search.includes(word));
   });
   const open=(id:string)=>{
@@ -92,7 +92,7 @@ function Collection({short}:{short:boolean}) {
     if (pool.length) open(pool[Math.floor(Math.random()*pool.length)].ep.id);
   };
   const modes=[
-    ['', 'ทั้งหมด'], ['short','≤ 3 นาที'], ['available','MP4'], ['stored','เก็บไว้ '+stored.size],
+    ['', 'ทั้งหมด'], ['short','≤ 3 นาที'], ['available','ฝึกพูดตาม'], ['stored','เก็บไว้ '+stored.size],
     ...(signed===false ? [['free','ฟรี']] : []),
   ];
   return <div className="path-lodge wayfinder video-shelf">
@@ -140,7 +140,7 @@ function Collection({short}:{short:boolean}) {
               <Icon name="headset" size={42}/>
               <img alt="" loading="lazy" decoding="async" width={320} height={180}
                 src={youtubeThumb(video)} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.hidden=true;}}/>
-              <span className="cinema-clock"><Icon name={gated?'lock':'play'} filled={!gated} size={14}/>{clipTime(video.seconds)}</span>
+              <span className="cinema-clock"><Icon name={gated?'lock':'play'} filled={!gated} size={14}/>{clipTime(clipDuration(video))}</span>
             </span>
             <span className="cinema-stamp">ด่าน {number} · {ep.level}</span>
           </span>
@@ -148,7 +148,7 @@ function Collection({short}:{short:boolean}) {
             <b>{ep.title_th}</b>
             <span lang="en">{video.title}</span>
             <strong lang="en"><Icon name="headset" size={15}/>{focus}</strong>
-            <small>{video.channel}{saved?' · เก็บแล้ว':video.file?' · MP4':''}</small>
+            <small>{video.channel}{saved?' · เก็บแล้ว':video.file?' · ฝึกพูดตาม':''}</small>
           </span>
         </button>;
       })}
@@ -157,6 +157,6 @@ function Collection({short}:{short:boolean}) {
       <button className="eb-tool" onClick={()=>update(defaults)}>ดูทุกคลิป</button>
     </div>}
     {list.length>f.limit && <button className="sb-all" onClick={()=>update({limit:f.limit+12})}>แสดงอีก {Math.min(12,list.length-f.limit)} คลิป ↓</button>}
-    <p className="cinema-info">แสดงเวลาของคลิปบน YouTube · บางบทมี MP4 ฉบับที่ VOA เผยแพร่ให้ดาวน์โหลด ความยาวอาจต่างกัน</p>
+    <p className="cinema-info">คลิปที่มีป้าย “ฝึกพูดตาม” เปิดจากไฟล์ MP4 ของ VOA เลือกฟังซ้ำได้ 3, 5 หรือ 10 วินาที เวอร์ชันบน YouTube อาจยาวต่างกัน</p>
   </div>;
 }

@@ -78,6 +78,25 @@
 :root[data-look] .word-round-control input[type=checkbox] {width:19px;height:19px;accent-color:var(--camp-pin)}
 :root[data-look] .eb-words :is(.sprint-card,.word-summary) {background:var(--l-card);color:var(--l-ink);padding:22px;border:1px solid var(--l-line);border-radius:20px;box-shadow:var(--l-shadow)}
 :root[data-look] .eb-words .word-summary {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+:root[data-look] .eb-words .word-summary {
+  background:linear-gradient(112deg,var(--l-tag),var(--l-card) 78%);padding:19px 22px 20px 14px
+}
+.word-brief,.word-modes>div {display:flex;align-items:center;gap:13px}
+.word-brief .camp-buddy {flex:none}
+.word-modes {display:grid;gap:3px}
+.word-modes>div {flex-wrap:wrap;gap:10px}
+:root[data-look] .word-modes button.camp-quiet {background:var(--l-card);border:1px solid var(--l-line)}
+@media (max-width:855px) {
+  .word-modes {width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+}
+@media (max-width:600px) {
+  .word-brief {width:100%;flex-direction:row-reverse;justify-content:space-between;gap:7px}
+  .word-brief .camp-buddy {max-width:24%}
+  .word-modes>div {width:100%;display:grid;grid-template-columns:1fr 1fr}
+  :root[data-look] .eb-words .word-modes :is(button.camp-action,button.camp-quiet) {min-width:0;padding:9px 5px;font-size:15px}
+  :root[data-look] .eb-words .word-summary {gap:0;padding:14px 15px 18px}
+  .word-modes {gap:9px}
+}
 :root[data-look] .word-summary h2 {margin:0 0 5px;font:600 21px/1.5 var(--font-head)}
 :root[data-look] .word-summary :is(p,small) {color:var(--l-muted);font-size:15px}
 :root[data-look] .eb-words .sprint-pill {color:var(--l-green);background:var(--l-tag);font:500 14px/1.5 var(--font-head);padding:5px 12px;border:0}

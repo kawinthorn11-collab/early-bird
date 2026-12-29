@@ -51,7 +51,7 @@ export default function Palette({ onClose }: { onClose: () => void }) {
     <div className="jump-panel">
       <div className="jump-box">
         <Icon name="search" size={23}/>
-        <input ref={input} value={q} placeholder="เช่น 12, IELTS, การเงิน, ENL181" aria-label="ค้นหาด่าน คลิป หนังสือ วิชา BU หรือเมนู"
+        <input ref={input} value={q} placeholder="เช่น 12, IELTS, mind map, การเงิน" aria-label="ค้นหาด่าน คลิป คำศัพท์ หนังสือ วิชา BU หรือเมนู"
           role="combobox" aria-expanded="true" aria-controls="jump-list" aria-autocomplete="list"
           autoCapitalize="off" autoComplete="off" enterKeyHint="go" spellCheck={false}
           aria-activedescendant={selected ? `jump-${at}` : undefined}
@@ -78,10 +78,12 @@ export default function Palette({ onClose }: { onClose: () => void }) {
       <ul id="jump-list" ref={list} role="listbox" aria-label="ผลการค้นหา">
         {items.map((h,i)=>{
           const done=h.kind==='stage' && h.id && p.b2?.eps[h.id];
+          const word=h.wordId?p.bookWords?.[h.wordId]:undefined;
+          const saved=word && 'word' in word;
           return <li key={h.to} id={`jump-${i}`} role="option" aria-selected={i===at} data-kind={h.kind}
             onPointerMove={e=>{if(e.pointerType==='mouse')setAt(i);}} onClick={()=>open(h)}>
-            <i><Icon name={done?'check':h.mark} size={20}/></i>
-            <span><b>{h.label}</b><small>{done?'เรียนแล้ว · ':''}{h.note}</small></span>
+            <i><Icon name={done?'check':saved?'save':h.mark} size={20}/></i>
+            <span><b>{h.label}</b><small>{done?'เรียนแล้ว · ':saved?'เก็บแล้ว · ':''}{h.note}</small></span>
             <Icon name="next" size={16}/>
           </li>;
         })}

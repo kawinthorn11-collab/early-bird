@@ -5,6 +5,7 @@ export type CampusStep=0|1|2|3|4|5;
 export type CampusDraft={
   step:CampusStep; checked:boolean; card:number; line:number;
   // Freeze the grammar selection and the current option order. Only indices, never recordings.
+  term?:number; learned?:number[];
   ids:string[]; cursor:number; picks:number[]; order:number[];
 };
 export type CampusRun={at:number;draft:CampusDraft|null};
@@ -25,6 +26,7 @@ export function campusLabel(draft:CampusDraft) {
   switch (draft.step) {
     case 0: return 'ฟังจับใจความ';
     case 1: return 'การ์ด '+(draft.card+1);
+    case 2: return 'คำที่ '+((draft.term??0)+1);
     case 3: return 'ข้อ '+(draft.cursor+1)+'/'+draft.ids.length;
     case 4: return 'พูดประโยคที่ '+(draft.line+1);
     default: return CAMPUS_STEPS[draft.step];
@@ -57,6 +59,9 @@ export function validCampusRuns(value:unknown) {
     const d=run.draft as CampusDraft|null;
     if (d===null) return true;
     if (!d || !index(d.step,5) || typeof d.checked!=='boolean' || !index(d.line) || !index(d.card) || !index(d.cursor)) return false;
+    if (d.term!==undefined && !index(d.term)) return false;
+    if (d.learned!==undefined && (!Array.isArray(d.learned) || d.learned.length>100 ||
+        !d.learned.every(i=>index(i)) || new Set(d.learned).size!==d.learned.length)) return false;
     const {ids,picks,order,cursor}=d;
     if (!Array.isArray(ids) || ids.length>100 || !ids.every(x=>typeof x==='string' && !!x && x.length<=128) ||
         new Set(ids).size!==ids.length || !Array.isArray(picks) || !picks.every(i=>index(i,15)) ||

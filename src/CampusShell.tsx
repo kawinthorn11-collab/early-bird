@@ -15,7 +15,7 @@ export function Ready({r}:{r:number|null}) {
   </span>;
 }
 
-export type CampusRoute = '/plan' | '/plan/week' | '/calendar' | '/advisor';
+export type CampusRoute = '/plan' | '/plan/words' | '/plan/week' | '/calendar' | '/advisor';
 
 export function useCampusList<T extends object>(route:CampusRoute | `/course/${string}`, initial:T) {
   const [entry]=useState(()=>listState(route,initial));

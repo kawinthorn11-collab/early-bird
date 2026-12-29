@@ -6,19 +6,18 @@ import {
   type Familiarity,
 } from './reading';
 import { findBook } from './bookCatalog';
-import { courseVoice, fieldNotes, meaningVoice } from './lessonMedia';
-import shiftCues from '../content/shift-listening.json';
+import { courseVoice, fieldNotes } from './lessonMedia';
 import { episodeById } from './studyOutline';
 import { stageNumber } from './path';
-import { rounds, shiftAudio } from './microPractice';
+import { rounds } from './microPractice';
 import { Coach, Listen } from './Response';
 import { sfx, stopAll } from './audio';
 import { celebrate, go, openFromList, listState, scrollStudy } from './ui';
-import { campusRecording, campusSource } from './campusAudio';
+import { cardAudio, cardDefinition, cardWord } from './wordAudio';
+import { campusSource } from './campusAudio';
 import { findOrder, dinerPath } from './diner';
 import { firstShift } from './firstShift';
 import { rolePath } from './dialoguePractice';
-import { roleDefinition, roleRecording, usageVoice } from './roleWord';
 import { Icon } from './Icon';
 import { Companion } from './Companion';
 import { Emphasis } from './CoursePhrase';
@@ -31,9 +30,6 @@ const FAM_TH: Record<Familiarity, string> = {
   familiar: 'คุ้นแล้ว',
   known: 'จำแม่น',
 };
-
-const cardAudio = (card: BookWord) =>
-  card.role ? roleRecording(card) : campusSource(card.scene) ? campusRecording(card.sentence) : card.scene ? shiftAudio(card.scene, 'line') : card.lesson ? courseVoice(card.lesson) : undefined;
 
 const sourceTitle = (card: BookWord) => card.role !== undefined
   ? (card.guided ? 'กะแรก · ' : 'สวมบท · ') + card.role + ' · ' + ((card.guided ? firstShift.find(j => j.key === card.role)?.title : undefined) ?? episodeById(card.role.split('-')[0])?.title_th ?? '')
@@ -85,10 +81,7 @@ function WordStarter() {
 }
 
 function WordAudio({ card }: { card: BookWord }) {
-  const src = card.role ? roleDefinition(card) : card.scene && (findOrder(card.scene) ?? shiftCues[card.scene as keyof typeof shiftCues])?.meaning === card.meaning
-    ? shiftAudio(card.scene, 'meaning')
-    : card.lesson && fieldNotes[card.lesson]?.meaning === card.meaning ? meaningVoice(card.lesson) : undefined;
-  return <Listen line={card.meaning} src={src} title="ฟังความหมาย" />;
+  return <Listen line={card.meaning} src={cardDefinition(card)} title="ฟังความหมาย" />;
 }
 
 type WordView={filter:string;q:string;max:number;open:string};
@@ -120,7 +113,7 @@ function WordNotes({ card,view }: { card: BookWord;view:WordView }) {
     </label>
     <blockquote lang="en">{card.sentence}</blockquote>
     <div className="eb-actions">
-      {card.role && <Listen line={card.word} src={usageVoice(card.role, 'focus')} title="ฟังคำ" />}
+      <Listen line={card.word} src={cardWord(card)} title="ฟังคำ" />
       {meaning === card.meaning && <WordAudio card={card} />}
       <Listen line={card.sentence} src={cardAudio(card)} title="ฟังประโยค" />
       <Source card={card} view={view}/>
@@ -249,7 +242,7 @@ function ClozeSprintCard({
         <div className="sprint-reveal">
           <div className="sprint-answer-word">
             <h2 lang="en">{card.word}</h2>
-            <Listen line={card.word} src={card.role ? usageVoice(card.role, 'focus') : undefined} title="ฟังคำ" />
+            <Listen line={card.word} src={cardWord(card)} title="ฟังคำ" />
           </div>
           {guess.trim() && (
             <p className={'sprint-guess ' + (exactMatch ? 'is-hit' : '')} lang="en">
@@ -315,6 +308,12 @@ export function Words({ start }: { start?: string }) {
   const next = shown.map(w => w.due).sort()[0];
   const filtered = !!search || filter !== 'all';
 
+  const radio = () => {
+    openFromList('/words',{filter,q,max,open},'/radio/words');
+    // The URL never contains the learner's search, notes or vocabulary.
+    if (filtered) history.replaceState({...history.state,ebRadio:shown.map(keyOf)},'');
+  };
+
   const resetRound = () => {
     setReview(false); setRated(0); setKnown(0); setCombo(0); setBestCombo(0); setSprintXp(0); setSecondsLeft(60); setOpen('');
   };
@@ -330,7 +329,10 @@ export function Words({ start }: { start?: string }) {
 
   return (
     <div className="eb-words">
-      <button className="eb-link" onClick={() => go('/books')}>← ห้องสมุด</button>
+      <div className="camp-row">
+        <button className="eb-link" onClick={() => go('/books')}>← ห้องสมุด</button>
+        {(!review || !due.length) && <button className="eb-link" onClick={()=>openFromList('/words',{filter,q,max,open},'/plan/words')}>คลังศัพท์ BU ↗</button>}
+      </div>
       <header className="lib-heading">
         <h1>สมุดคำศัพท์ <small>{all.length} คำ · ผ่านระดับ 2 ขึ้นไป {knownTotal} คำ</small></h1>
         <span className="eb-kicker">English → English</span>
@@ -363,7 +365,7 @@ export function Words({ start }: { start?: string }) {
                   setRated(nextRated);
                   if (ok) {
                     setKnown(v => v + 1);
-                    setCombo(c => { const nc = c + 1; setBestCombo(b => Math.max(b, nc)); return nc; });
+                    setCombo(combo+1); setBestCombo(b => Math.max(b,combo+1));
                     setSprintXp(x => x + (grade === 'easy' ? 7 : 5));
                   } else {
                     setCombo(0);
@@ -381,10 +383,12 @@ export function Words({ start }: { start?: string }) {
             <>
               {(shown.length > 0 || rated > 0) && (
                 <div className="eb-paper word-summary">
-                  <div>
+                  <div className="word-brief">
+                    <Companion pose={due.length?'listen':'win'} size={108}/>
+                    <div>
                     <h2>
                       {due.length
-                        ? `${due.length} คำรออยู่`
+                        ? `มี ${due.length} คำให้ทวน`
                         : rated
                           ? `ทวนแล้ว ${rated} คำ! (+${sprintXp} XP${bestCombo >= 2 ? ` · ติดกัน ${bestCombo}` : ''})`
                           : filtered ? 'กลุ่มนี้ทวนครบแล้ว' : 'วันนี้ทวนครบแล้ว ✓'}
@@ -396,25 +400,25 @@ export function Words({ start }: { start?: string }) {
                     )}
                     <small>
                       {due.length
-                        ? 'ฟังความหมายแล้วเติมคำจากประโยคจริง'
+                        ? 'ฟังความหมายแล้วเติมคำในประโยค'
                         : next ? 'พบกันรอบถัดไป ' + thaiDate(next, false) : 'เลือกกลุ่มอื่นเพื่อทวนต่อ'}
                     </small>
+                    </div>
                   </div>
-                  {due.length ? (
-                    <div className="word-starter-actions">
-                    <label className="word-round-control"><input type="checkbox" checked={speedRound} onChange={e=>setSpeed(e.currentTarget.checked)}/> จับเวลา 60 วิ</label>
-                    <button
-                      className="camp-action"
-                      data-start-audio
-                      onClick={() => {
-                        setOpen(''); setRated(0); setKnown(0); setCombo(0); setBestCombo(0); setSprintXp(0); setSecondsLeft(60); setReview(true);
-                      }}
-                    >
-                      {speedRound ? 'เริ่มทวน 60 วิ' : 'เริ่มทวน'} →
-                    </button></div>
-                  ) : (
-                    <button className="camp-action" onClick={() => go('/books')}>อ่านหนังสือเก็บศัพท์ต่อ →</button>
-                  )}
+                  <div className="word-modes">
+                    {due.length>0 && <label className="word-round-control">
+                      <input type="checkbox" checked={speedRound} onChange={e=>setSpeed(e.currentTarget.checked)}/> จับเวลา 60 วินาที
+                    </label>}
+                    <div>
+                      {due.length ? <button className="camp-action" data-start-audio onClick={() => {
+                          setOpen(''); setRated(0); setKnown(0); setCombo(0); setBestCombo(0); setSprintXp(0); setSecondsLeft(60); setReview(true);
+                        }}>{speedRound?'เริ่ม 60 วิ':'เริ่มทวน'}<Icon name="next" size={18}/></button> :
+                        <button className="camp-action" onClick={() => go('/books')}>อ่านต่อ<Icon name="next" size={18}/></button>}
+                      {!!shown.length && <button className="camp-quiet" onClick={radio}>
+                        <Icon name="headset" size={18}/>ฟัง {shown.length.toLocaleString('en')} คำ
+                      </button>}
+                    </div>
+                  </div>
                 </div>
               )}
 

@@ -8,7 +8,7 @@ import { Listen } from './Response';
 import { useStore } from './store';
 import { minutePath, stageNumber, weekRoute, LESSON_STOPS } from './path';
 import { COURSE_STEPS, courseDraft, freshRun, saveRun, stepTo, type CourseStep } from './courseProgress';
-import { clipTime, courseVoice, fieldNotes, type FieldNote } from './lessonMedia';
+import { clipDuration, clipTime, courseVoice, fieldNotes, type FieldNote } from './lessonMedia';
 import { Companion } from './Companion';
 import { ListenFirst } from './ListenFirst';
 import { listenAgain } from './lessonExamples';
@@ -163,7 +163,7 @@ export function CourseStage({ep, items, openClass, sheet, finish}:Props) {
         {step < 4 && <div className="cw-foot">
           {step>0 ? <button className="eb-link" onClick={()=>move((step-1) as CourseStep)}><Icon name="left" size={16}/> ย้อนกลับ</button>
             : firstListen ? <span className="camp-input-help"><Icon name="headset" size={17}/> ฟังให้จบหรือเปิดข้อความเพื่อไปต่อ</span>
-              : <span><Icon name="play" size={15}/> คลิป {clipTime(note.video.seconds)} นาที</span>}
+              : <span><Icon name="play" size={15}/> คลิป {clipTime(clipDuration(note.video))} นาที</span>}
           {(step!==3 || draft.checked) && <button className="eb-primary" disabled={firstListen} onClick={()=>move((step+1) as CourseStep)}>
             {labels[step]} <Icon name="arrow" size={17}/></button>}
         </div>}

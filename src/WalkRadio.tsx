@@ -3,10 +3,10 @@ import { asset, sfx, speak, stopAll } from './audio';
 import { learningMemory, useCoachId } from './coachMemory';
 import { Companion } from './Companion';
 import { Icon } from './Icon';
-import { courseVoice } from './lessonMedia';
+import { cardAudio, cardDefinition, cardWord } from './wordAudio';
 import { rounds, shiftAudio } from './microPractice';
 import { exampleKey, savedWords, saveWord } from './reading';
-import { roleRecording } from './roleWord';
+import { campusSource } from './campusAudio';
 import { followup, nextVoice, shiftCue } from './shiftSession';
 import { useStore } from './store';
 import { go } from './ui';
@@ -14,7 +14,7 @@ import './walk-radio.css';
 
 type Track = {
   id: string; tag: string; cue: string; cueSrc?: string;
-  model: string; modelSrc?: string; scene?: string;
+  word?: string; wordSrc?: string; model: string; modelSrc?: string; scene?: string;
 };
 const SOURCES = [['denali','ในร้าน'],['extra','คุยต่อ'],['words','คำที่เก็บ'],['mistakes','ทวนจุดพลาด']] as const;
 type Source = typeof SOURCES[number][0];
@@ -30,11 +30,14 @@ const extraTracks:Track[] = rounds.map(r=>({
 }));
 
 /** Let the user answer before hearing the model. A stopped recording never advances the queue. */
-export function WalkRadio() {
+export function WalkRadio({start}:{start?:string}) {
   const { p, update } = useStore();
   const uid = useCoachId();
-  const [source, setSource] = useState<Source>('denali');
+  const [source, setSource] = useState<Source>(()=>SOURCES.find(([s])=>s===start)?.[0]??'denali');
+  const [selection,setSelection]=useState<Set<string>|null>(()=>start==='words' && Array.isArray(history.state?.ebRadio)
+    ? new Set(history.state.ebRadio) : null);
   const [index, select] = useState(0);
+  const [recorded, setRecorded] = useState(false);
   const [phase, set] = useState<Phase>('idle');
   const [left, tick] = useState(0);
   const [rate, speed] = useState(1);
@@ -46,22 +49,25 @@ export function WalkRadio() {
   live.current = { rate, gap, repeat };
   const run = useRef<AbortController>();
   const playing = phase === 'cue' || phase === 'gap' || phase === 'model';
-  const words = useMemo(() => savedWords(p),[p.bookWords]);
+  const library = useMemo(() => savedWords(p).map(w=>({
+    id:exampleKey(w),tag:campusSource(w.scene)?.title??'คำจากสมุดศัพท์',
+    cue:w.sentence, cueSrc:cardAudio(w), word:w.word, wordSrc:cardWord(w),
+    model:w.meaning, modelSrc:cardDefinition(w),
+  })),[p.bookWords]);
+  const words=useMemo(()=>selection ? library.filter(w=>selection.has(w.id)) : library,[library,selection]);
+  const ready=useMemo(()=>words.filter(w=>w.cueSrc && w.wordSrc && w.modelSrc),[words]);
+  const canFilter=ready.length>0 && ready.length<words.length;
   const fixes = useMemo(() => {
     const memory = uid ? learningMemory(uid,p) : undefined;
     return memory?.corrections ? memory.mistakes.filter(m=>!m.resolved && m.fix && m.wrong) : [];
   }, [uid,p.coachMemory?.updatedAt]);
   const tracks = useMemo<Track[]>(() => {
-    if (source === 'words') return words.map(w => ({
-      id:exampleKey(w),tag:'คำจากสมุดศัพท์',cue:w.sentence,
-      cueSrc:w.role ? roleRecording(w) : w.scene ? shiftAudio(w.scene,'line') : w.lesson ? courseVoice(w.lesson) : undefined,
-      model:w.word + '. ' + w.meaning,
-    }));
+    if (source === 'words') return recorded && canFilter ? ready : words;
     if (source === 'mistakes') return fixes.map(m=>({
       id:m.id, tag:m.pattern, cue:'Try saying this another way. ' + m.wrong, model:m.fix,
     }));
     return source === 'extra' ? extraTracks : initialTracks;
-  }, [source,words,fixes]);
+  }, [source,words,fixes,recorded,canFilter,ready]);
   const pos = Math.min(index,Math.max(0,tracks.length-1));
   const item = tracks[pos];
   const scene = item?.scene ? rounds.find(r=>r.id===item.scene) : undefined;
@@ -79,12 +85,12 @@ export function WalkRadio() {
   }, [uid]);
   useEffect(() => {
     // A remote removal must stop the affected queue, but leave regular audio running.
-    if (source === 'mistakes') {
+    if (source === 'mistakes' || source === 'words') {
       if (run.current) stop();
       select(0);
       reveal(false);
     }
-  }, [fixes]);
+  }, [tracks]);
   const play = async (start: number) => {
     dispatchEvent(new Event('eb-listen'));
     stopAll();
@@ -115,6 +121,10 @@ export function WalkRadio() {
           if (signal.aborted) return;
         }
         tick(0); set('model'); reveal(true);
+        if (clip.word) {
+          await listen(clip.word,clip.wordSrc,true);
+          if (signal.aborted) return;
+        }
         await listen(clip.model, clip.modelSrc, true);
         if (signal.aborted) return;
         if (!live.current.repeat && n + 1 === tracks.length) { set('end'); return; }
@@ -143,12 +153,23 @@ export function WalkRadio() {
         stop(); select(0); reveal(false); setSource(id);
       }}>{name}</button>)}
     </div>
+    {source==='words' && selection && <div className="walk-selected camp-row">
+      <span>จากกลุ่มที่เลือก · {words.length} คำ</span>
+      <button className="camp-link" onClick={()=>{
+        setSelection(null);setRecorded(false);
+        history.replaceState({...history.state,ebRadio:undefined},'');
+      }}>ใช้ทุกคำในสมุด</button>
+    </div>}
+    {source==='words' && canFilter && <label className="walk-filter">
+      <input type="checkbox" checked={recorded} onChange={e=>setRecorded(e.target.checked)}/>
+      ใช้เฉพาะคำที่มีเสียงบันทึกครบ ({ready.length} จาก {words.length})
+    </label>}
     {item ? <div className="walk-card camp-paper">
       <div className="walk-art">
         <img src={asset('camp/denali.webp')} alt=""/>
         <Companion pose={phase==='end'?'win':phase==='gap'?'hello':'listen'} size={158}/>
         <div><span>{item.tag}</span>
-          <h2 role="status">{STATUS[phase]}{phase==='gap' && <b> {left}</b>}</h2>
+          <h2 role="status">{item.word && phase==='gap'?'นึกความหมาย':item.word && phase==='model'?'ฟังเฉลย':STATUS[phase]}{phase==='gap' && <b> {left}</b>}</h2>
           <small>ตอนที่ {pos+1} จาก {tracks.length}</small>
         </div>
       </div>
@@ -162,11 +183,11 @@ export function WalkRadio() {
           <button aria-label="ประโยคถัดไป" onClick={()=>jump(1)}><Icon name="next" size={26}/></button>
         </div>
         {phase==='error' && <p role="alert">กดเล่นอีกครั้งหรือเปิดอ่านประโยคได้เลย</p>}
-        {hidden ? <p>ฟังโจทย์ · พูดเอง {gap} วินาที · ฟังตัวอย่าง</p> :
+        {hidden ? <p>{item.word?<>ฟังประโยค · นึกความหมาย {gap} วินาที · ฟังเฉลย</>:<>ฟังโจทย์ · พูดเอง {gap} วินาที · ฟังตัวอย่าง</>}</p> :
           <div className="walk-script">
             <b lang="en">{item.cue}</b>
-            {revealed ? <span lang="en">{item.model}</span> :
-              <button className="camp-link" onClick={() => reveal(true)}>ดูคำตอบตัวอย่าง</button>}
+            {revealed ? <span lang="en">{item.word && <strong>{item.word} · </strong>}{item.model}</span> :
+              <button className="camp-link" onClick={() => reveal(true)}>{item.word?'ดูความหมาย':'ดูคำตอบตัวอย่าง'}</button>}
           </div>}
         <div className="walk-tools">
           <label>ความเร็ว
@@ -178,17 +199,20 @@ export function WalkRadio() {
           <button className="camp-link" aria-pressed={repeat} onClick={()=>loop(!repeat)}><Icon name="repeat" size={17}/>{repeat ? 'เล่นวน' : 'รอบเดียว'}</button>
         </div>
         <div className="camp-row">
+          {source==='words' && <button className="camp-link" onClick={()=>go('/words')}>เปิดสมุดศัพท์ <Icon name="next" size={17}/></button>}
           {phrase && <button className="camp-link" onClick={() => saved && 'word' in saved ? go('/words') : update(pp=>saveWord(pp,phrase))}>
             <Icon name={saved && 'word' in saved ? 'check' : 'save'} size={17}/>{saved && 'word' in saved ? 'เปิดสมุดศัพท์' : 'เก็บวลีนี้'}</button>}
           {(source==='denali' || source==='extra') && <button className="camp-link" onClick={()=>go('/shift-loop/'+item.id)}>
             ซ้อมฉากนี้ <Icon name="next" size={17}/></button>}
         </div>
-        {(source==='mistakes'||source==='words') && <small>ใช้เสียงอ่านของเครื่องเมื่อไม่มีเสียงบันทึก</small>}
+        {(source==='mistakes'||(source==='words' && !(item.cueSrc && item.wordSrc && item.modelSrc))) &&
+          <small>คำที่ไม่มีเสียงบันทึกหรือแก้ความหมายเองจะใช้เสียงอ่านของเครื่อง</small>}
       </div>
     </div> : <div className="camp-paper walk-empty">
       <Companion pose="read" size={124}/>
-      <h2>{source==='words'?'ยังไม่มีคำที่เก็บไว้':'ยังไม่มีจุดที่ต้องทวน'}</h2>
-      <p>{source==='words'?'กดเก็บวลีในชุด “ในร้าน” หรือเลือกคำจากหนังสือที่ชอบ':'เมื่อให้ Mr.Pete จดจำประโยคที่แก้ไว้ จะนำกลับมาฝึกได้ที่นี่'}</p>
+      <h2>{source==='words'?selection?'ไม่มีคำในกลุ่มนี้แล้ว':'ยังไม่มีคำที่เก็บไว้':'ยังไม่มีจุดที่ต้องทวน'}</h2>
+      <p>{source==='words'?'เก็บคำจากคลังศัพท์ BU หรือแตะเก็บวลีในชุด “ในร้าน” แล้วกลับมาฟังได้ที่นี่':'เมื่อให้ Mr.Pete จดจำประโยคที่แก้ไว้ จะนำกลับมาฝึกได้ที่นี่'}</p>
+      {source==='words' && <button className="camp-link" onClick={()=>go('/plan/words')}>เปิดคลังศัพท์ BU <Icon name="next" size={16}/></button>}
       <button className="camp-action" onClick={()=>setSource('denali')}>ฟังบทสนทนาที่ร้าน</button>
     </div>}
   </section>;

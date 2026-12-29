@@ -60,6 +60,10 @@ export default defineConfig(({ mode }) => ({
           const clips = JSON.parse(source) as Record<string,unknown>[];
           return JSON.stringify(clips.map(({id,title_th,kind,channel,level,minutes})=>({id,title_th,kind,channel,level,minutes})));
         }
+        if (id.endsWith('.json?terms')) {
+          const {code,units} = JSON.parse(source) as import('./src/courses').CourseFile;
+          return JSON.stringify({code,units:units.map(({id,vocab})=>({id,vocab}))});
+        }
         if (id.endsWith('.json?headings')) {
           const {code,units} = JSON.parse(source) as import('./src/courses').CourseFile;
           return JSON.stringify({code,units:units.map(({id,title_th,title_en,minutes})=>({id,title_th,title_en,minutes}))});

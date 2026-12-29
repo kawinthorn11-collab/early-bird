@@ -39,7 +39,11 @@ export function planPublicFiles() {
       if (scene.k==='dialogue') for(const [i,line] of scene.turns) add(scene.cast[i].v,line);
     }
   }
-  for (const key of slow) if (!keep.has(key)) {
+  // The original Thai narrators in 400ee342 and f6b1aafe were superseded.
+  // Only the old scene.say keys absent from current content are archived.
+  // A returning line wins over this list. The source MP3s stay in public/audio.
+  const archive=Object.values(json('scripts/archived-narration.json')).flat();
+  for (const key of [...slow,...archive]) if (manifest[key] && !keep.has(key)) {
     omit.add('audio/'+manifest[key]);
     delete manifest[key];
   }

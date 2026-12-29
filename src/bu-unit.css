@@ -13,7 +13,7 @@
 .bu-ears h2 {font-size:22px}
 .bu-ears p {margin-top:3px;color:var(--l-muted);font-size:15px}
 .bu-audio {display:flex;align-items:center;flex-wrap:wrap;gap:9px 12px;margin-top:17px}
-:root[data-look] .bu-audio .eb-play,:root[data-look] .bu-terms .bu-say {
+:root[data-look] .bu-audio .eb-play {
   border:var(--bu-rule);box-shadow:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
   background:var(--l-card);color:var(--l-green);font:500 15px/1.45 var(--font-head);min-height:46px;padding:9px 16px;border-radius:12px
 }
@@ -40,16 +40,11 @@
 .bu-heard>div {display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--camp-wash);padding:13px 17px;border-radius:14px}
 .bu-heard>div button {flex:none}
 .bu-heard>div b {font-size:18px}
+.bu-heard .bu-audio {margin-top:9px}
+:root[data-look] .bu-heard .bu-audio .eb-play {min-height:44px;padding:7px 11px;border:1px solid var(--l-line);font-size:14px;box-shadow:none}
+:root[data-look] .bu-heard .bu-audio .eb-play[aria-pressed=false] {color:var(--l-green);background:var(--l-card)}
 .bu-unit .bu-step {min-width:0}
-.bu-terms .bu-note {margin-top:5px}
-.bu-terms ul {margin:15px 0}
-.bu-terms li {border-top:var(--bu-rule);display:flex;align-items:flex-start;gap:10px;padding:10px 0}
-.bu-terms details {flex:1}
-:root[data-look] .bu-terms .bu-say {background:var(--l-tag);padding:0;border:0;min-height:42px;width:42px;flex:none}
-:root[data-look] .bu-terms summary {font:600 18px/1.5 var(--font-body);display:flex;align-items:center;justify-content:space-between;min-height:42px}
-.bu-terms summary::-webkit-details-marker {display:none}
-.bu-terms [open] summary svg {rotate:180deg}
-.bu-terms li p,.bu-info p {color:var(--l-muted)}
+.bu-info p {color:var(--l-muted)}
 .bu-shadow .bu-info,.bu-record {margin-top:19px}
 .bu-record {border-block:var(--bu-rule);padding:17px 0;margin-bottom:18px}
 .bu-record .bu-note {margin-top:8px}

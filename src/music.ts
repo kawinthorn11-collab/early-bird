@@ -635,8 +635,8 @@ function updateSpeechWatch(active: boolean) {
   document.addEventListener('visibilitychange', updateVisibility);
   updateVisibility();
   speechWatch = window.setInterval(() => {
-    // Embedded YouTube media cannot be inspected cross-origin. Stay quiet while its player is open.
-    const video = !!document.querySelector('iframe[src*="youtube"]')
+    // Stay quiet during the video and while the learner repeats a line aloud.
+    const video = !!document.querySelector('iframe[src*="youtube"], .clip-tools[data-speaking=true]')
       || [...document.querySelectorAll('video,audio')].some(el => el instanceof HTMLMediaElement && !el.paused && !el.muted);
     if (video !== videoActive) { videoActive = video; apply(video ? 0.02 : 0.25); }
     const speaking = (typeof document !== 'undefined' && !!document.querySelector('.eb-play[aria-pressed="true"]'))

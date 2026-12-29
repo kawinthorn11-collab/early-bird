@@ -3,13 +3,14 @@ import { bookUrl, GENRES, STYLES } from './reading';
 import { guidePath, rounds, stagePath, unitPath, units } from './microPractice';
 import { LESSON_STOPS, minutePath, PATH, stageNumber } from './path';
 import { episodeById, TRACKS } from './studyOutline';
-import { clipTime, fieldNotes } from './lessonMedia';
+import { campusWords } from './campusWordIndex';
+import { clipDuration, clipTime, fieldNotes } from './lessonMedia';
 import { catalog } from './curriculum';
 import { MORE } from './menu';
 import type { SymbolName } from './Icon';
 
 export const scopes = [
-  ['all', 'ทั้งหมด'], ['stage', 'ด่าน'], ['clip', 'คลิป'], ['book', 'หนังสือ'], ['page', 'เมนู'],
+  ['all', 'ทั้งหมด'], ['stage', 'ด่าน'], ['clip', 'คลิป'], ['term', 'ศัพท์'], ['book', 'หนังสือ'], ['page', 'เมนู'],
 ] as const;
 export type Scope = (typeof scopes)[number][0];
 export type Hit = {
@@ -21,6 +22,8 @@ export type Hit = {
   id?: string;
   number?: number;
   extra?: string;
+  alias?: string;
+  wordId?: string;
 };
 
 const pages: Hit[] = [
@@ -50,14 +53,21 @@ const lessons: Hit[] = PATH.map(({id,to,title,note,week})=>{
 const clips: Hit[] = lessons.filter(l=>l.number).map(({id,number,label,note,extra})=>{
   const {video,focus} = fieldNotes[id!];
   return {kind:'clip',to:'/path/videos/'+id,id,number,mark:'play',label:video.title,
-    note:`คลิป ${number} · ${video.channel} · ${clipTime(video.seconds)}`,
-    extra:[label,note,extra,focus,video.id,'YouTube',video.file?'mp4':''].join(' ')};
+    note:`คลิป ${number} · ${video.channel} · ${clipTime(clipDuration(video))}`,
+    extra:[label,note,extra,focus,video.id,'YouTube',video.file?'mp4 ฝึกพูดตาม':''].join(' ')};
 });
 const library: Hit[] = SHELF_ORDER.map(b=>({
   kind:'book',to:bookUrl(b.id),mark:'book',label:b.title,
   note:`${GENRES[b.category]} · ${STYLES[b.style]} · ${b.level} · ${b.pages} หน้า`,
   extra:['หนังสือ PDF',b.category,b.style,b.id,b.pdf?.publisher,b.pdf?.term,b.pdf?'':'ภาพ',
     TOPIC_SHORTCUTS.find(t=>t.key===b.category)?.label, b.category==='money'?'finance savings':''].join(' '),
+}));
+// Search English explanations and Thai equivalents without revealing the solution
+// in the result. A word in another subject may have a different meaning.
+const vocabulary: Hit[] = campusWords.map(({entry,label,thai,ref,key})=>({
+  kind:'term',to:ref.path,mark:'headset',wordId:key,label,alias:thai,
+  note:'ศัพท์ BU · '+ref.title,
+  extra:[thai,entry.word,entry.meaning,entry.sentence,ref.unit.id,ref.unit.title_en,ref.code.replace(/(\d)/,' $1')].join(' '),
 }));
 const practice: Hit[] = [
   ...units.flatMap((u):Hit[]=>[
@@ -70,15 +80,15 @@ const practice: Hit[] = [
   ]),
 ];
 
-const normal = (value:string) => value.normalize('NFC').toLowerCase()
+const normal = (value:string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
   .replace(/[๐-๙]/g, n=>String(n.charCodeAt(0)-3664))
   .replace(/['’‘]/gu,'').replace(/[^\p{L}\p{N}\p{M}]+/gu,' ').trim();
 const coursePages:Hit[] = catalog.map(c=>({
   kind:'page', mark:'book', to:'/course/'+c.code, label:c.code+' · '+c.name_th,
   note:c.name_en, extra:'BU รายวิชา '+c.code_th+' '+c.code.replace(/(\d)/,' $1'),
 }));
-const index = [...pages, ...lessons, ...clips, ...library, ...practice, ...coursePages].map(hit=>({
-  hit, title:normal(hit.label), tags:normal(hit.note), text:normal([hit.label,hit.note,hit.id,hit.extra].join(' ')),
+const index = [...pages, ...lessons, ...clips, ...library, ...practice, ...coursePages, ...vocabulary].map(hit=>({
+  hit, title:normal(hit.label), alias:normal(hit.alias??''), tags:normal(hit.note), text:normal([hit.label,hit.note,hit.id,hit.extra].join(' ')),
 }));
 
 /** Numeric queries pair a numbered stage with its corresponding clip, excluding mocks. */
@@ -88,7 +98,7 @@ export function findItems(value: string, scope:Scope='all'):Hit[] {
   const match = /^(?:(ด่าน|คลิป|บท|ep|stage|video)(?:ที่)?\s*)?(\d+)$/.exec(query);
   const terms = query.split(' ');
   const results:{hit:Hit;score:number}[]=[];
-  for (const {hit,title,tags,text} of index) {
+  for (const {hit,title,alias,tags,text} of index) {
     if (scope!=='all' && hit.kind!==scope) continue;
     if (match && (scope==='all'||scope==='stage'||scope==='clip')) {
       if (hit.number!==Number(match[2])) continue;
@@ -97,8 +107,10 @@ export function findItems(value: string, scope:Scope='all'):Hit[] {
       continue;
     }
     if (!terms.every(term=>text.includes(term))) continue;
-    const score=hit.id?.toLowerCase()===query || title===query ? 0
-      : title.startsWith(query) ? 1 : title.includes(query) ? 2 : tags.includes(query) ? 3 : 4;
+    const score=hit.id?.toLowerCase()===query || title===query || alias===query ? 0
+      : title.startsWith(query) || alias.startsWith(query) ? 1
+      : title.includes(query) || alias.includes(query) || terms.some(t=>t===title || t===alias) ? 2
+      : tags.includes(query) ? 3 : 4;
     results.push({hit,score});
   }
   return results.sort((a,b)=>a.score-b.score).map(r=>r.hit);

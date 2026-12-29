@@ -23,7 +23,13 @@ assert.equal(findItems('Home & School','book')[0].to,'/read/pdf-home-school');
 assert.equal(findItems('ielts LIZ','clip').length,20);
 assert.ok(findItems('Notion','page').some(x=>x.to==='/account'));
 assert.equal(findItems('nothinghasthisname').length,0);
-for(const k of ['stage','book','clip','page'] as const){
+assert.equal(findItems('','term').length,1993);
+assert.equal(findItems('แผนผังความคิด')[0].label,'mind map');
+assert.equal(findItems('GE๐๑๑ mind map')[0].to,'/course/GE011/GE011-U1/term-5');
+assert.ok(findItems('resume','term').some(x=>x.label==='CV / résumé'));
+assert.ok(findItems('credit CO301','term').some(x=>x.label==='credit' && x.to.startsWith('/course/CO301/')));
+assert.equal(findItems('ฝึกพูดตาม','clip').length,193);
+for(const k of ['stage','book','clip','page','term'] as const){
   const urls=findItems('',k).map(a=>a.to);
   assert.equal(new Set(urls).size,urls.length);
 }

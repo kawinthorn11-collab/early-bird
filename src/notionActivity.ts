@@ -96,7 +96,8 @@ export function activitiesOf(p: Progress, animal?: string): Activity[] {
       const ref=campusSource(card.scene);
       if (ref) {
         out.push({key:'word:'+key,kind:'คำศัพท์',title:card.word,date:todayISO(card.saved),at:card.saved,
-          detail:ref.title,path:ref.path,due:todayISO(card.saved),next:'ฟังตัวอย่างในบทเดิม แล้วลองพูดประโยคใหม่ด้วยวลีนี้'});
+          detail:ref.title,path:ref.path,due:todayISO(card.saved),
+          next:ref.term===undefined?'ฟังตัวอย่างในบทเดิม แล้วลองพูดประโยคใหม่ด้วยวลีนี้':'ฟังประโยคในบัตรคำแล้วลองอธิบายความหมายเป็นอังกฤษ'});
         continue;
       }
       const order = findOrder(card.scene);
