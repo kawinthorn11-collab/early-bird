@@ -120,7 +120,15 @@ console.log('library tests passed', stories.size, 'books', pages, 'pages', words
 
 const more = JSON.parse(readFileSync('public/books/english-plus.json', 'utf8'));
 const fullCatalog = readFileSync('public/books/catalog-all.csv', 'utf8');
-assert.equal(fullCatalog.trim().split('\n').length, ALL_BOOKS.length + 1);
+const [head,...rows]=fullCatalog.trim().split('\n');
+assert.equal(rows.length,ALL_BOOKS.length);
+assert.ok(head.endsWith('ประเภทสื่อ,ผู้จัดทำ,หน้าเริ่มอ่าน,คำถามฝึกพูด'));
+const escapeCell = (v:string) => /[",]/.test(v)?'"'+v.replaceAll('"','""')+'"':v;
+for(const b of ALL_BOOKS){
+  const row=rows.find(line=>line.includes('/#/read/'+b.id+','));
+  assert.ok(row?.endsWith(','+(b.pdf?.start??1)+','+escapeCell(b.question)),b.id+' reading prompt');
+  if(b.pdf?.author) assert.ok(row?.includes(','+escapeCell(b.pdf.author)+',,'),b.id+' author');
+}
 assert.ok(Object.keys(more).length >= 20000, `Expected >= 20,000 english-plus entries, got ${Object.keys(more).length}`);
 for (const probe of ['procrastination','burnout','anxiety','overwhelmed','tipping','colleague','mortgage','hospitality','itinerary','glacier','resilient','sustainable']) {
   assert.ok(more[probe], `Missing B1-B2 probe word: ${probe}`);

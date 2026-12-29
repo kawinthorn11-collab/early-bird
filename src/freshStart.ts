@@ -5,6 +5,11 @@ import type { Progress } from './types';
 // clock and the date a particular learner first comes back to the app.
 export const STUDY_ROUND = 3;
 export const PROGRESS_KEY = `progress:${STUDY_ROUND}`;
+// Read in order. An older key is only a fallback for a first visit after an upgrade.
+export const PROGRESS_KEYS = [
+  ...Array.from({ length: STUDY_ROUND-1 }, (_,i) => 'progress:'+(STUDY_ROUND-i)),
+  'progress',
+];
 export const ROUND_PREFIX = `early-bird-study-${STUDY_ROUND}:`;
 
 export const emptyProgress = (): Progress => ({
@@ -21,7 +26,9 @@ export function currentProgress(saved?: Progress): Progress {
   if (saved.round === STUDY_ROUND) return saved;
   if ((saved.round ?? 1) > STUDY_ROUND) throw new Error('newer-study-round');
   const old = { ...emptyProgress(), ...saved };
-  const id = (key: string) => `r${saved.round ?? 1}:${key}`;
+  // An inherited meal already has its original round. Do not prefix it twice
+  // if a phone passed through an intermediate version before reconnecting.
+  const id = (key: string) => /^r[1-9]\d*:/.test(key) ? key : `r${saved.round ?? 1}:${key}`;
   const food = earnedFood(old).map(dish => ({ ...dish, id: id(dish.id) }));
   const next = emptyProgress();
   if (old.pet || food.length) {

@@ -2,7 +2,7 @@
 // the personal form below is saved in this browser only.
 import { useEffect, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
-import { useStore } from './store';
+import { useStore, syncMessage } from './store';
 import { activitiesOf, markLogged } from './notionActivity';
 import { LogPanel } from './LogPanel';
 import { downloadBackup } from './db';
@@ -65,8 +65,13 @@ export function AccountPage({ section,bookId }: { section?:string; bookId?:strin
   const book = library && bookId ? findBook(bookId) : undefined;
   const back = book ? bookUrl(book.id) : library ? '/books' : section === 'pet' ? '/pet' : '/more';
   const emailPath = book ? '/account/books/'+book.id : library ? '/account/books' : '/account';
-  const { s, p, syncError, setSettings } = useStore();
-  const lastSync = Number(localStorage.getItem('eb-synced-at') ?? 0);
+  const { s, p, syncError, syncing, retrySync, setSettings } = useStore();
+  const syncedAt = Number(localStorage.getItem('eb-synced-at') ?? 0);
+  const lastSync = Number.isFinite(new Date(syncedAt).getTime()) ? syncedAt : 0;
+  const syncTitle = syncing ? 'กำลังซิงก์…' :
+    syncError === 'storage' ? 'เปิดข้อมูลไม่ได้' :
+    syncError ? 'กำลังใช้ข้อมูลในเครื่อง' :
+    lastSync ? 'ซิงก์ล่าสุด' : 'ยังไม่ได้ซิงก์';
   const me = { ...EMPTY_ME, ...s.me };
   const set = (patch: Partial<Me>) => setSettings({ me: { ...me, ...patch } });
   const [saved, setSaved] = useState(false);
@@ -78,12 +83,23 @@ export function AccountPage({ section,bookId }: { section?:string; bookId?:strin
         {signed && library && <button className="eb-primary" onClick={()=>go(back)}>
           {book ? 'กลับไปยืม '+book.title : 'กลับห้องสมุด'} <Icon name="arrow"/>
         </button>}
-        {!!syncError && <p className="acc-note" role="status">{syncError === 'size' ? 'ข้อมูลมีขนาดใหญ่เกินพื้นที่ซิงก์ โปรดสำรองเป็นไฟล์ไว้ในเครื่อง' : 'ยังซิงก์ไม่สำเร็จ ข้อมูลในเครื่องยังอยู่ จะลองอีกครั้งเมื่อเชื่อมต่อ'}</p>}
+        {(signed || syncError) && <div className="account-sync" data-problem={!!syncError}>
+          <div role="status" aria-live="polite">
+            <strong>{syncTitle}</strong>
+            {!syncing && (syncError ? <span>{syncMessage[syncError]}</span> : !!lastSync &&
+              <time dateTime={new Date(lastSync).toISOString()}>{new Date(lastSync).toLocaleString('th-TH', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit',second:'2-digit'})} น.</time>)}
+          </div>
+          {syncError==='newer' || syncError==='storage' ?
+            <button type="button" className="camp-quiet" onClick={()=>location.reload()}>โหลดใหม่</button> :
+            signed && <button type="button" className="camp-quiet" disabled={syncing} onClick={retrySync}>
+              <Icon name="repeat" size={17}/> {syncError?'ลองอีกครั้ง':'ซิงก์ตอนนี้'}
+            </button>}
+        </div>}
         <details className="sync-details">
         <summary>ข้อมูลที่ซิงก์และความเป็นส่วนตัว</summary>
         <ul className="acc-facts">
           <li>🔒 เราไม่เห็นและไม่เก็บรหัสผ่าน Google หรือลิงก์อีเมลเป็นคนยืนยันตัวตนให้</li>
-          <li>☁️ ล็อกอินแล้ว ความคืบหน้าทั้งหมด (บทที่เรียน คะแนน XP สัตว์เลี้ยง ผลวัดระดับ ชื่อเล่น อวาตาร์) ซิงก์ข้ามเครื่องอัตโนมัติ ล็อกอินบัญชีเดียวกันที่โทรศัพท์หรือแมคก็เห็นเหมือนกัน{lastSync ? ` · ซิงก์ล่าสุด ${new Date(lastSync).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}` : ''}</li>
+          <li>☁️ ล็อกอินแล้ว ความคืบหน้าทั้งหมด (บทที่เรียน คะแนน XP สัตว์เลี้ยง ผลวัดระดับ ชื่อเล่น อวาตาร์) ซิงก์ข้ามเครื่องอัตโนมัติ ล็อกอินบัญชีเดียวกันที่โทรศัพท์หรือแมคก็เห็นเหมือนกัน</li>
           <li>🔒 ข้อมูลซิงก์อ่านได้เฉพาะบัญชีคุณเอง แม้แต่หน้าแอดมินก็อ่านไม่ได้ ส่วนฟอร์มข้อมูลส่วนตัว (มหาวิทยาลัย เป้าหมาย) อยู่ในเครื่องนี้เท่านั้น</li>
           <li>🤝 ถ้าเปิด <button className="link" onClick={() => go('/friends')}>ระบบเพื่อน</button> จะเก็บชื่อเล่น อวาตาร์ ระดับภาษา เลเวลสัตว์เลี้ยง วันติดกัน และ XP ให้เฉพาะเพื่อนที่คุณรับเห็น ปิดเมื่อไหร่ลบทันที</li>
           <li>เริ่มเรียนได้โดยไม่ต้องเข้าสู่ระบบ การยืมหนังสือ เส้นทาง BU ตั้งแต่วันที่ 4 และ Mr.Pete ต้องใช้บัญชี</li>

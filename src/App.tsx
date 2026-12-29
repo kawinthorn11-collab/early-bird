@@ -3,7 +3,7 @@ import { Icon, type SymbolName } from './Icon';
 import { PetPage, PetSidekick, PetStatusPill } from './Pet';
 import { LoanDesk } from './LoanDesk';
 import { useTheme } from './useTheme';
-import { useStore, level } from './store';
+import { useStore, level, syncMessage } from './store';
 import { ErrorBoundary } from './ErrorBoundary';
 import { FocusFlowBar } from './StudyFocus';
 const DailyPage = lazy(() => import('./Speak').then((m) => ({ default: m.DailyPage })));
@@ -370,7 +370,7 @@ export default function App() {
             <main id="main" tabIndex={-1} className="wrap">
               {syncError && route !== 'account' && (
                 <div className="eb-paper eb-between" role="status" style={{ marginBottom: 12, padding: '10px 14px', gap: 12 }}>
-                  <small>{syncError === 'size' ? 'ข้อมูลเกินพื้นที่ซิงก์ ควรสำรองเป็นไฟล์ไว้ในเครื่อง' : 'ยังซิงก์ขึ้นคลาวด์ไม่สำเร็จ ข้อมูลในเครื่องยังอยู่ครบ'}</small>
+                  <small>{syncMessage[syncError]}</small>
                   <button type="button" className="eb-link" onClick={() => go('/account')}>ดูบัญชี <Icon name="next" size={14} /></button>
                 </div>
               )}

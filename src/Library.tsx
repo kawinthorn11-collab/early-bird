@@ -160,7 +160,7 @@ export function Library({ subject }: { subject?: string }) {
       <span>กด “ยืมเล่มนี้” ในหน้าอ่านเพื่อเก็บไว้บนชั้น {LOAN_DAYS} วัน สูงสุด {MAX_LOANS} เล่ม</span>
       {status === 'visitor' && <button className="camp-link" onClick={() => go('/account/books')}>เข้าสู่ระบบเพื่อยืม</button>}
       {status === 'ready' && <span>ยืมอยู่ {loans.length}/{MAX_LOANS} เล่ม</span>}
-      <a href={import.meta.env.BASE_URL + 'books/catalog-all.csv'} download><Icon name="download" size={15}/> รายชื่อและแหล่งที่มา</a>
+      <a href={import.meta.env.BASE_URL + 'books/catalog-all.csv'} download><Icon name="download" size={15}/> รายชื่อ แหล่งที่มา และคำถามฝึกพูด (CSV)</a>
     </footer>
   </div>;
 }

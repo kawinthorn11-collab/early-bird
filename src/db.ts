@@ -1,6 +1,6 @@
 // Minimal IndexedDB key-value store: progress, settings and voice recordings (Blobs) stay on this device.
 import { validCampusRuns } from './campusProgress';
-import { currentProgress, PROGRESS_KEY, STUDY_ROUND } from './freshStart';
+import { currentProgress, PROGRESS_KEY, PROGRESS_KEYS, STUDY_ROUND } from './freshStart';
 import { todayISO } from './dates';
 import type { Progress } from './types';
 
@@ -40,23 +40,32 @@ export async function loadProgress() {
   return new Promise<Progress>((resolve, reject) => {
     const transaction = database.transaction(STORE, 'readwrite');
     const store = transaction.objectStore(STORE);
-    const latest = store.get(PROGRESS_KEY);
     let result: Progress;
+    let problem:unknown;
     transaction.oncomplete = () => resolve(result);
-    transaction.onabort = () => reject(transaction.error);
-    latest.onsuccess = () => {
-      if (latest.result) { result = currentProgress(latest.result); return; }
-      const old = store.get('progress');
-      old.onsuccess = () => {
-        result = currentProgress(old.result);
-        store.put(result, PROGRESS_KEY);
-        store.delete('progress');
+    transaction.onabort = () => reject(problem ?? transaction.error);
+    const read = (index:number) => {
+      const request = store.get(PROGRESS_KEYS[index]);
+      request.onsuccess = () => {
+        if (request.result===undefined && index+1<PROGRESS_KEYS.length) {
+          read(index+1);
+          return;
+        }
+        try {
+          result = currentProgress(request.result);
+          if (index>0) store.put(result, PROGRESS_KEY);
+        } catch (error) {
+          problem=error;
+          transaction.abort();
+        }
       };
     };
+    read(0);
   });
 }
 
-const retired = (key: string) => ['progress', 'recmeta', 'checklist'].includes(key) || key.startsWith('rec:');
+const retired = (key: string) => ['progress','recmeta','checklist'].includes(key) || key.startsWith('rec:') ||
+  (key.startsWith('progress:') && key!==PROGRESS_KEY);
 
 const blobToDataUrl = (b: Blob) => new Promise<string>((res) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.readAsDataURL(b); });
 
@@ -105,9 +114,12 @@ export async function backupEntries(json:string) {
   if (!record(parsed) || parsed.app !== 'bu-english' || !record(parsed.data)) throw invalid;
   const data = parsed.data;
   const entries:[string,unknown][] = [];
-  const progress = Object.hasOwn(data,PROGRESS_KEY) ? data[PROGRESS_KEY] : data.progress;
+  if (Object.keys(data).some(k=>/^progress:\d+$/.test(k) && +k.slice(9)>STUDY_ROUND)) throw invalid;
+  const key=PROGRESS_KEYS.find(k=>Object.hasOwn(data,k));
+  const progress = key ? data[key] : undefined;
   if (!record(progress) || !Number.isFinite(progress.xp) || !record(progress.days) ||
       !Array.isArray(progress.attempts)) throw invalid;
+  if (key && key!=='progress' && key!=='progress:'+progress.round) throw invalid;
   if (progress.round===STUDY_ROUND && (!record(progress.lessons) || !record(progress.units) ||
       !record(progress.srs) || !record(progress.speak) || !Array.isArray(progress.vocab))) throw invalid;
   if (progress.campusRuns!==undefined && !validCampusRuns(progress.campusRuns)) throw invalid;

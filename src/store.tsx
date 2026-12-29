@@ -20,10 +20,17 @@ export const defaultSettings = (): Settings => ({
 
 export { emptyProgress };
 
-export type SyncError = 'size' | 'retry' | null;
+export const syncMessage = {
+  retry: 'ยังซิงก์ไม่สำเร็จ ระบบจะลองอีกครั้งเมื่อเชื่อมต่อ',
+  size: 'ข้อมูลเกินพื้นที่ซิงก์ ควรสำรองเป็นไฟล์ไว้ในเครื่อง',
+  newer: 'ข้อมูลมาจากเว็บรุ่นใหม่กว่า โปรดโหลดเว็บใหม่ก่อนซิงก์',
+  invalid: 'อ่านข้อมูลบนคลาวด์ไม่ได้ ระบบหยุดซิงก์เพื่อไม่ให้เขียนทับ ควรสำรองข้อมูลในเครื่องก่อน',
+  storage: 'เปิดข้อมูลในเครื่องไม่ได้ การเปลี่ยนแปลงครั้งนี้จะไม่ถูกบันทึก ลองเปิดเว็บใหม่',
+};
+export type SyncError = keyof typeof syncMessage | null;
 
 type Store = {
-  p: Progress; s: Settings; ready: boolean; syncError: SyncError;
+  p: Progress; s: Settings; ready: boolean; syncError: SyncError; syncing: boolean; retrySync: () => void;
   update: (fn: (p: Progress) => void) => void;
   setSettings: (s: Partial<Settings>) => void;
 };
@@ -33,7 +40,7 @@ export const useStore = () => useContext(Ctx);
 function readSyncError(): SyncError {
   try {
     const v = localStorage.getItem('eb-sync-problem');
-    return v === 'size' || v === 'retry' ? v : null;
+    return v === 'size' || v === 'retry' || v === 'newer' || v === 'invalid' ? v : null;
   } catch {
     return null;
   }
@@ -43,6 +50,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [p, setP] = useState<Progress>(emptyProgress);
   const [s, setS] = useState<Settings>(defaultSettings);
   const [ready, setReady] = useState(false);
+  const [readable, setReadable] = useState(true);
   const [syncError, setSyncError] = useState<SyncError>(readSyncError);
 
 
@@ -54,6 +62,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         if (ss) setS({ ...defaultSettings(), ...ss, music: false, profile: { ...defaultProfile(), ...ss.profile } });
       })
       .catch((err) => {
+        setReadable(false);
         console.error('[store] IndexedDB unavailable, falling back to in-memory session', err);
       })
       .finally(() => {
@@ -62,7 +71,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // Persist the actual React state. A delayed local write must not overwrite a newer sync.
-  useEffect(() => { if (ready) void idbSet(PROGRESS_KEY, p).catch(() => {}); }, [ready, p]);
+  useEffect(() => { if (ready && readable) void idbSet(PROGRESS_KEY, p).catch(() => {}); }, [ready, readable, p]);
 
   const update = (fn: (p: Progress) => void) =>
     setP((old) => {
@@ -77,12 +86,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
     setS((old) => { const next = { ...old, ...patch };
       if ('music' in patch) next.focusAuto = !!patch.music;
-      void idbSet('settings', next).catch(() => {}); return next; });
+      if (readable) void idbSet('settings', next).catch(() => {}); return next; });
   };
 
-  useAccountSync(ready, p, s, setP, setS, setSyncError);
+  const status = useAccountSync(ready && readable, p, s, setP, setS, setSyncError);
 
-  return <Ctx.Provider value={{ p, s, ready, syncError, update, setSettings }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ p, s, ready, ...status, syncError: readable ? syncError : 'storage', update, setSettings }}>{children}</Ctx.Provider>;
 }
 
 const S_AT = 'eb-settings-at';
@@ -90,6 +99,7 @@ const S_AT = 'eb-settings-at';
 /** Signed-in learners get the same progress on every device: sync on open, a few seconds after each change, and when the tab is hidden or shown. */
 function useAccountSync(ready: boolean, p: Progress, s: Settings, setP: (p: Progress) => void, setS: (s: Settings) => void, setSyncError: (err: SyncError) => void) {
   const signed = useSignedIn();
+  const [syncing, busy] = useState(false);
   const latest = useRef({ p, s });
   latest.current = { p, s };
   const running = useRef<Promise<void> | null>(null);
@@ -105,6 +115,7 @@ function useAccountSync(ready: boolean, p: Progress, s: Settings, setP: (p: Prog
   const run = () => {
     if (!ready || signed !== true || running.current) return;
     const { p: lp, s: ls } = latest.current;
+    busy(true);
     const editTime = localStorage.getItem(S_AT);
     let merged: { p: Progress; s: Settings } | null = null;
     running.current = import('./sync')
@@ -123,12 +134,15 @@ function useAccountSync(ready: boolean, p: Progress, s: Settings, setP: (p: Prog
         setSyncError(null);
       })
       .catch(e => {
-        const kind: SyncError = e?.message === 'sync-size' ? 'size' : 'retry';
+        const kind: SyncError = e?.message === 'sync-size' ? 'size'
+          : e?.message === 'newer-study-round' ? 'newer'
+          : e?.message === 'sync-invalid' ? 'invalid' : 'retry';
         try { localStorage.setItem('eb-sync-problem', kind); } catch {}
         setSyncError(kind);
       })
       .finally(() => {
         running.current = null;
+        busy(false);
         const now = latest.current;
         if (merged && (now.p !== lp || now.s !== ls)) {
           clearTimeout(timer.current);
@@ -150,6 +164,7 @@ function useAccountSync(ready: boolean, p: Progress, s: Settings, setP: (p: Prog
     addEventListener('online', onVis);
     return () => { document.removeEventListener('visibilitychange', onVis); removeEventListener('online', onVis); };
   }, [ready, signed]);
+  return {syncing, retrySync:run};
 }
 
 /* ---------- pure helpers that mutate a draft Progress ---------- */

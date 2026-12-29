@@ -306,14 +306,18 @@ for (const [idx, b] of keptPics.entries()) {
 await writeFile(CATALOG_CSV, BOM + picRows.join('\n') + '\n');
 
 const allRows = [
-  'ลำดับ,ชื่อหนังสือ,ระดับโดยประมาณ,หมวดหนังสือ,สไตล์การเขียน,จำนวนหน้า,จำนวนคำโดยประมาณ,คำต่อประโยคโดยเฉลี่ย,ตัวอย่างเนื้อหา,เปิดใน Early Bird,PDF จากผู้จัดทำ,ผู้เขียน,ผู้วาดภาพประกอบ,ที่มาของเรื่อง,สัญญาอนุญาต',
-  ...picRows.slice(1),
+  'ลำดับ,ชื่อหนังสือ,ระดับโดยประมาณ,หมวดหนังสือ,สไตล์การเขียน,จำนวนหน้า,จำนวนคำโดยประมาณ,คำต่อประโยคโดยเฉลี่ย,ตัวอย่างเนื้อหา,เปิดใน Early Bird,PDF จากผู้จัดทำ,ผู้เขียน,ผู้วาดภาพประกอบ,ที่มาของเรื่อง,สัญญาอนุญาต,ประเภทสื่อ,ผู้จัดทำ,หน้าเริ่มอ่าน,คำถามฝึกพูด',
+  ...picRows.slice(1).map((row,index) => {
+    const book=keptPics[index];
+    return row+','+['หนังสือภาพพร้อมเสียง',book.original?'Early Bird':'African Storybook',1,book.question].map(csvCell).join(',');
+  }),
 ];
 for (const [idx, b] of nextEditions.filter(b => !b.alternateOf).entries()) {
   allRows.push([
     keptPics.length + idx + 1, b.title, b.level, GENRES_TH[b.category] ?? b.category, STYLES_TH[b.style] ?? b.style,
     b.pages, b.words, b.sentence, b.hook, `${BASE_SITE}/#/read/${b.id}`, b.pdf.url,
-    b.pdf.publisher, '', b.pdf.source ?? b.pdf.url, b.pdf.license ?? b.pdf.rights ?? '',
+    b.pdf.author ?? '', '', b.pdf.source ?? b.pdf.url, b.pdf.license ?? b.pdf.rights ?? '',
+    b.series==='workshop'?'PDF มาใหม่':'PDF', b.pdf.publisher, b.pdf.start ?? 1, b.question,
   ].map(csvCell).join(','));
 }
 await writeFile(CATALOG_ALL_CSV, BOM + allRows.join('\n') + '\n');
