@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { speak, stopAll, type AudioRange, type Voice } from './audio';
 
-export function Listen({ line, src, range, voice = 'will', slow = false, title, onListen, onProgress, onEnded, onUnavailable }: {
+export function Listen({ line, src, range, voice = 'will', slow = false, title, onListen, onProgress, onEnded, onUnavailable, playOnOpen }: {
+  playOnOpen?:boolean;
   line: string; src?: string; range?: AudioRange; voice?: Voice; slow?: boolean; title?: string; onListen?: () => void; onEnded?: () => void; onUnavailable?: () => void; onProgress?: (seconds:number|null)=>void;
 }) {
   const [playing, set] = useState(false);
@@ -13,7 +14,7 @@ export function Listen({ line, src, range, voice = 'will', slow = false, title, 
     addEventListener('eb-listen', reset);
     return () => { removeEventListener('eb-listen', reset); run.current++; };
   }, [line, src, range?.[0], range?.[1]]);
-  return <><button type="button" className="eb-tool eb-play" data-start-audio aria-pressed={playing} onClick={async () => {
+  const play = async () => {
     dispatchEvent(new Event('eb-listen'));
     stopAll();
     if (playing) return;
@@ -27,7 +28,11 @@ export function Listen({ line, src, range, voice = 'will', slow = false, title, 
       });
     }
     finally { if (run.current === id) set(false); }
-  }}><span aria-hidden="true">{playing ? '■' : '▶'}</span>{playing ? 'หยุด' : title ?? (slow ? 'ฟังช้า ๆ' : 'ฟัง')}</button>
+  };
+  // Used only after the learner opens an audio preview with a deliberate tap.
+  useEffect(()=>{ if (playOnOpen) void play(); },[]);
+  return <><button type="button" className="eb-tool eb-play" data-start-audio aria-pressed={playing} onClick={play}>
+    <span aria-hidden="true">{playing ? '■' : '▶'}</span>{playing ? 'หยุด' : title ?? (slow ? 'ฟังช้า ๆ' : 'ฟัง')}</button>
     {error && <span className="eb-audio-error" role="alert">เล่นเสียงไม่ได้ แตะฟังอีกครั้ง</span>}
   </>;
 }

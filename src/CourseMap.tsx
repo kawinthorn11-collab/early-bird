@@ -3,7 +3,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { useCourseQueue } from './courseQueue';
 import { CourseTabs } from './CourseTabs';
 import { useStore } from './store';
-import { COURSE_WEEKS, LESSON_STOPS, PATH, continueAt, stageNumber, stageTitle, type Stop } from './path';
+import { lessonHeading, COURSE_WEEKS, LESSON_STOPS, PATH, continueAt, stageNumber, stageTitle, type Stop } from './path';
 import { courseDraft, progressLabel } from './courseProgress';
 import { WEEK_TITLES } from './courseWeeks';
 import { TRACKS, episodeById, mockById, type Track } from './studyOutline';
@@ -23,7 +23,6 @@ const marks:Record<Track|'mock',SymbolName>={
 };
 const tone=(s:Stop)=>s.kind==='mock'?'mock':episodeById(s.id)!.track;
 const tracks=[...Object.keys(TRACKS) as Track[], 'mock'] as const;
-const shortTitle=(s:string)=>s.length<47?s:s.replace(/[:：].+$/, '').trim() || s;
 const center=[36,22,35,69,78];
 const zig=(i:number, count:number)=>count===2?[35,66][i]:center[i];
 const subjectArt:Record<Track,Drawing>={
@@ -72,7 +71,7 @@ export function PathPage({weekParam,listing=false}:{weekParam?:number; listing?:
     if (['ielts','toeic'].includes(query)) return ep?.track===query || (s.kind==='mock' && s.title.toLowerCase().includes(query));
     if (/^[abc][12]$/.test(query)) return ep?.level.toLowerCase()===query;
     if (/^\d+$/.test(query)) return s.kind==='ep' && stageNumber(s.id)===+query;
-    return [s.title,s.note,s.id,ep?.title_en,ep && TRACKS[ep.track].en,ep?.goal_th,mockById(s.id)?.intro_th,
+    return [lessonHeading(s.id,s.title),s.title,s.note,s.id,ep?.title_en,ep && TRACKS[ep.track].en,ep?.goal_th,mockById(s.id)?.intro_th,
       WEEK_TITLES[s.week-1]].join(' ').toLowerCase().includes(query);
   });
   const reset=()=>{search('');filter('');select('');show(16);};
@@ -145,9 +144,9 @@ export function PathPage({weekParam,listing=false}:{weekParam?:number; listing?:
                 return <li key={s.id} style={{'--place':pos+'%'} as CSSProperties}
                   className={[pos>50?'west':'',score?'passed':'',mock?'gate':'',now?'current':'',gate?'locked':''].join(' ')}>
                   <button className="station" data-start-audio aria-current={now?'step':undefined} onClick={()=>go(s.to)} title={s.title}
-                    aria-label={stageTitle(s)+' '+s.title+' · '+status}>
+                    aria-label={stageTitle(s)+' '+lessonHeading(s.id,s.title)+' · '+status}>
                     <i className="medallion"><Icon name={mark} filled={mark==='play'} size={27}/></i>
-                    <span className="station-name"><small>{mock?'สอบจำลอง':stageNumber(s.id)+' · '+briefTrack(episodeById(s.id)!.track)} · {status}</small><b>{shortTitle(s.title)}</b></span>
+                    <span className="station-name"><small>{mock?'สอบจำลอง':stageNumber(s.id)+' · '+briefTrack(episodeById(s.id)!.track)} · {status}</small><b>{lessonHeading(s.id,s.title)}</b></span>
                   </button>
                 </li>;
               })}
@@ -185,7 +184,7 @@ export function PathPage({weekParam,listing=false}:{weekParam?:number; listing?:
             <Companion pose={previewing?'listen':'read'} size={148}/>
           </div>
           <div><span className="eb-kicker">{stageTitle(next)} · {next.note}</span>
-            <h2>{next.title}</h2>
+            <h2 title={next.title}>{lessonHeading(next.id,next.title)}</h2>
             <p lang={currentLesson ? 'en' : 'th'}>{currentLesson?.title_en ?? mockById(next.id)?.intro_th}</p>
             <button className="eb-primary" data-start-audio onClick={()=>go(next.to)}><Icon name={unlocked?'play':'lock'} filled size={16}/>{start}</button>
             {currentLesson && unlocked && <div className="camp-try">

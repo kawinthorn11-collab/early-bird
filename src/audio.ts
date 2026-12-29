@@ -118,7 +118,8 @@ function playRecording(a:HTMLAudioElement, file:string, rate:number, opts:SpeakO
     };
     const tick=()=>{
       if (atEnd()) return;
-      opts.onProgress?.(a.currentTime);
+      // Timed captions belong to a specific take. A fallback may have a different pace.
+      if (!opts.src || file===opts.src) opts.onProgress?.(a.currentTime);
       frame=requestAnimationFrame(tick);
     };
     const done=(result:'done'|'unavailable'|'missing')=>{

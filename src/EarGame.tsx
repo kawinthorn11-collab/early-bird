@@ -1,3 +1,4 @@
+import { SpokenLine, useSpokenWord } from './SpokenLine';
 import { lazy, useEffect, useRef, useState } from 'react';
 import { useStore } from './store';
 import { FREE_DAYS, useSignedIn } from './membership';
@@ -105,6 +106,7 @@ function Round({ id, step, advance }: { id:string; step:number; advance:(retry:b
   });
   const prompt = step === 2 ? task.prompt : note.line;
   const src = step === 2 ? minuteVoice(id,'prompt') : courseVoice(id);
+  const {word,follow} = useSpokenWord(src);
   const ready = heard || transcript;
   const attempt = picks.map(i => pieces[i]).join(' ');
   const target = step === 2 ? task.reply : note.line;
@@ -119,7 +121,7 @@ function Round({ id, step, advance }: { id:string; step:number; advance:(retry:b
     'แตะวลีตามลำดับที่ได้ยิน แตะซ้ำเพื่อนำออก',
     'ฟังสถานการณ์ใหม่ แล้วเรียงคำตอบตัวอย่าง',
   ];
-  const audioProps = { line:prompt, src, onEnded:() => setHeard(true), onUnavailable:() => fail(true) };
+  const audioProps = { line:prompt, src, onProgress:follow, onEnded:() => setHeard(true), onUnavailable:() => fail(true) };
   return <div className="camp-play">
     <p>{instructions[step]}</p>
     <div className="camp-listening">
@@ -137,7 +139,7 @@ function Round({ id, step, advance }: { id:string; step:number; advance:(retry:b
       if (!transcript) setHeard(true);
       show(!transcript);
     }}><Icon name="book" size={16}/>{transcript ? 'ซ่อนข้อความ' : failed ? 'อ่านแทนเมื่อเสียงไม่พร้อม' : 'เปิดข้อความช่วย'}</button>
-    {transcript && !(ok && step === 1) && <p className="camp-caption" lang="en">{prompt}</p>}
+    {transcript && !(ok && step === 1) && <p className="camp-caption" lang="en"><SpokenLine line={prompt} word={word}/></p>}
     {ready && <div className="camp-challenge">
       {step === 0 ? <>
         <h2 lang="en">{note.question}</h2>

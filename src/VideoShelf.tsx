@@ -6,7 +6,7 @@ import { CourseVideo } from './CourseVideo';
 import { Icon } from './Icon';
 import { cacheKey, clipDuration, clipTime, fieldNotes, youtubeThumb, VIDEO_CACHE } from './lessonMedia';
 import { FREE_DAYS, useSignedIn } from './membership';
-import { LESSON_STOPS, stageNumber } from './path';
+import { lessonHeading, LESSON_STOPS, stageNumber } from './path';
 import { CourseTabs } from './CourseTabs';
 import { episodeById, episodes, TRACKS } from './studyOutline';
 import { go, listState, openFromList, scrollStudy } from './ui';
@@ -15,7 +15,7 @@ const defaults = { query:'', topic:'', level:'', mode:'', limit:12 };
 let previousClip = '';
 const catalogue = episodes.map((ep,i) => {
   const {video,cue,focus,line} = fieldNotes[ep.id];
-  const search = [ep.id,ep.title_th,ep.title_en,video.title,video.channel,focus,line,cue,TRACKS[ep.track].th].join(' ').toLowerCase();
+  const search = [ep.id,lessonHeading(ep.id,ep.title_th),ep.title_th,ep.title_en,video.title,video.channel,focus,line,cue,TRACKS[ep.track].th].join(' ').toLowerCase();
   return { ep,video,search,focus,number:i+1,day:LESSON_STOPS[i].day };
 });
 
@@ -30,7 +30,7 @@ function ClipRoom({ id }: {id:string}) {
       <span>ด่านที่ {stageNumber(id)} · {stop.note}</span>
     </div>
     <article className="cw-card eb-paper">
-      <h1>{stop.title}</h1>
+      <h1 title={stop.title}>{lessonHeading(id, stop.title)}</h1>
       <CourseVideo track={episodeById(id)!.track} note={note} back={()=>go(stop.to)}/>
       <div className="cw-foot">
         <button className="eb-link" onClick={()=>go('/path/videos')}>เลือกคลิปอื่น</button>
@@ -145,7 +145,7 @@ function Collection({short}:{short:boolean}) {
             <span className="cinema-stamp">ด่าน {number} · {ep.level}</span>
           </span>
           <span className="cinema-text">
-            <b>{ep.title_th}</b>
+            <b title={ep.title_th}>{lessonHeading(ep.id,ep.title_th)}</b>
             <span lang="en">{video.title}</span>
             <strong lang="en"><Icon name="headset" size={15}/>{focus}</strong>
             <small>{video.channel}{saved?' · เก็บแล้ว':video.file?' · ฝึกพูดตาม':''}</small>

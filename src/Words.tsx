@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useStore } from './store';
 import { todayISO, thaiDate } from './dates';
 import {
@@ -20,7 +20,8 @@ import { firstShift } from './firstShift';
 import { rolePath } from './dialoguePractice';
 import { Icon } from './Icon';
 import { Companion } from './Companion';
-import { Emphasis } from './CoursePhrase';
+import { EchoLine } from './EchoLine';
+import { SpokenLine, useSpokenWord } from './SpokenLine';
 import type { BookWord } from './types';
 
 const FAM_TH: Record<Familiarity, string> = {
@@ -47,6 +48,7 @@ function WordStarter() {
   const lesson = starters[index];
   const note = fieldNotes[lesson];
   const word = note.focus;
+  const line=useSpokenWord(courseVoice(lesson));
   return <section className="camp-paper word-starter">
     <div className="camp-row">
       <div>
@@ -58,10 +60,10 @@ function WordStarter() {
     <div key={lesson} className="word-demo">
       <div className="camp-row">
         <h3 lang="en">{word}</h3>
-        <Listen line={note.line} src={courseVoice(lesson)} title="ฟังประโยค"/>
+        <Listen line={note.line} src={courseVoice(lesson)} onProgress={line.follow} title="ฟังประโยค"/>
       </div>
       <p lang="en">{note.meaning}</p>
-      <blockquote><Emphasis note={note}/></blockquote>
+      <blockquote><SpokenLine line={note.line} word={line.word} accent={note}/></blockquote>
     </div>
     <div className="word-starter-actions">
       <button className="camp-quiet" onClick={()=>{stopAll();choose((index+1)%starters.length);}}>
@@ -102,26 +104,41 @@ function Source({ card,view }: { card: BookWord;view?:WordView }) {
 
 function WordNotes({ card,view }: { card: BookWord;view:WordView }) {
   const { update } = useStore();
+  const notes=useRef<HTMLDivElement>(null);
   const [own, setOwn] = useState(card.own ?? '');
   const [meaning, setMeaning] = useState(card.meaning);
   const selected=clozeSentence(card.sentence,card.word,card.book?card.wordAt:undefined);
+  const source=cardAudio(card);
+  const {word,follow}=useSpokenWord(source??'');
+  const lesson=card.lesson && fieldNotes[card.lesson]?.line===card.sentence && fieldNotes[card.lesson]?.focus===card.word ? card.lesson : undefined;
   const changed = (card.own ?? '') !== own || card.meaning !== meaning;
   const english = (t: string) => /[a-z]/i.test(t) && !/[\u0E00-\u0E7F]/.test(t);
   const valid = english(meaning) && (!own.trim() || english(own));
+  useLayoutEffect(()=>{
+    // Bring the top of a newly expanded card into view without taking keyboard focus.
+    const article=notes.current?.closest('article');
+    if (article && article.getBoundingClientRect().top>window.innerHeight*.37) {
+      article.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  },[]);
   return <>
-    <label className="eb-field">Meaning in your own words
-      <input lang="en" maxLength={180} value={meaning} onChange={e => setMeaning(e.target.value)} />
-    </label>
-    <blockquote lang="en">{selected?<>{selected.before}<mark>{selected.match}</mark>{selected.after}</>:card.sentence}</blockquote>
+    <div className="word-listen" ref={notes}>
+    {lesson ? <EchoLine id={lesson}/> : <blockquote lang="en">
+      <SpokenLine line={card.sentence} word={word} accent={selected ? {focus:selected.match,focusAt:selected.before.length} : undefined}/>
+    </blockquote>}
     <div className="eb-actions">
       <Listen line={card.word} src={cardWord(card)} title={card.word.includes(' ')?'ฟังวลี':'ฟังคำ'} />
       {meaning === card.meaning && <WordAudio card={card} />}
-      <Listen line={card.sentence} src={cardAudio(card)} range={cardRange(card)} title="ฟังประโยค" />
+      {!lesson && <Listen line={card.sentence} src={source} range={cardRange(card)} title="ฟังประโยค" onProgress={follow} />}
       <Source card={card} view={view}/>
       {card.book && <button className="eb-link" disabled={changed} onClick={()=>openFromList('/words',view,'/books/listen',{phrase:card.word})}>
         ค้นตัวอย่างในหนังสือ ↗
       </button>}
     </div>
+    </div>
+    <label className="eb-field">Meaning in your own words
+      <textarea rows={3} lang="en" maxLength={180} value={meaning} onChange={e => setMeaning(e.target.value)}/>
+    </label>
     <label className="eb-field">My sentence
       <textarea lang="en" value={own} maxLength={280} onChange={e => setOwn(e.target.value)} rows={2}
         placeholder={`Use “${card.word}” in your own sentence…`} />

@@ -3,6 +3,7 @@
 Run from the repository root. No API or learner data is required. Clips already
 shared with other modules are checked by scripts/check-site-media.mjs.
 """
+import argparse
 from collections import defaultdict
 import json
 from pathlib import Path
@@ -46,10 +47,23 @@ def decode(path):
     return len(pcm) / 48000, 10 * np.log10(max(power, 1e-12))
 
 
+def lesson_recordings():
+    for group in ('course', 'shift'):
+        manifest = read(f'content/b2/{group}-timing.json')
+        for key, times in manifest['marks'].items():
+            name = key + ('-line' if group == 'shift' else '') + '.webm'
+            yield group, Path('public/denali') / group / name, times[-1] / 100
+    for path in sorted(Path('public/echo').glob('*.webm')):
+        yield 'phrases', path, None
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--lessons', action='store_true', help='Check timed lesson and phrase audio instead of picture books')
+    args = parser.parse_args()
     problems = []
     durations = defaultdict(list)
-    for kind, path, end in recordings():
+    for kind, path, end in (lesson_recordings() if args.lessons else recordings()):
         try:
             seconds, level = decode(path)
             if not level > -42 or seconds <= 0.375:

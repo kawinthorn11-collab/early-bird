@@ -1,61 +1,36 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import { Icon } from './Icon';
 import { Companion } from './Companion';
 import { useStore } from './store';
-import { asset, speak, stopAll } from './audio';
+import { asset } from './audio';
 import { episodeById } from './studyOutline';
-import { stageTitle, type Stop } from './path';
+import { lessonHeading, stageTitle, type Stop } from './path';
 import { progressLabel, type CourseDraft } from './courseProgress';
 import { go } from './ui';
 
 export function Preview({ id, onChange }: { id: string; onChange:(v:boolean)=>void }) {
-  const [playing, play] = useState(false);
-  useEffect(() => { onChange(playing); }, [playing, onChange]);
-  const [unavailable, warn] = useState(false);
-  useEffect(() => {
-    if (!playing) return;
-    let active = true;
-    const cancel = () => play(false);
-    addEventListener('eb-listen', cancel);
-    void (async () => {
-      try {
-        const { fieldNotes, courseVoice } = await import('./lessonMedia');
-        if (!active) return;
-        let started = false;
-        await speak(fieldNotes[id].line, 'will', {
-          src: courseVoice(id),
-          onStart: () => { started = true; },
-          onUnavailable: () => { started = false; },
-        });
-        if (active && !started) warn(true);
-      } catch {
-        if (active) warn(true);
-      } finally {
-        if (active) play(false);
-      }
-    })();
-    return () => { active = false; removeEventListener('eb-listen', cancel); stopAll(); };
-  }, [id, playing]);
-  const label = playing ? 'หยุดเสียง' : unavailable ? 'ลองฟังใหม่' : 'ฟังตัวอย่าง';
-  return (
-    <button
-      type="button"
-      className="camp-sample"
-      title={label}
-      aria-label={label}
-      aria-pressed={playing}
-      onClick={() => {
-        if (!playing) dispatchEvent(new Event('eb-listen'));
-        warn(false);
-        play(!playing);
-      }}
-    >
-      <Icon name={playing ? 'wave' : 'headset'} size={18} />
-      <span>{label}</span>
+  const [open,show]=useState(false);
+  const [sample,load]=useState<ComponentType<{id:string; close:()=>void}>>();
+  const [unavailable,warn]=useState(false);
+  useEffect(()=>{
+    if (!open) return;
+    let active=true;
+    onChange(true);
+    if (!sample) void import('./LessonPreview').then(({default:PreviewLesson})=>{
+      if (active) load(()=>PreviewLesson);
+    }).catch(()=>{ if (active) { warn(true); show(false); } });
+    return ()=>{ active=false; onChange(false); };
+  },[open,onChange]);
+  const Sample=sample;
+  const label=open && !Sample ? 'กำลังเปิด…' : unavailable ? 'ลองฟังใหม่' : 'ฟังตัวอย่าง';
+  return <>
+    <button type="button" className="camp-sample" aria-haspopup="dialog" aria-expanded={open}
+      onClick={()=>{ warn(false); show(!open); }}>
+      <Icon name="headset" size={18}/><span>{label}</span>
     </button>
-  );
+    {open && Sample && <Sample key={id} id={id} close={()=>show(false)}/>}
+  </>;
 }
-
 
 export function TodayLesson({ next, draft, gated, done }: {
   next: Stop;
@@ -64,6 +39,7 @@ export function TodayLesson({ next, draft, gated, done }: {
   done: boolean;
 }) {
   const lesson = episodeById(next.id);
+  const heading = lessonHeading(next.id, next.title);
   const [playing, setPlaying] = useState(false);
   const { s } = useStore();
   const action = gated ? 'เข้าสู่ระบบเรียนต่อ' : draft ? 'เรียนต่อ' : done ? 'ทบทวนบทเรียน' : lesson ? 'เริ่มบทเรียน' : 'เริ่มสอบจำลอง';
@@ -76,14 +52,14 @@ export function TodayLesson({ next, draft, gated, done }: {
       <button className="camp-tag" type="button" onClick={() => go('/path')} title="ดูเส้นทางทั้งหมด">
         <Icon name="trail" size={17}/> {stageTitle(next)} <span>·</span> {next.note} <Icon name="next" size={14}/>
       </button>
-      <h1 id="today-lesson-title" data-long={next.title.length > 40}>{next.title}</h1>
+      <h1 id="today-lesson-title" title={next.title} data-long={heading.length > 30}>{heading}</h1>
       {draft ? <p>{progressLabel(draft)}</p> :
-        <p lang="en">{lesson?.title_en ?? 'Check your progress'}</p>}
+        <p lang="en" title={lesson?.title_en}>{lesson?.title_en ?? 'Check your progress'}</p>}
       <div className="camp-start">
         <button type="button" className="camp-action" data-start-audio onClick={() => go(next.to)}>
           <Icon name={gated ? 'lock' : 'play'} size={19} filled/>{action}
         </button>
-        {lesson && !gated && <Preview id={next.id} onChange={setPlaying} />}
+        {lesson && !gated && <Preview key={next.id} id={next.id} onChange={setPlaying} />}
       </div>
     </div>
     <div className="camp-traveller">

@@ -1,0 +1,32 @@
+:root[data-look] .spoken-line mark {
+  background:var(--camp-gold,#ffdf87);
+  color:#132f30;
+  padding:0;
+  box-shadow:none;
+  border-radius:0;
+}
+:root[data-look] .spoken-line [data-spoken] {
+  background:var(--camp-pin,#0a6956);
+  color:#fff;
+  border-radius:.18em;
+  box-shadow:0 0 0 .055em var(--camp-pin,#0a6956);
+  text-decoration:underline;
+  text-decoration-color:#ffdd80;
+  text-underline-offset:.14em;
+  text-decoration-thickness:.09em;
+}
+@media (forced-colors:active) {
+  .spoken-line [data-spoken] {outline:2px solid Highlight}
+}
+
+.speech-wave {
+  display:block;
+  width:min(100%,238px);
+  height:31px;
+  color:var(--l-green);
+  margin:auto;
+}
+.speech-wave .speech-fill {clip-path:inset(0 100% 0 0)}
+@media(max-width:490px) {
+  .speech-wave {width:min(100%,190px);height:25px}
+}

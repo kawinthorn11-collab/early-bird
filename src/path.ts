@@ -3,6 +3,7 @@ import { episodes, mocks, TRACKS, type Track } from './studyOutline';
 import { todayISO, type ISODate } from './dates';
 import type { Progress } from './types';
 import { latestDraft } from './courseProgress';
+import headings from '../content/b2/short-titles.json';
 
 export type Stop = { day: number; week: number; id: string; kind: 'ep' | 'mock'; icon: string; title: string; note: string; to: string };
 
@@ -32,6 +33,8 @@ export function todayOf(p: Pick<Progress, 'b2'>, date: ISODate = todayISO()): To
 export const LESSON_STOPS = PATH.filter(s => s.kind === 'ep');
 export const COURSE_WEEKS = Array.from(new Set(PATH.map(s=>s.week)));
 export const stageNumber = (id: string) => LESSON_STOPS.findIndex(s => s.id === id) + 1;
+/** A compact title for the path. Full curriculum titles stay in search, notes and reports. */
+export const lessonHeading = (id: string, full: string) => Object.hasOwn(headings, id) ? headings[id as keyof typeof headings] : full;
 export const stageTitle = (s: Stop) => s.kind === 'ep' ? 'ด่านที่ ' + stageNumber(s.id) : 'ด่านสอบ';
 
 /** Keep day planning intact. The course button goes straight back to the last unfinished activity. */

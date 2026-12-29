@@ -7,14 +7,15 @@ export const listeningRounds = [
 
 export type ListeningRound = typeof listeningRounds[number];
 
-function gap(signal: AbortSignal) {
+export function listeningGap(signal: AbortSignal, milliseconds=950) {
+  if (signal.aborted) return Promise.resolve();
   return new Promise<void>(resolve => {
     const finish = () => {
       clearTimeout(timer);
       signal.removeEventListener('abort', finish);
       resolve();
     };
-    const timer = setTimeout(finish, 950);
+    const timer = setTimeout(finish, milliseconds);
     signal.addEventListener('abort', finish, { once:true });
   });
 }
@@ -25,6 +26,6 @@ export async function listenThreeTimes(signal: AbortSignal, play: (round: Listen
     if (signal.aborted) return;
     await play(round);
     if (signal.aborted) return;
-    if (round !== listeningRounds[2]) await gap(signal);
+    if (round !== listeningRounds[2]) await listeningGap(signal);
   }
 }

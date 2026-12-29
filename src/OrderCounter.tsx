@@ -1,3 +1,4 @@
+import { SpokenLine, useSpokenWord } from './SpokenLine';
 import { useEffect, useRef, useState } from 'react';
 import { asset, sfx, speak, stopAll } from './audio';
 import { avatarSrc, companionName } from './avatars';
@@ -21,11 +22,6 @@ type Round = {level:Service; offset:number; queue:Ticket[]; review:boolean};
 function Food({item}:{item:Dish}) {
   return <i className="diner-food" data-dish={item} aria-hidden="true"
     style={{backgroundImage:'url('+asset('camp/diner-menu.webp')+')'}}/>;
-}
-
-function Said({order}:{order:Ticket}) {
-  const [start,end] = order.line.split(order.focus);
-  return <span lang="en">{start}<mark>{order.focus}</mark>{end}</span>;
 }
 
 function Readback({order, busy, change, advance, last}:{
@@ -122,7 +118,9 @@ function OrderBoard({order, index, total, advance}:{
     sfx('ok');
     serve(true);
   };
-  const common={line:order.line, src:shiftAudio(order.id,'line'), onListen:()=>{spin(true);fail(false);},
+  const source=shiftAudio(order.id,'line');
+  const {word,follow}=useSpokenWord(source);
+  const common={line:order.line, src:source, onProgress:follow, onListen:()=>{spin(true);fail(false);},
     onEnded:()=>{unlock(true);spin(false);}, onUnavailable:()=>{fail(true);spin(false);}};
   useEffect(()=>{
     const off=()=>spin(false);
@@ -145,7 +143,7 @@ function OrderBoard({order, index, total, advance}:{
         </fieldset>
         {!served && <button type="button" className="camp-link" aria-expanded={show} onClick={toggleText}>
           <Icon name="book" size={16}/>{show?'ซ่อนข้อความ':failed?'เสียงไม่พร้อม อ่านแทน':'เปิดข้อความช่วย'}</button>}
-        {(show || served) && <p className="diner-quote"><Said order={order}/></p>}
+        {(show || served) && <p className="diner-quote"><SpokenLine line={order.line} word={word} accent={order}/></p>}
       </div>
     </section>
     {served ? <Readback order={order} last={index===total-1} busy={busy} change={recording}

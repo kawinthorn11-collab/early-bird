@@ -7,6 +7,7 @@ import { termSupport } from './tts/term-support.mjs';
 import { termJobs } from './tts/term-jobs.mjs';
 import { campusJobs } from './tts/campus-jobs.mjs';
 import { readerJobs } from './tts/reader-jobs.mjs';
+import { echoJobs } from './tts/echo-jobs.mjs';
 
 const dir = process.argv[2] ?? 'dist';
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
@@ -43,6 +44,7 @@ for (const id of Object.keys(json('content/b2/fieldwork.json'))) {
   const illustrations = art[id]?.length ? art[id].map(file=>file.replace(/\.jpg$/,'.webp')) : pics[id].filter(Boolean).map(p => 'pics/' + p.file.replace(/\.jpg$/, '.webp'));
   for (const file of illustrations) expected.add(file);
 }
+for (const {out} of echoJobs().values()) expected.add(out.slice('public/'.length));
 expected.add('camp/diner-menu.webp');
 const diner=json('content/diner.json');
 for (const name of Object.keys(diner.menu)) expected.add('denali/shift/diner-'+name+'.webm');

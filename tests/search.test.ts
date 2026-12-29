@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { findItems } from '../src/searchIndex';
-import { LESSON_STOPS } from '../src/path';
+import { LESSON_STOPS, lessonHeading } from '../src/path';
 import { BOOKS } from '../src/bookCatalog';
 import { fieldNotes } from '../src/lessonMedia';
 
@@ -10,6 +10,8 @@ for (const [i,s] of LESSON_STOPS.entries()) {
   assert.equal(findItems('ด่านที่ '+(i+1))[0]?.to,s.to);
   assert.equal(findItems('คลิป '+(i+1))[0]?.to,pair[1]);
   assert.deepEqual(findItems(s.id.toLowerCase()).slice(0,2).map(x=>x.to),pair);
+  for (const title of [s.title,lessonHeading(s.id,s.title)])
+    assert.ok(findItems(title,'stage').some(x=>x.to===s.to),s.id+' '+title);
   assert.ok(findItems(fieldNotes[s.id].video.title,'clip').some(x=>x.to===pair[1]));
 }
 assert.equal(findItems('๒๔๖')[0].to,'/ep/V35');

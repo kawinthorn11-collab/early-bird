@@ -1,4 +1,4 @@
-"""Compute local acoustic scores from published picture-book recordings.
+"""Compute local acoustic scores from published picture-book or lesson recordings.
 Only audio already in the catalog is processed. Model and scores stay outside Git.
 Requires ffmpeg, torch, numpy and transformers in a local environment.
 """
@@ -39,6 +39,21 @@ def record_pages():
             yield book['id'], n, page, root / f'{n}.webm'
 
 
+def lesson_lines():
+    """Stable file keys match the explicitly chosen recording in the player."""
+    def read(name):
+        return json.loads(Path('content', name + '.json').read_text())
+
+    for key, note in read('b2/fieldwork').items():
+        yield 'course', key, note['line'], Path('public/denali/course', key + '.webm')
+    follow = read('shift-followup')
+    for row in [*read('shift'), *read('diner')['orders']]:
+        key = row['id']
+        yield 'shift', key, row['line'], Path('public/denali/shift', key + '-line.webm')
+        if key in follow:
+            yield 'shift', key + '-next', follow[key]['line'], Path('public/denali/shift', key + '-next-line.webm')
+
+
 def scores(filename, model, device):
     frames = subprocess.check_output(['ffmpeg', '-nostdin', '-v','error','-i',str(filename),
                                       '-ac','1','-ar','16000','-f','f32le','-'])
@@ -65,7 +80,9 @@ def main():
     parser.add_argument('scratch', type=Path)
     parser.add_argument('--device',default='cpu')
     parser.add_argument('--limit',type=int)
-    parser.add_argument('--book')
+    inputs = parser.add_mutually_exclusive_group()
+    inputs.add_argument('--book')
+    inputs.add_argument('--lessons', action='store_true', help='Course, restaurant and listening game instead of books')
     args=parser.parse_args()
     torch.set_num_threads(2)
     base=args.scratch/'w2v'
@@ -78,7 +95,7 @@ def main():
     count=0
     elapsed=0
     with torch.inference_mode():
-        for book, page, text, file in record_pages():
+        for book, page, text, file in (lesson_lines() if args.lessons else record_pages()):
             if args.book and book!=args.book:
                 continue
             path=destination/f'{book}-{page}.npz'
@@ -98,7 +115,7 @@ def main():
                 print(count,book,page,'audio',round(elapsed,1),'s in',round(time.monotonic()-t,1),'s',greedy[:65],flush=True)
             if args.limit and count>=args.limit:
                 break
-    print(count,'new pages',round(elapsed,2),'seconds of audio',flush=True)
+    print(count,'new lines' if args.lessons else 'new pages',round(elapsed,2),'seconds of audio',flush=True)
 
 
 if __name__=='__main__':

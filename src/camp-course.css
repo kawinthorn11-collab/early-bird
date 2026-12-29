@@ -128,7 +128,7 @@
   :root[data-look] .cw-task>span {font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){
- .camp-scene-photo,.cw-wave i,.cw-inner,.cw-sequence li i,.cw-scene .camp-listen-meter i {animation:none!important;transition:none!important}
+ .camp-scene-photo,.cw-inner,.cw-sequence li i,.cw-scene .camp-listen-meter i {animation:none!important;transition:none!important}
 }
 
 /* Weekly map */

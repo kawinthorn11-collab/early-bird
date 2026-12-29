@@ -1,16 +1,19 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Icon } from './Icon';
+import { SpokenLine, useSpokenWord } from './SpokenLine';
+import type { Accent } from './wordCues';
 import { speak, stopAll } from './audio';
 import { listenThreeTimes, listeningRounds, type ListeningRound } from './listeningRounds';
 
 type Prompt = {
-  file:string; line:string; question:string; children:ReactNode;
+  file:string; line:string; question:string; accent?:Accent;
   speaker?:string; recording?:boolean; onListen?:()=>void; onRead?:()=>void; phrase?:ReactNode;
 };
 
 /** A single cancellable player for one pass or listen → read → shadow. */
-export function ListenFirst({file,line,question,children,speaker,recording,onListen,onRead,phrase}:Prompt) {
+export function ListenFirst({file,line,question,accent,speaker,recording,onListen,onRead,phrase}:Prompt) {
   const [hidden,hide]=useState(true);
+  const {word,follow,wave}=useSpokenWord(file);
   const [round,show]=useState<ListeningRound|'done'|'error'>();
   const [singleMode,setSingleMode]=useState<'normal'|'slow'|null>(null);
   const meter=useRef<HTMLElement>(null);
@@ -26,6 +29,7 @@ export function ListenFirst({file,line,question,children,speaker,recording,onLis
     const reset=()=>{
       session.current?.abort();
       session.current=undefined;
+      follow(null);
       progress(0);
       setSingleMode(null);
       show(undefined);
@@ -56,7 +60,11 @@ export function ListenFirst({file,line,question,children,speaker,recording,onLis
       await speak(line,'will',{
         src:file, slow,
         onStart:seconds=>{ duration=seconds * (slow ? 0.76 : 1); },
-        onProgress:seconds=>{ if(!signal.aborted && duration && seconds!=null) progress(seconds/duration); },
+        onProgress:seconds=>{
+          if (signal.aborted) return;
+          follow(seconds);
+          if (duration && seconds!=null) progress(seconds/duration);
+        },
         onUnavailable:()=>{ failed=true; },
         onEnded:()=>{ ended=true; },
       });
@@ -96,12 +104,12 @@ export function ListenFirst({file,line,question,children,speaker,recording,onLis
       <button className="eb-link" aria-expanded={!hidden} onClick={()=>{ if (hidden) onRead?.(); hide(!hidden); }}>{hidden?'เปิดข้อความ':'ซ่อนข้อความ'}</button>
     </div>
     <div className="cw-line">
-      <span lang="en" style={{visibility:hidden?'hidden':'visible'}}>{children}</span>
+      <span lang="en" style={{visibility:hidden?'hidden':'visible'}} aria-hidden={hidden}>
+        <SpokenLine line={line} word={hidden?-1:word} accent={accent}/>
+      </span>
       {hidden && <div className="cw-task">
         <span lang="en">{question}</span>
-        <div className={'cw-wave'+(activePlay?' is-playing':'')} aria-hidden="true">
-          {Array.from({length:29},(_,i)=><i key={i} style={{height:8+Math.abs(Math.sin(i*.73))*28,animationDelay:-i*.083+'s'}}/>)}
-        </div>
+        {wave}
       </div>}
     </div>
     {!recording && <>

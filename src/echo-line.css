@@ -1,0 +1,110 @@
+.echo-card {
+  --echo-tint:color-mix(in srgb, var(--l-green) 8%, var(--l-card));
+  margin:16px auto 0;
+  color:var(--l-ink);
+  text-align:left;
+}
+.echo-card .echo-tip {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font:500 14px/1.5 var(--font-head);
+  color:var(--l-green);
+}
+.echo-parts {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 10px;
+  padding:13px 0 19px;
+}
+:root[data-look] button.echo-part {
+  position:relative;
+  margin:0;
+  max-width:100%;
+  min-height:48px;
+  padding:7px 12px 9px;
+  border-radius:12px;
+  background:var(--l-card);
+  color:var(--l-ink);
+  border:1px solid var(--l-line);
+  box-shadow:0 3px 0 var(--l-line);
+  font:600 clamp(21px,2.5vw,27px)/1.34 var(--font-body);
+  letter-spacing:0;
+  text-align:left;
+  overflow-wrap:anywhere;
+  cursor:pointer;
+}
+:root[data-look] .echo-card button.echo-part[data-active=true] {
+  background:var(--echo-tint);
+  border-color:var(--l-green);
+  box-shadow:0 3px 0 var(--l-green);
+}
+:root[data-look] .echo-card[data-repeat=true] button.echo-part[data-active=true] {
+  border-color:#d28920;
+  box-shadow:0 3px 0 #d28920;
+  background:color-mix(in srgb,var(--camp-gold) 18%,var(--l-card));
+}
+.echo-part i {position:absolute;bottom:0;left:8px;right:8px;height:4px;border-radius:20px;background:#d28920;transform-origin:left}
+:root[data-look] .echo-card .echo-actions {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex-wrap:wrap;
+}
+:root[data-look] .echo-card .echo-actions button.eb-play {
+  box-sizing:border-box;
+  display:inline-flex;
+  gap:6px;
+  padding:7px 14px;
+  min-height:45px;
+  align-items:center;
+  justify-content:center;
+  background:var(--echo-tint);
+  font:500 15px/1.45 var(--font-head);
+  color:var(--l-green);
+  border-radius:13px;
+  border:1px solid transparent;
+  box-shadow:none;
+}
+:root[data-look] .echo-card .echo-actions button.echo-run {color:#fff;background:var(--camp-pin)}
+:root[data-look] .echo-card .echo-actions button.eb-play[aria-pressed=true] {color:#18322d;background:var(--camp-gold)}
+.echo-error {color:var(--l-muted);font-size:14px}
+@media (hover:hover) {
+  :root[data-look] .echo-card .echo-part:hover, :root[data-look] .echo-card .echo-actions button.eb-play:hover {border-color:var(--l-green)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .echo-part {transition:transform .15s var(--camp-timing),box-shadow .15s ease,background-color .18s ease}
+  .echo-part:active {transform:translateY(2px)}
+  .echo-part i {animation:echo-time var(--echo-turn) linear both}
+  @keyframes echo-time {to {transform:scaleX(0)}}
+}
+@media (max-width:580px) {
+  :root[data-look] button.echo-part {font-size:20px;min-height:44px;padding:6px 10px}
+  .echo-parts {gap:8px;padding:10px 0 16px}
+  :root[data-look] .echo-card .echo-actions {gap:7px}
+  :root[data-look] .echo-card .echo-actions button.eb-play {font-size:14px;padding-inline:9px;flex:1 0 auto}
+  :root[data-look] .echo-card .echo-actions button.echo-run {flex-basis:100%}
+}
+
+.word-list article:has(.word-notes) {scroll-margin-top:83px}
+.word-listen {padding:0 0 12px;border-bottom:1px solid var(--l-line)}
+.word-listen .echo-card {margin:16px 0}
+:root[data-look] .word-listen .eb-actions {align-items:center;gap:8px;margin:12px 0 0}
+:root[data-look] .word-listen .eb-actions .eb-play {min-height:44px;font-size:14px}
+:root[data-look] .word-listen .eb-link {font-size:14px;min-height:44px}
+:root[data-look] .word-notes .eb-field textarea {
+  width:100%;
+  min-height:72px;
+  max-height:280px;
+  font:400 17px/1.5 var(--font-body);
+  resize:vertical;
+  overflow-wrap:anywhere;
+  field-sizing:content;
+}
+@media(max-width:420px) {
+  .word-notes {padding:0 13px 14px}
+  .word-notes .echo-parts {gap:8px 7px}
+  :root[data-look] .word-notes button.echo-part {font-size:19px;padding-inline:8px}
+  :root[data-look] .word-listen .eb-actions > .eb-play {flex:1 0 auto}
+}

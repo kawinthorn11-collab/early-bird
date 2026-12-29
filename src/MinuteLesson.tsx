@@ -7,12 +7,13 @@ import { go, scrollStudy } from './ui';
 import { todayISO } from './dates';
 import { useStore } from './store';
 import { FREE_DAYS } from './membership';
-import { LESSON_STOPS, minutePath, stageNumber, type Stop } from './path';
+import { lessonHeading, LESSON_STOPS, minutePath, stageNumber, type Stop } from './path';
 import { courseDraft } from './courseProgress';
 import { courseVoice, fieldNotes } from './lessonMedia';
 import { chunkDeck } from './shuffle';
 import { minuteLessons, minuteVoice, nextMinute } from './minutePractice';
-import { CourseMeaning, Emphasis } from './CoursePhrase';
+import { CourseMeaning } from './CoursePhrase';
+import { EchoLine } from './EchoLine';
 import { ListenFirst } from './ListenFirst';
 import { Listen, ResponseBox } from './Response';
 import { StudyFocus } from './StudyFocus';
@@ -30,9 +31,7 @@ function Catch({id,advance}:Part) {
   },[missed]);
   const ready=()=>show(true);
   return <>
-    <ListenFirst line={note.line} file={courseVoice(id)} question={note.question} onRead={ready} onListen={ready}>
-      <Emphasis note={note}/>
-    </ListenFirst>
+    <ListenFirst line={note.line} file={courseVoice(id)} question={note.question} onRead={ready} onListen={ready} accent={note}/>
     {!input ? <p className="minute-intro">กดฟังแล้วเลือกใจความ ถ้าเปิดเสียงไม่ได้ แตะ “เปิดข้อความ”</p> :
       <div className="cw-check minute-options">
         <p lang="en" className="minute-question">{note.question}</p>
@@ -78,13 +77,13 @@ function Rebuild({id,advance}:Part) {
   return <>
     <div className="minute-listen">
       <span className="minute-yes" lang="en"><Icon name="check" size={16}/>{note.correct}</span>
-      <div className="cw-actions">
+      {!done && <div className="cw-actions">
         <Listen line={note.line} src={courseVoice(id)} title="ฟังซ้ำ"/>
         <Listen line={note.line} src={courseVoice(id)} slow title="ฟังช้า"/>
-      </div>
+      </div>}
     </div>
     {done ? <>
-      <p className="cw-focus" role="status"><Emphasis note={note}/></p>
+      <EchoLine id={id}/>
       <CourseMeaning id={id} note={note}/>
       <div className="cw-foot">
         <span><Icon name="check" size={17}/>เรียงครบแล้ว</span>
@@ -178,7 +177,7 @@ export default function MinuteLesson({stop,member}:{stop:Stop;member:boolean}) {
     <section className="cw-card eb-paper" aria-labelledby="minute-title">
       <div className="minute-heading">
         <div>
-          <span className="eb-kicker">ด่าน {stageNumber(id)} · {stop.title}</span>
+          <span className="eb-kicker">ด่าน {stageNumber(id)} · {lessonHeading(id, stop.title)}</span>
           <h1 id="minute-title" tabIndex={-1} ref={title}>{titles[done?3:step]}</h1>
         </div>
         <Companion size={92} pose={done?'win':step===1?'read':step===0?'listen':'hello'}/>

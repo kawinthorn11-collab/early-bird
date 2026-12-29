@@ -246,6 +246,7 @@
   :root[data-look] .camp-intro h1,:root[data-look] .camp-intro h1[data-long=true]{width:68%;font-size:clamp(22px,5.8vw,29px);margin:14px 0 3px;line-height:1.36}
   :root[data-look] .camp-intro h1[data-long=true]{font-size:21px}
   .camp-intro p {font-size:14px;max-width:65%;margin-bottom:18px}
+  .camp-intro p[lang=en] {display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   :root[data-look] .camp-intro button.camp-tag {min-height:33px;font-size:12px;padding:6px 10px;gap:5px}
   .camp-hero .camp-vista {object-position:68% center}
   .camp-hero::before{background:linear-gradient(93deg,#f1fafffc 0%,#eef8fbea 29%,#edf8fbab 52%,#e3f4fa00 87%)}

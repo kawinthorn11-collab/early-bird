@@ -126,9 +126,7 @@ function Conversation({ quick, initial }: { quick: boolean; initial?: string }) 
           {!done && <>
             <div className="counter-previous"><small>เมื่อกี้คุณตอบว่า</small><span lang="en">{scene.answer}</span></div>
             <ListenFirst line={follow.line} question="What will you say next?" file={nextVoice(scene.id,'line')}
-              speaker={role} recording={busy} onRead={() => unlock(true)} onListen={() => unlock(true)}>
-              {follow.line}
-            </ListenFirst>
+              speaker={role} recording={busy} onRead={() => unlock(true)} onListen={() => unlock(true)}/>
             {!open && <p className="counter-note">ฟังอีกฝ่ายให้จบหรือเปิดข้อความ แล้วตอบเป็นภาษาอังกฤษ</p>}
           </>}
           {done && <div className="counter-previous"><small>{role}</small><span lang="en">{follow.line}</span>

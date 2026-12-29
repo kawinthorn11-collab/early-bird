@@ -1,7 +1,7 @@
 import { SHELF_ORDER, TOPIC_SHORTCUTS } from './bookCatalog';
 import { bookUrl, GENRES, STYLES } from './reading';
 import { guidePath, rounds, stagePath, unitPath, units } from './microPractice';
-import { LESSON_STOPS, minutePath, PATH, stageNumber } from './path';
+import { lessonHeading, LESSON_STOPS, minutePath, PATH, stageNumber } from './path';
 import { episodeById, TRACKS } from './studyOutline';
 import { campusWords } from './campusWordIndex';
 import { clipDuration, clipTime, fieldNotes } from './lessonMedia';
@@ -50,8 +50,8 @@ const lessons: Hit[] = PATH.map(({id,to,title,note,week})=>{
   const ep = episodeById(id);
   if (!ep) return {kind:'stage',to,id,mark:'trophy',label:title,note:`สัปดาห์ ${week} · ${note}`};
   const number = stageNumber(id);
-  return {kind:'stage',to,id,number,mark:'trail',label:title,note:`ด่าน ${number} · ${id} · ${note}`,
-    extra:[ep.title_en,TRACKS[ep.track].en,ep.goal_th,fieldNotes[id].focus].join(' ')};
+  return {kind:'stage',to,id,number,mark:'trail',label:lessonHeading(id,title),alias:title,note:`ด่าน ${number} · ${id} · ${note}`,
+    extra:[title,ep.title_en,TRACKS[ep.track].en,ep.goal_th,fieldNotes[id].focus].join(' ')};
 });
 const clips: Hit[] = lessons.filter(l=>l.number).map(({id,number,label,note,extra})=>{
   const {video,focus} = fieldNotes[id!];

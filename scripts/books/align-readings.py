@@ -1,4 +1,4 @@
-"""Align picture-book words to local wav2vec2 CTC scores.
+"""Align book or lesson words to local wav2vec2 CTC scores.
 Run after score_readings.py with the same scratch directory. Needs numpy and num2words.
 The release file contains only integer centiseconds, not audio or model data.
 """
@@ -93,16 +93,77 @@ def align(score, page, vocab):
                     expected=plain,received=guess,marks=cs,words=words,costs=costs)
 
 
+def waveform(path):
+    # Same time base as score_readings. Use a fixed bar count so nothing has
+    # to decode a second copy of the audio on a learner's phone.
+    import subprocess
+    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', str(path), '-ac', '1',
+                                   '-ar', '8000', '-f', 'f32le', '-'])
+    samples = np.frombuffer(raw, dtype='<f4')
+    bars = np.array([np.sqrt(np.mean(bar**2)) for bar in np.array_split(samples, 43)])
+    reference = np.percentile(bars, 96)
+    if not np.isfinite(reference) or reference <= 0:
+        raise ValueError('Empty recording ' + str(path))
+    heights = np.rint(3 + 32 * np.sqrt(np.minimum(1, bars / reference))).astype(int)
+    return ''.join('0123456789abcdefghijklmnopqrstuvwxyz'[n] for n in heights)
+
+
+def align_lessons(args, vocab):
+    from score_readings import lesson_lines
+    review = {}
+    timings = {}
+    waves = {}
+    digests = {}
+    for group, item, text, audio in lesson_lines():
+        key = f'{group}-{item}'
+        path = args.scratch / 'logits' / f'{key}.npz'
+        if args.partial and not path.exists():
+            continue
+        with np.load(path, allow_pickle=False) as report:
+            digest = hashlib.sha256(audio.read_bytes()).hexdigest()
+            if report['audio'].item() != digest:
+                raise ValueError('Recompute stale scores for ' + key)
+            try:
+                cs, stats = align(report, text, vocab)
+            except Exception as e:
+                raise ValueError('Cannot align ' + key) from e
+            review[key] = stats
+            timings.setdefault(group, {})[item] = cs
+            if args.write:
+                waves.setdefault(group, {})[item] = [stats['length'],waveform(audio)]
+            digests.setdefault(group, []).append([item, text, digest])
+    if not review:
+        raise ValueError('No scores. Run score_readings.py --lessons first.')
+    (args.scratch/'lesson-review.json').write_text(json.dumps(review, ensure_ascii=False))
+    if args.write:
+        for group, marks in timings.items():
+            payload = json.dumps(sorted(digests[group]), ensure_ascii=False, separators=(',', ':'))
+            stamp = hashlib.sha256(payload.encode()).hexdigest()
+            lines = [f'    "{k}": '+json.dumps(marks[k],separators=(',',':')) for k in sorted(marks)]
+            dest = Path('content/b2', group+'-timing.json')
+            levels = [f'    "{k}": '+json.dumps(waves[group][k],separators=(',',':')) for k in sorted(marks)]
+            dest.write_text('{\n  "source": "' + stamp + '",\n  "marks": {\n' + ',\n'.join(lines) +
+                            '\n  },\n  "waves": {\n' + ',\n'.join(levels) + '\n  }\n}\n')
+    print(len(review), 'recordings,', sum(len(d['words']) for d in review.values()), 'tokens,',
+          sum(d['length'] for d in review.values()) / 100, 'seconds')
+    for name, item in sorted(review.items(), key=lambda pair: -pair[1]['cost'])[:5]:
+        print(name, item['confidence'], item['cost'], item['expected'][:70], '/', item['received'][:70])
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('scratch',type=Path)
     parser.add_argument('--write',action='store_true',help='Embed timings in the published editions')
     parser.add_argument('--partial',action='store_true',help='Inspect available scores without writing editions')
-    parser.add_argument('--book')
+    inputs = parser.add_mutually_exclusive_group()
+    inputs.add_argument('--book')
+    inputs.add_argument('--lessons', action='store_true', help='Use course, restaurant and game lines instead of books')
     args = parser.parse_args()
     if args.write and args.partial:
         parser.error('Partial checks cannot write editions')
     vocab = json.loads((args.scratch/'w2v/vocab.json').read_text())
+    if args.lessons:
+        return align_lessons(args, vocab)
     books = json.loads(Path('content/library.json').read_text())
     editions = []
     review = {}
