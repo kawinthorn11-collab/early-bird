@@ -12,6 +12,7 @@ import { useStore } from './store';
 import { go } from './ui';
 import { SpokenLine, useSpokenWord } from './SpokenLine';
 import { CourseMeaning } from './CoursePhrase';
+import { useKeepDrill } from './SavedDrills';
 import { EchoLine } from './EchoLine';
 import './lesson-preview.css';
 
@@ -27,6 +28,7 @@ export default function LessonPreview({id,close}:{id:string;close:()=>void}) {
   const ep=episodeById(id)!;
   const note=fieldNotes[id], src=courseVoice(id);
   const {p}=useStore();
+  const {trigger,notice}=useKeepDrill(id);
   const [heard,listen]=useState(false);
   const [shown,reveal]=useState(false);
   const [attempt,pick]=useState('');
@@ -37,6 +39,7 @@ export default function LessonPreview({id,close}:{id:string;close:()=>void}) {
   useLayoutEffect(()=>{
     const element=box.current!;
     element.showModal();
+    element.querySelector<HTMLButtonElement>('button.eb-close')?.focus({preventScroll:true});
     const hide=()=>{ if (document.hidden) hush(); };
     document.addEventListener('visibilitychange',hide);
     return ()=>{
@@ -64,12 +67,13 @@ export default function LessonPreview({id,close}:{id:string;close:()=>void}) {
       <header className="sample-scene">
         <img className="sample-scene-bg" src={asset('camp/scenes/'+ep.track+'.webp')} alt=""/>
         <div className="sample-mark">
-          <b>ด่าน {stageNumber(id)} · {ep.level}</b>
+          <div className="sample-meta"><b>ด่าน {stageNumber(id)} · {ep.level}</b>{trigger}</div>
           <h2 id="preview-title" title={ep.title_th}>{lessonHeading(id, ep.title_th)}</h2>
         </div>
         <Companion pose={correct?'win':attempt?'read':'listen'} size={116}/>
         <button type="button" aria-label="ปิดตัวอย่าง" className="eb-close" onClick={close}><Icon name="close" size={20}/></button>
       </header>
+      {notice}
       <div className="sample-body">
         {correct ? <>
           <h3 className="sample-success" tabIndex={-1} ref={result} role="status">

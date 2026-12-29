@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react';
 import { cpSync } from 'node:fs';
 // @ts-ignore build script in plain Node
 import { stagePublicFiles } from './scripts/site-media.mjs';
+// @ts-ignore deployment-only media list
+import { writePracticeMedia } from './scripts/practice-media.mjs';
 import { printDesign } from './src/libraryPrint';
 import editions from './content/editions.json';
 // @ts-ignore plain JS server module
@@ -34,9 +36,10 @@ export default defineConfig(({ mode }) => ({
     {
       name: 'site-media-and-pdf-decoder',
       apply: 'build',
-      async writeBundle({ dir }) {
+      async writeBundle({ dir }, bundle) {
         if (!dir) throw Error('A directory is required to stage the lesson media');
         await stagePublicFiles(dir);
+        writePracticeMedia(dir,bundle);
         // Local assets are fetched on demand by the PDF worker. No CDNs.
         for (const item of ['standard_fonts', 'wasm', 'LICENSE']) {
           cpSync(`node_modules/pdfjs-dist/${item}`, `${dir}/pdfjs/${item}`, { recursive: true });

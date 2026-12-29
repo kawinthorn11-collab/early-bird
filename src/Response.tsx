@@ -9,6 +9,7 @@ import { go } from './ui';
 import { todayISO } from './dates';
 
 import { Listen } from './Listen';
+import { useOnline } from './connection';
 export { Listen };
 
 type Partner = 'guest' | 'coworker';
@@ -158,7 +159,8 @@ function useReplyViewport(finished:boolean) {
 
 export function ResponseBox({ id, label, task, example, sound, hint, partner, followup, minimumWords = 1, reviewId, onRetry, onDone, onRecording }: Exercise) {
   const { p, s, update } = useStore();
-  const rec = useRecorder(true);
+  const online=useOnline();
+  const rec = useRecorder(online);
   const [waiting, setWaiting] = useState(false);
   const [writing, setWriting] = useState('');
   const [clip, setClip] = useState<{ blob: Blob; seconds: number }>();
@@ -189,7 +191,7 @@ export function ResponseBox({ id, label, task, example, sound, hint, partner, fo
         setNote('ยังไม่ได้ยินเสียง ลองพูดใกล้ไมค์ขึ้นหรือพิมพ์แทนได้');
       } else {
         setClip(result);
-        const tr = await transcribe(result.blob, s, result.webText);
+        const tr = online && navigator.onLine ? await transcribe(result.blob, s, result.webText) : {text:''};
         const heard = tr.text.trim();
         if (heard) {
           const before = writing.trim();
@@ -198,7 +200,7 @@ export function ResponseBox({ id, label, task, example, sound, hint, partner, fo
           setWriting(after);
           setNote('ถอดเสียงแล้ว ตรวจข้อความก่อนส่งได้เลย');
         } else {
-          setNote('อัดเสียงแล้ว · พิมพ์เพิ่มสั้น ๆ ถ้าอยากให้ Mr.Pete ช่วยปรับประโยค');
+          setNote(online?'อัดเสียงแล้ว · พิมพ์เพิ่มสั้น ๆ ถ้าอยากให้ Mr.Pete ช่วยปรับประโยค':'อัดเสียงไว้ฟังเทียบได้แล้ว');
         }
       }
     } finally { stopping.current = false; setWaiting(false); onRecording?.(false); }
@@ -248,7 +250,7 @@ export function ResponseBox({ id, label, task, example, sound, hint, partner, fo
       </div>
       {help && <p lang="en" className="eb-note">{hint}</p>}
       {(rec.err || note) && <p role="alert">{rec.err ? 'ใช้ไมค์ไม่ได้ ลองตรวจสิทธิ์ไมโครโฟนหรือพิมพ์แทน' : note}</p>}
-      <small>อัดได้ 60 วินาที · ระบบถอดเสียงอาจส่งเสียงไปประมวลผล เก็บเฉพาะข้อความที่ส่งในประวัติฝึก</small>
+      <small>{online?'อัดได้ 60 วินาที · ระบบถอดเสียงอาจส่งเสียงไปประมวลผล เก็บเฉพาะข้อความที่ส่งในประวัติฝึก':'ออฟไลน์ · พิมพ์หรืออัดไว้ฟังเทียบได้ 60 วินาที ยังใช้การถอดเสียงและ AI ไม่ได้'}</small>
       {previous && !rec.rec && <details><summary>ดูที่ตอบไปวันนี้</summary><p lang="en">{previous.response || 'บันทึกว่าฝึกด้วยเสียงแล้ว'}</p></details>}
     </>}
     {finished && <div className="eb-compare">
@@ -260,7 +262,7 @@ export function ResponseBox({ id, label, task, example, sound, hint, partner, fo
       <div className="eb-actions"><Listen line={example} src={sound} title="ฟังแล้วพูดตาม" />
         <button className="eb-link" onClick={() => { setFinished(false); setClip(undefined); setHelp(false); onRetry?.(); }}>ลองตอบอีกแบบ</button></div>
       {followup}
-      {valid && <Coach partner={partner} learnerText={id.startsWith("table-") ? text : undefined} task={`English practice. Situation or question: ${task}\nLearner's reply: ${text}\nOne possible model answer (other answers can be correct): ${example}`} />}
+      {valid && online && <Coach partner={partner} learnerText={id.startsWith("table-") ? text : undefined} task={`English practice. Situation or question: ${task}\nLearner's reply: ${text}\nOne possible model answer (other answers can be correct): ${example}`} />}
     </div>}
   </section>;
 }

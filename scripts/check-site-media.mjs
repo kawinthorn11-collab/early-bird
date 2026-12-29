@@ -2,6 +2,7 @@
 // Source catalog tests alone cannot catch a missing WebP or stale audio manifest.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { storySupport } from './tts/story-support.mjs';
 import { termSupport } from './tts/term-support.mjs';
 import { termJobs } from './tts/term-jobs.mjs';
@@ -84,6 +85,21 @@ function walk(folder) {
   }
 }
 walk('');
+const practice=json(join(dir,'practice-media.json'));
+if (!readFileSync(join(dir,'index.html'),'utf8').includes(practice.entry) || !practice.shell.includes(practice.entry)) {
+  throw Error('Practice shell and deployment differ');
+}
+for (const path of practice.shell) {
+  if (!/^assets\/[\w.-]+\.(?:css|js|woff2)$/.test(path)) throw Error('Unexpected practice asset '+path);
+  expected.add(path);
+}
+const recordings=[...expected].filter(p=>/^(?:echo|denali\/(?:course|meanings|minute))\/.+\.webm$/.test(p));
+if (!recordings.length || Object.keys(practice.audio).length!==recordings.length) throw Error('Incomplete practice audio manifest');
+for (const path of recordings) {
+  const digest='sha256-'+createHash('sha256').update(readFileSync(join(dir,path))).digest('base64');
+  if (digest!==practice.audio[path]) throw Error('Mismatched recording '+path);
+}
+console.log('Offline practice: '+practice.shell.length+' app files, '+recordings.length+' verified recordings.');
 const missing = [...expected].filter(path => !files.get(path));
 if (missing.length) throw Error(missing.length + ' missing/empty site files:\n' + missing.slice(0, 30).join('\n'));
 for(const sheet of ['a','b','c']){

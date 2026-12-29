@@ -1,5 +1,6 @@
 // Voice playback: pre-generated ElevenLabs files when present, Web Speech otherwise. SFX are synthesized (no files). Background music lives in music.ts.
 import { duckForSpeech } from './music';
+import { localDrillVoice } from './drillCache';
 /** Only the local dev server has /api (Whisper, 9Router, subtitles). The GitHub Pages build is static. */
 export const HAS_SERVER = import.meta.env.DEV;
 const PROXY = (import.meta.env.VITE_NOTION_PROXY as string | undefined)?.replace(/\/$/, '');
@@ -93,7 +94,7 @@ export type AudioRange = readonly [startCs:number, endCs:number];
 type SpeakOpts = { range?: AudioRange; onUnavailable?:()=>void; onEnded?:()=>void; src?: string; onProgress?: (seconds:number|null)=>void; slow?: boolean; lang?: 'en' | 'th'; rate?: number; onStart?: (seconds: number) => void; alt?: Voice };
 // Reading metadata tells us a duration, not whether the browser let the learner hear it.
 // The same player handles lesson recordings, quiz examples and the portable classroom.
-function playRecording(a:HTMLAudioElement, file:string, rate:number, opts:SpeakOpts) {
+function playRecording(a:HTMLAudioElement, file:string, rate:number, opts:SpeakOpts, local?:Blob) {
   const epoch=audioEpoch;
   current=a;
   a.onpause=a.onloadedmetadata=a.ontimeupdate=null;
@@ -102,7 +103,8 @@ function playRecording(a:HTMLAudioElement, file:string, rate:number, opts:SpeakO
   const start=range ? range[0]/100 : 0;
   const end=range ? range[1]/100 : Infinity;
   if (range && (!Number.isFinite(start+end) || start<0 || end<=start)) return Promise.resolve('missing' as const);
-  a.src=asset(file);
+  const objectUrl=local && URL.createObjectURL(local);
+  a.src=objectUrl??asset(file);
   a.defaultPlaybackRate=a.playbackRate=rate;
   return new Promise<'done'|'unavailable'|'missing'>((resolve)=>{
     let frame=0;
@@ -129,6 +131,7 @@ function playRecording(a:HTMLAudioElement, file:string, rate:number, opts:SpeakO
       duckForSpeech(false);
       a.onplaying=a.onended=a.onerror=a.onwaiting=a.onstalled=a.onloadedmetadata=a.ontimeupdate=null;
       if(frame)cancelAnimationFrame(frame);
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
       opts.onProgress?.(null);
       if(result!=='done')a.pause();
       resolve(result);
@@ -181,7 +184,11 @@ export async function speak(text: string, voice: Voice = 'reader', opts: SpeakOp
   stopAll();
   const epoch=audioEpoch;
   if (opts.src && player?.canPlayType(opts.src.endsWith('.mp3') ? 'audio/mpeg' : 'audio/webm; codecs="opus"')) {
-    const result=await playRecording(player,opts.src,(opts.slow ? 0.76 : 1)*(opts.rate??1),opts);
+    const stored=localDrillVoice(opts.src);
+    // Preserve the initial user gesture for all other sounds.
+    const local=stored ? await stored : undefined;
+    if (epoch!==audioEpoch) return;
+    const result=await playRecording(player,opts.src,(opts.slow ? 0.76 : 1)*(opts.rate??1),opts,local);
     if (result==='done' || epoch!==audioEpoch) return;
     if (result==='unavailable') {opts.onUnavailable?.();return;}
   }

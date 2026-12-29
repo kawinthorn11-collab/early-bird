@@ -13,6 +13,8 @@ import { courseVoice, fieldNotes } from './lessonMedia';
 import { chunkDeck } from './shuffle';
 import { minuteLessons, minuteVoice, nextMinute } from './minutePractice';
 import { CourseMeaning } from './CoursePhrase';
+import { useKeepDrill } from './SavedDrills';
+import { useOnline } from './connection';
 import { EchoLine } from './EchoLine';
 import { ListenFirst } from './ListenFirst';
 import { Listen, ResponseBox } from './Response';
@@ -114,7 +116,8 @@ function Rebuild({id,advance}:Part) {
   </>;
 }
 
-function Apply({stop,member,done,finish}:{stop:Stop; member:boolean; done:boolean; finish:(value:boolean)=>void}) {
+function Apply({stop,member,done,finish,saved}:{stop:Stop; member:boolean; done:boolean; finish:(value:boolean)=>void; saved:string[]}) {
+  const online=useOnline();
   const {p}=useStore();
   const {id}=stop;
   const task=minuteLessons[id];
@@ -128,7 +131,8 @@ function Apply({stop,member,done,finish}:{stop:Stop; member:boolean; done:boolea
     });
     return ()=>cancelAnimationFrame(frame);
   },[done]);
-  const next=done?nextMinute(LESSON_STOPS.filter(s=>member || s.day<=FREE_DAYS),id,p,todayISO()):undefined;
+  const available=LESSON_STOPS.filter(s=>(member || s.day<=FREE_DAYS) && (online || saved.includes(s.id)));
+  const next=done?nextMinute(available,id,p,todayISO()):undefined;
   return <>
     <div className="minute-prompt">
       <p lang="en">{task.prompt}</p>
@@ -143,9 +147,9 @@ function Apply({stop,member,done,finish}:{stop:Stop; member:boolean; done:boolea
     {done && <div className="minute-after" ref={after}>
       <p><Icon name="journal" size={17}/> เก็บในบันทึกแล้ว · ความคืบหน้าด่านหลักยังอยู่ที่เดิม</p>
       <div className="cw-actions">
-        <button className="eb-primary" onClick={()=>go(stop.to)}>{courseDraft(p,id)?'เรียนต่อที่ค้างไว้':'เปิดด่านหลัก'} <Icon name="arrow" size={16}/></button>
+        {online && <button className="eb-primary" onClick={()=>go(stop.to)}>{courseDraft(p,id)?'เรียนต่อที่ค้างไว้':'เปิดด่านหลัก'} <Icon name="arrow" size={16}/></button>}
         {next && <button className="eb-tool" onClick={()=>go(minutePath(next.id))}>ต่ออีก 1 นาที</button>}
-        <button className="eb-link" onClick={()=>go('/')}>พอแล้ววันนี้</button>
+        <button className={online?'eb-link':'eb-primary'} onClick={()=>go('/')}>{online?'พอแล้ววันนี้':'กลับไปด่านที่เก็บไว้'}</button>
       </div>
     </div>}
   </>;
@@ -155,6 +159,8 @@ const labels=['ฟังจับใจความ','เรียงประ�
 const titles=['ฟังแล้วเลือกใจความ','เรียงตามที่ได้ยิน','ลองใช้ในสถานการณ์ใหม่','ฝึกครบแล้ว'];
 export default function MinuteLesson({stop,member}:{stop:Stop;member:boolean}) {
   const {id}=stop;
+  const online=useOnline();
+  const {trigger,notice,ids}=useKeepDrill(id);
   const [step,set]=useState(0);
   const [done,finish]=useState(false);
   const title=useRef<HTMLHeadingElement>(null);
@@ -165,7 +171,7 @@ export default function MinuteLesson({stop,member}:{stop:Stop;member:boolean}) {
   },[step]);
   return <div className="course-room minute-room">
     <header className="cw-bar">
-      <button className="eb-link" onClick={()=>go(stop.to)}><Icon name="left" size={17}/> ด่านหลัก</button>
+      <button className="eb-link" onClick={()=>go(online?stop.to:'/')}><Icon name="left" size={17}/> {online?'ด่านหลัก':'วันนี้'}</button>
       <span>ฝึก 1 นาที · {id}</span>
       <StudyFocus compact/>
     </header>
@@ -184,12 +190,14 @@ export default function MinuteLesson({stop,member}:{stop:Stop;member:boolean}) {
       </div>
       {step===0 && <Catch id={id} advance={()=>set(1)}/>}
       {step===1 && <Rebuild id={id} advance={()=>set(2)}/>}
-      {step===2 && <Apply stop={stop} member={member} done={done} finish={finish}/>}
+      {step===2 && <Apply stop={stop} member={member} done={done} finish={finish} saved={ids}/>}
     </section>
     <div className="cw-below">
       {!done && step>0 && <button className="eb-link" onClick={()=>set(step-1)}><Icon name="left" size={16}/> ย้อนหนึ่งขั้น</button>}
-      <button className="eb-link" onClick={()=>go('/')}><Icon name="home" size={16}/> วันนี้</button>
-      <PracticeSheet id={id}/>
+      {online && <button className="eb-link" onClick={()=>go('/')}><Icon name="home" size={16}/> วันนี้</button>}
+      {trigger}
+      {online && <PracticeSheet id={id}/>}
     </div>
+    {notice}
   </div>;
 }

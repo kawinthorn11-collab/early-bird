@@ -2,6 +2,10 @@ import { useStore } from './store';
 import { DenaliPhoto } from './Denali';
 import { Trail } from './Trail';
 import { Icon } from './Icon';
+import { SavedDrills, useDownloads } from './SavedDrills';
+import { useOnline } from './connection';
+import { Companion } from './Companion';
+import { asset } from './audio';
 import { TodayLesson, ShortPractices } from './TodayLesson';
 import { FREE_DAYS, useSignedIn } from './membership';
 import { continueAt, LESSON_STOPS } from './path';
@@ -54,6 +58,9 @@ export function Lodge({ extras, unitId }: { extras: ReactNode; unitId?: string }
   const { p, s } = useStore();
   const [showExtras, revealExtras] = useState(false);
   const signed = useSignedIn();
+  const online=useOnline();
+  const downloads=useDownloads();
+  const [showAll,expand]=useState(false);
   const day = todayISO();
   const core = continueAt(p, (stop) => signed !== false || stop.day <= FREE_DAYS);
   const unit = units.find((u) => String(u.id) === unitId) ?? recommendedUnit(p, day);
@@ -94,6 +101,22 @@ export function Lodge({ extras, unitId }: { extras: ReactNode; unitId?: string }
     );
   }
 
+  if (!online && downloads.length && !showAll) return <div className="camp-page local-today">
+    <section className="camp-hero">
+      <img className="camp-vista" src={asset('thumbs/denali.webp')} alt=""/>
+      <div className="camp-intro">
+        <span className="eb-kicker">EARLY BIRD · DENALI</span>
+        <h1>ฝึกต่อได้<br/>แม้ไม่มีเน็ต</h1>
+        <p>ฟังทีละวลี แล้วลองตอบด้วยคำของคุณเอง</p>
+      </div>
+      <div className="camp-traveller"><Companion pose="listen" size={205}/></div>
+    </section>
+    <SavedDrills signed={signed} ids={downloads}/>
+    <div className="local-note">
+      <p>คำตอบจะเก็บไว้ในเครื่อง{signed?' และซิงก์กับบัญชีเมื่อเชื่อมต่ออีกครั้ง':''}</p>
+      <button className="camp-link" onClick={()=>expand(true)}>ดูหน้าแรกทั้งหมด <Icon name="next" size={16}/></button>
+    </div>
+  </div>;
   return <div className="camp-today camp-page">
     <div className="camp-home-head camp-row">
       <div><Icon name="sun" size={22}/><strong>{s.name ? 'สวัสดี ' + s.name : 'เรียนวันนี้'}</strong>
@@ -104,6 +127,7 @@ export function Lodge({ extras, unitId }: { extras: ReactNode; unitId?: string }
       gated={signed === false && core.day > FREE_DAYS} done={!!p.b2?.eps[core.id]} />
     {p.campusRuns && Object.values(p.campusRuns).some(r=>r.draft) && <Suspense fallback={null}><CampusResume/></Suspense>}
     <ShortPractices id={core.kind === 'ep' && (signed || core.day <= FREE_DAYS) ? core.id : undefined} />
+    <SavedDrills signed={signed} ids={downloads}/>
     <div className="camp-overview">
       <div className="camp-stack">
         <TodayShelf day={day}/>
