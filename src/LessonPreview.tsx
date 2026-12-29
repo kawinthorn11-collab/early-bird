@@ -13,6 +13,7 @@ import { go } from './ui';
 import { SpokenLine, useSpokenWord } from './SpokenLine';
 import { CourseMeaning } from './CoursePhrase';
 import { useKeepDrill } from './SavedDrills';
+import { useOnline } from './connection';
 import { EchoLine } from './EchoLine';
 import './lesson-preview.css';
 
@@ -28,7 +29,8 @@ export default function LessonPreview({id,close}:{id:string;close:()=>void}) {
   const ep=episodeById(id)!;
   const note=fieldNotes[id], src=courseVoice(id);
   const {p}=useStore();
-  const {trigger,notice}=useKeepDrill(id);
+  const online=useOnline();
+  const {trigger,notice,ids}=useKeepDrill(id);
   const [heard,listen]=useState(false);
   const [shown,reveal]=useState(false);
   const [attempt,pick]=useState('');
@@ -107,12 +109,13 @@ export default function LessonPreview({id,close}:{id:string;close:()=>void}) {
           {attempt && <p className="sample-hint" role="status">ลองอีกครั้ง · {note.cue}</p>}
         </>}
         <footer>
-          <button className="camp-action" type="button" data-start-audio onClick={()=>open('/ep/'+id)}>
+          {online && <button className="camp-action" type="button" data-start-audio onClick={()=>open('/ep/'+id)}>
             {courseDraft(p,id)?'เรียนต่อ':p.b2?.eps[id]?'ทบทวนด่านนี้':'เริ่มบทเรียน'} <Icon name="arrow" size={18}/>
-          </button>
-          <button type="button" className="camp-link" onClick={()=>open(minutePath(id))}>
+          </button>}
+          {(online || ids.includes(id)) && <button type="button" className={online?'camp-link':'camp-action'} onClick={()=>open(minutePath(id))}>
             <Icon name="clock" size={17}/>ฝึก 1 นาที
-          </button>
+          </button>}
+          {!online && <button type="button" className="camp-link" onClick={close}>ปิดตัวอย่าง</button>}
         </footer>
       </div>
     </section>

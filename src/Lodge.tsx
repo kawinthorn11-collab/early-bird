@@ -3,7 +3,6 @@ import { DenaliPhoto } from './Denali';
 import { Trail } from './Trail';
 import { Icon } from './Icon';
 import { SavedDrills, useDownloads } from './SavedDrills';
-import { useOnline } from './connection';
 import { Companion } from './Companion';
 import { asset } from './audio';
 import { TodayLesson, ShortPractices } from './TodayLesson';
@@ -58,9 +57,9 @@ export function Lodge({ extras, unitId }: { extras: ReactNode; unitId?: string }
   const { p, s } = useStore();
   const [showExtras, revealExtras] = useState(false);
   const signed = useSignedIn();
-  const online=useOnline();
   const downloads=useDownloads();
-  const [showAll,expand]=useState(false);
+  // Pick the home layout once. A signal change must not unmount an open preview or discard an answer.
+  const [travel,showTravel]=useState(()=>!navigator.onLine);
   const day = todayISO();
   const core = continueAt(p, (stop) => signed !== false || stop.day <= FREE_DAYS);
   const unit = units.find((u) => String(u.id) === unitId) ?? recommendedUnit(p, day);
@@ -101,7 +100,7 @@ export function Lodge({ extras, unitId }: { extras: ReactNode; unitId?: string }
     );
   }
 
-  if (!online && downloads.length && !showAll) return <div className="camp-page local-today">
+  if (travel && downloads.length) return <div className="camp-page local-today">
     <section className="camp-hero">
       <img className="camp-vista" src={asset('thumbs/denali.webp')} alt=""/>
       <div className="camp-intro">
@@ -114,7 +113,7 @@ export function Lodge({ extras, unitId }: { extras: ReactNode; unitId?: string }
     <SavedDrills signed={signed} ids={downloads}/>
     <div className="local-note">
       <p>คำตอบจะเก็บไว้ในเครื่อง{signed?' และซิงก์กับบัญชีเมื่อเชื่อมต่ออีกครั้ง':''}</p>
-      <button className="camp-link" onClick={()=>expand(true)}>ดูหน้าแรกทั้งหมด <Icon name="next" size={16}/></button>
+      <button className="camp-link" onClick={()=>showTravel(false)}>ดูหน้าแรกทั้งหมด <Icon name="next" size={16}/></button>
     </div>
   </div>;
   return <div className="camp-today camp-page">

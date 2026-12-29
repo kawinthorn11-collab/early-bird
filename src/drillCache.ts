@@ -49,29 +49,49 @@ export function preparePractice() {
   return prepared??=prepareScreen().catch(error=>{ prepared=undefined; throw error; });
 }
 
+// A fetch of the bare home URL can be answered by the previous service worker's
+// cache. Version this request so revisiting via a shared link warms the current build.
+export function practicePageUrl(base:string, entry:string) {
+  const url=new URL(base);
+  url.searchParams.set('practice',entry);
+  return url.href;
+}
+
 async function prepareScreen() {
-  const service = await navigator.serviceWorker.getRegistration();
-  if (!service?.active) throw Error('App not installed yet');
+  const service=await navigator.serviceWorker.getRegistration();
+  if (!service?.active) {
+    let timer:ReturnType<typeof setTimeout>|undefined;
+    try {
+      await Promise.race([navigator.serviceWorker.ready,new Promise<never>((_,reject)=>{
+        timer=setTimeout(()=>reject(Error('App not installed yet')),7000);
+      })]);
+    } finally { clearTimeout(timer); }
+  }
   const cache=await caches.open(APP_CACHE);
   const entry=[...document.scripts].find(s=>s.type==='module' && s.src)?.src;
   const key=practiceUrl('practice-media.json');
-  const previous=await cache.match(practiceUrl('offline/drills-ready'));
+  const marker=practiceUrl('offline/drills-ready');
+  const previous=await cache.match(marker);
+  const present=new Set((await cache.keys()).map(r=>r.url));
   if (previous) {
     const saved=await previous.json() as DrillManifest;
-    if (practiceUrl(saved.entry)===entry && await cache.match(practiceUrl(saved.entry))) return saved;
+    if (practiceUrl(saved.entry)===entry && saved.shell.every(path=>present.has(practiceUrl(path)))) {
+      const home=await cache.match(practiceUrl(''));
+      if (home && (await home.text()).includes(saved.entry)) return saved;
+    }
   }
   const response=await fetch(key,{cache:'no-cache'});
   if (!response.ok) throw Error('No practice manifest');
   const manifest=await response.json() as DrillManifest;
   if (practiceUrl(manifest.entry)!==entry) throw Error('Please reload the app');
-  const shell=await fetch(practiceUrl(''),{cache:'no-cache'});
+  const version=practicePageUrl(practiceUrl(''),manifest.entry);
+  const shell=await fetch(version,{cache:'no-cache'});
   if (!shell.ok || !(await shell.clone().text()).includes(manifest.entry)) throw Error('App version changed');
-  const present=new Set((await cache.keys()).map(r=>r.url));
   const missing=manifest.shell.map(practiceUrl).filter(path=>!present.has(path));
   // Requests are limited to the hashed JS, styles and fonts used on the drill screens.
   if (missing.length) await cache.addAll(missing);
   await cache.put(practiceUrl(''),shell);
   // Mark a successful warm-up separately from the worker's network-first JSON response.
-  await cache.put(practiceUrl('offline/drills-ready'),new Response(JSON.stringify(manifest)));
+  await cache.put(marker,new Response(JSON.stringify(manifest)));
   return manifest;
 }

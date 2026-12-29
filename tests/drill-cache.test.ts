@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { APP_CACHE, DRILL_CACHE, recordedIds, saveRecordings } from '../src/drillCache';
+import { APP_CACHE, DRILL_CACHE, practicePageUrl, recordedIds, saveRecordings } from '../src/drillCache';
 import { drillFiles, readyDrills, removableFiles } from '../src/drillMedia';
 import { LESSON_STOPS } from '../src/path';
 import { echoFile } from '../src/echoPractice';
@@ -11,6 +11,12 @@ const hashes:Record<string,string>={};
 const packs=new Map<string,string[]>();
 const root='https://example.test/early-bird/';
 const url=(f:string)=>root+f;
+const before=practicePageUrl(root,'assets/index-a.js');
+const after=practicePageUrl(root,'assets/index-b.js');
+assert.notEqual(before,root);
+assert.notEqual(before,after,'the old service worker must not serve a stale entry page');
+assert.equal(new URL(after).pathname,new URL(root).pathname);
+assert.equal(new URL(after).searchParams.get('practice'),'assets/index-b.js');
 let largest=0;
 for (const {id} of LESSON_STOPS) {
   const tracks=drillFiles(id);
