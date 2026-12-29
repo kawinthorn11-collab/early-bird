@@ -51,7 +51,7 @@ export default function Palette({ onClose }: { onClose: () => void }) {
     <div className="jump-panel">
       <div className="jump-box">
         <Icon name="search" size={23}/>
-        <input ref={input} value={q} placeholder="เช่น 12, IELTS, การเงิน" aria-label="ค้นหาด่าน คลิป หนังสือ หรือเมนู"
+        <input ref={input} value={q} placeholder="เช่น 12, IELTS, การเงิน, ENL181" aria-label="ค้นหาด่าน คลิป หนังสือ วิชา BU หรือเมนู"
           role="combobox" aria-expanded="true" aria-controls="jump-list" aria-autocomplete="list"
           autoCapitalize="off" autoComplete="off" enterKeyHint="go" spellCheck={false}
           aria-activedescendant={selected ? `jump-${at}` : undefined}

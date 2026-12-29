@@ -74,7 +74,14 @@ function DisplayPanel() {
   </section>;
 }
 
-function PlanPanel() {
+function PlanPanel({section}:{section?:string}) {
+  const panel=useRef<HTMLElement>(null);
+  const chosen=section==='bu' || section==='dates';
+  useEffect(()=>{
+    if (!chosen) return;
+    const frame=requestAnimationFrame(()=>panel.current?.scrollIntoView({block:'start',behavior:'instant'}));
+    return ()=>cancelAnimationFrame(frame);
+  },[chosen,section]);
   const { s, setSettings } = useStore();
   const profile = s.profile;
   const terms = useMemo(()=>myPlan(profile),[profile]);
@@ -92,7 +99,7 @@ function PlanPanel() {
     setInvalid('');
     setProfile({termDates:rest});
   };
-  return <section className="camp-paper pref-panel">
+  return <section ref={panel} className="camp-paper pref-panel" style={{scrollMarginTop:16}}>
     <div className="camp-row">
       <h2><Icon name="book"/>แผนเรียน BU</h2>
       <a className="pref-link" href="#/plan">ดูแผน<Icon name="next" size={15}/></a>
@@ -113,7 +120,7 @@ function PlanPanel() {
       </label>
     </div>
     <p>{totalCredits(terms)} หน่วยกิต · {terms.length} ภาคการศึกษา</p>
-    <details className="pref-dates">
+    <details className="pref-dates" open={section==='dates'}>
       <summary><Icon name="calendar" size={18}/>ปรับวันเปิดและปิดภาค<Icon name="down" size={16}/></summary>
       <p>ปี 1 อ้างอิงปฏิทิน BU ปีการศึกษา 2570 และตารางเรียนรุ่น 1/1 ส่วนปี 2–4 เป็นค่าประมาณ ปรับได้เมื่อมหาวิทยาลัยประกาศ</p>
       {terms.map(t=>{
@@ -217,7 +224,7 @@ function DataPanel() {
   </section>;
 }
 
-export default function SettingsPage() {
+export default function SettingsPage({section}:{section?:string}) {
   return <div className="camp-page preferences">
     <header className="camp-row">
       <h1>ตั้งค่า</h1>
@@ -230,7 +237,7 @@ export default function SettingsPage() {
       </div>
       <div className="camp-stack">
         <DisplayPanel/>
-        <PlanPanel/>
+        <PlanPanel section={section}/>
       </div>
     </div>
     <DataPanel/>

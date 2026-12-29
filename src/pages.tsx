@@ -1,230 +1,144 @@
-import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
-// Home teaser for the A2→B2 course, kept out of the first download
-const B2Teaser = lazy(() => import('./B2Page').then((m) => ({ default: m.B2Teaser })));
-import { useStore, dateKey } from './store';
+import { useStore } from './store';
 import { usePlan, readiness } from './usePlan';
-import { TRACKS, ESTIMATE_NOTE, SLOTS, SLOT_RULE_TH, calendar, courseByCode, itemCode, slotOptions, termOfCourse, totalCredits, type PlanItem, type Term } from './curriculum';
+import { SLOTS, SLOT_RULE_TH, calendar, courseByCode, slotOptions, termOfCourse, totalCredits, type PlanItem, type Term, type CalTermId } from './curriculum';
 import { unitHeading } from './courseOutline';
-import { timetable, nextClass, DAY_TH } from './timetable';
+import { timetable, hasTimetable } from './timetable';
 import { daysBetween, thaiDate, thaiRange } from './dates';
-import type { TermStatus } from './schedule';
-import { Pip } from './characters';
-import { Card, Check, go } from './ui';
-import { sfx } from './audio';
-import { reducedMotion } from './motion';
+import type { TermStatus, Schedule } from './schedule';
+import { Icon } from './Icon';
+import { Companion } from './Companion';
+import { CampusHeader, useCampusClock, useCampusList, courseName, Ready } from './CampusShell';
+import CampusWeek, { NextClass } from './CampusWeek';
+import { searchPlan } from './campusPlan';
 
-const PIP_LINES = ['วันนี้ไม่ต้องเก่ง แค่เริ่ม', 'เตรียมโจทย์ไว้ 6 ข้อแล้ว', 'มีข้อพูดด้วย 1 ประโยค'];
-const WEEK = ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'];
-let arrived = false;
+const STATUS:Record<TermStatus,string> = {
+  'pre-study':'เตรียมล่วงหน้า', now:'กำลังเรียน', past:'จบภาคแล้ว', later:'ภาคถัดไป',
+};
+const shortTerm = (t:Term) => t.label.replace(/^ปี \d+ /,'');
 
-const STATUS: Record<TermStatus, string> = { 'pre-study': 'กำลังเตรียม', now: 'กำลังเรียน', past: 'ผ่านแล้ว', later: 'ภายหลัง' };
-const shortTerm = (t: Term) => t.label.replace(/^ปี \d+ /, '');
-
-export const courseName = (code: string) => courseByCode(code)?.name_th ?? code;
-
-/* ---------------- วันนี้ ---------------- */
-export function Home() {
-  const { p, s } = useStore();
-  const { sched, terms } = usePlan();
-  const today = p.days[dateKey()]?.done ?? [];
-  const ranToday = today.includes('quick-run');
-  const [arrive, setArrive] = useState(() => !arrived && !reducedMotion());
-  useEffect(() => { arrived = true; const t = setTimeout(() => setArrive(false), 2600); return () => clearTimeout(t); }, []);
-  const line = PIP_LINES[(daysBetween('2026-01-01', dateKey()) + (p.runs?.length ?? 0)) % PIP_LINES.length];
-  const monday = Date.now() - ((new Date().getDay() + 6) % 7) * 86400000;
-  const week = WEEK.map((d, k) => {
-    const key = dateKey(monday + k * 86400000);
-    return { d, key, done: (p.days[key]?.done.length ?? 0) > 0, today: key === dateKey() };
-  });
-  const next = sched.nextStart;
-  const preparing = terms.filter((t) => sched.termStatus[t.id] === 'pre-study');
-  return (
-    <div className={`home ${arrive ? 'arrive' : ''}`} onPointerDown={() => arrive && setArrive(false)}>
-      <section className="entry">
-        <div className="entry-copy">
-          {s.name && <p className="kicker">สวัสดี {s.name}</p>}
-          <h1 className="riso" data-text={ranToday ? 'ครบแล้ว\nวันนี้' : 'วันนี้\nเอาแค่\n2 นาที'}>
-            {ranToday ? <><span>ครบแล้ว</span><span>วันนี้</span></> : <><span>วันนี้</span><span>เอาแค่</span><span>2 นาที</span></>}
-          </h1>
-          <p className="entry-sub">{ranToday ? 'จะเล่นอีกรอบก็ได้ หรือพักเลยก็ได้' : 'โจทย์ไว ๆ จากวิชาที่กำลังเตรียม กับพูด 1 ประโยค จบแล้วนับว่าวันนี้ทำแล้ว'}</p>
-          <ol className="week" aria-label="7 วันของสัปดาห์นี้">
-            {week.map((w) => <li key={w.key} className={`${w.done ? 'done' : ''} ${w.today ? 'today' : ''}`}><span className="week-d">{w.d}</span><span className="week-box">{w.done && <Check size={16} />}</span></li>)}
-          </ol>
+function Preparation({sched}:{sched:Schedule}) {
+  const {p}=useStore();
+  const due=sched.todayUnits.find(q=>!p.units[q.unitId]);
+  const q=due ?? sched.queue.find(q=>!p.units[q.unitId]);
+  const heading=q && unitHeading(q.unitId);
+  const {pace,nextDue}=sched;
+  const done=!!sched.todayUnits.length && !due;
+  return <section className="bu-prep camp-paper">
+    <div>
+      <span className="bu-label"><Icon name={done?'check':'book'} size={18}/>
+        {done?'ครบเป้าวันนี้แล้ว':due?'เตรียมเรียนวันนี้':nextDue?'รอบถัดไป '+thaiDate(nextDue,false):'ทบทวนวิชาของฉัน'}
+      </span>
+      {q && heading ? <>
+        <h2>{heading.title_th}</h2>
+        <p>{q.code} · {courseName(q.code)}</p>
+        <div className="bu-cta">
+          <a className="bu-button" data-start-audio href={'#/course/'+q.code+'/'+q.unitId}>
+            <Icon name="play" size={17}/>{due?'เริ่มเรียน':'เรียนล่วงหน้า'} · {heading.minutes} นาที
+          </a>
+          {pace && <small>{pace.everyDays>1?'1 หน่วยทุก '+pace.everyDays+' วัน':'วันละ '+pace.perDay+' หน่วย'}</small>}
         </div>
-        <div className="entry-go">
-          <button className={`go ${ranToday ? 'small' : ''}`} onClick={() => { sfx('tap'); go('/run'); }}>
-            <span className="go-dots" aria-hidden="true" />
-            <span className="go-face"><b>{ranToday ? 'อีกรอบ' : 'เริ่ม'}</b><small>2 นาที</small></span>
-          </button>
-          <div className="pip-perch" aria-hidden="true">
-            <span className="pip-say">{ranToday ? 'พรุ่งนี้เจอกันนะ' : line}</span>
-            <Pip size={92} mood={ranToday ? 'wow' : 'happy'} still />
-          </div>
+      </> : <>
+        <h2>ไม่มีหน่วยที่ต้องเตรียมเพิ่ม</h2>
+        <p>เลือกวิชาด้านล่างเพื่อกลับไปฟังหรือทบทวนได้ทุกเมื่อ</p>
+      </>}
+    </div>
+    <Companion size={145} pose={done?'win':'read'} interactive/>
+  </section>;
+}
+
+export function PlanPage({week=false}:{week?:boolean}) {
+  return week?<CampusWeek/>:<MyPlan/>;
+}
+function MyPlan() {
+  const {s}=useStore();
+  const {terms,sched}=usePlan();
+  const now=useCampusClock();
+  const term=hasTimetable(s.profile.cohort)?terms.find(t=>t.id===timetable.half):undefined;
+  const years=[...new Set(terms.map(t=>t.year))];
+  const order=new Map(terms.map((t,i)=>[t.id,i]));
+  const current=terms.find(t=>t.end>=now.date)?.year??years[years.length-1];
+  const {filters:{year,query},setFilters,follow}=useCampusList('/plan',{year:current,query:''});
+  const results=searchPlan(terms,year,query);
+  const count=results.reduce((sum,t)=>sum+t.rows.length,0);
+  const search=(value:string)=>setFilters({year:value && !query ? 0 : year,query:value});
+  return <div className="bu-page camp-page" onClick={follow}>
+    <CampusHeader route="/plan" title="แผนเรียน BU"/>
+    <div className="bu-preview">
+      <Preparation sched={sched}/>
+      {term ? <NextClass now={now} term={term} compact/> :
+        <a className="camp-paper bu-next" href="#/calendar">
+          <span className="bu-label"><Icon name="calendar"/>ปฏิทินการศึกษา</span>
+          <h2>{sched.nextStart?.term.label??'ดูวันสำคัญ'}</h2>
+          {sched.nextStart && <p>เริ่ม {thaiDate(sched.nextStart.term.start)}
+            {sched.nextStart.term.edited?' · ปรับเอง':sched.nextStart.term.estimate?' · ประมาณการ':''}</p>}
+          <strong>ดูปฏิทิน BU<Icon name="next"/></strong>
+        </a>}
+    </div>
+    <section className="bu-directory">
+      <div className="camp-row">
+        <h2>รายวิชาตามแผน</h2>
+        <small>รวม {totalCredits(terms)} หน่วยกิต</small>
+      </div>
+      <div className="bu-filters">
+        <div className="bu-years" role="group" aria-label="เลือกชั้นปี">
+          {[...years,0].map(y=><button key={y} aria-pressed={year===y} onClick={()=>setFilters({year:y,query})}>
+            {y?'ปี '+y:'ทุกปี'}
+          </button>)}
         </div>
-      </section>
-
-      <section className="today-grid">
-        {next && (
-          <div className="countdown">
-            <p className="count-n"><b>{next.days}</b> วัน</p>
-            <p className="count-what">ถึงวันเปิด{shortTerm(next.term)} <span className="nowrap">{thaiDate(next.term.start)}</span></p>
-            {!next.term.startKnown && <p className="est">{ESTIMATE_NOTE}</p>}
+        <div className="bu-search">
+          <Icon name="search" size={19}/>
+          <input type="text" value={query} placeholder="รหัสหรือชื่อวิชา" aria-label="ค้นหาวิชาในแผน"
+            onChange={e=>search(e.target.value)} onKeyDown={e=>{if(e.key==='Escape') search('');}}/>
+          {query && <button onClick={()=>search('')} aria-label="ล้างคำค้น"><Icon name="close" size={17}/></button>}
+        </div>
+      </div>
+      <p aria-live="polite" className={query?'bu-note':'sr-only'}>
+        {query?'พบ '+count+' รายการ'+(year?' ในปี '+year:' จากทุกปี'):'แสดง '+count+' รายการ'}
+      </p>
+      {!results.length && <div className="camp-paper bu-empty">
+        <h3>ไม่พบวิชาในแผนที่เลือก</h3>
+        {year!==0 && <button className="camp-quiet" onClick={()=>setFilters({year:0,query})}>ค้นหาทุกปี</button>}
+        <a href="#/advisor" className="camp-link">ดูตัวเลือกวิชาอื่น<Icon name="next" size={16}/></a>
+      </div>}
+      {years.map(y=>{
+        const matching=results.filter(({term})=>term.year===y);
+        if (!matching.length) return null;
+        const credit=totalCredits(terms.filter(t=>t.year===y));
+        return <section key={y} className="bu-year">
+          <div className="camp-row">
+            <h3>ปี {y} · ปีการศึกษา {2569+y}</h3>
+            <small>{credit} หน่วยกิตทั้งปี</small>
           </div>
-        )}
-        <PrepCard />
-      </section>
-
-      <Suspense fallback={null}><B2Teaser /></Suspense>
-      <ClassCard />
-
-      {preparing.length > 0 && (
-        <section>
-          <h2 className="section-title"><span>วิชาที่กำลังเตรียม</span><span>{preparing.map(shortTerm).join(' + ')}</span></h2>
-          <ul className="prep-courses">
-            {preparing.flatMap((t) => t.items).map((it) => {
-              const code = itemCode(it);
-              if (!code) return null;
-              const r = readiness(p, code);
-              return <li key={code}><a href={`#/course/${code}`}><span className="code">{code}</span><span className="pc-name">{courseName(code)}</span><Ready r={r} /></a></li>;
-            })}
-          </ul>
-        </section>
-      )}
-
-      {ranToday && !today.includes('daily-q') && (
-        <button className="dare wide" onClick={() => go('/daily')}>
-          <span className="dare-text"><small>ท้าเล็ก ๆ 30 วินาที</small><b>ตอบคำถามฝึกพูด 1 ข้อ</b><span>ซ้อมให้คลาส EN101 / ENL111 · ไม่มีถูกผิด พูด 1 ประโยคก็นับ</span></span>
-        </button>
-      )}
-
-      <section className="contents">
-        <h2 className="section-title"><span>ทางลัด</span></h2>
-        <ol className="toc">
-          {[
-            { path: '/plan', label: 'แผน 4 ปีของฉัน', note: `${totalCredits(terms)} หน่วยกิต` },
-            { path: '/calendar', label: 'ปฏิทินการศึกษา 2570', note: 'วันลงทะเบียน เปิดภาค' },
-            { path: '/speak', label: 'ฝึกพูดสำหรับคลาส', note: 'EN101 · ENL111' },
-            { path: '/videos', label: 'คลิปไวยากรณ์พร้อมซับ', note: 'ENL101 · ENL102' },
-            { path: '/vocab', label: 'คลังศัพท์ที่เก็บไว้', note: 'จากคลิป' },
-            { path: '/learn', label: 'วิธีเรียนให้จำ', note: 'จากงานวิจัย' },
-          ].map((x, k) => <li key={x.path}><a href={`#${x.path}`}><span className="toc-n">{String(k + 1).padStart(2, '0')}</span><span className="toc-label">{x.label}</span><span className="toc-note">{x.note}</span></a></li>)}
-        </ol>
-      </section>
-    </div>
-  );
-}
-
-/** Today's pre-study unit, or when the next one is due. */
-function PrepCard() {
-  const { p } = useStore();
-  const { sched } = usePlan();
-  const unitLink = (id: string, code: string) => go(`/course/${code}/${id}`);
-  const first = sched.todayUnits[0];
-  const pace = sched.pace;
-  const paceText = pace && (pace.perDay > 1 ? `วันละ ${pace.perDay} หน่วย` : pace.everyDays > 1 ? `1 หน่วยทุก ${pace.everyDays} วัน` : 'วันละ 1 หน่วย');
-  if (first) {
-    const todo = sched.todayUnits.filter((q) => !p.units[q.unitId]);
-    const u = unitHeading((todo[0] ?? first).unitId);
-    const after = sched.queue.find((q) => !p.units[q.unitId] && !sched.todayUnits.includes(q));
-    if (!todo.length) return (
-      <div className="prep done">
-        <span className="eyebrow">เตรียมวันนี้</span>
-        <p className="prep-title"><Check size={22} /> หน่วยของวันนี้เสร็จแล้ว</p>
-        <p className="small muted">ตามแผน {paceText} ก็ทันเปิดภาค</p>
-        {after && <button onClick={() => unitLink(after.unitId, after.code)}>ทำล่วงหน้าอีกหน่วย: {after.code} {unitHeading(after.unitId)?.title_th}</button>}
-      </div>
-    );
-    const q = todo[0];
-    return (
-      <div className="prep">
-        <span className="eyebrow">เตรียมวันนี้{todo.length > 1 ? ` (${todo.length} หน่วย)` : ''}</span>
-        <p className="prep-course"><span className="code">{q.code}</span> {courseName(q.code)}</p>
-        <p className="prep-title">{u?.title_th}</p>
-        <p className="small muted">{u?.title_en} · ประมาณ {u?.minutes} นาที · แผน {paceText}</p>
-        <button className="primary" onClick={() => unitLink(q.unitId, q.code)}>เริ่มหน่วยนี้ →</button>
-      </div>
-    );
-  }
-  const nextUnit = sched.queue.find((q) => !p.units[q.unitId]);
-  if (nextUnit) return (
-    <div className="prep rest">
-      <span className="eyebrow">เตรียมวันนี้</span>
-      <p className="prep-title">วันนี้ไม่มีหน่วยใหม่ พักได้</p>
-      <p className="small muted">หน่วยถัดไป {nextUnit.code} {unitHeading(nextUnit.unitId)?.title_th} ถึงคิว{sched.nextDue ? ` ${thaiDate(sched.nextDue, false)}` : ''} · แผน {paceText}</p>
-      <button onClick={() => unitLink(nextUnit.unitId, nextUnit.code)}>ทำล่วงหน้าเลยก็ได้</button>
-    </div>
-  );
-  return (
-    <div className="prep rest">
-      <span className="eyebrow">เตรียมวันนี้</span>
-      <p className="prep-title">เนื้อหาเตรียมตัวกำลังมา</p>
-      <p className="small muted">วิชาของภาคถัดไปยังไม่มีหน่วยเตรียมตัว ระหว่างนี้ Quick Run ใช้บทเรียนไวยากรณ์พื้นฐานไปก่อน และดูคำอธิบายรายวิชาได้ในแผน 4 ปี</p>
-      <button onClick={() => go('/plan')}>ดูแผน 4 ปี</button>
-    </div>
-  );
-}
-
-export function Ready({ r }: { r: number | null }) {
-  if (r === null) return <span className="ready none">ยังไม่มีเนื้อหา</span>;
-  const pct = Math.round(r * 100);
-  return <span className={`ready ${pct === 100 ? 'full' : ''}`} style={{ '--r': r } as CSSProperties} aria-label={`พร้อม ${pct}%`}><i aria-hidden="true" /><b>{pct}%</b></span>;
-}
-
-/* ---------------- แผน 4 ปี ---------------- */
-export function PlanPage() {
-  const { s } = useStore();
-  const { terms, sched } = usePlan();
-  const years = [...new Set(terms.map((t) => t.year))];
-  const order = new Map(terms.map((t, i) => [t.id, i]));
-  return (
-    <div className="plan-page">
-      <p className="eyebrow">{s.profile.cohort === '2' ? 'รุ่น 2' : `รุ่น ${s.profile.cohort}`} · {TRACKS[s.profile.track]}</p>
-      <h1 className="page-title">แผน 4 ปีของฉัน</h1>
-      <p className="muted">ตาม Year Plan 2570 รวม <b>{totalCredits(terms)} หน่วยกิต</b> · เปลี่ยนรุ่นหรือแผนได้ใน <a href="#/settings">ตั้งค่า</a></p>
-      <a className="card clickable adv-cta" href="#/advisor"><b>ยังไม่รู้จะลงวิชาเลือกอะไร?</b><span>ตอบ 3 ข้อเรื่องอาชีพในฝัน แล้วดูวิชาเลือกที่เหมาะกับทุกช่อง พร้อมตัวสำรอง →</span></a>
-      <ul className="legend" aria-label="สถานะ">
-        {(['pre-study', 'now', 'later', 'past'] as TermStatus[]).map((k) => <li key={k} className={`status ${k}`}>{STATUS[k]}</li>)}
-      </ul>
-      <ol className="years">
-        {years.map((y) => {
-          const ts = terms.filter((t) => t.year === y);
-          return (
-            <li key={y} className="year">
-              <h2 className="year-head"><span className="year-n">ปี {y}</span><span className="year-be">ปีการศึกษา {2569 + y}</span><span className="year-cr">{totalCredits(ts)} หน่วยกิต</span></h2>
-              <ol className="plan-terms">
-                {ts.map((t) => (
-                  <li key={t.id} className={`plan-term ${sched.termStatus[t.id]}`}>
-                    <span className="pt-dot" aria-hidden="true" />
-                    <div className="pt-head">
-                      <h3>{shortTerm(t)}</h3>
-                      <span className={`status ${sched.termStatus[t.id]}`}>{STATUS[sched.termStatus[t.id]]}</span>
-                      <span className="pt-dates">{thaiRange(t.start, t.end)}{t.estimate && <span className="est-tag" title={ESTIMATE_NOTE}>ค่าประมาณ</span>}</span>
-                      <span className="pt-cr">{t.credits} หน่วยกิต</span>
-                    </div>
-                    <ul className="course-list">
-                      {t.items.map((it) => <PlanRow key={it.kind === 'course' ? it.code : it.id} it={it} at={order.get(t.id)!} terms={terms} order={order} />)}
-                    </ul>
-                  </li>
-                ))}
-              </ol>
-            </li>
-          );
-        })}
-      </ol>
-      <p className="small muted">วันที่ที่ไม่ได้พิมพ์ในปฏิทินของมหาวิทยาลัยเป็น{ESTIMATE_NOTE} ปี 2 ถึง 4 เลื่อนจากปฏิทิน 2570 ไปปีละ 1 ปี</p>
-    </div>
-  );
+          {matching.map(({term:t,rows})=><section key={t.id} className="bu-term camp-paper">
+            <div className="bu-term-head">
+              <h3>{shortTerm(t)}</h3>
+              <span className="bu-tag" data-status={sched.termStatus[t.id]}>{STATUS[sched.termStatus[t.id]]}</span>
+              <span>{thaiRange(t.start,t.end)}{t.edited?' · ปรับเอง':t.estimate?' · ประมาณการ':''}</span>
+              <b>{t.credits} หน่วยกิต</b>
+            </div>
+            <ul>
+              {rows.map(it=><PlanRow key={it.kind==='course'?it.code:it.id} it={it} at={order.get(t.id)!} terms={terms} order={order}/>)}
+            </ul>
+          </section>)}
+        </section>;
+      })}
+    </section>
+    <footer className="bu-note">
+      <p>อ้างอิงแผนการศึกษาปี 2570 · แถบเปอร์เซ็นต์แสดงความคืบหน้าในการเตรียมเรียนบน Early Bird</p>
+      <p>วันที่ปี 2–4 เป็นค่าประมาณ โปรดตรวจสอบกับมหาวิทยาลัยก่อนลงทะเบียน</p>
+    </footer>
+  </div>;
 }
 
 function Prereqs({ code, at, terms, order }: { code: string; at: number; terms: Term[]; order: Map<string, number> }) {
   const pre = courseByCode(code)?.prerequisite ?? [];
   if (!pre.length) return null;
   return (
-    <span className="prereqs">
+    <span className="bu-needs">
       {pre.map((x) => {
         const t = termOfCourse(terms, x);
         const ok = !!t && order.get(t.id)! < at;
-        return <a key={x} href={`#/course/${x}`} className={`prereq ${ok ? '' : 'warn'}`} title={ok ? `เรียน ${x} ใน${t!.label}` : `ต้องผ่าน ${x} ก่อน`}><span aria-hidden="true">←</span> ต้องผ่าน {x}{t ? ` (${t.label})` : ''}</a>;
+        return <a key={x} href={`#/course/${x}`} className={`bu-need ${ok ? '' : 'warn'}`} title={ok ? `เรียน ${x} ใน${t!.label}` : `ต้องผ่าน ${x} ก่อน`}><span aria-hidden="true">←</span> ต้องผ่าน {x}{t ? ` (${t.label})` : ''}</a>;
       })}
     </span>
   );
@@ -233,12 +147,12 @@ function Prereqs({ code, at, terms, order }: { code: string; at: number; terms: 
 function PlanRow({ it, at, terms, order }: { it: PlanItem; at: number; terms: Term[]; order: Map<string, number> }) {
   const { p, s, setSettings } = useStore();
   if (it.kind === 'course') return (
-    <li className="course-row">
-      <a href={`#/course/${it.code}`} className="course-link">
-        <span className="code">{it.code}</span>
-        <span className="cr-main"><b>{it.course.name_th}</b><span className="small muted">{it.course.name_en}</span></span>
-        <span className="cr-credits">{it.credits}<small>นก.</small></span>
-        <Ready r={readiness(p, it.code)} />
+    <li className="bu-course">
+      <a href={`#/course/${it.code}`} className="bu-course-link">
+        <span className="bu-code">{it.code}</span>
+        <span className="bu-title"><b>{it.course.name_th}</b><span className="bu-note">{it.course.name_en}</span></span>
+        <span className="bu-credits">{it.credits}<small>นก.</small></span>
+        <Ready r={readiness(p, it.code)} /><Icon name="next" size={16}/>
       </a>
       <Prereqs code={it.code} at={at} terms={terms} order={order} />
     </li>
@@ -246,14 +160,14 @@ function PlanRow({ it, at, terms, order }: { it: PlanItem; at: number; terms: Te
   const choose = (v: string) => setSettings({ profile: { ...s.profile, slots: { ...s.profile.slots, [it.id]: v } } });
   const options = slotOptions(it.slot);
   return (
-    <li className="course-row slot">
-      <div className="slot-head">
-        <span className="code slot-code">{it.id}</span>
-        <span className="cr-main"><b>{SLOTS[it.slot].th}</b><span className="small muted">{it.label} · ยังเลือกได้</span></span>
-        <span className="cr-credits">{it.credits}<small>นก.</small></span>
+    <li className="bu-course slot">
+      <div className="bu-slot-head">
+        <span className="bu-code">{it.id}</span>
+        <span className="bu-title"><b>{SLOTS[it.slot].th}</b><span className="bu-note">{it.label} · {it.choice?'เลือกแล้ว':'รอเลือก'}</span></span>
+        <span className="bu-credits">{it.credits}<small>นก.</small></span>
       </div>
-      <label className="slot-pick">
-        <span className="sr">เลือกวิชาสำหรับ {it.label}</span>
+      <label className="bu-pick">
+        <span className="sr-only">เลือกวิชาสำหรับ {it.label}</span>
         {options.length ? (
           <select value={it.choice ?? ''} onChange={(e) => choose(e.target.value)}>
             <option value="">ยังไม่เลือก</option>
@@ -263,50 +177,12 @@ function PlanRow({ it, at, terms, order }: { it: PlanItem; at: number; terms: Te
           </select>
         ) : <input value={it.choice ?? ''} placeholder="พิมพ์ชื่อวิชาที่เลือก" onChange={(e) => choose(e.target.value)} />}
       </label>
-      {it.course ? <a className="small" href={`#/course/${it.course.code}`}>ดูคำอธิบาย {it.course.code} →</a> : <p className="small muted slot-rule">{SLOT_RULE_TH[it.slot]} <a href="#/advisor">ให้ Jev ช่วยเลือก →</a></p>}
+      {it.course ? <a className="camp-link" href={`#/course/${it.course.code}`}>ดูคำอธิบาย {it.course.code} →</a> : <p className="bu-note">{SLOT_RULE_TH[it.slot]} <a href="#/advisor">ดูคำแนะนำ →</a></p>}
       {it.course && <Prereqs code={it.course.code} at={at} terms={terms} order={order} />}
     </li>
   );
 }
 
-/** Cohort 1/1's real weekly classes for term 1/1, with the next one counted down. */
-function ClassCard() {
-  const { terms } = usePlan();
-  const term = terms.find((t) => t.id === timetable.half);
-  if (!term) return null;
-  const now = new Date();
-  const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-  const next = nextClass(dateKey(), time, term);
-  if (!next && dateKey() > term.end) return null;
-  const days = next ? daysBetween(dateKey(), next.date) : 0;
-  return (
-    <section className="card class-card">
-      <h2>ตารางเรียน{shortTerm(term)} <small className="muted">{thaiRange(term.start, term.end)}</small></h2>
-      {next && (
-        <p className="class-next">
-          <span className="next-tag">คาบถัดไป</span>
-          <b>{next.slot.code} {courseName(next.slot.code)}</b>
-          <span>{DAY_TH[next.slot.day]} {thaiDate(next.date)} · {next.slot.start}–{next.slot.end} · ห้อง {next.slot.room}</span>
-          <span className="cal-when">{days === 0 ? 'วันนี้' : `อีก ${days} วัน`}</span>
-        </p>
-      )}
-      <ol className="class-week">
-        {timetable.classes.map((c) => (
-          <li key={`${c.code}-${c.day}-${c.start}`}>
-            <span className="class-day">{DAY_TH[c.day]}</span>
-            <span className="class-time">{c.start}–{c.end}</span>
-            <a href={`#/course/${c.code}`}><b>{c.code}</b> {courseName(c.code)}</a>
-            <small className="muted">กลุ่ม {c.section} · ห้อง {c.room}</small>
-          </li>
-        ))}
-      </ol>
-      <p className="small muted">{timetable.rooms_th} · {timetable.exams_th}</p>
-    </section>
-  );
-}
-
-/* ---------------- ปฏิทิน ---------------- */
-type CalTermId = (typeof calendar.terms)[number]['id'];
 const cellEnd = (c: { from: string; to?: string }) => c.to ?? c.from;
 const countdown = (today: string, c: { from: string; to?: string }) => {
   if (c.from <= today && today <= cellEnd(c)) return c.to ? 'อยู่ในช่วงนี้' : 'วันนี้';
@@ -315,55 +191,58 @@ const countdown = (today: string, c: { from: string; to?: string }) => {
 };
 
 export function CalendarPage() {
-  const { terms, today } = usePlan();
+  const { terms } = usePlan();
+  const {date:today} = useCampusClock();
+  const {filters,setFilters,follow}=useCampusList('/calendar',{term:'' as CalTermId|''});
   // the first date that has not finished yet, across the whole table
   const upcoming = calendar.rows
     .flatMap((r) => calendar.terms.flatMap((t) => (r.cells[t.id] ?? []).map((c) => ({ r, t, c }))))
     .filter((x) => cellEnd(x.c) >= today)
     .sort((a, b) => (a.c.from < b.c.from ? -1 : a.c.from > b.c.from ? 1 : 0))[0];
-  const [term, setTerm] = useState<CalTermId>(upcoming?.t.id ?? '1');
+  const term=filters.term || upcoming?.t.id || '1';
   const { s } = useStore();
   const fresh = s.profile.cohort === '1/1' ? calendar.freshman : null;
   const prep = terms.find((t) => t.season === 't1-1' && t.year === 1);
   return (
-    <div className="calendar-page">
-      <h1 className="page-title">ปฏิทินการศึกษา 2570</h1>
-      <p className="muted">ระดับปริญญาตรี ภาคการศึกษาที่ 1/2570 ถึงภาคฤดูร้อน/2570 ตามตารางของมหาวิทยาลัย {calendar.note_th} · ที่มา <a href="https://www.bu.ac.th/th/calendar/bachelor-degree/2027" target="_blank" rel="noreferrer">bu.ac.th/th/calendar</a> (ข้อมูลล่าสุด ณ วันที่ 9 พ.ย. 2569)</p>
+    <div className="bu-page camp-page" onClick={follow}>
+      <CampusHeader title="ปฏิทิน BU 2570" route="/calendar"/>
+      {upcoming && <div className="bu-due camp-paper">
+        <span className="bu-label"><Icon name="calendar" size={18}/>กำหนดการใกล้ที่สุด</span>
+        <h2>{upcoming.r.th}</h2>
+        <p>{upcoming.t.th} · {upcoming.c.text}{upcoming.c.time ? ' '+upcoming.c.time : ''}</p>
+        <b>{countdown(today,upcoming.c)}</b>
+      </div>}
       {fresh && (
-        <section className="card cal-fresh">
+        <section className="camp-paper bu-fresh">
           <h2>{fresh.th}</h2>
           <p>{fresh.how_th}</p>
-          <ol className="cal-fresh-list">
+          <ol className="bu-fresh-list">
             {fresh.items.map((it) => {
               const past = (it.to ?? it.from) < today && it.precision !== 'unknown';
               return (
                 <li key={it.th} className={past ? 'past' : ''}>
-                  <span className="cal-date">{it.text}</span>
+                  <span className="bu-date">{it.text}</span>
                   <span>
                     <b>{it.th}</b>
-                    {it.precision !== 'day' && <span className="est-tag">{it.precision === 'month' ? 'รู้แค่เดือน' : 'ยังไม่ประกาศ'}</span>}
-                    {it.precision === 'day' && <span className="cal-when">{countdown(today, it)}</span>}
+                    {it.precision !== 'day' && <span className="bu-tag">{it.precision === 'month' ? 'รู้แค่เดือน' : 'ยังไม่ประกาศ'}</span>}
+                    {it.precision === 'day' && <span className="bu-when">{countdown(today, it)}</span>}
                     {it.note_th && <small>{it.note_th}</small>}
                   </span>
                 </li>
               );
             })}
           </ol>
-          {prep && <p className="small">ระบบใช้วันภาค 1/1 เป็น {thaiRange(prep.start, prep.end)}{prep.edited ? ' (ตามที่คุณแก้)' : prep.estimate ? ` (${ESTIMATE_NOTE})` : ' (ตามตารางเรียนที่ได้รับ)'} <button className="link" onClick={() => go('/settings')}>แก้วัน</button></p>}
+          {prep && <p className="bu-note">ระบบใช้วันภาค 1/1 เป็น {thaiRange(prep.start, prep.end)}{prep.edited ? ' (ตามที่คุณแก้)' : prep.estimate ? ' (ประมาณการ)' : ' (ตามตารางเรียนที่ได้รับ)'} <a href="#/settings/dates">ปรับวัน</a></p>}
         </section>
       )}
-      {upcoming && (
-        <div className="cal-next">
-          <span className="next-tag">ถัดไป</span>
-          <b>{upcoming.r.th}</b>
-          <span>{upcoming.t.th} · {upcoming.c.text}{upcoming.c.time ? ` ${upcoming.c.time}` : ''}</span>
-          <span className="cal-when">{countdown(today, upcoming.c)}</span>
-        </div>
-      )}
-      <div className="tabs cal-tabs" role="tablist" aria-label="เลือกภาคการศึกษา">
-        {calendar.terms.map((t) => <button key={t.id} role="tab" aria-selected={t.id === term} className={t.id === term ? 'on' : ''} onClick={() => setTerm(t.id)}>{t.th.replace('ภาคการศึกษาที่ ', 'ภาค ').replace('ภาคฤดูร้อน', 'ฤดูร้อน')}</button>)}
+      <section className="bu-calendar camp-paper">
+      <h2>ปฏิทินปริญญาตรี</h2>
+      <div className="bu-cal-tabs" role="group" aria-label="เลือกภาคการศึกษา">
+        {calendar.terms.map(t=><button key={t.id} aria-pressed={t.id===term} onClick={()=>setFilters({term:t.id})}>
+          {t.id==='S'?'ฤดูร้อน':'ภาค '+t.id}
+        </button>)}
       </div>
-      <table className="cal-table" data-term={term}>
+      <table className="bu-table" data-term={term}>
         <thead>
           <tr><th scope="col">กำหนดการ</th>{calendar.terms.map((t) => <th key={t.id} scope="col" data-t={t.id}>{t.th}</th>)}</tr>
         </thead>
@@ -379,10 +258,10 @@ export function CalendarPage() {
                       const past = cellEnd(c) < today;
                       const isNext = upcoming?.c === c;
                       return (
-                        <div key={c.text} className={`cal-cell ${past ? 'past' : ''} ${isNext ? 'next' : ''}`}>
-                          <span className="cal-date">{c.text}</span>
+                        <div key={c.text} className={`bu-cell ${past ? 'past' : ''} ${isNext ? 'next' : ''}`}>
+                          <span className="bu-date">{c.text}</span>
                           {c.time && <span className="cal-time">{c.time}</span>}
-                          <span className="cal-when">{countdown(today, c)}</span>
+                          <span className="bu-when">{countdown(today, c)}</span>
                         </div>
                       );
                     })}
@@ -393,7 +272,11 @@ export function CalendarPage() {
           ))}
         </tbody>
       </table>
-      <p className="small muted">วันสอบกลางภาค ปลายภาค และวันปฐมนิเทศไม่อยู่ในปฏิทินนี้ ดูประกาศของมหาวิทยาลัยหรือ registration.bu.ac.th</p>
+      </section>
+      <footer className="bu-note">
+        <p>ข้อมูลปฏิทิน ณ 9 พ.ย. 2569 · <a href="https://www.bu.ac.th/th/calendar/bachelor-degree/2027" target="_blank" rel="noreferrer">ที่มา มหาวิทยาลัยกรุงเทพ ↗</a> {calendar.note_th}</p>
+        <p>ติดตามวันสอบและวันปฐมนิเทศจากประกาศคณะหรือระบบลงทะเบียน BU</p>
+      </footer>
     </div>
   );
 }

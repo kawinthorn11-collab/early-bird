@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import worker from '../worker/index.js';
 import { addDays } from '../src/dates';
+import campusPrompts from '../content/campus-listening.json';
 import firstShift from '../content/b2/first-shift.json';
 import scenes from '../content/shift.json';
 import editions from '../content/editions.json';
@@ -68,6 +69,7 @@ try {
   assert.equal(created['ทวนแล้ว'].checkbox,true);
   assert.deepEqual(calls,['POST /databases/example/query']);
   for(const path of [...firstShift.map(item=>'/path/roles/denali/'+item.key),'/path/roles/G03-1','/path/roles/T03-2','/path/roles/I46-3','/path/review','/guide/1','/guide/12','/mini/welcome','/unit/12','/ep/C01','/ep/C01/minute','/ep/V35/minute','/mock/M01','/clip/0l5c_7w-aUI','/words/review',
+    ...Object.keys(campusPrompts).map(id=>'/course/'+id.split('-')[0]+'/'+id),
     ...scenes.map(r=>'/mini/'+r.id),...editions.map(b=>'/read/'+b.id+'/9')]) {
     // Vary the synthetic address so this URL-allowlist test is independent of the IP rate limiter.
     created=null;
@@ -77,7 +79,8 @@ try {
     assert.equal(r.status,200,path);
     assert.equal(created['เปิดแบบฝึก'].url,base+path);
   }
-  for(const path of ['/path/roles/denali/C01-1','/path/roles/denali/T03-2?text=private','/path/roles/G03-1?text=private','/path/roles/T03-4','/path/roles/G02-1/../','/path/roles/note','/ep/C01/minute?q=x','/ep/C01/minute/../','/ep/C001/minute','/path/review/../','/path/review?x=1','/read/pdf-../4','/check/13','/check/0','/read/1234?x=11','https://x.invalid/','/mini/../../','//shift/aaa']) {
+  for(const path of ['/course/GE011/GE011-U1?private=1','/course/GE012/GE011-U1','/course/GE011/GE011-U999','/course/GE011/GE011-U1/extra','/course/constructor/constructor',
+    '/path/roles/denali/C01-1','/path/roles/denali/T03-2?text=private','/path/roles/G03-1?text=private','/path/roles/T03-4','/path/roles/G02-1/../','/path/roles/note','/ep/C01/minute?q=x','/ep/C01/minute/../','/ep/C001/minute','/path/review/../','/path/review?x=1','/read/pdf-../4','/check/13','/check/0','/read/1234?x=11','https://x.invalid/','/mini/../../','//shift/aaa']) {
     created=null;
     assert.equal((await post({...event,path,due:'2026-02-31'})).status,200);
     assert.equal(created['เปิดแบบฝึก'],undefined);

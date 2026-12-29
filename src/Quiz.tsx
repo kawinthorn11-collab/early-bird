@@ -47,7 +47,7 @@ export function QuestionCard({ q, onAnswered, context, selected }: { q: MCQ; sel
     const node = card.current;
     const view = node?.closest<HTMLElement>('.docked .study-viewport');
     const info = node?.querySelector('.explain');
-    if (!node?.closest('.cw-quiz,.cw-revise') || !view || !info) return;
+    if (!node?.closest('.cw-quiz,.cw-revise,.bu-quiz') || !view || !info) return;
     // Wait for the parent to restore this question. Keep the start of a long explanation visible.
     const frame = requestAnimationFrame(() => {
       const panel = view.getBoundingClientRect();

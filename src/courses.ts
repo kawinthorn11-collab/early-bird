@@ -1,6 +1,6 @@
 // Pre-study content per course (content/courses/<CODE>.json, see content/COURSE_SCHEMA.md). A course may have no file yet.
-import { lessonById, lessons, interview } from './content';
-import type { InterviewQ, Lesson, MCQ } from './types';
+import { lessons } from './content';
+import type { MCQ } from './types';
 
 export type UnitCard = { title_th: string; body_th: string; example?: string };
 export type CourseUnit = {
@@ -19,9 +19,7 @@ const unitIndex = new Map([...byCode.values()].flatMap((c) => c.units.map((u) =>
 export const unitById = (id: string) => unitIndex.get(id)?.unit;
 export const courseOfUnit = (id: string) => unitIndex.get(id)?.code ?? id.replace(/-U\d+$/, '');
 
-/** Old grammar lessons and interview questions a unit reuses, skipping ids that do not exist. */
-export const lessonsOf = (u: CourseUnit): Lesson[] => (u.lessons ?? []).flatMap((id) => lessonById(id) ?? []);
-export const interviewOf = (u: CourseUnit): InterviewQ[] => (u.interview ?? []).flatMap((id) => interview.questions.find((q) => q.id === id) ?? []);
+export { lessonsOf, interviewOf } from './courseReferences';
 
 /** Every MCQ the app can ask: all course units plus all grammar lessons. Review of a missed item draws from here. */
 export const allMcqs: MCQ[] = [...[...byCode.values()].flatMap((c) => c.units.flatMap((u) => u.questions)), ...lessons.flatMap((l) => l.questions)];

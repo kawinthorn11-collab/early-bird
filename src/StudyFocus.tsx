@@ -52,6 +52,7 @@ const ROUTE_LABEL: Record<string, string> = {
   'shift-loop': 'ฝึกที่ร้านเดนาลี',
   radio: 'วิทยุฝึกฟังเดินเล่น',
   games: 'มินิเกม',
+  course: 'เตรียมเรียน BU',
   ear: 'เกมฝึกฟัง',
   ep: 'บทเรียนหลัก',
   read: 'ห้องอ่านหนังสือ',
@@ -66,10 +67,12 @@ const ROUTE_LABEL: Record<string, string> = {
 /** Minimal distraction-free top bar shown automatically in Focus Studio Mode. */
 export function FocusFlowBar({
   route,
+  exit,
   navVisible,
   onToggleNav,
 }: {
   route: string;
+  exit?: string;
   navVisible: boolean;
   onToggleNav: () => void;
 }) {
@@ -87,7 +90,7 @@ export function FocusFlowBar({
   const timerText = mins > 0
     ? `จดจ่อ ${mins} นาที`
     : `จดจ่อ ${String(secs).padStart(2, '0')} วิ`;
-  const exitTo = EXIT_TARGET[route] ?? '/';
+  const exitTo = exit ?? EXIT_TARGET[route] ?? '/';
 
   return (
     <header className="focus-flow-bar" aria-label="แถบโหมดโฟกัส">

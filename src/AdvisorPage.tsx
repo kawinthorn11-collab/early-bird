@@ -6,7 +6,8 @@ import { SLOT_RULE_TH, SLOTS } from './curriculum';
 import { goals, planSlots, rankCareers, hasAnswers, emptyAnswers, isMajorElective, JEV_MODEL, type Answers, type CourseFit, type Goal } from './advisor';
 import { HAS_SERVER } from './audio';
 import { thaiRange } from './dates';
-import { Back } from './ui';
+import { CampusHeader, useCampusList } from './CampusShell';
+import { Icon } from './Icon';
 
 const MAX_DREAMS = 3;
 
@@ -72,31 +73,42 @@ export function AdvisorPage() {
   const toggle = (k: keyof Answers, id: string) => save({ ...a, [k]: a[k].includes(id) ? a[k].filter((x) => x !== id) : [...a[k], id] });
   const careers = useMemo(() => rankCareers(a), [s.profile.advisor]);
   const plan = useMemo(() => (hasAnswers(a) ? planSlots(terms, a) : []), [s.profile.advisor, terms]);
-  const [applied, setApplied] = useState(false);
+  const {follow}=useCampusList('/advisor',{});
+  const [undo,setUndo]=useState<{id:string;before:string|undefined;after:string}[]>([]);
   const picks = plan.filter((p) => p.main);
   const changes = picks.filter((p) => s.profile.slots[p.item.id] !== p.main!.course.code);
+  const replacing=changes.filter(p=>s.profile.slots[p.item.id]);
+  const restore=()=>{
+    const slots={...s.profile.slots};
+    for (const row of undo) {
+      if (slots[row.id]!==row.after) continue;
+      if (row.before===undefined) delete slots[row.id]; else slots[row.id]=row.before;
+    }
+    setSettings({profile:{...s.profile,slots}});
+    setUndo([]);
+  };
   const apply = () => {
+    setUndo(changes.map(p=>({id:p.item.id,before:s.profile.slots[p.item.id],after:p.main!.course.code})));
     setSettings({ profile: { ...s.profile, slots: { ...s.profile.slots, ...Object.fromEntries(picks.map((p) => [p.item.id, p.main!.course.code])) } } });
-    setApplied(true);
+
   };
   const topCareers = careers.filter((c) => c.fit > 0).slice(0, 3);
 
   return (
-    <div className="advisor">
-      <Back to="/plan" />
-      <h1 className="page-title">อาชีพในฝันและวิชาเลือก</h1>
+    <div className="advisor bu-page camp-page" onClick={follow}>
+      <CampusHeader route="/advisor" title="หาแผนวิชาเลือก"/>
       <p className="muted">ตอบ 3 ข้อ แล้วดูแนวอาชีพกับวิชาเลือกทุกช่องในแผน พร้อมตัวสำรองถ้าวิชาเต็ม คะแนนความตรงมาจาก Jev ของ TypeSafe ที่อ่านคำอธิบายรายวิชาทุกวิชา</p>
 
-      <section className="card">
+      <section className="camp-paper">
         <h2>1. อาชีพในฝัน <small className="muted">เลือกได้ {MAX_DREAMS} อย่าง ยังไม่รู้ก็ข้ามได้</small></h2>
         <Chips list={goals.careers} sel={a.dreams} max={MAX_DREAMS} onToggle={(id) => toggle('dreams', id)} />
         <DreamText onCareers={(ids) => save({ ...a, dreams: ids })} />
       </section>
-      <section className="card">
+      <section className="camp-paper">
         <h2>2. ชอบทำอะไร <small className="muted">เลือกได้หลายอย่าง</small></h2>
         <Chips list={goals.interests} sel={a.interests} onToggle={(id) => toggle('interests', id)} />
       </section>
-      <section className="card">
+      <section className="camp-paper">
         <h2>3. อยากต่อยอดทักษะไหน <small className="muted">เลือกได้หลายอย่าง</small></h2>
         <Chips list={goals.skills} sel={a.skills} onToggle={(id) => toggle('skills', id)} />
       </section>
@@ -104,7 +116,7 @@ export function AdvisorPage() {
       {!hasAnswers(a) ? <p className="muted center">เลือกอย่างน้อย 1 ข้อเพื่อดูคำแนะนำ</p> : (
         <>
           {topCareers.length > 0 && (
-            <section className="card adv-careers">
+            <section className="camp-paper adv-careers">
               <h2>แนวอาชีพที่เหมาะกับคุณ</h2>
               <ol>
                 {topCareers.map((c) => (
@@ -118,7 +130,7 @@ export function AdvisorPage() {
             </section>
           )}
 
-          <section className="card adv-plan">
+          <section className="camp-paper adv-plan">
             <h2>แผนวิชาเลือกของคุณ</h2>
             <p className="small muted">ลงตัวหลักก่อน ถ้าวิชาเต็ม ไม่เปิด หรือลงไม่ทัน ให้ลงตัวสำรองตามลำดับ ข้ามวิชาที่ลงไปแล้วในช่องอื่น ดูวิชาที่เปิดจริงแต่ละเทอมที่ ursa2.bu.ac.th/seat/seat1.cfm</p>
             <ol className="adv-slots">
@@ -149,9 +161,17 @@ export function AdvisorPage() {
                 </li>
               ))}
             </ol>
+            {!!replacing.length && <div className="bu-changes">
+              <b>ถ้าใช้แผนนี้ รายวิชาที่เลือกไว้จะเปลี่ยน {replacing.length} ช่อง</b>
+              {replacing.map(p=><p key={p.item.id}>{p.item.id} · {s.profile.slots[p.item.id]} → {p.main!.course.code}</p>)}
+            </div>}
             <div className="adv-apply">
-              <button className="primary" disabled={!changes.length} onClick={apply}>{changes.length ? `ใช้ตัวหลักในแผน 4 ปี (${changes.length} ช่อง)` : 'แผน 4 ปีใช้ตัวหลักชุดนี้แล้ว'}</button>
-              {applied && <a href="#/plan">ดูแผน 4 ปี →</a>}
+              <button className="camp-action" disabled={!changes.length} onClick={apply}>{changes.length ? `ใช้ตัวหลักในแผน 4 ปี (${changes.length} ช่อง)` : 'แผน 4 ปีใช้ตัวหลักชุดนี้แล้ว'}</button>
+              {!!undo.length && <>
+                <span role="status">ปรับแผนแล้ว {undo.length} ช่อง</span>
+                <button className="camp-quiet" onClick={restore}><Icon name="repeat" size={17}/>ย้อนกลับ</button>
+                <a href="#/plan">ดูแผน 4 ปี →</a>
+              </>}
             </div>
           </section>
           <p className="small muted">คะแนนจาก Jev ({JEV_MODEL}) ซึ่งประเมินจากคำอธิบายรายวิชาในหลักสูตร ไม่ใช่คำแนะนำทางการของมหาวิทยาลัย ปรึกษาอาจารย์ที่ปรึกษาก่อนลงทะเบียน</p>

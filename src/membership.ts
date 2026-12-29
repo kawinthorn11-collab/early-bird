@@ -5,34 +5,14 @@ import type { User } from 'firebase/auth';
 import { todayISO, type ISODate } from './dates';
 import { bangkokDay, type MemberRow } from './adminStats';
 
-const env = import.meta.env;
-const config = {
-  apiKey: env.VITE_FIREBASE_API_KEY as string | undefined,
-  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN as string | undefined,
-  projectId: env.VITE_FIREBASE_PROJECT_ID as string | undefined,
-  appId: env.VITE_FIREBASE_APP_ID as string | undefined,
-};
-export const accountReady = Object.values(config).every(Boolean);
+import { accountReady, fb } from './firebase';
+import { loanRequest } from './loans';
+export { accountReady, fb };
 
 /** Attendance metadata in members/{uid}, separate from progress and library loans. */
 export type Member = { createdAt: unknown; activeDays: number; lastActive: ISODate };
 
 const SIGNED_IN = 'eb-signed-in', LINK_EMAIL = 'eb-link-email', AUTH_EVENT = 'eb-auth';
-
-let loaded: ReturnType<typeof load> | null = null;
-async function load() {
-  const [{ initializeApp }, auth, store] = await Promise.all([import('firebase/app'), import('firebase/auth'), import('firebase/firestore')]);
-  const app = initializeApp(config as Required<typeof config>);
-  // App Check: Firebase only honours requests that carry a token proving they come from this site, so a script with the
-  // public config cannot spend the project's free quota. Rules still decide what each signed-in learner may touch.
-  const site = env.VITE_RECAPTCHA_SITE_KEY as string | undefined;
-  if (site) {
-    const { initializeAppCheck, ReCaptchaEnterpriseProvider } = await import('firebase/app-check');
-    initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(site), isTokenAutoRefreshEnabled: true });
-  }
-  return { auth, store, a: auth.getAuth(app), db: store.getFirestore(app) };
-}
-export const fb = () => (loaded ??= load());
 
 export async function signInWithGoogle() {
   const { auth, a } = await fb();
@@ -165,7 +145,6 @@ export async function deleteMyAccount(friendCode?: string): Promise<'done' | 'si
   await (a as { authStateReady?: () => Promise<void> }).authStateReady?.();
   const u = a.currentUser;
   if (!u) return 'signedout';
-  const { loanRequest } = await import('./loans');
   await loanRequest(u.uid, { action: 'clear' });
   const all = async (q: ReturnType<typeof store.query> | ReturnType<typeof store.collection>) => Promise.all((await store.getDocs(q)).docs.map((d) => store.deleteDoc(d.ref)));
   const reqs = store.collection(db, 'requests');

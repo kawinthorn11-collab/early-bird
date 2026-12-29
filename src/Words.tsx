@@ -13,7 +13,8 @@ import { stageNumber } from './path';
 import { rounds, shiftAudio } from './microPractice';
 import { Coach, Listen } from './Response';
 import { sfx, stopAll } from './audio';
-import { celebrate, go } from './ui';
+import { celebrate, go, openFromList, listState, scrollStudy } from './ui';
+import { campusRecording, campusSource } from './campusAudio';
 import { findOrder, dinerPath } from './diner';
 import { firstShift } from './firstShift';
 import { rolePath } from './dialoguePractice';
@@ -32,12 +33,13 @@ const FAM_TH: Record<Familiarity, string> = {
 };
 
 const cardAudio = (card: BookWord) =>
-  card.role ? roleRecording(card) : card.scene ? shiftAudio(card.scene, 'line') : card.lesson ? courseVoice(card.lesson) : undefined;
+  card.role ? roleRecording(card) : campusSource(card.scene) ? campusRecording(card.sentence) : card.scene ? shiftAudio(card.scene, 'line') : card.lesson ? courseVoice(card.lesson) : undefined;
 
 const sourceTitle = (card: BookWord) => card.role !== undefined
   ? (card.guided ? 'กะแรก · ' : 'สวมบท · ') + card.role + ' · ' + ((card.guided ? firstShift.find(j => j.key === card.role)?.title : undefined) ?? episodeById(card.role.split('-')[0])?.title_th ?? '')
   : card.lesson !== undefined
     ? 'ด่านที่ ' + stageNumber(card.lesson) + ' · ' + (episodeById(card.lesson)?.title_th ?? card.lesson)
+    : campusSource(card.scene) ? campusSource(card.scene)!.title
     : findOrder(card.scene) ? 'ฟังแล้วเสิร์ฟ · ' + findOrder(card.scene)!.level
     : card.scene !== undefined ? 'ฝึกพูด · ' + (rounds.find(r => r.id === card.scene)?.goal ?? card.scene)
       : (findBook(card.book)?.title ?? 'หนังสือ') + ' · หน้า ' + card.page;
@@ -89,21 +91,23 @@ function WordAudio({ card }: { card: BookWord }) {
   return <Listen line={card.meaning} src={src} title="ฟังความหมาย" />;
 }
 
-function Source({ card }: { card: BookWord }) {
+type WordView={filter:string;q:string;max:number;open:string};
+function Source({ card,view }: { card: BookWord;view?:WordView }) {
   const href = card.role !== undefined
     ? rolePath(card.role, card.guided)
     : card.lesson !== undefined ? '/ep/' + card.lesson
+      : campusSource(card.scene) ? campusSource(card.scene)!.path
       : findOrder(card.scene) ? dinerPath(card.scene)
       : card.scene !== undefined ? '/shift/' + card.scene
         : bookUrl(card.book, card.page);
   return (
-    <button className="eb-link word-source" onClick={() => go(href)}>
+    <button className="eb-link word-source" onClick={() => campusSource(card.scene) ? openFromList('/words',view??{},href) : go(href)}>
       {sourceTitle(card)} ↗
     </button>
   );
 }
 
-function WordNotes({ card }: { card: BookWord }) {
+function WordNotes({ card,view }: { card: BookWord;view:WordView }) {
   const { update } = useStore();
   const [own, setOwn] = useState(card.own ?? '');
   const [meaning, setMeaning] = useState(card.meaning);
@@ -119,7 +123,7 @@ function WordNotes({ card }: { card: BookWord }) {
       {card.role && <Listen line={card.word} src={usageVoice(card.role, 'focus')} title="ฟังคำ" />}
       {meaning === card.meaning && <WordAudio card={card} />}
       <Listen line={card.sentence} src={cardAudio(card)} title="ฟังประโยค" />
-      <Source card={card} />
+      <Source card={card} view={view}/>
     </div>
     <label className="eb-field">My sentence
       <textarea lang="en" value={own} maxLength={280} onChange={e => setOwn(e.target.value)} rows={2}
@@ -280,8 +284,9 @@ export function Words({ start }: { start?: string }) {
   const knownTotal = knownWordCount(p);
   const today = todayISO();
   const pending = all.filter(w => w.due <= today).sort((a, b) => a.due.localeCompare(b.due));
-  const [q, setQ] = useState('');
-  const [filter, setFilter] = useState('all');
+  const [entry]=useState(()=>listState('/words',{q:'',filter:'all',max:24,open:''}));
+  const [q, setQ] = useState(entry.filters.q);
+  const [filter, setFilter] = useState(entry.filters.filter);
   const [review, setReview] = useState(start === 'review' && !!pending.length);
   const [rated, setRated] = useState(0);
   const [known, setKnown] = useState(0);
@@ -290,13 +295,19 @@ export function Words({ start }: { start?: string }) {
   const [sprintXp, setSprintXp] = useState(0);
   const [secondsLeft, setSecondsLeft] = useState(60);
   const [speedRound, setSpeed] = useState(false);
-  const [max, setMax] = useState(24);
-  const [open, setOpen] = useState('');
+  const [max,setMax]=useState(entry.filters.max);
+  const [open,setOpen]=useState(entry.filters.open);
+  useEffect(()=>{
+    if(entry.y===undefined) return;
+    const frame=requestAnimationFrame(()=>scrollStudy(entry.y));
+    return ()=>cancelAnimationFrame(frame);
+  },[entry]);
 
   const search = q.trim().toLowerCase();
   const shown = all.filter(w => {
     if (filter === 'hard' && !w.difficult || filter === 'due' && w.due > today ||
-      filter === 'roles' && !w.role || filter === 'lessons' && !w.lesson || filter === 'shift' && !w.scene || filter === 'books' && !w.book) return false;
+      filter === 'roles' && !w.role || filter === 'lessons' && !w.lesson || filter === 'shift' && (!w.scene || !!campusSource(w.scene)) ||
+      filter === 'campus' && !campusSource(w.scene) || filter === 'books' && !w.book) return false;
     return !search || [w.word, w.meaning, w.sentence, w.own, w.lesson, sourceTitle(w)].join(' ').toLowerCase().includes(search);
   });
   const selected = new Set(shown.map(keyOf));
@@ -420,6 +431,7 @@ export function Words({ start }: { start?: string }) {
                   <option value="books">จากหนังสือ</option>
                   <option value="lessons">จากด่าน</option>
                   <option value="shift">จากฝึกพูด</option>
+                  <option value="campus">จากวิชา BU</option>
                   <option value="roles">จากสวมบท</option>
                   <option value="hard">คำที่ยังยาก</option>
                   <option value="due">ถึงเวลาทวน</option>
@@ -451,7 +463,7 @@ export function Words({ start }: { start?: string }) {
                         <small>{card.difficult && 'คำยาก · '}{card.due <= today ? 'ทวนวันนี้' : thaiDate(card.due, false)}</small>
                         <span aria-hidden="true">{open === keyOf(card) ? '−' : '＋'}</span>
                       </button>
-                      {open === keyOf(card) && <div className="word-notes"><WordNotes card={card} /></div>}
+                      {open === keyOf(card) && <div className="word-notes"><WordNotes card={card} view={{filter,q,max,open}}/></div>}
                     </article>
                   );
                 })}

@@ -4,6 +4,7 @@ import { episodeById, mockById } from './studyOutline';
 import { roleKey, rolePath } from './dialoguePractice';
 import followups from '../content/shift-followup.json';
 import { dinerKey, dinerPath, findOrder } from './diner';
+import { campusSource, campusUnit } from './campusAudio';
 import { firstShift } from './firstShift';
 import { minutePath, PATH } from './path';
 import { clipById, KINDS } from './clipIndex';
@@ -19,6 +20,13 @@ export type Activity = { key: string; kind: ActivityKind; title: string; date: I
 
 export function activitiesOf(p: Progress, animal?: string): Activity[] {
   const out: Activity[] = [];
+  for (const [id,result] of Object.entries(p.units)) {
+    const ref=campusUnit(id);
+    if (!ref) continue;
+    out.push({key:'bu:'+id,kind:'ผ่านหน่วย',title:ref.title,detail:ref.unit.title_en,
+      date:result.done,score:result.best,path:ref.path,due:addDays(result.done,(result.best??0)<80?1:3),
+      next:'ฟังโดยปิดข้อความ แล้วพูดใจความอีกครั้งด้วยคำของตัวเอง'});
+  }
   for (const [id, r] of Object.entries(p.b2?.eps ?? {})) {
     const ep = episodeById(id), mock = ep ? null : mockById(id), day = PATH.find((s) => s.id === id)?.day;
     if (ep) out.push({ key: `ep:${id}`, kind: 'บทเรียน', title: ep.title_th, date: r.done, score: r.best, level: ep.level, day,
@@ -85,6 +93,12 @@ export function activitiesOf(p: Progress, animal?: string): Activity[] {
       continue;
     }
     if (card.scene !== undefined) {
+      const ref=campusSource(card.scene);
+      if (ref) {
+        out.push({key:'word:'+key,kind:'คำศัพท์',title:card.word,date:todayISO(card.saved),at:card.saved,
+          detail:ref.title,path:ref.path,due:todayISO(card.saved),next:'ฟังตัวอย่างในบทเดิม แล้วลองพูดประโยคใหม่ด้วยวลีนี้'});
+        continue;
+      }
       const order = findOrder(card.scene);
       if (order) {
         out.push({key:'word:'+key,kind:'คำศัพท์',title:order.focus,date:todayISO(card.saved),

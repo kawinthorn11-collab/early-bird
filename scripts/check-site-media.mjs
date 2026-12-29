@@ -2,6 +2,7 @@
 // Source catalog tests alone cannot catch a missing WebP or stale audio manifest.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { campusJobs } from './tts/campus-jobs.mjs';
 import { readerJobs } from './tts/reader-jobs.mjs';
 
 const dir = process.argv[2] ?? 'dist';
@@ -11,6 +12,7 @@ const expected = new Set(['index.html', 'audio/focus-freq.mp3', 'books/meanings.
   'denali/interior.webp', 'denali/Pete-Punch-Phone.png',
   'books/english-plus.json', 'books/catalog-all.csv', 'camp/denali.webp', 'pdfjs/LICENSE']);
 for (const name of Object.values(json(join(dir, 'audio/manifest.json')))) expected.add('audio/' + name);
+for (const {out} of campusJobs().values()) expected.add(out.slice('public/'.length));
 for (const pet of ['pig', 'shiba', 'husky']) {
   for (const pose of ['hello', 'hike', 'listen', 'read', 'win', 'hungry', 'menu', 'server', 'chef']) {
     for (const folder of ['camp','thumbs']) expected.add(folder + '/' + pet + '-' + pose + '.webp');

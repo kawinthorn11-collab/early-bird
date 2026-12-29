@@ -1,4 +1,4 @@
-import { fb } from './membership';
+import { fb } from './firebase';
 
 export const MAX_LOANS = 3;
 export const LOAN_DAYS = 7;

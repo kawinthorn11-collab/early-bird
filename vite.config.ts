@@ -100,7 +100,16 @@ export default defineConfig(({ mode }) => ({
       async configurePreviewServer(server) { await loadEnv(); server.middlewares.use(apiMiddleware()); },
     },
   ],
-  build: { copyPublicDir: false },
+  build: {
+    copyPublicDir: false,
+    rollupOptions: { output: {
+      // Unit pages load one class. Quick Run may still ask for the full review pool.
+      manualChunks(id) {
+        const course=/\/content\/courses\/([A-Z0-9]+)\.json$/.exec(id);
+        if (course) return 'bu-'+course[1];
+      },
+    } },
+  },
   base: './',
   server: { port: 5190 },
 }));

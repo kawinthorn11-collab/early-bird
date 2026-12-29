@@ -4,6 +4,7 @@ import { guidePath, rounds, stagePath, unitPath, units } from './microPractice';
 import { LESSON_STOPS, minutePath, PATH, stageNumber } from './path';
 import { episodeById, TRACKS } from './studyOutline';
 import { clipTime, fieldNotes } from './lessonMedia';
+import { catalog } from './curriculum';
 import { MORE } from './menu';
 import type { SymbolName } from './Icon';
 
@@ -72,7 +73,11 @@ const practice: Hit[] = [
 const normal = (value:string) => value.normalize('NFC').toLowerCase()
   .replace(/[๐-๙]/g, n=>String(n.charCodeAt(0)-3664))
   .replace(/['’‘]/gu,'').replace(/[^\p{L}\p{N}\p{M}]+/gu,' ').trim();
-const index = [...pages, ...lessons, ...clips, ...library, ...practice].map(hit=>({
+const coursePages:Hit[] = catalog.map(c=>({
+  kind:'page', mark:'book', to:'/course/'+c.code, label:c.code+' · '+c.name_th,
+  note:c.name_en, extra:'BU รายวิชา '+c.code_th+' '+c.code.replace(/(\d)/,' $1'),
+}));
+const index = [...pages, ...lessons, ...clips, ...library, ...practice, ...coursePages].map(hit=>({
   hit, title:normal(hit.label), tags:normal(hit.note), text:normal([hit.label,hit.note,hit.id,hit.extra].join(' ')),
 }));
 

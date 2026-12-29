@@ -24,7 +24,7 @@ for i, j in enumerate(jobs):
     if lang not in pipes:
         pipes[lang] = KPipeline(lang_code=lang, repo_id='hexgrad/Kokoro-82M')
     pipe = pipes[lang]
-    audio = np.concatenate([a.numpy() for _, _, a in pipe(j['text'], voice=v, speed=0.95)])
+    audio = np.concatenate([a.numpy() for _, _, a in pipe(j['text'], voice=v, speed=j.get('speed', 0.95))])
     # 0.15 s of silence each side so the start of a word is never clipped by the player
     pad = np.zeros(int(RATE * 0.15), dtype=np.float32)
     samples = np.concatenate([pad, audio, pad])

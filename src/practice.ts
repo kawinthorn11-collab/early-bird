@@ -1,18 +1,12 @@
 // Question selection and spaced review over any pool of MCQs.
 import { allMcqs } from './courses';
-import { DAY, skillStats } from './store';
+import { skillStats } from './store';
 import type { MCQ, Progress } from './types';
-import { shuffle } from './shuffle';
+import { pickFromPool } from './pickQuestions';
 export { shuffle, shuffled } from './shuffle';
 
-const fresh = (p: Progress, q: MCQ) => !p.lastSeen[q.id] || Date.now() - p.lastSeen[q.id] > 7 * DAY || !!p.srs[q.id];
-
-/** Pick n questions for a skill from a pool, unseen-in-7-days first, never the excluded ids. */
 export function pickForSkill(p: Progress, skill: string, n: number, exclude: string[] = [], pool: MCQ[] = allMcqs) {
-  const all = pool.filter((q) => q.skill === skill && !exclude.includes(q.id));
-  const a = shuffle(all.filter((q) => fresh(p, q)));
-  const b = shuffle(all.filter((q) => !fresh(p, q))).sort((x, y) => (p.lastSeen[x.id] ?? 0) - (p.lastSeen[y.id] ?? 0));
-  return [...a, ...b].slice(0, n);
+  return pickFromPool(p,skill,n,exclude,pool);
 }
 
 /** Due review: each missed item comes back as a *different* question on the same skill when one exists. */
