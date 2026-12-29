@@ -1,3 +1,4 @@
+import { wholeToken } from './storyTiming';
 import { practiceCredit } from './dialoguePractice';
 import { addDays, todayISO } from './dates';
 import { addXp, markDone, SRS_DAYS } from './store';
@@ -20,13 +21,17 @@ export type Book = {
   category: keyof typeof GENRES; style: keyof typeof STYLES; sentence: number;
   hook: string; question: string; answer: string;
   cover?: string;
+  jacket?: boolean;
   original?: boolean;
-  series?: 'field';
+  series?: 'field'|'workshop';
   alternateOf?: string;
-  pdf?: { publisher: string; year?: number; prefersRelay?: boolean; directOnly?: boolean; rights?: string; term: string; meaning: string; url: string; bytes: number; sha256: string; start?: number; lesson?: string };
+  pdf?: {
+    publisher: string; source?: string; license?: string; author?: string;
+    document?: 'activity'|'module'|'text'; year?: number; prefersRelay?: boolean; directOnly?: boolean; rights?: string; term: string; meaning: string; url: string; bytes: number; sha256: string; start?: number; lesson?: string };
 };
 export type Edition = {
-  id: string; pages: string[]; senses?: Record<number, Record<string, string>>; author: string; illustrator: string; other: string;
+  id: string; pages: string[]; timing?: number[][]; adapted?: boolean;
+  usages?:Record<number,Record<number,Record<string,string>>>; senses?: Record<number, Record<string, string>>; author: string; illustrator: string; other: string;
   rights: string; file: string; asp?: number;
   phrase?: string; meaning?: string; practice?: string;
 };
@@ -68,14 +73,15 @@ export function savedWords(p: Progress) {
     .sort((a, b) => b.saved - a.saved);
 }
 export const wordKey = (word: string) => word.toLowerCase().replaceAll('’', "'");
-export function clozeSentence(sentence: string, word: string) {
+export function clozeSentence(sentence: string, word: string, wordAt?:number) {
   const needle = wordKey(word.trim());
   if (!needle || !sentence) return null;
   const src = wordKey(sentence);
-  let at = src.indexOf(needle);
+  let at = wordAt!==undefined && Number.isInteger(wordAt) && wordAt>=0 && src.startsWith(needle,wordAt)
+    ? wordAt : src.indexOf(needle);
   while (at >= 0) {
     const end = at + needle.length;
-    if (!/[a-z0-9'À-ÿ]/i.test(src[at - 1] || '') && !/[a-z0-9'À-ÿ]/i.test(src[end] || '')) {
+    if (wholeToken(src,at,end)) {
       return { before:sentence.slice(0,at), match:sentence.slice(at,end), after:sentence.slice(end) };
     }
     at = src.indexOf(needle,at+1);
@@ -83,56 +89,103 @@ export function clozeSentence(sentence: string, word: string) {
   return null;
 }
 
+// Hide other occurrences of the answer while keeping the target blank distinct.
+export function hideRepeatedAnswer(part:string,word:string) {
+  let rest=part;
+  let masked='';
+  for (let found=clozeSentence(rest,word);found;found=clozeSentence(rest,word)) {
+    masked+=found.before+'•••';
+    rest=found.after;
+  }
+  return masked+rest;
+}
+
 // A prefix also distinguishes vocabulary such as "constructor" from Object properties.
 // The same word can have a different meaning in a story and in a lesson.
 export const cardKey = (word: string, lesson?: string, scene?: string, role?:string) =>
   role ? 'en-role-' + role : scene ? 'en-shift-' + scene : lesson ? 'en-stage-' + lesson : 'en-' + wordKey(word);
-export const exampleKey = (card:WordExample) => cardKey(card.word,card.lesson,card.scene,card.role);
+// The original card keeps its legacy key. A second meaning has a stable source-page
+// key so editing a private gloss cannot orphan its ratings, tombstone or Notion link.
+const pageKey=(word:string,book:string,page:number,wordAt?:number)=>
+  'en-book-'+book+'-'+page+'-'+wordKey(word)+(wordAt===undefined?'':'-'+wordAt);
+export const exampleKey = (card:WordExample) => card.book && card.additional
+  ? pageKey(card.word,card.book,card.page,card.wordAt) : cardKey(card.word,card.lesson,card.scene,card.role);
+
+export function pageWord(p:Progress,word:string,book:string,page:number,wordAt?:number) {
+  const specific=p.bookWords?.[pageKey(word,book,page,wordAt)];
+  return specific && 'word' in specific ? specific : p.bookWords?.[cardKey(word)];
+}
+
+export function bookSenseIndex(p:Progress) {
+  const index=new Map<string,BookWord[]>();
+  for (const item of Object.values(p.bookWords??{})) {
+    if (!('word' in item) || !item.book) continue;
+    const key=wordKey(item.word);
+    const group=index.get(key);
+    if (group) group.push(item);
+    else index.set(key,[item]);
+  }
+  return index;
+}
+
+export function matchingSense(items:BookWord[]|undefined,book:string,page:number,meaning:string,wordAt?:number) {
+  if (!items?.length) return;
+  const samePlace=items.find(c=>c.book===book && c.page===page && c.wordAt===wordAt);
+  if (samePlace || !meaning) return samePlace;
+  const normalize=(text:string)=>wordKey(text).trim().replace(/\s+/g,' ').replace(/[.!]+$/,'');
+  const match=normalize(meaning);
+  return items.find(c=>normalize(c.meaning)===match);
+}
+
+export function bookMeanings(p:Progress,word:string,book:string,page:number,meaning:string,wordAt?:number) {
+  const items=bookSenseIndex(p).get(wordKey(word));
+  const current=matchingSense(items,book,page,meaning,wordAt);
+  return {current,other:items?.find(c=>c!==current)};
+}
 
 export function saveWord(p: Progress, entry: WordExample) {
   const cards = p.bookWords ??= {};
+  if (entry.book) {
+    const {current,other}=bookMeanings(p,entry.word,entry.book,entry.page,entry.meaning,entry.wordAt);
+    if (current) return;
+    if (other) entry={...entry,additional:true as const};
+  }
   const key = exampleKey(entry);
   const prior = cards[key];
   if (prior && 'word' in prior) return;
   const at = Date.now();
-  cards[key] = { ...entry, word: entry.lesson || entry.scene || entry.role ? entry.word : wordKey(entry.word), at, saved: at, stage: 0, due: todayISO() };
+  // Preserve the capital I and starting capitals in phrases. Lookup keys stay case-insensitive.
+  const label=entry.lesson || entry.scene || entry.role || entry.word.includes(' ') || entry.word==='I'
+    ? entry.word : wordKey(entry.word);
+  cards[key] = { ...entry, word: label, at, saved: at, stage: 0, due: todayISO() };
   markDone(p, 'book-word');
 }
 
 export function reviewWord(p: Progress, word: string, remembered: boolean, lesson?: string, scene?: string, role?:string) {
-  const card = p.bookWords?.[cardKey(word, lesson, scene, role)];
-  const today = todayISO();
-  if (!card || !('word' in card) || card.due > today) return;
-  card.at = Date.now();
-  card.stage = remembered ? Math.min(card.stage + 1, SRS_DAYS.length + 1) : 0;
-  card.difficult = !remembered;
-  card.due = addDays(today, card.stage ? SRS_DAYS[card.stage - 1] ?? 30 : 1);
-  markDone(p, 'word-review');
-  markDone(p, 'rated:' + exampleKey(card) + ':' + card.due);
-  addXp(p, remembered ? 5 : 1);
+  reviewWordGrade(p,word,remembered?'good':'again',lesson,scene,role);
 }
 
-/** 3-tier sprint rating: 'again' resets, 'good' advances 1 stage, 'easy' jumps 2 stages. */
+/** A card from the notebook identifies the precise meaning the learner saw. */
 export function reviewWordGrade(
   p: Progress,
-  word: string,
+  entry: string | WordExample,
   grade: 'again' | 'good' | 'easy',
   lesson?: string,
   scene?: string,
   role?: string,
 ) {
-  if (grade === 'again') { reviewWord(p, word, false, lesson, scene, role); return; }
-  if (grade === 'good') { reviewWord(p, word, true, lesson, scene, role); return; }
-  const card = p.bookWords?.[cardKey(word, lesson, scene, role)];
+  const key=typeof entry==='string'?cardKey(entry,lesson,scene,role):exampleKey(entry);
+  const card=p.bookWords?.[key];
   const today = todayISO();
   if (!card || !('word' in card) || card.due > today) return;
   card.at = Date.now();
-  card.stage = Math.min(Math.max(card.stage + 2, 2), SRS_DAYS.length + 1);
-  card.difficult = false;
-  card.due = addDays(today, SRS_DAYS[card.stage - 1] ?? 30);
+  const gain=grade==='easy'?2:1;
+  card.stage = grade==='again' ? 0 : Math.min(card.stage+gain,SRS_DAYS.length+1);
+  card.difficult = grade==='again';
+  card.due = addDays(today, card.stage ? SRS_DAYS[card.stage - 1] ?? 30 : 1);
   markDone(p, 'word-review');
-  markDone(p, 'rated:' + exampleKey(card) + ':' + card.due);
-  addXp(p, 7);
+  markDone(p, 'rated:' + key + ':' + card.due);
+  addXp(p,grade==='again'?1:grade==='easy'?7:5);
 }
 
 /** LingQ-style 4-stage visual familiarity for saved words. */
@@ -187,10 +240,4 @@ export function readingChoice(books: Book[], p: Progress) {
 export const bookUrl = (id: string, page?: number) => '/read/' + id + (page ? '/' + page : '');
 export const inkTokens = /[a-zA-ZéÉ]+(?:['’][a-zA-ZéÉ]+)*/g;
 
-export function sentenceAt(text: string, offset: number) {
-  const parts = text.matchAll(/[^.!?]+[.!?]*["”]?/g);
-  for (const match of parts) {
-    if (offset >= match.index! && offset < match.index! + match[0].length) return match[0].trim();
-  }
-  return text;
-}
+export { sentenceAt } from './storyTiming';

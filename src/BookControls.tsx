@@ -5,36 +5,10 @@ import { bookCoverUrl, findBook, isVisualMagazine } from './bookCatalog';
 import { bookMark, type Book } from './reading';
 import { useLoans } from './LoanDesk';
 import { dueDate, LOAN_DAYS, MAX_LOANS, remaining, type Loan } from './loans';
-import { Icon, type SymbolName } from './Icon';
-import { FieldArt, type Drawing } from './FieldArt';
+import { Icon } from './Icon';
+import { LibraryJacket } from './LibraryJacket';
+import { printDesign } from './libraryPrint';
 import { LESSON_STOPS, stageTitle } from './path';
-
-const emblems: Partial<Record<Book['category'], SymbolName>> = {
-  psychology: 'heart', career: 'speech', english: 'book', writing: 'journal', learning: 'target',
-  alaska: 'mountain', service: 'coffee', kitchen: 'cutlery', money: 'coin', culture: 'book',
-  space: 'rocket', earth: 'mountain', weather: 'sun', ocean: 'wave', nature: 'paw', flight: 'rocket', people: 'user',
-};
-
-const coverArt: Partial<Record<Book['category'], Drawing>> = {
-  english: 'books', psychology: 'mind', writing: 'words', money: 'money', career: 'chat', service: 'coffee', learning: 'words',
-};
-
-const spines: Partial<Record<Book['category'], string>> = {
-  english: 'ENGLISH', psychology: 'MIND', money: 'FINANCE', writing: 'WRITING', learning: 'STUDY',
-  career: 'CAREER', alaska: 'ALASKA', service: 'SERVICE', kitchen: 'KITCHEN',
-  space: 'NASA SPACE', earth: 'EARTH', weather: 'WEATHER', ocean: 'OCEAN', flight: 'FLIGHT', culture: 'CULTURE',
-};
-
-function editionKindLabel(book: Book) {
-  if (!book.pdf) return 'ILLUSTRATED';
-  if (book.style === 'magazine') return 'VISUAL MAG';
-  if (book.category === 'alaska') return 'ALASKA GUIDE';
-  if (book.style === 'recipe') return 'COOKBOOK';
-  if (book.style === 'report') return 'REPORT';
-  if (book.pages > 250) return 'REFERENCE';
-  if (book.style === 'guide') return 'GUIDE';
-  return 'WORKBOOK';
-}
 
 export function RelatedStage({ book }: { book: Book }) {
   const stop = LESSON_STOPS.find(s => s.id === book.pdf?.lesson);
@@ -47,9 +21,8 @@ export function RelatedStage({ book }: { book: Book }) {
 
 export function Cover({ book, eager = false }: { book: Book; eager?: boolean }) {
   const [imgErr, setImgErr] = useState(false);
-  const drawing = coverArt[book.category];
   if (book.pdf) {
-    if (book.cover && !imgErr) {
+    if (book.cover && !book.jacket && !imgErr) {
       const visual = isVisualMagazine(book);
       return (
         <span className={`real-pdf-cover${visual ? ' is-visual-ed' : ''}`}>
@@ -64,30 +37,7 @@ export function Cover({ book, eager = false }: { book: Book; eager?: boolean }) 
         </span>
       );
     }
-    const tint = parseInt(book.pdf.sha256.slice(0, 2), 16) % 3;
-    const visual = isVisualMagazine(book);
-    const imprint = spines[book.category] ?? (book.pdf.publisher.includes('NASA') ? 'NASA' : 'ENGLISH');
-    const pubShort = book.pdf.publisher.split('·')[0].trim();
-    return (
-      <span
-        className={`bound-cover bound-${book.category} bound-tint-${tint}${visual ? ' is-visual-ed' : ''}`}
-        lang="en"
-      >
-        <span className="bound-top-row">
-          <span className="bound-imprint">{imprint}</span>
-        </span>
-        <span className={book.title.length > 56 ? 'bound-longer' : book.title.length > 35 ? 'bound-long' : ''}>
-          {book.title}
-        </span>
-        <span className="bound-emblem">
-          {drawing ? <FieldArt name={drawing} /> : <Icon name={emblems[book.category] ?? 'book'} size={46} />}
-        </span>
-        <span className="bound-footer">
-          <span className="bound-kind-pill">{editionKindLabel(book)}</span>
-          <span className="bound-pub">{pubShort}</span>
-        </span>
-      </span>
-    );
+    return <LibraryJacket book={book} design={printDesign(book)}/>;
   }
   return (
     <span className={`lib-cover lib-${book.category}${book.original ? " denali-edition" : ""}`}>

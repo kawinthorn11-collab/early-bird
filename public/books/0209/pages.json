@@ -3,16 +3,16 @@
   "pages": [
     "Once upon a time, there lived a man called Mairu in Bubaali Village. He liked to eat meat so much.",
     "One day, the chairman of Bubaali village invited all the villagers to his wedding that was to take place at his home.",
-    "Then Mairu also heard that there was another wedding in Nabuyanja village. \"Ugh! ugh! ugh! Two parties on the same day!\" Mairu imagined.",
-    "\"I must attend both parties,\" ha ha ha said. \"I will first walk to Bubaali then come back to Nabuyanja.\"",
-    "Mairu woke up very early in the morning and walked to Bubaali village. He looked around and saw that the party had not yet started. \"I will go back to Nabuyanja and return to Bubaali later,\" Mairu suggested to him self, yes! yes! hope i will not be late.",
-    "Mairu walked gently back to Bubaali hoping to find the meat,rice,sodas and matooke ready. He was now very hungry. When he arrived, men and women were still preparing the food.",
-    "\"I left cooks at Bubaali preparing to cook,\" he thought. \"The food must be ready now.\" Mairu decided to walk back to Nabuyanja under hot sunshine, i will not loose hope he added!",
-    "Mairu arrived at the Bubaali party, people had already eaten and cleaned the utensils. Guests were giving presents to the bride and the groom. Mairu was very disappointed. he looked displaced and every one became concerned. but his target was to eat enough.",
-    ". He decided to walk back to Nabuyanja village. Because he was hungry and tired, he could not walk fast any more.",
-    "When he arrived at Nabuyanja village, the food was over and it was time for the bride and groom giving a speech.",
-    "Upon hearing that there was no food, Mairu fell and fainted. He had missed meat from both parties. All he got was some posho and beans on a small plate yet his target was to eat meat.",
-    "gently,he walked back home cursing never to serve two masters at ago."
+    "Then Mairu heard about another wedding in Nabuyanja village. \"Two parties on the same day!\" he thought.",
+    "\"I must go to both parties,\" he said with a laugh. \"I will go to Bubaali first, then to Nabuyanja.\"",
+    "Mairu woke up very early and went to the wedding in Bubaali. The party had not started yet. \"I will go to Nabuyanja and come back later,\" he thought. \"I hope I will not be late!\"",
+    "Mairu walked to Nabuyanja. He was very hungry and hoped to find meat, rice, sodas and matooke ready. When he arrived, the men and women were still preparing the food.",
+    "\"The cooks in Bubaali must be ready now,\" he thought. Mairu walked back to Bubaali in the hot sun. \"I will not lose hope!\" he said.",
+    "By the time he reached Bubaali, the guests had eaten and the cooks had washed the dishes. People were giving presents to the bride and groom. Mairu was disappointed. All he wanted was a good meal.",
+    "He decided to walk back to Nabuyanja. He was so hungry and tired that he could not walk fast any more.",
+    "When he arrived in Nabuyanja, there was no food left. It was time for the bride and groom to give a speech.",
+    "When Mairu heard the news, he fainted. He had missed the meat at both parties. All he got was a small plate of posho and beans.",
+    "He walked slowly back home. \"I will never try to serve two masters at the same time again,\" he said."
   ],
   "author": "Mutugi Kamundi",
   "illustrator": "Alex Zablon, Zablon Alex Nguku, Wiehan de Jager, Felicity Bell, Jesse Breytenbach",
@@ -22,16 +22,42 @@
   "rights": "© African Storybook Initiative 2014",
   "senses": {
     "6": {
-      "back": "to the place you came from"
+      "ready": "prepared and available to eat"
     },
     "10": {
-      "over": "finished"
+      "left": "still available after the guests had eaten"
     },
     "11": {
-      "missed": "did not catch or experience"
+      "missed": "did not get the chance to have something"
     },
     "12": {
       "back": "to the place you came from"
+    },
+    "3": {
+      "same": "shared by both events"
+    },
+    "7": {
+      "back": "to a place you visited before",
+      "hope": "the belief that something good can still happen"
+    },
+    "8": {
+      "giving": "handing something to another person",
+      "presents": "gifts for a special occasion"
     }
-  }
+  },
+  "adapted": true,
+  "timing": [
+    [57,82,82,113,113,124,124,171,197,224,224,250,250,259,259,291,291,329,329,370,370,385,385,441,441,489,535,554,554,580,580,595,595,618,618,648,648,670,670,711],
+    [63,86,86,123,137,156,156,203,203,217,217,276,276,325,327,389,395,419,419,433,433,484,484,498,498,515,515,559,591,612,612,628,628,642,642,668,668,716,717,731,731,748,748,789],
+    [53,80,80,123,123,154,154,180,180,218,218,260,260,275,275,347,347,399,449,480,480,531,531,542,542,556,556,588,588,627,647,667,667,705],
+    [55,70,70,95,95,113,113,127,127,156,156,215,227,247,247,272,272,290,290,297,297,339,389,402,402,420,420,433,433,446,446,502,502,551,559,584,584,598,598,681],
+    [57,99,99,128,128,144,144,180,181,222,222,237,237,256,256,268,268,281,281,319,319,332,332,397,429,449,449,491,491,510,510,537,537,587,587,621,673,686,686,706,706,721,721,735,735,810,810,828,828,852,852,879,879,929,931,951,951,991,1035,1050,1050,1081,1081,1092,1092,1114,1114,1134,1134,1150,1150,1193],
+    [57,98,98,132,132,142,142,223,263,277,277,292,292,323,323,374,374,391,391,421,421,435,435,469,469,507,533,587,619,673,673,691,691,739,739,777,831,852,852,866,866,930,930,949,949,975,975,990,990,1024,1024,1044,1044,1075,1075,1132,1132,1145,1145,1191],
+    [51,70,70,102,102,114,114,170,170,195,195,211,211,240,240,273,283,303,303,345,383,423,423,459,459,483,483,498,498,550,550,560,560,572,572,598,598,635,691,704,704,726,726,749,749,783,783,823,847,867,867,903],
+    [51,70,70,84,84,116,116,133,133,167,167,231,239,258,258,294,294,317,321,359,359,373,373,386,386,421,421,439,439,478,478,492,492,543,593,630,630,646,646,674,674,720,720,732,732,746,746,792,792,806,806,853,907,952,952,972,972,1055,1099,1124,1124,1141,1141,1185,1185,1207,1207,1217,1217,1246,1246,1291],
+    [51,68,68,114,114,126,126,152,152,179,179,194,194,277,323,338,338,354,354,381,381,437,449,469,469,514,514,529,529,542,542,562,562,586,586,620,620,665,665,687,687,727],
+    [49,70,70,84,84,136,136,147,147,231,249,271,271,288,288,314,315,352,352,395,441,456,456,472,472,512,512,526,526,539,539,587,587,603,603,644,644,657,657,674,674,682,682,731],
+    [49,70,70,98,98,125,125,139,139,185,185,206,206,259,297,313,313,327,327,356,356,369,369,399,399,415,415,446,446,509,557,580,580,595,595,622,622,641,641,651,651,692,692,725,725,737,737,787,787,804,804,861],
+    [51,69,69,106,106,157,157,185,185,229,281,293,293,314,314,342,342,375,375,390,390,422,422,446,446,504,504,514,514,527,527,558,558,590,590,629,647,667,667,711]
+  ]
 }

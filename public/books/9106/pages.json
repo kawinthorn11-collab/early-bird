@@ -15,28 +15,37 @@
     "1": {
       "orders": "notes showing the food and drinks that guests have asked for",
       "counts": "finds out how many there are",
-      "still": "continuing to wait"
+      "still": "continuing to wait",
+      "tables": "groups of guests sitting together for a meal"
     },
     "2": {
-      "drinks": "liquids that people can drink"
+      "drinks": "liquids that people can drink",
+      "has": "needs to carry something as part of a job",
+      "too": "also, in addition to the drinks"
     },
     "4": {
       "drinks": "liquids that people can drink",
       "while": "during the time that something else happens",
-      "over": "finished or at an end"
+      "over": "finished or at an end",
+      "i've": "short for I have, in “I’ve got it,” I can take care of that",
+      "got": "in “I’ve got it,” I will take care of the task"
     },
     "3": {
       "hand": "in “give me a hand,” help with a task",
-      "could": "used to ask someone politely for help"
+      "could": "used to ask someone politely for help",
+      "give": "in “give me a hand,” help someone with a task"
     },
     "5": {
       "clean": "ready to use, with no dirt or food on them",
       "last": "the only one that remains",
       "rush": "a busy time when many people arrive at once",
-      "over": "finished or at an end"
+      "over": "finished or at an end",
+      "sets": "in “sets out,” places things where they will be used"
     },
     "6": {
-      "five": "a “high five” is a quick clap of two people's hands to celebrate"
+      "five": "a “high five” is a quick clap of two people's hands to celebrate",
+      "any": "in “any time,” a friendly way to say you are happy to help",
+      "high": "in “high five,” a friendly slap of two raised hands"
     }
   },
   "author": "Early Bird",
@@ -45,5 +54,13 @@
   "rights": "Early Bird • Denali Stories",
   "file": "9106.pdf",
   "source": "https://kawinthorn11-collab.github.io/early-bird/#/read/9106",
-  "license": "Early Bird · Denali Stories"
+  "license": "Early Bird · Denali Stories",
+  "timing": [
+    [35,53,53,93,99,138,138,161,161,175,175,211,223,250,250,280,280,304,304,349,349,376,376,408,408,425,425,465],
+    [29,57,57,79,79,110,110,131,131,160,160,173,173,215,225,251,251,282,282,294,294,321,321,335,335,357,357,399],
+    [33,77,77,94,94,105,105,119,119,130,130,138,138,175,187,223,223,245,245,257,257,280,280,293,293,326,326,361],
+    [33,57,57,81,81,96,96,136,136,170,170,183,183,208,208,232,232,256,256,279,279,312,312,325,325,365],
+    [31,58,58,88,88,108,108,140,140,193,193,208,208,244,244,257,257,286,286,341,361,382,382,412,412,430,430,473],
+    [29,56,56,68,68,100,100,123,123,156,157,180,180,212,212,232,232,258,258,265,265,285,285,331]
+  ]
 }

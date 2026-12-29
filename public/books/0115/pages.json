@@ -4,7 +4,7 @@
     "Once upon a time in a big palace, there lived a king and his beautiful daughter, the princess.",
     "Elephant lived in a house on one side of the palace. Chameleon lived on the other side.",
     "At this time, there was a terrible drought across the land. The king had an idea and called his two neighbours to the palace.",
-    "The kind said to Elephant and Chameleon, \"I want you to stomp on the ground with your feet until water comes out.\" The king promised the princess in marriage to the one who succeeded.",
+    "The king said to Elephant and Chameleon, \"I want you to stomp on the ground with your feet until water comes out.\" The king promised the princess in marriage to the one who succeeded.",
     "Chameleon had no hope since he was very small. Elephant was extremely happy since he was so big and powerful. Elephant went to the field and started stomping on the ground.",
     "A lot of dust came, but no water. Elephant stomped on the ground until water was almost coming out, but he was too tired. He gave Chameleon a chance to try.",
     "Chameleon started stomping on the ground. After a short while, water came out. People could not believe their eyes!",
@@ -29,5 +29,16 @@
     "8": {
       "gave": "transferred possession of something"
     }
-  }
+  },
+  "adapted": true,
+  "timing": [
+    [57,85,85,119,119,128,128,166,166,176,176,185,185,209,209,271,307,335,335,362,362,372,372,417,427,444,444,461,461,514,514,556,556,572,572,635],
+    [55,103,103,138,138,148,148,156,156,198,199,222,223,247,247,275,275,283,283,295,295,351,393,461,461,498,498,507,507,522,522,550,550,599],
+    [49,66,66,90,90,141,153,177,177,193,193,204,204,259,259,299,299,335,335,348,348,395,449,468,468,504,505,531,531,544,544,599,603,623,623,655,655,670,670,696,696,744,744,756,756,768,768,823],
+    [49,69,69,100,100,129,129,151,153,205,205,223,223,291,333,346,346,365,365,378,378,389,389,427,427,439,439,449,449,485,485,501,501,522,522,561,573,614,614,656,656,692,693,721,783,804,804,837,837,883,883,894,894,948,948,964,964,1017,1017,1036,1036,1053,1053,1070,1070,1087,1087,1157],
+    [47,113,113,133,133,155,155,189,189,211,211,222,222,239,239,271,271,329,383,433,433,454,454,527,527,572,572,597,597,609,609,626,626,659,661,706,706,726,726,793,849,896,896,917,917,927,927,941,941,988,988,1006,1006,1057,1057,1112,1112,1121,1121,1131,1131,1183],
+    [51,65,65,89,89,101,101,138,138,183,183,207,207,232,232,287,341,391,391,439,439,449,449,459,459,504,504,540,540,583,583,607,609,652,652,692,692,716,716,744,745,764,764,782,782,809,809,871,913,930,930,958,958,1019,1019,1030,1030,1067,1067,1083,1083,1129],
+    [43,111,111,159,159,207,207,215,215,227,227,277,329,358,358,367,367,397,397,441,443,491,491,525,525,553,587,627,627,650,650,673,673,720,720,749,757,793],
+    [45,67,67,81,81,114,114,151,151,166,166,214,214,266,266,278,278,347,397,447,447,469,469,499,499,559]
+  ]
 }

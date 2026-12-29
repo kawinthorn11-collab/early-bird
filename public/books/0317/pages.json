@@ -2,25 +2,67 @@
   "id": "0317",
   "pages": [
     "Once upon a time, there lived a king called Opale with his beautiful queen. They had only one beautiful daughter.",
-    "One day, a king looked at his princess and said to his wife, \"I think our daughter is grown up now, we must find her a handsome man from the village.\"",
-    "\"Who will marry my beautiful princess?, a king asked himself. He thought of a test for all men who will come expecting to marry his daughter. \"I am going to cook a pot full of water and any man who will drink this hot water will marry my lovely daughter.\" said the king.",
-    "The following day the king put up an announcement inviting all unmarried men in the village. Announcement!!! Announcement!!! To all young and unmarried men in the village,a king wants to find a handsome man for his beautiful daughter. Come, Come, Come all.",
-    "On hearing the announcement,all young men were very excited and every body got set for the day.",
-    "One of the young men told his father,I have had that the king has invited all young men to his palace,he wants to choose a husband for his daughter. Father,\"I must go and stand before the king,am very sure I will come back with the princess.\"",
-    "As usual,it was a proposed day,a queue of young and smartly dressed men was seen moving towards the palace. Every body was very happy.",
-    "\"You are all most welcome\"said the king. Then the king began to address the crowd of young men,If any one drinks a pot of hot water all at once,he will be able to my lovely princess with him.",
-    "They were very many in that the interview could not be complete within a day. Most men tried their level best but they could not go with the princess.",
-    "On the following day,there came mr. Hare who had heard the announcement late. He was welcomed and given a seat.",
-    "The king told him,to take my daughter,one has got to drink a pot of hot water all at once. That is nothing to me,my lord,said mr Hare.",
-    "Mr. Hare was a very wise and tricky man,he started a very interesting story that took up the king's attention while the water was cooling.",
-    "The chiefs and the king were very happy saying, \"This is the man we wanted.\" In a few minutes,the hot water had cooled and mr. Hare drank it all at once.",
-    "The king and his chiefs were very surprised to see mr. Hare drinking the hot water.",
-    "Finally mr. Hare took the beautiful princess with him and he was very happy but the king remained very sad because his daughter had gone with an animal."
+    "One day the king looked at his daughter and said to his wife, \"Our daughter is grown up now. We must find her a handsome husband from the village.\"",
+    "\"Who will marry my beautiful daughter?\" the king asked himself. He thought of a test. \"I will boil a pot of water. The man who can drink all that hot water will marry my daughter.\"",
+    "The next day, the king put up an announcement. \"The king is looking for a husband for his daughter. All the young men in the village who are not married may come to the palace.\"",
+    "When the young men heard the announcement, they were very excited. Everybody got ready for the big day.",
+    "\"Father, I heard that the king has invited all the young men to his palace,\" one young man said. \"He wants to choose a husband for his daughter. I must go! I am sure I will come back with the princess.\"",
+    "On the day of the test, a long queue of smartly dressed young men made its way towards the palace. Everybody was happy.",
+    "\"You are all welcome,\" said the king. \"If any of you can drink this pot of hot water all at once, you may marry my daughter.\"",
+    "There were so many men that the test could not be finished in one day. They tried their best, but none of them could marry the princess.",
+    "The next day, Mr. Hare came to the palace. He had heard the announcement late. The king welcomed him and gave him a seat.",
+    "\"To marry my daughter, you must drink a pot of hot water all at once,\" the king told him. \"That is nothing to me, my lord,\" said Mr. Hare.",
+    "Mr. Hare was wise and tricky. He began to tell a very interesting story. The king listened carefully while the water was cooling.",
+    "The chiefs and the king were very happy. \"This is the man we wanted!\" they said. In a few minutes the water had cooled. Mr. Hare drank it all at once.",
+    "The king and his chiefs were surprised to see Mr. Hare drink all the water.",
+    "Mr. Hare left with the beautiful princess. He was very happy, but the king was sad because his daughter had gone away with an animal."
   ],
   "author": "John Emongot",
   "illustrator": "Catherine Groenewald, Wiehan de Jager, Caroline Lentupuru, Laura Libertore, Benjamin Mitchley",
   "other": "Adaptation: Rose Alungho, Beatresnabune, Herbert humba",
   "file": "0317_a-king-finds-a-husband-for-his-princess-wiwo.md",
   "asp": 10206,
-  "rights": "© John Emongot 2014"
+  "rights": "© John Emongot 2014",
+  "senses": {
+    "4": {
+      "announcement": "a public message that tells people some news"
+    },
+    "7": {
+      "smartly": "in neat clothes that look good",
+      "queue": "a line of people waiting for their turn"
+    },
+    "8": {
+      "welcome": "invited to be here and treated kindly"
+    },
+    "9": {
+      "best": "as hard as they could"
+    },
+    "11": {
+      "once": "in “all at once,” in one go without stopping"
+    },
+    "12": {
+      "while": "during the time that something else was happening"
+    },
+    "13": {
+      "cooled": "became less hot"
+    }
+  },
+  "adapted": true,
+  "timing": [
+    [57,84,84,117,117,127,127,173,203,230,230,255,255,265,265,303,303,349,351,389,389,404,404,420,420,470,470,519,577,599,599,618,618,653,659,685,685,738,738,789],
+    [65,88,88,114,114,131,131,163,163,191,191,199,199,216,216,258,258,273,273,296,296,308,308,326,326,369,421,443,443,484,484,499,499,536,536,552,552,585,623,643,643,667,667,698,698,715,715,726,726,781,781,830,830,848,848,860,860,911],
+    [49,70,70,92,92,130,130,153,153,206,206,257,281,302,302,335,337,366,366,419,453,471,471,497,497,506,506,514,514,563,613,626,626,648,648,687,687,698,698,723,723,735,735,781,815,835,835,859,859,874,874,894,894,928,929,954,954,975,975,1004,1004,1047,1047,1071,1071,1103,1103,1124,1124,1175],
+    [51,70,70,95,95,131,149,168,168,201,201,224,224,237,237,248,248,315,361,381,381,417,417,434,434,470,470,489,489,500,500,549,549,568,568,585,585,633,683,706,706,722,722,752,752,781,781,792,792,804,804,842,842,857,857,872,872,895,895,950,950,979,979,1006,1006,1017,1017,1030,1030,1089],
+    [49,69,69,81,81,111,111,137,137,164,164,176,176,243,265,287,287,305,305,342,342,407,455,506,506,532,532,565,565,581,581,594,594,615,615,653],
+    [53,104,105,121,121,154,154,174,174,189,189,223,223,246,246,305,311,335,335,349,349,378,378,403,403,418,418,436,436,497,539,561,561,585,585,616,616,655,707,725,725,751,751,766,766,805,805,816,816,864,864,880,880,896,896,943,971,986,986,1012,1012,1049,1095,1110,1110,1127,1127,1161,1161,1172,1172,1194,1194,1217,1217,1242,1242,1259,1259,1270,1270,1335],
+    [53,69,69,79,79,97,97,106,106,118,118,165,201,215,215,256,256,295,295,312,312,365,365,405,405,435,435,465,465,491,491,506,506,532,532,570,570,584,584,641,689,742,742,759,759,811],
+    [51,75,75,97,97,124,124,191,205,232,232,245,245,281,339,361,363,386,386,396,396,412,412,431,431,461,461,484,484,508,508,520,520,548,548,593,593,616,616,633,639,673,695,716,716,736,736,773,773,794,794,845],
+    [51,73,73,89,89,113,113,144,144,175,175,195,195,211,211,253,253,278,278,300,300,317,317,365,365,383,385,406,406,437,487,512,512,550,550,570,570,615,643,667,667,689,689,698,698,716,716,741,741,777,777,792,792,859],
+    [51,70,70,95,95,129,129,168,168,195,195,222,222,234,234,245,245,301,335,351,351,363,363,386,386,400,400,458,458,497,539,559,559,591,591,645,645,662,662,677,677,701,701,715,715,727,727,767],
+    [49,69,69,102,102,126,126,175,177,196,196,219,219,248,248,259,259,283,283,295,295,324,324,368,368,388,388,405,413,449,483,504,504,532,532,564,564,587,641,669,669,685,685,725,725,739,739,759,759,783,783,831,851,880,880,901,911,957],
+    [53,79,91,133,133,156,156,210,210,227,227,275,315,332,332,365,365,379,379,412,412,426,426,466,467,522,522,579,621,641,641,671,671,717,717,775,775,801,801,814,814,855,855,874,874,933],
+    [49,70,70,115,115,129,129,141,141,174,174,197,197,230,230,281,327,359,359,375,375,392,392,426,426,444,444,497,515,540,540,577,615,629,629,638,638,658,658,693,693,708,708,747,747,767,767,825,865,903,903,933,933,967,967,979,979,998,998,1015,1019,1055],
+    [49,69,69,103,103,119,119,135,135,185,193,215,215,276,276,290,290,313,313,351,351,393,411,451,453,477,477,491,491,535],
+    [55,95,95,130,130,166,166,186,186,200,200,248,248,317,363,380,380,397,397,431,431,485,513,535,535,548,548,578,578,598,598,643,643,681,681,698,698,738,738,755,755,782,782,819,819,839,839,855,861,909]
+  ]
 }

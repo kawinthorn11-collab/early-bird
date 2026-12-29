@@ -11,7 +11,7 @@ const catalog = readFileSync('public/books/catalog.csv', 'utf8').trim().split('\
 assert.equal(catalog.length, BOOKS.length);
 let pages = 0, overrides = 0;
 assert.ok(BOOKS.length >= 212);
-assert.ok(ALL_BOOKS.length >= 500);
+assert.ok(ALL_BOOKS.length >= 550);
 assert.equal(BOOKS.filter(b => b.original).length, 12);
 assert.equal(PDF_BOOKS.filter(b => b.series === 'field').length, 96);
 assert.equal(new Set(BOOKS.map(b => b.id)).size, BOOKS.length);
@@ -21,13 +21,13 @@ assert.equal(new Set(BOOKS.filter(b => !b.original).map(b => b.category)).size, 
 assert.equal(new Set(ALL_BOOKS.map(b => b.category)).size, Object.keys(GENRES).length);
 assert.equal(new Set(BOOKS.map(b => b.style)).size, 7);
 assert.equal(new Set(ALL_BOOKS.map(b => b.style)).size, Object.keys(STYLES).length);
-assert.ok(PDF_BOOKS.length >= 288, `Expected >= 288 PDF books, got ${PDF_BOOKS.length}`);
+assert.ok(PDF_BOOKS.length >= 338, `Expected >= 338 PDF books, got ${PDF_BOOKS.length}`);
 assert.ok(BOOKS.length + PDF_BOOKS.filter(b => b.pages <= 250).length >= 199, 'Expected ~200 core illustrated books');
 assert.equal(SHELF_ORDER.length, ALL_BOOKS.length);
 assert.deepEqual(new Set(SHELF_ORDER),new Set(ALL_BOOKS));
 assert.equal(TOPIC_SHORTCUTS.length, 3);
 const guided = PDF_BOOKS.filter(b => b.pdf?.start);
-assert.equal(guided.length, 95);
+assert.equal(guided.length, 145);
 assert.equal(ALTERNATE_EDITIONS.length, 5);
 for (const alternate of ALTERNATE_EDITIONS) {
   const main = findBook(alternate.alternateOf!)!;

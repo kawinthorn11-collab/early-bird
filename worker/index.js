@@ -1,4 +1,5 @@
 import countByUnit from '../content/campus-term-counts.json';
+import storySets from '../content/story-rounds.json';
 import firstShift from '../content/b2/first-shift.json';
 import { circulation, publisherPdf } from './library.js';
 
@@ -94,6 +95,10 @@ async function ensureColumns(token, db, extended) {
 }
 
 function activityUrl(path) {
+  if (typeof path==='string' && path.startsWith('/books/phrases/')) {
+    return storySets.some(s=>path==='/books/phrases/'+s.id)
+      ? 'https://kawinthorn11-collab.github.io/early-bird/#'+path : null;
+  }
   if (typeof path==='string' && path.startsWith('/course/')) {
     const parts=path.split('/');
     const id=parts[3];

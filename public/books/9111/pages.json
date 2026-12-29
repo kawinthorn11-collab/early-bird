@@ -14,27 +14,34 @@
   "senses": {
     "2": {
       "orange": "the color between red and yellow",
-      "ordered": "asked a restaurant to make a particular meal"
+      "ordered": "asked a restaurant to make a particular meal",
+      "excuse": "in “excuse me,” a polite way to get attention"
     },
     "3": {
       "ordered": "asked a restaurant to make a particular meal",
       "right": "correctly understood",
-      "go": "in “to go,” to take away and eat somewhere else"
+      "go": "in “to go,” to take away and eat somewhere else",
+      "sure": "in “make sure,” check that something is correct"
     },
     "6": {
       "ordered": "asked a restaurant to make a particular meal",
-      "go": "in “to go,” to take away and eat somewhere else"
+      "go": "in “to go,” to take away and eat somewhere else",
+      "just": "exactly, with no difference"
     },
     "4": {
       "orders": "the meals that customers asked for",
       "couple": "two or a small number of something",
       "mind": "feel unhappy about doing something",
-      "would": "in “would you mind,” used to ask politely for a favor"
+      "would": "in “would you mind,” used to ask politely for a favor",
+      "mixed": "in “mixed up,” gave one person something meant for someone else"
     },
     "5": {
       "fine": "acceptable, or not a problem",
       "adds": "puts something extra with the meal",
       "fresh": "made just now"
+    },
+    "1": {
+      "look": "appear to be a certain way"
     }
   },
   "author": "Early Bird",
@@ -43,5 +50,13 @@
   "rights": "Early Bird • Denali Stories",
   "file": "9111.pdf",
   "source": "https://kawinthorn11-collab.github.io/early-bird/#/read/9111",
-  "license": "Early Bird · Denali Stories"
+  "license": "Early Bird · Denali Stories",
+  "timing": [
+    [55,69,69,82,82,123,123,173,195,225,225,269,269,310,310,335,335,381,381,449,497,526,526,549,549,596,596,612,612,665],
+    [49,87,89,125,125,141,141,179,179,196,196,214,214,250,250,299,349,408,408,433,467,486,487,519,519,527,527,577,577,593,593,622,622,632,632,694,694,707,707,749],
+    [51,71,71,82,82,102,102,121,121,135,135,153,153,176,176,205,205,229,229,277,309,334,334,367,367,375,375,418,418,431,431,461,485,514,514,571],
+    [53,98,98,130,130,144,144,197,231,254,254,299,299,317,317,348,348,362,362,379,379,429,459,483,483,497,497,536,536,576,576,586,586,615,615,625,625,671],
+    [51,88,88,135,141,173,173,190,190,245,287,302,302,315,315,361,367,412,412,455,455,464,464,494,494,545,545,566,567,595,595,605,605,647],
+    [55,97,97,139,139,165,165,180,180,213,213,267,313,337,337,380,380,392,392,422,423,456,456,468,468,491,497,543,573,607,607,621,621,640,640,703]
+  ]
 }

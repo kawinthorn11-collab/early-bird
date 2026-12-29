@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { LibraryJacket } from './LibraryJacket';
 import { asset } from './audio';
 import { Icon } from './Icon';
 import { bookUrl, GENRES } from './reading';
@@ -13,6 +14,7 @@ import {
 
 function SpineCover({book}:{book:BookSpine}) {
   const [failed, fail]=useState(false);
+  if (book.design) return <LibraryJacket book={book} design={book.design}/>;
   const src=book.kind==='cover' ? 'books/covers/'+book.id+'.webp'
     : import.meta.env.PROD ? 'thumbs/'+book.id+'.webp' : 'books/'+book.id+'/0.jpg';
   if (book.kind==='type' || failed) return <span className="spine-title" data-shelf={book.category} lang="en">

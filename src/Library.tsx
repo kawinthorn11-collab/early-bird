@@ -32,14 +32,15 @@ function ShelfBook({ book, eager, open }: { book: Book; eager: boolean; open: ()
   </article>;
 }
 
-const primary: Shelf[] = ['all', 'denali', 'recent', 'audio', 'pdf', 'favorite', 'reading'];
+const primary: Shelf[] = ['all', 'workshop', 'denali', 'audio', 'pdf', 'favorite', 'reading'];
 const levels = [...new Set(BOOKS.map(b => b.level))].sort();
 
 export function Library({ subject }: { subject?: string }) {
   const { p } = useStore();
   const { status, loans } = useLoans();
   const [entry] = useState(() => listState('/books', {
-    ...defaults, genre: subject && Object.hasOwn(GENRES, subject) ? subject : '',
+    ...defaults, shelf: subject === 'workshop' ? 'workshop' as const : defaults.shelf,
+    genre: subject && Object.hasOwn(GENRES, subject) ? subject : '',
   }));
   const [f, set] = useState<Filters>(() => ({
     ...entry.filters, shelf: shelves.includes(entry.filters.shelf) ? entry.filters.shelf : 'all',
@@ -53,7 +54,8 @@ export function Library({ subject }: { subject?: string }) {
   const count = (shelf: Shelf) => shelfItems(shelf).filter(b => onShelf(b, shelf, p.books)).length;
   const change = (patch: Partial<Filters>) => {
     const next = { ...f, limit: defaults.limit, ...patch };
-    if (next.genre !== f.genre) history.replaceState(history.state, '', '#/books' + (next.genre ? '/' + next.genre : ''));
+    const topic = next.shelf === 'workshop' ? 'workshop' : next.genre;
+    history.replaceState({ ...history.state, ebList: { shelf: '/books', filters: next } }, '', '#/books' + (topic ? '/' + topic : ''));
     set(next);
   };
 
@@ -116,10 +118,13 @@ export function Library({ subject }: { subject?: string }) {
       </div>
 
       <nav className="folio-tabs" aria-label="เลือกชั้นหนังสือ">
+        <button className="folio-listen" onClick={()=>openFromList('/books',f,'/books/listen',{phrase:f.q})}>
+          <Icon name="headset" size={17}/>ค้นประโยค
+        </button>
         {primary.map(k => <button key={k} aria-pressed={f.shelf === k} onClick={() => change({ shelf:k })}>
           {k === 'favorite' && <Icon name="heart" size={16}/>}
           {k === 'audio' && <Icon name="headset" size={16}/>}
-          {sections[k]} {['denali','recent','reading'].includes(k) && <span>{count(k)}</span>}
+          {sections[k]} {['denali','workshop','reading'].includes(k) && <span>{count(k)}</span>}
         </button>)}
       </nav>
     </section>
@@ -132,6 +137,7 @@ export function Library({ subject }: { subject?: string }) {
         {filtered ? <button className="camp-link" onClick={() => change(defaults)}><Icon name="close" size={15}/>ล้างตัวกรอง</button>
           : <small>แตะปกเพื่ออ่าน · ระดับภาษาโดยประมาณ</small>}
       </div>
+      {f.shelf === 'workshop' && list.length > 0 && <p className="folio-workshop">เริ่มที่หน้าฝึกของแต่ละเล่ม ฟังตัวอย่าง แล้วลองตอบเป็นภาษาอังกฤษ · PDF ↗ เปิดที่เว็บผู้จัดทำ</p>}
       {list.length === 0 ? <div className="camp-paper folio-empty">
         <Companion size={118} pose="hello"/>
         <h3>{f.shelf === 'favorite' && !count('favorite') ? 'แตะหัวใจบนหนังสือเพื่อเก็บไว้ที่นี่'

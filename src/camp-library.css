@@ -43,8 +43,9 @@
 .folio-results {border-top:1px solid var(--l-line);padding-top:12px}
 .folio-results .camp-row{min-height:38px;margin-bottom:14px}
 .folio .camp-row small{color:var(--l-muted);font:400 14px/1.6 var(--font-body)}
-.folio .camp-row h2 small{display:inline-block;margin-left:5px;font-family:var(--font-head);letter-spacing:0}
+.folio .camp-row h2 small{display:inline-block;margin-left:.6em;font-family:var(--font-head);letter-spacing:0;white-space:nowrap}
 .folio-results .camp-row button {flex:none}
+.folio-workshop{margin:0 0 16px;font-size:15px;line-height:1.65;color:var(--l-muted)}
 .folio-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px clamp(14px,2.3cqw,28px)}
 .folio-card {position:relative;min-width:0}
 :root[data-look] .folio-card .folio-open{
@@ -63,13 +64,6 @@
 :root[data-look] .camp-book .lib-cover.denali-edition img {position:absolute;inset:0;height:100%;width:100%;object-fit:fill}
 :root[data-look] .camp-book .real-pdf-cover {background:#fff;box-shadow:none}
 :root[data-look] .camp-book .real-pdf-cover img {object-fit:contain;object-position:center}
-:root[data-look] .camp-book .bound-cover {display:flex;box-shadow:none}
-:root[data-look] .camp-book .bound-cover>span:nth-child(2){
-  font:600 9.5cqw/1.18 var(--font-head);letter-spacing:-.02em;margin:5cqw 9cqw 4cqw 11cqw;flex:1;
-  display:grid;place-items:center;text-wrap:balance;overflow-wrap:anywhere;color:inherit
-}
-:root[data-look] .camp-book .bound-cover>span.bound-long{font-size:8cqw}
-:root[data-look] .camp-book .bound-cover>span.bound-longer{font-size:6.65cqw}
 .folio-open .camp-book {margin-bottom:9px}
 .folio-meta {display:flex;gap:4px;align-items:center;flex-wrap:wrap;color:var(--l-muted);font:500 13px/1.55 var(--font-head)}
 .folio-meta b{font:600 13px/1.65 var(--font-head);padding:1px 7px;background:var(--l-tag);color:var(--l-green);border-radius:7px;margin-right:3px}
@@ -84,6 +78,15 @@
 }
 :root[data-look] .folio-card button.lib-heart[aria-pressed=true]{color:#ac213e;background:#fff1f2}
 :root[data-look] .folio-card button.lib-heart[aria-pressed=true] svg{fill:currentColor}
+:root[data-look] .folio-card:has(.bound-cover) button.lib-heart{
+  width:44px;height:44px;top:0;right:1px;align-content:start;padding-top:8px;
+  background:none;border:0;box-shadow:none;border-radius:0;color:#fff9e5
+}
+.folio-card:has(.bound-cover) button.lib-heart::before {
+  content:"";position:absolute;inset:0 8px 10px;z-index:-1;
+  background:#0c162745;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);
+}
+:root[data-look] .folio-card:has(.bound-cover) button.lib-heart[aria-pressed=true]::before{background:#bc2847}
 .folio .folio-load {margin:26px auto 0;display:flex!important}
 .folio-help,.folio-help a{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .folio-help {border-top:1px solid var(--l-line);color:var(--l-muted);padding:18px 0 8px;font-size:14px}
@@ -121,7 +124,7 @@
   .folio-results .camp-row>small{display:none}
   .folio-results .camp-row{min-height:29px;margin-bottom:10px}
   .folio-results h2{font-size:18px}
-  .folio .camp-row h2 small{font-size:13px;margin-left:2px}
+  .folio .camp-row h2 small{font-size:13px}
   .folio-tools{gap:8px}
   .folio-tabs{scrollbar-width:none;margin:0 -6px;padding:4px 6px;scroll-padding-inline:6px}
   :root[data-look] .folio-tabs button{padding-inline:11px}
@@ -283,3 +286,12 @@
 .eb-reader .pdf-feedback .eb-follow {width:100%}
 .eb-reader .pdf-feedback .eb-coach small {font:400 14px/1.55 var(--font-body);color:var(--l-muted)}
 .eb-reader .pdf-feedback .eb-link {min-height:42px;text-align:left;color:var(--l-green)}
+:root[data-look] .folio-tabs button.folio-listen {
+  background:var(--l-card);border:1px solid var(--l-line);color:var(--l-green)
+}
+:root[data-look] .folio-tabs button.folio-listen:hover {background:var(--l-tag);border-color:var(--l-green)}
+
+:root[data-look] .folio-tools .folio-search input[type=search]:focus-visible {outline:0}
+@media(max-width:800px) {
+  :root[data-look] .ink-tools[data-target] button.eb-play:first-child{grid-column:1/-1}
+}

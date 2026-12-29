@@ -3,6 +3,7 @@
 import { episodeById, mockById } from './studyOutline';
 import { roleKey, rolePath } from './dialoguePractice';
 import followups from '../content/shift-followup.json';
+import { sets as storySets, roundKey } from './phraseSets';
 import { dinerKey, dinerPath, findOrder } from './diner';
 import { campusSource, campusUnit } from './campusAudio';
 import { firstShift } from './firstShift';
@@ -47,6 +48,14 @@ export function activitiesOf(p: Progress, animal?: string): Activity[] {
       if (scene) out.push({key:k + ':' + date, kind:'ฝึกใช้ภาษา', title:'ฟังสั้น · ' + scene.goal,
         level:scene.level, date, path:'/shift-loop/rescue/' + scene.id, detail:scene.line,
         next:'ลองพูดตอบโดยใช้คำของตัวเอง'});
+      continue;
+    }
+    if (k.startsWith('story-set-')) {
+      const set=storySets.find(s=>roundKey(s.id)===k);
+      if (set) out.push({key:k+':'+date,kind:'ฝึกใช้ภาษา',title:'ด่านฟังวลี · '+set.title,date,
+        path:'/books/phrases/'+set.id, due:addDays(date,1),
+        detail:set.clues.map(([phrase])=>phrase).join(' · '),
+        next:'ฟังซ้ำโดยไม่เปิดคำใบ้ แล้วลองใช้วลีหนึ่งในประโยคของตัวเอง'});
       continue;
     }
     if (k === dinerKey) {

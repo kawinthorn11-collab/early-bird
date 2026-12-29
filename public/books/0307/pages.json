@@ -1,12 +1,12 @@
 {
   "id": "0307",
   "pages": [
-    "Thandi woke up happy and she wanted to play before going to school.",
-    "Grandma says to Thandi \"you will be late for your bus Thandi\" Thandi replies \"I will go now grandma\" Thandi leaves 5 minutes later...",
-    "Thandi goes to the bus stop too late. The bus has left...",
-    "The old man asked \"why are you crying child\" Thandi replies \"I missed my school bus\" The old man says \"I will walk you to school\".",
-    "The old man askes Thandi \"Is that your school\". Thandi replies \"Yes it is. Thank you\" The old man leaves her at school.",
-    "Thandi tells her teacher and friend's about she missed her bus and the nice, old man who helped her.",
+    "Thandi woke up happy. She wanted to play before going to school.",
+    "\"You will be late for your bus, Thandi,\" Grandma said. \"I will go now, Grandma,\" Thandi replied. Five minutes later, Thandi left.",
+    "Thandi got to the bus stop too late. The bus had already left.",
+    "\"Why are you crying, child?\" an old man asked. \"I missed my school bus,\" Thandi replied. \"I will walk you to school,\" the old man said.",
+    "\"Is that your school?\" the old man asked. \"Yes, it is. Thank you!\" Thandi replied. The old man left her at school.",
+    "Thandi told her teacher and friends how she had missed her bus and how a kind old man had helped her.",
     "THE END"
   ],
   "author": "Melissa Chetty",
@@ -17,10 +17,23 @@
   "rights": "© Melissa Chetty 2014",
   "senses": {
     "2": {
-      "leaves": "went away"
+      "left": "went away from a place"
+    },
+    "3": {
+      "left": "went away from the bus stop"
     },
     "5": {
-      "leaves": "went away"
+      "left": "went away after bringing someone to a place"
     }
-  }
+  },
+  "adapted": true,
+  "timing": [
+    [49,100,100,127,127,140,140,191,223,241,241,265,265,276,276,309,309,348,348,375,375,387,387,433],
+    [49,68,68,86,86,99,99,125,125,139,139,156,156,186,186,242,243,300,300,337,387,401,401,421,421,438,438,468,468,531,547,592,592,655,695,733,733,768,768,807,807,849,849,893],
+    [49,94,94,114,114,124,124,135,135,157,157,188,188,212,212,247,285,304,304,335,335,359,359,401,401,447],
+    [51,71,71,83,83,96,96,145,145,203,219,236,236,258,258,293,297,339,379,396,396,427,427,445,445,482,482,525,529,575,575,641,687,700,700,721,721,747,747,765,765,778,778,827,833,855,855,878,878,907,907,951],
+    [57,75,75,98,98,121,121,167,181,206,206,227,227,261,263,305,339,376,376,397,397,423,429,463,463,491,497,542,542,607,627,650,650,672,672,702,702,728,728,742,742,754,754,803],
+    [49,95,95,122,122,136,136,180,180,198,198,244,244,265,265,283,283,299,299,327,327,342,342,385,425,444,444,464,464,476,476,525,531,557,557,590,590,604,604,633,633,659],
+    [51,75,75,103]
+  ]
 }

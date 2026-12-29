@@ -4,13 +4,13 @@
     "Sane at home.",
     "It is Sane's birthday.",
     "Sane at the bus stop.",
-    "Sane in the bus.",
+    "Sane on the bus.",
     "Sane at the market.",
     "Ooh! Many fruits.",
     "Sweet apples.",
-    "But where is mother mother?",
-    "I went to buy a birthday present for you.",
-    "Thank you mum!"
+    "But where is Mother?",
+    "\"I went to buy a birthday present for you.\"",
+    "\"Thank you, Mum!\""
   ],
   "author": "Alice Kapolondo",
   "illustrator": "Felicity Bell, Wiehan de Jager, Cathy Feek, Melany Pietersen",
@@ -18,18 +18,17 @@
   "file": "0057_sane-in-the-market.md",
   "asp": 6168,
   "rights": "© Alice Kapalondo 2014",
-  "senses": {
-    "1": {
-      "sane": "having a healthy mind"
-    },
-    "3": {
-      "sane": "having a healthy mind"
-    },
-    "4": {
-      "sane": "having a healthy mind"
-    },
-    "5": {
-      "sane": "having a healthy mind"
-    }
-  }
+  "adapted": true,
+  "timing": [
+    [49,81,81,92,92,141],
+    [49,66,66,78,78,128,128,193],
+    [51,83,83,92,92,103,103,127,127,169],
+    [57,89,89,98,98,109,109,151],
+    [51,90,90,99,99,110,110,159],
+    [49,77,77,103,103,151],
+    [47,90,91,143],
+    [51,77,77,109,109,128,128,181],
+    [51,64,64,82,82,90,90,123,129,144,144,199,199,241,241,261,261,285],
+    [53,86,86,106,106,143]
+  ]
 }

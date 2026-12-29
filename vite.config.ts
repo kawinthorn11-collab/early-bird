@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import { cpSync } from 'node:fs';
 // @ts-ignore build script in plain Node
 import { stagePublicFiles } from './scripts/site-media.mjs';
+import { printDesign } from './src/libraryPrint';
 import editions from './content/editions.json';
 // @ts-ignore plain JS server module
 import { apiMiddleware, loadEnv } from './server/api.mjs';
@@ -54,6 +55,7 @@ export default defineConfig(({ mode }) => ({
             b.id, b.title, b.level, b.category, b.pages,
             b.original ? 'story' : !b.pdf ? 'picture' : b.cover ? 'cover' : 'type',
             b.alternateOf || '', b.pdf?.prefersRelay ? 1 : 0,
+            ...(b.pdf && (!b.cover || b.jacket) ? [printDesign(b)] : []),
           ]));
         }
         if (id.endsWith('/clips.json?summaries')) {

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { asset, playBlob, sfx, speak, stopAll } from './audio';
+import { asset, sfx, speak, stopAll } from './audio';
 import { avatarSrc, companionName } from './avatars';
 import { todayISO } from './dates';
 import {
@@ -10,18 +10,13 @@ import { Icon } from './Icon';
 import { Listen } from './Listen';
 import { exampleKey, saveWord } from './reading';
 import { shiftAudio } from './shiftAudio';
-import { hasVoice, useRecorder } from './speech';
+import { Echo, hush } from './Echo';
 import { useStore } from './store';
 import { celebrate, go, scrollStudy } from './ui';
 import './diner.css';
 
 type Result = {order:Ticket; errors:number; read:boolean};
 type Round = {level:Service; offset:number; queue:Ticket[]; review:boolean};
-
-function hush() {
-  dispatchEvent(new Event('eb-listen'));
-  stopAll();
-}
 
 function Food({item}:{item:Dish}) {
   return <i className="diner-food" data-dish={item} aria-hidden="true"
@@ -31,55 +26,6 @@ function Food({item}:{item:Dish}) {
 function Said({order}:{order:Ticket}) {
   const [start,end] = order.line.split(order.focus);
   return <span lang="en">{start}<mark>{order.focus}</mark>{end}</span>;
-}
-
-// This is a private listen-back, with browser speech recognition turned off.
-// The recording only lives for this guest. It never enters the learning log.
-function Echo({busy, change}:{busy:boolean; change:(b:boolean)=>void}) {
-  const recorder=useRecorder(false);
-  const [audio,keep]=useState<Blob>();
-  const [warning,warn]=useState('');
-  const lock=useRef(false);
-  const [waiting,setWaiting]=useState(false);
-  const toggle=async()=>{
-    if(lock.current) return;
-    lock.current=true;
-    setWaiting(true);
-    warn('');
-    try {
-      if (!recorder.rec) {
-        hush();
-        change(true);
-        const started=await recorder.start();
-        if (!started) change(false);
-        return;
-      }
-      const clip=await recorder.stop();
-      if (hasVoice(clip)) keep(clip.blob);
-      else { keep(undefined); warn('ยังไม่ได้ยินเสียง ลองพูดใกล้ไมค์อีกครั้งได้'); }
-      change(false);
-    } catch { change(false); warn('อัดเสียงไม่ได้ ลองพูดตามเองได้เลย'); }
-    finally { lock.current=false; setWaiting(false); }
-  };
-  useEffect(()=>{
-    if (!recorder.rec) return;
-    const hide=()=>{ if(document.hidden) void toggle(); };
-    const timer=setTimeout(()=>void toggle(),20000);
-    document.addEventListener('visibilitychange',hide);
-    return ()=>{clearTimeout(timer); document.removeEventListener('visibilitychange',hide);};
-  },[recorder.rec]);
-  return <>
-    <div className="diner-actions">
-      <button type="button" className="camp-quiet" disabled={waiting} onClick={()=>void toggle()} aria-pressed={recorder.rec}>
-        <Icon name="speak" size={18}/>{recorder.rec?'หยุดอัด':audio?'อัดอีกครั้ง':'ลองอัดเสียง'}
-      </button>
-      {audio && !busy && <button type="button" className="camp-link" onClick={()=>{hush(); void playBlob(audio);}}>
-        <Icon name="play" size={16}/>ฟังเสียงฉัน</button>}
-      {recorder.rec && <meter aria-label="ระดับเสียงไมค์" min={-70} max={0} value={Math.max(-70,recorder.db)}/>}
-    </div>
-    <small>{recorder.rec?'พูดทวนได้เลย · หยุดอัตโนมัติใน 20 วินาที':'อัดหรือพูดตามเองก็ได้ เสียงอยู่ในเครื่องจนออกจากข้อนี้'}</small>
-    {(recorder.err || warning) && <small role="status">{warning || 'ยังเปิดไมค์ไม่ได้ ลองพูดตามเองได้เลย'}</small>}
-  </>;
 }
 
 function Readback({order, busy, change, advance, last}:{

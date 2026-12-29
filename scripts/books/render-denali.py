@@ -116,6 +116,12 @@ for index, b in enumerate(work):
     edition.update(author="Early Bird",illustrator="Early Bird · AI illustrations",other="Narrated with Kokoro",
         rights="Early Bird • Denali Stories",file=b["id"]+".pdf",
         source="https://kawinthorn11-collab.github.io/early-bird/#/read/"+b["id"],license="Early Bird · Denali Stories")
-    (folder/"pages.json").write_text(json.dumps(edition,indent=2,ensure_ascii=False)+"\n")
+    path = folder / "pages.json"
+    existing = json.loads(path.read_text()) if path.exists() else {}
+    body = json.dumps(edition,indent=2,ensure_ascii=False)
+    if existing.get("pages") == b["pages"] and existing.get("timing"):
+        lines = [json.dumps(times,separators=(",",":")) for times in existing["timing"]]
+        body = body[:-2]+',\n  "timing": [\n    '+',\n    '.join(lines)+'\n  ]\n}'
+    path.write_text(body+"\n")
 Path("content/library.json").write_text(json.dumps(catalog,indent=2,ensure_ascii=False)+"\n")
 print(f"Typeset {len(work)} Denali Stories. Rebuild catalogues with node scripts/curate-library-200.mjs --catalog.")

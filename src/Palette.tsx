@@ -16,10 +16,26 @@ export default function Palette({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLUListElement>(null);
-  const hits = useMemo(()=>findItems(q,scope), [q,scope]);
+  const phrase=q.trim();
+  const offerListening=(scope==='all'||scope==='book') && location.hash!=='#/books/listen'
+    && /^[a-zé][a-zé’' ,?!.-]{1,79}$/i.test(phrase);
+  const hits = useMemo(()=>{
+    const found=findItems(q,scope);
+    if (!offerListening || found.some(h=>h.to==='/books/listen')) return found;
+    // Offer a local lookup, without loading the 212 transcripts on the home screen.
+    const route:Hit={kind:'page',to:'/books/listen',label:'ค้น “'+phrase+'” ในหนังสือภาพ',
+      mark:'headset',note:'เปิดคลังประโยคเพื่อฟังตัวอย่าง',id:'listen-query'};
+    return [...found.slice(0,1),route,...found.slice(1)];
+  }, [q,scope,offerListening,phrase]);
   const items = hits.slice(0,limit);
   const selected = items[at];
-  const open = (h:Hit) => { onClose(); go(h.to); };
+  const open = (h:Hit) => {
+    onClose();
+    go(h.to);
+    if (h.id==='listen-query' && location.hash==='#'+h.to) {
+      history.replaceState({...history.state,ebSeed:{phrase}},'');
+    }
+  };
   useLayoutEffect(()=>{
     const box=dialog.current!;
     const viewport=window.visualViewport;

@@ -23,6 +23,7 @@ assert.equal(findItems('Home & School','book')[0].to,'/read/pdf-home-school');
 assert.equal(findItems('ielts LIZ','clip').length,20);
 assert.ok(findItems('Notion','page').some(x=>x.to==='/account'));
 assert.equal(findItems('nothinghasthisname').length,0);
+assert.equal(findItems('ค้นประโยค','page')[0].to,'/books/listen');
 assert.equal(findItems('','term').length,1993);
 assert.equal(findItems('แผนผังความคิด')[0].label,'mind map');
 assert.equal(findItems('GE๐๑๑ mind map')[0].to,'/course/GE011/GE011-U1/term-5');

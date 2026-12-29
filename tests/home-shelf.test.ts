@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { printDesign } from '../src/libraryPrint';
 import { emptyProgress } from '../src/freshStart';
 import { ALTERNATE_EDITIONS, BOOKS, findBook } from '../src/bookCatalog';
 import { borrowedSpines, homeShelf, resumeBook, shelfTopics, spines, TITLE_COUNT } from '../src/homeShelf';
@@ -17,6 +18,7 @@ for(const b of spines) {
   else if (b.kind==='story') assert.ok(item.original);
   else if (b.kind==='picture') assert.ok(!item.pdf);
   else assert.ok(item.pdf && !item.cover);
+  assert.deepEqual(b.design, b.kind==='type'||item.jacket?printDesign(item):undefined);
 }
 assert.deepEqual(homeShelf(p,'stories',day).map(b=>b.id),['9101','9102','9103','9104']);
 for(const [topic] of shelfTopics) {

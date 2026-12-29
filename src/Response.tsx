@@ -13,14 +13,14 @@ export { Listen };
 
 type Partner = 'guest' | 'coworker';
 
-type CoachProps = { task: string; learnerText?:string; mode?: 'meaning' | 'feedback'; partner?: Partner; bookId?:string };
+type CoachProps = { task: string; learnerText?:string; mode?: 'meaning' | 'feedback'; partner?: Partner; bookId?:string; phrase?:boolean };
 export function Coach(props: CoachProps) {
   const uid = useCoachId();
   if (!TUTOR_API || !uid) return null;
   return <CoachChat key={uid} uid={uid} {...props}/>;
 }
 
-function CoachChat({ task, mode = 'feedback', partner, learnerText, uid, bookId }: CoachProps & { uid:string }) {
+function CoachChat({ task, mode = 'feedback', partner, learnerText, uid, bookId, phrase }: CoachProps & { uid:string }) {
   const { p, update } = useStore();
   const [answer, set] = useState('');
   const [chat, setChat] = useState<ChatLine[]>([]);
@@ -30,7 +30,7 @@ function CoachChat({ task, mode = 'feedback', partner, learnerText, uid, bookId 
   const controller = useRef<AbortController>();
   useEffect(() => () => controller.current?.abort(), []);
   if (!HAS_SERVER && uid === 'guest') return <div className="eb-coach">
-    {bookId && <small>คัดลอกคำตอบก่อนออกจากหน้านี้ ถ้าต้องการนำไปถามหลังเข้าสู่ระบบ</small>}
+    {bookId && mode!=='meaning' && <small>คัดลอกคำตอบก่อนออกจากหน้านี้ ถ้าต้องการนำไปถามหลังเข้าสู่ระบบ</small>}
     <button className="eb-link" onClick={() => go(bookId ? '/account/books/'+bookId : '/account')}>เข้าสู่ระบบเพื่อถาม Mr.Pete</button>
   </div>;
   const ask = async (message = '') => {
@@ -88,7 +88,7 @@ function CoachChat({ task, mode = 'feedback', partner, learnerText, uid, bookId 
   };
   return <div className="eb-coach">
     {!chat.length && !answer && <button className="eb-link" disabled={busy} onClick={() => ask()}>
-      {busy ? 'Mr.Pete กำลังคิด…' : mode === 'meaning' ? 'ถาม AI ว่าคำนี้ใช้ในประโยคนี้ยังไง' : 'ให้ Mr.Pete ช่วยปรับประโยค'}
+      {busy ? 'Mr.Pete กำลังคิด…' : mode === 'meaning' ? (phrase?'ถาม AI ว่าวลีนี้ใช้ยังไง':'ถาม AI ว่าคำนี้ใช้ในประโยคนี้ยังไง') : 'ให้ Mr.Pete ช่วยปรับประโยค'}
     </button>}
     {chat.slice(1).map((m, i) => <div key={i} className={'eb-coach-text ' + m.role}>
       <b>{m.role === 'user' ? 'คำตอบของฉัน' : !partner || !i ? 'Mr.Pete · AI' : partner === 'guest' ? 'ลูกค้า · AI' : 'เพื่อนร่วมงาน · AI'}</b>

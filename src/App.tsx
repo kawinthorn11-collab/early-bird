@@ -61,6 +61,7 @@ import { reducedMotion } from './motion';
 import { useStudyTimer } from './studyTimer';
 import { Season, Snow } from './SeasonDecor';
 import { SoundStatus, FocusAudioPill } from './FocusSound';
+const ListeningLibrary = lazy(() => import('./ListeningLibrary'));
 const Library = lazy(() => import('./Library').then((m) => ({ default: m.Library })));
 const Reader = lazy(() => import('./Reader').then((m) => ({ default: m.Reader })));
 const Words = lazy(() => import('./Words').then((m) => ({ default: m.Words })));
@@ -271,7 +272,7 @@ export default function App() {
     case 'check': page = <Checkpoint key={b} id={b} />; break;
     case 'journal': page = <Journal />; break;
     case 'path': page = b === 'review' ? <CourseReview /> : b === 'roles' ? <RoleShelf selected={c} jobKey={d} /> : b === 'videos' ? <VideoShelf selected={c} /> : <PathPage key={b} listing={b === 'find'} weekParam={Number(b === 'find' ? c : b)} />; break;
-    case 'books': page = <Library subject={b} />; break;
+    case 'books': page = b==='listen' || b==='phrases' ? <ListeningLibrary key={h} practice={b==='phrases'} start={c}/> : <Library subject={b} />; break;
     case 'read': page = <Reader id={b} start={c} />; break;
     case 'words': page = <Words start={b} />; break;
     case 'mini': page = <Micro key={b} id={b} />; break;
@@ -334,7 +335,8 @@ export default function App() {
             route={route}
             exit={route==='course'
               ? (['/','/plan','/plan/week','/plan/words','/advisor','/calendar','/words'].includes(history.state?.ebBack) ? history.state.ebBack : '/course/'+b)
-              : undefined}
+              : route==='read' && ['/','/words','/books/listen','/books/phrases'].includes(history.state?.ebBack)
+                ? history.state.ebBack : undefined}
             navVisible={showFocusNav}
             onToggleNav={() => setShowFocusNav((v) => !v)}
           />

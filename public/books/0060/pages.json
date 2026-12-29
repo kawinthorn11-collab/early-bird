@@ -1,7 +1,7 @@
 {
   "id": "0060",
   "pages": [
-    "Last Monday,Nakitto started school.",
+    "Last Monday, Nakitto started school.",
     "She entered a new class and met new friends.",
     "Nakitto likes picture books.",
     "They went out for more lessons.",
@@ -27,7 +27,8 @@
       "out": "away from home"
     },
     "5": {
-      "sounds": "sounds that letters make"
+      "sounds": "sounds that letters make",
+      "letter": "one written sign of the alphabet, such as A or B"
     },
     "6": {
       "rest": "relax"
@@ -35,5 +36,16 @@
     "7": {
       "study": "visit"
     }
-  }
+  },
+  "adapted": true,
+  "timing": [
+    [55,93,93,143,151,199,199,237,237,283],
+    [45,68,68,99,99,108,108,130,130,180,180,194,194,215,215,236,236,287],
+    [49,103,103,134,134,174,174,215],
+    [47,69,69,89,89,107,107,124,124,147,147,207],
+    [47,71,71,104,104,140,140,197],
+    [47,71,71,105,105,137,137,195,229,284,284,328,328,348,348,360,360,411],
+    [43,67,67,86,86,105,105,143,143,195],
+    [49,109,115,162,162,180,180,193,193,225,225,240,240,289]
+  ]
 }

@@ -2,6 +2,7 @@
 // Source catalog tests alone cannot catch a missing WebP or stale audio manifest.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { storySupport } from './tts/story-support.mjs';
 import { termSupport } from './tts/term-support.mjs';
 import { termJobs } from './tts/term-jobs.mjs';
 import { campusJobs } from './tts/campus-jobs.mjs';
@@ -12,7 +13,7 @@ const json = path => JSON.parse(readFileSync(path, 'utf8'));
 const expected = new Set(['index.html', 'audio/focus-freq.mp3', 'books/meanings.json',
   'thumbs/denali.webp', 'camp/pete-punch-study.webp', 'camp/pete-punch-aurora.webp', 'denali/pete-punch.webp',
   'denali/interior.webp', 'denali/Pete-Punch-Phone.png',
-  'books/english-plus.json', 'books/catalog-all.csv', 'camp/denali.webp', 'pdfjs/LICENSE']);
+  'books/english-plus.json', 'books/listening.json', 'books/catalog-all.csv', 'camp/denali.webp', 'pdfjs/LICENSE']);
 for (const name of Object.values(json(join(dir, 'audio/manifest.json')))) expected.add('audio/' + name);
 const {gloss,words,index} = termSupport();
 if (JSON.stringify(json('content/campus-voices.json'))!==JSON.stringify(index)) {
@@ -20,6 +21,11 @@ if (JSON.stringify(json('content/campus-voices.json'))!==JSON.stringify(index)) 
 }
 for (const {out} of [...termJobs().values(),...gloss.values(),...words.values()]) expected.add(out.slice('public/'.length));
 for (const {out} of campusJobs().values()) expected.add(out.slice('public/'.length));
+const story=storySupport();
+if (JSON.stringify(json('content/story-voices.json'))!==JSON.stringify(story.index)) {
+  throw Error('Stale read-along recordings. Run node scripts/tts/story-support.mjs index');
+}
+for (const {out} of [...story.gloss.values(),...story.words.values()]) expected.add(out.slice('public/'.length));
 for (const pet of ['pig', 'shiba', 'husky']) {
   for (const pose of ['hello', 'hike', 'listen', 'read', 'win', 'hungry', 'menu', 'server', 'chef']) {
     for (const folder of ['camp','thumbs']) expected.add(folder + '/' + pet + '-' + pose + '.webp');
@@ -28,12 +34,13 @@ for (const pet of ['pig', 'shiba', 'husky']) {
 for (const track of ['cafe', 'sky', 'trail']) expected.add('camp/' + track + '.mp3');
 for (const scene of ['grammar', 'ielts', 'shift', 'slang', 'sound', 'talk', 'toeic', 'vocab']) expected.add('camp/scenes/' + scene + '.webp');
 
+for (const pose of ['talk','think','wow','calm']) expected.add('art/marco-'+pose+'.png');
 const pics = json('content/b2/pics.json'), art = json('content/b2/art.json');
 for (const id of Object.keys(json('content/b2/fieldwork.json'))) {
   expected.add('sheets/' + id + '.pdf');
   for (const key of ['course', 'meanings']) expected.add('denali/' + key + '/' + id + '.webm');
   for (const key of ['prompt', 'reply']) expected.add('denali/minute/' + id + '-' + key + '.webm');
-  const illustrations = art[id]?.length ? art[id] : pics[id].filter(Boolean).map(p => 'pics/' + p.file.replace(/\.jpg$/, '.webp'));
+  const illustrations = art[id]?.length ? art[id].map(file=>file.replace(/\.jpg$/,'.webp')) : pics[id].filter(Boolean).map(p => 'pics/' + p.file.replace(/\.jpg$/, '.webp'));
   for (const file of illustrations) expected.add(file);
 }
 expected.add('camp/diner-menu.webp');
@@ -48,7 +55,11 @@ for (const { id } of json('content/shift.json')) {
 for (const { id, pages, original } of json('content/library.json')) {
   expected.add('thumbs/' + id + '.webp');
   const prefix = 'books/' + id + '/';
-  for (const key of ['pages.json', id + '.pdf', '0.jpg']) expected.add(prefix + key);
+  for (const key of ['pages.json', id + '.pdf']) expected.add(prefix + key);
+  const timing=json(join(dir,prefix+'pages.json')).timing;
+  if (timing?.length!==pages || timing.some(page=>!page.length || page.length%2)) {
+    throw Error('Missing read-along timing for '+id);
+  }
   for (let n = 1; n <= pages; n++) {
     expected.add(prefix + n + '.jpg');
     expected.add(prefix + n + '.webm');
@@ -73,6 +84,11 @@ function walk(folder) {
 walk('');
 const missing = [...expected].filter(path => !files.get(path));
 if (missing.length) throw Error(missing.length + ' missing/empty site files:\n' + missing.slice(0, 30).join('\n'));
+for(const sheet of ['a','b','c']){
+  if(![...files.keys()].some(file=>file.startsWith('assets/library-print-'+sheet+'-') && file.endsWith('.webp'))){
+    throw Error('Missing library jacket illustrations '+sheet);
+  }
+}
 const bytes = [...files.values()].reduce((a, b) => a + b, 0);
 console.log('Verified ' + expected.size + ' required paths in ' + files.size + ' files, ' + (bytes / 1e6).toFixed(1) + ' MB.');
 if (bytes > 1_000_000_000) throw Error('Site exceeds the 1 GB GitHub Pages size budget.');

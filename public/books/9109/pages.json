@@ -15,17 +15,25 @@
     "2": {
       "studies": "looks at something carefully to understand it",
       "left": "the side opposite the right side",
-      "should": "used to say what is likely to be true"
+      "should": "used to say what is likely to be true",
+      "there": "in “nothing there,” in that place"
     },
     "4": {
       "line": "a long thin mark on a map",
-      "matches": "shows the same position or direction as something else"
+      "matches": "shows the same position or direction as something else",
+      "around": "in “turns around,” changes the direction something faces",
+      "down": "in “upside down,” with the top at the bottom"
     },
     "1": {
-      "should": "used to say what is likely to be true"
+      "should": "used to say what is likely to be true",
+      "just": "only a short distance"
     },
     "6": {
-      "takes": "in “takes a picture,” makes a photograph"
+      "takes": "in “takes a picture,” makes a photograph",
+      "down": "in “upside down,” with the top at the bottom"
+    },
+    "3": {
+      "look": "in “look for,” try to find something"
     }
   },
   "author": "Early Bird",
@@ -34,5 +42,13 @@
   "rights": "Early Bird • Denali Stories",
   "file": "9109.pdf",
   "source": "https://kawinthorn11-collab.github.io/early-bird/#/read/9109",
-  "license": "Early Bird · Denali Stories"
+  "license": "Early Bird · Denali Stories",
+  "timing": [
+    [49,69,69,106,106,149,149,174,174,210,210,223,223,275,307,333,333,354,354,375,375,387,387,419,445,493,501,545],
+    [49,82,82,125,125,140,140,179,219,238,238,264,264,287,287,303,303,317,317,332,332,368,368,385,385,411,411,449,449,472,472,512,512,569],
+    [53,80,80,98,98,139,139,153,153,172,172,197,197,229,229,267,269,289,289,300,300,312,312,347,391,432,432,474,474,487,487,496,496,530,530,581],
+    [47,81,81,119,119,132,132,159,159,204,204,231,231,242,242,271,271,310,310,358,358,374,374,415,473,499,537,551,551,571,571,606,606,618,618,665,665,709],
+    [49,74,74,115,115,128,128,168,168,209,209,224,224,273,325,353,353,405,429,449,449,501,501,520,520,581,581,601,601,619,619,662,662,682,682,697,697,723],
+    [53,67,67,79,79,101,101,135,135,171,171,182,182,224,224,233,233,244,244,313,363,392,392,408,408,458,458,498,498,518,518,573,573,617]
+  ]
 }

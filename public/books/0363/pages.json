@@ -1,19 +1,19 @@
 {
   "id": "0363",
   "pages": [
-    "Long time ago, there were four little friends namely: Joel, Jonah, Job and Jacob.",
-    "They were studying at Busolwe primary school.",
-    "The boys used to go to school with out taking tea.",
-    "They used to feel sleepy at school all the because of hunger.",
-    "One day, they decided to go to to a nearby trading center called gampe and look for something to eat.",
-    "After crossing to a nearby trading center, they saw a bigger banana bunch in a box at the veranda.",
-    "The boys whispered at each other hahahaaaaa...... we have been very hungry but......, said Jonah.",
-    "All ran to the veranda. picked up some bananas from the box, smiled and started eating. Do you know what they forgot to do?",
-    "While eating, the owner of the bananas came walking in bigger strides. \"Who has given you my bananas?\" asked the man.",
-    "As soon as they heard that voice, the boys ran as fast as they could and hid somewhere. They said to each other that no laughing, no coughing and no talking.",
-    "The owner of the bananas made an alarm, \"wulululululua, here are the thieves.\"",
-    "The boys were arrested, taken to school, called their parents, the teachers, and the school children to gather.",
-    "The boys were given a punishment. Each got some ten strokes and repented not to steal anything again."
+    "A long time ago, there were four little friends named Joel, Jonah, Job and Jacob.",
+    "They were studying at Busolwe Primary School.",
+    "The boys used to go to school without having tea.",
+    "They used to feel sleepy at school all the time because they were hungry.",
+    "One day, they decided to go to a nearby trading center called Gampe and look for something to eat.",
+    "At the trading center, they saw a big bunch of bananas in a box on the veranda.",
+    "The boys whispered to each other and laughed. \"We are so hungry,\" said Jonah.",
+    "They ran to the veranda, picked up some bananas from the box, smiled and started eating. Do you know what they forgot to do?",
+    "While the boys were eating, the owner of the bananas came over with long strides. \"Who gave you my bananas?\" he asked.",
+    "As soon as they heard his voice, the boys ran as fast as they could and hid. They told each other, \"No laughing, no coughing and no talking!\"",
+    "The owner raised the alarm. \"Here are the thieves!\" he shouted.",
+    "The boys were arrested and taken to school. Their parents, teachers and the other children were called to a meeting.",
+    "Each boy was punished with ten strokes. The boys were sorry and promised never to steal again."
   ],
   "author": "Ritah Katetemera",
   "illustrator": "Wiehan de Jager, Cathy Feek, Eden Daniels, Ketan Raut, Herminder Ohri, Benjamin Mitchley, Sean Whitehead, Vusi Malindi, Karlien de Villiers, Catherine Groenewald, Rob Owen, Rijuta Ghate, Magriet Brink, Melany Pietersen",
@@ -26,18 +26,17 @@
       "studying": "learning"
     },
     "3": {
-      "used": "did before"
+      "used": "in “used to,” did something regularly in the past"
     },
     "4": {
-      "used": "did before"
+      "used": "in “used to,” did something regularly in the past"
     },
     "5": {
       "decided": "chose"
     },
     "6": {
-      "crossing": "going across",
-      "bunch": "group together",
-      "veranda": "outside area"
+      "bunch": "a group of bananas growing together",
+      "veranda": "a covered area along the outside of a building"
     },
     "7": {
       "whispered": "spoke quietly"
@@ -46,13 +45,35 @@
       "picked": "took up"
     },
     "11": {
-      "alarm": "shouted loudly"
+      "alarm": "in “raised the alarm,” a warning about danger or trouble",
+      "raised": "in “raised the alarm,” warned other people"
     },
     "12": {
-      "called": "asked to come"
+      "called": "asked to come to a place",
+      "arrested": "taken by the authorities for breaking a law"
     },
     "13": {
-      "repented": "promised not to do again"
+      "strokes": "hits given as a punishment",
+      "punished": "made to suffer for breaking a rule"
+    },
+    "1": {
+      "named": "called by a particular name"
     }
-  }
+  },
+  "adapted": true,
+  "timing": [
+    [57,70,70,102,102,128,128,154,154,175,175,191,191,218,218,244,244,284,284,315,315,365,383,437,443,487,487,503,503,557],
+    [43,61,61,75,75,124,124,139,139,208,208,263,263,307],
+    [49,69,69,113,113,135,135,143,143,157,157,171,171,217,231,270,270,308,308,343],
+    [51,73,73,92,92,101,101,127,127,172,172,186,186,233,257,280,280,294,294,333,333,369,369,387,387,405,405,461],
+    [65,87,87,121,135,158,158,203,203,215,215,234,234,250,250,262,262,312,312,360,360,398,398,432,432,481,511,531,531,553,553,569,569,610,610,626,626,657],
+    [55,70,70,83,83,124,124,173,207,228,228,253,253,265,265,292,292,324,324,335,335,400,400,414,414,423,423,461,461,475,475,487,487,549],
+    [51,69,69,110,110,153,153,165,165,187,187,212,212,227,227,279,317,337,337,355,355,381,381,441,457,486,486,543],
+    [51,75,75,106,106,120,120,132,132,197,209,243,243,257,257,278,278,338,338,356,356,369,369,413,453,522,522,539,539,589,589,631,677,696,696,710,710,729,729,747,747,763,763,801,801,815,815,843],
+    [51,77,77,90,90,129,129,152,152,189,195,223,225,256,256,265,265,276,276,331,331,361,361,389,389,410,410,446,446,517,563,584,584,610,610,624,624,639,639,709,729,755,757,803],
+    [55,71,71,93,93,104,104,120,120,143,143,161,161,205,219,239,239,280,280,315,315,331,331,369,369,382,382,403,403,440,440,456,456,493,549,573,573,607,607,631,631,663,697,726,726,787,793,820,820,877,877,892,892,912,912,977],
+    [49,75,75,110,110,150,150,166,166,215,249,275,275,286,286,299,299,357,361,382,382,437],
+    [49,69,69,113,113,134,134,192,192,210,210,245,245,261,261,309,361,391,391,449,475,535,535,549,549,562,562,587,587,634,634,654,654,688,688,702,702,714,714,763],
+    [57,84,84,117,117,138,138,181,181,199,199,226,226,281,325,343,343,380,380,400,400,453,453,471,471,524,524,558,558,571,571,609,609,659]
+  ]
 }

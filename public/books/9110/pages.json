@@ -13,25 +13,31 @@
   "practice": "Ask a friend to wait a few more minutes for a bus.",
   "senses": {
     "1": {
-      "blanket": "a thick layer that covers a large area"
+      "blanket": "a thick layer that covers a large area",
+      "has": "used with “borrowed” for an earlier action that matters now"
     },
     "2": {
       "call": "in “call it a night,” decide to stop for the evening",
-      "shall": "used to suggest doing something together"
+      "shall": "used to suggest doing something together",
+      "night": "in “call it a night,” stop for the evening and go to rest"
     },
     "3": {
-      "steps": "flat levels outside a door that you walk up or down"
+      "steps": "flat levels outside a door that you walk up or down",
+      "give": "in “give it another ten minutes,” keep waiting a little longer"
     },
     "4": {
       "line": "a long thin band of color",
-      "stretches": "reaches a long way across something"
+      "stretches": "reaches a long way across something",
+      "then": "next, after the star appears"
     },
     "5": {
       "ribbons": "long narrow bands of colored light",
       "dance": "move lightly and quickly"
     },
     "6": {
-      "adds": "draws something extra in the picture"
+      "adds": "draws something extra in the picture",
+      "back": "in a place again after being away",
+      "from": "in “from memory,” using only what you remember"
     }
   },
   "author": "Early Bird",
@@ -40,5 +46,13 @@
   "rights": "Early Bird • Denali Stories",
   "file": "9110.pdf",
   "source": "https://kawinthorn11-collab.github.io/early-bird/#/read/9110",
-  "license": "Early Bird · Denali Stories"
+  "license": "Early Bird · Denali Stories",
+  "timing": [
+    [33,78,78,99,99,139,139,145,145,186,186,199,199,216,216,259,285,353,355,370,370,397,397,439,439,449,449,491,491,531,531,543,543,585],
+    [33,70,70,101,101,114,114,148,148,173,173,189,189,220,220,234,234,243,243,281,293,317,317,327,327,348,348,358,358,366,366,401],
+    [35,65,65,84,84,94,94,128,128,155,155,195,195,218,218,271,287,309,309,338,338,361,361,408,408,416,416,427,427,471],
+    [35,48,48,86,86,122,122,163,163,189,189,196,196,233,243,269,269,279,279,316,316,343,343,378,378,424,424,459,459,471,471,511],
+    [31,66,66,84,84,117,117,164,164,204,204,234,234,248,248,285,305,350,350,376,376,388,388,429,429,460,460,480,480,519,519,532,532,566,566,584,584,629],
+    [33,64,64,121,121,154,154,198,198,213,213,241,241,258,258,305,319,366,366,393,393,417,417,451,451,480,480,491,491,557]
+  ]
 }

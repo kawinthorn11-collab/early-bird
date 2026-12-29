@@ -24,7 +24,8 @@
     "senses": {
       "2": {
         "glass": "a container you drink from",
-        "may": "used to ask politely for something"
+        "may": "used to ask politely for something",
+        "have": "in “may I have,” get something you are asking for"
       },
       "5": {
         "glass": "a container you drink from",
@@ -36,7 +37,13 @@
         "would": "part of a polite offer or request"
       },
       "6": {
-        "go": "in “here you go,” used when giving something to a person"
+        "go": "in “here you go,” used when giving something to a person",
+        "right": "in “just right,” exactly the way someone wants it",
+        "here": "in “here you go,” used when giving something to a person"
+      },
+      "1": {
+        "good": "in “good morning,” a friendly way to say hello early in the day",
+        "welcome": "a greeting that shows you are glad someone has arrived"
       }
     }
   },
@@ -67,6 +74,23 @@
         "looks": "turns the eyes toward something",
         "by": "next to something",
         "can": "used when asking for permission"
+      },
+      "1": {
+        "good": "in “good evening,” a friendly way to say hello late in the day"
+      },
+      "2": {
+        "table": "a place to sit and eat at a restaurant",
+        "for": "showing how many people will sit together"
+      },
+      "3": {
+        "how": "in “how about,” used to suggest something and ask what someone thinks",
+        "about": "in “how about,” used to suggest something and ask what someone thinks"
+      },
+      "5": {
+        "of": "in “of course,” a friendly way to say yes"
+      },
+      "6": {
+        "what": "in “what a view,” used to show how impressed you are"
       }
     }
   },
@@ -97,16 +121,24 @@
         "rainy": "with rain falling"
       },
       "2": {
-        "leaves": "puts something somewhere before going away"
+        "leaves": "puts something somewhere before going away",
+        "by": "next to something"
       },
       "3": {
-        "gone": "no longer where it was"
+        "gone": "no longer where it was",
+        "have": "used with “seen” to ask about a past event that matters now"
       },
       "4": {
-        "looks": "tries to find something"
+        "looks": "tries to find something",
+        "too": "also, in the same way as someone else"
       },
       "5": {
-        "hook": "a curved piece that holds something on a wall"
+        "hook": "a curved piece that holds something on a wall",
+        "look": "in “look for,” try to find something"
+      },
+      "6": {
+        "come": "in “come on,” an invitation to go together",
+        "share": "use the same umbrella together"
       }
     }
   },
@@ -135,10 +167,18 @@
     "senses": {
       "2": {
         "by": "at or before a particular time",
-        "left": "still there after the others are gone"
+        "left": "still there after the others are gone",
+        "there": "in “there is,” used to say that something exists or remains"
       },
       "4": {
-        "could": "used to suggest a plan in a polite way"
+        "could": "used to suggest a plan in a polite way",
+        "share": "divide something so each person gets a part"
+      },
+      "3": {
+        "point": "show which thing you mean with a finger or paw"
+      },
+      "5": {
+        "gets": "is put on its own plate"
       }
     }
   },
@@ -167,13 +207,23 @@
     "senses": {
       "3": {
         "pulls": "in “pulls away,” begins moving from a stop",
-        "stop": "a place where people wait for a bus"
+        "stop": "a place where people wait for a bus",
+        "just": "at exactly the same time"
       },
       "6": {
-        "set": "choose a time for an alarm to ring"
+        "set": "choose a time for an alarm to ring",
+        "have": "have enough time available to do something"
       },
       "5": {
-        "sure": "a friendly way to say yes or certainly"
+        "sure": "a friendly way to say yes or certainly",
+        "stop": "pause on a route so people can get on or off"
+      },
+      "1": {
+        "alarm": "a sound set to wake someone at a certain time",
+        "up": "in “wakes up,” part of the phrase for stopping sleep"
+      },
+      "2": {
+        "in": "after a certain amount of time"
       }
     }
   },
@@ -203,28 +253,37 @@
       "1": {
         "orders": "notes showing the food and drinks that guests have asked for",
         "counts": "finds out how many there are",
-        "still": "continuing to wait"
+        "still": "continuing to wait",
+        "tables": "groups of guests sitting together for a meal"
       },
       "2": {
-        "drinks": "liquids that people can drink"
+        "drinks": "liquids that people can drink",
+        "has": "needs to carry something as part of a job",
+        "too": "also, in addition to the drinks"
       },
       "4": {
         "drinks": "liquids that people can drink",
         "while": "during the time that something else happens",
-        "over": "finished or at an end"
+        "over": "finished or at an end",
+        "i've": "short for I have, in “I’ve got it,” I can take care of that",
+        "got": "in “I’ve got it,” I will take care of the task"
       },
       "3": {
         "hand": "in “give me a hand,” help with a task",
-        "could": "used to ask someone politely for help"
+        "could": "used to ask someone politely for help",
+        "give": "in “give me a hand,” help someone with a task"
       },
       "5": {
         "clean": "ready to use, with no dirt or food on them",
         "last": "the only one that remains",
         "rush": "a busy time when many people arrive at once",
-        "over": "finished or at an end"
+        "over": "finished or at an end",
+        "sets": "in “sets out,” places things where they will be used"
       },
       "6": {
-        "five": "a “high five” is a quick clap of two people's hands to celebrate"
+        "five": "a “high five” is a quick clap of two people's hands to celebrate",
+        "any": "in “any time,” a friendly way to say you are happy to help",
+        "high": "in “high five,” a friendly slap of two raised hands"
       }
     }
   },
@@ -252,17 +311,24 @@
     ],
     "senses": {
       "1": {
-        "heart": "in “by heart,” from memory without looking"
+        "heart": "in “by heart,” from memory without looking",
+        "by": "in “by heart,” from memory without looking"
       },
       "3": {
-        "orders": "asks for food or a drink"
+        "orders": "asks for food or a drink",
+        "down": "in “writes down,” records something on paper"
       },
       "4": {
         "could": "used to make a polite request",
-        "takes": "in “takes a breath,” pulls air into the lungs"
+        "takes": "in “takes a breath,” pulls air into the lungs",
+        "sorry": "a polite way to ask someone to repeat something"
       },
       "6": {
-        "saved": "kept something from going wrong"
+        "saved": "kept something from going wrong",
+        "order": "the food or drink a customer has asked for"
+      },
+      "2": {
+        "much": "used to show a big difference between two things"
       }
     }
   },
@@ -291,18 +357,29 @@
     "senses": {
       "2": {
         "costs": "has a price of a certain amount",
-        "still": "even now, after some time"
+        "still": "even now, after some time",
+        "too": "more than is possible or affordable"
       },
       "4": {
-        "set": "in “set aside,” keep for later"
+        "set": "in “set aside,” keep for later",
+        "aside": "in “set aside,” save something to use later",
+        "little": "a small amount of money"
       },
       "5": {
         "turn": "change color",
-        "used": "owned by someone else before"
+        "used": "owned by someone else before",
+        "leaves": "the flat parts of a plant that grow on its branches"
       },
       "6": {
         "rides": "travels on a bike",
         "past": "from one side of a place to the other"
+      },
+      "1": {
+        "passes": "goes past a place on the way to somewhere else",
+        "waits": "stays in a place until someone comes for it"
+      },
+      "3": {
+        "too": "also, in addition to the bike"
       }
     }
   },
@@ -332,17 +409,25 @@
       "2": {
         "studies": "looks at something carefully to understand it",
         "left": "the side opposite the right side",
-        "should": "used to say what is likely to be true"
+        "should": "used to say what is likely to be true",
+        "there": "in “nothing there,” in that place"
       },
       "4": {
         "line": "a long thin mark on a map",
-        "matches": "shows the same position or direction as something else"
+        "matches": "shows the same position or direction as something else",
+        "around": "in “turns around,” changes the direction something faces",
+        "down": "in “upside down,” with the top at the bottom"
       },
       "1": {
-        "should": "used to say what is likely to be true"
+        "should": "used to say what is likely to be true",
+        "just": "only a short distance"
       },
       "6": {
-        "takes": "in “takes a picture,” makes a photograph"
+        "takes": "in “takes a picture,” makes a photograph",
+        "down": "in “upside down,” with the top at the bottom"
+      },
+      "3": {
+        "look": "in “look for,” try to find something"
       }
     }
   },
@@ -370,25 +455,31 @@
     ],
     "senses": {
       "1": {
-        "blanket": "a thick layer that covers a large area"
+        "blanket": "a thick layer that covers a large area",
+        "has": "used with “borrowed” for an earlier action that matters now"
       },
       "2": {
         "call": "in “call it a night,” decide to stop for the evening",
-        "shall": "used to suggest doing something together"
+        "shall": "used to suggest doing something together",
+        "night": "in “call it a night,” stop for the evening and go to rest"
       },
       "3": {
-        "steps": "flat levels outside a door that you walk up or down"
+        "steps": "flat levels outside a door that you walk up or down",
+        "give": "in “give it another ten minutes,” keep waiting a little longer"
       },
       "4": {
         "line": "a long thin band of color",
-        "stretches": "reaches a long way across something"
+        "stretches": "reaches a long way across something",
+        "then": "next, after the star appears"
       },
       "5": {
         "ribbons": "long narrow bands of colored light",
         "dance": "move lightly and quickly"
       },
       "6": {
-        "adds": "draws something extra in the picture"
+        "adds": "draws something extra in the picture",
+        "back": "in a place again after being away",
+        "from": "in “from memory,” using only what you remember"
       }
     }
   },
@@ -417,27 +508,34 @@
     "senses": {
       "2": {
         "orange": "the color between red and yellow",
-        "ordered": "asked a restaurant to make a particular meal"
+        "ordered": "asked a restaurant to make a particular meal",
+        "excuse": "in “excuse me,” a polite way to get attention"
       },
       "3": {
         "ordered": "asked a restaurant to make a particular meal",
         "right": "correctly understood",
-        "go": "in “to go,” to take away and eat somewhere else"
+        "go": "in “to go,” to take away and eat somewhere else",
+        "sure": "in “make sure,” check that something is correct"
       },
       "6": {
         "ordered": "asked a restaurant to make a particular meal",
-        "go": "in “to go,” to take away and eat somewhere else"
+        "go": "in “to go,” to take away and eat somewhere else",
+        "just": "exactly, with no difference"
       },
       "4": {
         "orders": "the meals that customers asked for",
         "couple": "two or a small number of something",
         "mind": "feel unhappy about doing something",
-        "would": "in “would you mind,” used to ask politely for a favor"
+        "would": "in “would you mind,” used to ask politely for a favor",
+        "mixed": "in “mixed up,” gave one person something meant for someone else"
       },
       "5": {
         "fine": "acceptable, or not a problem",
         "adds": "puts something extra with the meal",
         "fresh": "made just now"
+      },
+      "1": {
+        "look": "appear to be a certain way"
       }
     }
   },
@@ -465,29 +563,36 @@
     ],
     "senses": {
       "1": {
-        "tucked": "placed carefully in a small space"
+        "tucked": "placed carefully in a small space",
+        "very": "used with “first” to stress that it was the earliest day"
       },
       "2": {
         "stepping": "moving one foot forward to enter a place",
-        "took": "needed or required"
+        "took": "needed or required",
+        "back": "in “back then,” at an earlier time in the past",
+        "then": "at that earlier time"
       },
       "3": {
         "balance": "hold something steady so it does not fall",
-        "walk": "in “walk you through it,” show you how to do something step by step"
+        "walk": "in “walk you through it,” show you how to do something step by step",
+        "through": "in “walk you through,” explain each step as you do it"
       },
       "4": {
         "reached": "moved a hand or paw toward something",
         "second": "in “without a second thought,” without needing to stop and think",
-        "thought": "a moment of thinking about something"
+        "thought": "a moment of thinking about something",
+        "very": "used with “same” to show that the words were exactly alike"
       },
       "5": {
-        "last": "final, just before leaving"
+        "last": "final, just before leaving",
+        "more": "a greater amount than someone thinks"
       },
       "6": {
         "train": "a line of connected cars that takes people along rails",
         "fills": "in “fills in,” writes words in an empty space",
         "voice": "in “find my voice,” gain the confidence to speak",
-        "while": "during the time that something else happens"
+        "while": "during the time that something else happens",
+        "found": "discovered the confidence to speak"
       }
     }
   }

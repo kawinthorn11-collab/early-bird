@@ -72,29 +72,51 @@
 :root .stacks>.sb-all { margin:30px auto 15px; border:1px solid var(--l-line); box-shadow:var(--l-shadow); border-radius:14px; color:var(--l-green); background:var(--l-card); }
 .stacks-notes { margin-top:25px; line-height:1.55; font-size:15px; }
 .stacks-notes a { color:var(--l-green); }
-/* Original linen cover designs identify source PDFs; covers are not altered copies of the originals. */
-.bound-cover { --cloth:#32514d; --gold:#ffe5a8; color:#fffbe8; position:relative; display:flex;flex-direction:column; overflow:hidden; isolation:isolate; aspect-ratio:.74; width:100%; container-type:inline-size; border-radius:4px 12px 12px 4px; background-color:var(--cloth); text-align:center; box-shadow:-1px 2px 0 #cbbfb0,0 4px 0 #fffbef,0 6px 0 var(--cloth),0 16px 17px -10px #18202866; transition:transform .25s; }
-.bound-cover:before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#0004,transparent 2%,#fff2 3%,#0002 5%,#0001 6%,transparent 8%),repeating-linear-gradient(0deg,#fff0,#fff0 1px,#fff1 2px); z-index:-1; }
-.bound-cover:after { content:""; position:absolute; left:7%; right:4%; top:3%; height:93%; border:1px solid #fbe6bc70; border-radius:1px 7px 6px 1px; pointer-events:none; z-index:-1; }
-.bound-cover .bound-imprint { font:600 5cqw/1.2 var(--font-head); color:var(--gold); letter-spacing:.16em; margin:12cqw 0 0 11cqw; align-self:flex-start; }
-.bound-cover>span:nth-child(3) { flex:1; display:grid; place-items:center; color:inherit; font:600 10.6cqw/1.18 var(--font-head); margin:6cqw 10cqw 4cqw 12cqw; letter-spacing:-.018em; text-wrap:balance; overflow-wrap:anywhere; }
-.bound-cover>span.bound-long { font-size:8cqw; }
-.bound-emblem { margin:0 auto 15cqw; display:grid; place-items:center; width:31cqw; height:31cqw; border-radius:50%; background:var(--gold); color:var(--cloth); }
-.bound-emblem svg { width:19cqw; height:19cqw; }
-.bound-cover.bound-tint-0 { --cloth:#614c7a; }
-.bound-cover.bound-tint-1 { --cloth:#345656; }
-.bound-cover.bound-tint-2 { --cloth:#325070; }
-.bound-cover.bound-alaska { --cloth:#265246; --gold:#ffe3a1; }
-.bound-cover.bound-kitchen { --cloth:#9d472e; --gold:#ffdb95; }
-.bound-cover.bound-service { --cloth:#8d3446; --gold:#ffe7b4; }
-.bound-cover.bound-space,.bound-cover.bound-flight { --cloth:#314674; --gold:#ffde85; }
-.bound-cover.bound-weather { --cloth:#39536c; --gold:#ffd891; }
-.bound-cover.bound-ocean { --cloth:#205b6e; --gold:#d1edee; }
-.bound-cover.bound-culture { --cloth:#73405f; --gold:#ffc897; }
-.bound-cover.bound-earth { --cloth:#6e4a35; --gold:#ffe2a6; }
-.bound-cover.bound-money { --cloth:#29665b; --gold:#ffdf91; }
-.bound-cover:is(.bound-earth,.bound-alaska,.bound-space,.bound-weather):before { background:linear-gradient(90deg,#0003,transparent 5%,#fff1 6%,transparent 8%),url('./ridge.svg') bottom center / 135% auto no-repeat; opacity:.85; }
-@media(hover:hover){.lib-open:hover .bound-cover { transform:translateY(-4px) rotate(-1.6deg); }}
+/* Original illustrated library jackets. Source documents keep the publisher's own cover. */
+.bound-cover{
+  --cloth:#14545a;--foiling:#ffdf99;
+  position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;
+  width:100%;aspect-ratio:420/595;border-radius:4px 12px 12px 4px;
+  display:grid;grid-template-rows:18% minmax(0,1fr) 44% 11%;color:#fffbf1;
+  background:linear-gradient(140deg,#ffffff0b,#0001),var(--cloth);text-align:left
+}
+.bound-cover::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,#07121638,#fff2 2%,#0c243e28 4%,transparent 6.5%);
+  border:1px solid #13281f22;border-radius:inherit
+}
+.bound-cover .bound-imprint,.bound-cover .bound-kind{
+  display:flex;align-items:center;padding-inline:9cqw 6cqw;font:600 5.6cqw/1.25 var(--font-head);
+  color:var(--foiling);letter-spacing:.13em;white-space:nowrap
+}
+.bound-cover .bound-imprint::before{content:"";width:6cqw;height:1.1cqw;margin-right:3.5cqw;background:currentColor}
+.bound-cover .bound-title{
+  align-self:center;box-sizing:border-box;min-width:0;width:100%;padding:0 6cqw 4cqw 9cqw;letter-spacing:-.021em;
+  font:600 9.8cqw/1.11 var(--font-head);overflow-wrap:anywhere;text-wrap:balance;hyphens:auto;color:inherit
+}
+.bound-cover .bound-title.is-long{font-size:8.3cqw}
+.bound-cover .bound-title.is-longest{font-size:7.2cqw}
+.bound-cover .bound-art{position:relative;display:block;overflow:hidden;box-shadow:0 0 0 1px #fff2}
+.bound-cover .bound-art::before{
+  content:"";position:absolute;inset:-1%;background-size:400% 400%;background-position:inherit;
+}
+.bound-cover .bound-art-a::before{background-image:url(./library-print-a.webp)}
+.bound-cover .bound-art-b::before{background-image:url(./library-print-b.webp)}
+.bound-cover .bound-art-c::before{background-image:url(./library-print-c.webp)}
+.bound-cover .bound-kind{justify-content:space-between;font-size:5.25cqw;letter-spacing:.1em;font-weight:500}
+.bound-cover .bound-kind::after{content:"✦";font-size:6.2cqw;line-height:1}
+.bound-cover.bound-tint-0{--cloth:#203e56}
+.bound-cover.bound-tint-1{--cloth:#2c5341}
+.bound-cover:is(.bound-psychology,.bound-culture){--cloth:#754051;--foiling:#ffdda9}
+.bound-cover.bound-psychology.bound-tint-0{--cloth:#493961}
+.bound-cover.bound-psychology.bound-tint-1{--cloth:#68334b}
+.bound-cover:is(.bound-kitchen,.bound-service){--cloth:#813b2d}
+.bound-cover.bound-tint-0:is(.bound-kitchen,.bound-service){--cloth:#69373d}
+.bound-cover.bound-tint-1:is(.bound-kitchen,.bound-service){--cloth:#205148}
+.bound-cover:is(.bound-english,.bound-learning,.bound-writing){--cloth:#253f67}
+.bound-cover.bound-tint-0:is(.bound-english,.bound-learning,.bound-writing){--cloth:#20556b}
+.bound-cover.bound-tint-1:is(.bound-english,.bound-learning,.bound-writing){--cloth:#4d4667}
+.camp-book .bound-cover{height:100%;border-radius:0}
 .checkout { max-width:980px; margin:auto; }
 .checkout-main { display:grid; grid-template-columns: minmax(155px, .77fr) minmax(0,1.28fr); align-items:center; gap:clamp(26px,5vw,68px); padding:clamp(26px,4vw,52px); margin:16px 0; }
 .checkout-cover { width:min(100%,278px); justify-self:center; transform:rotate(-3deg); }
@@ -283,21 +305,6 @@
 .stacks-subjects button small { margin-left:auto; font:500 14px/1.4 var(--font-body); color:var(--l-muted); }
 :root[data-look] .stacks-subjects button:is(:hover,[aria-pressed="true"]) { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
 :root[data-look] .stacks-subjects button[aria-pressed="true"] { background:color-mix(in srgb, var(--accent) 13%, var(--l-card)); }
-.bound-cover.bound-english { --cloth:#2e536a; --gold:#f4dfaa; }
-.bound-cover.bound-psychology { --cloth:#713d59; --gold:#f6cebe; }
-.bound-cover.bound-career { --cloth:#325d54; --gold:#f0dba9; }
-.bound-cover.bound-learning { --cloth:#4c4976; --gold:#d9d1f1; }
-.bound-cover.bound-writing { --cloth:#894839; --gold:#ffd79e; }
-.bound-cover.bound-tint-0.bound-psychology { --cloth:#813f57; }
-.bound-cover.bound-tint-0.bound-english { --cloth:#325078; }
-.bound-cover.bound-tint-0.bound-career { --cloth:#474370; }
-.bound-cover.bound-tint-0.bound-money { --cloth:#28594f; }
-.bound-cover.bound-tint-1.bound-money { --cloth:#425c3d; }
-.bound-cover.bound-tint-1.bound-psychology { --cloth:#854953; }
-.bound-cover.bound-tint-1.bound-english { --cloth:#205d65; }
-.bound-cover>span.bound-longer { font-size:6.9cqw; letter-spacing:-.01em; }
-.bound-cover>span:is(.bound-long,.bound-longer)+.bound-emblem { width:25cqw; height:25cqw; margin-bottom:10cqw; }
-.bound-cover>span:is(.bound-long,.bound-longer)+.bound-emblem svg { width:16cqw; height:16cqw; }
 :root[data-look] .book-stage {
  display:flex; gap:10px; min-height:46px; margin-top:12px; padding-top:10px; border-top:1px solid var(--l-line);
  align-items:center; font:500 15px/1.45 var(--font-head); color:var(--l-green); text-decoration:none;
@@ -337,13 +344,6 @@
 
 .eb-library .stacks { scroll-margin-block-start:18px; }
 
-.bound-cover .bound-emblem:has(.field-art) {
-  width:40cqw; height:34cqw; border-radius:47% 53% 60% 40%/49% 48% 52% 51%; margin-bottom:16cqw;
-  background:color-mix(in srgb,var(--gold) 82%,white); transform:rotate(-8deg); box-shadow:0 .8cqw 0 #1b13252e;
-}
-.bound-cover .bound-emblem .field-art { transform:rotate(8deg); width:35cqw; height:35cqw; }
-.bound-cover>span:is(.bound-long,.bound-longer)+.bound-emblem:has(.field-art) { width:32cqw; height:27cqw; margin-bottom:12cqw; }
-.bound-cover>span:is(.bound-long,.bound-longer)+.bound-emblem .field-art { width:27cqw; height:27cqw; }
 
 /* V2 Library Hero Tools, Continue Reading Rail & Netflix-style Illustrated Carousels */
 .library-hero-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -388,30 +388,6 @@
 :root .cover-grid .lib-book-info span,
 :root .lib-carousel-track .lib-book-info span { white-space: nowrap; }
 
-/* V2 Editorial PDF Cover Upgrades & Illustrated Cover Badge */
-.bound-top-row {
-  display: flex; align-items: center; justify-content: flex-start;
-  margin: 10cqw 26cqw 0 11cqw;
-}
-.bound-top-row .bound-imprint { margin: 0; font: 700 4.8cqw/1.2 var(--font-head); color: var(--gold); letter-spacing: .14em; }
-.bound-footer {
-  display: flex; flex-direction: column; align-items: center; gap: 2.5cqw;
-  margin: 0 9cqw 8cqw 11cqw;
-}
-.bound-kind-pill {
-  font: 700 4.2cqw/1.2 var(--font-head); padding: 2cqw 5cqw; border-radius: 99px;
-  background: color-mix(in srgb, var(--gold) 20%, transparent);
-  color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
-  letter-spacing: .07em; white-space: nowrap;
-}
-.bound-cover.is-visual-ed {
-  background-image: radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--gold) 24%, transparent) 0%, transparent 48%);
-}
-.bound-cover .bound-pub {
-  font: 500 4.5cqw/1.25 var(--font-body); color: color-mix(in srgb, #fffbe8 78%, transparent);
-  max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.bound-cover .bound-emblem { margin-bottom: 5cqw; }
 .lib-cover-badge {
   position: absolute; left: 8px; top: 8px; z-index: 2;
   display: inline-flex; align-items: center; gap: 3px;

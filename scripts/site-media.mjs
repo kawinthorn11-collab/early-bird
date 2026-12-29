@@ -54,10 +54,13 @@ export function planPublicFiles() {
 export async function stagePublicFiles(dir) {
   const {omit,manifest}=planPublicFiles();
   const source=resolve('public');
+  // Production shelves use thumbs/<id>.webp. The complete original cover remains
+  // in each downloadable PDF and the source tree. All reading pages keep their JPGs.
   const covers=new Set(json('content/editions.json').filter(b=>b.cover).map(b=>'books/'+b.cover));
   cpSync(source,dir,{recursive:true,filter:file=>{
     const path=relative(source,file).split(sep).join('/');
     if (/^denali\/pete-punch-ch[123]\.webp$/.test(path)) return false;
+    if (/^books\/\d{4}\/0\.jpg$/.test(path) || /^art\/.+\.jpg$/.test(path)) return false;
     if (path.startsWith('books/covers/') && !covers.has(path)) return false;
     // Source-only portraits are retained in Git for older accounts and historical exports.
     return !path.startsWith('pics/') && path!=='avatars' && path!=='audio/manifest.json' && !path.endsWith('.DS_Store') && !omit.has(path);
@@ -86,15 +89,17 @@ export async function stagePublicFiles(dir) {
       canvas.width = canvas.height = 1;
     }
   }
-  const photos = readdirSync(resolve(source,'pics')).filter(file => file.endsWith('.jpg') && !omit.has('pics/'+file));
+  const photos = readdirSync(resolve(source,'pics')).filter(file => file.endsWith('.jpg') && !omit.has('pics/'+file))
+    .map(file=>'pics/'+file);
+  photos.push(...new Set(Object.values(json('content/b2/art.json')).flat().filter(file=>file.endsWith('.jpg'))));
   async function encodeNext() {
     let file;
     while ((file = photos.pop())) {
-      const image = await loadImage(resolve(source,'pics',file));
+      const image = await loadImage(resolve(source,file));
       const canvas = createCanvas(image.width,image.height);
       canvas.getContext('2d').drawImage(image,0,0);
-      const data = await canvas.encode('webp', 84);
-      writeFileSync(resolve(dir,'pics',file.replace(/\.jpg$/,'.webp')),data);
+      const data = await canvas.encode('webp', 80);
+      writeFileSync(resolve(dir,file.replace(/\.jpg$/,'.webp')),data);
       canvas.width = canvas.height = 1;
     }
   }

@@ -1,14 +1,15 @@
+import { practiceRecording } from './wordAudio';
 import { LocalEdition } from './LocalEdition';
 import { BookPractice } from './BookPractice';
 import { useLoans } from './LoanDesk';
 import { StudyFocus } from './StudyFocus';
-import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, type TouchEvent as ReactTouchEvent } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, type TouchEvent as ReactTouchEvent } from 'react';
 import { asset, sfx, speak, stopAll } from './audio';
 import { useStore } from './store';
 import { go, scrollStudy } from './ui';
-import { bookFile, findBook, needsPublisherReader, pdfUrl, relatedEditions } from './bookCatalog';
+import { bookCoverUrl, bookFile, findBook, needsPublisherReader, pdfUrl, relatedEditions } from './bookCatalog';
 import {
-  bookUrl, cardKey, firstUnread, initialPage, GENRES, inkTokens, knownWordCount,
+  bookUrl, bookMeanings, bookSenseIndex, matchingSense, clozeSentence, pageWord, firstUnread, initialPage, GENRES, knownWordCount,
   openPage, readPage, savedWords, saveWord, sentenceAt, STYLES, wordFamiliarity, wordKey,
   type Book, type Edition, type Familiarity,
 } from './reading';
@@ -17,8 +18,17 @@ import { Cover, Favorite, LoanStatus } from './BookControls';
 const PdfSpread = lazy(() => import('./PdfSpread'));
 import { Coach, Listen, ResponseBox } from './Response';
 import { Companion } from './Companion';
+import { hush } from './Echo';
+import { useScrollPages } from './useScrollPages';
+import { useReadAlong } from './useReadAlong';
+import { spokenTokens, storyLines } from './storyTiming';
+import { storyDefinition, storyPronunciation } from './storyAudio';
+import { phrasesOnPage, type StoryPhrase } from './storyPhrases';
+import { StoryStudio } from './StoryStudio';
+import './story-studio.css';
+import type { AudioRange } from './audio';
 
-type Selection = { word: string; sentence: string; page?: number };
+type Selection = { word: string; sentence: string; page?: number; offset?:number; wordAt?:number; phrase?:StoryPhrase };
 type Gloss = Record<string, string>;
 let dictionary: Gloss | null = null;
 let extra: Gloss | null = null;
@@ -65,34 +75,48 @@ function lookupGloss(raw: string, sources: (Gloss | null | undefined)[]): string
 }
 
 /** Non-blocking floating Eng→Eng popover (never dims/freezes the reading spread). */
-function WordPopover({ pick, meaning, book, page, close }: {
+function WordPopover({ pick:token, meaning:definitionForWord, book, page, close, range, practice, onProgress }: {
   pick: Selection; meaning: string; book: Book; page: number; close: () => void;
+  range?:AudioRange; practice:()=>void; onProgress:(seconds:number|null)=>void;
 }) {
   const { p, update } = useStore();
-  const card = p.bookWords?.[cardKey(pick.word)];
-  const exists = !!card && 'word' in card;
+  const [whole,selectPhrase]=useState(false);
+  const phrase=whole?token.phrase:undefined;
+  const pick=phrase?{...token,word:phrase.text,offset:phrase.start,wordAt:undefined}:token;
+  const meaning=phrase?.meaning??definitionForWord;
+  const {current:card,other}=bookMeanings(p,pick.word,book.id,page,meaning,pick.wordAt);
+  const exists=!!card;
   const fam = wordFamiliarity(card);
   const [custom, setCustom] = useState('');
   const [edit, setEdit] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
   const definition = edit ? custom.trim() : meaning;
+  const target=clozeSentence(pick.sentence,pick.word,pick.wordAt);
+  const marked=target?target.before+'[['+target.match+']]'+target.after:pick.sentence;
+  const closeRef=useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    setEdit(false);
-    setCustom('');
-    setJustSaved(false);
-  }, [pick.word, pick.sentence]);
+    closeRef.current?.focus({preventScroll:true});
+  }, []);
+  const switchView=(value:boolean)=>{
+    if (whole===value) return;
+    hush();
+    setEdit(false); setCustom(''); setJustSaved(false);
+    selectPhrase(value);
+  };
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) close(); };
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   }, [close]);
 
-  const canSave = /[A-Za-z]/.test(definition) && !/[\u0E00-\u0E7F]/.test(definition);
+  const duplicate=edit && !exists && !!bookMeanings(p,pick.word,book.id,page,definition,pick.wordAt).current;
+  const canSave = !duplicate && /[A-Za-z]/.test(definition) && !/[\u0E00-\u0E7F]/.test(definition);
   const handleSave = () => {
     if (!canSave) return;
-    update(pp => saveWord(pp, { ...pick, meaning: definition, book: book.id, page }));
+    update(pp => saveWord(pp, { word:pick.word, sentence:pick.sentence, meaning: definition, book: book.id, page,
+      ...(pick.wordAt===undefined?{}:{wordAt:pick.wordAt}) }));
     sfx('ok');
     setJustSaved(true);
   };
@@ -104,78 +128,99 @@ function WordPopover({ pick, meaning, book, page, close }: {
           <span className="eb-kicker">English → English</span>
           <span className="eb-fam-pill" data-fam={fam}>{FAM_LABEL[fam]}</span>
         </div>
-        <button type="button" className="eb-close" aria-label="ปิดคำศัพท์" onClick={close}>×</button>
+        <button ref={closeRef} type="button" className="eb-close" aria-label="ปิดคำศัพท์" onClick={close}><Icon name="close" size={18}/></button>
       </div>
 
-      <div className="eb-word-pop-main">
-        <h2 lang="en">{pick.word}</h2>
-        <div className="eb-actions">
-          <Listen line={pick.word} title="ฟังคำ" />
-          <Listen line={pick.sentence} title="ฟังประโยค" slow />
+      {token.phrase && <div className="story-variant" role="group" aria-label="เลือกคำหรือวลี">
+        <button type="button" aria-pressed={!whole} onClick={()=>switchView(false)}>คำ <span lang="en">{token.word}</span></button>
+        <button type="button" aria-pressed={whole} onClick={()=>switchView(true)}>วลี <span lang="en">{token.phrase.text}</span></button>
+      </div>}
+      <div className="eb-word-body" key={page+'-'+pick.word+'-'+(pick.offset??pick.sentence)}>
+        <div className="eb-word-pop-main">
+          <h2 lang="en">{pick.word}</h2>
+          <div className="eb-actions">
+            <Listen line={pick.word} src={storyPronunciation(pick.word,meaning,pick.sentence,book.id,page,pick.wordAt)} title={phrase?'ฟังวลี':'ฟังคำ'} />
+            {meaning && <Listen line={meaning} src={storyDefinition(meaning)} title="ฟังความหมาย"/>}
+          </div>
         </div>
+
+        {meaning ? (
+          <p className="ink-meaning" lang="en">{meaning}</p>
+        ) : (
+          <p className="eb-word-missing" role="status">
+            ยังไม่พบคำนี้ เขียนความหมายภาษาอังกฤษเองหรือถาม Mr.Pete ได้
+          </p>
+        )}
+
+        <blockquote className="eb-word-quote">
+          <span lang="en">{target ? <>{target.before}<mark>{target.match}</mark>{target.after}</> : pick.sentence}</span>
+          <div className="eb-actions">
+            <Listen line={pick.sentence} src={range ? 'books/'+book.id+'/'+page+'.webm' : book.pdf ? practiceRecording(book.id,pick.sentence) : undefined}
+              title="ฟังประโยค" range={range} slow onProgress={range ? onProgress : undefined}/>
+            {range && <button type="button" className="camp-link" onClick={practice} aria-haspopup="dialog">พูดตาม</button>}
+          </div>
+        </blockquote>
+
+        {other && <details className="story-meaning">
+          <summary>อีกความหมายที่เก็บไว้</summary>
+          <p lang="en">{other.meaning}</p>
+          <q lang="en">{other.sentence}</q>
+        </details>}
+        {!exists && (
+          <div className="eb-word-pop-edit">
+            <button type="button" className="eb-link" onClick={() => { setEdit(!edit); if (!custom) setCustom(meaning); }}>
+              {edit ? 'ใช้ความหมายเดิม' : 'เขียนความหมายภาษาอังกฤษเอง'}
+            </button>
+            {edit && (
+              <label className="eb-field">
+                My Eng→Eng definition
+                <textarea
+                  lang="en"
+                  maxLength={180}
+                  rows={2}
+                  placeholder="Explain this word in simple English…"
+                  value={custom}
+                  onChange={e => setCustom(e.target.value)}
+                />
+              </label>
+            )}
+          </div>
+        )}
+
+        <Coach
+          bookId={book.id}
+          mode="meaning"
+          phrase={!!phrase}
+          task={`Explain the marked English ${phrase?'phrase':'word'} "${pick.word}" in 1-2 short, simple English sentences (English->English only, no Thai) for this exact context, plus 1 fresh everyday example.\nThe target is marked with double brackets. Context sentence: ${marked}`}
+        />
       </div>
-
-      {meaning ? (
-        <p className="ink-meaning" lang="en">{meaning}</p>
-      ) : (
-        <p className="eb-word-missing" role="status">
-          ยังไม่มีคำนี้ในพจนานุกรมในเครื่อง — กดถามความหมาย Eng→Eng จาก AI ด้านล่างหรือเขียนเองได้เลย
-        </p>
-      )}
-
-      <blockquote className="eb-word-quote" lang="en">{pick.sentence}</blockquote>
-
-      {!exists && (
-        <div className="eb-word-pop-edit">
-          <button type="button" className="eb-link" onClick={() => { setEdit(!edit); if (!custom) setCustom(meaning); }}>
-            {edit ? 'ใช้ความหมายเดิม' : '✏️ เขียนความหมาย Eng→Eng เอง'}
-          </button>
-          {edit && (
-            <label className="eb-field">
-              My Eng→Eng definition
-              <textarea
-                lang="en"
-                maxLength={180}
-                rows={2}
-                placeholder="Explain this word in simple English…"
-                value={custom}
-                onChange={e => setCustom(e.target.value)}
-              />
-            </label>
-          )}
-        </div>
-      )}
 
       <div className="eb-actions eb-word-pop-actions">
         {exists ? (
           <>
-            <b role="status" className="eb-kicker">✓ {justSaved ? 'บันทึกพร้อมประโยคหน้านี้แล้ว!' : 'อยู่ในสมุดคำศัพท์แล้ว'}</b>
+            <b role="status" className="eb-kicker">✓ {justSaved ? (phrase?'เก็บวลีพร้อมประโยคแล้ว':'เก็บคำพร้อมประโยคแล้ว') : (phrase?'มีวลีนี้ในสมุดแล้ว':'มีคำนี้ในสมุดแล้ว')}</b>
             <button type="button" className="eb-tool" onClick={close}>อ่านต่อ →</button>
           </>
         ) : (
           <button type="button" className="eb-primary" disabled={!canSave} onClick={handleSave}>
-            เก็บคำพร้อมประโยค
+            {duplicate?'มีความหมายนี้ในสมุดแล้ว':other?'เก็บความหมายนี้เพิ่ม':phrase?'เก็บวลีพร้อมประโยค':'เก็บคำพร้อมประโยค'}
           </button>
         )}
         <button type="button" className="eb-link" onClick={() => go('/words')}>สมุดคำศัพท์</button>
       </div>
-
-      <Coach
-        key={pick.word + ':' + page}
-        mode="meaning"
-        task={`Explain the English word "${pick.word}" in 1-2 short, simple English sentences (English->English only, no Thai) for this exact context, plus 1 fresh everyday example.\nContext sentence: ${pick.sentence}`}
-      />
     </aside>
   );
 }
 
-function Ink({ text, onWord }: { text: string; onWord: (pick: Selection) => void }) {
+type ReadContext = { cards: ReturnType<typeof bookSenseIndex>; gloss: Gloss|null; senses?:Edition['senses'] };
+function Ink({ text, book, page, usages, onWord, context, found }: { text: string; book:string; page:number; context?:ReadContext; found?:{first:number;last:number}; usages?:Record<number,Record<string,string>>; onWord: (pick: Selection) => void }) {
   const { p } = useStore();
   const [active, setActive] = useState(0);
   const btns = useRef<(HTMLButtonElement | null)[]>([]);
   useEffect(() => { setActive(0); }, [text]);
-  const matches = Array.from(text.matchAll(inkTokens));
-  const total = matches.length;
+  const phrases=useMemo(()=>context ? phrasesOnPage(text,book) : undefined,[text,book,!!context]);
+  const matches = Array.from(text.matchAll(spokenTokens));
+  const total = matches.filter(m=>!/^\d/.test(m[0])).length;
   const onKey = (e: ReactKeyboardEvent<HTMLButtonElement>, idx: number) => {
     let next = -1;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = Math.min(total - 1, idx + 1);
@@ -190,11 +235,26 @@ function Ink({ text, onWord }: { text: string; onWord: (pick: Selection) => void
   };
   const parts: ReactNode[] = [];
   let end = 0;
-  matches.forEach((match, idx) => {
+  let tab=0;
+  matches.forEach((match, token) => {
     const index = match.index!;
     const word = match[0];
-    const card = p.bookWords?.[cardKey(word)];
-    const fam = wordFamiliarity(card);
+    const chosen=found && token>=found.first && token<=found.last || undefined;
+    if (/^\d/.test(word)) {
+      parts.push(text.slice(end,index),<span key={index} data-word={token} data-found={chosen}>{word}</span>);
+      end=index+word.length;
+      return;
+    }
+    const idx=tab++;
+    const variant=usages?.[index]?.[wordKey(word)];
+    const wordAt=variant ? index-text.lastIndexOf(sentenceAt(text,index),index) : undefined;
+    const key=wordKey(word);
+    const card=context ? matchingSense(context.cards.get(key),book,page,
+      variant??context.senses?.[page]?.[key]??context.gloss?.[key]??'',wordAt)
+      : pageWord(p,word,book,page,wordAt);
+    const phrase=phrases?.get(index);
+    const savedPhrase=phrase && matchingSense(context?.cards.get(wordKey(phrase.text)),book,page,phrase.meaning);
+    const fam = wordFamiliarity(card??savedPhrase);
     const before = text.slice(end, index);
     const lead = before.match(/[“‘(]+$/)?.[0] ?? '';
     const tail = text.slice(index + word.length).match(/^[.,!?…”’:)]+/)?.[0] ?? '';
@@ -206,9 +266,13 @@ function Ink({ text, onWord }: { text: string; onWord: (pick: Selection) => void
         tabIndex={idx === Math.min(active, Math.max(0, total - 1)) ? 0 : -1}
         className={fam !== 'unseen' ? 'ink-saved' : ''}
         data-fam={fam}
+        data-word={token}
+        data-found={chosen}
+        data-phrase={phrase?.text}
+        title={phrase?'วลี · '+phrase.text:undefined}
         onFocus={() => setActive(idx)}
         onKeyDown={e => onKey(e, idx)}
-        onClick={() => { setActive(idx); onWord({ word, sentence: sentenceAt(text, index) }); }}
+        onClick={() => { setActive(idx); onWord({ word, sentence: sentenceAt(text, index), offset:index,wordAt,phrase }); }}
       >
         {word}
       </button>{tail}</span>,
@@ -234,6 +298,7 @@ function Credits({ detail, book }: { detail: Edition; book: Book }) {
         {' · '}<a href={`https://github.com/global-asp/asp-imagebank/tree/master/medium/${book.id}`} target="_blank" rel="noreferrer">ภาพประกอบ</a>
         {' · '}<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a>
       </p>
+      {detail.adapted && <p>ฉบับนี้ปรับถ้อยคำ ไวยากรณ์ และเครื่องหมายวรรคตอนเพื่อให้อ่านง่ายขึ้น</p>}
       <p>Early Bird นำเรื่องและภาพของ African Storybook มาจัดหน้าใหม่ เพิ่มเสียงอ่าน คำถามและความหมาย Eng→Eng ระดับ {book.level} โดยประมาณ · เฉลี่ย {book.sentence} คำต่อประโยค</p>
     </details>
   );
@@ -283,6 +348,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
   const mark = p.books?.[id];
   const [page, setPage] = useState(() => initialPage(book, mark, start));
   const [pick, setPick] = useState<Selection>();
+  const [studio, openStudio]=useState<{page:number; offset?:number}>();
   const [gloss, setGloss] = useState(dictionary);
   const [more, setMore] = useState(extra);
   const [end, setEnd] = useState(false);
@@ -299,6 +365,36 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
   const settingsRef = useRef<HTMLDivElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const autoRun = useRef(0);
+  const along=useReadAlong(top,detail?.timing,s.followText!==false);
+  const {follow}=along;
+  const {current:visiblePage,jump}=useScrollPages(top,scrollMode && !end,page);
+  const interrupt=()=>{
+    autoRun.current++;
+    setAutoPlaying(false);
+    hush();
+  };
+  const wordAnchor=useRef<HTMLElement>();
+  const wordInfo=(choice:Selection)=>{
+    if (document.activeElement instanceof HTMLElement && !document.activeElement.closest('.eb-word-popover')) wordAnchor.current=document.activeElement;
+    interrupt();
+    setPick(choice);
+  };
+  const practice=(n:number,offset?:number)=>{
+    interrupt();
+    openStudio({page:n,offset});
+  };
+  const back=history.state?.ebBack;
+  const [returnPath,returnLabel]=back==='/' ? ['/','ชั้นหนังสือ'] :
+    back==='/words'?['/words','สมุดศัพท์'] : back==='/books/phrases'?['/books/phrases','ด่านฟังวลี'] :
+    back==='/books/listen'?['/books/listen','ผลการค้นหา']:['/books','ห้องสมุด'];
+  const selected=(back==='/books/listen' || back==='/books/phrases') && !scrollMode && !preview && start===page ? history.state?.ebSeed?.sentence : undefined;
+  const target=useMemo(()=>detail && Number.isSafeInteger(selected) && selected>0
+    ? storyLines(detail.pages[page-1],detail.timing?.[page-1])[selected-1] : undefined,[detail,selected,page]);
+  const practiceButton=(n:number)=>detail?.timing?.[n-1]?.length ? (
+    <button type="button" className="story-open" aria-haspopup="dialog" onClick={()=>practice(n,target?.start)}>
+      <Icon name="speak" size={17}/>{target?(back==='/books/phrases'?'พูดตามประโยคนี้':'ฝึกประโยคที่ค้น'):'ฝึกทีละประโยค'}<Icon name="next" size={16}/>
+    </button>
+  ) : null;
 
   const openCopy = (file: File) => {
     stopAll();
@@ -308,6 +404,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
     top.current?.focus({preventScroll:true});
   };
   const text = detail?.pages[page - 1] ?? '';
+  const context=useMemo(()=>({cards:bookSenseIndex(p),gloss,senses:detail?.senses}),[p.bookWords,gloss,detail]);
   const count = mark?.read.length ?? 0;
   const words = savedWords(p);
   const known = knownWordCount(p);
@@ -324,6 +421,20 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
     scrollStudy(0);
     top.current?.focus({ preventScroll: true });
   }, [id, preview]);
+
+  useEffect(()=>{
+    if (!target || blind) return;
+    const frame=requestAnimationFrame(()=>{
+      const element=top.current?.querySelector<HTMLElement>('[data-found]');
+      if (!element) return;
+      const bounds=element.getBoundingClientRect();
+      const viewport=element.closest('.study-viewport')?.getBoundingClientRect();
+      if (bounds.bottom>Math.min(innerHeight,viewport?.bottom??Infinity)-95) {
+        element.scrollIntoView({behavior:'instant',block:'center',inline:'nearest'});
+      }
+    });
+    return ()=>cancelAnimationFrame(frame);
+  },[target,blind]);
 
   // Load BOTH dictionaries for ALL books (picture books + PDFs) so Eng→Eng coverage is maximal.
   useEffect(() => {
@@ -347,8 +458,21 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
   }, [settingsOpen]);
 
   useEffect(() => {
+    if (scrollMode || end) return;
     if (!preview && (page > 1 || mark?.at) && (!book.pdf || pdfReady === page)) update(pp => openPage(pp, id, page));
-  }, [page, id, preview, pdfReady]);
+  }, [page, id, preview, pdfReady,scrollMode,end]);
+
+  useEffect(()=>{
+    if (!scrollMode || preview || end) return;
+    // Let a flick settle before syncing a new bookmark. Never award XP here.
+    const timer=setTimeout(()=>{
+      if (Number.isInteger(start) && location.hash!=='#'+bookUrl(id,visiblePage)) {
+        history.replaceState({...history.state,ebSeed:undefined},'','#'+bookUrl(id,visiblePage));
+      }
+      if (mark?.page!==visiblePage) update(pp=>openPage(pp,id,visiblePage));
+    },360);
+    return ()=>clearTimeout(timer);
+  },[id,preview,scrollMode,visiblePage,start,end]);
   useEffect(() => () => { autoRun.current++; stopAll(); }, [page,id]);
 
   const move = (n: number) => {
@@ -357,7 +481,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
     stopAll(); setPick(undefined); setEnd(false); setBroken(false);
     if (n > 0 && n <= total) {
       setPage(n);
-      if (Number.isInteger(start)) history.replaceState(history.state, '', '#' + bookUrl(id, n));
+      if (Number.isInteger(start)) history.replaceState({...history.state,ebSeed:undefined}, '', '#' + bookUrl(id, n));
     }
     scrollStudy(0);
     top.current?.focus({ preventScroll: true });
@@ -381,7 +505,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
     let finished = false;
     let timer = 0;
     setReadError(false);
-    void speak(line, 'will', { src,
+    void speak(line, 'will', { src, onProgress:follow(page),
       onEnded: () => { finished = true; },
       onUnavailable: () => { if (autoRun.current === runId) setReadError(true); },
     }).then(() => {
@@ -392,8 +516,9 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
         if (page === pages) { next(); return; }
         update(pp => readPage(pp, book, page));
         setBroken(false);
+        scrollStudy(0);
         setPage(page + 1);
-        if (Number.isInteger(start)) history.replaceState(history.state, '', '#' + bookUrl(id, page + 1));
+        if (Number.isInteger(start)) history.replaceState({...history.state,ebSeed:undefined}, '', '#' + bookUrl(id, page + 1));
       }, 700);
     });
     return () => { autoRun.current++; window.clearTimeout(timer); stopAll(); };
@@ -430,11 +555,15 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
 
   const missing = firstUnread({ page, at: 0, read: [...(mark?.read ?? []), page] }, pages);
   const pickedPage = pick?.page ?? page;
+  const pickedLine=pick && detail && pick.offset!==undefined && !book.pdf
+    ? storyLines(detail.pages[pickedPage-1]??'',detail.timing?.[pickedPage-1]).find(c=>
+        c.start<=pick.offset! && pick.offset!<c.end && c.line===pick.sentence)
+    : undefined;
   const definitionKey = pick && wordKey(pick.word);
   const meaning = pick
     ? (book.pdf && book.pdf.term === definitionKey
       ? book.pdf.meaning
-      : lookupGloss(pick.word, [detail?.senses?.[pickedPage], gloss, more]))
+      : lookupGloss(pick.word, [detail?.usages?.[pickedPage]?.[pick.offset??-1], detail?.senses?.[pickedPage], gloss, more]))
     : '';
 
   const typeSize = (
@@ -445,23 +574,32 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
   );
 
   const renderText = (sText: string) => (
-    <Ink text={sText} onWord={word => setPick(word.sentence === book.pdf?.term ? { ...word, sentence: book.hook } : word)} />
+    <Ink text={sText} book={id} page={page} onWord={word => wordInfo(word.sentence === book.pdf?.term ? { ...word, sentence: book.hook } : word)} />
   );
 
-  const pct = Math.min(100, Math.round((Math.max(count, page) / Math.max(1, pages)) * 100));
+  const unread=scrollMode ? firstUnread(mark??{page,at:0,read:[]},pages):undefined;
+  const pct = Math.min(100, Math.round((Math.max(count, visiblePage) / Math.max(1, pages)) * 100));
+  const readInScroll=(n:number)=>{
+    interrupt();
+    setPick(undefined);
+    const missing=firstUnread({page:n,at:0,read:[...(mark?.read??[]),n]},pages);
+    update(pp=>{openPage(pp,id,n);readPage(pp,book,n);});
+    if (!missing) { setScrollMode(false); setPage(n); setEnd(true); scrollStudy(); return; }
+    jump(n<pages ? n+1 : missing);
+  };
 
   return (
-    <div className={'eb-reader' + (pick ? ' has-popover' : '')} data-preview={preview || undefined} tabIndex={-1} ref={top}>
+    <div className={'eb-reader' + (pick ? ' has-popover' : '')} data-preview={preview || undefined} data-scrolling={scrollMode && !end || undefined} tabIndex={-1} ref={top}>
       {!preview && (
         <>
           <header className="reader-studio-bar">
-            <button type="button" className="eb-link reader-back" aria-label={history.state?.ebBack==='/' ? 'กลับชั้นหนังสือวันนี้' : 'กลับห้องสมุด'} onClick={() => go(history.state?.ebBack==='/' ? '/' : '/books')}>
-              ← <span className="reader-back-label">{history.state?.ebBack==='/' ? 'ชั้นหนังสือ' : 'ห้องสมุด'}</span>
+            <button type="button" className="eb-link reader-back" aria-label={back==='/' ? 'กลับชั้นหนังสือวันนี้' : 'กลับ'+returnLabel} onClick={() => go(returnPath)}>
+              ← <span className="reader-back-label">{returnLabel}</span>
             </button>
             <div className="reader-studio-title">
               <strong lang="en">{book.title}</strong>
               <small>
-                {book.level} · หน้า {page}/{pages} · รู้จัก {known} คำ
+                {book.level} · หน้า {visiblePage}/{pages} · {scrollMode ? 'จบ '+count : 'รู้จัก '+known+' คำ'}
               </small>
             </div>
             <div className="reader-studio-tools">
@@ -489,9 +627,8 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                             type="checkbox"
                             checked={autoNext}
                             onChange={e => {
-                              const on = e.target.checked;
-                              setAutoNext(on);
-                              if (!on) { setAutoPlaying(false); stopAll(); }
+                              interrupt();
+                              setAutoNext(e.target.checked);
                             }}
                           />
                           <span>ฟังจบแล้วพลิกหน้าอัตโนมัติ</span>
@@ -501,12 +638,20 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                             type="checkbox"
                             checked={scrollMode}
                             onChange={e => {
+                              interrupt();
+                              setPick(undefined);
+                              setSettingsOpen(false);
+                              setBlind(false);
+                              if (!e.target.checked) move(visiblePage);
                               setScrollMode(e.target.checked);
-                              setAutoPlaying(false);
-                              stopAll();
                             }}
                           />
                           <span>เลื่อนอ่านต่อเนื่อง</span>
+                        </label>
+                        <label className="reader-set-check">
+                          <input type="checkbox" checked={s.followText!==false}
+                            onChange={e=>setSettings({followText:e.target.checked})}/>
+                          <span>เลื่อนข้อความตามเสียง</span>
                         </label>
                       </>
                     )}
@@ -540,13 +685,13 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
           <span className="eb-kicker">✓ อ่านจบ {pages} หน้า · เก็บ {mine.length} คำ · รู้จักแล้ว {known} คำ</span>
           <h2>ลองเล่าโดยไม่เปิดหนังสือ</h2>
           <p className="ink-question" lang="en">{book.question}</p>
-          <Listen line={book.question} src={book.original ? "books/" + id + "/question.webm" : undefined} title="ฟังคำถาม" />
+          <Listen line={book.question} src={book.original ? "books/" + id + "/question.webm" : practiceRecording(id,book.question)} title="ฟังคำถาม" />
           <ResponseBox
             id={'retell-' + id}
             label={book.title}
             task={book.question}
             example={book.answer}
-            sound={book.original ? "books/" + id + "/answer.webm" : undefined}
+            sound={book.original ? "books/" + id + "/answer.webm" : practiceRecording(id,book.answer)}
             hint={mine.length ? 'Try using ' + mine[0].word + ' in your answer.' : 'Think about who was there and what happened.'}
           />
           {detail?.phrase && <section className="folio-say">
@@ -602,7 +747,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                 onReady={setReady}
                 renderText={renderText}
                 changeSize={typeSize}
-                onWord={setPick}
+                onWord={wordInfo}
                 onSwipe={onSwipe}
               />
             </Suspense>
@@ -612,35 +757,36 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                 const pgNum = idx + 1;
                 const pgSound = `books/${id}/${pgNum}.webm`;
                 return (
-                  <article key={pgNum} className="ink-spread eb-paper ink-scroll-page">
+                  <article key={pgNum} data-spread={pgNum} tabIndex={-1} aria-label={'หน้า '+pgNum+' จาก '+total} className="ink-spread eb-paper ink-scroll-page">
                     <div className="ink-art">
                       <img src={bookFile(id, pgNum + '.jpg')} alt={`${book.title} · ภาพประกอบหน้า ${pgNum}`} loading={idx < 2 ? 'eager' : 'lazy'} />
                     </div>
                     <div className="ink-right">
                       <div className="ink-tools">
                         <span className="eb-kicker">หน้า {pgNum}/{total}</span>
-                        <Listen line={pgText} src={pgSound} title="ฟังหน้านี้" />
-                        <Listen line={pgText} src={pgSound} slow />
+                        <Listen line={pgText} src={pgSound} onProgress={follow(pgNum)} title="ฟังหน้านี้" />
+                        <Listen line={pgText} src={pgSound} onProgress={follow(pgNum)} slow />
                       </div>
-                      <p lang="en" className="ink-line" style={{ fontSize: `calc(${scale} * clamp(${pgText.length > 280 ? 18 : 21}px, 2.3vw, ${pgText.length > 280 ? 21 : 27}px))` }}>
-                        <Ink text={pgText} onWord={choice => setPick({ ...choice, page: pgNum })} />
+                      <p lang="en" data-page-text={pgNum} className="ink-line" style={{ fontSize: `calc(${scale} * clamp(${pgText.length > 280 ? 18 : 21}px, 2.3vw, ${pgText.length > 280 ? 21 : 27}px))` }}>
+                        <Ink text={pgText} book={id} page={pgNum} context={context} usages={detail.usages?.[pgNum]} onWord={choice => wordInfo({ ...choice, page: pgNum })} />
                       </p>
+                      <div className="ink-type">
+                        {practiceButton(pgNum)}
+                        {mark?.read.includes(pgNum)
+                          ? <span className="eb-kicker">✓ อ่านแล้ว</span>
+                          : <button className="eb-primary" type="button" onClick={()=>readInScroll(pgNum)}>อ่านหน้า {pgNum} จบแล้ว</button>}
+                      </div>
                     </div>
                   </article>
                 );
               })}
               <div className="ink-scroll-finish">
-                <button
-                  type="button"
-                  className="eb-primary"
-                  onClick={() => {
-                    stopAll(); setPick(undefined);
-                    update(pp => { for (let n = 1; n <= pages; n++) readPage(pp, book, n); });
-                    setEnd(true);
-                    scrollStudy();
-                  }}
-                >
-                  ✓ อ่านจบครบ {pages} หน้าแล้ว →
+                <button type="button" className="eb-primary" onClick={()=>{
+                  interrupt(); setPick(undefined);
+                  if (unread) jump(unread);
+                  else { setScrollMode(false); setEnd(true); scrollStudy(); }
+                }}>
+                  {unread ? 'ไปหน้าที่ยังไม่ได้อ่าน · หน้า '+unread : 'ลองเล่าเรื่องนี้'} →
                 </button>
               </div>
             </div>
@@ -663,7 +809,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                 )}
               </div>
               <div className="ink-right">
-                <div className="ink-tools">
+                <div className="ink-tools" data-target={!!target && !autoNext || undefined}>
                   {autoNext ? (
                     <button
                       type="button"
@@ -671,7 +817,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                       data-start-audio
                       aria-pressed={autoPlaying}
                       onClick={() => {
-                        if (autoPlaying) { autoRun.current++; stopAll(); setAutoPlaying(false); }
+                        if (autoPlaying) interrupt();
                         else setAutoPlaying(true);
                       }}
                     >
@@ -680,8 +826,9 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                     </button>
                   ) : (
                     <>
-                      <Listen key={sound} line={text} src={sound} title="ฟังหน้านี้" />
-                      <Listen key={'slow-' + sound} line={text} src={sound} slow />
+                      {target && <Listen line={target.line} src={sound} range={target.range} onProgress={follow(page,true)} title="ฟังประโยคที่ค้น"/>}
+                      <Listen key={sound} line={text} src={sound} onProgress={follow(page)} title="ฟังหน้านี้" />
+                      <Listen key={'slow-' + sound} line={text} src={sound} onProgress={follow(page)} slow />
                     </>
                   )}
                   <button
@@ -711,14 +858,16 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                   <p
                     lang="en"
                     key={page}
+                    data-page-text={page}
                     className="ink-line"
                     style={{ fontSize: `calc(${scale} * clamp(${text.length > 280 ? 18 : 21}px, 2.4vw, ${text.length > 280 ? 21 : 29}px))` }}
                   >
-                    <Ink text={text} onWord={setPick} />
+                    <Ink text={text} book={id} page={page} context={context} found={target} usages={detail?.usages?.[page]} onWord={wordInfo} />
                   </p>
                 )}
                 <div className="eb-between ink-type">
-                  <small>แตะคำเพื่อดูความหมายภาษาอังกฤษและบันทึก</small>
+                  <small>{blind?'ฟังก่อน แล้วลองเล่าสิ่งที่ได้ยิน':'แตะคำเพื่อฟังและเก็บคำหรือวลี'}</small>
+                  {practiceButton(page)}
                 </div>
               </div>
             </div>
@@ -767,20 +916,39 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
         <details className="ink-credit">
           <summary>{book.pdf.publisher} · ที่มาและพจนานุกรม</summary>
           <p>เอกสารภาษาอังกฤษจาก <a href={book.pdf.url} target="_blank" rel="noreferrer">{book.pdf.publisher}</a> · ระดับโดยประมาณ {book.level} · ประมาณ {book.words.toLocaleString()} คำ · ตัวอย่างและคำถามฝึกเขียนโดย Early Bird</p>
-          {book.pdf.rights && <p lang="en">{book.pdf.rights}</p>}
+          {(!book.cover || book.jacket) && <p>ภาพปกในห้องสมุดออกแบบโดย Early Bird · <a href={book.cover ? bookCoverUrl(book) : book.pdf.url+'#page=1'} target="_blank" rel="noreferrer">ดูหน้าแรกของต้นฉบับ ↗</a></p>}
+          {book.pdf.source && <p>
+            <a href={book.pdf.source} target="_blank" rel="noreferrer">ต้นฉบับและรายชื่อผู้จัดทำ ↗</a>
+            {book.pdf.author && <> · <span lang="en">{book.pdf.author}</span></>}
+          </p>}
+          {book.pdf.rights && <p lang="en">{book.pdf.rights}
+            {book.pdf.license?.startsWith('https://creativecommons.org/licenses/') && <> · <a href={book.pdf.license} target="_blank" rel="noreferrer">License ↗</a></>}
+          </p>}
           <p>คำอธิบายบางส่วนคัดเลือกจาก <a href="https://en-word.net/" target="_blank" rel="noreferrer">Open English Wordnet 2025</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></p>
         </details>
       )}
 
+      {along.toolbar && !pick && !studio && !blind && !end && <nav className="story-transport" aria-label="ควบคุมเสียงอ่าน">
+        <button type="button" className="camp-link" onClick={along.resume}>
+          <Icon name="headset" size={17}/>{along.manual || s.followText===false?'กลับไปที่คำอ่าน':'ตามเสียง'} · หน้า {along.page}
+        </button>
+        <button type="button" className="camp-quiet" onClick={interrupt}>หยุดอ่าน</button>
+      </nav>}
       {pick && (
-        <WordPopover
+        <WordPopover key={pickedPage+'-'+pick.word+'-'+(pick.offset??pick.sentence)}
           pick={pick}
           meaning={typeof meaning === 'string' ? meaning : ''}
           page={pickedPage}
           book={book}
-          close={() => setPick(undefined)}
+          range={pickedLine?.range}
+          onProgress={follow(pickedPage,true)}
+          practice={()=>practice(pickedPage,pick.offset)}
+          close={() => { hush(); setPick(undefined); wordAnchor.current?.focus({preventScroll:true}); }}
         />
       )}
+      {studio && detail?.timing && <StoryStudio
+        title={book.title} page={studio.page} offset={studio.offset} src={'books/'+id+'/'+studio.page+'.webm'}
+        text={detail.pages[studio.page-1]} timing={detail.timing[studio.page-1]} close={()=>openStudio(undefined)}/>}
     </div>
   );
 }

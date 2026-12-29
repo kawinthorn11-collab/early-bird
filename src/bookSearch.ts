@@ -1,9 +1,9 @@
-import { ALTERNATE_EDITIONS, SHELF_ORDER, needsPublisherReader, relatedEditions, isNewBook, isVisualMagazine, isTextbookRef, isMicroWarmup } from './bookCatalog';
+import { ALTERNATE_EDITIONS, SHELF_ORDER, WORKSHOP_BOOKS, needsPublisherReader, relatedEditions, isFieldPick, isVisualMagazine, isTextbookRef, isMicroWarmup } from './bookCatalog';
 import { GENRES, STYLES, type Book } from './reading';
 import type { Progress } from './types';
 
 export const sections = {
-  all: 'ทั้งหมด', denali: 'Denali Stories', recent: 'มาใหม่', audio: 'ภาพพร้อมเสียง',
+  all: 'ทั้งหมด', workshop: 'PDF มาใหม่', denali: 'Denali Stories', recent: 'Denali และเล่มคัดสรร', audio: 'ภาพพร้อมเสียง',
   inline: 'อ่านในเว็บได้โดยไม่ต้องเข้าสู่ระบบ', pdf: 'PDF จากผู้จัดทำ', favorite: 'เล่มโปรด', reading: 'อ่านต่อ', finished: 'อ่านจบ',
   warmup: 'เรื่องสั้น 1 นาที', reference: 'ตำราเล่มใหญ่', visual: 'คู่มือภาพ',
 };
@@ -26,18 +26,20 @@ function normalize(s: string) {
 }
 const editions = [...SHELF_ORDER, ...ALTERNATE_EDITIONS];
 export const shelfItems = (shelf:Shelf) =>
+  shelf === 'workshop' ? WORKSHOP_BOOKS :
   shelf === 'reading' || shelf === 'finished' || shelf === 'favorite' ? editions : SHELF_ORDER;
 const index = new Map(editions.map(b => [b.id, normalize([
   b.title, ...relatedEditions(b).map(x => x.title), b.category, GENRES[b.category], b.style, STYLES[b.style], aliases[b.category], b.level,
-  b.hook, b.pdf?.publisher, b.pdf?.term, b.pdf ? 'pdf' : 'pdf เสียง audio ภาพ',
+  b.hook, b.pdf?.publisher, b.pdf?.author, b.pdf?.term, b.pdf ? 'pdf' : 'pdf เสียง audio ภาพ',
   b.original ? 'denali stories เดนาลี อลาสก้า early bird pig shiba husky หมู ชิบะ ฮัสกี้' : '',
 ].join(' '))]));
 
 export function onShelf(b: Book, shelf: Shelf, books: Progress['books']) {
   const m = books?.[b.id];
   switch (shelf) {
+    case 'workshop': return b.series === 'workshop';
     case 'denali': return !!b.original;
-    case 'recent': return !!isNewBook(b);
+    case 'recent': return !!isFieldPick(b);
     case 'audio': return !b.pdf;
     case 'inline': return !needsPublisherReader(b);
     case 'pdf': return !!b.pdf;

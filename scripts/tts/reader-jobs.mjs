@@ -11,7 +11,11 @@ export function readerJobs(books) {
       ['liam', pdf.term + '. ' + pdf.meaning], ['liam', hook], ['will', question], ['liam', answer],
     ]) {
       const out = 'public/books/voice/' + audioKey(voice, line) + '.webm';
-      const text = line.replace(/café/gi,'cafe').replace(/\bISS\b/g, 'I S S').replace(/\bESL\b/g, 'E S L');
+      // Keep original text in the shared cache key, but disambiguate homographs for the narrator.
+      const text = line.replace(/café/gi,'cafe').replace(/\bISS\b/g, 'I S S').replace(/\bESL\b/g, 'E S L')
+        .replace(/\bresume\b/g,'[résumé](/ɹˈɛzəmˌA/)')
+        .replace(/^record\. to write/,'[record](/ɹɪkˈɔɹd/). to write')
+        .replace(/\breuse\b/g,'[reuse](/ɹijˈuz/)');
       const existing = jobs.get(out);
       if (existing && existing.text !== text) throw Error('Audio path collision: ' + out);
       jobs.set(out, { voice, text, out, bitrate:24 });
@@ -20,7 +24,7 @@ export function readerJobs(books) {
   return [...jobs.values()];
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   mkdirSync('public/books/voice', {recursive:true});
   const jobs = readerJobs(JSON.parse(readFileSync('content/editions.json','utf8')));
   const missing = jobs.filter(({out}) => !(statSync(out, {throwIfNoEntry:false})?.size > 1500));

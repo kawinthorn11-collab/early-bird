@@ -14,7 +14,8 @@
   "senses": {
     "2": {
       "glass": "a container you drink from",
-      "may": "used to ask politely for something"
+      "may": "used to ask politely for something",
+      "have": "in “may I have,” get something you are asking for"
     },
     "5": {
       "glass": "a container you drink from",
@@ -26,7 +27,13 @@
       "would": "part of a polite offer or request"
     },
     "6": {
-      "go": "in “here you go,” used when giving something to a person"
+      "go": "in “here you go,” used when giving something to a person",
+      "right": "in “just right,” exactly the way someone wants it",
+      "here": "in “here you go,” used when giving something to a person"
+    },
+    "1": {
+      "good": "in “good morning,” a friendly way to say hello early in the day",
+      "welcome": "a greeting that shows you are glad someone has arrived"
     }
   },
   "author": "Early Bird",
@@ -35,5 +42,13 @@
   "rights": "Early Bird • Denali Stories",
   "file": "9101.pdf",
   "source": "https://kawinthorn11-collab.github.io/early-bird/#/read/9101",
-  "license": "Early Bird · Denali Stories"
+  "license": "Early Bird · Denali Stories",
+  "timing": [
+    [53,81,81,125,125,152,152,215,247,297,297,311,311,325,325,379],
+    [53,100,100,125,125,137,137,146,146,183,217,245,245,257,257,275,275,281,281,316,316,329,329,381],
+    [47,75,75,101,101,115,115,157,177,201,201,215,215,249,253,281],
+    [53,78,78,107,107,131,135,166,166,206,206,255],
+    [47,77,77,102,102,114,114,140,140,179,179,198,198,231,231,239,239,291],
+    [49,74,74,91,91,119,131,161,161,177,177,201,201,247,247,279,279,319]
+  ]
 }

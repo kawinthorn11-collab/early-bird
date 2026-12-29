@@ -1,7 +1,7 @@
 {
   "id": "0061",
   "pages": [
-    "Once upon a time,there lived a girl in Busolwe village called Namagunga.",
+    "Once upon a time, there was a girl called Namagunga. She lived in the village of Busolwe.",
     "She liked flowers so much. One day she went to fetch water from river Nakwiga.",
     "On her way, she found flowers which she admired so much, waooooo! she said.",
     "When she returned she told her mother to also plan flowers at their home because.............",
@@ -23,5 +23,16 @@
     "4": {
       "plan": "plant"
     }
-  }
+  },
+  "adapted": true,
+  "timing": [
+    [63,91,91,123,123,134,134,181,201,225,225,238,238,248,248,287,287,319,319,393,435,458,458,492,492,502,502,515,515,554,554,566,566,651],
+    [47,68,68,97,97,149,149,170,170,211,267,289,289,311,311,325,325,342,342,351,351,381,381,423,423,445,445,478,478,545],
+    [53,67,67,82,82,110,110,132,132,165,165,214,214,234,234,250,250,302,302,325,325,365,381,437,465,488,488,525],
+    [45,69,69,88,88,161,195,218,218,248,248,263,263,292,292,311,311,351,351,397,397,453,453,464,464,486,486,518,518,577],
+    [49,68,68,117,117,134,134,167,167,229],
+    [51,68,68,82,82,130,130,150,150,182,182,243],
+    [51,67,67,83,83,124,124,142,142,174,174,235],
+    [47,70,70,92,92,114,114,175]
+  ]
 }

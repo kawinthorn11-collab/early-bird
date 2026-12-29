@@ -14,18 +14,29 @@
   "senses": {
     "2": {
       "costs": "has a price of a certain amount",
-      "still": "even now, after some time"
+      "still": "even now, after some time",
+      "too": "more than is possible or affordable"
     },
     "4": {
-      "set": "in “set aside,” keep for later"
+      "set": "in “set aside,” keep for later",
+      "aside": "in “set aside,” save something to use later",
+      "little": "a small amount of money"
     },
     "5": {
       "turn": "change color",
-      "used": "owned by someone else before"
+      "used": "owned by someone else before",
+      "leaves": "the flat parts of a plant that grow on its branches"
     },
     "6": {
       "rides": "travels on a bike",
       "past": "from one side of a place to the other"
+    },
+    "1": {
+      "passes": "goes past a place on the way to somewhere else",
+      "waits": "stays in a place until someone comes for it"
+    },
+    "3": {
+      "too": "also, in addition to the bike"
     }
   },
   "author": "Early Bird",
@@ -34,5 +45,13 @@
   "rights": "Early Bird • Denali Stories",
   "file": "9108.pdf",
   "source": "https://kawinthorn11-collab.github.io/early-bird/#/read/9108",
-  "license": "Early Bird · Denali Stories"
+  "license": "Early Bird · Denali Stories",
+  "timing": [
+    [39,69,69,106,106,147,147,198,198,213,213,239,239,277,295,308,308,332,332,360,360,387,387,395,395,407,407,447],
+    [35,53,53,89,89,129,129,161,161,173,173,200,200,216,216,226,226,275,293,311,311,339,339,365,365,403,403,425,425,463],
+    [37,52,52,77,77,105,105,124,124,161,161,195,215,256,256,279,279,290,290,319,319,336,336,356,356,391,391,409,409,415,415,443,443,456,456,505],
+    [37,65,65,92,92,135,135,155,155,178,178,211,211,217,217,239,239,251,251,261,261,297,311,340,340,371,371,385,385,398,398,429,429,452,452,495],
+    [29,49,49,59,59,91,91,120,120,152,152,167,167,197,197,212,212,246,246,285,297,322,322,334,334,363,363,379,379,392,392,419,419,457],
+    [29,47,47,71,71,107,107,144,144,184,184,217,217,231,231,267,287,312,312,338,338,349,349,384,384,403,403,449]
+  ]
 }

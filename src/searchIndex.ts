@@ -36,6 +36,9 @@ const pages: Hit[] = [
   { kind:'page', to:'/shift-loop', mark:'cutlery', label:'ซ้อมกะที่ร้าน', note:'ฝึกบทสนทนาในร้านอาหาร · 60 ฉาก', extra:'denali alaska' },
   { kind:'page', to:'/shift-loop/rescue', mark:'clock', label:'ฟัง 30 วินาที', note:'ฟังแล้วเลือกใจความ 1 ข้อ' },
   { kind:'page', to:'/shift-loop/blitz', mark:'repeat', label:'ทวน 6 ข้อ', note:'ทวนจุดพลาด คำศัพท์ และวลีที่ใช้ในร้าน' },
+  { kind:'page', to:'/books/phrases', mark:'trail', label:'ด่านฟังวลี', note:'ฟังจากหนังสือ เลือกวลีที่ได้ยิน แล้วลองพูดตาม', extra:'วลีภาษาอังกฤษ เกมจับวลี phrase challenge' },
+  { kind:'page', to:'/books/workshop', mark:'pdf', label:'PDF มาใหม่', note:'ฝึกอังกฤษจากงานบริการ การเงิน และจิตวิทยา', extra:'แบบฝึกหัด หนังสือใหม่ workshop paycheck' },
+  { kind:'page', to:'/books/listen', mark:'headset', label:'ฟังจากหนังสือ', note:'ค้นคำหรือวลีในหนังสือภาพ แล้วฝึกพูดตามทีละประโยค', extra:'ค้นประโยค shadowing story sentence' },
   { kind:'page', to:'/radio', mark:'headset', label:'วิทยุเดินเล่น', note:'ฟังต่อเนื่องและเว้นช่วงตอบ', extra:'walk radio' },
   ...MORE.map(item => ({ kind:'page' as const, ...item })),
   { kind:'page', to:'/path/videos/short', mark:'play', label:'คลิปสั้น', note:'ฝึกฟังไม่เกิน 3 นาที' },
@@ -59,7 +62,7 @@ const clips: Hit[] = lessons.filter(l=>l.number).map(({id,number,label,note,extr
 const library: Hit[] = SHELF_ORDER.map(b=>({
   kind:'book',to:bookUrl(b.id),mark:'book',label:b.title,
   note:`${GENRES[b.category]} · ${STYLES[b.style]} · ${b.level} · ${b.pages} หน้า`,
-  extra:['หนังสือ PDF',b.category,b.style,b.id,b.pdf?.publisher,b.pdf?.term,b.pdf?'':'ภาพ',
+  extra:['หนังสือ PDF',b.category,b.style,b.id,b.pdf?.publisher,b.pdf?.author,b.pdf?.term,b.pdf?'':'ภาพ',
     TOPIC_SHORTCUTS.find(t=>t.key===b.category)?.label, b.category==='money'?'finance savings':''].join(' '),
 }));
 // Search English explanations and Thai equivalents without revealing the solution

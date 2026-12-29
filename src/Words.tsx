@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useStore } from './store';
 import { todayISO, thaiDate } from './dates';
 import {
-  bookUrl, clozeSentence, exampleKey as keyOf, saveWord, wordKey, knownWordCount, reviewWordGrade, savedWords, wordFamiliarity,
+  bookUrl, clozeSentence, hideRepeatedAnswer, exampleKey as keyOf, saveWord, wordKey, knownWordCount, reviewWordGrade, savedWords, wordFamiliarity,
   type Familiarity,
 } from './reading';
 import { findBook } from './bookCatalog';
@@ -13,7 +13,7 @@ import { rounds } from './microPractice';
 import { Coach, Listen } from './Response';
 import { sfx, stopAll } from './audio';
 import { celebrate, go, openFromList, listState, scrollStudy } from './ui';
-import { cardAudio, cardDefinition, cardWord } from './wordAudio';
+import { cardAudio, cardDefinition, cardRange, cardWord } from './wordAudio';
 import { campusSource } from './campusAudio';
 import { findOrder, dinerPath } from './diner';
 import { firstShift } from './firstShift';
@@ -94,7 +94,7 @@ function Source({ card,view }: { card: BookWord;view?:WordView }) {
       : card.scene !== undefined ? '/shift/' + card.scene
         : bookUrl(card.book, card.page);
   return (
-    <button className="eb-link word-source" onClick={() => campusSource(card.scene) ? openFromList('/words',view??{},href) : go(href)}>
+    <button className="eb-link word-source" onClick={() => campusSource(card.scene) || (view && card.book) ? openFromList('/words',view??{},href) : go(href)}>
       {sourceTitle(card)} ↗
     </button>
   );
@@ -104,6 +104,7 @@ function WordNotes({ card,view }: { card: BookWord;view:WordView }) {
   const { update } = useStore();
   const [own, setOwn] = useState(card.own ?? '');
   const [meaning, setMeaning] = useState(card.meaning);
+  const selected=clozeSentence(card.sentence,card.word,card.book?card.wordAt:undefined);
   const changed = (card.own ?? '') !== own || card.meaning !== meaning;
   const english = (t: string) => /[a-z]/i.test(t) && !/[\u0E00-\u0E7F]/.test(t);
   const valid = english(meaning) && (!own.trim() || english(own));
@@ -111,12 +112,15 @@ function WordNotes({ card,view }: { card: BookWord;view:WordView }) {
     <label className="eb-field">Meaning in your own words
       <input lang="en" maxLength={180} value={meaning} onChange={e => setMeaning(e.target.value)} />
     </label>
-    <blockquote lang="en">{card.sentence}</blockquote>
+    <blockquote lang="en">{selected?<>{selected.before}<mark>{selected.match}</mark>{selected.after}</>:card.sentence}</blockquote>
     <div className="eb-actions">
-      <Listen line={card.word} src={cardWord(card)} title="ฟังคำ" />
+      <Listen line={card.word} src={cardWord(card)} title={card.word.includes(' ')?'ฟังวลี':'ฟังคำ'} />
       {meaning === card.meaning && <WordAudio card={card} />}
-      <Listen line={card.sentence} src={cardAudio(card)} title="ฟังประโยค" />
+      <Listen line={card.sentence} src={cardAudio(card)} range={cardRange(card)} title="ฟังประโยค" />
       <Source card={card} view={view}/>
+      {card.book && <button className="eb-link" disabled={changed} onClick={()=>openFromList('/words',view,'/books/listen',{phrase:card.word})}>
+        ค้นตัวอย่างในหนังสือ ↗
+      </button>}
     </div>
     <label className="eb-field">My sentence
       <textarea lang="en" value={own} maxLength={280} onChange={e => setOwn(e.target.value)} rows={2}
@@ -160,11 +164,12 @@ function ClozeSprintCard({
   const [show, reveal] = useState(false);
   const [guess, setGuess] = useState('');
   const { update } = useStore();
-  const cloze = clozeSentence(card.sentence, card.word);
+  const phrase=card.word.includes(' ');
+  const cloze = clozeSentence(card.sentence, card.word, card.book?card.wordAt:undefined);
 
   const rate = (grade: 'again' | 'good' | 'easy') => {
     stopAll();
-    update(pp => reviewWordGrade(pp, card.word, grade, card.lesson, card.scene, card.role));
+    update(pp => reviewWordGrade(pp, card, grade));
     sfx(grade === 'again' ? 'no' : 'ok');
     onRated(grade);
   };
@@ -200,16 +205,16 @@ function ClozeSprintCard({
         <i style={{ width: `${Math.max(0, Math.min(100, (secondsLeft / 60) * 100))}%` }} />
       </div>
 
-      <span className="eb-kicker">เติมคำจากประโยคที่เก็บไว้</span>
+      <span className="eb-kicker">{phrase?'เติมวลีจากประโยคที่เก็บไว้':'เติมคำจากประโยคที่เก็บไว้'}</span>
 
       <blockquote className="sprint-cloze" lang="en">
         {cloze ? (
           <>
-            {cloze.before}
+            {show?cloze.before:hideRepeatedAnswer(cloze.before,card.word)}
             <mark className={'sprint-blank' + (show ? ' is-shown' : '')}>
               {show ? cloze.match : '______'}
             </mark>
-            {cloze.after}
+            {show?cloze.after:hideRepeatedAnswer(cloze.after,card.word)}
           </>
         ) : (
           show ? card.sentence : 'Listen to the meaning. Which phrase is it?'
@@ -221,7 +226,7 @@ function ClozeSprintCard({
         <p className="ink-meaning" lang="en">{card.meaning}</p>
         <div className="eb-actions sprint-audio-row">
           <WordAudio card={card} />
-          <Listen line={card.sentence} src={cardAudio(card)} title="ฟังประโยค (คำใบ้)" slow />
+          <Listen line={card.sentence} src={cardAudio(card)} range={cardRange(card)} title="ฟังประโยค (คำใบ้)" slow />
         </div>
       </div>
 
@@ -229,10 +234,10 @@ function ClozeSprintCard({
         <form onSubmit={e => { e.preventDefault(); reveal(true); }}>
           <input
             lang="en"
-            aria-label="พิมพ์คำที่หายไป หรือเว้นว่างแล้วเปิดเฉลย"
+            aria-label={phrase?'พิมพ์วลีที่หายไป หรือเว้นว่างแล้วเปิดเฉลย':'พิมพ์คำที่หายไป หรือเว้นว่างแล้วเปิดเฉลย'}
             maxLength={80}
             autoComplete="off"
-            placeholder="Type the missing word…"
+            placeholder={phrase?'Type the missing phrase…':'Type the missing word…'}
             value={guess}
             onChange={e => setGuess(e.target.value)}
           />
@@ -242,7 +247,7 @@ function ClozeSprintCard({
         <div className="sprint-reveal">
           <div className="sprint-answer-word">
             <h2 lang="en">{card.word}</h2>
-            <Listen line={card.word} src={cardWord(card)} title="ฟังคำ" />
+            <Listen line={card.word} src={cardWord(card)} title={card.word.includes(' ')?'ฟังวลี':'ฟังคำ'} />
           </div>
           {guess.trim() && (
             <p className={'sprint-guess ' + (exactMatch ? 'is-hit' : '')} lang="en">
@@ -251,7 +256,7 @@ function ClozeSprintCard({
           )}
           {card.own && <p className="sprint-own" lang="en">My sentence · {card.own}</p>}
           <div className="eb-actions sprint-source-row">
-            <Listen line={card.sentence} src={cardAudio(card)} title="ฟังเต็มประโยค" />
+            <Listen line={card.sentence} src={cardAudio(card)} range={cardRange(card)} title="ฟังเต็มประโยค" />
             <Source card={card} />
           </div>
           <div className="sprint-grades" role="group" aria-label="ประเมินความจำ">
@@ -296,12 +301,13 @@ export function Words({ start }: { start?: string }) {
     return ()=>cancelAnimationFrame(frame);
   },[entry]);
 
-  const search = q.trim().toLowerCase();
+  const search = wordKey(q.trim());
   const shown = all.filter(w => {
+    if (filter === 'phrases' && !w.word.includes(' ')) return false;
     if (filter === 'hard' && !w.difficult || filter === 'due' && w.due > today ||
       filter === 'roles' && !w.role || filter === 'lessons' && !w.lesson || filter === 'shift' && (!w.scene || !!campusSource(w.scene)) ||
       filter === 'campus' && !campusSource(w.scene) || filter === 'books' && !w.book) return false;
-    return !search || [w.word, w.meaning, w.sentence, w.own, w.lesson, sourceTitle(w)].join(' ').toLowerCase().includes(search);
+    return !search || [w.word, w.meaning, w.sentence, w.own, w.lesson, sourceTitle(w)].map(t=>wordKey(t??'')).join(' ').includes(search);
   });
   const selected = new Set(shown.map(keyOf));
   const due = pending.filter(w => selected.has(keyOf(w)));
@@ -432,6 +438,7 @@ export function Words({ start }: { start?: string }) {
                 />
                 <select aria-label="แสดงคำศัพท์" value={filter} onChange={e => { resetRound(); setFilter(e.target.value); setMax(24); }}>
                   <option value="all">ทุกคำ</option>
+                  <option value="phrases">เฉพาะวลี</option>
                   <option value="books">จากหนังสือ</option>
                   <option value="lessons">จากด่าน</option>
                   <option value="shift">จากฝึกพูด</option>

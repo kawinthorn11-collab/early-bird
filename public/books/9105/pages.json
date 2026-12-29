@@ -14,13 +14,23 @@
   "senses": {
     "3": {
       "pulls": "in “pulls away,” begins moving from a stop",
-      "stop": "a place where people wait for a bus"
+      "stop": "a place where people wait for a bus",
+      "just": "at exactly the same time"
     },
     "6": {
-      "set": "choose a time for an alarm to ring"
+      "set": "choose a time for an alarm to ring",
+      "have": "have enough time available to do something"
     },
     "5": {
-      "sure": "a friendly way to say yes or certainly"
+      "sure": "a friendly way to say yes or certainly",
+      "stop": "pause on a route so people can get on or off"
+    },
+    "1": {
+      "alarm": "a sound set to wake someone at a certain time",
+      "up": "in “wakes up,” part of the phrase for stopping sleep"
+    },
+    "2": {
+      "in": "after a certain amount of time"
     }
   },
   "author": "Early Bird",
@@ -29,5 +39,13 @@
   "rights": "Early Bird • Denali Stories",
   "file": "9105.pdf",
   "source": "https://kawinthorn11-collab.github.io/early-bird/#/read/9105",
-  "license": "Early Bird · Denali Stories"
+  "license": "Early Bird · Denali Stories",
+  "timing": [
+    [53,97,97,126,126,140,140,155,155,211,233,251,251,258,258,285,285,332,332,370,370,419],
+    [57,77,77,105,113,135,135,165,165,200,200,211,211,235,235,247,247,289,335,381,381,422,422,430,430,481,481,497,497,547],
+    [49,67,67,95,95,131,131,165,165,205,231,268,268,287,287,335,335,376,376,389,389,431],
+    [53,93,93,125,125,140,140,199,229,249,249,282,282,315,315,348,348,364,364,403,403,447],
+    [49,73,73,106,106,117,117,129,129,183,215,241,241,264,264,289,289,317,317,327,327,337,337,391,405,424,424,452,452,493],
+    [49,71,71,89,89,122,122,137,137,177,177,193,193,225,271,333,335,379,379,401,401,423,423,447,447,507]
+  ]
 }

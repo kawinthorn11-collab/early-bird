@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { asset, sfx, speak, stopAll } from './audio';
+import { asset, sfx, speak, stopAll, type AudioRange } from './audio';
 import { learningMemory, useCoachId } from './coachMemory';
 import { Companion } from './Companion';
 import { Icon } from './Icon';
-import { cardAudio, cardDefinition, cardWord } from './wordAudio';
+import { cardAudio, cardDefinition, cardRange, cardWord } from './wordAudio';
 import { rounds, shiftAudio } from './microPractice';
 import { exampleKey, savedWords, saveWord } from './reading';
 import { campusSource } from './campusAudio';
@@ -13,7 +13,7 @@ import { go } from './ui';
 import './walk-radio.css';
 
 type Track = {
-  id: string; tag: string; cue: string; cueSrc?: string;
+  id: string; tag: string; cue: string; cueSrc?: string; cueRange?:AudioRange;
   word?: string; wordSrc?: string; model: string; modelSrc?: string; scene?: string;
 };
 const SOURCES = [['denali','ในร้าน'],['extra','คุยต่อ'],['words','คำที่เก็บ'],['mistakes','ทวนจุดพลาด']] as const;
@@ -51,7 +51,7 @@ export function WalkRadio({start}:{start?:string}) {
   const playing = phase === 'cue' || phase === 'gap' || phase === 'model';
   const library = useMemo(() => savedWords(p).map(w=>({
     id:exampleKey(w),tag:campusSource(w.scene)?.title??'คำจากสมุดศัพท์',
-    cue:w.sentence, cueSrc:cardAudio(w), word:w.word, wordSrc:cardWord(w),
+    cue:w.sentence, cueSrc:cardAudio(w), cueRange:cardRange(w), word:w.word, wordSrc:cardWord(w),
     model:w.meaning, modelSrc:cardDefinition(w),
   })),[p.bookWords]);
   const words=useMemo(()=>selection ? library.filter(w=>selection.has(w.id)) : library,[library,selection]);
@@ -102,9 +102,9 @@ export function WalkRadio({start}:{start?:string}) {
       const timer = setTimeout(done, ms);
       signal.addEventListener('abort', done, {once:true});
     });
-    const listen = async (text: string, src: string | undefined, model: boolean) => {
+    const listen = async (text: string, src: string | undefined, model: boolean, range?:AudioRange) => {
       let ended = false;
-      await speak(text, model ? 'liam' : 'will', {src, rate:live.current.rate,
+      await speak(text, model ? 'liam' : 'will', {src, range, rate:live.current.rate,
         onEnded:() => { ended = true; }});
       if (!signal.aborted && !ended) throw Error('No audio');
     };
@@ -113,7 +113,7 @@ export function WalkRadio({start}:{start?:string}) {
       while (!signal.aborted && tracks.length) {
         const clip = tracks[n];
         select(n); reveal(false); set('cue');
-        await listen(clip.cue, clip.cueSrc, false);
+        await listen(clip.cue, clip.cueSrc, false, clip.cueRange);
         if (signal.aborted) return;
         set('gap'); sfx('tap');
         for (let sec=live.current.gap; sec>0; sec--) {

@@ -16,16 +16,24 @@
       "rainy": "with rain falling"
     },
     "2": {
-      "leaves": "puts something somewhere before going away"
+      "leaves": "puts something somewhere before going away",
+      "by": "next to something"
     },
     "3": {
-      "gone": "no longer where it was"
+      "gone": "no longer where it was",
+      "have": "used with “seen” to ask about a past event that matters now"
     },
     "4": {
-      "looks": "tries to find something"
+      "looks": "tries to find something",
+      "too": "also, in the same way as someone else"
     },
     "5": {
-      "hook": "a curved piece that holds something on a wall"
+      "hook": "a curved piece that holds something on a wall",
+      "look": "in “look for,” try to find something"
+    },
+    "6": {
+      "come": "in “come on,” an invitation to go together",
+      "share": "use the same umbrella together"
     }
   },
   "author": "Early Bird",
@@ -34,5 +42,13 @@
   "rights": "Early Bird • Denali Stories",
   "file": "9103.pdf",
   "source": "https://kawinthorn11-collab.github.io/early-bird/#/read/9103",
-  "license": "Early Bird · Denali Stories"
+  "license": "Early Bird · Denali Stories",
+  "timing": [
+    [55,71,71,85,85,95,95,133,133,167,197,235,235,267,267,278,278,289,289,341],
+    [57,91,91,118,118,129,129,163,165,220,220,239,239,253,253,291],
+    [59,91,91,126,126,139,139,153,153,203,229,249,249,264,264,294,294,315,315,375],
+    [49,81,81,107,107,125,125,136,136,183,191,228,228,253,253,285,311,338,339,399],
+    [49,79,79,94,94,119,119,164,164,195,195,210,210,220,220,253,285,312,312,326,326,338,338,375,375,419],
+    [53,90,90,153,159,207,229,254,254,270,270,299,299,314,314,334,334,381]
+  ]
 }

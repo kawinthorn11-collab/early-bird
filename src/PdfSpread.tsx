@@ -6,7 +6,7 @@ import { Icon } from './Icon';
 import { asset, speak, stopAll } from './audio';
 import { postLibrary } from './loans';
 import { useLoans } from './LoanDesk';
-import { cardKey, inkTokens, sentenceAt, wordFamiliarity, type Book } from './reading';
+import { pageWord, inkTokens, sentenceAt, wordFamiliarity, type Book } from './reading';
 import { pdfUrl } from './bookCatalog';
 import { readingBlocks, spacedPdfItems, speechSegments, type SpacingHints } from './pdfText';
 import { readPublisherPdf } from './pdfStream';
@@ -385,7 +385,7 @@ export default function PdfSpread({ book, localCopy, onOpen, page, scale, onRead
             {loaded && !error && onWord && overlays.length > 0 && (
               <div className="pdf-word-layer" aria-label="คำศัพท์ที่แตะได้บนหน้า PDF">
                 {overlays.map(sp => {
-                  const fam = wordFamiliarity(p.bookWords?.[cardKey(sp.word)]);
+                  const fam = wordFamiliarity(pageWord(p,sp.word,book.id,page));
                   return (
                     <button
                       key={sp.key}

@@ -38,10 +38,12 @@ const player = typeof Audio === 'undefined' ? null : new Audio();
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
 let unlocked = false;
 export function unlockAudio() {
-  if (!player || unlocked) return;
+  // The first tap can replace the short primer immediately with real narration.
+  // Its rejected play promise must never re-arm the primer over a live recording.
+  if (!player || unlocked || (current===player && releaseAudio)) return;
   unlocked = true;
   player.src = SILENT;
-  player.play().catch(() => { unlocked = false; });
+  player.play().catch(() => { if (player.src===SILENT) unlocked=false; });
 }
 if (typeof window !== 'undefined') for (const ev of ['click', 'touchend']) addEventListener(ev, unlockAudio, { capture: true });
 
@@ -64,14 +66,19 @@ export function playBlob(b: Blob): Promise<void> {
   a.src = url; a.defaultPlaybackRate = a.playbackRate = 1;
   current = a;
   return new Promise((res) => {
-    a.onplaying = () => duckForSpeech(true);
     const done = () => {
+      if (releaseAudio!==done) return;
+      releaseAudio=null;
       URL.revokeObjectURL(url);
       duckForSpeech(false);
       a.onpause = a.onended = a.onerror = a.onplaying = null;
       res();
     };
-    a.onended = a.onerror = a.onpause = done;
+    // Switching back to the model can replace onpause before the event is delivered.
+    releaseAudio=done;
+    a.onplaying = () => { if (releaseAudio===done) { unlocked=true; duckForSpeech(true); } };
+    a.onended = a.onerror = done;
+    a.onpause = () => { if (a.paused) done(); };
     a.play().catch(done);
   });
 }
@@ -82,22 +89,36 @@ export async function hasFile(voice: Voice, text: string, slow = false) {
 
 /** Speak text. Resolves when playback ends. */
 /** `alt`: another voice whose recorded file may be used when `voice` has none (before falling back to the browser voice). */
-type SpeakOpts = { onUnavailable?:()=>void; onEnded?:()=>void; src?: string; onProgress?: (seconds:number|null)=>void; slow?: boolean; lang?: 'en' | 'th'; rate?: number; onStart?: (seconds: number) => void; alt?: Voice };
+export type AudioRange = readonly [startCs:number, endCs:number];
+type SpeakOpts = { range?: AudioRange; onUnavailable?:()=>void; onEnded?:()=>void; src?: string; onProgress?: (seconds:number|null)=>void; slow?: boolean; lang?: 'en' | 'th'; rate?: number; onStart?: (seconds: number) => void; alt?: Voice };
 // Reading metadata tells us a duration, not whether the browser let the learner hear it.
 // The same player handles lesson recordings, quiz examples and the portable classroom.
 function playRecording(a:HTMLAudioElement, file:string, rate:number, opts:SpeakOpts) {
   const epoch=audioEpoch;
   current=a;
-  a.onpause=a.onloadedmetadata=null;
+  a.onpause=a.onloadedmetadata=a.ontimeupdate=null;
+  // These are offsets into the explicit page recording, never into its TTS fallback.
+  const range=file===opts.src ? opts.range : undefined;
+  const start=range ? range[0]/100 : 0;
+  const end=range ? range[1]/100 : Infinity;
+  if (range && (!Number.isFinite(start+end) || start<0 || end<=start)) return Promise.resolve('missing' as const);
   a.src=asset(file);
   a.defaultPlaybackRate=a.playbackRate=rate;
   return new Promise<'done'|'unavailable'|'missing'>((resolve)=>{
     let frame=0;
     let started=false;
     let timeout: ReturnType<typeof setTimeout> | undefined;
+    const atEnd=()=>{
+      if (epoch!==audioEpoch || releaseAudio!==cancel) return true;
+      if (!started || a.currentTime<end) return false;
+      a.pause();
+      done('done');
+      opts.onEnded?.();
+      return true;
+    };
     const tick=()=>{
-      if(epoch!==audioEpoch || !opts.onProgress)return;
-      opts.onProgress(a.currentTime);
+      if (atEnd()) return;
+      opts.onProgress?.(a.currentTime);
       frame=requestAnimationFrame(tick);
     };
     const done=(result:'done'|'unavailable'|'missing')=>{
@@ -105,7 +126,7 @@ function playRecording(a:HTMLAudioElement, file:string, rate:number, opts:SpeakO
       releaseAudio=null;
       clearTimeout(timeout);
       duckForSpeech(false);
-      a.onplaying=a.onended=a.onerror=a.onwaiting=a.onstalled=null;
+      a.onplaying=a.onended=a.onerror=a.onwaiting=a.onstalled=a.onloadedmetadata=a.ontimeupdate=null;
       if(frame)cancelAnimationFrame(frame);
       opts.onProgress?.(null);
       if(result!=='done')a.pause();
@@ -118,17 +139,34 @@ function playRecording(a:HTMLAudioElement, file:string, rate:number, opts:SpeakO
       timeout=setTimeout(()=>done('unavailable'),15000);
     };
     releaseAudio=cancel;
+    if (range) {
+      a.onloadedmetadata=()=>{
+        if (releaseAudio!==cancel) return;
+        if (a.duration<=start) { failed(); return; }
+        try { a.currentTime=start; } catch { failed(); }
+      };
+      // requestAnimationFrame sleeps when the screen is locked during Walk Radio.
+      a.ontimeupdate=atEnd;
+    }
     a.onplaying=()=>{
+      if(releaseAudio!==cancel)return;
       clearTimeout(timeout);
       if(started)return;
+      // On hosts without seeking, use the sentence fallback instead of playing a wrong page.
+      if(range && (a.currentTime<start-0.15 || a.currentTime>=end)) { failed(); return; }
       started=true;
+      unlocked=true;
       duckForSpeech(true);
-      opts.onStart?.(a.duration/rate);
-      if(opts.onProgress)tick();
+      opts.onStart?.(((range ? Math.min(end,a.duration || end) : a.duration) - start)/rate);
+      if(opts.onProgress || range)tick();
     };
     a.onwaiting=stalled;
     a.onstalled=()=>{if(!started || a.readyState<3)stalled();};
-    a.onended=()=>{ if (started) opts.onEnded?.(); done(started?'done':'unavailable'); };
+    a.onended=()=>{
+      if(releaseAudio!==cancel)return;
+      done(started?'done':'unavailable');
+      if (started) opts.onEnded?.();
+    };
     a.onerror=failed;
     stalled();
     a.play().catch(error=>{

@@ -4,9 +4,10 @@ import { Companion } from './Companion';
 import { useStore, addXp, markDone } from './store';
 import { GAMES, buildable, gameKey, missedWords, pick, cardsFor, shuffle, tiles, typedScore, type GameId, type PlayCard as Pair } from './gamePool';
 import { Icon } from './Icon';
+import { sets, completedSets, nextSet, roundKey } from './phraseSets';
 import { todayISO } from './dates';
 import { asset, sfx, speak, stopAll, type Voice } from './audio';
-import { celebrate, go, scrollStudy } from './ui';
+import { celebrate, go, listState, openFromList, scrollStudy } from './ui';
 import { Listen } from './Listen';
 
 const symbols = ['layers','trail','headset','clock'] as const;
@@ -23,6 +24,16 @@ export function GamesHub() {
   const { p, s, setSettings } = useStore();
   const language = s.gameLanguage ?? 'en';
   const mine = Object.keys(p.b2?.eps ?? {}).length;
+  const finished=completedSets(p);
+  const pickSet=nextSet(sets,finished);
+  const next=sets[pickSet];
+  const count=sets.filter(r=>finished.has(roundKey(r.id))).length;
+  useEffect(()=>{
+    const {y}=listState('/games',{});
+    if (y===undefined) return;
+    const frame=requestAnimationFrame(()=>scrollStudy(y));
+    return ()=>cancelAnimationFrame(frame);
+  },[]);
   const started = p.days[todayISO()]?.done ?? [];
   return <div className="camp-page camp-play">
     <div className="camp-row">
@@ -45,6 +56,15 @@ export function GamesHub() {
       <Companion pose="listen" size={150}/>
     </button>
     </div>
+    <button type="button" className="play-stories" onClick={()=>openFromList('/games',{},'/books/phrases')}>
+      <Companion pose="read" size={87}/>
+      <span><b>ด่านฟังวลี</b>
+        <span>{pickSet+1}. {next.title} · {next.clues.length} ข้อ</span></span>
+      <span className="play-sets">ผ่าน {count}/{sets.length} ชุด
+        <progress value={count} max={sets.length} aria-label="ชุดวลีที่ผ่าน"/>
+      </span>
+      <Icon name="next" size={22}/>
+    </button>
     <div className="camp-row play-heading">
       <h2>ทวนจากบทเรียน</h2>
       <div role="group" aria-label="ภาษาคำใบ้" className="play-switch">

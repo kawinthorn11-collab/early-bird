@@ -3,7 +3,7 @@
   "pages": [
     "Many years ago, the Lizard and the Frog were friends. One day they decided to look for girlfriends in the city.",
     "The Frog was jealous of the Lizard's shining and brilliant skin.",
-    "He said: What did you do to look so beautiful? Look at me,I am so ugly. What can I do about my skin?",
+    "He said, \"What did you do to look so beautiful? Look at me! I am so ugly. What can I do about my skin?\"",
     "The Lizard said: Listen! Put some water in a pot and put it on the fire. Next you...",
     "But the Frog said: I know already, I know. Shut up, my friend. And he left.",
     "So he arrived home and put some water in a pot.",
@@ -25,7 +25,26 @@
       "brilliant": "very smart or clever"
     },
     "3": {
-      "look": "search for something"
+      "look": "seem or appear a certain way"
     }
-  }
+  },
+  "usages": {
+    "3": {
+      "48": {
+        "look": "turn your eyes towards someone or something"
+      }
+    }
+  },
+  "adapted": true,
+  "timing": [
+    [51,82,82,113,113,147,173,195,195,239,239,253,253,265,265,302,302,325,325,385,447,468,468,494,494,512,512,560,560,573,573,594,594,613,613,685,685,696,696,709,709,749],
+    [45,65,65,106,106,128,128,172,172,184,184,195,195,236,236,291,301,320,320,370,370,415],
+    [51,73,73,107,107,125,125,139,139,152,152,167,167,179,179,199,199,219,219,281,305,334,334,346,346,371,405,420,420,437,437,467,475,521,551,573,573,588,588,598,598,619,619,648,648,665,665,715],
+    [43,62,62,98,98,137,163,215,235,259,259,281,281,320,320,332,332,341,341,374,374,388,388,404,404,413,413,421,421,433,433,481,501,536,536,567],
+    [41,61,61,73,73,111,111,147,165,178,178,199,199,246,246,259,259,289,307,336,336,349,349,368,368,409,409,427,427,440,440,487],
+    [49,69,69,84,84,131,131,177,187,204,204,220,220,240,240,280,280,291,291,300,300,343],
+    [43,64,64,76,76,116,116,149,149,163,163,209,235,254,254,281,281,326,326,365,365,391],
+    [47,65,65,79,79,113,113,135,135,176,176,192,192,208,208,247,247,282,283,315],
+    [51,68,68,101,101,110,110,141,141,200,200,220,220,276,276,301,301,314,314,363,397,416,416,439,441,473,473,505,507,557]
+  ]
 }

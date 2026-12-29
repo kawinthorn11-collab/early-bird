@@ -5,7 +5,7 @@
 .diner {--space:clamp(14px,1.5vw,21px);--gap:var(--space);--plate:var(--l-paper)}
 .diner>header{gap:8px}
 .diner h1{font-size:clamp(25px,2.4vw,34px)}
-.diner-levels,.diner-steps,.diner-actions,.diner fieldset,.diner-delivery {display:flex;align-items:center;gap:9px}
+.diner-levels,.diner-steps,.diner-actions,.diner .echo-actions,.diner fieldset,.diner-delivery {display:flex;align-items:center;gap:9px}
 .diner-levels{padding:4px;gap:3px;border-radius:15px;background:var(--l-card);border:1px solid var(--l-line)}
 :root[data-look] .diner-levels button {font:600 14px/1.5 var(--font-head);min-height:39px;padding:7px 17px;background:none;
   color:var(--l-muted);box-shadow:none;border:none;border-radius:11px}
@@ -86,9 +86,9 @@
   background:var(--l-tag);font:500 15px/1.5 var(--font-head);padding:7px 12px;border-radius:13px}
 .diner-ticket blockquote {padding:0 0 0 13px;border:0;border-left:4px solid var(--l-green);border-radius:0;margin:0;
   color:var(--l-ink);background:none;font:500 clamp(19px,1.8vw,24px)/1.5 var(--font-head);text-wrap:pretty}
-.diner-ticket .diner-actions {flex-wrap:wrap}
-.diner-ticket .diner-actions+small{margin-top:-8px;font-size:14px}
-.diner-ticket .diner-actions meter{width:90px}
+.diner-ticket :is(.diner-actions,.echo-actions) {flex-wrap:wrap}
+.diner-ticket :is(.diner-actions,.echo-actions)+small{margin-top:-8px;font-size:14px}
+.diner-ticket :is(.diner-actions,.echo-actions) meter{width:90px}
 .diner-ticket h2:focus,.diner-receipt h2:focus {outline:none}
 .diner-note{padding:14px 17px;background:var(--camp-wash);border-radius:15px}
 .diner-note strong{font:600 19px/1.4 var(--font-head)}

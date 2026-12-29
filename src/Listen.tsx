@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { speak, stopAll, type Voice } from './audio';
+import { speak, stopAll, type AudioRange, type Voice } from './audio';
 
-export function Listen({ line, src, voice = 'will', slow = false, title, onListen, onProgress, onEnded, onUnavailable }: {
-  line: string; src?: string; voice?: Voice; slow?: boolean; title?: string; onListen?: () => void; onEnded?: () => void; onUnavailable?: () => void; onProgress?: (seconds:number|null)=>void;
+export function Listen({ line, src, range, voice = 'will', slow = false, title, onListen, onProgress, onEnded, onUnavailable }: {
+  line: string; src?: string; range?: AudioRange; voice?: Voice; slow?: boolean; title?: string; onListen?: () => void; onEnded?: () => void; onUnavailable?: () => void; onProgress?: (seconds:number|null)=>void;
 }) {
   const [playing, set] = useState(false);
   const [error, warn] = useState(false);
@@ -12,7 +12,7 @@ export function Listen({ line, src, voice = 'will', slow = false, title, onListe
     const reset = () => { run.current++; set(false); warn(false); };
     addEventListener('eb-listen', reset);
     return () => { removeEventListener('eb-listen', reset); run.current++; };
-  }, [line, src]);
+  }, [line, src, range?.[0], range?.[1]]);
   return <><button type="button" className="eb-tool eb-play" data-start-audio aria-pressed={playing} onClick={async () => {
     dispatchEvent(new Event('eb-listen'));
     stopAll();
@@ -21,7 +21,7 @@ export function Listen({ line, src, voice = 'will', slow = false, title, onListe
     set(true);
     try {
       await speak(line, voice, {
-        slow, src, onProgress, onStart: () => { if (run.current === id) onListen?.(); },
+        slow, src, range, onProgress, onStart: () => { if (run.current === id) onListen?.(); },
         onEnded: () => { if (run.current === id) onEnded?.(); },
         onUnavailable: () => { if (run.current === id) { warn(true); onUnavailable?.(); } },
       });

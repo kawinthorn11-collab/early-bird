@@ -22,7 +22,10 @@ assert.equal(body.properties['เสร็จ'].checkbox, true, 'done is always 
 assert.equal(body.parent.database_id, 'db1');
 assert.equal(body.properties['คะแนนควิซ (%)'].number, 88);
 
-for (const [path,expected] of [['/games/orders',true],['/games/orders/diner-23',true],['/games/orders/diner-42',true],
+for (const [path,expected] of [
+  ['/books/phrases/cafe-01',true],['/books/phrases/tale-26',true],
+  ['/books/phrases/cafe-21',false],['/books/phrases/tale-01/private',false],['/books/phrases/cafe-01?note=x',false],
+  ['/games/orders',true],['/games/orders/diner-23',true],['/games/orders/diner-42',true],
   ['/games/orders/diner-43',false],['/games/orders/diner-00',false],['/games/orders/extra',false]]) {
   const result=await post('/log',{token:'t',db:'db1',entry:{lesson:'Diner',kind:'ฝึกใช้ภาษา',detail:'Listen again',path}});
   assert.equal(result.status,200);

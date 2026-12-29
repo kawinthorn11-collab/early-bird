@@ -45,7 +45,8 @@ export const isIllustratedBook = (b: Book) => !b.pdf || isVisualMagazine(b);
 // followed by practical guides/workbooks, micro warmups, and long reference textbooks last.
 export const DENALI_STORIES = PICTURE_BOOKS.filter(b => b.original);
 export const FIELD_EDITION = PDF_BOOKS.filter(b => b.series === 'field');
-export const isNewBook = (b: Book) => b.original || b.series === 'field';
+export const WORKSHOP_BOOKS = PDF_BOOKS.filter(b => b.series === 'workshop');
+export const isFieldPick = (b: Book) => b.original || b.series === 'field';
 const featuredIds = [
   '9101', '9102', '9103', '9104', '9105', '9106',
   'pdf-lake-clark', 'pdf-speak-up', 'pdf-each-payday', 'pdf-food-beverage-esl',

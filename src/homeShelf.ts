@@ -1,3 +1,4 @@
+import type { printDesign } from './libraryPrint';
 import type { Book } from './reading';
 import type { Progress } from './types';
 import type { Loan } from './loans';
@@ -5,11 +6,11 @@ import { daysBetween } from './dates';
 
 // A compact index for the covers on Today. The full catalog stays with
 // the library, the reader and the study history that need its questions.
-type SpineRow = [string, string, string, Book['category'], number, 'story'|'picture'|'cover'|'type', string, number];
+type SpineRow = [string, string, string, Book['category'], number, 'story'|'picture'|'cover'|'type', string, number, ReturnType<typeof printDesign>?];
 const sources = import.meta.glob<SpineRow[]>('../content/{library,editions}.json',
   { eager:true, query:'?spines', import:'default' });
-export const spines = Object.values(sources).flat().map(([id,title,level,category,pages,kind,alt,relay])=>
-  ({id,title,level,category,pages,kind,alt,relay}));
+export const spines = Object.values(sources).flat().map(([id,title,level,category,pages,kind,alt,relay,design])=>
+  ({id,title,level,category,pages,kind,alt,relay,design}));
 export type BookSpine = typeof spines[number];
 const byId = new Map(spines.map(b=>[b.id,b]));
 const titles = spines.filter(b=>!b.alt);

@@ -13,29 +13,36 @@
   "practice": "Walk a new coworker through a task you know well.",
   "senses": {
     "1": {
-      "tucked": "placed carefully in a small space"
+      "tucked": "placed carefully in a small space",
+      "very": "used with “first” to stress that it was the earliest day"
     },
     "2": {
       "stepping": "moving one foot forward to enter a place",
-      "took": "needed or required"
+      "took": "needed or required",
+      "back": "in “back then,” at an earlier time in the past",
+      "then": "at that earlier time"
     },
     "3": {
       "balance": "hold something steady so it does not fall",
-      "walk": "in “walk you through it,” show you how to do something step by step"
+      "walk": "in “walk you through it,” show you how to do something step by step",
+      "through": "in “walk you through,” explain each step as you do it"
     },
     "4": {
       "reached": "moved a hand or paw toward something",
       "second": "in “without a second thought,” without needing to stop and think",
-      "thought": "a moment of thinking about something"
+      "thought": "a moment of thinking about something",
+      "very": "used with “same” to show that the words were exactly alike"
     },
     "5": {
-      "last": "final, just before leaving"
+      "last": "final, just before leaving",
+      "more": "a greater amount than someone thinks"
     },
     "6": {
       "train": "a line of connected cars that takes people along rails",
       "fills": "in “fills in,” writes words in an empty space",
       "voice": "in “find my voice,” gain the confidence to speak",
-      "while": "during the time that something else happens"
+      "while": "during the time that something else happens",
+      "found": "discovered the confidence to speak"
     }
   },
   "author": "Early Bird",
@@ -44,5 +51,13 @@
   "rights": "Early Bird • Denali Stories",
   "file": "9112.pdf",
   "source": "https://kawinthorn11-collab.github.io/early-bird/#/read/9112",
-  "license": "Early Bird · Denali Stories"
+  "license": "Early Bird · Denali Stories",
+  "timing": [
+    [31,66,66,101,101,126,126,187,187,198,198,212,212,246,246,313,327,374,374,408,408,416,416,477,477,507,507,515,515,528,528,556,556,590,590,616,616,629,629,689],
+    [33,62,62,91,99,128,128,169,169,195,195,207,207,252,252,281,281,310,310,363,397,444,444,471,471,481,481,501,501,558,558,582,582,594,594,642,643,662,662,679,679,692,692,729],
+    [31,52,52,89,89,135,135,146,146,187,187,197,197,239,243,284,284,336,336,370,370,425,451,471,471,484,484,509,509,526,526,556,556,574,575,615,615,649],
+    [35,70,70,111,117,137,137,172,172,208,208,225,225,247,247,292,292,333,335,380,380,409,409,435,435,466,466,497,497,531,531,565,565,587,587,622,622,631,631,666,666,707],
+    [35,80,80,92,92,142,143,163,163,191,191,227,227,267,267,309,309,331,331,354,354,388,388,421,441,460,460,485,485,497,497,517,517,531,531,546,546,605,605,647,647,676,676,725],
+    [37,51,51,64,64,97,97,131,131,177,177,223,223,259,259,269,269,279,279,349,359,373,373,396,396,416,416,430,430,458,458,475,475,521,543,559,559,591,591,601,601,625,625,665,665,700,700,733]
+  ]
 }
