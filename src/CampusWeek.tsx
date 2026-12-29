@@ -3,6 +3,7 @@ import { usePlan } from './usePlan';
 import { addDays, thaiDate, thaiRange, daysBetween } from './dates';
 import { classWeek, DAY_TH, hasTimetable, nextClass, timetable } from './timetable';
 import type { Term } from './curriculum';
+import { campusDraft } from './campusProgress';
 import { nextInCourse } from './campusPlan';
 import { Companion } from './Companion';
 import { weekCalendar } from './weekCalendar';
@@ -103,7 +104,7 @@ export default function CampusWeek() {
                   <a className="bu-class-link" href={'#/course/'+code}>{courseName(code)}</a>
                 </div>
                 {unit && <a className="bu-take" href={'#/course/'+code+'/'+unit} aria-label={'เปิดบทเรียน '+code+' '+slot.start}>
-                  {past || p.units[unit] ? 'ทบทวน':'เตรียมเรียน'}<Icon name="next" size={15}/>
+                  {campusDraft(p,unit)?'เรียนต่อ':past || p.units[unit] ? 'ทบทวน':'เตรียมเรียน'}<Icon name="next" size={15}/>
                 </a>}
               </div>
             </li>;

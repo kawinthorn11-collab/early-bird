@@ -5,6 +5,7 @@ import { usePlan, readiness } from './usePlan';
 import { catalog, courseByCode, termOfCourse, type CatalogCourse } from './curriculum';
 import { thaiRange } from './dates';
 import { Ready, useCampusList } from './CampusShell';
+import { campusDraft, campusLabel } from './campusProgress';
 import { nextInCourse } from './campusPlan';
 import { Companion } from './Companion';
 import { Icon } from './Icon';
@@ -61,6 +62,7 @@ function Overview({c,file}:{c:CatalogCourse;file:CourseFile|null}) {
   const next=catalog.filter(x=>x.prerequisite.includes(code));
   const units=file?.units??[];
   const start=nextInCourse(p,code);
+  const active=start && campusDraft(p,start);
   const pick=units.find(u=>u.id===start);
   const done=units.filter(u=>p.units[u.id]).length;
   return <div className="camp-page bu-page bu-subject" onClick={follow}>
@@ -77,12 +79,12 @@ function Overview({c,file}:{c:CatalogCourse;file:CourseFile|null}) {
       {pick ? <section className="bu-unit-path">
         <div className="bu-prep camp-paper">
           <div>
-            <span className="bu-label"><Icon name="headset" size={18}/>{done===units.length?'กลับมาฟังอีกครั้ง':'หน่วย '+(units.indexOf(pick)+1)+' · ฟังจับใจความ'}</span>
+            <span className="bu-label"><Icon name="headset" size={18}/>{active?'เรียนต่อ · '+campusLabel(active):done===units.length?'กลับมาฟังอีกครั้ง':'หน่วย '+(units.indexOf(pick)+1)+' · ฟังจับใจความ'}</span>
             <h2>{pick.title_th}</h2>
             <p lang="en">{pick.title_en}</p>
             <div className="bu-cta">
               <a className="bu-button" data-start-audio href={path+pick.id}>
-                <Icon name="play" size={17}/>{done===units.length?'ทบทวน':done?'เรียนต่อ':'เริ่มเรียน'} · {pick.minutes} นาที
+                <Icon name="play" size={17}/>{active?'กลับไปเรียนต่อ':(done===units.length?'ทบทวน':done?'เรียนต่อ':'เริ่มเรียน')+' · '+pick.minutes+' นาที'}
               </a>
             </div>
           </div>
@@ -95,12 +97,13 @@ function Overview({c,file}:{c:CatalogCourse;file:CourseFile|null}) {
         <ol className="bu-unit-trail camp-paper">
           {units.map((u,i)=>{
             const complete=p.units[u.id];
+            const draft=campusDraft(p,u.id);
             const today=sched.todayUnits.some(q=>q.unitId===u.id);
             return <li key={u.id}>
-              <a href={path+u.id} data-state={complete?'done':pick===u?'pick':'open'}>
+              <a href={path+u.id} data-state={draft?'pick':complete?'done':pick===u?'pick':'open'}>
                 <span>{complete?<Icon name="check"/>:i+1}</span>
                 <div className="bu-title"><b>{u.title_th}</b><small lang="en">{u.title_en}</small></div>
-                <small>{complete?'ทบทวน':today?'วันนี้':u.minutes+' นาที'}</small>
+                <small>{draft?'เรียนต่อ':complete?'ทบทวน':today?'วันนี้':u.minutes+' นาที'}</small>
                 <Icon name="next" size={16}/>
               </a>
             </li>;

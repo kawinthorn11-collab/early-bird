@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useStore, finishUnit } from './store';
 import type { CourseFile, CourseUnit } from './courses';
 import type { InterviewQ, Lesson } from './types';
@@ -10,13 +10,15 @@ import { Back, Card, Check, Listen as Speaker, celebrate, go, scrollStudy } from
 import { Companion } from './Companion';
 import { CampusListen } from './CampusListen';
 import { campusRecording } from './campusAudio';
+import { campusLabel, freshCampus, saveCampus, CAMPUS_STEPS, type CampusDraft } from './campusProgress';
+import { beginCampusQuiz, resumeCampusQuiz } from './campusQuestions';
 import { Icon } from './Icon';
 import { Listen } from './Listen';
 import './bu-unit.css';
 
-const Quiz=lazy(()=>import('./Quiz').then(m=>({default:m.Quiz})));
+const CampusQuiz=lazy(()=>import('./CampusQuiz'));
 const RecordPanel=lazy(()=>import('./Speak').then(m=>({default:m.RecordPanel})));
-const LABELS=['ฟัง','เข้าใจ','คำศัพท์','ฝึก','พูด','ลงมือทำ'];
+
 
 export function UnitPlayer({code,file,unitId}:{code:string;file:CourseFile|null;unitId:string}) {
   const u=file?.units.find(x=>x.id===unitId);
@@ -44,36 +46,57 @@ function useReferences(u:CourseUnit) {
 
 function Unit({code,u,units}:{code:string;u:CourseUnit;units:CourseUnit[]}) {
   const {p,update}=useStore();
-  const [step,setStep]=useState(0);
-  const [score,setScore]=useState<{ok:number;n:number}|null>(null);
-  const [finished,setFinished]=useState<null|'first'|'again'>(null);
+  const run=p.campusRuns?.[u.id];
+  const draft=run?.draft??freshCampus();
+  const [replay,setReplay]=useState(()=>history.state?.ebBack==='/words' && draft.step>0);
+  const [solved,setSolved]=useState(false);
+  const reviewing=replay && draft.step>0;
+  const step=reviewing?0:draft.step;
+  const [finished,setFinished]=useState<{first:boolean;ok:number;n:number}|null>(null);
   const {reused,asks,waiting,failed,retry}=useReferences(u);
-  // Freeze the selection before the quiz starts, even as answers change review dates.
-  const practice=useMemo(()=>[...u.questions,...reused.flatMap(l=>
-    pickFromPool(p,l.skill,3,[],l.questions.filter(q=>(q.stage??1)===1)))],[u,reused]);
+  const bank=useMemo(()=>new Map([...u.questions,...reused.flatMap(l=>l.questions)].map(q=>[q.id,q])),[u,reused]);
+  const selectQuestions=()=>[...u.questions,...reused.flatMap(l=>
+    pickFromPool(p,l.skill,3,[],l.questions.filter(q=>(q.stage??1)===1)))];
+  const quiz=step===3 && !waiting?resumeCampusQuiz(draft,bank,u.questions):null;
   const done=p.units[u.id];
   const number=units.indexOf(u)+1;
   const nextUnit=units[number];
   const course='/course/'+code;
-  const to=(n:number)=>{stopAll();setStep(n);sfx('tap');scrollStudy();};
+  const save=(next:CampusDraft)=>update(pp=>{saveCampus(pp,u.id,run?.at,next);});
+  const to=(n:1|2|3|5)=>{
+    stopAll();
+    save(n===3 ? beginCampusQuiz(draft,selectQuestions()) : {...draft,step:n});
+    sfx('tap');scrollStudy();
+  };
+  const listenAgain=(yes:boolean)=>{
+    stopAll();setSolved(false);setReplay(yes);scrollStudy();
+  };
+  const loading=<section className="camp-paper" role="status">
+    {failed?<><p>โหลดตัวอย่างและคำถามร่วมไม่ได้</p><button className="camp-quiet" onClick={retry}>ลองอีกครั้ง</button></>:'กำลังเตรียมแบบฝึก…'}
+  </section>;
   useEffect(()=>()=>stopAll(),[]);
   const complete=()=>{
-    const best=score?.n ? Math.round(100*score.ok/score.n) : 0;
-    update(pp=>finishUnit(pp,u.id,best));
-    setFinished(done?'again':'first');
+    const items=draft.ids.map(id=>bank.get(id));
+    const ok=items.reduce((count,q,i)=>count+Number(q?.answer===draft.picks[i]),0);
+    const n=items.filter(Boolean).length;
+    const best=n?Math.round(100*ok/n):0;
+    update(pp=>{
+      if (saveCampus(pp,u.id,run?.at,null)) finishUnit(pp,u.id,best);
+    });
+    setFinished({first:!done,ok,n});
     celebrate();sfx('win');scrollStudy();
   };
 
   if (finished) return <div className="bu-page camp-page bu-unit">
     <section className="camp-paper bu-empty bu-complete">
       <Companion size={146} pose="win" interactive/>
-      <h1>{finished==='first'?'จบหน่วย '+number+' แล้ว':'ทบทวนเสร็จแล้ว'}</h1>
+      <h1>{finished.first?'จบหน่วย '+number+' แล้ว':'ทบทวนเสร็จแล้ว'}</h1>
       <p>{u.title_th}</p>
-      {score && <div className="bu-score">
-        <span>ตอบถูก <b>{score.ok}/{score.n}</b></span>
-        {finished==='first' && <b>+<CountUp to={60} id={'unit-'+u.id} ms={900}/> XP</b>}
+      {finished.n>0 && <div className="bu-score">
+        <span>ตอบถูก <b>{finished.ok}/{finished.n}</b></span>
+        {finished.first && <b>+<CountUp to={60} id={'unit-'+u.id} ms={900}/> XP</b>}
       </div>}
-      {score && score.ok<score.n && <p className="bu-note">ระบบเก็บข้อที่พลาดไว้ให้ทวนในรอบฝึกเร็ว</p>}
+      {finished.ok<finished.n && <p className="bu-note">ระบบเก็บข้อที่พลาดไว้ให้ทวนในรอบฝึกเร็ว</p>}
       <div className="bu-cta">
         <button className="camp-quiet" onClick={()=>go(course)}>กลับหน้าวิชา</button>
         <button className="camp-action" onClick={()=>go(nextUnit?course+'/'+nextUnit.id:'/plan')}>
@@ -92,15 +115,26 @@ function Unit({code,u,units}:{code:string;u:CourseUnit;units:CourseUnit[]}) {
       <h1>{u.title_th}</h1>
       <p lang="en">{u.title_en}</p>
       {done && <p className="bu-note"><Check size={15}/> ทบทวน · เรียนครั้งแรก {thaiDate(done.done)}</p>}
+      {draft.step>0 && <div className="camp-row bu-return">
+        <small><Icon name="check" size={15}/>จำจุดที่เรียนไว้แล้ว</small>
+        <button className="camp-link" onClick={()=>listenAgain(!reviewing)}>
+          <Icon name={reviewing?'next':'headset'} size={16}/>
+          {reviewing?'กลับไป'+campusLabel(draft):'ฟังต้นเรื่องอีกครั้ง'}
+        </button>
+      </div>}
       <ol className="bu-steps" aria-label="ขั้นตอนในหน่วย">
-        {LABELS.map((label,i)=><li key={label} aria-current={i===step?'step':undefined} data-done={i<step}>
+        {CAMPUS_STEPS.map((label,i)=><li key={label} aria-current={i===step?'step':undefined} data-done={i<step}>
           <i/>{label}
         </li>)}
       </ol>
     </header>
     <div className="bu-step" key={step}>
-      {step===0 && <CampusListen unit={u} next={()=>to(1)}/>}
-      {step===1 && <CardDeck u={u} onDone={()=>to(2)}/>}
+      {step===0 && <CampusListen unit={u} checked={reviewing?solved:draft.checked}
+        onCheck={()=>reviewing?setSolved(true):save({...draft,checked:true})}
+        nextLabel={reviewing?'กลับไป'+campusLabel(draft):undefined}
+        next={()=>reviewing?listenAgain(false):to(1)}/>}
+      {step===1 && <CardDeck u={u} index={Math.min(draft.card,u.cards.length-1)}
+        change={card=>save({...draft,card})} onDone={()=>to(2)}/>}
       {step===2 && <section className="camp-paper bu-terms">
         <h2>คำที่เจอในหน่วยนี้</h2>
         <p className="bu-note">ฟังคำแล้วนึกความหมาย แตะคำเมื่อพร้อมดูคำอธิบายไทย</p>
@@ -108,18 +142,19 @@ function Unit({code,u,units}:{code:string;u:CourseUnit;units:CourseUnit[]}) {
           <button className="bu-say" onClick={()=>speak(en,'reader')} aria-label={'ฟัง '+en}><Icon name="wave"/></button>
           <details><summary lang="en">{en}<Icon name="down" size={17}/></summary><p>{th}</p></details>
         </li>)}</ul>
-        <button className="camp-action" onClick={()=>to(3)}>ไปฝึก<Icon name="next"/></button>
+        {waiting?loading:<button className="camp-action" onClick={()=>to(3)}>ไปฝึก<Icon name="next"/></button>}
       </section>}
-      {step===3 && (waiting ? <section className="camp-paper" role="status">
-        {failed?<><p>โหลดคำถามที่ใช้ร่วมกับวิชาอื่นไม่ได้</p><button className="camp-quiet" onClick={retry}>ลองอีกครั้ง</button></>:'กำลังเตรียมแบบฝึก…'}
-      </section> : <section className="bu-quiz">
+      {step>=3 && waiting && loading}
+      {quiz && <section className="bu-quiz">
+        {quiz.changed && <p className="bu-note" role="status">ชุดคำถามมีการปรับปรุง เก็บคำตอบของข้อเดิมที่ยังใช้ได้แล้ว</p>}
         <Suspense fallback={<p role="status">กำลังเปิดแบบฝึก…</p>}>
-          <Quiz items={practice} title="ฝึกหน่วยนี้" onDone={(ok,n)=>{setScore({ok,n});to(4);}}/>
+          <CampusQuiz id={u.id} version={run?.at} draft={quiz.draft} items={quiz.items}/>
         </Suspense>
-        {reused.length>0 && <p className="bu-note">{u.questions.length} ข้อจากหน่วยนี้ · {practice.length-u.questions.length} ข้อจากบทไวยากรณ์</p>}
-      </section>)}
-      {step===4 && <Shadow u={u} asks={asks} next={()=>to(5)}/>}
-      {step===5 && <section className="camp-paper bu-task">
+        {reused.length>0 && !quiz.changed && <p className="bu-note">{u.questions.length} ข้อจากหน่วยนี้ · {quiz.items.length-u.questions.length} ข้อจากบทไวยากรณ์</p>}
+      </section>}
+      {step===4 && !waiting && <Shadow u={u} asks={asks} active={Math.min(draft.line,u.say.length+asks.length-1)}
+        setActive={line=>save({...draft,line})} next={()=>to(5)}/>}
+      {step===5 && !waiting && <section className="camp-paper bu-task">
         <div className="camp-row"><h2>ลองใช้เองหนึ่งครั้ง</h2><Companion pose="read" size={70}/></div>
         <p>{u.task_th}</p>
         {reused.length>0 && <p className="bu-note">บทไวยากรณ์ที่เกี่ยวข้อง {reused.map(l=><a key={l.id} href={'#/lesson/'+l.id}>{l.title_th} </a>)}</p>}
@@ -130,8 +165,9 @@ function Unit({code,u,units}:{code:string;u:CourseUnit;units:CourseUnit[]}) {
   </div>;
 }
 
-function Shadow({u,asks,next}:{u:CourseUnit;asks:InterviewQ[];next:()=>void}) {
-  const [active,setActive]=useState(0);
+function Shadow({u,asks,active,setActive,next}:{
+  u:CourseUnit;asks:InterviewQ[];active:number;setActive:(n:number)=>void;next:()=>void;
+}) {
   const [showRecorder,setShowRecorder]=useState(false);
   const n=u.say.length+asks.length;
   const target=u.say[active];
@@ -170,32 +206,49 @@ function Shadow({u,asks,next}:{u:CourseUnit;asks:InterviewQ[];next:()=>void}) {
 }
 
 /** Explainer cards: swipe on a phone (scroll snap), arrows or keys anywhere. */
-function CardDeck({ u, onDone }: { u: CourseUnit; onDone: () => void }) {
-  const track = useRef<HTMLDivElement>(null);
-  const [i, setI] = useState(0);
-  const n = u.cards.length;
-  const aiming = useRef<number | null>(null);
-  const goTo = (k: number) => {
-    const el = track.current;
-    stopAll(); setI(k); aiming.current = k;
-    el?.scrollTo({ left: k * el.clientWidth, behavior: reducedMotion() ? 'auto' : 'smooth' });
+function CardDeck({u,index:i,change,onDone}:{
+  u:CourseUnit;index:number;change:(index:number)=>void;onDone:()=>void;
+}) {
+  const track=useRef<HTMLDivElement>(null);
+  const aiming=useRef<number|null>(null);
+  const n=u.cards.length;
+  const goTo=(k:number)=>{
+    const el=track.current;
+    if (!el || k===i) return;
+    stopAll();aiming.current=k;
+    el.scrollTo({left:k*el.clientWidth,behavior:reducedMotion()?'instant':'smooth'});
+    change(k);
   };
-  useEffect(() => {
-    const el = track.current;
-    if (!el) return;
-    // a swipe moves the dots; a button press already set them, so ignore the scroll it starts until it lands
-    const on = () => {
-      const k = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
-      if (aiming.current === null) setI(k);
-      else if (k === aiming.current) aiming.current = null;
-    };
-    el.addEventListener('scroll', on, { passive: true });
-    return () => el.removeEventListener('scroll', on);
-  }, []);
+  // Restore on mount and on a remote update, without snapping a finger swipe back mid-gesture.
+  const previous=useRef<number>();
+  const swiping=useRef<number>();
+  useLayoutEffect(()=>{
+    const el=track.current;
+    if (el && previous.current!==i && swiping.current!==i && aiming.current!==i) {
+      aiming.current=null;
+      el.scrollTo({left:i*el.clientWidth,behavior:'instant'});
+    }
+    previous.current=i;swiping.current=undefined;
+  },[i]);
+  const onScroll=()=>{
+    const el=track.current;
+    if (!el?.clientWidth) return;
+    const k=Math.max(0,Math.min(n-1,Math.round(el.scrollLeft/el.clientWidth)));
+    if (aiming.current!==null) {
+      if (k===aiming.current) aiming.current=null;
+    } else if (k!==i) {
+      swiping.current=k;stopAll();change(k);
+    }
+  };
   return (
     <div className="deck bu-deck">
       <div className="deck-track" ref={track} tabIndex={0} aria-label="การ์ดอธิบาย เลื่อนซ้ายขวา"
-        onKeyDown={(e) => { if (e.key === 'ArrowRight') goTo(Math.min(n - 1, i + 1)); if (e.key === 'ArrowLeft') goTo(Math.max(0, i - 1)); }}>
+        onScroll={onScroll} onPointerDown={()=>{aiming.current=null;}} onWheel={()=>{aiming.current=null;}}
+        onKeyDown={e=>{
+          if(e.key==='ArrowRight' || e.key==='ArrowLeft') {
+            e.preventDefault();goTo(Math.max(0,Math.min(n-1,i+(e.key==='ArrowRight'?1:-1))));
+          }
+        }}>
         {u.cards.map((c, k) => (
           <article key={k} className="deck-card camp-paper" aria-hidden={i!==k} aria-label={`การ์ด ${k + 1} จาก ${n}`}>
             <span className="deck-n">{k + 1}/{n}</span>

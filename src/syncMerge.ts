@@ -1,5 +1,6 @@
 // Merging progress from two devices of the same account. Pure and idempotent: merge(a, a) == a, and studying on
 // either device is never lost, because each field keeps the union or the better value rather than the newer copy.
+import { newerCampus } from './campusProgress';
 import { practiceCredit } from './dialoguePractice';
 import { currentProgress } from './freshStart';
 import { mergeCoachMemory } from './coachMerge';
@@ -105,6 +106,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
       };
     });
   }
+  if (a.campusRuns || b.campusRuns) out.campusRuns=byKey(a.campusRuns,b.campusRuns,newerCampus);
   if (a.courseRuns || b.courseRuns) out.courseRuns = byKey(a.courseRuns, b.courseRuns, (x, y) => {
     if (!x || !y || x.at !== y.at) return maxBy(x, y, v => v.at);
     if (!x.draft || !y.draft) return x.draft ? y : x;

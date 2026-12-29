@@ -1,4 +1,5 @@
 // Minimal IndexedDB key-value store: progress, settings and voice recordings (Blobs) stay on this device.
+import { validCampusRuns } from './campusProgress';
 import { currentProgress, PROGRESS_KEY, STUDY_ROUND } from './freshStart';
 import { todayISO } from './dates';
 import type { Progress } from './types';
@@ -109,6 +110,7 @@ export async function backupEntries(json:string) {
       !Array.isArray(progress.attempts)) throw invalid;
   if (progress.round===STUDY_ROUND && (!record(progress.lessons) || !record(progress.units) ||
       !record(progress.srs) || !record(progress.speak) || !Array.isArray(progress.vocab))) throw invalid;
+  if (progress.campusRuns!==undefined && !validCampusRuns(progress.campusRuns)) throw invalid;
   entries.push([PROGRESS_KEY,currentProgress(progress as Progress)]);
   for (const [k,v] of Object.entries(data)) {
     if (retired(k) || k===PROGRESS_KEY) continue;

@@ -13,7 +13,9 @@ import { recommendedUnit, units } from './microPractice';
 import { TodayShelf } from './TodayShelf';
 import { savedWords } from './reading';
 import { PetCompanionCard } from './Pet';
-import { useState, type ReactNode } from 'react';
+import { lazy, Suspense, useState, type ReactNode } from 'react';
+
+const CampusResume=lazy(()=>import('./CampusResume'));
 
 const weekdays = ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'];
 
@@ -100,6 +102,7 @@ export function Lodge({ extras, unitId }: { extras: ReactNode; unitId?: string }
     </div>
     <TodayLesson next={core} draft={courseDraft(p, core.id)}
       gated={signed === false && core.day > FREE_DAYS} done={!!p.b2?.eps[core.id]} />
+    {p.campusRuns && Object.values(p.campusRuns).some(r=>r.draft) && <Suspense fallback={null}><CampusResume/></Suspense>}
     <ShortPractices id={core.kind === 'ep' && (signed || core.day <= FREE_DAYS) ? core.id : undefined} />
     <div className="camp-overview">
       <div className="camp-stack">

@@ -148,6 +148,7 @@ export type Progress = {
   lessons: Record<string, { step: number; done: boolean; best?: number }>;
   /** Course units finished, with the day they were finished (drives the pre-study schedule). */
   units: Record<string, { done: ISODate; best?: number }>;
+  campusRuns?: Record<string, import('./campusProgress').CampusRun>;
   vocab: { word: string; th?: string; src?: string; t: number }[];
   books?: Record<string, BookMark>;
   /** A tombstone prevents offline devices from bringing back a removed card. */

@@ -9,6 +9,7 @@ import { Icon } from './Icon';
 import { Companion } from './Companion';
 import { CampusHeader, useCampusClock, useCampusList, courseName, Ready } from './CampusShell';
 import CampusWeek, { NextClass } from './CampusWeek';
+import { campusDraft, campusLabel, latestCampus } from './campusProgress';
 import { searchPlan } from './campusPlan';
 
 const STATUS:Record<TermStatus,string> = {
@@ -19,21 +20,23 @@ const shortTerm = (t:Term) => t.label.replace(/^ปี \d+ /,'');
 function Preparation({sched}:{sched:Schedule}) {
   const {p}=useStore();
   const due=sched.todayUnits.find(q=>!p.units[q.unitId]);
-  const q=due ?? sched.queue.find(q=>!p.units[q.unitId]);
+  const resume=latestCampus(p,id=>!!unitHeading(id) && id.split('-')[0] in sched.courseMode);
+  const draft=resume && campusDraft(p,resume);
+  const q=resume?{unitId:resume,code:resume.split('-')[0]}:due ?? sched.queue.find(q=>!p.units[q.unitId]);
   const heading=q && unitHeading(q.unitId);
   const {pace,nextDue}=sched;
-  const done=!!sched.todayUnits.length && !due;
+  const done=!!sched.todayUnits.length && !due && !draft;
   return <section className="bu-prep camp-paper">
     <div>
       <span className="bu-label"><Icon name={done?'check':'book'} size={18}/>
-        {done?'ครบเป้าวันนี้แล้ว':due?'เตรียมเรียนวันนี้':nextDue?'รอบถัดไป '+thaiDate(nextDue,false):'ทบทวนวิชาของฉัน'}
+        {draft?'เรียนต่อ · '+campusLabel(draft):done?'ครบเป้าวันนี้แล้ว':due?'เตรียมเรียนวันนี้':nextDue?'รอบถัดไป '+thaiDate(nextDue,false):'ทบทวนวิชาของฉัน'}
       </span>
       {q && heading ? <>
         <h2>{heading.title_th}</h2>
         <p>{q.code} · {courseName(q.code)}</p>
         <div className="bu-cta">
           <a className="bu-button" data-start-audio href={'#/course/'+q.code+'/'+q.unitId}>
-            <Icon name="play" size={17}/>{due?'เริ่มเรียน':'เรียนล่วงหน้า'} · {heading.minutes} นาที
+            <Icon name="play" size={17}/>{draft?'กลับไปเรียนต่อ':(due?'เริ่มเรียน':'เรียนล่วงหน้า')+' · '+heading.minutes+' นาที'}
           </a>
           {pace && <small>{pace.everyDays>1?'1 หน่วยทุก '+pace.everyDays+' วัน':'วันละ '+pace.perDay+' หน่วย'}</small>}
         </div>

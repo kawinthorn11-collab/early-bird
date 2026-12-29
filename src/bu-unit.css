@@ -125,17 +125,27 @@
 :root[data-look] .bu-quiz .opts .opt.wrong {box-shadow:none;border-color:var(--l-red);color:var(--l-red);background:var(--camp-coral)}
 :root[data-look] .bu-quiz .opts .opt.right .optn {background:var(--camp-pin);color:#fff}
 :root[data-look] .bu-quiz .opts .opt.wrong .optn {background:#a82542;color:#fff}
-:root[data-look] .bu-quiz .opts .opt:disabled:not(.right,.wrong) {opacity:1;box-shadow:none;color:var(--l-muted)}
+:root[data-look] .bu-quiz .opts .opt[aria-disabled=true] {cursor:default;transform:none;translate:none;box-shadow:none}
+:root[data-look] .bu-quiz .opts .opt[aria-disabled=true]:not(.right,.wrong) {opacity:1;box-shadow:none;color:var(--l-muted)}
 :root[data-look] .bu-quiz .explain {border:0;border-radius:14px;box-shadow:none;line-height:1.7;color:var(--l-ink);padding:15px}
 .bu-quiz .explain.ok {background:var(--l-tag)}
 .bu-quiz .explain.no {background:var(--camp-coral)}
 :root[data-look] .bu-quiz button.primary.next {border:0;border-radius:13px;background:var(--camp-pin);color:white;box-shadow:0 3px 0 #084e41;min-height:48px}
 @media (hover:hover) {
-  :root[data-look] .bu-quiz .opts .opt:not(:disabled):hover {border-color:var(--l-green);background:color-mix(in srgb,var(--l-tag) 42%,var(--l-card))}
+  :root[data-look] .bu-quiz .opts .opt:not([aria-disabled=true]):hover {border-color:var(--l-green);background:color-mix(in srgb,var(--l-tag) 42%,var(--l-card))}
 }
 @media (max-width:600px) {
   .bu-quiz>div:not(.bu-note) {padding:14px}
   :root[data-look] .bu-quiz .opts .opt {padding:10px;gap:9px;font-size:16px}
   .bu-quiz .qcard .stem {font-size:18px}
   :root[data-look][data-route=course] .app-shell.focus-studio main.wrap {padding:10px 13px 34px}
+}
+
+.bu-unit .bu-return {margin:8px 0 0;flex-wrap:wrap;gap:0 10px}
+.bu-return small {display:inline-flex;align-items:center;gap:5px;color:var(--l-muted)}
+.bu-return .camp-link {font-size:14px;min-height:40px}
+.bu-return + .bu-steps {margin-top:6px}
+@media(max-width:390px) {
+  .bu-unit .bu-return small,.bu-return .camp-link {font-size:12px}
+  .bu-return .camp-link {padding-inline:0}
 }

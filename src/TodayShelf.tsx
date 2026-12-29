@@ -26,7 +26,7 @@ function SpineCover({book}:{book:BookSpine}) {
 export function TodayShelf({day}:{day:string}) {
   const {p}=useStore();
   const {loans,now}=useLoans();
-  const [entry]=useState(()=>listState('/',{topic:'stories' as HomeTopic, page:0}));
+  const [entry]=useState(()=>listState('/',{topic:'stories' as HomeTopic, page:0, campus:false}));
   const [topic, choose]=useState(entry.filters.topic);
   const [page, cycle]=useState(entry.filters.page);
   const [count, setCount]=useState(4);
@@ -41,7 +41,7 @@ export function TodayShelf({day}:{day:string}) {
     return ()=>observer.disconnect();
   },[]);
   useEffect(()=>{
-    if (entry.y===undefined) return;
+    if (entry.y===undefined || entry.filters.campus) return;
     const frame = requestAnimationFrame(()=>shelf.current?.scrollIntoView({block:'center',behavior:'instant'}));
     return ()=>cancelAnimationFrame(frame);
   },[entry]);

@@ -332,7 +332,7 @@ export default function App() {
           <FocusFlowBar
             route={route}
             exit={route==='course'
-              ? (['/plan','/plan/week','/advisor','/calendar','/words'].includes(history.state?.ebBack) ? history.state.ebBack : '/course/'+b)
+              ? (['/','/plan','/plan/week','/advisor','/calendar','/words'].includes(history.state?.ebBack) ? history.state.ebBack : '/course/'+b)
               : undefined}
             navVisible={showFocusNav}
             onToggleNav={() => setShowFocusNav((v) => !v)}

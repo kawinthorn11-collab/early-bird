@@ -1,4 +1,5 @@
 import { SLOTS, type PlanItem, type Term } from './curriculum';
+import { latestCampus } from './campusProgress';
 import { unitIds } from './courseOutline';
 import type { Progress } from './types';
 
@@ -23,5 +24,5 @@ export function searchPlan(terms:Term[], year:number, q:string) {
 
 export function nextInCourse(p:Progress, code:string) {
   const ids=unitIds(code);
-  return ids.find(id=>!p.units[id]) ?? ids[0];
+  return latestCampus(p,id=>ids.includes(id)) ?? ids.find(id=>!p.units[id]) ?? ids[0];
 }

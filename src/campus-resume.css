@@ -1,0 +1,18 @@
+:root[data-look] button.camp-resume-bu {
+  display:flex;align-items:center;gap:16px;text-align:left;justify-content:flex-start;width:100%;
+  padding:14px 19px;background:var(--l-tag);color:var(--l-green);box-shadow:none;
+  border:1px solid color-mix(in srgb,var(--l-green) 15%,transparent);border-radius:var(--camp-radius)
+}
+.camp-resume-bu>svg {flex-shrink:0}
+.camp-resume-bu>span {flex:1;display:grid;gap:3px}
+.camp-resume-bu b {font:500 17px/1.5 var(--font-head);color:var(--l-ink)}
+.camp-resume-bu small {font:500 14px/1.5 var(--font-head)}
+@media(hover:hover) {
+  :root[data-look] button.camp-resume-bu:hover {border-color:var(--l-green)}
+}
+@media(max-width:560px) {
+  :root[data-look] button.camp-resume-bu {padding:12px;gap:11px}
+  .camp-resume-bu b {font-size:15px}
+  .camp-resume-bu small {font-size:13px}
+}
+@media(max-width:360px) { .camp-resume-bu>svg:first-child {display:none} }

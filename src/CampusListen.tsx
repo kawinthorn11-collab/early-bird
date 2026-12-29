@@ -9,14 +9,16 @@ import { Listen } from './Listen';
 import { Icon } from './Icon';
 import type { CourseUnit } from './courses';
 
-export function CampusListen({unit,next}:{unit:CourseUnit;next:()=>void}) {
+type Props={unit:CourseUnit;checked:boolean;onCheck:()=>void;next:()=>void;nextLabel?:string};
+
+export function CampusListen({unit,checked,onCheck,next,nextLabel}:Props) {
   const {p,update}=useStore();
   const [{sentence,options,answer,entry}]=useState(()=>listeningFor(unit));
   const [heard,setHeard]=useState(false);
   const [text,setText]=useState(false);
   const [playing,setPlaying]=useState(false);
   const [misses,setMisses]=useState<number[]>([]);
-  const [right,setRight]=useState(false);
+  const right=checked;
   const tip=useRef<HTMLElement>(null);
   const card=p.bookWords?.[exampleKey(entry)];
   const saved=card && 'word' in card;
@@ -40,7 +42,7 @@ export function CampusListen({unit,next}:{unit:CourseUnit;next:()=>void}) {
   const check=(i:number)=>{
     if (right || misses.includes(i)) return;
     dispatchEvent(new Event('eb-listen'));stopAll();
-    if(i===answer) {setRight(true);sfx('ok');}
+    if(i===answer) {onCheck();sfx('ok');}
     else {setMisses(v=>[...v,i]);sfx('no');}
   };
   const start=sentence.toLowerCase().indexOf(entry.word.toLowerCase());
@@ -77,7 +79,7 @@ export function CampusListen({unit,next}:{unit:CourseUnit;next:()=>void}) {
           <Icon name={saved?'check':'save'} size={16}/>{saved?'บันทึกแล้ว':'เก็บวลี'}
         </button>
       </div>
-      <button className="camp-action" onClick={next}>ไปดูตัวอย่าง<Icon name="next"/></button>
+      <button className="camp-action" onClick={next}>{nextLabel??'ไปดูตัวอย่าง'}<Icon name="next"/></button>
     </section>}
   </section>;
 }
