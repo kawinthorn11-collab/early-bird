@@ -13,6 +13,7 @@ import { pictureJobs } from './tts/picture-jobs.mjs';
 import { readerJobs } from './tts/reader-jobs.mjs';
 import { focusRecordings } from './practice-media.mjs';
 import { sharedVoice } from '../src/voiceFile.ts';
+import {cinemaVoices} from './cinema/voices.mjs';
 import { echoJobs } from './tts/echo-jobs.mjs';
 
 const dir = process.argv[2] ?? 'dist';
@@ -22,6 +23,10 @@ const expected = new Set(['index.html', 'audio/focus-freq.mp3', 'books/meanings.
   'denali/interior.webp', 'denali/Pete-Punch-Phone.png',
   'books/english-plus.json', 'books/listening.json', 'books/catalog-all.csv', 'camp/denali.webp', 'pdfjs/LICENSE']);
 for (const name of Object.values(json(join(dir, 'audio/manifest.json')))) expected.add('audio/' + name);
+for(const {id} of json('content/cinema.json')){
+  for(const suffix of ['mp4','webp','vtt'])expected.add('cinema/'+id+'.'+suffix);
+}
+for(const job of cinemaVoices())expected.add(job.out.slice('public/'.length));
 const {gloss,words,index} = termSupport();
 if (JSON.stringify(json('content/campus-voices.json'))!==JSON.stringify(index)) {
   throw Error('Stale campus recordings. Run node scripts/tts/term-support.mjs index');

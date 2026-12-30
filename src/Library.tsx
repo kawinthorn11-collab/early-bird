@@ -88,6 +88,7 @@ export function Library({ subject, format }: { subject?: string; format?:string 
 
     <nav className="br-shortcuts" aria-label="ชั้นของฉัน">
       <button className="camp-link" onClick={()=>go('/books/smart')}><Icon name="layers" size={16}/>แนะนำสำหรับฉัน</button>
+      <button className="camp-link" onClick={()=>go('/cinema')}><Icon name="film" size={16}/>Cinema</button>
       <button className="camp-link" onClick={()=>go('/books/queue')}><Icon name="headset" size={16}/>ฟังต่อเนื่อง</button>
       <button className="camp-link" onClick={()=>go('/books/offline')}><Icon name="download" size={16}/>ออฟไลน์</button>
     </nav>

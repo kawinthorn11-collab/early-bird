@@ -1,3 +1,4 @@
+import {filmSource} from './cinemaLines';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { asset, sfx, speak, stopAll, type AudioRange } from './audio';
 import { learningMemory, useCoachId } from './coachMemory';
@@ -69,7 +70,7 @@ export function WalkRadio({start,first}:{start?:string; first?:string}) {
   const run = useRef<AbortController>();
   const playing = phase === 'cue' || phase === 'gap' || phase === 'model';
   const library = useMemo(() => savedWords(p).map(w=>({
-    id:exampleKey(w),tag:campusSource(w.scene)?.title??'คำจากสมุดศัพท์',
+    id:exampleKey(w),tag:filmSource(w.scene)?.title??campusSource(w.scene)?.title??'คำจากสมุดศัพท์',
     cue:w.sentence, cueSrc:cardAudio(w), cueRange:cardRange(w), word:w.word, wordSrc:cardWord(w),
     model:w.meaning, modelSrc:cardDefinition(w),
   })),[p.bookWords]);

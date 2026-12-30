@@ -1,0 +1,672 @@
+[
+  {
+    "id": "mittens",
+    "topic": "daily",
+    "title": "The Lost Mitten",
+    "name": "ถุงมือที่หายไป",
+    "level": "A2",
+    "cue": "ฟังว่าพีทหาอะไร แล้วพั้นช์เจอได้ยังไง",
+    "prompt": "How did the two friends share one pair of mittens?",
+    "starter": "On the way home, they…",
+    "recap": "They each wore one mitten and held hands to stay warm.",
+    "terms": {
+      "mitten": "a warm cover for your hand with one part for all four fingers",
+      "laundry": "clothes and towels that need to be washed",
+      "dryer": "a machine that dries wet clothes",
+      "striped": "marked with long lines in different colors",
+      "each": "one for every person in a group"
+    },
+    "seconds": 28.666667,
+    "cues": [
+      {
+        "line": "I lost a red mitten this morning.",
+        "start": 292,
+        "end": 3750
+      },
+      {
+        "line": "Punch and I were doing our laundry.",
+        "start": 3833,
+        "end": 7250
+      },
+      {
+        "line": "I looked inside the dryer twice.",
+        "start": 7542,
+        "end": 10875
+      },
+      {
+        "line": "Nothing. Not even a sock!",
+        "start": 10958,
+        "end": 13792
+      },
+      {
+        "line": "Then Punch picked up a striped towel.",
+        "start": 14083,
+        "end": 17417
+      },
+      {
+        "line": "Guess what fell out of it?",
+        "start": 17500,
+        "end": 20208
+      },
+      {
+        "line": "We wore one mitten each on the way home.",
+        "start": 20500,
+        "end": 24083
+      },
+      {
+        "line": "And we held hands to keep the other two warm.",
+        "start": 24167,
+        "end": 28250
+      }
+    ],
+    "poster": 0,
+    "phrase": {
+      "cue": 7,
+      "text": "held hands",
+      "meaning": "took each other's hand and kept them together"
+    }
+  },
+  {
+    "id": "window",
+    "topic": "restaurant",
+    "title": "A Table by the Window",
+    "name": "โต๊ะริมหน้าต่าง",
+    "level": "A2",
+    "cue": "ฟังคำขอของแขก แล้วลองเดาว่าพีทจะเสนอทางเลือกไหน",
+    "prompt": "What options did Pete offer the guests?",
+    "starter": "They could sit…",
+    "recap": "They could take a table inside right away or wait for a window seat.",
+    "terms": {
+      "guests": "people you are serving at a restaurant or hotel",
+      "taken": "already being used by someone",
+      "choice": "two or more things you can pick from",
+      "seat": "to show someone where to sit",
+      "agree": "to have the same opinion as another person"
+    },
+    "seconds": 29.916667,
+    "cues": [
+      {
+        "line": "Two guests came in just before sunset.",
+        "start": 292,
+        "end": 4000
+      },
+      {
+        "line": "They wanted a table by the window.",
+        "start": 4083,
+        "end": 7417
+      },
+      {
+        "line": "Every table there was taken.",
+        "start": 7708,
+        "end": 10792
+      },
+      {
+        "line": "So I gave them a choice.",
+        "start": 10875,
+        "end": 13542
+      },
+      {
+        "line": "We can seat you here now, or by the window in ten minutes.",
+        "start": 13833,
+        "end": 18708
+      },
+      {
+        "line": "They decided to wait.",
+        "start": 18792,
+        "end": 21417
+      },
+      {
+        "line": "When I brought their soup, the sky turned pink.",
+        "start": 21708,
+        "end": 25708
+      },
+      {
+        "line": "Good call, they said. I had to agree.",
+        "start": 25792,
+        "end": 29500
+      }
+    ],
+    "poster": 0,
+    "phrase": {
+      "cue": 7,
+      "text": "Good call",
+      "meaning": "a friendly way to say someone made a good choice"
+    }
+  },
+  {
+    "id": "platform",
+    "topic": "travel",
+    "title": "The Yellow Train",
+    "name": "ขบวนสีเหลือง",
+    "level": "A2",
+    "cue": "แยกสิ่งที่พีทเห็นออกจากข้อมูลที่ได้ยินจากเจ้าหน้าที่",
+    "prompt": "Why did Pete and Punch let the first train leave?",
+    "starter": "Both trains looked…",
+    "recap": "The first train was going in the wrong direction. Their train arrived later.",
+    "terms": {
+      "grabbed": "took something quickly with a hand",
+      "platform": "the raised area beside a train where people get on and off",
+      "north": "the direction toward the top of most maps",
+      "conductor": "a person on a train who helps passengers and checks tickets",
+      "direction": "the way a person or vehicle is moving"
+    },
+    "seconds": 31.333333,
+    "cues": [
+      {
+        "line": "That yellow train was about to leave.",
+        "start": 292,
+        "end": 3917
+      },
+      {
+        "line": "I grabbed my bag and started running.",
+        "start": 4000,
+        "end": 7583
+      },
+      {
+        "line": "Punch stopped me at the platform.",
+        "start": 7875,
+        "end": 10875
+      },
+      {
+        "line": "Are you sure this one goes north?",
+        "start": 10958,
+        "end": 14167
+      },
+      {
+        "line": "I asked the conductor where he was going.",
+        "start": 14458,
+        "end": 18083
+      },
+      {
+        "line": "South, he said. Yours is the next one.",
+        "start": 18167,
+        "end": 22083
+      },
+      {
+        "line": "Ten minutes later, another yellow train arrived.",
+        "start": 22375,
+        "end": 26833
+      },
+      {
+        "line": "Same color. Right direction this time.",
+        "start": 26917,
+        "end": 30917
+      }
+    ],
+    "poster": 1,
+    "phrase": {
+      "cue": 0,
+      "text": "about to",
+      "meaning": "very close to doing something"
+    }
+  },
+  {
+    "id": "pause",
+    "topic": "psychology",
+    "title": "One Small Pause",
+    "name": "ก่อนตอบ ลองเว้นจังหวะ",
+    "level": "B1",
+    "cue": "ฟังว่าอะไรทำให้พีทกังวล แล้วเขาลองเปลี่ยนวิธีตอบอย่างไร",
+    "prompt": "What did Pete do differently on his next call?",
+    "starter": "Instead of trying to…",
+    "recap": "Pete paused, asked the caller to repeat the name and checked one detail at a time.",
+    "terms": {
+      "blank": "unable to think of anything for a moment",
+      "entire": "the whole of something",
+      "advance": "in advance means before something happens",
+      "noticed": "saw or became aware of something",
+      "repeat": "to say or do something again"
+    },
+    "seconds": 34.416667,
+    "cues": [
+      {
+        "line": "Every time the phone rang at work, my mind went blank.",
+        "start": 292,
+        "end": 5042
+      },
+      {
+        "line": "I was trying to plan the entire conversation in advance.",
+        "start": 5125,
+        "end": 9833
+      },
+      {
+        "line": "Punch noticed the list of sentences beside the phone.",
+        "start": 10125,
+        "end": 14583
+      },
+      {
+        "line": "She turned it over and drew one question mark.",
+        "start": 14667,
+        "end": 18417
+      },
+      {
+        "line": "On the next call, I gave myself a second.",
+        "start": 18708,
+        "end": 22500
+      },
+      {
+        "line": "Could you repeat your last name, please?",
+        "start": 22583,
+        "end": 25917
+      },
+      {
+        "line": "That one question gave me time to listen.",
+        "start": 26208,
+        "end": 29917
+      },
+      {
+        "line": "By the end of the call, I had put the pen down.",
+        "start": 30000,
+        "end": 34000
+      }
+    ],
+    "poster": 0,
+    "phrase": {
+      "cue": 0,
+      "text": "went blank",
+      "meaning": "suddenly could not think what to say"
+    }
+  },
+  {
+    "id": "jars",
+    "topic": "money",
+    "title": "The Third Jar",
+    "name": "โหลใบที่สาม",
+    "level": "B1",
+    "cue": "ฟังว่าเงินขาดไปหนึ่งดอลลาร์ได้อย่างไร ลองคิดคำตอบก่อนจบ",
+    "prompt": "Why did the friends start a third jar?",
+    "starter": "The extra dollar was for…",
+    "recap": "They needed a separate place for laundry money so they could see what was left for the trip.",
+    "terms": {
+      "tips": "extra money a customer gives for good service",
+      "groceries": "food and household items you buy at a store",
+      "jar": "a container with a wide opening, often made of glass",
+      "track": "to keep track of something is to record what happens to it",
+      "expenses": "things you need to spend money on"
+    },
+    "seconds": 32.875,
+    "cues": [
+      {
+        "line": "Punch and I counted the tips we brought home.",
+        "start": 292,
+        "end": 4083
+      },
+      {
+        "line": "Six dollars went into a jar for groceries.",
+        "start": 4167,
+        "end": 8083
+      },
+      {
+        "line": "We put four dollars in another jar for our trip.",
+        "start": 8375,
+        "end": 12458
+      },
+      {
+        "line": "Yet the next morning, our travel jar held only three.",
+        "start": 12542,
+        "end": 17250
+      },
+      {
+        "line": "I had taken a dollar to do the laundry.",
+        "start": 17542,
+        "end": 21000
+      },
+      {
+        "line": "I thought it was too small to keep track of.",
+        "start": 21083,
+        "end": 24583
+      },
+      {
+        "line": "Punch put a third jar beside the other two.",
+        "start": 24875,
+        "end": 28625
+      },
+      {
+        "line": "Now even the little expenses have a place.",
+        "start": 28708,
+        "end": 32458
+      }
+    ],
+    "poster": 3,
+    "phrase": {
+      "cue": 5,
+      "text": "keep track of",
+      "meaning": "to record or remember what happens to something over time"
+    }
+  },
+  {
+    "id": "draft",
+    "topic": "university",
+    "title": "Show Me One Example",
+    "name": "ขอตัวอย่างสักข้อ",
+    "level": "B1",
+    "cue": "ฟังว่าพีทตัดอะไรออกจากงานนำเสนอ แล้วเติมอะไรแทน",
+    "prompt": "Why did the first slide work better after the change?",
+    "starter": "In the first draft, Pete…",
+    "recap": "He replaced a long list of ideas with a question and one clear example.",
+    "terms": {
+      "campus": "the buildings and land of a university",
+      "presentation": "a talk you give to explain something to a group",
+      "slide": "one page of pictures or words shown during a talk",
+      "leaned": "moved the upper part of the body in one direction",
+      "single": "just one"
+    },
+    "seconds": 34.875,
+    "cues": [
+      {
+        "line": "On campus, Punch offered to listen to my presentation.",
+        "start": 292,
+        "end": 5083
+      },
+      {
+        "line": "My first slide had twelve points in tiny letters.",
+        "start": 5167,
+        "end": 9458
+      },
+      {
+        "line": "She leaned forward, but she still couldn't read it.",
+        "start": 9750,
+        "end": 13458
+      },
+      {
+        "line": "Which point matters most, she asked.",
+        "start": 13542,
+        "end": 16833
+      },
+      {
+        "line": "I went back to my notes and found a single example.",
+        "start": 17125,
+        "end": 21542
+      },
+      {
+        "line": "One picture could explain what twelve lines couldn't.",
+        "start": 21625,
+        "end": 25833
+      },
+      {
+        "line": "So I opened with a question and showed the picture.",
+        "start": 26125,
+        "end": 30250
+      },
+      {
+        "line": "This time Punch looked at me, not at the screen.",
+        "start": 30333,
+        "end": 34458
+      }
+    ],
+    "poster": 1,
+    "phrase": {
+      "cue": 6,
+      "text": "opened with",
+      "meaning": "started a talk by saying or showing something"
+    }
+  },
+  {
+    "id": "tracks",
+    "topic": "nature",
+    "title": "Footprints in the Snow",
+    "name": "รอยเท้าบนหิมะ",
+    "level": "B1",
+    "cue": "พีทตั้งข้อสันนิษฐานจากรอยเท้า ฟังว่าหลักฐานไหนทำให้เขาเปลี่ยนใจ",
+    "prompt": "What made the first explanation seem less likely?",
+    "starter": "At first, the tracks looked like…",
+    "recap": "Each print had three thin lines. A bird landed and left exactly the same pattern.",
+    "terms": {
+      "footprints": "marks left on a surface by feet",
+      "gap": "an empty space between two things",
+      "convinced": "very sure that something is true",
+      "identical": "exactly the same",
+      "pattern": "an arrangement that repeats in a clear way"
+    },
+    "seconds": 33.375,
+    "cues": [
+      {
+        "line": "We found a trail of tiny footprints in fresh snow.",
+        "start": 292,
+        "end": 4417
+      },
+      {
+        "line": "Two marks together, then a gap, then two more.",
+        "start": 4500,
+        "end": 8500
+      },
+      {
+        "line": "I was convinced a rabbit had crossed the path.",
+        "start": 8792,
+        "end": 12750
+      },
+      {
+        "line": "Punch asked me to look a little closer.",
+        "start": 12833,
+        "end": 16208
+      },
+      {
+        "line": "Each print had three thin lines pointing forward.",
+        "start": 16500,
+        "end": 20500
+      },
+      {
+        "line": "Just then, a small bird landed beside us.",
+        "start": 20583,
+        "end": 24583
+      },
+      {
+        "line": "It hopped away, leaving an identical pattern.",
+        "start": 24875,
+        "end": 28917
+      },
+      {
+        "line": "Next time I'll look at the shape before I guess.",
+        "start": 29000,
+        "end": 32958
+      }
+    ],
+    "poster": 0,
+    "phrase": {
+      "cue": 3,
+      "text": "look a little closer",
+      "meaning": "to pay more attention to the small details"
+    }
+  },
+  {
+    "id": "house",
+    "topic": "funny",
+    "title": "On the House",
+    "name": "บ้านหลังไหนนะ",
+    "level": "A2",
+    "cue": "ถ้ามีคนพูดว่า on the house ที่ร้านอาหาร เขาหมายความว่าอะไร",
+    "prompt": "Why did Pete look out of the window?",
+    "starter": "When the server said…",
+    "recap": "Pete took the words literally. The server meant that the restaurant would pay for dessert.",
+    "terms": {
+      "server": "a person who brings food to customers in a restaurant",
+      "ordered": "asked for food or a drink at a restaurant",
+      "dessert": "a sweet dish you eat after a meal",
+      "nearly": "almost, but not quite",
+      "free": "costing no money"
+    },
+    "seconds": 30.625,
+    "cues": [
+      {
+        "line": "At lunch, the server brought us two pieces of pie.",
+        "start": 292,
+        "end": 4875
+      },
+      {
+        "line": "I told him we hadn't ordered dessert.",
+        "start": 4958,
+        "end": 8667
+      },
+      {
+        "line": "No problem, he said. It's on the house.",
+        "start": 8958,
+        "end": 12708
+      },
+      {
+        "line": "I looked out of the window.",
+        "start": 12792,
+        "end": 15542
+      },
+      {
+        "line": "Which house? The blue one across the street?",
+        "start": 15833,
+        "end": 19875
+      },
+      {
+        "line": "Punch nearly dropped her fork.",
+        "start": 19958,
+        "end": 22958
+      },
+      {
+        "line": "It means the pie is free, she said.",
+        "start": 23250,
+        "end": 26625
+      },
+      {
+        "line": "Great! I hope the house likes my tip.",
+        "start": 26708,
+        "end": 30208
+      }
+    ],
+    "poster": 3,
+    "phrase": {
+      "cue": 2,
+      "text": "on the house",
+      "meaning": "paid for by the restaurant, so the guest pays nothing"
+    }
+  },
+  {
+    "id": "midnight",
+    "topic": "alaska",
+    "title": "Sunlight at Bedtime",
+    "name": "สว่างขนาดนี้กี่โมงแล้ว",
+    "level": "A2",
+    "cue": "ฟังสิ่งที่พีทตั้งใจจะทำ แล้วสังเกตว่าทำไมพั้นช์ถึงยื่นหมอนให้",
+    "prompt": "What made Pete think it was still early?",
+    "starter": "Through the cabin window…",
+    "recap": "The sky was still bright outside the cabin, but it was already time for bed.",
+    "terms": {
+      "picnic": "a meal you take somewhere to eat outside",
+      "bright": "full of light",
+      "pillow": "a soft thing you rest your head on in bed",
+      "nap": "a short sleep during the day",
+      "curtains": "pieces of cloth that cover a window"
+    },
+    "poster": 2,
+    "seconds": 32.791667,
+    "cues": [
+      {
+        "line": "On our first summer evening in Alaska, I packed a picnic.",
+        "start": 292,
+        "end": 5458
+      },
+      {
+        "line": "The sky was bright and the trail looked beautiful.",
+        "start": 5542,
+        "end": 9667
+      },
+      {
+        "line": "Punch handed me a pillow.",
+        "start": 9958,
+        "end": 12750
+      },
+      {
+        "line": "I asked her if we were taking a nap outside.",
+        "start": 12833,
+        "end": 16833
+      },
+      {
+        "line": "She pointed at the clock. It was almost midnight.",
+        "start": 17125,
+        "end": 21583
+      },
+      {
+        "line": "I put the sandwiches in the fridge.",
+        "start": 21667,
+        "end": 25042
+      },
+      {
+        "line": "Then we pulled the thick curtains shut.",
+        "start": 25333,
+        "end": 28583
+      },
+      {
+        "line": "Breakfast was already packed for the morning.",
+        "start": 28667,
+        "end": 32375
+      }
+    ],
+    "phrase": {
+      "cue": 4,
+      "text": "almost midnight",
+      "meaning": "just before twelve at night"
+    }
+  },
+  {
+    "id": "postcard",
+    "topic": "stories",
+    "title": "The Postcard We Kept",
+    "name": "โปสการ์ดที่ไม่ได้ส่ง",
+    "level": "B2",
+    "cue": "โปสการ์ดเดินทางมาจากไหน และคำว่า home เปลี่ยนความหมายอย่างไร",
+    "prompt": "What did the empty address mean to Pete at the end?",
+    "starter": "The postcard was supposed to…",
+    "recap": "He had planned to send it home. By the end of the trip, the person who made Alaska feel like home was beside him.",
+    "terms": {
+      "mail": "to send something through the postal service",
+      "curled": "bent into a round or curved shape",
+      "borrowed": "used something that belongs to someone else and planned to return it",
+      "details": "small facts that help you picture something",
+      "hesitated": "paused for a moment because you were unsure what to do"
+    },
+    "poster": 3,
+    "seconds": 36.25,
+    "cues": [
+      {
+        "line": "Back in Bangkok, I bought a postcard of the mountains.",
+        "start": 292,
+        "end": 4667
+      },
+      {
+        "line": "I promised myself I would mail it home from Alaska.",
+        "start": 4750,
+        "end": 9250
+      },
+      {
+        "line": "For months, it traveled in the pocket of my backpack.",
+        "start": 9542,
+        "end": 13792
+      },
+      {
+        "line": "By the time we reached Denali, the corners had curled.",
+        "start": 13875,
+        "end": 18208
+      },
+      {
+        "line": "I borrowed a pen and filled the back with tiny details.",
+        "start": 18500,
+        "end": 23000
+      },
+      {
+        "line": "The smell of coffee, the train, our first snow.",
+        "start": 23083,
+        "end": 27083
+      },
+      {
+        "line": "But when I got to the address, I hesitated.",
+        "start": 27375,
+        "end": 31042
+      },
+      {
+        "line": "The person I wanted to tell was sitting right beside me.",
+        "start": 31125,
+        "end": 35833
+      }
+    ],
+    "phrase": {
+      "cue": 7,
+      "text": "right beside me",
+      "meaning": "very close to me, at my side"
+    }
+  }
+]

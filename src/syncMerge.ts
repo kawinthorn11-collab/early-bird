@@ -1,3 +1,4 @@
+import {joinCinema} from './cinemaProgress';
 import {joinShelf} from './shelfProgress';
 import {joinLife} from './lifeProgress';
 // Merging progress from two devices of the same account. Pure and idempotent: merge(a, a) == a, and studying on
@@ -119,6 +120,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
   if (a.bookWords || b.bookWords) out.bookWords = byKey(a.bookWords, b.bookWords, (x, y) => maxBy(x, y, v => v.at));
   if(a.life||b.life)out.life=joinLife(a.life,b.life);
   if(a.shelf||b.shelf)out.shelf=joinShelf(a.shelf,b.shelf);
+  if(a.cinema||b.cinema)out.cinema=joinCinema(a.cinema,b.cinema);
   if(a.journey||b.journey)out.journey=joinJourney(a.journey,b.journey);
   if (a.recall || b.recall) out.recall = byKey(a.recall, b.recall, (x, y) => maxBy(x, y, v => v.at));
   if (a.practice || b.practice) out.practice = practice;

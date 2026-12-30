@@ -1,3 +1,4 @@
+import {filmSource} from './cinemaLines';
 // Everything the learner has finished, as rows for the Notion log. Derived from progress every time, so nothing done
 // in the app is missed and each activity has one stable key; progress remembers which keys Notion already has.
 import { episodeById, mockById } from './studyOutline';
@@ -102,6 +103,13 @@ export function activitiesOf(p: Progress, animal?: string): Activity[] {
       continue;
     }
     if (card.scene !== undefined) {
+      const screen=filmSource(card.scene);
+      if(screen){
+        out.push({key:'word:'+key,kind:'คำศัพท์',title:screen.card.word,date:todayISO(card.saved),at:card.saved,
+          detail:screen.film.title+' · '+screen.card.sentence,path:screen.path,due:todayISO(card.saved),
+          next:'ฟังประโยคเดิมอีกครั้งแล้วลองพูดตามโดยไม่ดูซับ'});
+        continue;
+      }
       const ref=campusSource(card.scene);
       if (ref) {
         out.push({key:'word:'+key,kind:'คำศัพท์',title:card.word,date:todayISO(card.saved),at:card.saved,

@@ -25,6 +25,7 @@ const TodayPage = lazy(() => import('./Today').then((m) => ({ default: m.TodayPa
 const PathPage = lazy(() => import('./CourseMap').then((m) => ({ default: m.PathPage })));
 const CourseReview = lazy(() => import('./CourseReview'));
 const RoleShelf = lazy(() => import('./RoleShelf'));
+const Cinema = lazy(() => import('./Cinema'));
 const VideoShelf = lazy(() => import('./VideoShelf'));
 const MorePage = lazy(() => import('./Today').then((m) => ({ default: m.MorePage })));
 const AccountPage = lazy(() => import('./Account').then((m) => ({ default: m.AccountPage })));
@@ -131,7 +132,7 @@ const TABS: { path: string; icon: SymbolName; label: string; match: string[] }[]
   { path: '', icon: 'home', label: 'วันนี้', match: ['', 'unit', 'more', 'pet', 'portfolio', 'notion-done', 'account', 'settings', 'friends', 'plan', 'calendar', 'privacy', 'admin'] },
   { path: 'path', icon: 'trail', label: 'บทเรียน', match: ['path', 'b2', 'clips', 'toeic', 'games', 'ep', 'mock', 'clip', 'course', 'lesson', 'advisor', 'learn', 'run', 'daily', 'placement', 'videos', 'video', 'vocab', 'guide', 'check'] },
   { path: 'shift', icon: 'speech', label: 'ฟังพูด', match: ['ear', 'shift', 'shift-loop', 'radio', 'mini', 'speak', 'survival', 'interview', 'builder', 'tutor', 'calm', 'voice-progress'] },
-  { path: 'books', icon: 'book', label: 'ห้องสมุด', match: ['books', 'read', 'words'] },
+  { path: 'books', icon: 'book', label: 'ห้องสมุด', match: ['books', 'read', 'words','cinema'] },
   { path: 'journal', icon: 'journal', label: 'บันทึก', match: ['journal'] },
 ];
 
@@ -253,7 +254,7 @@ export default function App() {
   const tutorFrom = useRef('');
   const route = a.replace(/[^a-z0-9-]/g, '') || 'home';
   const rolePractice = route === 'path' && b === 'roles' && !!c && (c !== 'denali' || !!d);
-  const isFocusRoute = (route==='life'&&!!b) || (['session','skills'].includes(route)&&b==='run') || (route==='course' && !!c) || (route === 'games' && !!b) || (FOCUS_ROUTES.has(route) && (route !== 'shift' || !!b)) || rolePractice;
+  const isFocusRoute = (route==='cinema'&&!!b) || (route==='life'&&!!b) || (['session','skills'].includes(route)&&b==='run') || (route==='course' && !!c) || (route === 'games' && !!b) || (FOCUS_ROUTES.has(route) && (route !== 'shift' || !!b)) || rolePractice;
   const inFocusStudio = isFocusRoute && !showFocusNav;
 
   useEffect(() => {
@@ -280,6 +281,7 @@ export default function App() {
     case 'check': page = <Checkpoint key={b} id={b} />; break;
     case 'journal': page = <Journal />; break;
     case 'path': page = b === 'review' ? <CourseReview /> : b === 'roles' ? <RoleShelf selected={c} jobKey={d} /> : b === 'videos' ? <VideoShelf selected={c} /> : <PathPage key={b} listing={b === 'find'} weekParam={Number(b === 'find' ? c : b)} />; break;
+    case 'cinema': page=<Cinema key={h} id={b} anchor={c}/>;break;
     case 'books': page = b==='queue'?<StoryQueue/>:b==='smart'||b==='offline'?<BookRoom key={b} offline={b==='offline'}/>:b==='listen' || b==='phrases' ? <ListeningLibrary key={h} practice={b==='phrases'} start={c}/> : <Library key={b+'-'+c} subject={b} format={c} />; break;
     case 'read': page = <Reader id={b} start={c} />; break;
     case 'words': page = <Words start={b} />; break;
@@ -335,8 +337,8 @@ export default function App() {
   const shortcut = ['calendar','advisor','course'].includes(route) ? 'plan' : route;
   const activeShortcut = route === 'settings' || SHORTCUTS.some(t=>t.path===shortcut);
   const practice = isFocusRoute || ['words', 'tutor'].includes(route);
-  const hideTutorFab = ['memory','lab','life','session','skills','plan','calendar','advisor','ear', 'read', 'home', 'unit', 'journal', 'books', 'tutor', 'more', 'account', 'privacy', 'path', 'pet', 'ep', 'mock', 'toeic', 'placement', 'games', 'lesson', 'run', 'settings', 'friends', 'course', 'interview', 'daily', 'survival', 'calm', 'shift', 'shift-loop', 'radio'].includes(route);
-  const mountFloatingSidekick = inFocusStudio && !['life','session','skills','course', 'read', 'ear', 'ep', 'shift-loop', 'shift', 'radio', 'games'].includes(route);
+  const hideTutorFab = ['cinema','memory','lab','life','session','skills','plan','calendar','advisor','ear', 'read', 'home', 'unit', 'journal', 'books', 'tutor', 'more', 'account', 'privacy', 'path', 'pet', 'ep', 'mock', 'toeic', 'placement', 'games', 'lesson', 'run', 'settings', 'friends', 'course', 'interview', 'daily', 'survival', 'calm', 'shift', 'shift-loop', 'radio'].includes(route);
+  const mountFloatingSidekick = inFocusStudio && !['cinema','life','session','skills','course', 'read', 'ear', 'ep', 'shift-loop', 'shift', 'radio', 'games'].includes(route);
 
   return (
     <ErrorBoundary scope="app" resetKey={h}>
@@ -346,7 +348,7 @@ export default function App() {
         {isFocusRoute && (
           <FocusFlowBar
             route={route}
-            exit={route==='course'
+            exit={route==='cinema'&&history.state?.ebBack==='/words'?'/words':route==='course'
               ? (['/','/plan','/plan/week','/plan/words','/advisor','/calendar','/words'].includes(history.state?.ebBack) ? history.state.ebBack : '/course/'+b)
               : route==='read' && ['/','/words','/books/listen','/books/phrases'].includes(history.state?.ebBack)
                 ? history.state.ebBack : undefined}

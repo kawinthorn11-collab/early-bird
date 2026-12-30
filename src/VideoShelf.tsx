@@ -32,6 +32,7 @@ function ClipRoom({ id }: {id:string}) {
     <article className="cw-card eb-paper">
       <h1 title={stop.title}>{lessonHeading(id, stop.title)}</h1>
       <CourseVideo track={episodeById(id)!.track} note={note} back={()=>go(stop.to)}/>
+      <button className="camp-link" onClick={()=>go('/cinema/'+id)}><Icon name="repeat" size={16}/> ฝึก 6 รอบและวนช่วง A–B</button>
       <div className="cw-foot">
         <button className="eb-link" onClick={()=>go('/path/videos')}>เลือกคลิปอื่น</button>
         <button className="eb-primary" onClick={()=>go(stop.to)}>เรียนด่านนี้ <Icon name="arrow" size={17}/></button>
@@ -99,6 +100,7 @@ function Collection({short}:{short:boolean}) {
     <header className="way-header">
       <div className="way-title"><h1>คลิปประจำด่าน</h1><span>{catalogue.length} คลิป</span></div>
       <CourseTabs active="videos"/>
+      <button className="camp-link" onClick={()=>go('/cinema')}><Icon name="film" size={18}/> English Cinema · ดูต่อและฝึกทีละประโยค</button>
     </header>
     <div className="cinema-spot">
       <Companion size={107} pose="listen"/>

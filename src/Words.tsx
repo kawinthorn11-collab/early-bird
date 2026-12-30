@@ -1,3 +1,4 @@
+import {filmSource} from './cinemaLines';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {interval,memoryStep,steps,wordPriority} from './wordMemory';
 import { useStore } from './store';
@@ -37,6 +38,7 @@ const sourceTitle = (card: BookWord) => card.role !== undefined
   ? (card.guided ? 'กะแรก · ' : 'สวมบท · ') + card.role + ' · ' + ((card.guided ? firstShift.find(j => j.key === card.role)?.title : undefined) ?? episodeById(card.role.split('-')[0])?.title_th ?? '')
   : card.lesson !== undefined
     ? 'ด่านที่ ' + stageNumber(card.lesson) + ' · ' + (episodeById(card.lesson)?.title_th ?? card.lesson)
+    : filmSource(card.scene)?.title ? 'Cinema · '+filmSource(card.scene)!.title
     : campusSource(card.scene) ? campusSource(card.scene)!.title
     : findOrder(card.scene) ? 'ฟังแล้วเสิร์ฟ · ' + findOrder(card.scene)!.level
     : card.scene !== undefined ? 'ฝึกพูด · ' + (rounds.find(r => r.id === card.scene)?.goal ?? card.scene)
@@ -92,12 +94,13 @@ function Source({ card,view }: { card: BookWord;view?:WordView }) {
   const href = card.role !== undefined
     ? rolePath(card.role, card.guided)
     : card.lesson !== undefined ? '/ep/' + card.lesson
+      : filmSource(card.scene)?.path ? filmSource(card.scene)!.path
       : campusSource(card.scene) ? campusSource(card.scene)!.path
       : findOrder(card.scene) ? dinerPath(card.scene)
       : card.scene !== undefined ? '/shift/' + card.scene
         : bookUrl(card.book, card.page);
   return (
-    <button className="eb-link word-source" onClick={() => campusSource(card.scene) || (view && card.book) ? openFromList('/words',view??{},href) : go(href)}>
+    <button className="eb-link word-source" onClick={() => filmSource(card.scene) || campusSource(card.scene) || (view && card.book) ? openFromList('/words',view??{},href) : go(href)}>
       {sourceTitle(card)} ↗
     </button>
   );
@@ -300,7 +303,7 @@ export function Words({ start }: { start?: string }) {
   const knownTotal = knownWordCount(p);
   const today = todayISO();
   const pending = all.filter(w => w.due <= today).sort(wordPriority);
-  const [entry]=useState(()=>listState('/words',{q:'',filter:'all',max:24,open:''}));
+  const [entry]=useState(()=>listState('/words',{q:'',filter:start==='cinema'?'cinema':'all',max:24,open:''}));
   const [q, setQ] = useState(entry.filters.q);
   const [filter, setFilter] = useState(entry.filters.filter);
   const [review, setReview] = useState(start === 'review' && !!pending.length);
@@ -323,7 +326,8 @@ export function Words({ start }: { start?: string }) {
   const shown = all.filter(w => {
     if (filter === 'phrases' && !w.word.includes(' ')) return false;
     if (filter === 'hard' && !w.difficult || filter === 'due' && w.due > today ||
-      filter === 'roles' && !w.role || filter === 'lessons' && !w.lesson || filter === 'shift' && (!w.scene || !!campusSource(w.scene)) ||
+      filter === 'roles' && !w.role || filter === 'lessons' && !w.lesson || filter === 'shift' && (!w.scene || !!campusSource(w.scene)||!!filmSource(w.scene)) ||
+      filter === 'cinema' && !filmSource(w.scene) ||
       filter === 'campus' && !campusSource(w.scene) || filter === 'books' && !w.book) return false;
     return !search || [w.word, w.meaning, w.sentence, w.own, w.lesson, sourceTitle(w)].map(t=>wordKey(t??'')).join(' ').includes(search);
   });
@@ -462,6 +466,7 @@ export function Words({ start }: { start?: string }) {
                   <option value="phrases">เฉพาะวลี</option>
                   <option value="books">จากหนังสือ</option>
                   <option value="lessons">จากด่าน</option>
+                  <option value="cinema">จาก Cinema</option>
                   <option value="shift">จากฝึกพูด</option>
                   <option value="campus">จากวิชา BU</option>
                   <option value="roles">จากสวมบท</option>

@@ -16,7 +16,7 @@ export const studyY = () => document.querySelector<HTMLElement>('.docked .study-
 
 // Each collection owns its filters and position in the current history entry.
 // A new visit from a shortcut starts fresh, even if another clip/book is open.
-type Shelf = '/' | `/course/${string}` | '/words' | '/plan/words' | '/plan' | '/plan/week' | '/calendar' | '/advisor' | '/books' | '/books/listen' | '/books/phrases' | '/games' | '/path/videos' | '/path/roles' | '/path/roles/denali' | '/path/find';
+type Shelf = '/' | `/course/${string}` | '/words' | '/plan/words' | '/plan' | '/plan/week' | '/calendar' | '/advisor' | '/books' | '/books/listen' | '/books/phrases' | '/games' | '/cinema' | '/path/videos' | '/path/roles' | '/path/roles/denali' | '/path/find';
 export function listState<T extends object>(shelf:Shelf, initial:T): {filters:T; y?:number} {
   const state=history.state?.ebList;
   return state?.shelf===shelf ? {filters:{...initial,...state.filters},y:state.y} : {filters:initial};

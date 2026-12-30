@@ -1,3 +1,4 @@
+import {filmSource,filmVoice} from './cinemaLines';
 import { audioKey, type AudioRange } from './audio';
 import { pictureLine, picturePage } from './pictureReadings';
 import { findBook } from './bookCatalog';
@@ -34,6 +35,10 @@ export function cardRange(card:WordExample):AudioRange|undefined {
 
 // Reuse the same recordings in the notebook, cloze sprint and walk radio.
 export function cardAudio(card:WordExample) {
+  if(card.scene?.startsWith('cinema-')){
+    const ref=filmSource(card.scene);
+    return ref?.card.sentence===card.sentence?ref.src:undefined;
+  }
   if (card.role) return roleRecording(card);
   if (card.book?.startsWith('pdf-')) return cardRange(card) ? picturePage(card.book,card.page)?.src : practiceRecording(card.book,card.sentence);
   if (card.book && cardRange(card)) return 'books/'+card.book+'/'+card.page+'.webm';
@@ -43,11 +48,13 @@ export function cardAudio(card:WordExample) {
 }
 
 export function cardWord(card:WordExample) {
+  if(card.scene?.startsWith('cinema-'))return filmVoice(card,'word');
   if (card.book) return storyPronunciation(card.word,card.meaning,card.sentence,card.book,card.page,card.wordAt);
   return card.role ? usageVoice(card.role,'focus') : wordRecording(card.word,card.sentence);
 }
 
 export function cardDefinition(card:WordExample) {
+  if(card.scene?.startsWith('cinema-'))return filmVoice(card,'meaning');
   if (card.role) return roleDefinition(card);
   if (card.book) return storyDefinition(card.meaning);
   if (card.scene?.startsWith('bu-')) return glossRecording(card.meaning);
