@@ -80,3 +80,7 @@
   .pref-power span:before{transition:transform .2s var(--camp-timing)}
   .pref-dates summary svg:last-child{transition:transform .2s var(--camp-timing)}
 }
+
+.pref-copies>div{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;border-block-start:1px solid var(--l-line);padding-block:10px}
+.pref-copies>div>span{display:grid;font:var(--pref-label)}
+.pref-copies p{margin-block:9px}

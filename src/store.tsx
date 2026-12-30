@@ -1,11 +1,11 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { emptyProgress, PROGRESS_KEY } from './freshStart';
-import { idbGet, idbSet, loadProgress } from './db';
+import { idbGet, idbSet, loadProgress, saveCheckpoint } from './db';
 import type { MCQ, Progress, Settings } from './types';
 import { defaultProfile } from './profileDefaults';
 import { todayISO } from './dates';
 import { FRESH_START } from './streak';
-import { useSignedIn } from './membership';
+import { useSignedIn, useMemberKey } from './membership';
 import { SYNCED_SETTINGS, fingerprint } from './syncMerge';
 
 export const DAY = 86400000;
@@ -71,7 +71,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // Persist the actual React state. A delayed local write must not overwrite a newer sync.
-  useEffect(() => { if (ready && readable) void idbSet(PROGRESS_KEY, p).catch(() => {}); }, [ready, readable, p]);
+  const member=useMemberKey();
+  const [writeFailed,failWrite]=useState(false);
+  useEffect(() => {
+    if(ready && readable)void idbSet(PROGRESS_KEY,p).then(()=>failWrite(false),()=>failWrite(true));
+  }, [ready,readable,p]);
 
   const update = (fn: (p: Progress) => void) =>
     setP((old) => {
@@ -91,7 +95,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const status = useAccountSync(ready && readable, p, s, setP, setS, setSyncError);
 
-  return <Ctx.Provider value={{ p, s, ready, ...status, syncError: readable ? syncError : 'storage', update, setSettings }}>{children}</Ctx.Provider>;
+  useEffect(()=>{
+    if(!ready || !readable || !member || status.syncing || writeFailed)return;
+    if(!p.xp && !p.pet && !p.books && !p.bookWords && !p.practice && !Object.keys(p.days).length)return;
+    const timer=window.setTimeout(()=>{void saveCheckpoint(member,p).catch(()=>{});},900);
+    return ()=>clearTimeout(timer);
+  },[ready,readable,p,member,status.syncing,writeFailed]);
+  return <Ctx.Provider value={{ p, s, ready, ...status, syncError: readable && !writeFailed ? syncError : 'storage', update, setSettings }}>{children}</Ctx.Provider>;
 }
 
 const S_AT = 'eb-settings-at';

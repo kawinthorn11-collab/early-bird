@@ -79,3 +79,10 @@ npm run build        # สร้างเว็บแบบ static ไว้ท�
 4. ไม่ต้องแก้โค้ด หน้าวิชา แผน 4 ปี ตัวจัดตาราง และ Quick Run อ่านไฟล์ใหม่เอง วิชาที่ยังไม่มีไฟล์จะแสดงคำอธิบายรายวิชาพร้อมข้อความ "เนื้อหาเตรียมตัวกำลังมา"
 
 ถ้าแก้ `source/curriculum-extract.md` ให้รัน `npm run catalog` เพื่อสร้าง `content/catalog.json` ใหม่ (`npm run validate` จะฟ้องถ้าสองไฟล์ไม่ตรงกัน) ไอคอนแอปสร้างด้วย `npm run icons`
+
+### ไฟล์เสียงและการกู้คืนความคืบหน้า
+
+- `npm run build` ได้ชุดเต็มพร้อมไฟล์เสียงสำหรับทดลองบนเครื่อง ส่วน Pages ใช้ `VITE_SHARED_VOICES=1 npm run build` แล้ว `node scripts/voice-host.mjs pages` ตรวจรายการ, SHA-256, CORS และ HTTP 206 ก่อนตัดสำเนาที่มีอยู่บนโฮสต์เสียงออกจาก `dist` เท่านั้น เก็บไฟล์ต้นฉบับใน repo เสมอ
+- ปลายทางใน `content/voice-host.json` เป็น Cloudflare Workers Static Assets ที่มีเฉพาะเสียงอ่านสาธารณะตาม `src/voiceFile.ts` เวลาเพิ่มชุดอื่นให้ใช้ไดเรกทอรีแยก ชุดออฟไลน์และไฟล์ห้องเรียนใช้ไฟล์ในเครื่องได้เอง
+- หากเปลี่ยนไฟล์ในชุดเดิม ให้สร้างโฮสต์เวอร์ชันใหม่ เก็บโฮสต์เก่ารองรับเว็บเวอร์ชันก่อน ตรวจผล `node scripts/voice-host.mjs describe` หลัง build ชุดเต็ม กำหนดชื่อ worker จาก hash และค่าใน JSON ให้ตรง จากนั้นใช้ `node scripts/voice-host.mjs pack /absolute/new/staging/static` คัดลอก `voice-worker/{index.js,wrangler.toml}` ไปที่ staging แล้ว deploy จาก staging หลังจากนั้นรัน `node scripts/voice-host.mjs verify` จากราก repo และทดสอบฟังประโยคก่อนเผยแพร่ Pages
+- ระบบเก็บความคืบหน้าแยกบัญชีใน IndexedDB สามวันเรียนล่าสุดและหนึ่งครั้งก่อนนำเข้า ผู้เรียนดาวน์โหลดสำเนาเดิมจากการตั้งค่าเพื่อนำเข้าเมื่อเลือกเอง สำเนารายวันไม่รวมเสียงอัดและการตั้งค่า ไฟล์สำรองเต็มยังคงมีเสียงส่วนตัว ควรเก็บในที่ปลอดภัย

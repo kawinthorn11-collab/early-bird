@@ -1,4 +1,6 @@
 // Voice playback: pre-generated ElevenLabs files when present, Web Speech otherwise. SFX are synthesized (no files). Background music lives in music.ts.
+import voiceHost from '../content/voice-host.json';
+import { sharedVoice } from './voiceFile';
 import { duckForSpeech } from './music';
 import { localDrillVoice } from './drillCache';
 /** Only the local dev server has /api (Whisper, 9Router, subtitles). The GitHub Pages build is static. */
@@ -10,7 +12,9 @@ export const TUTOR_API = HAS_SERVER ? '/api/tutor' : PROXY ? `${PROXY}/tutor` : 
  * not to use voice. Put back `HAS_SERVER ? '/api/tutor-voice' : ''` (and '/api/tutor-hear') to bring talk mode back on the dev server. */
 export const TUTOR_VOICE: string = '';
 export const TUTOR_HEAR: string = '';
-export const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
+let portable=false;
+export const asset = (p:string) => import.meta.env.VITE_SHARED_VOICES==='1' && !portable && sharedVoice(p)
+  ? voiceHost.origin+'/'+p : import.meta.env.BASE_URL+p;
 
 /** guide/ake speak Thai; the rest are English voices (see VOICES in scripts/generate-audio.mjs). */
 export type Voice = 'guide' | 'ake' | 'kind' | 'strict' | 'asian' | 'reader' | 'will' | 'jess' | 'charlie' | 'lily' | 'george' | 'liam' | 'chris' | 'eric' | 'brian';
@@ -26,6 +30,7 @@ export function audioKey(voice: string, text: string, slow = false) {
 let manifest: Promise<Record<string, string>> | undefined;
 // The portable classroom opens with file://, so it supplies its own local file list.
 export function classroomAudio(files: Record<string,string>) {
+  portable=true;
   manifest = Promise.resolve(files);
 }
 

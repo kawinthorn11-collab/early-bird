@@ -1,4 +1,5 @@
 // Minimal IndexedDB key-value store: progress, settings and voice recordings (Blobs) stay on this device.
+import { deviceKey, rotateCheckpoints, type Checkpoint } from './checkpoints';
 import { validCampusRuns } from './campusProgress';
 import { currentProgress, PROGRESS_KEY, PROGRESS_KEYS, STUDY_ROUND } from './freshStart';
 import { todayISO } from './dates';
@@ -23,9 +24,12 @@ function db() {
 
 function tx<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
   return db().then((d) => new Promise<T>((resolve, reject) => {
-    const req = fn(d.transaction(STORE, mode).objectStore(STORE));
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
+    const transaction=d.transaction(STORE,mode);
+    const req=fn(transaction.objectStore(STORE));
+    // A successful put request can still be rolled back on quota exhaustion.
+    transaction.oncomplete=()=>resolve(req.result);
+    transaction.onabort=()=>reject(transaction.error??new Error('บันทึกข้อมูลในเครื่องไม่สำเร็จ'));
+    req.onerror=()=>reject(req.error);
   }));
 }
 
@@ -64,7 +68,7 @@ export async function loadProgress() {
   });
 }
 
-const retired = (key: string) => ['progress','recmeta','checklist'].includes(key) || key.startsWith('rec:') ||
+const retired = (key: string) => key.startsWith('restore:') || ['progress','recmeta','checklist'].includes(key) || key.startsWith('rec:') ||
   (key.startsWith('progress:') && key!==PROGRESS_KEY);
 
 const blobToDataUrl = (b: Blob) => new Promise<string>((res) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.readAsDataURL(b); });
@@ -81,12 +85,16 @@ export async function exportAll(): Promise<string> {
 }
 
 export async function downloadBackup() {
-  const blob = new Blob([await exportAll()], { type:'application/json' });
+  downloadJson(await exportAll(),`early-bird-backup-${todayISO()}.json`);
+}
+
+export function downloadJson(data:string,name:string) {
+  const blob = new Blob([data], { type:'application/json' });
   const url = URL.createObjectURL(blob);
   try {
     const link = document.createElement('a');
     link.href = url;
-    link.download = `early-bird-backup-${todayISO()}.json`;
+    link.download = name;
     link.click();
   } finally { setTimeout(() => URL.revokeObjectURL(url), 30000); }
 }
@@ -144,6 +152,27 @@ export async function backupEntries(json:string) {
   return entries;
 }
 
-export async function importAll(json:string) {
-  await putTogether(await backupEntries(json));
+export async function saveCheckpoint(member:string|null,p:Progress,beforeImport=false) {
+  const key=deviceKey(member);
+  if(!key) return false;
+  const database=await db();
+  return new Promise<boolean>((resolve,reject)=>{
+    const transaction=database.transaction(STORE,'readwrite');
+    const store=transaction.objectStore(STORE);
+    const read=store.get(key);
+    let saved=false;
+    read.onsuccess=()=>{
+      if(deviceKey(member)!==key)return;
+      store.put(rotateCheckpoints(read.result??[],p,beforeImport),key);
+      saved=true;
+    };
+    transaction.oncomplete=()=>resolve(saved);
+    transaction.onabort=()=>reject(transaction.error);
+  });
+}
+export async function importAll(json:string,context?:{member:string|null;p:Progress}) {
+  const entries=await backupEntries(json);
+  if(context && !await saveCheckpoint(context.member,context.p,true))
+    throw Error('รอให้บัญชีซิงก์ก่อนนำเข้า เพื่อเก็บสำเนาที่ถูกบัญชี');
+  await putTogether(entries);
 }

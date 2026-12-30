@@ -3,8 +3,9 @@ import { useStore, defaultSettings } from './store';
 import { COHORTS, TRACKS, myPlan, defaultTermDates, totalCredits, type Cohort, type Term, type Track } from './curriculum';
 import { thaiRange, isISODate } from './dates';
 import { PROGRESS_KEY, emptyProgress } from './freshStart';
-import { downloadBackup, importAll, putTogether } from './db';
-import { signOutNow, useSignedIn } from './membership';
+import { downloadBackup, downloadJson, idbGet, importAll, putTogether } from './db';
+import {type Checkpoint, deviceKey, checkpointJson} from './checkpoints';
+import { signOutNow, useSignedIn, useMemberKey } from './membership';
 import { sfx, setSfx, HAS_SERVER } from './audio';
 import { MusicControls, trackName } from './FocusSound';
 import { Companion } from './Companion';
@@ -173,7 +174,42 @@ function LocalModels() {
   </section>;
 }
 
+function LocalCopies({member}:{member:string|null}) {
+  const {syncing}=useStore();
+  const [data,set]=useState<{key:string;points:Checkpoint[]}|null>(null);
+  const [space,note]=useState('');
+  const key=deviceKey(member);
+  const [failed,fail]=useState(false);
+  const read=()=>{
+    if(!key)return;
+    void idbGet<Checkpoint[]>(key).then(v=>{set({key,points:v??[]});fail(false)},()=>fail(true));
+  };
+  useEffect(()=>{
+    if(!syncing) read();
+    if(navigator.storage?.estimate)void navigator.storage.estimate().then(({usage,quota})=>{
+      if(quota)note('เว็บนี้ใช้พื้นที่ '+((usage??0)/1e6).toFixed(1)+' MB จากที่เบราว์เซอร์จัดให้ประมาณ '+Math.round(quota/1e6).toLocaleString()+' MB');
+    }).catch(()=>{});
+  },[key,syncing]);
+  const points=data?.key===key?data.points:[];
+  return <details className="pref-dates pref-copies" onToggle={e=>{if(e.currentTarget.open)read()}}>
+    <summary>สำเนาความคืบหน้าในเครื่อง<Icon name="down" size={16}/></summary>
+    <p>เก็บ 3 วันเรียนล่าสุดและอีก 1 สำเนาก่อนนำเข้าไฟล์ รวมสัตว์เลี้ยงและศัพท์ที่บันทึกไว้ ยกเว้นเสียงอัดและการตั้งค่า</p>
+    {space&&<small>{space}</small>}
+    {!key?<p>{member==='guest'?'เข้าสู่บัญชีเดิมเพื่อดูสำเนาของบัญชีนั้น':'กำลังรอการซิงก์บัญชี'}</p>:
+      failed?<p role="alert">เปิดที่เก็บข้อมูลไม่ได้ ลองส่งออกไฟล์สำรอง</p>:
+      !points.length?<p>สำเนาแรกจะปรากฏหลังเริ่มเรียน</p>:
+      points.map(point=><div key={String(point.beforeImport)+point.day}>
+        <span>{point.beforeImport?'ก่อนนำเข้า · ':''}{new Date(point.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}
+        <small>{point.p.xp.toLocaleString()} XP · เรียน {Object.keys(point.p.days).length} วัน</small></span>
+        <button className="camp-quiet" onClick={()=>{
+          if(deviceKey(member)===key)downloadJson(checkpointJson(point),'early-bird-'+point.day+(point.beforeImport?'-before':'')+'.json');
+        }}>ดาวน์โหลด</button></div>)}
+    <p>เลือกดาวน์โหลด แล้วกดนำเข้าไฟล์เมื่อต้องการกู้คืนในเครื่อง หากเปิดซิงก์ ข้อมูลจะรวมกับบัญชีที่ใช้ สำเนาในเครื่องจะหายเมื่อล้างข้อมูลเว็บ</p>
+  </details>;
+}
 function DataPanel() {
+  const {p}=useStore();
+  const member=useMemberKey();
   const signed = useSignedIn();
   const input = useRef<HTMLInputElement>(null);
   const [msg,setMsg] = useState('');
@@ -188,15 +224,19 @@ function DataPanel() {
   };
   const restore = (file:File)=>run(async()=>{
     if (!confirm('ใช้ความคืบหน้าและการตั้งค่าจากไฟล์นี้แทนข้อมูลเดิมในเครื่อง? ควรส่งออกสำรองก่อนดำเนินการ')) return;
-    await importAll(await file.text());
+    await importAll(await file.text(),{p,member});
     location.reload();
   });
   const reset = ()=>run(async()=>{
     if (signed===null || !confirm(signed
-      ? 'ออกจากระบบ แล้วเริ่มความคืบหน้าและการตั้งค่าใหม่บนเครื่องนี้? ข้อมูลบนคลาวด์ยังอยู่'
-      : 'เริ่มความคืบหน้าและการตั้งค่าใหม่บนเครื่องนี้? การทำงานนี้ย้อนกลับไม่ได้')) return;
+      ? 'ออกจากระบบ ล้างสำเนาในเครื่องของบัญชีนี้ แล้วเริ่มความคืบหน้าและการตั้งค่าใหม่บนเครื่องนี้? ข้อมูลบนคลาวด์ยังอยู่'
+      : 'ล้างสำเนาแล้วเริ่มความคืบหน้าและการตั้งค่าใหม่บนเครื่องนี้? การทำงานนี้ย้อนกลับไม่ได้')) return;
+    const key=deviceKey(member);
     if (signed) await signOutNow();
-    await putTogether([[PROGRESS_KEY, emptyProgress()], ['settings',defaultSettings()]]);
+    const entries:[string,unknown][]=[[PROGRESS_KEY, emptyProgress()], ['settings',defaultSettings()]];
+    if(key)entries.push([key,[]]);
+    await putTogether(entries);
+    localStorage.removeItem('eb-sync-uid');localStorage.removeItem('eb-synced-at');
     location.reload();
   });
   return <section className="camp-paper pref-panel">
@@ -215,9 +255,10 @@ function DataPanel() {
         if (file) void restore(file);
       }}/>
     </div>
+    <LocalCopies member={member}/>
     <details className="pref-dates">
       <summary>เริ่มใหม่ในเครื่องนี้<Icon name="down" size={16}/></summary>
-      <p>ล้างความคืบหน้า สัตว์เลี้ยง และการตั้งค่าในเครื่องนี้ เสียงที่เคยบันทึกจะยังอยู่{signed && ' ระบบจะออกจากบัญชีก่อน โดยเก็บข้อมูลบนคลาวด์ไว้'}</p>
+      <p>ล้างความคืบหน้า สำเนาของบัญชีนี้ สัตว์เลี้ยง และการตั้งค่าในเครื่องนี้ เสียงที่เคยบันทึกจะยังอยู่{signed && ' ระบบจะออกจากบัญชีก่อน โดยเก็บข้อมูลบนคลาวด์ไว้'}</p>
       <button disabled={busy || signed===null} className="camp-link" onClick={reset}>ล้างความคืบหน้าในเครื่อง</button>
     </details>
     {msg && <p role="alert">{msg}</p>}

@@ -10,6 +10,7 @@ import { campusJobs } from './tts/campus-jobs.mjs';
 import { pictureJobs } from './tts/picture-jobs.mjs';
 import { readerJobs } from './tts/reader-jobs.mjs';
 import { focusRecordings } from './practice-media.mjs';
+import { sharedVoice } from '../src/voiceFile.ts';
 import { echoJobs } from './tts/echo-jobs.mjs';
 
 const dir = process.argv[2] ?? 'dist';
@@ -128,4 +129,8 @@ for (const [path,target] of Object.entries(shared)) {
 }
 const bytes = [...files.values()].reduce((a, b) => a + b, 0);
 console.log('Verified ' + expected.size + ' required paths in ' + files.size + ' files, ' + (bytes / 1e6).toFixed(1) + ' MB.');
-if (bytes > 1_000_000_000) throw Error('Site exceeds the 1 GB GitHub Pages size budget.');
+const hostedBytes = [...files].filter(([file])=>sharedVoice(file)).reduce((n,[,size])=>n+size,0);
+console.log('Pages budget after voice verification: '+((bytes-hostedBytes)/1e6).toFixed(1)+' MB');
+if (bytes-hostedBytes > 1_000_000_000) throw Error('Pages build exceeds 1 GB.');
+if (bytes > 1_000_000_000 && process.env.VITE_SHARED_VOICES!=='1')
+  console.warn('This is a full local build. Use the verified Pages workflow for deployment.');
