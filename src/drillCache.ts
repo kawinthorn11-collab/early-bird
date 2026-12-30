@@ -45,7 +45,8 @@ export function recordedIds(files:Set<string>) {
 }
 
 let prepared:Promise<DrillManifest>|undefined;
-export function preparePractice() {
+export function preparePractice(refresh=false) {
+  if(refresh)prepared=undefined;
   return prepared??=prepareScreen().catch(error=>{ prepared=undefined; throw error; });
 }
 

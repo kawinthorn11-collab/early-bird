@@ -1,3 +1,6 @@
+import {ReaderPrep} from './BookRoom';
+import {dueHighlight} from './bookMatch';
+import { lookupGloss, type Gloss } from './readerGloss';
 import { pictureLine, picturePage, pictureReading } from './pictureReadings';
 import { practiceRecording } from './wordAudio';
 import { LocalEdition } from './LocalEdition';
@@ -30,7 +33,6 @@ import './story-studio.css';
 import type { AudioRange } from './audio';
 
 type Selection = { word: string; sentence: string; page?: number; offset?:number; wordAt?:number; phrase?:StoryPhrase };
-type Gloss = Record<string, string>;
 let dictionary: Gloss | null = null;
 let extra: Gloss | null = null;
 
@@ -45,37 +47,10 @@ const FAM_LABEL: Record<Familiarity, string> = {
   new: 'เพิ่งเก็บ · Stage 0',
   learning: 'กำลังจำ · Stage 1–2',
   familiar: 'คุ้นแล้ว · Stage 3',
-  known: 'จำแม่น · Mastered',
+  known: 'จำแม่น',
 };
 
-/** Lemmatize basic English inflections when an exact dictionary headword isn't found. */
-function lookupGloss(raw: string, sources: (Gloss | null | undefined)[]): string {
-  const key = wordKey(raw).replace(/'s$/, '');
-  const candidates = [...new Set([wordKey(raw), key])];
-  if (key.endsWith('ies') && key.length > 4) candidates.push(key.slice(0, -3) + 'y');
-  if (key.endsWith('ied') && key.length > 4) candidates.push(key.slice(0, -3) + 'y');
-  if (key.endsWith('es') && key.length > 3) candidates.push(key.slice(0, -2), key.slice(0, -1));
-  if (key.endsWith('s') && key.length > 3 && !key.endsWith('ss')) candidates.push(key.slice(0, -1));
-  if (key.endsWith('ed') && key.length > 4) {
-    const stem = key.slice(0, -2);
-    candidates.push(stem, stem + 'e');
-    if (stem.length > 2 && stem.at(-1) === stem.at(-2)) candidates.push(stem.slice(0, -1));
-  }
-  if (key.endsWith('ing') && key.length > 5) {
-    const stem = key.slice(0, -3);
-    candidates.push(stem, stem + 'e');
-    if (stem.length > 2 && stem.at(-1) === stem.at(-2)) candidates.push(stem.slice(0, -1));
-  }
-  if (key.endsWith('ly') && key.length > 4) candidates.push(key.slice(0, -2));
-  for (const cand of candidates) {
-    for (const src of sources) {
-      if (src && Object.hasOwn(src, cand) && typeof src[cand] === 'string') return src[cand];
-    }
-  }
-  return '';
-}
-
-/** Non-blocking floating Eng→Eng popover (never dims/freezes the reading spread). */
+/** Non-blocking floating Eng→Eng popover. */
 function WordPopover({ pick:token, meaning:definitionForWord, book, page, close, range, practice, onProgress }: {
   pick: Selection; meaning: string; book: Book; page: number; close: () => void;
   range?:AudioRange; practice:()=>void; onProgress:(seconds:number|null)=>void;
@@ -267,6 +242,7 @@ function Ink({ text, book, page, usages, onWord, context, found }: { text: strin
         tabIndex={idx === Math.min(active, Math.max(0, total - 1)) ? 0 : -1}
         className={fam !== 'unseen' ? 'ink-saved' : ''}
         data-fam={fam}
+        data-review={dueHighlight(card??savedPhrase)||undefined}
         data-word={token}
         data-found={chosen}
         data-phrase={phrase?.text}
@@ -592,7 +568,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
   };
 
   return (
-    <div className={'eb-reader' + (pick ? ' has-popover' : '')} data-preview={preview || undefined} data-scrolling={scrollMode && !end || undefined} tabIndex={-1} ref={top}>
+    <div className={'eb-reader' + (pick ? ' has-popover' : '')} data-lines={s.wideLines||undefined} data-paper={s.easyPaper||undefined} data-preview={preview || undefined} data-scrolling={scrollMode && !end || undefined} tabIndex={-1} ref={top}>
       {!preview && (
         <>
           <header className="reader-studio-bar">
@@ -623,6 +599,8 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                       <span>ขนาดตัวอักษร</span>
                       {typeSize}
                     </div>
+                    <label className="reader-set-check"><input type="checkbox" checked={!!s.wideLines} onChange={e=>setSettings({wideLines:e.target.checked})}/>เพิ่มระยะบรรทัด</label>
+                    <label className="reader-set-check"><input type="checkbox" checked={!!s.easyPaper} onChange={e=>setSettings({easyPaper:e.target.checked})}/>กระดาษถนอมสายตา</label>
                     {!book.pdf && (
                       <>
                         <label className="reader-set-check">
@@ -681,6 +659,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
         </>
       )}
 
+      {!preview&&!end&&!blind&&<ReaderPrep book={book} detail={detail??picture}/>}
       {readError && autoNext && <p role="alert">เล่นเสียงหน้านี้ไม่ได้ ลองกดฟังอีกครั้งหรือพลิกหน้าเอง</p>}
       {end ? (
         <section className="eb-paper ink-done">
@@ -697,6 +676,11 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
             sound={book.original ? "books/" + id + "/answer.webm" : practiceRecording(id,book.answer)}
             hint={mine.length ? 'Try using ' + mine[0].word + ' in your answer.' : 'Think about who was there and what happened.'}
           />
+          <details className="br-follow">
+            <summary>ให้ Mr.Pete ถามต่อเป็นภาษาอังกฤษ</summary>
+            <p>ส่งชื่อเล่มกับโจทย์ฝึกเมื่อกดขอคำถาม จากนั้นเลือกตอบด้วยคำของตัวเองได้</p>
+            <Coach bookId={id} askLabel="ขอคำถามหลังอ่าน" task={'I have read “'+book.title+'”. Our practice prompt is “'+book.question+'” Ask one short follow-up question at '+book.level+' level in English. Do not answer it or assume events outside my description. After my reply help me with just one expression.'}/>
+          </details>
           {detail?.phrase && <section className="folio-say">
             <h3>ลองพูดในสถานการณ์ใหม่</h3>
             <strong lang="en">{detail.phrase}</strong>
@@ -900,7 +884,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                 <small role="status">
                   อ่านแล้ว {count}/{pages} หน้า · เก็บเล่มนี้ {mine.length} คำ ·
                   <span className="fam-legend">
-                    <i data-fam="new">ใหม่</i>
+                    <i data-fam="new">ใหม่</i><i data-review="true">ถึงคิวทวน</i>
                     <i data-fam="learning">กำลังจำ</i>
                     <i data-fam="familiar">คุ้นแล้ว</i>
                   </span>

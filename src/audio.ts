@@ -2,6 +2,7 @@
 import voiceHost from '../content/voice-host.json';
 import { sharedVoice } from './voiceFile';
 import { duckForSpeech } from './music';
+import { localReadingVoice } from './readingCache';
 import { localDrillVoice } from './drillCache';
 /** Only the local dev server has /api (Whisper, 9Router, subtitles). The GitHub Pages build is static. */
 export const HAS_SERVER = import.meta.env.DEV;
@@ -196,7 +197,7 @@ export async function speak(text: string, voice: Voice = 'reader', opts: SpeakOp
   stopAll();
   const epoch=audioEpoch;
   if (opts.src && player?.canPlayType(opts.src.endsWith('.mp3') ? 'audio/mpeg' : 'audio/webm; codecs="opus"')) {
-    const stored=localDrillVoice(opts.src);
+    const stored=localDrillVoice(opts.src)??localReadingVoice(opts.src,asset(opts.src));
     // Preserve the initial user gesture for all other sounds.
     const local=stored ? await stored : undefined;
     if (epoch!==audioEpoch) return;

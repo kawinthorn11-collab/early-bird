@@ -97,7 +97,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(()=>{
     if(!ready || !readable || !member || status.syncing || writeFailed)return;
-    if(!p.life && !p.journey && !p.xp && !p.pet && !p.books && !p.bookWords && !p.practice && !Object.keys(p.days).length)return;
+    if(!p.life && !p.shelf && !p.journey && !p.xp && !p.pet && !p.books && !p.bookWords && !p.practice && !Object.keys(p.days).length)return;
     const timer=window.setTimeout(()=>{void saveCheckpoint(member,p).catch(()=>{});},900);
     return ()=>clearTimeout(timer);
   },[ready,readable,p,member,status.syncing,writeFailed]);

@@ -13,6 +13,12 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin || req.headers.has('Range')) return;
   if (!url.href.startsWith(self.registration.scope)) return;
+  // Cache.addAll with integrity must check the publisher version, never a stale response.
+  if (req.integrity && req.cache === 'reload') return;
+  if (/\/(?:books\/\d{4}\/(?:pages\.json|\d+\.jpg|\d{4}\.pdf)|books\/pictures\/pdf-[\w-]+\.pdf|thumbs\/\d{4}\.webp)$/.test(url.pathname)) {
+    e.respondWith(bookFile(req,url.pathname));
+    return;
+  }
   if (url.pathname.endsWith('.pdf') || url.pathname.endsWith('.webm')) return;
   const shell = req.mode === 'navigate' || req.url.endsWith('/audio/manifest.json') || url.pathname.endsWith('.json') || url.pathname.endsWith('.csv');
   e.respondWith(shell ? networkFirst(req) : cacheFirst(req));
@@ -30,4 +36,14 @@ async function cacheFirst(req) {
   const r = await fetch(req);
   if (r.ok && r.status === 200) c.put(req, r.clone());
   return r;
+}
+
+async function bookFile(req,path) {
+  // A pack is never a loan. Its public pages remain readable until the device owner removes it.
+  if (path.endsWith('.pdf')) return (await caches.match(req)) || fetch(req);
+  if (path.endsWith('.json')) {
+    const response=await networkFirst(req);
+    return response.ok ? response : (await caches.match(req)) || response;
+  }
+  return (await caches.match(req)) || cacheFirst(req);
 }

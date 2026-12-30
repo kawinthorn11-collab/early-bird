@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import './book-room-plus.css';
 import { useStore } from './store';
 import { go, listState, openFromList, scrollStudy, studyY } from './ui';
 import { BOOKS, needsPublisherReader, TOPIC_SHORTCUTS } from './bookCatalog';
@@ -77,6 +78,11 @@ export function Library({ subject, format }: { subject?: string; format?:string 
       </button>
     </header>
 
+    <nav className="br-shortcuts" aria-label="ชั้นของฉัน">
+      <button className="camp-link" onClick={()=>go('/books/smart')}><Icon name="layers" size={16}/>แนะนำสำหรับฉัน</button>
+      <button className="camp-link" onClick={()=>go('/books/queue')}><Icon name="headset" size={16}/>ฟังต่อเนื่อง</button>
+      <button className="camp-link" onClick={()=>go('/books/offline')}><Icon name="download" size={16}/>ออฟไลน์</button>
+    </nav>
     <LoanShelf open={open}/>
 
     <section aria-label="ค้นหาหนังสือ" className="folio-tools">

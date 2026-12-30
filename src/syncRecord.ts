@@ -1,3 +1,4 @@
+import {validShelf} from './shelfProgress';
 import {validLife} from './lifeProgress';
 import {validJourney} from './journey';
 import { currentProgress, ROUND_PREFIX, STUDY_ROUND } from './freshStart';
@@ -24,6 +25,7 @@ async function readRecord(raw:unknown):Promise<Stored> {
   const {p,s,sAt}=remote;
   if(typeof p.round==='number' && p.round>STUDY_ROUND) throw new Error('newer-study-round');
   if(p.life!==undefined&&!validLife(p.life))throw invalid;
+  if(p.shelf!==undefined&&!validShelf(p.shelf))throw invalid;
   if(p.journey!==undefined&&!validJourney(p.journey))throw invalid;
   if((version!==undefined && version!==p.round) ||
     (p.round!==undefined && (!Number.isSafeInteger(p.round) || Number(p.round)<1)) ||

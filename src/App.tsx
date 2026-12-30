@@ -68,6 +68,8 @@ import { useStudyTimer } from './studyTimer';
 import { Season, Snow } from './SeasonDecor';
 import { SoundStatus, FocusAudioPill } from './FocusSound';
 const ListeningLibrary = lazy(() => import('./ListeningLibrary'));
+const StoryQueue=lazy(()=>import('./StoryQueue'));
+const BookRoom=lazy(()=>import('./BookRoom').then(m=>({default:m.BookRoom})));
 const Library = lazy(() => import('./Library').then((m) => ({ default: m.Library })));
 const Reader = lazy(() => import('./Reader').then((m) => ({ default: m.Reader })));
 const Words = lazy(() => import('./Words').then((m) => ({ default: m.Words })));
@@ -278,7 +280,7 @@ export default function App() {
     case 'check': page = <Checkpoint key={b} id={b} />; break;
     case 'journal': page = <Journal />; break;
     case 'path': page = b === 'review' ? <CourseReview /> : b === 'roles' ? <RoleShelf selected={c} jobKey={d} /> : b === 'videos' ? <VideoShelf selected={c} /> : <PathPage key={b} listing={b === 'find'} weekParam={Number(b === 'find' ? c : b)} />; break;
-    case 'books': page = b==='listen' || b==='phrases' ? <ListeningLibrary key={h} practice={b==='phrases'} start={c}/> : <Library key={b+'-'+c} subject={b} format={c} />; break;
+    case 'books': page = b==='queue'?<StoryQueue/>:b==='smart'||b==='offline'?<BookRoom key={b} offline={b==='offline'}/>:b==='listen' || b==='phrases' ? <ListeningLibrary key={h} practice={b==='phrases'} start={c}/> : <Library key={b+'-'+c} subject={b} format={c} />; break;
     case 'read': page = <Reader id={b} start={c} />; break;
     case 'words': page = <Words start={b} />; break;
     case 'mini': page = <Micro key={b} id={b} />; break;

@@ -69,6 +69,8 @@ export type Settings = {
   friendsOn?: boolean;
   friendCode?: string;
   readingSize?: number;
+  wideLines?: boolean;
+  easyPaper?: boolean;
   followText?:boolean;
   focusNext?: string;
   focusAuto?: boolean;
@@ -139,6 +141,7 @@ export type CoachMemoryState = {
 };
 
 export type Progress = {
+  shelf?:import('./shelfProgress').ShelfProgress;
   life?:import('./lifeProgress').LifeProgress;
   journey?:import('./journey').Journey;
   round?: number;

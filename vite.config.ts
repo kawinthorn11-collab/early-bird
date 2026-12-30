@@ -5,6 +5,8 @@ import { cpSync } from 'node:fs';
 import { stagePublicFiles } from './scripts/site-media.mjs';
 // @ts-ignore deployment-only media list
 import { writePracticeMedia } from './scripts/practice-media.mjs';
+// @ts-ignore deployment-only media list
+import { writeBookMedia } from './scripts/book-media.mjs';
 import voiceHost from './content/voice-host.json';
 import { printDesign } from './src/libraryPrint';
 import editions from './content/editions.json';
@@ -46,6 +48,7 @@ export default defineConfig(({ mode }) => ({
         for (const item of ['standard_fonts', 'wasm', 'LICENSE']) {
           cpSync(`node_modules/pdfjs-dist/${item}`, `${dir}/pdfjs/${item}`, { recursive: true });
         }
+        writeBookMedia(dir,bundle);
       },
     },
     // Keep the planner and games independent of the full course payload.

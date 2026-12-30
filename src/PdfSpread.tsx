@@ -5,6 +5,8 @@ import { Listen } from './Response';
 import { Icon } from './Icon';
 import { asset, speak, stopAll } from './audio';
 import { postLibrary } from './loans';
+import {dueHighlight} from './bookMatch';
+import {offlinePdf} from './readingCache';
 import { useLoans } from './LoanDesk';
 import { pageWord, inkTokens, sentenceAt, wordFamiliarity, type Book } from './reading';
 import { pdfUrl } from './bookCatalog';
@@ -40,6 +42,14 @@ export async function publisherBytes(
   progress: (percent: number) => void,
 ) {
   const { url, bytes } = book.pdf!;
+  if(book.pdf!.document==='picture'){
+    const saved=await offlinePdf(book);
+    if(saved?.ok){
+      const copy=await saved.arrayBuffer();
+      if(outer.aborted)throw Error('aborted');
+      if(copy.byteLength===bytes){progress(100);return copy}
+    }
+  }
   const host = new URL(url).hostname;
   const signed = !!member && member !== 'guest';
   const source = (signal: AbortSignal) => fetch(url, { referrerPolicy: 'no-referrer', credentials: 'omit', signal });
@@ -408,13 +418,15 @@ export default function PdfSpread({ book, localCopy, onOpen, page, scale, onRead
             {loaded && !error && !framed && onWord && overlays.length > 0 && (
               <div className="pdf-word-layer" aria-label="คำศัพท์ที่แตะได้บนหน้า PDF">
                 {overlays.map(sp => {
-                  const fam = wordFamiliarity(pageWord(p,sp.word,book.id,page));
+                  const card=pageWord(p,sp.word,book.id,page);
+                  const fam = wordFamiliarity(card);
                   return (
                     <button
                       key={sp.key}
                       type="button"
                       className="pdf-tap-word"
                       data-fam={fam}
+                      data-review={dueHighlight(card)||undefined}
                       style={{
                         left: `${sp.leftPct}%`,
                         top: `${sp.topPct}%`,
