@@ -65,7 +65,22 @@ node scripts/tts/story-support.mjs gloss | python scripts/tts/kokoro_tts.py
 
 ## ตรวจแบบฝึกจาก PDF ผู้จัดทำ
 
-ชั้น `#/books/workshop` ใช้ข้อมูลใน `content/editions.json` ที่มี `series: "workshop"` รวม 50 รายการ แยกเป็นหนังสือและคู่มือ 23 รายการ แบบฝึกกิจกรรม 16 รายการ และบทฝึกจิตวิทยา 11 รายการ แต่ละรายการมีที่มา สิทธิ์การใช้ ขนาดไฟล์ SHA-256 และหน้าเริ่มฝึก ระดับภาษาเป็นการประเมินเพื่อช่วยเลือกอ่าน เล่มที่ไม่มีภาพปก หรือมีเพียงหน้าข้อความและกำหนดค่า `jacket` จะแสดงภาพประกอบของ Early Bird จาก `src/library-print-{a,b,c}.webp` ตามหัวข้อ ต้นฉบับยังคงอยู่ที่เว็บไซต์ผู้จัดทำ
+ชั้น `#/books/workshop` ใช้ข้อมูลใน `content/editions.json` ที่มี `series: "workshop"` รวม 100 รายการ 9,695 หน้า แยกเป็นตำรา 37 รายการ กิจกรรม 27 รายการ บทฝึกจิตวิทยา 19 รายการ หนังสือภาพ 15 รายการ และคู่มือ 2 รายการ แต่ละรายการมีที่มา สิทธิ์การใช้ ขนาดไฟล์ SHA-256 และหน้าเริ่มฝึก ระดับภาษาเป็นการประเมินเพื่อช่วยเลือกอ่าน เล่มที่ไม่มีภาพปก หรือมีเพียงหน้าข้อความและกำหนดค่า `jacket` จะแสดงภาพประกอบของ Early Bird จาก `src/library-print-{a,b,c,d}.webp` ตามหัวข้อ หนังสือภาพ 15 เล่มที่อนุญาตให้แจกต่ออยู่ใน `public/books/pictures` โดยไม่แก้ไข PDF โปรดดูรายชื่อผู้จัดทำและสิทธิ์ของแต่ละเล่มใน [CREDITS.md](../../public/books/pictures/CREDITS.md) ฉบับอื่นเปิดจากเว็บไซต์ผู้จัดทำ
+
+ข้อความที่อ่านออกเสียงและตำแหน่งคำของหนังสือภาพ PDF อยู่ใน `content/picture-readings` เริ่มเสียงที่หน้า 2 และจบก่อนหน้าเครดิต เวลานับเป็นร้อยส่วนของวินาที ใช้เลขหน้าจริงของ PDF สำหรับที่คั่นหน้าและสมุดศัพท์ ตรวจเฉพาะชุดที่แจกต่อได้ด้วย `node scripts/books/check-workshops.mjs --pictures` คำสั่งนี้ตรวจตำแหน่งภาพในกรอบ PDF และเทียบเนื้อหาทุกหน้ากับฉบับที่แสดงในแอปด้วย
+
+```sh
+node scripts/tts/picture-jobs.mjs | python scripts/tts/kokoro_tts.py
+python scripts/books/score_readings.py "$scratch" --pictures
+python scripts/books/align-readings.py "$scratch" --pictures
+# ตรวจรายการใน pictures-review.json และฟังจุดที่ไม่แน่ใจก่อนบันทึก
+python scripts/books/align-readings.py "$scratch" --pictures --write
+node scripts/tts/story-support.mjs index
+node scripts/tts/story-support.mjs words | python scripts/tts/kokoro_tts.py
+node scripts/tts/story-support.mjs gloss | python scripts/tts/kokoro_tts.py
+```
+
+ไฟล์ที่ผ่านการฟังแก้เฉพาะจุดแล้วมีคำว่า Fire ในหน้า 4 ของ `pdf-fire-light` และเสียง Shhh ในหน้า 9 ของ `pdf-animal-sounds` กับ `public/story-words/shhh.webm` การสร้างใหม่ทั้งชุดต้องตรวจเสียงเหล่านี้อีกครั้ง ไฟล์เสียงที่มีอยู่จะถูกข้ามตามค่าเริ่มต้น ตรวจสำนวนประจำหน้าด้วย `npm test` หลังปรับคำใน `senses`
 
 เมื่อตรวจฉบับใหม่ ให้ใช้สำเนาที่มีสิทธิ์อ่าน ตั้งชื่อไฟล์ตามรหัส เช่น `pdf-paycheck-math.pdf` ในโฟลเดอร์ส่วนตัวนอกโครงการ คำสั่งนี้ทำงานแบบออฟไลน์ ใช้ PDF.js ตรวจไฟล์ จำนวนหน้า และคำเป้าหมายบนหน้าเริ่มอ่านโดยไม่เผยแพร่ข้อความหรือไฟล์
 

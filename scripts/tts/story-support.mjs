@@ -16,6 +16,8 @@ const pronounced=new Map([
   ['usa','U S A'],['dr','D R'],['dj','D J'],['tv','T V'],['ok','okay'],
   ['resume','[résumé](/ɹˈɛzəmˌA/)'],['refill','[refill](/ɹifˈɪl/)'],['reuse','[reuse](/ɹijˈuz/)'],
   ['record','[record](/ɹˈɛkəɹd/)'],['row','[row](/ɹˈO/)'],['polish','[polish](/pˈɑlɪʃ/)'],
+  ['neigh','[neigh](/nˈA/)'],['meh','[meh](/mˈɛ/)'],['moo','[moo](/mˈu/)'],
+  ['woof','[woof](/wˈʊf/)'],['cluck','[cluck](/klˈʌk/)'],['shhh','[shhh](/ʃʃ/)'],
   ['shiba','[Shiba](/ʃˈibə/)'],['café','cafe'],['whaaat','What?'],
 ]);
 const specific=new Map([
@@ -89,6 +91,23 @@ export function storySupport(){
     const text=stop(cue(def));
     if (gloss.has(k) && gloss.get(k).text!==text)throw Error('Story clue collision '+k);
     gloss.set(k,{text,voice:['liam','will','brian'][k.charCodeAt(k.length-1)%3],bitrate:24,out:'public/story-gloss/'+k+'.webm'});
+  }
+  // Only the explicitly licensed picture PDFs supply narrated text. Their
+  // dictionary can also use English Plus. Keep the original story counts separate.
+  const supplement=read('public/books/english-plus.json');
+  for (const {id,pdf} of read('content/editions.json')) {
+    if (pdf.document!=='picture') continue;
+    const ed=read('content/picture-readings/'+id+'.json');
+    for (const [i,page] of ed.pages.entries()) {
+      for(const token of page.matchAll(/[a-zA-ZéÉ]+(?:['’][a-zA-ZéÉ]+)*/g)) {
+        const name=token[0].toLowerCase().replaceAll('’',"'");
+        const key=name.replaceAll("'",'_').replaceAll('é','-e');
+        const meaning=ed.senses?.[i+2]?.[name]??(pdf.term===name?pdf.meaning:dictionary[name]??supplement[name]);
+        if (!meaning) throw Error('Missing picture clue for '+id+' '+name);
+        addGloss(meaning);
+        if (!words.has(key) && !knownWord.has(audioKey('bu-word',name))) addWord(name,pronounced.get(name)??name);
+      }
+    }
   }
   // Publisher texts keep their own rights. Record just the short English study clues
   // written for this app. Reuse the campus and story voices wherever the wording matches.

@@ -8,23 +8,24 @@ import { lessonHeading, stageTitle, type Stop } from './path';
 import { progressLabel, type CourseDraft } from './courseProgress';
 import { go } from './ui';
 
-export function Preview({ id, onChange }: { id: string; onChange:(v:boolean)=>void }) {
+export function Preview({ id, onChange, number }: { id: string; onChange?:(v:boolean)=>void; number?:number }) {
   const [open,show]=useState(false);
   const [sample,load]=useState<ComponentType<{id:string; close:()=>void}>>();
   const [unavailable,warn]=useState(false);
   useEffect(()=>{
     if (!open) return;
     let active=true;
-    onChange(true);
+    onChange?.(true);
     if (!sample) void import('./LessonPreview').then(({default:PreviewLesson})=>{
       if (active) load(()=>PreviewLesson);
     }).catch(()=>{ if (active) { warn(true); show(false); } });
-    return ()=>{ active=false; onChange(false); };
+    return ()=>{ active=false; onChange?.(false); };
   },[open,onChange]);
   const Sample=sample;
   const label=open && !Sample ? 'กำลังเปิด…' : unavailable ? 'ลองฟังใหม่' : 'ฟังตัวอย่าง';
   return <>
     <button type="button" className="camp-sample" aria-haspopup="dialog" aria-expanded={open}
+      title={number ? label : undefined} aria-label={number ? label+'ด่านที่ '+number : undefined}
       onClick={()=>{ warn(false); show(!open); }}>
       <Icon name="headset" size={18}/><span>{label}</span>
     </button>

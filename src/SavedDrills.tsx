@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useOnline } from './connection';
-import { canStoreDrills, DRILL_CHANGED, listDrillFiles, preparePractice, recordedIds } from './drillCache';
+import { canStoreDrills, DRILL_CHANGED, listDrillFiles, recordedIds } from './drillCache';
 import { LESSON_STOPS, lessonHeading, minutePath, stageNumber } from './path';
 import { Icon } from './Icon';
 import { useStore } from './store';
@@ -11,6 +11,7 @@ import './saved-drills.css';
 
 export function useDownloads() {
   const [ids,set]=useState<string[]>([]);
+  const online=useOnline();
   useEffect(()=>{
     if (!canStoreDrills()) return;
     let live=true, serial=0;
@@ -19,7 +20,8 @@ export function useDownloads() {
       try {
         const files=await listDrillFiles();
         const next=recordedIds(files).length ? (await import('./drillMedia')).readyDrills(files) : [];
-        if (live && latest===serial) set(next);
+        // A focus event should not restart a playing offline queue.
+        if (live && latest===serial) set(prev=>prev.length===next.length && prev.every((id,i)=>id===next[i]) ? prev : next);
       } catch { /* No downloads when private mode blocks local storage. */ }
     };
     void check();
@@ -27,6 +29,10 @@ export function useDownloads() {
     addEventListener('focus',check);
     return ()=>{ live=false; removeEventListener(DRILL_CHANGED,check); removeEventListener('focus',check); };
   },[]);
+  useEffect(()=>{
+    // Keep the current screens and focus words ready for the next offline launch.
+    if (ids.length && online) void import('./drillMedia').then(m=>m.refreshDrills()).catch(()=>{});
+  },[ids,online]);
   return ids;
 }
 
@@ -79,10 +85,6 @@ export function SavedDrills({signed,ids}:{signed:boolean|null; ids:string[]}) {
   const [confirm,ask]=useState('');
   const [error,warn]=useState(false);
   const online=useOnline();
-  useEffect(()=>{
-    // On the next online visit, retain the screens for this deployment as well.
-    if (ids.length && online) void preparePractice().catch(()=>{});
-  },[ids.length,online]);
   if (!ids.length) return null;
   const stored=LESSON_STOPS.filter(s=>ids.includes(s.id));
   const current=stored.find(s=>s.id===selected)??stored[0];
@@ -104,11 +106,15 @@ export function SavedDrills({signed,ids}:{signed:boolean|null; ids:string[]}) {
       {stored.map(s=><option key={s.id} value={s.id}>{stageNumber(s.id)} · {lessonHeading(s.id,s.title)}</option>)}
     </select>
     <div className="local-actions">
+      {confirm!==id && !locked && <button type="button" className="camp-quiet" onClick={()=>go('/radio/drills/'+id)}>
+        <Icon name="wave" size={17}/>ฟังต่อเนื่อง
+      </button>}
       {confirm===id ? <button type="button" className="eb-link" onClick={()=>ask('')}>ยกเลิก</button> :
       <button type="button" className="camp-action" disabled={locked && !online} onClick={()=>go(minutePath(id))}>
         <Icon name={locked?'lock':'play'} filled size={16}/>{locked?'เข้าสู่ระบบ':'ฝึก 1 นาที'}
       </button>}
-      <button type="button" className="camp-link" onClick={()=>void remove()}>{confirm===id?'ยืนยันลบเสียง':'ลบเสียง'}</button>
+      <button type="button" className="camp-link local-remove" aria-label={confirm===id?'ยืนยันลบเสียง':'ลบเสียง'} title="ลบเสียง" onClick={()=>void remove()}>
+        {confirm===id?'ยืนยันลบเสียง':<><Icon name="trash" size={18}/><span>ลบเสียง</span></>}</button>
     </div>
     {(error || confirm===id || (locked && !online)) && <p role="status">{error?'ยังลบไม่ได้ ลองอีกครั้ง':
       confirm===id?'ลบเสียงด่านนี้จากเครื่องเท่านั้น คะแนนกับคำศัพท์ยังอยู่':'ต้องเข้าสู่ระบบก่อนปิดอินเทอร์เน็ตสำหรับด่านนี้'}</p>}

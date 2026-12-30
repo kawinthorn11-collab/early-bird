@@ -161,14 +161,16 @@ export function PathPage({weekParam,listing=false}:{weekParam?:number; listing?:
           <ol className="chapter-list">
             {filtered.slice(0,limit).map(s=>{
               const result=done[s.id], subject=tone(s), draft=courseDraft(p,s.id);
-              return <li key={s.id}>
+              const sample=s.kind==='ep' && (s.day<=FREE_DAYS || signed===true);
+              return <li key={s.id} data-sample={sample}>
                 <button className={next.id===s.id?'now':result?'done':''} onClick={()=>openFromList('/path/find',{q,track,type,limit},s.to)}>
                   <span className="chapter-num">{result?<Icon name="check" size={17}/>:s.kind==='ep'?stageNumber(s.id):<Icon name="trophy"/>}</span>
                   <i>{subject==='mock'?<Icon name="trophy" size={28}/>:<FieldArt name={subjectArt[subject]}/>}</i>
                   <span className="chapter-text"><small>สัปดาห์ {s.week} · {s.note}</small><b>{s.title}</b></span>
                   <span className="chapter-score">{draft?progressLabel(draft):result?result.best+'%':signed===false && s.day>FREE_DAYS?'เข้าระบบ':''}</span>
-                  <Icon name="next" size={17}/>
+                  {!sample && <Icon name="next" size={17}/>}
                 </button>
+                {sample && <Preview id={s.id} number={stageNumber(s.id)}/>}
               </li>;
             })}
           </ol>

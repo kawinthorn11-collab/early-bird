@@ -1,18 +1,27 @@
 import { APP_CACHE, DRILL_CACHE, DRILL_CHANGED, listDrillFiles, practiceUrl, preparePractice, recordedIds, saveRecordings } from './drillCache';
 import { minuteLessons, minuteVoice } from './minutePractice';
 import { courseVoice, meaningVoice } from './lessonMedia';
+import { focusVoice } from './drillRadio';
 import { echoFile } from './echoPractice';
 import { episodeById } from './studyOutline';
 import { avatarSrc, type AvatarId } from './avatars';
 
-export function drillFiles(id:string) {
+function baseFiles(id:string) {
   if (!Object.hasOwn(minuteLessons,id)) return [];
   return [courseVoice(id),meaningVoice(id),minuteVoice(id,'prompt'),minuteVoice(id,'reply'),
     ...new Set(minuteLessons[id].chunks.map(echoFile))];
 }
 
+export function drillFiles(id:string) {
+  const files=baseFiles(id);
+  if (!files.length) return [];
+  const focus=focusVoice(id);
+  return focus ? [...files,focus] : files;
+}
+
+// Packs saved before the radio update remain playable even before the first online visit.
 export function readyDrills(files:Set<string>) {
-  return recordedIds(files).filter(id=>Object.hasOwn(minuteLessons,id) && drillFiles(id).every(f=>files.has(f)));
+  return recordedIds(files).filter(id=>Object.hasOwn(minuteLessons,id) && baseFiles(id).every(f=>files.has(f)));
 }
 
 export function removableFiles(id:string, ids:string[]) {
@@ -46,10 +55,25 @@ async function dropDrill(id:string) {
 
 // A deletion must not race a new download which uses the same short recording.
 let pending=Promise.resolve();
-export function updateDrill(id:string,avatar?:AvatarId) {
-  const run=()=>avatar ? storeDrill(id,avatar) : dropDrill(id);
+function serialize(run:()=>Promise<void>) {
   const work=()=>navigator.locks?.request ? navigator.locks.request(DRILL_CACHE,run) : run();
   const change=pending.then(work);
   pending=change.catch(()=>{});
   return change;
+}
+
+export function updateDrill(id:string,avatar?:AvatarId) {
+  return serialize(()=>avatar ? storeDrill(id,avatar) : dropDrill(id));
+}
+
+export async function refreshDrills() {
+  const {audio}=await preparePractice();
+  return serialize(async()=>{
+    // Inspect storage inside the lock. Don't restore a pack another tab just deleted.
+    const files=await listDrillFiles();
+    const missing=readyDrills(files).map(focusVoice).filter((f):f is string=>!!f && !files.has(f));
+    if (!missing.length) return;
+    const cache=await caches.open(DRILL_CACHE);
+    for (let i=0;i<missing.length;i+=8) await saveRecordings(cache,missing.slice(i,i+8),audio);
+  });
 }

@@ -1,6 +1,7 @@
 import type { AudioRange } from './audio';
 import type { Book } from './reading';
-import { spokenTokens } from './storyTiming';
+import { pictureReading } from './pictureReadings';
+import { spokenTokens, storyLines } from './storyTiming';
 
 export type ListeningEdition = {
   id:string; author:string; illustrator?:string; rights:string; file:string; adapted?:boolean;
@@ -19,15 +20,27 @@ function parts(text:string) {
   }));
 }
 
+// The 15 licensed picture PDFs use the same folios and cues as the reader.
+// A downloaded search index cannot add a PDF URL, voice or title.
+function narratedPdf(book:Book):ListeningEdition | undefined {
+  const pdf=book.pdf;
+  const reading=pictureReading(book.id);
+  if (!reading || pdf?.document!=='picture' || !pdf.author || !pdf.rights) return;
+  return {id:book.id,author:pdf.author,illustrator:pdf.illustrator,rights:pdf.rights,file:book.id+'.pdf',
+    pages:reading.pages.map((text,i)=>storyLines(text,reading.timing[i]).map(
+      ({line,range})=>[line,range[0],range[1]] as [string,number,number]))};
+}
+
 // Validate the edition before allowing a fetched row to select a recording.
 // Build once when the search page is opened, never during normal book browsing.
 export function listeningIndex(data:ListeningEdition[], books:Book[]) {
   const editions=new Map(data.map(e=>[e.id,e]));
   const rows:Entry[]=[];
   for (const book of books) {
-    const ed=editions.get(book.id);
-    if (!ed || book.pdf || ed.pages.length!==book.pages) throw Error('Invalid listening edition');
+    const ed=book.pdf ? narratedPdf(book) : editions.get(book.id);
+    if (!ed || ed.pages.length!==book.pages) throw Error('Invalid listening edition');
     ed.pages.forEach((lines,i)=>{
+      if (book.pdf && (i===0 || i===book.pages-1)) return;
       if (!lines.length) throw Error('Missing page');
       lines.forEach(([line,start,end],j)=>{
         if (typeof line!=='string' || !Number.isSafeInteger(start) || !Number.isSafeInteger(end)

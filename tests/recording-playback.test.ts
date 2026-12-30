@@ -60,16 +60,25 @@ try {
   player.onended!();
   await veryFirst;
 
-  const resumed = speak(text, 'will', {...observe, src:'cafe.mp3', rate:0.75});
+  const control:{current?:(n:number)=>void}={};
+  const resumed = speak(text, 'will', {...observe, src:'cafe.mp3', rate:0.75,rateControl:control});
   assert.equal(player.playbackRate, 0.75);
   player.onplaying!();
+  const oldSpeed=control.current!;
+  oldSpeed(1.15);
+  oldSpeed(NaN);
+  oldSpeed(-1);
+  assert.equal(player.playbackRate,1.15);
   player.onwaiting!();
   player.onplaying!();
   player.onended!();
   await resumed;
+  assert.equal(control.current,undefined);
   assert.deepEqual([started, failed], [1, 2], 'resuming from buffering should count once');
 
   const interrupted = speak(text, 'will', {...observe, src:'cafe.mp3'});
+  oldSpeed(.8);
+  assert.equal(player.playbackRate,1,'old controls cannot affect the next recording');
   player.onplaying!();
   player.onerror!();
   await interrupted;

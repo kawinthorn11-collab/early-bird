@@ -2,6 +2,20 @@
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { audioKey } from './lib.mjs';
+
+export function focusRecordings() {
+  const words=JSON.parse(readFileSync('content/campus-voices.json','utf8')).words;
+  const notes=JSON.parse(readFileSync('content/b2/fieldwork.json','utf8'));
+  const files=new Set();
+  for (const {focus,line} of Object.values(notes)) {
+    const variant=audioKey('bu-word-line',focus.toLowerCase()+'|'+line);
+    const hash=words.includes(variant) ? variant : audioKey('bu-word',focus.toLowerCase());
+    if (!words.includes(hash)) throw Error('Missing focus voice for '+focus);
+    files.add('pronounce/'+hash+'.webm');
+  }
+  return files;
+}
 
 export function writePracticeMedia(dir,bundle) {
   const shell = new Set();
@@ -14,7 +28,7 @@ export function writePracticeMedia(dir,bundle) {
     for (const path of chunk.viteMetadata?.importedCss??[]) include(path);
   };
   let entry;
-  const roots=new Set(['Today','Phrases','CampusResume','CourseMap','Episode','LessonPreview','EarGame','MinuteLesson','Account','drillMedia','index.esm','index.esm2017']);
+  const roots=new Set(['Today','Phrases','CampusResume','CourseMap','Episode','LessonPreview','WalkRadio','EarGame','MinuteLesson','Account','drillMedia','index.esm','index.esm2017']);
   for (const item of Object.values(bundle)) {
     if (item.type==='chunk') {
       if (item.isEntry) entry=item.fileName;
@@ -22,16 +36,17 @@ export function writePracticeMedia(dir,bundle) {
     } else if (item.fileName.endsWith('.woff2') && /-(latin|thai)-/.test(item.fileName)) include(item.fileName);
   }
   if (!entry) throw Error('Missing app entry');
-  for (const screen of ['Today','Episode','LessonPreview','MinuteLesson']) {
+  for (const screen of ['Today','Episode','LessonPreview','WalkRadio','MinuteLesson']) {
     if (![...shell].some(k=>bundle[k]?.name===screen)) throw Error('Missing offline screen '+screen);
   }
-  const audio={};
+  const recordings=focusRecordings();
   for (const folder of ['echo','denali/course','denali/meanings','denali/minute']) {
     for (const name of readdirSync(join(dir,folder))) {
       if (!name.endsWith('.webm')) continue;
-      const path=folder+'/'+name;
-      audio[path]='sha256-'+createHash('sha256').update(readFileSync(join(dir,path))).digest('base64');
+      recordings.add(folder+'/'+name);
     }
   }
+  const audio={};
+  for (const path of recordings) audio[path]='sha256-'+createHash('sha256').update(readFileSync(join(dir,path))).digest('base64');
   writeFileSync(join(dir,'practice-media.json'),JSON.stringify({entry,shell:[...shell].sort(),audio}));
 }

@@ -1,7 +1,7 @@
 .walk-room {max-width:678px;margin:auto;display:grid;gap:17px;color:var(--l-ink);font:400 16px/1.6 var(--font-body)}
 .walk-room :is(h1,h2,p) {margin:0}
 .walk-room h1 {font:600 clamp(25px,3vw,33px)/1.4 var(--font-head)}
-.walk-tabs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:5px;border-radius:16px;gap:4px;background:var(--l-card);border:1px solid var(--l-line)}
+.walk-tabs {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:5px;border-radius:16px;gap:4px;background:var(--l-card);border:1px solid var(--l-line)}
 :root[data-look] .walk-tabs button {display:flex;justify-content:center;align-items:center;text-align:center;background:transparent;border:none;color:var(--l-muted);font:500 16px/1.45 var(--font-head);
   min-height:44px;padding:6px 2px;box-shadow:none;border-radius:12px;white-space:normal;min-width:0}
 :root[data-look] .walk-tabs button[aria-pressed=true],:root[data-look] .walk-tools .camp-link[aria-pressed=true]{background:var(--camp-pin);color:#fff}
@@ -31,7 +31,7 @@
 :root[data-look] .walk-tools button.camp-link {padding-inline:10px;min-height:44px;border-radius:11px}
 .walk-script,.walk-empty {display:grid;justify-items:center;gap:12px;text-align:center;overflow-wrap:anywhere;text-wrap:balance}
 .walk-script {font:500 20px/1.55 var(--font-body)}
-.walk-script span {color:var(--l-green)}
+.walk-script>span {color:var(--l-green)}
 .walk-empty h2 {font:600 24px/1.5 var(--font-head)}
 @media(prefers-reduced-motion:no-preference) {
   .walk-room:is([data-phase=cue],[data-phase=model]) .walk-buttons button.walk-play {animation:walk-pulse 1.8s infinite ease-out}
@@ -53,4 +53,41 @@
   :root[data-look] .walk-tabs button {font-size:12px}
   .walk-tools {gap:6px}
   :root[data-look] .walk-tools button.camp-link {padding-inline:4px;font-size:13px}
+}
+
+.walk-local {display:grid;gap:12px;min-width:0}
+.walk-local label {display:inline-flex;align-items:center;gap:6px;font:500 15px/1.45 var(--font-head);color:var(--l-green);flex:none}
+.walk-local small {color:var(--l-muted)}
+:root[data-look] .walk-local select {
+  flex:1;width:100%;min-width:0;min-height:44px;padding:9px 12px;text-overflow:ellipsis;
+  border-radius:13px;background:var(--l-card);color:var(--l-ink);
+  border:1px solid var(--l-line);font:500 16px/1.5 var(--font-head)
+}
+.walk-modes {display:flex;gap:8px;justify-content:center}
+:root[data-look] .walk-modes button {
+  flex:1;display:block;min-width:0;min-height:44px;font:500 15px/1.45 var(--font-head);
+  color:var(--l-muted);background:transparent;box-shadow:none;
+  padding:5px 3px;border-radius:14px;border:1px solid var(--l-line);white-space:normal
+}
+:root[data-look] .walk-modes button[aria-pressed=true] {background:var(--l-tag);border-color:var(--l-green);color:var(--l-green)}
+.walk-art progress {display:block;width:min(100%,210px);height:5px;border:0;border-radius:6px;overflow:hidden;
+  appearance:none;background:#ffffff3d;accent-color:#ffda8f}
+.walk-art progress::-webkit-progress-bar {background:transparent}
+.walk-art progress::-webkit-progress-value {background:#ffda8f;border-radius:5px}
+.walk-art progress::-moz-progress-bar {background:#ffda8f;border-radius:5px}
+.walk-room .walk-art>div {min-width:0;width:65%}
+.walk-room .walk-card,.walk-room .walk-deck,.walk-room .walk-tabs {min-width:0}
+@media(max-width:560px) {
+  .walk-local label {font-size:13px;gap:4px}
+  :root[data-look] .walk-local select {font-size:14px;padding-inline:7px}
+  .walk-local,.walk-local .camp-row {gap:8px}
+  :root[data-look] .walk-modes button {font-size:14px}
+  .walk-modes {gap:6px}
+  :root[data-look] .walk-tabs:has(button:nth-child(5)) button {font-size:13px}
+}
+@media(max-width:385px) {
+  :root[data-look] .walk-tabs:has(button:nth-child(5)) button {font-size:12px;padding-inline:0}
+  .walk-tabs {gap:1px;padding:4px}
+  .walk-local label svg {display:none}
+  :root[data-look] .walk-modes button {font-size:13px}
 }

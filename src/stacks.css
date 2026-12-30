@@ -103,6 +103,7 @@
 .bound-cover .bound-art-a::before{background-image:url(./library-print-a.webp)}
 .bound-cover .bound-art-b::before{background-image:url(./library-print-b.webp)}
 .bound-cover .bound-art-c::before{background-image:url(./library-print-c.webp)}
+.bound-cover .bound-art-d::before{background-image:url(./library-print-d.webp)}
 .bound-cover .bound-kind{justify-content:space-between;font-size:5.25cqw;letter-spacing:.1em;font-weight:500}
 .bound-cover .bound-kind::after{content:"✦";font-size:6.2cqw;line-height:1}
 .bound-cover.bound-tint-0{--cloth:#203e56}

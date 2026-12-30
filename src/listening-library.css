@@ -86,3 +86,8 @@
   :root[data-look] button.listen-first{padding-inline:5px;font-size:13px}
   .listen-library .folio-results .camp-row h2 small{font-size:13px}
 }
+
+.listen-source .listen-picture {
+  width:48px;height:48px;border-radius:9px;flex:none;box-shadow:var(--camp-shadow);
+  background-image:url(./library-print-d.webp);background-size:400% 400%;
+}

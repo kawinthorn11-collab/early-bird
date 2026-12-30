@@ -1,6 +1,6 @@
 import type { Book } from './reading';
 
-// The three sheets contain sixteen original illustrations each, in row-major order.
+// The four sheets contain sixteen original illustrations each, in row-major order.
 // Names keep the subject choices readable. Publisher covers use their own images.
 const pictures=[
   'piggy', 'paycheck', 'storybook', 'lamp',
@@ -15,10 +15,22 @@ const pictures=[
   'glacier', 'wave', 'rainbow', 'river',
   'mailbox', 'typewriter', 'palette', 'radio',
   'towels', 'cloche', 'bus', 'city',
+  'soup', 'cat', 'football', 'coach',
+  'heart', 'shoes', 'goat', 'meadow',
+  'jump', 'brush', 'porch', 'mittens',
+  'fire', 'fruit', 'cow', 'prints',
 ] as const;
 type Picture=typeof pictures[number];
 
+const storyArt:Record<string,Picture>={
+  'pdf-supper':'soup','pdf-cat-search':'cat','pdf-soccer-star':'football','pdf-leaving-home':'coach',
+  'pdf-feelings':'heart','pdf-school-clothes':'shoes','pdf-animal-sounds':'goat','pdf-weather-book':'meadow',
+  'pdf-my-body':'jump','pdf-hair-styles':'brush','pdf-little-brother':'porch','pdf-two':'mittens',
+  'pdf-fire-light':'fire','pdf-making-amends':'fruit','pdf-tingi':'cow','pdf-denali-tracks':'prints',
+};
+
 function selectArt(book:Book,seed:number):Picture {
+  if (Object.hasOwn(storyArt,book.id)) return storyArt[book.id];
   const subject=(book.title+' '+book.pdf?.term).toLowerCase();
   const pick=(...options:Picture[])=>options[seed%options.length];
   switch(book.category){
@@ -86,6 +98,7 @@ function selectArt(book:Book,seed:number):Picture {
 
 function editionKindLabel(book: Book) {
   if (!book.pdf) return 'ILLUSTRATED';
+  if (book.pdf.document === 'picture') return 'PICTURE BOOK';
   if (book.pdf.document === 'activity') return 'ACTIVITY';
   if (book.pdf.document === 'module') return 'WORKBOOK';
   if (book.style === 'textbook') return 'TEXTBOOK';
@@ -102,6 +115,6 @@ export function printDesign(book:Book) {
   const seed=parseInt(book.pdf!.sha256.slice(0,4),16);
   const index=pictures.indexOf(selectArt(book,seed));
   // The tints have independent seeds so neighbouring volumes can share a scene.
-  return { kind:editionKindLabel(book), sheet:['a','b','c'][Math.floor(index/16)], tint:seed%3,
+  return { kind:editionKindLabel(book), sheet:['a','b','c','d'][Math.floor(index/16)], tint:seed%3,
     position:(index%4)*100/3+'% '+(Math.floor(index/4)%4)*100/3+'%' };
 }

@@ -157,6 +157,7 @@ def main():
     parser.add_argument('--partial',action='store_true',help='Inspect available scores without writing editions')
     inputs = parser.add_mutually_exclusive_group()
     inputs.add_argument('--book')
+    inputs.add_argument('--pictures',action='store_true',help='Align only narrated PDF pictures')
     inputs.add_argument('--lessons', action='store_true', help='Use course, restaurant and game lines instead of books')
     args = parser.parse_args()
     if args.write and args.partial:
@@ -164,19 +165,22 @@ def main():
     vocab = json.loads((args.scratch/'w2v/vocab.json').read_text())
     if args.lessons:
         return align_lessons(args, vocab)
-    books = json.loads(Path('content/library.json').read_text())
+    if args.pictures:
+        books = [b for b in json.loads(Path('content/editions.json').read_text()) if b['pdf'].get('document')=='picture']
+    else:
+        books = json.loads(Path('content/library.json').read_text())
     editions = []
     review = {}
     for book in sorted(books,key=lambda b:(not b.get('original'),b['id'])):
         name = book['id']
         if args.book and args.book!=name:
             continue
-        root = Path('public/books')/name
-        ed = root/'pages.json'
+        root = Path('public/books/pictures' if args.pictures else 'public/books')/name
+        ed = Path('content/picture-readings')/(name+'.json') if args.pictures else root/'pages.json'
         data = json.loads(ed.read_text())
         data.pop('timing',None)
         timing = []
-        for n,page in enumerate(data['pages'],start=1):
+        for n,page in enumerate(data['pages'],start=2 if args.pictures else 1):
             k = f'{name}-{n}'
             path = args.scratch/'logits'/f'{k}.npz'
             if args.partial and not path.exists():
@@ -194,7 +198,7 @@ def main():
         editions.append((ed,data,timing))
     if not review:
         parser.error('No matching scores')
-    (args.scratch/'review.json').write_text(json.dumps(review,ensure_ascii=False))
+    (args.scratch/('pictures-review.json' if args.pictures else 'review.json')).write_text(json.dumps(review,ensure_ascii=False))
     if args.write:
         for path,data,timing in editions:
             head = json.dumps(data,ensure_ascii=False,indent=2)[:-2]

@@ -442,3 +442,27 @@
   .review-ready p { font-size:16px; }
   .course-review .quiz-top { font-size:14px; }
 }
+
+/* Keep opening a chapter and trying its sound as separate, labelled actions. */
+.chapter-list li[data-sample=true] {position:relative; min-width:0}
+:root[data-look] .chapter-list li[data-sample=true] > button:first-child {padding-right:81px}
+:root[data-look] .chapter-list button.camp-sample {
+  position:absolute;top:50%;right:16px;translate:0 -50%;
+  min-width:48px;min-height:48px;width:48px;height:48px;
+  padding:0;gap:0;display:grid;place-items:center;
+  color:var(--l-green);background:var(--l-tag);border:1px solid transparent;
+  border-radius:15px;box-shadow:none;
+}
+:root[data-look] .chapter-list button.camp-sample:is(:hover,:focus-visible) {
+  border-color:var(--l-green);background:var(--l-card)
+}
+.chapter-list button.camp-sample span {display:none}
+.chapter-list button.camp-sample>svg {display:block;width:21px;height:21px}
+@media(max-width:640px) {
+  :root[data-look] .chapter-list li[data-sample=true] > button:first-child {padding-right:62px}
+  :root[data-look] .chapter-list button.camp-sample {min-height:44px;min-width:44px;width:44px;height:44px;right:10px}
+  .chapter-list button:has(.chapter-score:not(:empty)) i {display:none}
+}
+@media(max-width:390px) {
+  .chapter-list li[data-sample=true] button i {display:none}
+}

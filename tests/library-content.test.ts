@@ -11,7 +11,7 @@ const catalog = readFileSync('public/books/catalog.csv', 'utf8').trim().split('\
 assert.equal(catalog.length, BOOKS.length);
 let pages = 0, overrides = 0;
 assert.ok(BOOKS.length >= 212);
-assert.ok(ALL_BOOKS.length >= 550);
+assert.ok(ALL_BOOKS.length >= 600);
 assert.equal(BOOKS.filter(b => b.original).length, 12);
 assert.equal(PDF_BOOKS.filter(b => b.series === 'field').length, 96);
 assert.equal(new Set(BOOKS.map(b => b.id)).size, BOOKS.length);
@@ -21,13 +21,13 @@ assert.equal(new Set(BOOKS.filter(b => !b.original).map(b => b.category)).size, 
 assert.equal(new Set(ALL_BOOKS.map(b => b.category)).size, Object.keys(GENRES).length);
 assert.equal(new Set(BOOKS.map(b => b.style)).size, 7);
 assert.equal(new Set(ALL_BOOKS.map(b => b.style)).size, Object.keys(STYLES).length);
-assert.ok(PDF_BOOKS.length >= 338, `Expected >= 338 PDF books, got ${PDF_BOOKS.length}`);
+assert.ok(PDF_BOOKS.length >= 388, `Expected >= 388 PDF books, got ${PDF_BOOKS.length}`);
 assert.ok(BOOKS.length + PDF_BOOKS.filter(b => b.pages <= 250).length >= 199, 'Expected ~200 core illustrated books');
 assert.equal(SHELF_ORDER.length, ALL_BOOKS.length);
 assert.deepEqual(new Set(SHELF_ORDER),new Set(ALL_BOOKS));
 assert.equal(TOPIC_SHORTCUTS.length, 3);
 const guided = PDF_BOOKS.filter(b => b.pdf?.start);
-assert.equal(guided.length, 145);
+assert.equal(guided.length, 195);
 assert.equal(ALTERNATE_EDITIONS.length, 5);
 for (const alternate of ALTERNATE_EDITIONS) {
   const main = findBook(alternate.alternateOf!)!;
@@ -53,10 +53,10 @@ for (const b of [...PDF_BOOKS,...ALTERNATE_EDITIONS]) {
   assert.ok(GENRES[b.category] && STYLES[b.style]);
   assert.ok(b.question.endsWith('?') && b.answer.length > 10 && b.hook.toLowerCase().includes(f.term));
   assert.match(f.sha256, /^[0-9a-f]{64}$/);
-  assert.ok(f.bytes > 10000 && b.words > 80 && b.pages > 2 && f.meaning.length > 6 && f.publisher);
+  assert.ok(f.bytes > 10000 && b.words > (f.document==='picture'?15:80) && b.pages > 2 && f.meaning.length > 6 && f.publisher);
   const { hostname, protocol, pathname, searchParams } = new URL(f.url);
   assert.equal(protocol, 'https:');
-  assert.ok(hostname.endsWith('.gov') || ['openlibrary-repo.ecampusontario.ca','www.cci.health.wa.gov.au'].includes(hostname));
+  assert.ok(hostname.endsWith('.gov') || ['openlibrary-repo.ecampusontario.ca','www.cci.health.wa.gov.au','storybookscanada.ca'].includes(hostname));
   assert.ok(pathname.toLowerCase().endsWith('.pdf') ||
     (hostname === 'irma.nps.gov' && searchParams.get('filename')?.toLowerCase().endsWith('.pdf')), b.id);
 }
@@ -127,7 +127,7 @@ const escapeCell = (v:string) => /[",]/.test(v)?'"'+v.replaceAll('"','""')+'"':v
 for(const b of ALL_BOOKS){
   const row=rows.find(line=>line.includes('/#/read/'+b.id+','));
   assert.ok(row?.endsWith(','+(b.pdf?.start??1)+','+escapeCell(b.question)),b.id+' reading prompt');
-  if(b.pdf?.author) assert.ok(row?.includes(','+escapeCell(b.pdf.author)+',,'),b.id+' author');
+  if(b.pdf?.author) assert.ok(row?.includes(','+escapeCell(b.pdf.author)+','+escapeCell(b.pdf.illustrator??'')+','),b.id+' author');
 }
 assert.ok(Object.keys(more).length >= 20000, `Expected >= 20,000 english-plus entries, got ${Object.keys(more).length}`);
 for (const probe of ['procrastination','burnout','anxiety','overwhelmed','tipping','colleague','mortgage','hospitality','itinerary','glacier','resilient','sustainable']) {

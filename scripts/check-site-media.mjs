@@ -7,7 +7,9 @@ import { storySupport } from './tts/story-support.mjs';
 import { termSupport } from './tts/term-support.mjs';
 import { termJobs } from './tts/term-jobs.mjs';
 import { campusJobs } from './tts/campus-jobs.mjs';
+import { pictureJobs } from './tts/picture-jobs.mjs';
 import { readerJobs } from './tts/reader-jobs.mjs';
+import { focusRecordings } from './practice-media.mjs';
 import { echoJobs } from './tts/echo-jobs.mjs';
 
 const dir = process.argv[2] ?? 'dist';
@@ -37,12 +39,13 @@ for (const track of ['cafe', 'sky', 'trail']) expected.add('camp/' + track + '.m
 for (const scene of ['grammar', 'ielts', 'shift', 'slang', 'sound', 'talk', 'toeic', 'vocab']) expected.add('camp/scenes/' + scene + '.webp');
 
 for (const pose of ['talk','think','wow','calm']) expected.add('art/marco-'+pose+'.png');
+const shared=json('content/shared-illustrations.json');
 const pics = json('content/b2/pics.json'), art = json('content/b2/art.json');
 for (const id of Object.keys(json('content/b2/fieldwork.json'))) {
   expected.add('sheets/' + id + '.pdf');
   for (const key of ['course', 'meanings']) expected.add('denali/' + key + '/' + id + '.webm');
   for (const key of ['prompt', 'reply']) expected.add('denali/minute/' + id + '-' + key + '.webm');
-  const illustrations = art[id]?.length ? art[id].map(file=>file.replace(/\.jpg$/,'.webp')) : pics[id].filter(Boolean).map(p => 'pics/' + p.file.replace(/\.jpg$/, '.webp'));
+  const illustrations = art[id]?.length ? art[id].map(file=>(shared[file]??file).replace(/\.jpg$/,'.webp')) : pics[id].filter(Boolean).map(p => 'pics/' + p.file.replace(/\.jpg$/, '.webp'));
   for (const file of illustrations) expected.add(file);
 }
 for (const {out} of echoJobs().values()) expected.add(out.slice('public/'.length));
@@ -64,13 +67,14 @@ for (const { id, pages, original } of json('content/library.json')) {
     throw Error('Missing read-along timing for '+id);
   }
   for (let n = 1; n <= pages; n++) {
-    expected.add(prefix + n + '.jpg');
+    const image=prefix + n + '.jpg';
+    expected.add(shared[image]??image);
     expected.add(prefix + n + '.webm');
   }
   if (original) for (const key of ['phrase', 'question', 'answer']) expected.add(prefix + key + '.webm');
 }
 const editions = json('content/editions.json');
-for (const { out } of readerJobs(editions)) expected.add(out.slice('public/'.length));
+for (const { out } of [...pictureJobs(editions),...readerJobs(editions)]) expected.add(out.slice('public/'.length));
 for (const { id, pdf, cover } of editions) {
   if (cover) expected.add('books/' + cover);
   if (pdf.url.startsWith('https://files.eric.ed.gov/')) expected.add('books/spacing/' + id + '.json');
@@ -94,6 +98,7 @@ for (const path of practice.shell) {
   expected.add(path);
 }
 const recordings=[...expected].filter(p=>/^(?:echo|denali\/(?:course|meanings|minute))\/.+\.webm$/.test(p));
+recordings.push(...focusRecordings());
 if (!recordings.length || Object.keys(practice.audio).length!==recordings.length) throw Error('Incomplete practice audio manifest');
 for (const path of recordings) {
   const digest='sha256-'+createHash('sha256').update(readFileSync(join(dir,path))).digest('base64');
@@ -102,9 +107,23 @@ for (const path of recordings) {
 console.log('Offline practice: '+practice.shell.length+' app files, '+recordings.length+' verified recordings.');
 const missing = [...expected].filter(path => !files.get(path));
 if (missing.length) throw Error(missing.length + ' missing/empty site files:\n' + missing.slice(0, 30).join('\n'));
-for(const sheet of ['a','b','c']){
+for (const book of json('content/editions.json').filter(b=>b.pdf.document==='picture')) {
+  const bytes=readFileSync(join(dir,'books/pictures',book.id+'.pdf'));
+  if (bytes.length!==book.pdf.bytes || createHash('sha256').update(bytes).digest('hex')!==book.pdf.sha256) {
+    throw Error('Unexpected picture edition '+book.id);
+  }
+}
+if (!files.get('books/pictures/CREDITS.md')) throw Error('Missing picture credits');
+for(const sheet of ['a','b','c','d']){
   if(![...files.keys()].some(file=>file.startsWith('assets/library-print-'+sheet+'-') && file.endsWith('.webp'))){
     throw Error('Missing library jacket illustrations '+sheet);
+  }
+}
+for (const [path,target] of Object.entries(shared)) {
+  const dest=target.startsWith('art/')?target.replace(/\.jpg$/,'.webp'):target;
+  if (!files.has(dest) || files.has(path)) throw Error('Invalid shared image '+path);
+  if (path.startsWith('books/') && !readFileSync(join('public',path)).equals(readFileSync(join(dir,dest)))) {
+    throw Error('Page image changed '+path);
   }
 }
 const bytes = [...files.values()].reduce((a, b) => a + b, 0);

@@ -30,6 +30,16 @@ def verify_files(directory):
                 raise ValueError(f'Unexpected {name}. Use the revision in scripts/books/README.md.')
 
 
+def picture_pages():
+    for book in json.loads(Path('content/editions.json').read_text()):
+        if book['pdf'].get('document') != 'picture':
+            continue
+        root = Path('public/books/pictures') / book['id']
+        data = json.loads((Path('content/picture-readings') / (book['id']+'.json')).read_text())
+        for n, text in enumerate(data['pages'], start=2):
+            yield book['id'], n, text, root / f'{n}.webm'
+
+
 def record_pages():
     books = json.loads(Path('content/library.json').read_text())
     for book in sorted(books, key=lambda b: (not b.get('original'), b['id'])):
@@ -82,6 +92,7 @@ def main():
     parser.add_argument('--limit',type=int)
     inputs = parser.add_mutually_exclusive_group()
     inputs.add_argument('--book')
+    inputs.add_argument('--pictures',action='store_true',help='Narrated PDF story pages, excluding the cover and credits')
     inputs.add_argument('--lessons', action='store_true', help='Course, restaurant and listening game instead of books')
     args=parser.parse_args()
     torch.set_num_threads(2)
@@ -94,8 +105,9 @@ def main():
     t=time.monotonic()
     count=0
     elapsed=0
+    lines = lesson_lines if args.lessons else picture_pages if args.pictures else record_pages
     with torch.inference_mode():
-        for book, page, text, file in (lesson_lines() if args.lessons else record_pages()):
+        for book, page, text, file in lines():
             if args.book and book!=args.book:
                 continue
             path=destination/f'{book}-{page}.npz'

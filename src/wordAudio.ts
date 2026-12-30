@@ -1,4 +1,5 @@
 import { audioKey, type AudioRange } from './audio';
+import { pictureLine, picturePage } from './pictureReadings';
 import { findBook } from './bookCatalog';
 import { storyDefinition, storyPronunciation } from './storyAudio';
 import clips from '../content/story-clips.json';
@@ -14,8 +15,8 @@ import diner from '../content/diner.json';
 const shifts=new Map(Object.entries(cues).map(([id,{meaning}])=>[id,meaning]));
 for (const ticket of diner.orders) shifts.set(ticket.id,ticket.meaning);
 
-// Only known app-authored material has a studio recording. Personal writing and PDF
-// passages have no generated file name and use local reading when available.
+// Only known app-authored material has a studio recording. Personal writing and unreviewed
+// PDF passages have no generated file name and use local reading when available.
 export function practiceRecording(id:string,line:string) {
   const b=findBook(id);
   if (b?.pdf && [b.hook,b.question,b.answer].includes(line)){
@@ -25,6 +26,7 @@ export function practiceRecording(id:string,line:string) {
 
 const windows=new Map<string,number[]>(Object.entries(clips));
 export function cardRange(card:WordExample):AudioRange|undefined {
+  if (card.book?.startsWith('pdf-')) return pictureLine(card.book,card.page,card.sentence)?.range;
   if (!card.book || !/^\d{4}$/.test(card.book) || !Number.isSafeInteger(card.page) || card.page<1 || typeof card.sentence!=='string') return;
   const span=windows.get(audioKey('story',card.book+'|'+card.page+'|'+card.sentence));
   if (span && span.length===2 && span[0]>=0 && span[1]>span[0]) return [span[0],span[1]];
@@ -33,7 +35,7 @@ export function cardRange(card:WordExample):AudioRange|undefined {
 // Reuse the same recordings in the notebook, cloze sprint and walk radio.
 export function cardAudio(card:WordExample) {
   if (card.role) return roleRecording(card);
-  if (card.book?.startsWith('pdf-')) return practiceRecording(card.book,card.sentence);
+  if (card.book?.startsWith('pdf-')) return cardRange(card) ? picturePage(card.book,card.page)?.src : practiceRecording(card.book,card.sentence);
   if (card.book && cardRange(card)) return 'books/'+card.book+'/'+card.page+'.webm';
   if (card.scene?.startsWith('bu-')) return campusAudio(card.scene,card.sentence);
   if (card.scene && shifts.has(card.scene)) return shiftAudio(card.scene,'line');

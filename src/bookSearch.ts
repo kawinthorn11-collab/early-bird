@@ -9,8 +9,16 @@ export const sections = {
 };
 export type Shelf = keyof typeof sections;
 export const shelves = Object.keys(sections) as Shelf[];
-export type Filters = { q: string; genre: string; style: string; level: string; shelf: Shelf; limit: number; sort: string };
-export const defaults: Filters = { q: '', genre: '', style: '', level: '', shelf: 'all', limit: 24, sort: 'pick' };
+export const workshopFormats = [
+  ['picture','หนังสือภาพ'], ['text','ตำรา'], ['practice','คู่มือและแบบฝึก'],
+] as const;
+export type WorkshopFormat = typeof workshopFormats[number][0];
+export function workshopFormat(book:Book):WorkshopFormat {
+  const doc=book.pdf?.document;
+  return doc==='picture' || doc==='text' ? doc : 'practice';
+}
+export type Filters = { format?: WorkshopFormat | ''; q: string; genre: string; style: string; level: string; shelf: Shelf; limit: number; sort: string };
+export const defaults: Filters = { format:'', q: '', genre: '', style: '', level: '', shelf: 'all', limit: 24, sort: 'pick' };
 
 const aliases: Partial<Record<Book['category'], string>> = {
   english: 'เรียนภาษาอังกฤษ grammar ภาษาอังกฤษพื้นฐาน ไวยากรณ์',
@@ -30,7 +38,8 @@ export const shelfItems = (shelf:Shelf) =>
   shelf === 'reading' || shelf === 'finished' || shelf === 'favorite' ? editions : SHELF_ORDER;
 const index = new Map(editions.map(b => [b.id, normalize([
   b.title, ...relatedEditions(b).map(x => x.title), b.category, GENRES[b.category], b.style, STYLES[b.style], aliases[b.category], b.level,
-  b.hook, b.pdf?.publisher, b.pdf?.author, b.pdf?.term, b.pdf ? 'pdf' : 'pdf เสียง audio ภาพ',
+  b.hook, b.pdf?.publisher, b.pdf?.author, b.pdf?.illustrator, b.pdf?.term,
+  b.pdf?.document==='picture' ? 'หนังสือภาพ รูปภาพ illustrated picture book เสียง audio' : '', b.pdf ? 'pdf' : 'pdf เสียง audio ภาพ',
   b.original ? 'denali stories เดนาลี อลาสก้า early bird pig shiba husky หมู ชิบะ ฮัสกี้' : '',
 ].join(' '))]));
 
@@ -40,7 +49,7 @@ export function onShelf(b: Book, shelf: Shelf, books: Progress['books']) {
     case 'workshop': return b.series === 'workshop';
     case 'denali': return !!b.original;
     case 'recent': return !!isFieldPick(b);
-    case 'audio': return !b.pdf;
+    case 'audio': return !b.pdf || b.pdf.document==='picture';
     case 'inline': return !needsPublisherReader(b);
     case 'pdf': return !!b.pdf;
     case 'favorite': return !!m?.favorite;
@@ -58,6 +67,7 @@ export function searchBooks(f: Filters, books: Progress['books']) {
   const result = shelfItems(f.shelf).filter(b =>
     (!f.level || b.level === f.level) && (!f.genre || b.category === f.genre)
       && (!f.style || b.style === f.style) && onShelf(b, f.shelf, books)
+      && (f.shelf!=='workshop' || !f.format || workshopFormat(b)===f.format)
       && query.every(word => index.get(b.id)?.includes(word)));
   if (f.sort === 'short') result.sort((a,b) => a.words - b.words || a.pages - b.pages);
   else if (f.sort === 'title') result.sort((a,b) => a.title.localeCompare(b.title));

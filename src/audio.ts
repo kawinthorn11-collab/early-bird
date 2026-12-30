@@ -91,7 +91,8 @@ export async function hasFile(voice: Voice, text: string, slow = false) {
 /** Speak text. Resolves when playback ends. */
 /** `alt`: another voice whose recorded file may be used when `voice` has none (before falling back to the browser voice). */
 export type AudioRange = readonly [startCs:number, endCs:number];
-type SpeakOpts = { range?: AudioRange; onUnavailable?:()=>void; onEnded?:()=>void; src?: string; onProgress?: (seconds:number|null)=>void; slow?: boolean; lang?: 'en' | 'th'; rate?: number; onStart?: (seconds: number) => void; alt?: Voice };
+export type RateControl = { current?: (value:number)=>void };
+type SpeakOpts = { rateControl?: RateControl; range?: AudioRange; onUnavailable?:()=>void; onEnded?:()=>void; src?: string; onProgress?: (seconds:number|null)=>void; slow?: boolean; lang?: 'en' | 'th'; rate?: number; onStart?: (seconds: number) => void; alt?: Voice };
 // Reading metadata tells us a duration, not whether the browser let the learner hear it.
 // The same player handles lesson recordings, quiz examples and the portable classroom.
 function playRecording(a:HTMLAudioElement, file:string, rate:number, opts:SpeakOpts, local?:Blob) {
@@ -131,6 +132,7 @@ function playRecording(a:HTMLAudioElement, file:string, rate:number, opts:SpeakO
       duckForSpeech(false);
       a.onplaying=a.onended=a.onerror=a.onwaiting=a.onstalled=a.onloadedmetadata=a.ontimeupdate=null;
       if(frame)cancelAnimationFrame(frame);
+      if (opts.rateControl) opts.rateControl.current=undefined;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
       opts.onProgress?.(null);
       if(result!=='done')a.pause();
@@ -143,6 +145,11 @@ function playRecording(a:HTMLAudioElement, file:string, rate:number, opts:SpeakO
       timeout=setTimeout(()=>done('unavailable'),15000);
     };
     releaseAudio=cancel;
+    // The control belongs to this recording alone, including local blob playback.
+    if (opts.rateControl) opts.rateControl.current=value=>{
+      if (releaseAudio!==cancel || !Number.isFinite(value) || value<0.5 || value>2) return;
+      a.playbackRate=rate=value;
+    };
     if (range) {
       a.onloadedmetadata=()=>{
         if (releaseAudio!==cancel) return;

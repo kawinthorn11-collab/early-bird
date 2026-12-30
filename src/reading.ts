@@ -24,10 +24,11 @@ export type Book = {
   jacket?: boolean;
   original?: boolean;
   series?: 'field'|'workshop';
+  volume?: number;
   alternateOf?: string;
   pdf?: {
-    publisher: string; source?: string; license?: string; author?: string;
-    document?: 'activity'|'module'|'text'; year?: number; prefersRelay?: boolean; directOnly?: boolean; rights?: string; term: string; meaning: string; url: string; bytes: number; sha256: string; start?: number; lesson?: string };
+    publisher: string; source?: string; license?: string; author?: string; illustrator?: string;
+    document?: 'activity'|'module'|'text'|'picture'|'guide'; year?: number; prefersRelay?: boolean; directOnly?: boolean; rights?: string; term: string; meaning: string; url: string; bytes: number; sha256: string; start?: number; lesson?: string };
 };
 export type Edition = {
   id: string; pages: string[]; timing?: number[][]; adapted?: boolean;
@@ -38,7 +39,7 @@ export type Edition = {
 
 export function initialPage(book: Book, mark?: BookMark, requested?: number) {
   if (requested && Number.isInteger(requested) && requested > 0 && requested <= book.pages) return requested;
-  return mark?.at ? Math.max(1, Math.min(book.pages, mark.page)) : book.pdf?.start ?? 1;
+  return mark?.at ? Math.max(1, Math.min(book.pages, mark.page)) : book.pdf?.document==='picture' ? 1 : book.pdf?.start ?? 1;
 }
 
 export function bookMark(p: Progress, id: string): BookMark {

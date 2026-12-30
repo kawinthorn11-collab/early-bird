@@ -2,6 +2,7 @@
 // slow recordings intact locally, including the ones replaced by a newer illustration.
 import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { relative, resolve, sep } from 'node:path';
+import { sharedIllustrations } from './shared-illustrations.mjs';
 import { audioKey } from './lib.mjs';
 
 const json=file=>JSON.parse(readFileSync(file,'utf8'));
@@ -54,11 +55,16 @@ export function planPublicFiles() {
 export async function stagePublicFiles(dir) {
   const {omit,manifest}=planPublicFiles();
   const source=resolve('public');
+  const shared=sharedIllustrations();
+  if (JSON.stringify(shared)!==JSON.stringify(json('content/shared-illustrations.json'))) {
+    throw Error('Illustrations changed. Check the new files before running node scripts/shared-illustrations.mjs --write.');
+  }
   // Production shelves use thumbs/<id>.webp. The complete original cover remains
   // in each downloadable PDF and the source tree. All reading pages keep their JPGs.
   const covers=new Set(json('content/editions.json').filter(b=>b.cover).map(b=>'books/'+b.cover));
   cpSync(source,dir,{recursive:true,filter:file=>{
     const path=relative(source,file).split(sep).join('/');
+    if (Object.hasOwn(shared,path)) return false;
     if (/^denali\/pete-punch-ch[123]\.webp$/.test(path)) return false;
     if (/^books\/\d{4}\/0\.jpg$/.test(path) || /^art\/.+\.jpg$/.test(path)) return false;
     if (path.startsWith('books/covers/') && !covers.has(path)) return false;
@@ -91,7 +97,7 @@ export async function stagePublicFiles(dir) {
   }
   const photos = readdirSync(resolve(source,'pics')).filter(file => file.endsWith('.jpg') && !omit.has('pics/'+file))
     .map(file=>'pics/'+file);
-  photos.push(...new Set(Object.values(json('content/b2/art.json')).flat().filter(file=>file.endsWith('.jpg'))));
+  photos.push(...new Set(Object.values(json('content/b2/art.json')).flat().filter(file=>file.endsWith('.jpg') && !Object.hasOwn(shared,file))));
   async function encodeNext() {
     let file;
     while ((file = photos.pop())) {

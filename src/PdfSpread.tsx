@@ -12,6 +12,7 @@ import { readingBlocks, spacedPdfItems, speechSegments, type SpacingHints } from
 import { readPublisherPdf } from './pdfStream';
 import { LocalEdition } from './LocalEdition';
 import { BookPractice } from './BookPractice';
+import { picturePage } from './pictureReadings';
 import { useStore } from './store';
 
 GlobalWorkerOptions.workerSrc = worker;
@@ -43,7 +44,10 @@ export async function publisherBytes(
   const signed = !!member && member !== 'guest';
   const source = (signal: AbortSignal) => fetch(url, { referrerPolicy: 'no-referrer', credentials: 'omit', signal });
   const relay = (signal: AbortSignal) => postLibrary(member!, { action: 'pdf', book: book.id }, signal);
-  const order = book.pdf?.directOnly || host === 'www.cci.health.wa.gov.au'
+  // The unchanged picture-book files are served on the app origin.
+  const picture = (signal: AbortSignal) => fetch(asset('books/pictures/'+book.id+'.pdf'),{credentials:'omit',signal});
+  const order = book.pdf?.document==='picture' ? [picture,source] :
+    book.pdf?.directOnly || host === 'www.cci.health.wa.gov.au'
     ? [source]
     : !signed
       ? [source]
@@ -95,11 +99,18 @@ type Props = {
   changeSize: ReactNode;
   onWord?: (pick: { word: string; sentence: string }) => void;
   onSwipe?: (dir: -1 | 1) => void;
+  onProgress: (seconds:number|null) => void;
+  exercise: ReactNode;
+  onMove: (page:number) => void;
 };
 
-export default function PdfSpread({ book, localCopy, onOpen, page, scale, onReady, renderText, changeSize, onWord, onSwipe }: Props) {
+export default function PdfSpread({ book, localCopy, onOpen, page, scale, onReady, renderText, changeSize, onWord, onSwipe, onProgress, exercise, onMove }: Props) {
   const { p } = useStore();
   const { member } = useLoans();
+  const pdf=book.pdf!;
+  const picture=pdf.document==='picture';
+  const narration=picturePage(book.id,page);
+  const [original, showOriginal]=useState(false);
   const [doc, setDoc] = useState<PDFDocumentProxy>();
   const spacing = useRef<SpacingHints>();
   const [error, fail] = useState(false);
@@ -119,6 +130,7 @@ export default function PdfSpread({ book, localCopy, onOpen, page, scale, onRead
   const pendingPage = useRef<number>();
   const nextEnabled = useRef(autoNextPage);
   nextEnabled.current = autoNextPage;
+  const rateControl = useRef<(value:number)=>void>();
   const currentRate = useRef(ttsRate);
   currentRate.current = ttsRate;
 
@@ -149,10 +161,13 @@ export default function PdfSpread({ book, localCopy, onOpen, page, scale, onRead
       for (let i = 0; i < blocks.length; i++) {
         setParagraph(i);
         // Short utterances avoid browser voice timeouts in long PDF paragraphs.
-        for (const text of speechSegments(blocks[i])) {
+        for (const text of narration ? [blocks[i]] : speechSegments(blocks[i])) {
           let ended = false;
           await speak(text, 'liam', {
-            rate:currentRate.current / .95,
+            src:narration?.src,
+            rateControl:narration ? rateControl : undefined,
+            onProgress:narration ? onProgress : undefined,
+            rate:narration ? currentRate.current : currentRate.current / .95,
             onEnded: () => { ended = true; },
             onUnavailable: () => { if (ttsSession.current === run) setSpeechError(true); },
           });
@@ -160,7 +175,7 @@ export default function PdfSpread({ book, localCopy, onOpen, page, scale, onRead
         }
       }
       if (onSwipe && nextEnabled.current) {
-        if (page < book.pages) pendingPage.current = page + 1;
+        if (page < book.pages - (picture ? 1 : 0)) pendingPage.current = page + 1;
         onSwipe(1);
       }
     } catch {
@@ -169,12 +184,13 @@ export default function PdfSpread({ book, localCopy, onOpen, page, scale, onRead
       if (ttsSession.current === run) setReadingAloud(false);
     }
   };
-  const pdf = book.pdf!;
   const loaded = shown?.page === page;
-  const blocks = loaded ? shown.blocks : [];
-  const overlays = loaded ? shown.overlays : [];
+  const blocks = !loaded ? [] : narration ? [narration.text] : picture ? [] : shown.blocks;
+  const overlays = loaded && (!picture || narration) ? shown.overlays : [];
   const snippet = blocks[paragraph] ?? '';
-  const wide = zoomPct > 100;
+  const hasIllustration=picture && page<book.pages;
+  const framed=hasIllustration && (!original || blind);
+  const wide = !framed && zoomPct > 100;
   useEffect(() => {
     if (pendingPage.current !== page || error || !nextEnabled.current) {
       pendingPage.current = undefined;
@@ -234,7 +250,7 @@ export default function PdfSpread({ book, localCopy, onOpen, page, scale, onRead
     if (!doc || !canvas) return;
     let live = true;
     let drawing: { cancel: () => void } | undefined;
-    show(undefined); setParagraph(0); hide(false); fail(false); onReady(0);
+    show(undefined); setParagraph(0); if (!narration) hide(false); fail(false); onReady(0);
     const run = async () => {
       const source = await doc.getPage(page);
       if (!live) return;
@@ -254,7 +270,7 @@ export default function PdfSpread({ book, localCopy, onOpen, page, scale, onRead
       const items = spacedPdfItems((text?.items ?? []).filter(x=>'str' in x), spacing.current?.[page]);
       const plain = items.map(x => 'str' in x ? x.str + (x.hasEOL ? '\n' : ' ') : '').join('');
       const cleanBlocks = readingBlocks(plain, book.id);
-      const fullContext = cleanBlocks.join(' ') || plain.replace(/\s+/g, ' ').trim();
+      const fullContext = narration?.text || cleanBlocks.join(' ') || plain.replace(/\s+/g, ' ').trim();
       const positions = Array.from(fullContext.matchAll(inkTokens));
       let position = 0;
 
@@ -308,11 +324,11 @@ export default function PdfSpread({ book, localCopy, onOpen, page, scale, onRead
   }, [doc, page, zoomPct, onReady, book.id]);
 
   const onTouchStart = (e: ReactTouchEvent) => {
-    if (e.touches.length !== 1 || zoomPct > 100) return;
+    if (e.touches.length !== 1 || wide) return;
     touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
   };
   const onTouchEnd = (e: ReactTouchEvent) => {
-    if (!touchStart.current || !onSwipe || zoomPct > 100) return;
+    if (!touchStart.current || !onSwipe || wide) return;
     const dx = e.changedTouches[0].clientX - touchStart.current.x;
     const dy = e.changedTouches[0].clientY - touchStart.current.y;
     touchStart.current = null;
@@ -322,12 +338,19 @@ export default function PdfSpread({ book, localCopy, onOpen, page, scale, onRead
   };
 
   return (
-    <section className={'pdf-spread eb-paper' + (wide ? ' pdf-wide' : '')}>
+    <section className={'pdf-spread eb-paper' + (wide ? ' pdf-wide' : '') + (picture ? ' picture-spread' : '')}>
       <div className="pdf-left">
-        <div className="eb-between pdf-toolbar">
+        {picture && <div className="picture-head">
+          {page>1 ? <button type="button" className="camp-link" onClick={()=>onMove(1)}><Icon name="book" size={16}/> หน้าปก</button>
+            : <small>{book.level} · {book.pages-2} หน้าเนื้อหา</small>}
+          {hasIllustration && !blind && <button type="button" className="camp-link" onClick={()=>showOriginal(!original)}>
+            <Icon name={original?'layers':'pdf'} size={17}/>{original?'ภาพขยาย':'PDF เต็มหน้า'}
+          </button>}
+        </div>}
+        {!framed && <div className="eb-between pdf-toolbar">
           <small>
             {localCopy ? 'PDF ในเครื่อง' : 'PDF'} · หน้า {page} / {book.pages}
-            {loaded && overlays.length > 0 && ' · แตะคำบนหน้า PDF ได้เลย'}
+            {loaded && !blind && overlays.length > 0 && !picture && ' · แตะคำบนหน้า PDF ได้เลย'}
           </small>
           <div className="pdf-zoom-group" role="group" aria-label="ขนาดหน้า PDF">
             {ZOOM_STEPS.map(z => (
@@ -342,8 +365,8 @@ export default function PdfSpread({ book, localCopy, onOpen, page, scale, onRead
               </button>
             ))}
           </div>
-        </div>
-        <div className="pdf-frame" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+        </div>}
+        <div className={'pdf-frame'+(framed?' picture-view':'')+(page===1?' picture-cover':'')} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
           {!loaded && !error && (
             <div className="pdf-load">
               <Icon name="pdf" size={28} />
@@ -379,10 +402,10 @@ export default function PdfSpread({ book, localCopy, onOpen, page, scale, onRead
           <div
             className="pdf-canvas-stage"
             hidden={!loaded || error}
-            style={{ width: zoomPct === 75 ? '75%' : zoomPct === 100 ? '100%' : `${zoomPct}%` }}
+            style={framed ? undefined : { width: zoomPct === 75 ? '75%' : zoomPct === 100 ? '100%' : `${zoomPct}%` }}
           >
             <canvas ref={sheet} aria-label={book.title + ' หน้า ' + page} />
-            {loaded && !error && onWord && overlays.length > 0 && (
+            {loaded && !error && !framed && onWord && overlays.length > 0 && (
               <div className="pdf-word-layer" aria-label="คำศัพท์ที่แตะได้บนหน้า PDF">
                 {overlays.map(sp => {
                   const fam = wordFamiliarity(pageWord(p,sp.word,book.id,page));
@@ -414,10 +437,36 @@ export default function PdfSpread({ book, localCopy, onOpen, page, scale, onRead
       </div>
 
       <div className="pdf-side">
-        <div className="eb-between">
-          <h2>อ่านและเก็บศัพท์ Eng→Eng</h2>
+        {picture && page===1 && <section className="picture-intro">
+          <small>หนังสือภาพพร้อมเสียง</small>
+          <h2 lang="en">{book.title}</h2>
+          <div className="picture-byline" lang="en">By {pdf.author} · Illustrated by {pdf.illustrator}</div>
+          <p>ฟังพร้อมภาพ แตะคำเพื่อดูความหมายภาษาอังกฤษหรือเก็บไว้ฝึกพูด</p>
+          <div className="eb-actions">
+            <button type="button" className="eb-primary" data-start-audio disabled={!loaded || error} onClick={()=>{
+              stopReadAloud();
+              setAutoNextPage(true);
+              pendingPage.current=page+1;
+              onSwipe?.(1);
+            }}><Icon name="headset" size={19}/> ฟังทั้งเรื่อง</button>
+            <button type="button" className="eb-tool" disabled={!loaded || error} onClick={()=>{
+              setAutoNextPage(false);
+              onSwipe?.(1);
+            }}>เริ่มอ่าน <Icon name="next" size={16}/></button>
+          </div>
+        </section>}
+        {picture && page===book.pages && <section className="picture-intro">
+          <small>ท้ายเรื่อง · {book.title}</small>
+          <h2>เล่าด้วยคำของตัวเอง</h2>
+          <p>ลองฟังคำถามแล้วตอบเป็นภาษาอังกฤษสั้น ๆ ก่อนดูตัวอย่าง</p>
+        </section>}
+        {(!picture || narration) && <div className="eb-between pdf-reading-title">
+          <h2>{picture ? 'ฟังแล้วอ่านตาม' : 'อ่านและเก็บศัพท์ Eng→Eng'}</h2>
+          {narration && <button className="eb-link" aria-pressed={blind} onClick={()=>hide(!blind)}>
+            {blind?'แสดงข้อความ':'ซ่อนข้อความ'}
+          </button>}
           {changeSize}
-        </div>
+        </div>}
         {spacing.current && snippet && <small className="pdf-scan">ข้อความจากไฟล์สแกนอาจสะกดผิด ลองเทียบกับภาพต้นฉบับก่อนเก็บคำ</small>}
         {snippet && (
           <div className="pdf-text">
@@ -430,13 +479,17 @@ export default function PdfSpread({ book, localCopy, onOpen, page, scale, onRead
                 onClick={() => readingAloud ? stopReadAloud() : void startReadAloud()}
               >
                 <Icon name={readingAloud ? 'wave' : 'headset'} size={16} />
-                <span>{readingAloud ? 'หยุดอ่าน' : 'ฟังอ่านหน้านี้'}</span>
+                <span>{readingAloud ? 'หยุดอ่าน' : 'ฟังหน้านี้'}</span>
               </button>
               <button
                 type="button"
                 className="pdf-rate-btn"
-                title="ปรับความเร็วเสียงอ่าน"
-                onClick={() => setTtsRate(r => (r === 0.8 ? 1 : r === 1 ? 1.15 : 0.8))}
+                title="ปรับความเร็วเสียงอ่าน" aria-label={'ความเร็วเสียงอ่าน '+ttsRate+' เท่า'}
+                onClick={() => {
+                  const value=ttsRate===0.8 ? 1 : ttsRate===1 ? 1.15 : 0.8;
+                  setTtsRate(value);
+                  rateControl.current?.(value);
+                }}
               >
                 {ttsRate}×
               </button>
@@ -450,13 +503,13 @@ export default function PdfSpread({ book, localCopy, onOpen, page, scale, onRead
                   พลิกอัตโนมัติ
                 </button>
               )}
-              <Listen line={snippet} title="ฟังย่อหน้านี้" />
-              <button className="eb-link" aria-pressed={blind} onClick={() => hide(!blind)}>
+              {!narration && <Listen line={snippet} title="ฟังย่อหน้านี้" />}
+              {!narration && <button className="eb-link" aria-pressed={blind} onClick={() => hide(!blind)}>
                 {blind ? 'แสดงข้อความ' : 'ซ่อนข้อความ'}
-              </button>
+              </button>}
             </div>
             {speechError && <p className="eb-audio-error" role="status">เครื่องนี้ยังอ่านหน้านี้ไม่สำเร็จ ลองฟังคำและประโยคฝึกด้านล่างได้</p>}
-            <div className="pdf-scroll" key={page + '-' + paragraph}>
+            <div className="pdf-scroll" data-page-text={narration ? page : undefined} key={page + '-' + paragraph}>
               {blind ? (
                 <button className="ink-blind" onClick={() => hide(false)}>ฟังแล้วพูดตาม · แตะเพื่อดูข้อความ</button>
               ) : (
@@ -470,11 +523,16 @@ export default function PdfSpread({ book, localCopy, onOpen, page, scale, onRead
                 <button className="eb-link" aria-label="ย่อหน้าถัดไป" disabled={paragraph + 1 >= blocks.length} onClick={() => { stopReadAloud(); setParagraph(n => n + 1); }}>ถัดไป →</button>
               </div>
             )}
-            <small>แตะคำบนหน้า PDF หรือในข้อความด้านบนเพื่อดูความหมายภาษาอังกฤษทันที</small>
+            {exercise}
+            {!blind && <small>{framed?'แตะคำเพื่อดูความหมายภาษาอังกฤษ':'แตะคำใน PDF หรือในข้อความเพื่อดูความหมายภาษาอังกฤษ'}</small>}
           </div>
         )}
-        {loaded && !snippet && <p>หน้านี้เป็นภาพหรือไม่มีข้อความให้เลือก ลองเก็บศัพท์จากประโยคฝึกด้านล่าง</p>}
-        <BookPractice book={book} renderText={renderText}/>
+        {loaded && !picture && !snippet && <p>หน้านี้เป็นภาพหรือไม่มีข้อความให้เลือก ลองเก็บศัพท์จากประโยคฝึกด้านล่าง</p>}
+        {picture && page<book.pages ?
+          <details className="picture-activity"><summary>ฝึกคำศัพท์และตอบคำถาม</summary>
+            {pdf.start && page!==pdf.start && <button type="button" className="camp-link" onClick={()=>onMove(pdf.start!)}>ไปหน้าแนะนำ {pdf.start} <Icon name="next" size={16}/></button>}
+            <BookPractice book={book} renderText={renderText}/>
+          </details> : <BookPractice book={book} renderText={renderText}/>}
       </div>
     </section>
   );

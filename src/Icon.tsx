@@ -1,5 +1,6 @@
 // A shared set of small outline marks for Early Bird's navigation and study controls.
 const paths = {
+  trash:'M3.5 6.5h17M9 6V3.5h6V6M6 7l1 13h10l1-13M10 10v7m4-7v7',
   snow:'M12 2v20M3.3 7l17.4 10m0-10L3.3 17M9 4l3 3 3-3m-6 16 3-3 3 3M4 11l4-1-1-4m10 12-1-4 4-1M4 13l4 1-1 4M17 6l-1 4 4 1',
   dice:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2Zm2 4h.1m10 10h.1M12 12h.1m4.9-5h.1m-10 10H7',
 

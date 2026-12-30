@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useStore } from './store';
 import { go, listState, openFromList, scrollStudy, studyY } from './ui';
 import { BOOKS, needsPublisherReader, TOPIC_SHORTCUTS } from './bookCatalog';
-import { defaults, sections, shelves, shelfItems, searchBooks, onShelf, type Filters, type Shelf } from './bookSearch';
+import { defaults, workshopFormats, workshopFormat, sections, shelves, shelfItems, searchBooks, onShelf, type Filters, type Shelf } from './bookSearch';
 import { bookUrl, GENRES, readMinutes, savedWords, STYLES, type Book } from './reading';
 import { todayISO } from './dates';
 import { Cover, Favorite, LoanShelf } from './BookControls';
@@ -22,7 +22,7 @@ function ShelfBook({ book, eager, open }: { book: Book; eager: boolean; open: ()
       <span className="camp-book"><Cover book={book} eager={eager}/></span>
       <span className="folio-meta"><b>{book.level}</b>
         <Icon name={book.pdf ? 'pdf' : 'headset'} size={15}/>
-        {book.pdf ? status === 'visitor' && needsPublisherReader(book) ? 'PDF ↗' : 'PDF' : 'เสียง'} · {book.pdf ? book.pages + ' หน้า' : readMinutes(book) + ' นาที'}
+        {book.pdf?.document==='picture' ? 'PDF + เสียง' : book.pdf ? status === 'visitor' && needsPublisherReader(book) ? 'PDF ↗' : 'PDF' : 'เสียง'} · {book.pdf ? book.pages + ' หน้า' : readMinutes(book) + ' นาที'}
       </span>
       <strong lang="en">{book.title}</strong>
       <small>{mark?.finished ? 'อ่านจบแล้ว' : mark?.at ? 'อ่านต่อหน้า ' + mark.page + ' / ' + book.pages : GENRES[book.category]}</small>
@@ -35,11 +35,12 @@ function ShelfBook({ book, eager, open }: { book: Book; eager: boolean; open: ()
 const primary: Shelf[] = ['all', 'workshop', 'denali', 'audio', 'pdf', 'favorite', 'reading'];
 const levels = [...new Set(BOOKS.map(b => b.level))].sort();
 
-export function Library({ subject }: { subject?: string }) {
+export function Library({ subject, format }: { subject?: string; format?:string }) {
   const { p } = useStore();
   const { status, loans } = useLoans();
   const [entry] = useState(() => listState('/books', {
     ...defaults, shelf: subject === 'workshop' ? 'workshop' as const : defaults.shelf,
+    format: subject==='workshop' ? workshopFormats.find(([k])=>k===format)?.[0] : undefined,
     genre: subject && Object.hasOwn(GENRES, subject) ? subject : '',
   }));
   const [f, set] = useState<Filters>(() => ({
@@ -49,12 +50,14 @@ export function Library({ subject }: { subject?: string }) {
   const words = savedWords(p);
   const due = words.filter(w => w.due <= todayISO()).length;
   const list = searchBooks(f, p.books);
+  const formats = f.shelf==='workshop' && f.format ? searchBooks({...f,format:''},p.books) : list;
   const filtered = Boolean(f.q || f.level || f.genre || f.style || f.shelf !== 'all' || f.sort !== 'pick');
   const open = (b: Book) => openFromList('/books', f, bookUrl(b.id));
   const count = (shelf: Shelf) => shelfItems(shelf).filter(b => onShelf(b, shelf, p.books)).length;
   const change = (patch: Partial<Filters>) => {
     const next = { ...f, limit: defaults.limit, ...patch };
-    const topic = next.shelf === 'workshop' ? 'workshop' : next.genre;
+    if (next.shelf!=='workshop') next.format='';
+    const topic = next.shelf === 'workshop' ? 'workshop'+(next.format?'/'+next.format:'') : next.genre;
     history.replaceState({ ...history.state, ebList: { shelf: '/books', filters: next } }, '', '#/books' + (topic ? '/' + topic : ''));
     set(next);
   };
@@ -137,7 +140,20 @@ export function Library({ subject }: { subject?: string }) {
         {filtered ? <button className="camp-link" onClick={() => change(defaults)}><Icon name="close" size={15}/>ล้างตัวกรอง</button>
           : <small>แตะปกเพื่ออ่าน · ระดับภาษาโดยประมาณ</small>}
       </div>
-      {f.shelf === 'workshop' && list.length > 0 && <p className="folio-workshop">เริ่มที่หน้าฝึกของแต่ละเล่ม ฟังตัวอย่าง แล้วลองตอบเป็นภาษาอังกฤษ · PDF ↗ เปิดที่เว็บผู้จัดทำ</p>}
+      {f.shelf === 'workshop' && <div className="folio-editions" role="group" aria-label="เลือกประเภท PDF">
+        {workshopFormats.map(([key,label])=>{
+          const matches=formats.filter(b=>workshopFormat(b)===key).length;
+          return <button type="button" key={key} aria-pressed={key===f.format} disabled={!matches && key!==f.format}
+            onClick={()=>change({format:f.format===key?'':key})}>
+            {label} <span>{matches}</span>
+          </button>;
+        })}
+      </div>}
+      {f.shelf === 'workshop' && list.length > 0 && <p className="folio-workshop">
+        {f.format==='picture'?'แตะปกเพื่อฟังทั้งเรื่อง หรือเลือกอ่านทีละหน้าและเก็บคำศัพท์':
+          'เริ่มที่หน้าฝึก ฟังตัวอย่าง แล้วลองตอบเป็นภาษาอังกฤษ'}
+        {status==='visitor' && list.some(needsPublisherReader) && <> · PDF ↗ เปิดที่เว็บผู้จัดทำ</>}
+      </p>}
       {list.length === 0 ? <div className="camp-paper folio-empty">
         <Companion size={118} pose="hello"/>
         <h3>{f.shelf === 'favorite' && !count('favorite') ? 'แตะหัวใจบนหนังสือเพื่อเก็บไว้ที่นี่'

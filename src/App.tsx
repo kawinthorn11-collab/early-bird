@@ -272,14 +272,14 @@ export default function App() {
     case 'check': page = <Checkpoint key={b} id={b} />; break;
     case 'journal': page = <Journal />; break;
     case 'path': page = b === 'review' ? <CourseReview /> : b === 'roles' ? <RoleShelf selected={c} jobKey={d} /> : b === 'videos' ? <VideoShelf selected={c} /> : <PathPage key={b} listing={b === 'find'} weekParam={Number(b === 'find' ? c : b)} />; break;
-    case 'books': page = b==='listen' || b==='phrases' ? <ListeningLibrary key={h} practice={b==='phrases'} start={c}/> : <Library subject={b} />; break;
+    case 'books': page = b==='listen' || b==='phrases' ? <ListeningLibrary key={h} practice={b==='phrases'} start={c}/> : <Library key={b+'-'+c} subject={b} format={c} />; break;
     case 'read': page = <Reader id={b} start={c} />; break;
     case 'words': page = <Words start={b} />; break;
     case 'mini': page = <Micro key={b} id={b} />; break;
     case 'shift': page = <Shift key={b} id={b} />; break;
     case 'ear': page = <EarGame chosen={b} key={b} />; break;
     case 'shift-loop': page = <ShiftBeatEngine key={h} mode={b} initial={c} />; break;
-    case 'radio': page = <WalkRadio start={b}/>; break;
+    case 'radio': page = <WalkRadio key={b+"-"+c} start={b} first={c}/>; break;
     case 'more': page = <MorePage find={() => setPal(true)} />; break;
     case 'account': page = <AccountPage section={b} bookId={c} />; break;
     case 'notion-done': page = <NotionDonePage payload={h.slice('/notion-done/'.length)} />; break;

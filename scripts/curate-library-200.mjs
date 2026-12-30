@@ -316,7 +316,7 @@ for (const [idx, b] of nextEditions.filter(b => !b.alternateOf).entries()) {
   allRows.push([
     keptPics.length + idx + 1, b.title, b.level, GENRES_TH[b.category] ?? b.category, STYLES_TH[b.style] ?? b.style,
     b.pages, b.words, b.sentence, b.hook, `${BASE_SITE}/#/read/${b.id}`, b.pdf.url,
-    b.pdf.author ?? '', '', b.pdf.source ?? b.pdf.url, b.pdf.license ?? b.pdf.rights ?? '',
+    b.pdf.author ?? '', b.pdf.illustrator ?? '', b.pdf.source ?? b.pdf.url, b.pdf.license ?? b.pdf.rights ?? '',
     b.series==='workshop'?'PDF มาใหม่':'PDF', b.pdf.publisher, b.pdf.start ?? 1, b.question,
   ].map(csvCell).join(','));
 }

@@ -15,7 +15,7 @@ export function canStoreDrills() {
 
 /** Use a local Blob so the native player can seek and request byte ranges even offline. */
 export function localDrillVoice(file:string) {
-  if (!/^(?:echo|denali\/(?:course|meanings|minute))\/[-\w]+\.webm$/.test(file) || !canStoreDrills()) return;
+  if (!/^(?:pronounce|echo|denali\/(?:course|meanings|minute))\/[-\w]+\.webm$/.test(file) || !canStoreDrills()) return;
   return caches.match(practiceUrl(file),{cacheName:DRILL_CACHE})
     .then(hit=>hit?.ok ? hit.blob() : undefined)
     .catch(()=>undefined); // Disabled or evicted storage falls back to streaming.

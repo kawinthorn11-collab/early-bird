@@ -1,3 +1,4 @@
+import { pictureLine, picturePage, pictureReading } from './pictureReadings';
 import { practiceRecording } from './wordAudio';
 import { LocalEdition } from './LocalEdition';
 import { BookPractice } from './BookPractice';
@@ -155,7 +156,7 @@ function WordPopover({ pick:token, meaning:definitionForWord, book, page, close,
         <blockquote className="eb-word-quote">
           <span lang="en">{target ? <>{target.before}<mark>{target.match}</mark>{target.after}</> : pick.sentence}</span>
           <div className="eb-actions">
-            <Listen line={pick.sentence} src={range ? 'books/'+book.id+'/'+page+'.webm' : book.pdf ? practiceRecording(book.id,pick.sentence) : undefined}
+            <Listen line={pick.sentence} src={range ? picturePage(book.id,page)?.src ?? 'books/'+book.id+'/'+page+'.webm' : book.pdf ? practiceRecording(book.id,pick.sentence) : undefined}
               title="ฟังประโยค" range={range} slow onProgress={range ? onProgress : undefined}/>
             {range && <button type="button" className="camp-link" onClick={practice} aria-haspopup="dialog">พูดตาม</button>}
           </div>
@@ -365,7 +366,9 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
   const settingsRef = useRef<HTMLDivElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const autoRun = useRef(0);
-  const along=useReadAlong(top,detail?.timing,s.followText!==false);
+  const picture=pictureReading(id);
+  const narrated=detail??picture;
+  const along=useReadAlong(top,narrated?.timing,s.followText!==false);
   const {follow}=along;
   const {current:visiblePage,jump}=useScrollPages(top,scrollMode && !end,page);
   const interrupt=()=>{
@@ -388,9 +391,9 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
     back==='/words'?['/words','สมุดศัพท์'] : back==='/books/phrases'?['/books/phrases','ด่านฟังวลี'] :
     back==='/books/listen'?['/books/listen','ผลการค้นหา']:['/books','ห้องสมุด'];
   const selected=(back==='/books/listen' || back==='/books/phrases') && !scrollMode && !preview && start===page ? history.state?.ebSeed?.sentence : undefined;
-  const target=useMemo(()=>detail && Number.isSafeInteger(selected) && selected>0
-    ? storyLines(detail.pages[page-1],detail.timing?.[page-1])[selected-1] : undefined,[detail,selected,page]);
-  const practiceButton=(n:number)=>detail?.timing?.[n-1]?.length ? (
+  const target=useMemo(()=>narrated && Number.isSafeInteger(selected) && selected>0
+    ? storyLines(narrated.pages[page-1],narrated.timing?.[page-1])[selected-1] : undefined,[narrated,selected,page]);
+  const practiceButton=(n:number)=>narrated?.timing?.[n-1]?.length ? (
     <button type="button" className="story-open" aria-haspopup="dialog" onClick={()=>practice(n,target?.start)}>
       <Icon name="speak" size={17}/>{target?(back==='/books/phrases'?'พูดตามประโยคนี้':'ฝึกประโยคที่ค้น'):'ฝึกทีละประโยค'}<Icon name="next" size={16}/>
     </button>
@@ -558,12 +561,12 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
   const pickedLine=pick && detail && pick.offset!==undefined && !book.pdf
     ? storyLines(detail.pages[pickedPage-1]??'',detail.timing?.[pickedPage-1]).find(c=>
         c.start<=pick.offset! && pick.offset!<c.end && c.line===pick.sentence)
-    : undefined;
+    : pick && picture ? pictureLine(id,pickedPage,pick.sentence,pick.offset) : undefined;
   const definitionKey = pick && wordKey(pick.word);
   const meaning = pick
-    ? (book.pdf && book.pdf.term === definitionKey
+    ? (picture?.senses?.[pickedPage]?.[definitionKey!] ?? (book.pdf && book.pdf.term === definitionKey
       ? book.pdf.meaning
-      : lookupGloss(pick.word, [detail?.usages?.[pickedPage]?.[pick.offset??-1], detail?.senses?.[pickedPage], gloss, more]))
+      : lookupGloss(pick.word, [detail?.usages?.[pickedPage]?.[pick.offset??-1], narrated?.senses?.[pickedPage], gloss, more])))
     : '';
 
   const typeSize = (
@@ -574,7 +577,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
   );
 
   const renderText = (sText: string) => (
-    <Ink text={sText} book={id} page={page} onWord={word => wordInfo(word.sentence === book.pdf?.term ? { ...word, sentence: book.hook } : word)} />
+    <Ink text={sText} book={id} page={page} found={picture?.pages[page-1]===sText ? target : undefined} onWord={word => wordInfo(word.sentence === book.pdf?.term ? { ...word, sentence: book.hook } : word)} />
   );
 
   const unread=scrollMode ? firstUnread(mark??{page,at:0,read:[]},pages):undefined;
@@ -648,13 +651,13 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                           />
                           <span>เลื่อนอ่านต่อเนื่อง</span>
                         </label>
-                        <label className="reader-set-check">
+                      </>
+                    )}
+                    {narrated && <label className="reader-set-check">
                           <input type="checkbox" checked={s.followText!==false}
                             onChange={e=>setSettings({followText:e.target.checked})}/>
                           <span>เลื่อนข้อความตามเสียง</span>
-                        </label>
-                      </>
-                    )}
+                    </label>}
                     <div className="reader-set-row">
                       <span>โหมดโฟกัส</span>
                       <StudyFocus compact />
@@ -710,7 +713,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
       ) : (
         <>
           {book.pdf?.year && <small className="edition-year">เอกสารปี {book.pdf.year} · ใช้ฝึกภาษา ข้อมูลบริการและราคาอาจเปลี่ยนไปแล้ว</small>}
-          {book.pdf?.start && !external && (
+          {book.pdf?.start && !external && !picture && (
             <nav className="read-start" aria-label="ทางลัดในหนังสือ">
               {page === book.pdf.start
                 ? <span><Icon name="save" size={16} /> หน้าแนะนำ {page} · <b lang="en">{book.pdf.term}</b></span>
@@ -748,6 +751,13 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                 renderText={renderText}
                 changeSize={typeSize}
                 onWord={wordInfo}
+                onProgress={follow(page)}
+                exercise={<>
+                  {target && <Listen line={target.line} src={picturePage(id,page)?.src}
+                    range={target.range} onProgress={follow(page,true)} title="ฟังประโยคที่ค้น"/>}
+                  {practiceButton(page)}
+                </>}
+                onMove={move}
                 onSwipe={onSwipe}
               />
             </Suspense>
@@ -919,8 +929,10 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
           {(!book.cover || book.jacket) && <p>ภาพปกในห้องสมุดออกแบบโดย Early Bird · <a href={book.cover ? bookCoverUrl(book) : book.pdf.url+'#page=1'} target="_blank" rel="noreferrer">ดูหน้าแรกของต้นฉบับ ↗</a></p>}
           {book.pdf.source && <p>
             <a href={book.pdf.source} target="_blank" rel="noreferrer">ต้นฉบับและรายชื่อผู้จัดทำ ↗</a>
-            {book.pdf.author && <> · <span lang="en">{book.pdf.author}</span></>}
+            {book.pdf.author && <> · ผู้เขียน <span lang="en">{book.pdf.author}</span></>}
+            {book.pdf.illustrator && <> · ภาพประกอบ <span lang="en">{book.pdf.illustrator}</span></>}
           </p>}
+          {picture && <p>Early Bird ถอดข้อความและเพิ่มเสียงสังเคราะห์พร้อมการเน้นคำตามสัญญาอนุญาตของเรื่องนี้ ไฟล์ PDF ยังคงต้นฉบับ</p>}
           {book.pdf.rights && <p lang="en">{book.pdf.rights}
             {book.pdf.license?.startsWith('https://creativecommons.org/licenses/') && <> · <a href={book.pdf.license} target="_blank" rel="noreferrer">License ↗</a></>}
           </p>}
@@ -942,13 +954,13 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
           book={book}
           range={pickedLine?.range}
           onProgress={follow(pickedPage,true)}
-          practice={()=>practice(pickedPage,pick.offset)}
+          practice={()=>{ setPick(undefined); practice(pickedPage,pick.offset??pickedLine?.start); }}
           close={() => { hush(); setPick(undefined); wordAnchor.current?.focus({preventScroll:true}); }}
         />
       )}
-      {studio && detail?.timing && <StoryStudio
-        title={book.title} page={studio.page} offset={studio.offset} src={'books/'+id+'/'+studio.page+'.webm'}
-        text={detail.pages[studio.page-1]} timing={detail.timing[studio.page-1]} close={()=>openStudio(undefined)}/>}
+      {studio && narrated?.timing && <StoryStudio
+        title={book.title} page={studio.page} offset={studio.offset} src={picturePage(id,studio.page)?.src??'books/'+id+'/'+studio.page+'.webm'}
+        text={narrated.pages[studio.page-1]} timing={narrated.timing[studio.page-1]} close={()=>openStudio(undefined)}/>}
     </div>
   );
 }

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { PICTURE_BOOKS, bookCoverUrl } from './bookCatalog';
+import { NARRATED_BOOKS, bookCoverUrl } from './bookCatalog';
 import { type StoryMatch, listeningIndex, listeningMatches } from './listeningSearch';
+import { printDesign } from './libraryPrint';
+import { picturePage } from './pictureReadings';
 import { excerptText } from './storyTiming';
 import { Icon } from './Icon';
 import { Companion } from './Companion';
@@ -12,8 +14,8 @@ import { StoryCredit } from './StoryCredit';
 import { PhraseTrail } from './PhraseTrail';
 import './listening-library.css';
 
-const levels=[...new Set(PICTURE_BOOKS.map(b=>b.level))].sort();
-const examples=['please','Can I','thank you','water','How much','Would you like','work','Where is','sorry'];
+const levels=[...new Set(NARRATED_BOOKS.map(b=>b.level))].sort();
+const examples=['please','chop','Can I','thank you','water','How much','Would you like','work','Where is','sorry'];
 const batch=12;
 type Index=ReturnType<typeof listeningIndex>;
 let cache:Index|undefined;
@@ -24,10 +26,11 @@ function Hit({item,open,listenFirst}:{item:StoryMatch;open:()=>void;listenFirst:
   const {book,edition:ed,page,line,from,to,range}=item;
   const text=excerptText(line);
   const offset=text===line || line.startsWith(text)?0:1;
-  const clip={line,src:'books/'+book.id+'/'+page+'.webm',range};
+  const clip={line,src:picturePage(book.id,page)?.src??'books/'+book.id+'/'+page+'.webm',range};
   return <article className="listen-hit">
     <button className="listen-source" type="button" onClick={open}>
-      <img src={bookCoverUrl(book)} alt="" loading="lazy" width={40} height={52}/>
+      {book.pdf ? <i aria-hidden="true" className="listen-picture" style={{backgroundPosition:printDesign(book).position}}/>
+        : <img src={bookCoverUrl(book)} alt="" loading="lazy" width={40} height={52}/>}
       <span><strong lang="en">{book.title}</strong><small>{book.level} · หน้า {page}</small></span>
       <Icon name="next" size={19}/>
     </button>
@@ -63,7 +66,7 @@ export default function ListeningLibrary({practice=false,start}:{practice?:boole
       .then(r=>{if(!r.ok)throw Error('Unavailable');return r.json();})
       .then(data=>{
         if (controller.signal.aborted) return;
-        cache=listeningIndex(data,PICTURE_BOOKS);
+        cache=listeningIndex(data,NARRATED_BOOKS);
         ready(cache);
       }).catch(()=>{if(!controller.signal.aborted)fail(true);});
     return ()=>controller.abort();
@@ -106,7 +109,7 @@ export default function ListeningLibrary({practice=false,start}:{practice?:boole
     <header className="folio-heading">
       <Companion pose="listen" size={112}/>
       <div><h1>ฟังจากหนังสือ</h1>
-        <p>{index ? index.length.toLocaleString('en-US')+' ประโยค · ' : ''}หนังสือภาพ {PICTURE_BOOKS.length} เล่ม</p>
+        <p>{index ? index.length.toLocaleString('en-US')+' ประโยค · ' : ''}หนังสือภาพ {NARRATED_BOOKS.length} เล่ม</p>
       </div>
     </header>
     <section className="folio-tools" aria-label="ค้นประโยค">

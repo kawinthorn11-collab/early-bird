@@ -24,7 +24,7 @@ for (const {id} of LESSON_STOPS) {
   assert.equal(tracks.length,new Set(tracks).size);
   let bytes=0;
   for (const file of tracks) {
-    assert.match(file,/^(?:denali\/(?:minute|course|meanings)|echo)\/[-\w]+\.webm$/);
+    assert.match(file,/^(?:denali\/(?:minute|course|meanings)|echo|pronounce)\/[-\w]+\.webm$/);
     files.add(file);
     bytes+=statSync('public/'+file).size;
     hashes[file]='sha256-'+createHash('sha256').update(readFileSync('public/'+file)).digest('base64');
@@ -40,10 +40,13 @@ for (const {id} of LESSON_STOPS) {
     assert.ok(requests.every(r=>r.credentials==='omit'&&r.cache==='reload'));
   }},tracks,hashes,url);
   assert.equal(calls,1);
-  assert.deepEqual(readyDrills(new Set(tracks.slice(0,-1))),[]);
+  const old=tracks.filter(f=>!f.startsWith('pronounce/'));
+  assert.equal(old.length,tracks.length-1);
+  assert.deepEqual(readyDrills(new Set(old)),[id]);
+  assert.deepEqual(readyDrills(new Set(old.slice(0,-1))),[]);
 }
 assert.equal(readyDrills(files).length,246);
-assert.equal(files.size,246*4+980);
+assert.equal(files.size,246*5+980);
 assert.equal(recordedIds(new Set(['denali/course/test.webm','bad/denali/course/C01.webm','echo/C01.webm'])).length,0);
 assert.deepEqual(drillFiles('__proto__'),[]);
 assert.ok(largest<150000,'unexpected size of a 1-minute audio download');
