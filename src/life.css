@@ -1,0 +1,55 @@
+.life-map{width:min(100%,1060px);margin:auto;grid-template-columns:minmax(0,1fr)}
+.life-poster,.life-scene{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--camp-radius);background:var(--l-hero)}
+.life-poster{display:grid;align-items:center;min-height:245px;padding:clamp(20px,4vw,48px);color:#fff}
+.life-poster>div{display:grid;justify-items:start;gap:9px}
+.life-poster>img,.life-back,.life-poster:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.life-poster:before{content:'';background:linear-gradient(90deg,#092e39ed,#092e3999 36%,transparent 77%);z-index:-1}
+.life-map .life-poster h1{font-size:clamp(29px,4vw,45px);color:white}
+.life-poster .day-eyebrow{color:#e7ffec;letter-spacing:.13em}
+:root[data-look] .life-poster .camp-action{background:white;color:#114b3e;box-shadow:0 3px 0 #c6e3da;margin-top:6px}
+.life-list,.life-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.life-groups{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.life-groups button{gap:7px}
+.life-groups small{font-size:13px;opacity:.88}
+:root[data-look] .camp-page .life-ticket{display:grid;grid-template-columns:30% minmax(0,1fr) auto;align-items:center;padding:0 15px 0 0;gap:16px;overflow:hidden;text-align:left;
+  background:var(--l-card);color:var(--l-ink);font:400 15px/1.52 var(--font-body)}
+.life-ticket img{width:100%;height:100%;object-fit:cover;object-position:76% center;min-height:115px}
+.life-ticket svg{color:var(--l-green)}
+.life-caption{display:grid;gap:4px;padding-block:13px;overflow-wrap:anywhere}
+.life-caption small{font:500 13px/1.48 var(--font-head);color:var(--l-green)}
+.life-caption b{font:600 18px/1.42 var(--font-head)}
+.life-caption>span{color:var(--l-muted)}
+.life-page{min-width:0}
+.life-talk{gap:13px}
+.life-scene{height:clamp(105px,22vw,158px);border-radius:14px}
+.life-scene .life-back{object-position:68% center}
+.life-scene .camp-buddy{position:absolute;bottom:-7px;right:15px;max-height:100%;max-width:30%;width:auto;filter:drop-shadow(0 4px 7px #0003)}
+.life-scene>span:nth-child(2){position:absolute;bottom:10px;left:10px;background:#10262eed;border-radius:9px;padding:6px 12px;font:500 14px/1.45 var(--font-head);color:white;max-width:64%}
+.life-note summary{cursor:pointer;color:var(--l-green);font:500 14px/1.52 var(--font-head)}
+.life-talk .day-listen .camp-link{font-size:14px}
+.life-talk .day-prompt .day-line{font-size:18px}
+.life-talk .day-chips button{flex:1;white-space:nowrap}
+.life-talk .day-listen .camp-link[aria-pressed=true]{text-decoration:underline}
+.life-recap .life-transcript{display:grid;gap:10px}
+.life-transcript>div{width:90%;display:grid;justify-items:start;gap:8px;padding:14px;background:var(--l-paper);border-radius:12px}
+.life-transcript>div:nth-child(even){justify-self:end;background:var(--l-tag)}
+.life-transcript p{font-size:18px}
+.life-recap h1{font-size:clamp(22px,3vw,27px)}
+@media(max-width:820px){
+ .life-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .life-list{grid-template-columns:1fr}
+ .life-poster>img{object-position:69% center}
+ .life-poster:before{background:linear-gradient(90deg,#072c3aed,#072c3a88 82%,#072c3a4d)}
+}
+@media(max-width:485px){
+ :root[data-look] .life-map .life-groups button,:root[data-look] .life-talk .life-modes button{font-size:14px;padding-inline:6px}
+ .life-groups button{gap:5px}
+ .life-groups small{font-size:12px}
+ :root[data-look] .camp-page .life-ticket{grid-template-columns:26% minmax(0,1fr) auto;gap:10px;padding-right:11px}
+ .life-caption b{font-size:16px}
+ .life-caption small{font-size:12px}
+ .life-poster{min-height:206px}
+ .life-ticket img{min-height:99px}
+ .life-map .life-poster .camp-action{font-size:15px}
+}
+@media(max-width:359px){.life-groups small{display:none}.life-episode .day-track>.camp-row b{white-space:nowrap}.life-talk .life-modes{gap:4px}}

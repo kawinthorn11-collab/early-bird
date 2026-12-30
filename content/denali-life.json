@@ -1,0 +1,1926 @@
+[
+ {
+  "id": "interview",
+  "label": "สัมภาษณ์งาน",
+  "title": "The first call",
+  "location": "Bangkok",
+  "scene": "bangkok",
+  "person": "Ben · Hiring lead",
+  "voice": "brian",
+  "level": "A2",
+  "goal": "เลือกงานที่อยากลอง แล้วบอกวิธีรับมือวันแรก",
+  "drill": "training",
+  "line": "Welcome! Would you rather learn to greet guests at the door or help prepare food in the kitchen?",
+  "question": "อยากเริ่มที่จุดไหนในร้าน",
+  "repair": "I'm calling to reserve a table.",
+  "miss": "We're talking about a job. Which role would you like to learn?",
+  "intro": "I'd like to เป็นวิธีบอกความต้องการที่สุภาพ ลองต่อท้ายด้วยสิ่งที่อยากทำ",
+  "paths": [
+   {
+    "reply": "I'd like to greet guests at the door.",
+    "keys": [
+     "greet",
+     "guests",
+     "door",
+     "host"
+    ],
+    "steps": [
+     {
+      "line": "A family walks in. What's the first thing you'd ask?",
+      "answer": "Hi! How many people are in your party?",
+      "needs": [
+       [
+        "how many",
+        "number of"
+       ],
+       [
+        "people",
+        "guests",
+        "party",
+        "you"
+       ]
+      ],
+      "wrong": "How much does the family cost?",
+      "tip": "ใช้ how many กับจำนวนคน และ party หมายถึงกลุ่มที่มาด้วยกัน"
+     },
+     {
+      "line": "There are five of us, and we have a baby. Can you check for a high chair?",
+      "answer": "I'll check for a high chair for your party of five.",
+      "needs": [
+       [
+        "five",
+        "5"
+       ],
+       [
+        "high chair",
+        "highchair"
+       ]
+      ],
+      "wrong": "I'll set a table for four.",
+      "tip": "ทวนจำนวนคนและของที่ต้องการก่อนลงมือ"
+     }
+    ]
+   },
+   {
+    "reply": "I'd love to help in the kitchen.",
+    "keys": [
+     "kitchen",
+     "prepare food",
+     "food prep"
+    ],
+    "steps": [
+     {
+      "line": "The chef speaks quickly. What do you say if you miss a step?",
+      "answer": "Could you repeat that step more slowly, please?",
+      "needs": [
+       [
+        "repeat",
+        "say",
+        "show",
+        "go over"
+       ],
+       [
+        "slowly",
+        "slower",
+        "again"
+       ]
+      ],
+      "wrong": "I already finished everything.",
+      "tip": "การขอให้ทวนเป็นทักษะสำคัญในครัว"
+     },
+     {
+      "line": "Of course. Wash your hands first, then put on clean gloves. Tell me the order.",
+      "answer": "I'll wash my hands first, then put on clean gloves.",
+      "needs": [
+       [
+        "wash"
+       ],
+       [
+        "hands"
+       ],
+       [
+        "gloves"
+       ]
+      ],
+      "wrong": "I'll get a clean apron first.",
+      "tip": "ใช้ first แล้วตามด้วย then เพื่อเรียงลำดับให้ชัด"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "visa",
+  "label": "คุยเรื่องโครงการ J-1",
+  "title": "The exchange interview",
+  "location": "Bangkok",
+  "scene": "ielts",
+  "person": "Alex · Interviewer",
+  "voice": "george",
+  "level": "B1",
+  "goal": "ฝึกตอบตามข้อมูลจริงในเอกสารของตัวละคร และขอให้ทวนเมื่อไม่แน่ใจ",
+  "drill": "repeat",
+  "line": "Tell me about your exchange program. Would you like to start with the purpose or with your plans after the summer?",
+  "question": "ตัวละครเป็นนักศึกษา BU ร่วมโครงการ Summer Work Travel และกลับมาเรียนต่อ",
+  "repair": "I'd like to talk about a restaurant menu.",
+  "miss": "I'm asking about your own program. Start with its purpose or your return plans.",
+  "intro": "ใช้ข้อมูลจำลองเฉพาะในบทนี้ เมื่อสัมภาษณ์จริงต้องตอบตามข้อเท็จจริงและเอกสารของคุณ",
+  "paths": [
+   {
+    "reply": "I'll start with the purpose of my exchange.",
+    "keys": [
+     "purpose",
+     "exchange",
+     "experience",
+     "culture"
+    ],
+    "steps": [
+     {
+      "line": "What do you hope to learn from the experience?",
+      "answer": "I want to learn about American culture and practice English.",
+      "needs": [
+       [
+        "culture",
+        "cultural"
+       ],
+       [
+        "english",
+        "language"
+       ]
+      ],
+      "wrong": "I'd like to order dinner.",
+      "tip": "บอกสิ่งที่อยากเรียนรู้ให้ชัดในหนึ่งประโยค"
+     },
+     {
+      "line": "And where does your program paperwork say you'll work?",
+      "answer": "My placement is at a restaurant in Alaska.",
+      "needs": [
+       [
+        "restaurant",
+        "dining"
+       ],
+       [
+        "alaska"
+       ]
+      ],
+      "wrong": "I haven't read the program details.",
+      "tip": "บอกสถานที่ตามเอกสารตัวอย่าง ถ้าจำไม่ได้ให้ขอตรวจเอกสาร"
+     }
+    ]
+   },
+   {
+    "reply": "I'll explain my return plans first.",
+    "keys": [
+     "return",
+     "back",
+     "study",
+     "classes"
+    ],
+    "steps": [
+     {
+      "line": "What will you do when the program ends?",
+      "answer": "I'll return to Thailand to continue my studies.",
+      "needs": [
+       [
+        "thailand",
+        "home"
+       ],
+       [
+        "study",
+        "studies",
+        "classes",
+        "university"
+       ]
+      ],
+      "wrong": "I would like to talk about the weather.",
+      "tip": "พูดแผนที่เกิดหลังโครงการด้วย will"
+     },
+     {
+      "line": "Where are you studying at the moment?",
+      "answer": "I'm a student at Bangkok University.",
+      "needs": [
+       [
+        "bangkok university",
+        "bu",
+        "b u"
+       ],
+       [
+        "student",
+        "study",
+        "studying"
+       ]
+      ],
+      "wrong": "I prefer the morning shift.",
+      "tip": "ตอบสิ่งที่ทำอยู่ตอนนี้ ใช้ present tense"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "checkin",
+  "label": "เช็กอินที่สนามบิน",
+  "title": "Window or aisle?",
+  "location": "Bangkok airport",
+  "scene": "airport",
+  "person": "Chris · Check-in agent",
+  "voice": "liam",
+  "level": "A2",
+  "goal": "เลือกที่นั่งแล้วเช็กเวลาและสัมภาระ",
+  "drill": "luggage",
+  "line": "Your flight is full, but I still have a window seat near the back or an aisle seat in the middle. Which one would you like?",
+  "question": "เลือกที่นั่งให้ตรงกับที่อยากได้",
+  "repair": "A seat on the train, please.",
+  "miss": "This is the flight check-in desk. Would you like the window or the aisle?",
+  "intro": "aisle ออกเสียงคล้าย I'll ตัว s ไม่ออกเสียง",
+  "paths": [
+   {
+    "reply": "A window seat, please.",
+    "keys": [
+     "window",
+     "view"
+    ],
+    "steps": [
+     {
+      "line": "That's seat thirty-two A. You'll board in group four. What group do you have?",
+      "answer": "I'm in group four.",
+      "needs": [
+       [
+        "group"
+       ],
+       [
+        "four",
+        "4"
+       ]
+      ],
+      "wrong": "I'm in group thirty-two.",
+      "tip": "แยกหมายเลขที่นั่งออกจากกลุ่มขึ้นเครื่อง"
+     },
+     {
+      "line": "Group four will board at gate eighteen. Can you repeat the gate and group?",
+      "answer": "Gate eighteen, group four.",
+      "needs": [
+       [
+        "gate"
+       ],
+       [
+        "eighteen",
+        "18"
+       ],
+       [
+        "group"
+       ],
+       [
+        "four",
+        "4"
+       ]
+      ],
+      "wrong": "Gate four, group eighteen.",
+      "tip": "ลองทวนตัวเลขคู่กับคำนามทุกครั้ง"
+     }
+    ]
+   },
+   {
+    "reply": "I'd prefer the aisle, thanks.",
+    "keys": [
+     "aisle",
+     "aisle seat",
+     "corridor"
+    ],
+    "steps": [
+     {
+      "line": "I've put you in seat eighteen C. Do you have a bag to check or just that backpack?",
+      "answer": "Just my backpack. I'll carry it on.",
+      "needs": [
+       [
+        "backpack",
+        "bag"
+       ],
+       [
+        "carry",
+        "cabin",
+        "just",
+        "only"
+       ]
+      ],
+      "wrong": "I'd like another seat by the window.",
+      "tip": "carry it on คือถือขึ้นเครื่อง ในฉากนี้คุณมีเป้ใบเดียว"
+     },
+     {
+      "line": "Please put it under the seat in front of you. Where will it go?",
+      "answer": "Under the seat in front of me.",
+      "needs": [
+       [
+        "under",
+        "beneath"
+       ],
+       [
+        "seat"
+       ]
+      ],
+      "wrong": "In the aisle beside me.",
+      "tip": "under กับ in front of ระบุตำแหน่งคนละแกน"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "entry",
+  "label": "ผ่านจุดตรวจเข้าเมือง",
+  "title": "At the border",
+  "location": "U.S. arrivals",
+  "scene": "airport",
+  "person": "Morgan · Officer",
+  "voice": "chris",
+  "level": "B1",
+  "goal": "ตอบข้อมูลตัวอย่างอย่างตรงไปตรงมา และขอให้เจ้าหน้าที่พูดซ้ำได้",
+  "drill": "directions",
+  "line": "What is the purpose of your visit to the United States?",
+  "question": "ตัวละครมาโครงการ Summer Work Travel มีเอกสารโครงการและที่พักพนักงานใน Alaska",
+  "repair": "Is this the baggage claim?",
+  "miss": "We're at passport control. I asked why you're visiting.",
+  "intro": "เลือกตอบตามข้อเท็จจริง หรือขอทวนก่อนตอบเมื่อฟังไม่ทัน",
+  "paths": [
+   {
+    "reply": "I'm here for the Summer Work Travel program.",
+    "keys": [
+     "program",
+     "programme",
+     "exchange",
+     "work travel",
+     "j 1",
+     "j1"
+    ],
+    "steps": [
+     {
+      "line": "Where will you be staying during the program?",
+      "answer": "I'll be in staff housing in Alaska.",
+      "needs": [
+       [
+        "staff housing",
+        "employee housing",
+        "staff accommodation"
+       ],
+       [
+        "alaska"
+       ]
+      ],
+      "wrong": "I'm waiting at the airport now.",
+      "tip": "แยกคำถามเกี่ยวกับที่พักจากสถานที่ที่ยืนอยู่"
+     },
+     {
+      "line": "Could I see your program documents, please?",
+      "answer": "Of course. Here are my program documents.",
+      "needs": [
+       [
+        "here",
+        "show",
+        "give"
+       ],
+       [
+        "documents",
+        "papers",
+        "paperwork",
+        "forms"
+       ]
+      ],
+      "wrong": "I need a boarding pass for my flight.",
+      "tip": "ตอบคำขอโดยส่งเอกสารให้เจ้าหน้าที่ที่เกี่ยวข้องตามจริง"
+     }
+    ]
+   },
+   {
+    "reply": "Could you repeat the question more slowly, please?",
+    "keys": [
+     "repeat",
+     "slowly",
+     "say that again",
+     "pardon"
+    ],
+    "steps": [
+     {
+      "line": "Of course. Why are you coming to the United States this summer?",
+      "answer": "I'm joining a Summer Work Travel exchange program.",
+      "needs": [
+       [
+        "summer",
+        "work travel",
+        "j 1",
+        "j1"
+       ],
+       [
+        "program",
+        "programme",
+        "exchange"
+       ]
+      ],
+      "wrong": "I arrived on an airplane.",
+      "tip": "why ถามจุดประสงค์ ให้ตอบสาเหตุโดยตรง"
+     },
+     {
+      "line": "And which state will you be working in?",
+      "answer": "I'll be working in Alaska.",
+      "needs": [
+       [
+        "alaska"
+       ],
+       [
+        "work",
+        "working",
+        "placement"
+       ]
+      ],
+      "wrong": "I'll be working in a restaurant.",
+      "tip": "state ในที่นี้คือรัฐที่ทำงาน"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "connection",
+  "label": "ต่อเครื่องให้ทัน",
+  "title": "A gate change",
+  "location": "Seattle airport",
+  "scene": "airport",
+  "person": "Jamie · Gate agent",
+  "voice": "will",
+  "level": "B1",
+  "goal": "แยกเวลาออกเดินทางกับเวลาขึ้นเครื่อง แล้วขอความช่วยเหลือ",
+  "drill": "delay",
+  "line": "Your connection to Anchorage has moved to gate D twelve. You can walk there or take the airport train. What would you prefer?",
+  "question": "เลือกระหว่างเดินและรถไฟในสนามบิน",
+  "repair": "I'll stay at the old gate.",
+  "miss": "The old gate is closed. You'll need to get to the new one.",
+  "intro": "คำถาม Which way ช่วยขอทิศทางแบบสั้น ๆ",
+  "paths": [
+   {
+    "reply": "I'd like to walk. Which way should I go?",
+    "keys": [
+     "walk",
+     "on foot",
+     "walking"
+    ],
+    "steps": [
+     {
+      "line": "Walk past the café and turn left at the bookstore. Where do you turn?",
+      "answer": "I turn left at the bookstore.",
+      "needs": [
+       [
+        "left"
+       ],
+       [
+        "bookstore",
+        "book store",
+        "bookshop"
+       ]
+      ],
+      "wrong": "Right at the café.",
+      "tip": "past หมายถึงเดินเลยไป จุดเลี้ยวอยู่หลัง at"
+     },
+     {
+      "line": "It takes fifteen minutes. Boarding begins at three, so what time should you leave to get there by three?",
+      "answer": "By two forty-five at the latest.",
+      "needs": [
+       [
+        "two forty five",
+        "2 45",
+        "quarter to three",
+        "quarter to 3"
+       ]
+      ],
+      "wrong": "At three fifteen.",
+      "tip": "by กำหนดเวลาช้าที่สุด ฝึกพูดเวลาให้ตรง"
+     }
+    ]
+   },
+   {
+    "reply": "I'll take the train. Where is the platform?",
+    "keys": [
+     "train",
+     "platform",
+     "rail"
+    ],
+    "steps": [
+     {
+      "line": "The train stops twice before your station. Get off at the third stop.",
+      "answer": "I'll get off at the third stop.",
+      "needs": [
+       [
+        "third",
+        "3rd",
+        "three",
+        "3"
+       ],
+       [
+        "stop",
+        "station"
+       ]
+      ],
+      "wrong": "I'll get off at the second stop.",
+      "tip": "นับจุดที่ผ่านก่อนถึงปลายทาง"
+     },
+     {
+      "line": "You're almost there. Could you confirm your destination and gate?",
+      "answer": "Anchorage, gate D twelve.",
+      "needs": [
+       [
+        "anchorage"
+       ],
+       [
+        "d twelve",
+        "d12",
+        "d 12"
+       ]
+      ],
+      "wrong": "Seattle, gate B twelve.",
+      "tip": "แยกเมืองปลายทางออกจากสนามบินที่กำลังต่อเครื่อง"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "arrival",
+  "label": "ถึงอะแลสกา",
+  "title": "Into the mountains",
+  "location": "Anchorage",
+  "scene": "rail",
+  "person": "Sam · Journey desk",
+  "voice": "liam",
+  "level": "A2",
+  "goal": "วางแผนเดินทางไปที่พักแล้วนัดจุดรับ",
+  "drill": "shuttle",
+  "line": "Welcome to Alaska! We have a morning train and an afternoon shuttle for your group. Which one suits you better?",
+  "question": "เลือกรอบเดินทางตามแผนจำลอง",
+  "repair": "We'll take the subway tonight.",
+  "miss": "Our two options today are the train and the shuttle.",
+  "intro": "works for us หมายถึงเวลานี้สะดวกสำหรับกลุ่มเรา",
+  "paths": [
+   {
+    "reply": "Let's take the morning train.",
+    "keys": [
+     "train",
+     "rail",
+     "morning"
+    ],
+    "steps": [
+     {
+      "line": "Please meet at the station at seven. The train leaves at seven thirty.",
+      "answer": "We'll be at the station at seven.",
+      "needs": [
+       [
+        "station"
+       ],
+       [
+        "seven",
+        "7"
+       ]
+      ],
+      "wrong": "We'll arrive at seven thirty.",
+      "tip": "นัดที่สถานีก่อนรถออกครึ่งชั่วโมง"
+     },
+     {
+      "line": "There will be a van by the visitor center. Where will you look for it?",
+      "answer": "I'll look for the van by the visitor center.",
+      "needs": [
+       [
+        "van"
+       ],
+       [
+        "visitor center",
+        "visitor centre",
+        "visitors center"
+       ]
+      ],
+      "wrong": "At the airport terminal.",
+      "tip": "by ในที่นี้หมายถึงข้าง ๆ"
+     }
+    ]
+   },
+   {
+    "reply": "The afternoon shuttle works for us.",
+    "keys": [
+     "shuttle",
+     "afternoon",
+     "bus"
+    ],
+    "steps": [
+     {
+      "line": "The shuttle picks you up at the hotel, not the station. What is your pickup point?",
+      "answer": "We'll wait at the hotel.",
+      "needs": [
+       [
+        "hotel"
+       ],
+       [
+        "wait",
+        "pickup",
+        "pick up",
+        "at"
+       ]
+      ],
+      "wrong": "At the train station.",
+      "tip": "ฟังจุดรับให้ชัดก่อนยืนยัน"
+     },
+     {
+      "line": "The driver can take one suitcase per person. Can you confirm the limit?",
+      "answer": "One suitcase per person.",
+      "needs": [
+       [
+        "one",
+        "1"
+       ],
+       [
+        "person",
+        "each",
+        "passenger"
+       ]
+      ],
+      "wrong": "Two bags per person.",
+      "tip": "per person หมายถึงต่อคน"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "roommate",
+  "label": "อยู่กับรูมเมต",
+  "title": "A room for two",
+  "location": "Staff housing",
+  "scene": "cabin",
+  "person": "Taylor · Roommate",
+  "voice": "will",
+  "level": "A2",
+  "goal": "เลือกเตียงและตกลงกติกาให้ใช้ชีวิตร่วมกันง่ายขึ้น",
+  "drill": "where",
+  "line": "I'm glad you're here! Would you like the bed by the window or the one near the door?",
+  "question": "ตกลงตำแหน่งเตียงกับเพื่อนร่วมห้อง",
+  "repair": "I need a single ticket.",
+  "miss": "We're choosing beds for our room. Which bed would you like?",
+  "intro": "the one ใช้แทนสิ่งที่เพิ่งพูดถึงได้",
+  "paths": [
+   {
+    "reply": "I'd like the bed by the window.",
+    "keys": [
+     "window",
+     "view"
+    ],
+    "steps": [
+     {
+      "line": "I get cold at night. Could we close the window after ten?",
+      "answer": "Sure, we can close it after ten.",
+      "needs": [
+       [
+        "close",
+        "shut"
+       ],
+       [
+        "ten",
+        "10"
+       ]
+      ],
+      "wrong": "Let's open it wider at ten.",
+      "tip": "ทวนเวลาและการกระทำที่ตกลงกัน"
+     },
+     {
+      "line": "Thanks. I have an early shift, too. Would you mind using headphones in the morning?",
+      "answer": "Of course. I'll use headphones in the morning.",
+      "needs": [
+       [
+        "headphones",
+        "earbuds",
+        "earphones"
+       ],
+       [
+        "morning",
+        "early"
+       ]
+      ],
+      "wrong": "I'll play music through my speaker.",
+      "tip": "ใช้ I'll เพื่อรับปากสิ่งที่จะทำ"
+     }
+    ]
+   },
+   {
+    "reply": "I'll take the one near the door.",
+    "keys": [
+     "door",
+     "entrance"
+    ],
+    "steps": [
+     {
+      "line": "Great. Your shelf is the bottom one. The top shelf is mine.",
+      "answer": "I'll put my things on the bottom shelf.",
+      "needs": [
+       [
+        "bottom",
+        "lower"
+       ],
+       [
+        "shelf"
+       ]
+      ],
+      "wrong": "I'll take the top shelf.",
+      "tip": "mine หมายถึงของผู้พูด"
+     },
+     {
+      "line": "Could you keep the path to the door clear? Where could you put your suitcase?",
+      "answer": "I can put my suitcase under my bed.",
+      "needs": [
+       [
+        "under",
+        "beneath"
+       ],
+       [
+        "bed"
+       ]
+      ],
+      "wrong": "I'll leave it in the doorway.",
+      "tip": "ลองเสนอจุดเก็บที่ไม่ขวางทางเดิน"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "first-day",
+  "label": "บรีฟก่อนเริ่มกะ",
+  "title": "Clocking in",
+  "location": "Denali · Team area",
+  "scene": "shift",
+  "person": "Casey · Shift lead",
+  "voice": "brian",
+  "level": "A2",
+  "goal": "รับงานแรก ทวนลำดับ และถามหาคนช่วย",
+  "drill": "first",
+  "line": "Welcome to the team. We can start with a dining room tour or a quick look at the prep area. Which would help you more?",
+  "question": "เลือกพื้นที่เริ่มฝึกงาน",
+  "repair": "I'll head home for the day.",
+  "miss": "We're just starting the shift. Let's pick one area first.",
+  "intro": "จดชื่อพื้นที่ที่เลือกไว้ คุณจะได้รับงานคนละอย่าง",
+  "paths": [
+   {
+    "reply": "Let's start in the dining room.",
+    "keys": [
+     "dining room",
+     "tables",
+     "front",
+     "tour"
+    ],
+    "steps": [
+     {
+      "line": "Please set tables six and seven. Put two menus on each table. How many menus do you need in all?",
+      "answer": "I'll need four menus.",
+      "needs": [
+       [
+        "four",
+        "4"
+       ],
+       [
+        "menus",
+        "menu"
+       ]
+      ],
+      "wrong": "Two menus in total.",
+      "tip": "on each table คือจำนวนต่อโต๊ะ"
+     },
+     {
+      "line": "If you run out of menus, ask Maya at the host stand. Who will you ask, and where?",
+      "answer": "I'll ask Maya at the host stand.",
+      "needs": [
+       [
+        "maya",
+        "maia"
+       ],
+       [
+        "host stand",
+        "front desk"
+       ]
+      ],
+      "wrong": "I'll ask the chef in the kitchen.",
+      "tip": "แยกชื่อคนออกจากจุดที่ต้องไปหา"
+     }
+    ]
+   },
+   {
+    "reply": "Please show me the prep area.",
+    "keys": [
+     "prep",
+     "kitchen",
+     "back"
+    ],
+    "steps": [
+     {
+      "line": "Please wash your hands before handling food. What comes first?",
+      "answer": "I'll wash my hands first.",
+      "needs": [
+       [
+        "wash"
+       ],
+       [
+        "hands"
+       ]
+      ],
+      "wrong": "I'll check my phone first.",
+      "tip": "ทำความสะอาดมือก่อนสัมผัสอาหาร และทำตามขั้นตอนของร้านจริง"
+     },
+     {
+      "line": "If you're unsure about a tool, stop and ask the trainer. What will you do?",
+      "answer": "I'll stop and ask the trainer.",
+      "needs": [
+       [
+        "stop",
+        "wait"
+       ],
+       [
+        "ask",
+        "check"
+       ],
+       [
+        "trainer",
+        "supervisor"
+       ]
+      ],
+      "wrong": "I'll find an empty table.",
+      "tip": "หยุดก่อนเมื่อไม่แน่ใจ แล้วถามผู้ฝึกสอน"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "allergies",
+  "label": "ฟังเรื่องแพ้อาหาร",
+  "title": "Check before serving",
+  "location": "Denali · Dining room",
+  "scene": "menu",
+  "person": "Jordan · Guest",
+  "voice": "george",
+  "level": "B1",
+  "goal": "แยกอาการแพ้ออกจากความชอบ และไม่รับปากเรื่องความปลอดภัยแทนครัว",
+  "drill": "allergy",
+  "line": "I have a severe peanut allergy. Could you help me find out whether I can have the noodles?",
+  "question": "ลูกค้าแจ้งแพ้ถั่วลิสงรุนแรง ถามยืนยันรายละเอียดหรือส่งเรื่องให้ผู้รับผิดชอบ",
+  "repair": "Would you like more water instead?",
+  "miss": "I need help with my allergy before I can order.",
+  "intro": "ต้องบันทึกและแจ้งผู้รับผิดชอบ ตรวจส่วนผสมและโอกาสปนเปื้อนก่อนรับออร์เดอร์ทุกครั้ง",
+  "paths": [
+   {
+    "reply": "I'll check with the manager and the kitchen before you order.",
+    "keys": [
+     "manager",
+     "kitchen",
+     "chef",
+     "supervisor"
+    ],
+    "steps": [
+     {
+      "line": "Could you check the sauce as well as the noodles?",
+      "answer": "Yes, I'll ask the chef to check both the sauce and the noodles.",
+      "needs": [
+       [
+        "chef",
+        "kitchen",
+        "manager"
+       ],
+       [
+        "sauce"
+       ],
+       [
+        "noodles",
+        "noodle"
+       ]
+      ],
+      "wrong": "Do you prefer a spicy sauce?",
+      "tip": "ทั้งซอสและเส้นอาจมีส่วนผสมที่ต้องตรวจ"
+     },
+     {
+      "line": "What if they use the same utensils for other dishes?",
+      "answer": "I'll ask the manager to check for cross-contact from shared utensils.",
+      "needs": [
+       [
+        "manager",
+        "chef",
+        "kitchen"
+       ],
+       [
+        "cross contact",
+        "shared utensils",
+        "cross contamination",
+        "shared equipment"
+       ]
+      ],
+      "wrong": "Would you like ice with your drink?",
+      "tip": "ต้องส่งต่อข้อสงสัยเรื่องอุปกรณ์ที่ใช้ร่วมกันให้ผู้รับผิดชอบ ห้ามคาดเดา"
+     }
+    ]
+   },
+   {
+    "reply": "To confirm, you have a severe peanut allergy, correct?",
+    "keys": [
+     "peanut",
+     "nut",
+     "allergy",
+     "confirm"
+    ],
+    "steps": [
+     {
+      "line": "Yes, even a tiny amount can cause a reaction. Who can verify the ingredients?",
+      "answer": "I'll alert the manager and ask the kitchen to verify the ingredients.",
+      "needs": [
+       [
+        "manager",
+        "supervisor"
+       ],
+       [
+        "kitchen",
+        "chef"
+       ],
+       [
+        "ingredients",
+        "recipe"
+       ]
+      ],
+      "wrong": "How about a different table?",
+      "tip": "แจ้งผู้จัดการและทีมครัวก่อนดำเนินการ"
+     },
+     {
+      "line": "The kitchen is unsure about cross-contact. Can you guarantee it's safe?",
+      "answer": "I can't guarantee that. I'll pause the order and get the manager.",
+      "needs": [
+       [
+        "can't",
+        "cannot",
+        "can not",
+        "unable"
+       ],
+       [
+        "pause",
+        "hold",
+        "wait",
+        "stop"
+       ],
+       [
+        "manager",
+        "supervisor"
+       ]
+      ],
+      "wrong": "Shall I bring a menu?",
+      "tip": "หากยืนยันความปลอดภัยไม่ได้ ให้หยุดการสั่ง ประสานผู้รับผิดชอบ และอธิบายข้อจำกัดตามจริง"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "order",
+  "label": "รับออร์เดอร์ที่เปลี่ยนใจ",
+  "title": "Hold the pickles",
+  "location": "Denali · Table 7",
+  "scene": "menu",
+  "person": "Jamie · Guest",
+  "voice": "liam",
+  "level": "B1",
+  "goal": "จับรายละเอียดล่าสุดและทวนรายการก่อนส่งครัว",
+  "drill": "onions",
+  "line": "Can I get a burger with no pickles, fries on the side, and an iced tea? Actually, I'd like to change something.",
+  "question": "ทวนส่วนใดก่อนดี เลือกเจาะจงเรื่องอาหารหรือเครื่องดื่ม",
+  "repair": "Here's the bill. Have a nice day.",
+  "miss": "Wait, I'm still ordering. I need to make a change.",
+  "intro": "actually อาจนำมาซึ่งการแก้ไข อย่ารีบส่งรายการก่อนทวน",
+  "paths": [
+   {
+    "reply": "Would you like to change the side dish?",
+    "keys": [
+     "side",
+     "fries",
+     "dish",
+     "food"
+    ],
+    "steps": [
+     {
+      "line": "Yes, could I have a salad instead of fries? The burger stays the same.",
+      "answer": "A side salad instead of fries, got it.",
+      "needs": [
+       [
+        "salad"
+       ],
+       [
+        "instead",
+        "replace",
+        "no",
+        "in place",
+        "fries"
+       ]
+      ],
+      "wrong": "Two sides, fries and a salad.",
+      "tip": "instead of หมายถึงเอาอย่างใหม่แทนอย่างเดิม"
+     },
+     {
+      "line": "That's right. Could you read the whole order back to me?",
+      "answer": "One burger with no pickles, a side salad, and an iced tea.",
+      "needs": [
+       [
+        "burger"
+       ],
+       [
+        "no pickles",
+        "without pickles",
+        "hold the pickles",
+        "no pickle"
+       ],
+       [
+        "salad"
+       ],
+       [
+        "tea"
+       ]
+      ],
+      "wrong": "A burger, fries, and a lemonade.",
+      "tip": "เช็กของที่ต้องเอาออก ของที่เปลี่ยน และของที่คงเดิม"
+     }
+    ]
+   },
+   {
+    "reply": "Would you like a different drink?",
+    "keys": [
+     "drink",
+     "tea",
+     "beverage"
+    ],
+    "steps": [
+     {
+      "line": "Yes. Make that a lemonade instead of the tea. Keep the fries, please.",
+      "answer": "Lemonade instead of tea, and keep the fries.",
+      "needs": [
+       [
+        "lemonade"
+       ],
+       [
+        "fries"
+       ]
+      ],
+      "wrong": "Two iced teas and no fries.",
+      "tip": "make that เป็นการขอเปลี่ยนรายการที่เพิ่งสั่ง"
+     },
+     {
+      "line": "Perfect. What are you sending to the kitchen and the drinks station?",
+      "answer": "A burger without pickles, fries, and a lemonade.",
+      "needs": [
+       [
+        "burger"
+       ],
+       [
+        "without pickles",
+        "no pickles",
+        "hold the pickles",
+        "no pickle"
+       ],
+       [
+        "fries"
+       ],
+       [
+        "lemonade"
+       ]
+      ],
+      "wrong": "A burger with pickles, salad, and iced tea.",
+      "tip": "ทวนทั้งสามส่วนตามคำขอล่าสุด โดยคง no pickles ไว้"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rush-hour",
+  "label": "กะเร่งด่วน",
+  "title": "Two tables at once",
+  "location": "Denali · Lunch rush",
+  "scene": "rush",
+  "person": "Riley · Teammate",
+  "voice": "will",
+  "level": "B1",
+  "goal": "แบ่งงานให้ชัดแล้วส่งต่อหมายเลขโต๊ะและงานที่เหลือ",
+  "drill": "rush",
+  "line": "Table four needs the check, and table nine needs water. I can take one. Which table will you handle?",
+  "question": "เลือกโต๊ะที่คุณจะรับผิดชอบ อีกโต๊ะเป็นงานของเพื่อน",
+  "repair": "Both tables already left.",
+  "miss": "They're still waiting. Tell me which table you'll handle.",
+  "intro": "ฟังว่าคำว่า I ในแต่ละประโยคหมายถึงใคร ตอนนี้คุณเลือกงานให้ตัวเอง",
+  "paths": [
+   {
+    "reply": "I'll take table four.",
+    "keys": [
+     "four",
+     "4",
+     "check",
+     "bill"
+    ],
+    "steps": [
+     {
+      "line": "I'll get the water. What are you bringing to table four?",
+      "answer": "I'm bringing the check to table four.",
+      "needs": [
+       [
+        "check",
+        "bill"
+       ],
+       [
+        "four",
+        "4"
+       ]
+      ],
+      "wrong": "I'm taking water to table nine.",
+      "tip": "ทวนงานที่ตัวเองรับไว้ ไม่ใช่งานของเพื่อน"
+     },
+     {
+      "line": "Table four wants separate checks now. Two guests, split evenly. Can you confirm?",
+      "answer": "Two separate checks, split evenly for table four.",
+      "needs": [
+       [
+        "two",
+        "2"
+       ],
+       [
+        "evenly",
+        "equally",
+        "half"
+       ],
+       [
+        "four",
+        "4"
+       ]
+      ],
+      "wrong": "One check for table nine.",
+      "tip": "evenly บอกวิธีแบ่งเงิน"
+     }
+    ]
+   },
+   {
+    "reply": "I'll look after table nine.",
+    "keys": [
+     "nine",
+     "9",
+     "water"
+    ],
+    "steps": [
+     {
+      "line": "I'll deal with the check. What are you taking to table nine?",
+      "answer": "Water for table nine.",
+      "needs": [
+       [
+        "water"
+       ],
+       [
+        "nine",
+        "9"
+       ]
+      ],
+      "wrong": "A check for table four.",
+      "tip": "ดูว่าเพื่อนเพิ่งรับงานไหนไปแล้ว"
+     },
+     {
+      "line": "They need three waters, one without ice. Can you repeat that?",
+      "answer": "Three waters for table nine, one with no ice.",
+      "needs": [
+       [
+        "three",
+        "3"
+       ],
+       [
+        "one",
+        "1"
+       ],
+       [
+        "no ice",
+        "without ice"
+       ]
+      ],
+      "wrong": "Three iced teas for table four.",
+      "tip": "แยกจำนวนทั้งหมดออกจากจำนวนที่มีคำขอพิเศษ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "complaint",
+  "label": "รับฟังคำร้องเรียน",
+  "title": "Make it right",
+  "location": "Denali · Dinner",
+  "scene": "rush",
+  "person": "Lee · Guest",
+  "voice": "brian",
+  "level": "B2",
+  "goal": "รับฟังโดยไม่โทษคนอื่น แล้วเสนอขั้นตอนที่ทำได้จริง",
+  "drill": "complaint",
+  "line": "We've been waiting half an hour, and this isn't what we ordered. Could someone help us?",
+  "question": "เริ่มจากทวนปัญหาหรือขอผู้จัดการมาช่วย",
+  "repair": "You can read the menu again.",
+  "miss": "We've already ordered. Please help us resolve this.",
+  "intro": "เริ่มจากรับฟังปัญหา แล้วบอกว่าจะทำอะไรเป็นขั้นต่อไป",
+  "paths": [
+   {
+    "reply": "I'm sorry about the wait. Let me confirm your order.",
+    "keys": [
+     "confirm",
+     "order",
+     "check",
+     "ordered",
+     "repeat"
+    ],
+    "steps": [
+     {
+      "line": "We ordered the grilled salmon, but we got a chicken sandwich.",
+      "answer": "You ordered grilled salmon and received a chicken sandwich. I'll check with the kitchen.",
+      "needs": [
+       [
+        "salmon"
+       ],
+       [
+        "chicken"
+       ],
+       [
+        "kitchen",
+        "chef",
+        "manager"
+       ]
+      ],
+      "wrong": "I'll bring another chicken sandwich.",
+      "tip": "ยืนยันรายการที่ต้องการและรายการที่ได้รับแยกกัน"
+     },
+     {
+      "line": "How much longer will it be? We have a bus to catch.",
+      "answer": "I'll check the timing with the kitchen before I give you an estimate.",
+      "needs": [
+       [
+        "time",
+        "timing",
+        "estimate",
+        "long",
+        "wait"
+       ],
+       [
+        "kitchen",
+        "chef",
+        "manager"
+       ],
+       [
+        "check",
+        "ask",
+        "confirm"
+       ]
+      ],
+      "wrong": "The bus leaves from the front door.",
+      "tip": "ตรวจเวลากับครัวก่อนให้ข้อมูล หลีกเลี่ยงการเดาเวลาที่อาจทำให้ลูกค้าพลาดรถ"
+     }
+    ]
+   },
+   {
+    "reply": "I'm sorry this happened. I'll get the manager now.",
+    "keys": [
+     "manager",
+     "supervisor",
+     "lead"
+    ],
+    "steps": [
+     {
+      "line": "Thank you. Can you take this charge off the bill right now?",
+      "answer": "I'll ask the manager to review the charge before changing the bill.",
+      "needs": [
+       [
+        "manager",
+        "supervisor"
+       ],
+       [
+        "review",
+        "check",
+        "ask"
+       ],
+       [
+        "charge",
+        "bill",
+        "refund"
+       ]
+      ],
+      "wrong": "I can bring you a new menu.",
+      "tip": "ตรวจนโยบายและขอผู้มีอำนาจอนุมัติก่อนแก้บิล"
+     },
+     {
+      "line": "Could you tell the manager about both problems so I don't have to explain again?",
+      "answer": "I'll explain the long wait and the incorrect order to the manager.",
+      "needs": [
+       [
+        "wait",
+        "delay"
+       ],
+       [
+        "wrong order",
+        "incorrect order",
+        "mix up",
+        "wrong food"
+       ],
+       [
+        "manager",
+        "supervisor"
+       ]
+      ],
+      "wrong": "I'll tell them the bus is late.",
+      "tip": "ส่งต่อทั้งเวลาและออร์เดอร์ที่ผิด ช่วยให้ลูกค้าไม่ต้องเล่าซ้ำ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "schedule",
+  "label": "ขอเปลี่ยนกะ",
+  "title": "A schedule conflict",
+  "location": "Denali · Staff office",
+  "scene": "desk",
+  "person": "Casey · Shift lead",
+  "voice": "george",
+  "level": "B1",
+  "goal": "ขอปรับเวรโดยรอการยืนยันก่อนเปลี่ยนกะจริง",
+  "drill": "cover",
+  "line": "You mentioned a conflict on Saturday. Can you swap the whole shift, or do you only need someone for the first two hours?",
+  "question": "ขอสลับกะทั้งวันหรือให้เพื่อนช่วยเฉพาะช่วงต้นกะ",
+  "repair": "I'd like to see the dessert menu.",
+  "miss": "Let's focus on your Saturday shift and how much cover you need.",
+  "intro": "บอกทั้งวันที่ต้องการและขอบเขตงานที่ขอให้ช่วย",
+  "paths": [
+   {
+    "reply": "Could I swap the entire Saturday shift?",
+    "keys": [
+     "whole",
+     "entire",
+     "swap",
+     "all day",
+     "full"
+    ],
+    "steps": [
+     {
+      "line": "Jo can take Saturday if you work Sunday morning. Can you confirm both days?",
+      "answer": "Jo takes Saturday, and I'll work Sunday morning.",
+      "needs": [
+       [
+        "saturday"
+       ],
+       [
+        "sunday"
+       ],
+       [
+        "morning"
+       ]
+      ],
+      "wrong": "I'll just work on Saturday.",
+      "tip": "ทวนทั้งวันที่ให้เพื่อนช่วยและวันที่ไปทำแทน"
+     },
+     {
+      "line": "I'll confirm in writing this afternoon. When will you consider the change final?",
+      "answer": "After I get your written confirmation.",
+      "needs": [
+       [
+        "written",
+        "in writing",
+        "email"
+       ],
+       [
+        "confirmation",
+        "confirm",
+        "approval"
+       ]
+      ],
+      "wrong": "It's final already.",
+      "tip": "ในสถานการณ์นี้ต้องรอการอนุมัติเป็นลายลักษณ์อักษร"
+     }
+    ]
+   },
+   {
+    "reply": "I only need cover for the first two hours.",
+    "keys": [
+     "first two",
+     "two hours",
+     "2 hours",
+     "first 2",
+     "partial"
+    ],
+    "steps": [
+     {
+      "line": "You normally start at eight. If I approve this, when can you start?",
+      "answer": "I can start at ten in the morning.",
+      "needs": [
+       [
+        "ten",
+        "10"
+       ],
+       [
+        "morning",
+        "am",
+        "a m",
+        "start"
+       ]
+      ],
+      "wrong": "I'll start at eight as usual.",
+      "tip": "บวกสองชั่วโมงจากเวลาเดิม และใช้ can แสดงเวลาที่มาทำได้"
+     },
+     {
+      "line": "Please send me the name of the person covering you. I'll need to approve it first.",
+      "answer": "I'll send you their name and wait for your approval.",
+      "needs": [
+       [
+        "name"
+       ],
+       [
+        "wait",
+        "once",
+        "after"
+       ],
+       [
+        "approval",
+        "approve",
+        "confirmation"
+       ]
+      ],
+      "wrong": "I'll change the schedule myself.",
+      "tip": "แยกการตกลงกับเพื่อนออกจากการอนุมัติของหัวหน้า"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "payday",
+  "label": "อ่านสลิปเงินเดือน",
+  "title": "The missing hours",
+  "location": "Denali · Payroll",
+  "scene": "desk",
+  "person": "Taylor · Payroll clerk",
+  "voice": "liam",
+  "level": "B2",
+  "goal": "สอบถามชั่วโมงทำงานและรายการหักอย่างสุภาพ โดยไม่ใช้ข้อมูลบัญชีจริง",
+  "drill": "bill",
+  "line": "Let's go over your sample pay statement. Would you like to start with the hours listed or the deductions?",
+  "question": "สลิปตัวอย่างระบุ 24 ชั่วโมง แต่บันทึกของตัวละครรวม 28 ชั่วโมง",
+  "repair": "Can I give you my online banking password?",
+  "miss": "No passwords are needed. We're only discussing hours or deductions.",
+  "intro": "ใช้สลิปจำลองเท่านั้น หลีกเลี่ยงการส่งรหัสผ่านหรือข้อมูลธนาคารในการสนทนา",
+  "paths": [
+   {
+    "reply": "Can we compare the hours with my time sheet?",
+    "keys": [
+     "hours",
+     "time sheet",
+     "timesheet",
+     "shift"
+    ],
+    "steps": [
+     {
+      "line": "It shows twenty-four hours. How many hours did you record, and what is the difference?",
+      "answer": "I recorded twenty-eight hours. That's a difference of four hours.",
+      "needs": [
+       [
+        "twenty eight",
+        "28"
+       ],
+       [
+        "four",
+        "4"
+       ],
+       [
+        "hours",
+        "hour"
+       ]
+      ],
+      "wrong": "I think it looks fine.",
+      "tip": "ยกตัวเลขจากหลักฐาน เปรียบเทียบผลต่างโดยยังไม่กล่าวโทษ"
+     },
+     {
+      "line": "Please bring the time sheet to payroll tomorrow for review. What will you do next?",
+      "answer": "I'll bring my time sheet to payroll tomorrow.",
+      "needs": [
+       [
+        "time sheet",
+        "timesheet",
+        "time record"
+       ],
+       [
+        "payroll"
+       ],
+       [
+        "tomorrow"
+       ]
+      ],
+      "wrong": "I'll share my account password.",
+      "tip": "นำข้อมูลชั่วโมงงานให้ผู้รับผิดชอบตรวจตามช่องทางที่กำหนด"
+     }
+    ]
+   },
+   {
+    "reply": "Could you explain the deductions first?",
+    "keys": [
+     "deduction",
+     "deductions",
+     "tax",
+     "taxes",
+     "withheld"
+    ],
+    "steps": [
+     {
+      "line": "Gross pay is before deductions. Net pay is what you actually receive. Which amount should you compare to the deposit?",
+      "answer": "I'll compare the net pay to the deposit.",
+      "needs": [
+       [
+        "net"
+       ],
+       [
+        "pay",
+        "amount"
+       ],
+       [
+        "deposit",
+        "bank"
+       ]
+      ],
+      "wrong": "I'll use the gross amount.",
+      "tip": "gross คือก่อนหัก ส่วน net คือจำนวนสุทธิ"
+     },
+     {
+      "line": "If the figures differ, contact payroll using the staff portal. How will you report it?",
+      "answer": "I'll contact payroll through the staff portal.",
+      "needs": [
+       [
+        "payroll"
+       ],
+       [
+        "portal",
+        "staff site"
+       ]
+      ],
+      "wrong": "I'll publish a screenshot online.",
+      "tip": "ตรวจช่องทางภายในที่ยืนยันได้ และเลี่ยงเผยข้อมูลส่วนตัว"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "day-off",
+  "label": "ชวนเพื่อนเที่ยว",
+  "title": "A day off",
+  "location": "Denali · Trailhead",
+  "scene": "rail",
+  "person": "Kai · Coworker",
+  "voice": "will",
+  "level": "B1",
+  "goal": "ชวนเพื่อนวางแผนวันหยุด พร้อมนัดเวลาและแผนสำรอง",
+  "drill": "hike",
+  "line": "We finally have a day off together. Would you like to take a short hike or visit the local museum?",
+  "question": "เลือกกิจกรรมแล้วฟังเงื่อนไขจากเพื่อน",
+  "repair": "I'd like the check, please.",
+  "miss": "We're planning a day out. How about a walk or the museum?",
+  "intro": "Let's ใช้ชวนทำกิจกรรมร่วมกัน",
+  "paths": [
+   {
+    "reply": "Let's take a short hike.",
+    "keys": [
+     "hike",
+     "hiking",
+     "trail",
+     "walk"
+    ],
+    "steps": [
+     {
+      "line": "The ranger says the riverside trail is closed. Shall we take the marked forest path instead?",
+      "answer": "Let's use the open forest path.",
+      "needs": [
+       [
+        "forest"
+       ],
+       [
+        "path",
+        "trail",
+        "route"
+       ]
+      ],
+      "wrong": "Let's meet at the closed riverside trail.",
+      "tip": "ยึดคำแนะนำจากเจ้าหน้าที่และข้อมูลปิดเส้นทางจริง"
+     },
+     {
+      "line": "Great. If the weather gets worse, we'll turn back. What is our backup plan?",
+      "answer": "We'll turn back if the weather gets worse.",
+      "needs": [
+       [
+        "turn back",
+        "head back",
+        "return"
+       ],
+       [
+        "weather",
+        "storm",
+        "rain"
+       ]
+      ],
+      "wrong": "We'll keep walking whatever happens.",
+      "tip": "ใช้ if กับสิ่งที่อาจเกิดขึ้นในอนาคต"
+     }
+    ]
+   },
+   {
+    "reply": "I'd love to visit the museum.",
+    "keys": [
+     "museum",
+     "exhibit",
+     "indoors"
+    ],
+    "steps": [
+     {
+      "line": "The museum opens at ten. Could we meet at the bus stop fifteen minutes earlier?",
+      "answer": "Let's meet at the bus stop at nine forty-five.",
+      "needs": [
+       [
+        "bus stop"
+       ],
+       [
+        "9 45",
+        "nine forty five",
+        "quarter to ten"
+       ]
+      ],
+      "wrong": "Let's meet at ten fifteen.",
+      "tip": "earlier หมายถึงก่อนเวลาที่เพิ่งระบุไว้"
+     },
+     {
+      "line": "Admission is free today, but the bus costs six dollars round trip. What are we paying for?",
+      "answer": "Six dollars for the round-trip bus ride.",
+      "needs": [
+       [
+        "six",
+        "6"
+       ],
+       [
+        "bus",
+        "ride"
+       ],
+       [
+        "round trip",
+        "return",
+        "both ways"
+       ]
+      ],
+      "wrong": "Six dollars for museum admission.",
+      "tip": "round trip รวมค่าไปและกลับในยอดเดียว"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "urgent",
+  "label": "ขอความช่วยเหลือ",
+  "title": "A safety call",
+  "location": "Denali · Trail entrance",
+  "scene": "safety",
+  "person": "Morgan · Dispatcher",
+  "voice": "brian",
+  "level": "B1",
+  "goal": "ฝึกแจ้งเหตุสมมติด้วยตำแหน่งและข้อเท็จจริงที่มองเห็น",
+  "drill": "where",
+  "line": "Emergency services. Tell me where you are. Can you see a building or a trail marker?",
+  "question": "เป็นฉากซ้อมคนล้มหน้าอาคารหลักที่ป้ายเส้นทางหมายเลข 6 ขณะนี้มีคนโทรขอความช่วยเหลือแล้ว",
+  "repair": "I'm here for the lunch special.",
+  "miss": "I need a location so the responders know where to go.",
+  "intro": "เริ่มจากตำแหน่งที่ชัดเจน ในเหตุฉุกเฉินจริงในสหรัฐฯ ให้โทร 911 และทำตามผู้รับแจ้งเหตุ",
+  "paths": [
+   {
+    "reply": "I'm at the main entrance to the visitor center.",
+    "keys": [
+     "entrance",
+     "visitor center",
+     "visitor centre",
+     "building"
+    ],
+    "steps": [
+     {
+      "line": "Is that the front entrance or the one by the parking lot?",
+      "answer": "The front entrance of the visitor center.",
+      "needs": [
+       [
+        "front",
+        "main"
+       ],
+       [
+        "entrance",
+        "door"
+       ]
+      ],
+      "wrong": "I'm inside a car.",
+      "tip": "ให้จุดสังเกตที่มองเห็นจริง ไม่เดาตำแหน่ง"
+     },
+     {
+      "line": "Tell me exactly what you saw. Did anyone fall?",
+      "answer": "One person fell near the front entrance.",
+      "needs": [
+       [
+        "one",
+        "1",
+        "someone"
+       ],
+       [
+        "fell",
+        "fall",
+        "fallen"
+       ],
+       [
+        "front",
+        "entrance"
+       ]
+      ],
+      "wrong": "I think the building is closed.",
+      "tip": "บอกสิ่งที่เห็น ไม่วินิจฉัยอาการเอง"
+     }
+    ]
+   },
+   {
+    "reply": "I'm beside trail marker number six.",
+    "keys": [
+     "marker",
+     "trail",
+     "six",
+     "6"
+    ],
+    "steps": [
+     {
+      "line": "Please repeat the marker number and the nearest building.",
+      "answer": "Marker six, by the visitor center.",
+      "needs": [
+       [
+        "six",
+        "6"
+       ],
+       [
+        "visitor center",
+        "visitor centre",
+        "visitors center"
+       ]
+      ],
+      "wrong": "I don't remember the building.",
+      "tip": "ตอกย้ำหมายเลขและสถานที่เพื่อช่วยระบุตำแหน่ง"
+     },
+     {
+      "line": "Stay on the line. What happened at the marker?",
+      "answer": "One person fell near marker six. I'll stay on the line.",
+      "needs": [
+       [
+        "one",
+        "1",
+        "someone"
+       ],
+       [
+        "fell",
+        "fall",
+        "fallen"
+       ],
+       [
+        "line",
+        "phone"
+       ]
+      ],
+      "wrong": "I'm just checking the time.",
+      "tip": "ทำตามคำแนะนำของเจ้าหน้าที่ผู้รับแจ้งเหตุ บทนี้ไม่มีการโทรออกจริง"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "last-shift",
+  "label": "ส่งต่อกะสุดท้าย",
+  "title": "Under the northern lights",
+  "location": "Denali · Closing time",
+  "scene": "aurora",
+  "person": "Casey · Shift lead",
+  "voice": "george",
+  "level": "B2",
+  "goal": "ส่งต่องานพร้อมรายละเอียดสำคัญ และทบทวนสิ่งที่ทำได้แล้ว",
+  "drill": "handoff",
+  "line": "Before you clock out, we need to hand over a delayed order at table eight and a lost bag at the host stand. Which update will you give me first?",
+  "question": "เลือกงานที่จะรายงานก่อน แล้วจำอีกงานไว้ด้วย",
+  "repair": "Let's just finish without an update.",
+  "miss": "The evening team needs both updates before you go.",
+  "intro": "บอกหัวข้อแรกเพื่อให้ผู้ฟังตามทัน แล้วอย่าลืมเรื่องที่เหลือ",
+  "paths": [
+   {
+    "reply": "I'll start with the order at table eight.",
+    "keys": [
+     "order",
+     "eight",
+     "8",
+     "delayed"
+    ],
+    "steps": [
+     {
+      "line": "The kitchen needs ten more minutes for table eight. What will you tell the evening team?",
+      "answer": "Table eight's order needs ten more minutes. I'll update the guest.",
+      "needs": [
+       [
+        "eight",
+        "eight's",
+        "8"
+       ],
+       [
+        "ten",
+        "10"
+       ],
+       [
+        "minutes",
+        "mins"
+       ],
+       [
+        "guest",
+        "customer",
+        "table"
+       ]
+      ],
+      "wrong": "Table eight has already paid.",
+      "tip": "ทวนโต๊ะ เวลาประมาณการ และคนที่ต้องแจ้ง"
+     },
+     {
+      "line": "And the other item? It's a blue bag, secured at the host stand. The owner hasn't returned.",
+      "answer": "A blue bag is at the host stand. We're still waiting for the owner.",
+      "needs": [
+       [
+        "blue"
+       ],
+       [
+        "bag"
+       ],
+       [
+        "host stand"
+       ],
+       [
+        "owner",
+        "claim"
+       ]
+      ],
+      "wrong": "Someone already picked up the bag.",
+      "tip": "สรุปสี สถานที่เก็บ และสถานะล่าสุดให้ครบ"
+     }
+    ]
+   },
+   {
+    "reply": "Let me start with the lost bag.",
+    "keys": [
+     "bag",
+     "lost",
+     "host stand"
+    ],
+    "steps": [
+     {
+      "line": "The bag is blue and locked away at the host stand. How should the evening team describe it?",
+      "answer": "A blue bag is secured at the host stand.",
+      "needs": [
+       [
+        "blue"
+       ],
+       [
+        "bag"
+       ],
+       [
+        "host stand"
+       ]
+      ],
+      "wrong": "A black bag was left at table eight.",
+      "tip": "ระบุของและสถานะตามข้อมูลที่ยืนยันแล้ว"
+     },
+     {
+      "line": "Now, the kitchen says the order for table eight will take ten more minutes. What's your handover?",
+      "answer": "Table eight is waiting for an order. The kitchen needs ten more minutes.",
+      "needs": [
+       [
+        "eight",
+        "8"
+       ],
+       [
+        "order",
+        "food"
+       ],
+       [
+        "ten",
+        "10"
+       ],
+       [
+        "minutes",
+        "mins"
+       ]
+      ],
+      "wrong": "The dinner rush is over.",
+      "tip": "สื่อสิ่งที่ยังค้างและกรอบเวลา ให้ผู้รับกะทำต่อได้ทันที"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -138,6 +138,7 @@ export function SpeakHub({ step }: { step?: number }) {
     <div>
       <h1 className="page-title">บันไดความกล้า</h1>
       <p className="muted">ซ้อมพูดสำหรับ EN101 และ ENL111 ไม่มีหักคะแนน ทำครบ 3 รอบในขั้นไหน ขั้นถัดไปจะเปิด</p>
+      <button className="camp-quiet" onClick={()=>go('/lab')}>เทียบจังหวะในห้องฝึกพูด</button>
       <ol className="ladder stagger">
         {STEPS.map((x) => (
           <li key={x.n}>

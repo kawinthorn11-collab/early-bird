@@ -35,6 +35,7 @@ export function StudyFocus({ compact = false }: { compact?: boolean }) {
 
 const EXIT_TARGET: Record<string, string> = {
   games: '/games',
+  life:'/life',
   skills:'/skills',
   ear: '/',
   read: '/books',
@@ -52,6 +53,7 @@ const EXIT_TARGET: Record<string, string> = {
 const ROUTE_LABEL: Record<string, string> = {
   'shift-loop': 'ฝึกที่ร้านเดนาลี',
   radio: 'วิทยุฝึกฟังเดินเล่น',
+  life:'เส้นทางสู่ Denali',
   session:'รอบฝึกของคุณ',
   skills:'วัดผล 6 ทักษะ',
   games: 'มินิเกม',

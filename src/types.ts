@@ -138,6 +138,7 @@ export type CoachMemoryState = {
 };
 
 export type Progress = {
+  life?:import('./lifeProgress').LifeProgress;
   journey?:import('./journey').Journey;
   round?: number;
   createdAt: number;

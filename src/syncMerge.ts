@@ -1,3 +1,4 @@
+import {joinLife} from './lifeProgress';
 // Merging progress from two devices of the same account. Pure and idempotent: merge(a, a) == a, and studying on
 // either device is never lost, because each field keeps the union or the better value rather than the newer copy.
 import { newerCampus } from './campusProgress';
@@ -115,6 +116,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     return JSON.stringify(x) >= JSON.stringify(y) ? x : y;
   });
   if (a.bookWords || b.bookWords) out.bookWords = byKey(a.bookWords, b.bookWords, (x, y) => maxBy(x, y, v => v.at));
+  if(a.life||b.life)out.life=joinLife(a.life,b.life);
   if(a.journey||b.journey)out.journey=joinJourney(a.journey,b.journey);
   if (a.recall || b.recall) out.recall = byKey(a.recall, b.recall, (x, y) => maxBy(x, y, v => v.at));
   if (a.practice || b.practice) out.practice = practice;

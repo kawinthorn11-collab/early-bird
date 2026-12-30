@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import {statSync} from 'node:fs';
+import {emptyProgress} from '../src/freshStart';
+import {mergeProgress} from '../src/syncMerge';
+import {validLife} from '../src/lifeProgress';
+import {actLife,beginLife,chapterFor,decide,lifeChapters,lifeCount,lifeVoice,listenLife,panorama,sceneAt} from '../src/denaliLife';
+import {rounds} from '../src/microPractice';
+const files=new Set<string>();
+const p=emptyProgress(),q=emptyProgress();
+assert.equal(new Set(lifeChapters.map(c=>c.id)).size,17);
+const file=(path:string)=>{assert(statSync('public/'+path).size>900,path);files.add(path)};
+for(const c of lifeChapters){
+  assert(rounds.some(r=>r.id===c.drill));
+  assert(statSync('public/'+panorama(c.scene)).size>1000);
+  assert.equal(c.paths.length,2);
+  assert.notEqual(c.paths[0].steps[0].line,c.paths[1].steps[0].line);
+  file(lifeVoice(c,'welcome'));file(lifeVoice(c,'clarify'));
+  for(const [path,progress] of [p,q].entries()){
+    const branch=c.paths[path];
+    beginLife(progress,c.id);
+    const run=progress.life![c.id].run;
+    const original={...run};
+    file(lifeVoice(c,path+'-reply'));
+    assert(!decide(c,run,c.repair).accepted);
+    assert.equal(decide(c,run,branch.reply).path,path,c.id);
+    assert.equal(decide(c,run,branch.reply.toLowerCase()).path,path,c.id+' text');
+    const xp=progress.xp;
+    actLife(progress,c,run,c.repair,'text');
+    assert.equal(progress.xp,xp);
+    listenLife(progress,c,run,true);
+    assert.equal(run.turn,0);
+    assert.equal(sceneAt(c,run).options.length,3);
+    actLife(progress,c,run,branch.reply,'choose');
+    assert.equal(run.turn,1);
+    assert(!actLife(progress,c,original,c.repair,'choose'));
+    assert.equal(run.path,path);
+    for(const [i,s] of branch.steps.entries()){
+      const at=sceneAt(c,run);
+      assert.equal(at.options.length,2);
+      assert.equal(at.line,s.line);
+      file(at.src);file(lifeVoice(c,path+'-'+i+'-reply'));
+      assert(!decide(c,run,s.wrong).accepted);
+      assert(decide(c,run,s.answer.toLowerCase()).accepted,c.id+' '+s.answer);
+      const before=JSON.parse(JSON.stringify(progress));
+      assert.deepEqual(mergeProgress(progress,before).life?.[c.id],progress.life![c.id]);
+      assert(actLife(progress,c,run,s.answer,'speech')?.accepted);
+    }
+    assert.equal(run.turn,3);
+    assert.equal(progress.life![c.id].mask,1<<path);
+    const prev=progress.xp;
+    assert(!actLife(progress,c,run,branch.reply,'choose'));
+    beginLife(progress,c.id,Date.now()+20,true);
+    const replay=progress.life![c.id].run;
+    for(const reply of [branch.reply,...branch.steps.map(s=>s.answer)])actLife(progress,c,replay,reply,'choose');
+    assert.equal(progress.xp,prev);
+    assert(validLife(progress.life));
+  }
+}
+const merged=mergeProgress(q,p);
+assert.equal(lifeCount(merged).routes,34);
+assert.equal(lifeCount(merged).done,17);
+assert.deepEqual(merged.life,mergeProgress(p,q).life);
+assert.equal(files.size,204);
+assert.equal(validLife({bad:{run:{turn:40},mask:22}}),false);
+assert(!JSON.stringify(merged.life).includes('burger'));
+const risk=chapterFor('allergies')!;
+const run=structuredClone(p.life!.allergies.run);run.turn=0;delete run.path;
+assert(!decide(risk,run,'I guarantee the peanuts are safe.').accepted);
+const order=chapterFor('order')!;
+run.path=1;run.turn=2;
+assert(!decide(order,run,'A burger without pickles, fries and lemonade and iced tea.').accepted);
+console.log('17 Denali episodes, 34 branches, 204 original voice lines, safe corrections and offline route merges');

@@ -1,3 +1,4 @@
+import {validLife} from './lifeProgress';
 // Minimal IndexedDB key-value store: progress, settings and voice recordings (Blobs) stay on this device.
 import {validJourney} from './journey';
 import { deviceKey, rotateCheckpoints, type Checkpoint } from './checkpoints';
@@ -69,7 +70,7 @@ export async function loadProgress() {
   });
 }
 
-const retired = (key: string) => key.startsWith('restore:') || ['progress','recmeta','checklist'].includes(key) || key.startsWith('rec:') ||
+const retired = (key: string) => key.startsWith('userclip:') || key.startsWith('restore:') || ['progress','recmeta','checklist'].includes(key) || key.startsWith('rec:') ||
   (key.startsWith('progress:') && key!==PROGRESS_KEY);
 
 const blobToDataUrl = (b: Blob) => new Promise<string>((res) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.readAsDataURL(b); });
@@ -131,6 +132,7 @@ export async function backupEntries(json:string) {
   if (key && key!=='progress' && key!=='progress:'+progress.round) throw invalid;
   if (progress.round===STUDY_ROUND && (!record(progress.lessons) || !record(progress.units) ||
       !record(progress.srs) || !record(progress.speak) || !Array.isArray(progress.vocab))) throw invalid;
+  if(progress.life!==undefined&&!validLife(progress.life))throw invalid;
   if(progress.journey!==undefined&&!validJourney(progress.journey))throw invalid;
   if (progress.campusRuns!==undefined && !validCampusRuns(progress.campusRuns)) throw invalid;
   entries.push([PROGRESS_KEY,currentProgress(progress as Progress)]);
@@ -177,4 +179,21 @@ export async function importAll(json:string,context?:{member:string|null;p:Progr
   if(context && !await saveCheckpoint(context.member,context.p,true))
     throw Error('รอให้บัญชีซิงก์ก่อนนำเข้า เพื่อเก็บสำเนาที่ถูกบัญชี');
   await putTogether(entries);
+}
+
+/** Read-modify-write within one transaction so two tabs cannot discard each other's voice takes. */
+export async function editEntry<T>(key:string,change:(data:T|undefined)=>T) {
+  const database=await db();
+  return new Promise<T>((resolve,reject)=>{
+    const transaction=database.transaction(STORE,'readwrite');
+    const store=transaction.objectStore(STORE);
+    let next:T;
+    const read=store.get(key);
+    read.onsuccess=()=>{
+      try{next=change(read.result);store.put(next,key)}
+      catch(e){transaction.abort();reject(e)}
+    };
+    transaction.oncomplete=()=>resolve(next);
+    transaction.onabort=()=>reject(transaction.error);
+  });
 }
