@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {interval,memoryStep,steps,wordPriority} from './wordMemory';
 import { useStore } from './store';
 import { todayISO, thaiDate } from './dates';
 import {
@@ -186,7 +187,7 @@ function ClozeSprintCard({
 
   const rate = (grade: 'again' | 'good' | 'easy') => {
     stopAll();
-    update(pp => reviewWordGrade(pp, card, grade));
+    update(pp => reviewWordGrade(pp,card,grade,undefined,undefined,undefined,exactMatch&&grade!=='again'?'recall':'rate'));
     sfx(grade === 'again' ? 'no' : 'ok');
     onRated(grade);
   };
@@ -281,10 +282,10 @@ function ClozeSprintCard({
               <b>อีกครั้ง</b><small>พรุ่งนี้ · +1 XP</small>
             </button>
             <button type="button" className="eb-primary grade-good" onClick={() => rate('good')}>
-              <b>จำได้</b><small>+5 XP</small>
+              <b>จำได้</b><small>{interval(card,'good')} วัน · +5 XP</small>
             </button>
             <button type="button" className="eb-tool grade-easy" onClick={() => rate('easy')}>
-              <b>ง่ายมาก</b><small>+7 XP</small>
+              <b>ง่ายมาก</b><small>{interval(card,'easy')} วัน · +7 XP</small>
             </button>
           </div>
         </div>
@@ -298,7 +299,7 @@ export function Words({ start }: { start?: string }) {
   const all = savedWords(p);
   const knownTotal = knownWordCount(p);
   const today = todayISO();
-  const pending = all.filter(w => w.due <= today).sort((a, b) => a.due.localeCompare(b.due));
+  const pending = all.filter(w => w.due <= today).sort(wordPriority);
   const [entry]=useState(()=>listState('/words',{q:'',filter:'all',max:24,open:''}));
   const [q, setQ] = useState(entry.filters.q);
   const [filter, setFilter] = useState(entry.filters.filter);
@@ -357,10 +358,13 @@ export function Words({ start }: { start?: string }) {
         {(!review || !due.length) && <button className="eb-link" onClick={()=>openFromList('/words',{filter,q,max,open},'/plan/words')}>คลังศัพท์ BU ↗</button>}
       </div>
       <header className="lib-heading">
-        <h1>สมุดคำศัพท์ <small>{all.length} คำ · ผ่านระดับ 2 ขึ้นไป {knownTotal} คำ</small></h1>
+        <h1>สมุดคำศัพท์ <small>{all.length} คำ · คุ้นแล้ว {knownTotal} คำ</small></h1>
         <span className="eb-kicker">English → English</span>
       </header>
 
+      {!review && <button className="camp-quiet" onClick={()=>openFromList('/words',{filter,q,max,open},'/memory')}>
+        <Icon name="layers" size={18}/>ทวนตามความจำ · {pending.length?pending.length+' คำถึงคิว':'ดูรอบถัดไป'}<Icon name="next" size={16}/>
+      </button>}
       {!all.length ? (
         <WordStarter/>
       ) : (
@@ -485,7 +489,7 @@ export function Words({ start }: { start?: string }) {
                       >
                         <strong lang="en">
                           {card.word}
-                          <em className="eb-fam-pill" data-fam={fam}>{FAM_TH[fam]}</em>
+                          <em className="eb-fam-pill" data-fam={fam}>{card.memory?steps[memoryStep(card)][1]:FAM_TH[fam]}</em>
                         </strong>
                         <span lang="en">{card.meaning}</span>
                         <small>{card.difficult && 'คำยาก · '}{card.due <= today ? 'ทวนวันนี้' : thaiDate(card.due, false)}</small>

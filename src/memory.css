@@ -1,0 +1,15 @@
+.memory-steps{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+:root[data-look] .camp-page .memory-steps button{display:grid;align-content:start;justify-items:start;box-shadow:none;text-align:left;
+ border:1px solid var(--l-line);background:var(--l-snow-bg);border-radius:14px;padding:12px;color:var(--l-ink);font:500 15px/1.45 var(--font-head)}
+:root[data-look] .camp-page .memory-steps button[aria-pressed=true]{border-color:var(--l-green);background:var(--l-tag)}
+.memory-steps b{font-size:26px;color:var(--l-green)}
+.memory-rows details{border-top:1px solid var(--l-line);padding:6px 0}
+.memory-rows summary{cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:52px}
+.memory-rows summary strong{font:550 18px/1.5 var(--font-head);display:block}
+.memory-rows summary>span{color:var(--l-green);white-space:nowrap;font:500 14px/1.6 var(--font-head)}
+.memory-rows summary>span:after{content:' ＋'}
+.memory-rows details[open] summary>span:after{content:' −'}
+.memory-rows .day-block{padding:13px 0 2px}
+.memory-turn blockquote,.memory-rows blockquote{margin:0;border-left:3px solid var(--l-green);padding:4px 0 4px 13px}
+.memory-turn .day-notes label{display:block;margin-top:10px;cursor:pointer}
+@media(max-width:510px){.memory-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}

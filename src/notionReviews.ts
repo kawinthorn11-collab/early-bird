@@ -1,3 +1,4 @@
+import {scheduleWord,validWordMemory} from './wordMemory';
 import { addDays, todayISO } from './dates';
 import { STUDY_ROUND } from './freshStart';
 import type { PulledNotionItem } from './notion';
@@ -27,7 +28,8 @@ export function notionWordReviews(p: Progress, rows: PulledNotionItem[], now: nu
       tick.editedAt > card.at && edited >= card.due;
     const next = { ...card, notionReview:tick, at:Math.max(card.at,tick.editedAt) };
     if (credited) {
-      next.due = addDays(edited,7);
+      if(validWordMemory(card.memory))next.memory=scheduleWord(card,'good','rate',edited);
+      next.due = addDays(edited,next.memory?.gap??7);
       next.stage = Math.min(5,card.stage + 1);
       next.difficult = false;
     }

@@ -6,6 +6,7 @@ import { useTheme } from './useTheme';
 import { useStore, level, syncMessage } from './store';
 import { ErrorBoundary } from './ErrorBoundary';
 import { FocusFlowBar } from './StudyFocus';
+const MemoryPage=lazy(()=>import('./MemoryPage'));
 const VoiceLab=lazy(()=>import('./VoiceLab'));
 const LifePage=lazy(()=>import('./LifePage'));
 const SkillPage=lazy(()=>import('./SkillPage'));
@@ -291,6 +292,7 @@ export default function App() {
     case 'privacy': page = <PrivacyPage />; break;
     case 'admin': page = <AdminPage />; break;
     case 'run': page = <QuickRun />; break;
+    case 'memory': page=<MemoryPage/>;break;
     case 'lab': page=<VoiceLab initial={b}/>;break;
     case 'life': page=<LifePage id={b}/>;break;
     case 'skills': page=<SkillPage run={b==='run'}/>;break;
@@ -331,7 +333,7 @@ export default function App() {
   const shortcut = ['calendar','advisor','course'].includes(route) ? 'plan' : route;
   const activeShortcut = route === 'settings' || SHORTCUTS.some(t=>t.path===shortcut);
   const practice = isFocusRoute || ['words', 'tutor'].includes(route);
-  const hideTutorFab = ['lab','life','session','skills','plan','calendar','advisor','ear', 'read', 'home', 'unit', 'journal', 'books', 'tutor', 'more', 'account', 'privacy', 'path', 'pet', 'ep', 'mock', 'toeic', 'placement', 'games', 'lesson', 'run', 'settings', 'friends', 'course', 'interview', 'daily', 'survival', 'calm', 'shift', 'shift-loop', 'radio'].includes(route);
+  const hideTutorFab = ['memory','lab','life','session','skills','plan','calendar','advisor','ear', 'read', 'home', 'unit', 'journal', 'books', 'tutor', 'more', 'account', 'privacy', 'path', 'pet', 'ep', 'mock', 'toeic', 'placement', 'games', 'lesson', 'run', 'settings', 'friends', 'course', 'interview', 'daily', 'survival', 'calm', 'shift', 'shift-loop', 'radio'].includes(route);
   const mountFloatingSidekick = inFocusStudio && !['life','session','skills','course', 'read', 'ear', 'ep', 'shift-loop', 'shift', 'radio', 'games'].includes(route);
 
   return (

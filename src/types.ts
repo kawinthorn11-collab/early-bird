@@ -93,6 +93,7 @@ export type WordExample = { word: string; meaning: string; sentence: string } & 
   | { role: string; guided?: boolean; recording: string; meaningKey: string; book?: never; page?: never; lesson?: never; scene?: never }
 );
 export type BookWord = WordExample & {
+  memory?:import('./wordMemory').WordMemory;
   saved: number; at: number; due: ISODate; stage: number; difficult?: boolean;
   own?: string;
   notionReview?: { checked: boolean; editedAt: number };

@@ -10,7 +10,7 @@ import './day.css';
 import './skill-page.css';
 
 const symbols:Record<Skill,SymbolName>={listen:'headset',read:'book',words:'save',form:'layers',speak:'speak',write:'journal'};
-const target:Record<Skill,string>={listen:'/ear',read:'/books',words:'/words/review',form:'/path',speak:'/lab',write:'/session'};
+const target:Record<Skill,string>={listen:'/ear',read:'/books',words:'/memory',form:'/path',speak:'/lab',write:'/session'};
 export default function SkillPage({run}:{run:boolean}){
   const {p,update}=useStore();
   const [period,set]=useState<7|30>(7);

@@ -82,7 +82,7 @@
   .day-strip .day-actions>*,.day-finish .day-actions>*{flex:1 1 auto}
   .day-times{gap:5px}
   .day-times b,.day-score b{font-size:22px}
-  .day-builder header>:last-child{max-width:29%}
+  .day-builder header>:last-child:not(:only-child){max-width:29%}
   .day-actions,.day-chips{gap:8px}
   :root[data-look] :is(.day-page,.day-strip) .day-actions button{padding-inline:11px;font-size:15px}
   :root[data-look] .camp-page .day-chips>button{padding:8px 12px;font-size:14px}

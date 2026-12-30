@@ -96,7 +96,7 @@ export function submitStep(p:Progress,plan:StudyPlan,ok:boolean,help:Evidence['h
   if(help==='skip')return true;
   if(task.kind==='word'){
     const card=savedWords(p).find(x=>exampleKey(x)===task.ref);
-    if(card)reviewWordGrade(p,card,ok&&help==='first'?'good':'again');
+    if(card)reviewWordGrade(p,card,ok&&help==='first'?'good':'again',undefined,undefined,undefined,'recall');
   }
   const key='journey:'+entry.topic+':'+entry.skill;
   if(!p.days[day]?.done.includes(key)&&task.kind!=='word'){
