@@ -2,6 +2,7 @@ import type { Book } from './reading';
 import type { printDesign } from './libraryPrint';
 
 const spines: Partial<Record<Book['category'], string>> = {
+  habits:'GROWTH', academic:'STUDY', illustrated:'PICTURES', fiction:'FICTION', business:'BUSINESS',
   people: 'PEOPLE', animals: 'ANIMALS', play: 'PLAY', home: 'DAILY LIFE',
   english: 'ENGLISH', psychology: 'MIND', money: 'FINANCE', writing: 'WRITING', learning: 'STUDY',
   career: 'CAREER', alaska: 'ALASKA', service: 'SERVICE', kitchen: 'KITCHEN',

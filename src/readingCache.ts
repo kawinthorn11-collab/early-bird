@@ -1,4 +1,6 @@
 import {APP_CACHE,canStoreDrills,practiceUrl,preparePractice} from './drillCache';
+import openHost from '../content/open-host.json';
+import {openEdition,openPdfPath} from './openEdition';
 import type {Book} from './reading';
 
 export const PACK_PREFIX='early-bird-read-v1-';
@@ -8,7 +10,16 @@ export type ReaderManifest={entry:string;common:FileList;packs:Record<string,Fil
 export type PackState='ready'|'refresh'|'missing';
 const idPattern=/^(?:\d{4}|pdf-[a-z0-9-]{1,62})$/;
 export function packable(b:Book){
-  return idPattern.test(b.id)&&(!b.pdf||b.pdf.document==='picture'&&!!b.pdf.license);
+  return idPattern.test(b.id)&&(!b.pdf||b.pdf.document==='picture'&&!!b.pdf.license||openEdition(b));
+}
+const hosted=(id:string)=>openHost.origin+'/'+openPdfPath(id);
+export function openBookUrl(b:Book){
+  return openEdition(b)?hosted(b.id):undefined;
+}
+export function editionIntegrity(b:Book){
+  const pairs=b.pdf?.sha256.match(/../g);
+  if(!pairs||pairs.length!==32)throw Error('Unknown edition');
+  return 'sha256-'+btoa(String.fromCharCode(...pairs.map(pair=>parseInt(pair,16))));
 }
 export const bytesIn=(files:FileList)=>Object.values(files).reduce((s,p)=>s+p[0],0);
 const image=/^(?:thumbs\/\d{4}\.webp|books\/\d{4}\/[0-9]+\.jpg)$/;
@@ -18,10 +29,11 @@ export function packUrls(id:string,list:FileList,asset:(file:string)=>string) {
     const allowed=/^\d{4}$/.test(id)
       ? image.test(key)||key==='books/'+id+'/pages.json'||key==='books/'+id+'/'+id+'.pdf'||
         key.startsWith('books/'+id+'/')&&/^books\/\d{4}\/(?:\d+|question|answer|phrase)\.webm$/.test(key)
-      : key==='books/pictures/'+id+'.pdf'||/^books\/voice\/[a-z0-9]+\.webm$/.test(key)||
+      : key===openPdfPath(id)||key==='books/covers/'+id+'.webp'||
+        key==='books/pictures/'+id+'.pdf'||/^books\/voice\/[a-z0-9]+\.webm$/.test(key)||
         key.startsWith('books/pictures/'+id+'/')&&/^books\/pictures\/pdf-[a-z0-9-]+\/\d+\.webm$/.test(key);
     if(!allowed||!Number.isSafeInteger(size)||size<1||!/^sha256-[A-Za-z0-9+/]{43}=$/.test(integrity))throw Error('Unexpected book asset');
-    return {url:asset(key),integrity};
+    return {url:key===openPdfPath(id)?hosted(id):asset(key),integrity};
   });
 }
 const currentEntry=()=>[...document.scripts].find(s=>s.type==='module' && s.src)?.src;
@@ -66,7 +78,7 @@ async function prepareReader(m:ReaderManifest){
   const existing=await urls(app);
   const files=Object.keys(m.common);
   for(const path of files){
-    if(!/^(?:assets\/[\w.-]+\.(?:js|mjs|css|woff2)|pdfjs\/(?:standard_fonts|wasm)\/[\w.-]+|(?:camp|thumbs)\/(?:pig|husky|shiba)-(?:listen|read|hello|win)\.webp|books\/(?:meanings|english-plus|reading-index)\.json)$/.test(path))throw Error('Unexpected file');
+    if(!/^(?:assets\/[\w.-]+\.(?:js|mjs|css|woff2)|assets\/library-print-[abcd]-[\w-]+\.webp|pdfjs\/(?:standard_fonts|wasm)\/[\w.-]+|(?:camp|thumbs)\/(?:pig|husky|shiba)-(?:listen|read|hello|win)\.webp|books\/(?:meanings|english-plus|reading-index)\.json)$/.test(path))throw Error('Unexpected file');
   }
   const need=files.filter(f=>!existing.has(practiceUrl(f))||!f.startsWith('assets/'));
   if(need.length)await app.addAll(need.map(f=>new Request(practiceUrl(f),{cache:'reload',credentials:'omit',integrity:m.common[f][1]})));
@@ -76,7 +88,10 @@ export async function keepReading(b:Book,asset:(file:string)=>string){
   if(!canStoreDrills()||!packable(b))throw Error('This book is read online');
   const m=await readerMedia();
   if(!Object.hasOwn(m.packs,b.id))throw Error('Missing public files');
-  const entries=packUrls(b.id,m.packs[b.id],path=>new URL(asset(path),document.baseURI).href);
+  const pkg=m.packs[b.id],pdf=pkg[openPdfPath(b.id)];
+  if((openEdition(b)||pdf)&&(!openEdition(b)||!pdf||pdf[0]!==b.pdf!.bytes||pdf[1]!==editionIntegrity(b)))
+    throw Error('Wrong public edition');
+  const entries=packUrls(b.id,pkg,path=>new URL(asset(path),document.baseURI).href);
   await (shellInFlight??=prepareReader(m).finally(()=>{shellInFlight=undefined}));
   const key=PACK_PREFIX+b.id;
   const first=!await caches.has(key);
@@ -106,7 +121,7 @@ export async function offlinePdf(b:Book){
   if(!packable(b)||!canStoreDrills())return;
   const path=b.pdf?'books/pictures/'+b.id+'.pdf':'books/'+b.id+'/'+b.id+'.pdf';
   try{
-    const item=await caches.match(practiceUrl(path),{cacheName:PACK_PREFIX+b.id});
+    const item=await caches.match(openBookUrl(b)??practiceUrl(path),{cacheName:PACK_PREFIX+b.id,ignoreVary:true});
     if(item?.ok)return item;
   }catch{/* The browser may block CacheStorage in private mode. */}
 }

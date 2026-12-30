@@ -79,7 +79,7 @@ try {
 } finally { globalThis.fetch=originalFetch; }
 await circulation(db,'alice',{action:'return',book:pdf.id,receipt:item.loans[0].receipt});
 assert.equal((await publisherPdf(db,'alice','non-existent-book',headers)).status,404, 'unknown books are rejected');
-for (const book of PDF_BOOKS.filter(b=>b.pdf?.directOnly)) {
+for (const book of PDF_BOOKS.filter(b=>b.pdf?.directOnly||b.pdf?.collection)) {
   assert.equal((await publisherPdf(db,'anna',book.id,headers)).status,404, book.id + ' must open with the publisher');
 }
 const direct = PDF_BOOKS.find(b => b.id === 'pdf-attention')!;
@@ -92,6 +92,14 @@ try {
   globalThis.fetch = async () => new Response('%PDF-open', { headers: { 'content-type': 'application/pdf' } });
   assert.equal((await publisherPdf(db,'anna',textbook.id,headers)).status,200, 'allowlisted public textbooks stream immediately without loan lockout');
 } finally { globalThis.fetch = origFetch2; }
+const newcomers=PDF_BOOKS.filter(b=>b.series==='journey');
+const chosen=['pdf-art-ia24','pdf-guest-ee10','pdf-study-examt1'];
+for(const book of chosen){
+  const result=await circulation(db,'new-reader',{action:'borrow',book},time);
+  assert.equal(result.loans.find((x:{book:string})=>x.book===book).due,time+week);
+}
+assert.equal((await circulation(db,'new-reader',{action:'borrow',book:newcomers[0].id},time)).error,'full');
+assert.equal((await list(time+week,'new-reader')).loans.length,0);
 sqlite.close();
 
 const origin = 'https://kawinthorn11-collab.github.io';

@@ -6,6 +6,8 @@ import {scheduleWord,type ReviewAction,type Grade} from './wordMemory';
 import type { BookMark, BookWord, Progress, WordExample } from './types';
 
 export const GENRES = {
+  illustrated: 'นิทานภาพ', fiction: 'นิยายและเรื่องสั้น', habits: 'พัฒนาตนเองและนิสัย',
+  business: 'ธุรกิจและการตลาด', academic: 'ภาษาอังกฤษเชิงวิชาการ',
   english: 'เรียนภาษาอังกฤษ', psychology: 'จิตวิทยา', career: 'ภาษาอังกฤษในที่ทำงาน', writing: 'การเขียน', learning: 'ทักษะการเรียน',
   service: 'งานบริการและโรงแรม', alaska: 'อะแลสกา', kitchen: 'อาหารและครัว', culture: 'วัฒนธรรมและประวัติศาสตร์',
   flight: 'การบิน', money: 'เงินและการออม', space: 'อวกาศ', earth: 'โลกและภูมิประเทศ', weather: 'อากาศและฤดูกาล', ocean: 'น้ำและมหาสมุทร',
@@ -24,11 +26,12 @@ export type Book = {
   cover?: string;
   jacket?: boolean;
   original?: boolean;
-  series?: 'field'|'workshop';
+  series?: 'field'|'workshop'|'journey';
   volume?: number;
   alternateOf?: string;
   pdf?: {
     publisher: string; source?: string; license?: string; author?: string; illustrator?: string;
+    exam?: 'TOEIC'|'TOEIC Bridge'|'IELTS'; collection?: 'open'|'classic'|'westcoast'|'halifax'; plate?:number;
     document?: 'activity'|'module'|'text'|'picture'|'guide'; year?: number; prefersRelay?: boolean; directOnly?: boolean; rights?: string; term: string; meaning: string; url: string; bytes: number; sha256: string; start?: number; lesson?: string };
 };
 export type Edition = {

@@ -39,7 +39,7 @@ export async function circulation(db, uid, request, now = Date.now()) {
 // publisher URL for a catalogued public-domain/open-license title can be
 // streamed (strict allowlist, no open proxy, no user headers or cookies forwarded).
 // CCI workbooks are for personal use and open directly from their publisher.
-const sources = new Map(pdfBooks.filter(b => !b.pdf.directOnly && new URL(b.pdf.url).hostname !== 'www.cci.health.wa.gov.au')
+const sources = new Map(pdfBooks.filter(b => !b.pdf.collection && !b.pdf.directOnly && new URL(b.pdf.url).hostname !== 'www.cci.health.wa.gov.au')
   .map(b => [b.id, b.pdf.url]));
 export async function publisherPdf(_db, _uid, book, headers) {
   const status = code => new Response(null, { status: code, headers });

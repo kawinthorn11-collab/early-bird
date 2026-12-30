@@ -1,7 +1,7 @@
 .br-page,.br-hero,.br-local,.br-recommend,.br-details,.br-cards,.br-cards article,.br-summary,.br-quiz,.br-store{
  display:grid;grid-template-columns:minmax(0,1fr);gap:12px;overflow-wrap:anywhere;min-width:0}
 .br-page,.br-prep{width:min(100%,800px);margin-inline:auto}
-.br-page{gap:16px}
+.br-page{gap:16px;container-type:inline-size}
 .br-buttons,.br-shortcuts{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
 .br-shortcuts{padding:0 6px;justify-content:flex-start}
 .br-shortcuts button,.br-prep>button{
@@ -56,3 +56,21 @@
 .br-tune{display:grid;grid-template-columns:minmax(80px,25%) minmax(0,1fr);align-items:center;gap:18px}
 .br-quote{margin:0;padding:14px;background:var(--l-tag);border-radius:14px;font:500 20px/1.62 var(--font-head)}
 @media(max-width:440px){.br-shortcuts{gap:2px 11px}.br-shortcuts button{font-size:14px;gap:4px}}
+
+.br-collection{display:grid;gap:6px;grid-template-columns:minmax(0,1fr);margin-bottom:12px}
+.br-subjects,.br-exams{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+:root[data-look] .br-subjects button,:root[data-look] .br-exams button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;white-space:nowrap;min-height:41px;
+  font:500 14px/1.5 var(--font-head);color:var(--l-ink);border:1px solid var(--l-line);background:var(--l-card);
+  border-radius:12px;box-shadow:none;padding:7px 11px
+}
+.br-collection button span{color:var(--l-muted);font-size:13px}
+:root[data-look] .br-exams button{background:transparent;color:var(--l-green);border-color:transparent;padding:6px}
+:root[data-look] .br-collection button:is([aria-pressed=true],:hover){background:var(--l-tag);border-color:var(--l-green);color:var(--l-green)}
+.br-library-search{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:8px}
+@container (max-width:720px){
+  .br-library-search{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .br-library-search label{grid-column:1/-1}
+  .br-subjects,.br-exams{flex-wrap:nowrap;overflow-x:auto;padding:3px 2px;scrollbar-width:thin;scroll-snap-type:x proximity}
+  .br-collection button{scroll-snap-align:start}
+}

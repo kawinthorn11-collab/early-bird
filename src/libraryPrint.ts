@@ -42,6 +42,13 @@ function selectArt(book:Book,seed:number):Picture {
       if(/food|grocer|price/.test(subject)) return 'grocery';
       if(/bill|cost of living/.test(subject)) return 'rent';
       return pick('paycheck','wallet','savings','piggy','bank');
+    case 'business':
+      if(/social|digital|marketing|media/.test(subject))return pick('telephone','radio','grocery');
+      return pick('briefcase','letter','bank','bridge','city');
+    case 'academic':
+      if(book.pdf?.exam)return /listen/.test(subject)?'radio':/writ/.test(subject)?'typewriter':'notebook';
+      return pick('lamp','typewriter','notebook','letter');
+    case 'habits':
     case 'psychology':
       if(/procrastinat/.test(subject)) return pick('clock','trail','compass');
       if(/self-esteem|belief|self-evaluation|progress/.test(subject)) return pick('sprout','trail','shell');
@@ -78,7 +85,11 @@ function selectArt(book:Book,seed:number):Picture {
       if(/market|department/.test(subject)) return 'grocery';
       if(/speed reading/.test(subject)) return 'storybook';
       return pick('storybook','lamp','notebook','plane','clock');
-    case 'travel': return /transport/.test(subject)?'train':/map/.test(subject)?'compass':'rent';
+    case 'illustrated':
+    case 'fiction':return 'storybook';
+    case 'travel':
+      if(book.pdf?.publisher.includes('National Park'))return pick('trail','denali','lake','compass','river');
+      return /transport/.test(subject)?'train':/map/.test(subject)?'compass':'rent';
     case 'alaska': return 'denali';
     case 'nature': return pick('trail','lake','denali');
     case 'earth':

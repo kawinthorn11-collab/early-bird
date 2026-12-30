@@ -6,7 +6,7 @@ import { Icon } from './Icon';
 import { asset, speak, stopAll } from './audio';
 import { postLibrary } from './loans';
 import {dueHighlight} from './bookMatch';
-import {offlinePdf} from './readingCache';
+import {offlinePdf,openBookUrl,editionIntegrity} from './readingCache';
 import { useLoans } from './LoanDesk';
 import { pageWord, inkTokens, sentenceAt, wordFamiliarity, type Book } from './reading';
 import { pdfUrl } from './bookCatalog';
@@ -42,7 +42,8 @@ export async function publisherBytes(
   progress: (percent: number) => void,
 ) {
   const { url, bytes } = book.pdf!;
-  if(book.pdf!.document==='picture'){
+  const hosted=openBookUrl(book);
+  if(hosted||book.pdf!.document==='picture'){
     const saved=await offlinePdf(book);
     if(saved?.ok){
       const copy=await saved.arrayBuffer();
@@ -56,7 +57,10 @@ export async function publisherBytes(
   const relay = (signal: AbortSignal) => postLibrary(member!, { action: 'pdf', book: book.id }, signal);
   // The unchanged picture-book files are served on the app origin.
   const picture = (signal: AbortSignal) => fetch(asset('books/pictures/'+book.id+'.pdf'),{credentials:'omit',signal});
-  const order = book.pdf?.document==='picture' ? [picture,source] :
+  const shared = (signal:AbortSignal) => fetch(hosted!, {
+    signal,credentials:'omit',referrerPolicy:'no-referrer',integrity:editionIntegrity(book),redirect:'error',
+  });
+  const order = hosted ? [shared,source] : book.pdf?.document==='picture' ? [picture,source] :
     book.pdf?.directOnly || host === 'www.cci.health.wa.gov.au'
     ? [source]
     : !signed

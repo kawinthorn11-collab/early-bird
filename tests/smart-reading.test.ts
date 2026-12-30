@@ -45,7 +45,7 @@ for(const b of NARRATED_BOOKS) {
   assert(data[b.id]&&data[b.id].kind==='story');
   assert(Object.keys(data[b.id].words).length);
 }
-assert.equal(BOOKS.filter(packable).length,NARRATED_BOOKS.length);
+assert.equal(BOOKS.filter(packable).length,NARRATED_BOOKS.length+201);
 assert.equal(packUrls('9101',{'books/9101/2.webm':record,'books/9101/9101.pdf':record},f=>f).length,2);
 assert.equal(packUrls('pdf-supper',{'books/pictures/pdf-supper.pdf':record},f=>f).length,1);
 for(const path of ['books/9102/2.webm','https://example.net/1.webm','../user.webm','userclip:9101','books/9101/../1.webm','audio/me.mp3']){

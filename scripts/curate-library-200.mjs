@@ -32,6 +32,8 @@ const csvCell = (v) => {
 };
 
 const GENRES_TH = {
+  illustrated: 'นิทานภาพ', fiction: 'นิยายและเรื่องสั้น', habits: 'พัฒนาตนเองและนิสัย',
+  business: 'ธุรกิจและการตลาด', academic: 'ภาษาอังกฤษเชิงวิชาการ',
   english: 'เรียนภาษาอังกฤษ', psychology: 'จิตวิทยา', career: 'ภาษาอังกฤษในที่ทำงาน', writing: 'การเขียน', learning: 'ทักษะการเรียน',
   service: 'งานบริการและโรงแรม', alaska: 'อะแลสกา', kitchen: 'อาหารและครัว', culture: 'วัฒนธรรมและประวัติศาสตร์',
   flight: 'การบิน', money: 'เงินและการออม', space: 'อวกาศ', earth: 'โลกและภูมิประเทศ', weather: 'อากาศและฤดูกาล', ocean: 'น้ำและมหาสมุทร',
@@ -317,7 +319,7 @@ for (const [idx, b] of nextEditions.filter(b => !b.alternateOf).entries()) {
     keptPics.length + idx + 1, b.title, b.level, GENRES_TH[b.category] ?? b.category, STYLES_TH[b.style] ?? b.style,
     b.pages, b.words, b.sentence, b.hook, `${BASE_SITE}/#/read/${b.id}`, b.pdf.url,
     b.pdf.author ?? '', b.pdf.illustrator ?? '', b.pdf.source ?? b.pdf.url, b.pdf.license ?? b.pdf.rights ?? '',
-    b.series==='workshop'?'PDF มาใหม่':'PDF', b.pdf.publisher, b.pdf.start ?? 1, b.question,
+    b.pdf.exam ?? (b.series==='journey'? 'PDF · '+(STYLES_TH[b.style]??b.style) : b.series==='workshop'?'PDF มาใหม่':'PDF'), b.pdf.publisher, b.pdf.start ?? 1, b.question,
   ].map(csvCell).join(','));
 }
 await writeFile(CATALOG_ALL_CSV, BOM + allRows.join('\n') + '\n');

@@ -2,6 +2,8 @@
 // Source catalog tests alone cannot catch a missing WebP or stale audio manifest.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {openEdition,openPdfPath} from '../src/openEdition.ts';
 import { createHash } from 'node:crypto';
 import { storySupport } from './tts/story-support.mjs';
 import { termSupport } from './tts/term-support.mjs';
@@ -98,6 +100,20 @@ for (const path of practice.shell) {
   if (!/^assets\/[\w.-]+\.(?:css|js|woff2)$/.test(path)) throw Error('Unexpected practice asset '+path);
   expected.add(path);
 }
+execFileSync(process.execPath,['scripts/books/open-host.mjs','check'],{stdio:'inherit'});
+const media=json(join(dir,'reading-media.json'));
+const eligible=[...json('content/library.json'),...editions.filter(b=>b.pdf.document==='picture'||openEdition(b))];
+if(media.entry!==practice.entry||Object.keys(media.packs).length!==eligible.length)throw Error('Book packs do not match the catalogue');
+for(const b of eligible){
+  const pack=media.packs[b.id];
+  if(!pack||!Object.keys(pack).length)throw Error('No study pack '+b.id);
+  for(const key of Object.keys(pack))if(!key.startsWith('editions/'))expected.add(key);
+  if(openEdition(b)){
+    const item=pack[openPdfPath(b.id)];
+    if(!item||item[0]!==b.pdf.bytes||item[1]!=='sha256-'+Buffer.from(b.pdf.sha256,'hex').toString('base64'))throw Error('Unverified remote PDF '+b.id);
+  }
+}
+console.log('Verified '+eligible.length+' book packs.');
 const recordings=[...expected].filter(p=>/^(?:echo|denali\/(?:course|meanings|minute))\/.+\.webm$/.test(p));
 recordings.push(...focusRecordings());
 if (!recordings.length || Object.keys(practice.audio).length!==recordings.length) throw Error('Incomplete practice audio manifest');

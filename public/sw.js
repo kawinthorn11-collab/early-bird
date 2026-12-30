@@ -15,7 +15,7 @@ self.addEventListener('fetch', (e) => {
   if (!url.href.startsWith(self.registration.scope)) return;
   // Cache.addAll with integrity must check the publisher version, never a stale response.
   if (req.integrity && req.cache === 'reload') return;
-  if (/\/(?:books\/\d{4}\/(?:pages\.json|\d+\.jpg|\d{4}\.pdf)|books\/pictures\/pdf-[\w-]+\.pdf|thumbs\/\d{4}\.webp)$/.test(url.pathname)) {
+  if (/\/(?:books\/covers\/pdf-[\w-]+\.webp|books\/\d{4}\/(?:pages\.json|\d+\.jpg|\d{4}\.pdf)|books\/pictures\/pdf-[\w-]+\.pdf|thumbs\/\d{4}\.webp)$/.test(url.pathname)) {
     e.respondWith(bookFile(req,url.pathname));
     return;
   }

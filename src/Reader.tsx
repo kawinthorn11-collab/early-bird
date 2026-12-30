@@ -696,7 +696,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
         </section>
       ) : (
         <>
-          {book.pdf?.year && <small className="edition-year">เอกสารปี {book.pdf.year} · ใช้ฝึกภาษา ข้อมูลบริการและราคาอาจเปลี่ยนไปแล้ว</small>}
+          {book.pdf?.year && <small className="edition-year">ฉบับปี {book.pdf.year} · {book.pdf.plate?'ภาษาในเรื่องสะท้อนยุคที่เขียน':book.pdf.collection==='halifax'||book.pdf.collection==='westcoast'?'ลองอ่านบทสั้นแล้วเล่าเรื่องด้วยคำของตัวเอง':'ใช้ฝึกภาษา ข้อมูลบริการและราคาอาจเปลี่ยนไปแล้ว'}</small>}
           {book.pdf?.start && !external && !picture && (
             <nav className="read-start" aria-label="ทางลัดในหนังสือ">
               {page === book.pdf.start
@@ -910,6 +910,9 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
         <details className="ink-credit">
           <summary>{book.pdf.publisher} · ที่มาและพจนานุกรม</summary>
           <p>เอกสารภาษาอังกฤษจาก <a href={book.pdf.url} target="_blank" rel="noreferrer">{book.pdf.publisher}</a> · ระดับโดยประมาณ {book.level} · ประมาณ {book.words.toLocaleString()} คำ · ตัวอย่างและคำถามฝึกเขียนโดย Early Bird</p>
+          {book.pdf.plate&&<p>ภาพจากต้นฉบับหน้า {book.pdf.plate} · ฉบับพิมพ์เก่า{book.pdf.year?' ปี '+book.pdf.year:''} ภาษาและมุมมองบางส่วนสะท้อนยุคที่เขียน</p>}
+          {book.pdf.exam&&<p>{book.pdf.exam} · ตัวอย่างจากผู้จัดสอบโดยตรง ฟังคำแนะนำของ Early Bird แยกจากเสียงข้อสอบต้นฉบับ</p>}
+          {book.pdf.collection&&<p>เก็บ PDF ฉบับเดิมพร้อมเสียงแบบฝึกเพื่อการศึกษาได้ในเบราว์เซอร์นี้ โปรดอ่านเงื่อนไขของผู้จัดทำก่อนนำไปใช้ต่อ</p>}
           {(!book.cover || book.jacket) && <p>ภาพปกในห้องสมุดออกแบบโดย Early Bird · <a href={book.cover ? bookCoverUrl(book) : book.pdf.url+'#page=1'} target="_blank" rel="noreferrer">ดูหน้าแรกของต้นฉบับ ↗</a></p>}
           {book.pdf.source && <p>
             <a href={book.pdf.source} target="_blank" rel="noreferrer">ต้นฉบับและรายชื่อผู้จัดทำ ↗</a>

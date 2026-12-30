@@ -1,12 +1,13 @@
 import {useEffect,useMemo,useState} from 'react';
 import {asset,stopAll} from './audio';
+import {useOnline} from './connection';
 import {useStore} from './store';
 import {go} from './ui';
 import {Icon} from './Icon';
 import {canStoreDrills} from './drillCache';
 import {bookUrl,readMinutes,saveWord,GENRES,type Book,type Edition} from './reading';
 import {Cover} from './BookControls';
-import {BOOKS,NARRATED_BOOKS} from './bookCatalog';
+import {BOOKS,NARRATED_BOOKS,JOURNEY_BOOKS} from './bookCatalog';
 import {wordProfile,coverage,pickBooks,readingWords,type BookIndex} from './bookMatch';
 import {PACK_CHANGED,bytesIn,keepReading,removeReading,readingPacks,packable,readerMedia,type PackState} from './readingCache';
 import {Listen} from './Listen';
@@ -14,6 +15,8 @@ import {cardWord,cardDefinition} from './wordAudio';
 import type {Gloss} from './readerGloss';
 import './book-room-plus.css';
 
+const offlineBooks=[...JOURNEY_BOOKS.filter(packable),...NARRATED_BOOKS];
+const offlineGenres=[...new Set(offlineBooks.map(b=>b.category))];
 let library:BookIndex|undefined;
 async function load<T>(file:string){
   const r=await fetch(asset('books/'+file+'.json'));
@@ -52,6 +55,7 @@ function Size({book}:{book:Book}){
   return text?<span> · {text}</span>:null;
 }
 function OfflineControl({book,state}:{book:Book;state?:PackState}){
+  const online=useOnline();
   const [progress,set]=useState<'add'|'remove'|'error'|'confirm'|''>('');
   if(!packable(book))return null;
   const done=state==='ready',busy=progress==='add'||progress==='remove';
@@ -69,8 +73,8 @@ function OfflineControl({book,state}:{book:Book;state?:PackState}){
   };
   return <div className="br-store">
     <div className="br-buttons">
-      {done?<strong>✓ พร้อมออฟไลน์</strong>:<button type="button" className="camp-quiet" onClick={()=>void run()} disabled={busy||!canStoreDrills()}>
-        <Icon name="download" size={15}/>{busy?'กำลังตรวจไฟล์…':state?'อัปเดตชุดอ่าน':'เก็บเล่มนี้พร้อมเสียง'}<Size book={book}/>
+      {done?<strong>✓ พร้อมออฟไลน์</strong>:<button type="button" className="camp-quiet" onClick={()=>void run()} disabled={!online||busy||!canStoreDrills()}>
+        <Icon name="download" size={15}/>{busy?'กำลังตรวจไฟล์…':state?'อัปเดตชุดอ่าน':book.pdf?.collection?'เก็บ PDF และเสียงแบบฝึก':'เก็บเล่มนี้พร้อมเสียง'}<Size book={book}/>
       </button>}
       {state&&progress!=='confirm'&&<button type="button" className="camp-link" disabled={busy} onClick={()=>set('confirm')}>เอาออกจากเครื่อง</button>}
       {progress==='confirm'&&<>
@@ -95,7 +99,7 @@ function Details({book:b,detail}:{book:Book;detail?:Pick<Edition,'pages'|'senses
     return ()=>{active=false};
   },[]);
   const sample=data?.[b.id];
-  const report=coverage(wordProfile(p),sample);
+  const report=coverage(wordProfile(p),sample,b);
   const list=useMemo(()=>readingWords(p,b,sample,definitions??[],detail),[p,b,sample,definitions,detail]);
   const prompt=list.find(x=>x.due)??list[0];
   return <div className="br-details">
@@ -142,9 +146,14 @@ export function ReaderPrep({book,detail}:{book:Book;detail?:Pick<Edition,'pages'
 
 export function BookRoom({offline=false}:{offline?:boolean}){
   const {p}=useStore(),index=useBookIndex(),packs=usePacks();
+  const online=useOnline();
   const [level,choose]=useState('');
   const list=useMemo(()=>pickBooks(BOOKS,p,index??{},level||undefined),[p,index,level]);
-  const local=NARRATED_BOOKS.filter(b=>packs.has(b.id));
+  const [query,search]=useState(''),[topic,filter]=useState(''),[mode,show]=useState('');
+  const local=offlineBooks.filter(b=>packs.has(b.id));
+  const available=offline&&online?offlineBooks.filter(b=>!packs.has(b.id)&&(!topic||topic===b.category)&&
+    (!mode||(mode==='pdf'?!!b.pdf?.collection:!b.pdf?.collection))&&
+    [b.title,b.pdf?.author,b.level,b.pdf?.term,GENRES[b.category]].join(' ').toLowerCase().includes(query.trim().toLowerCase())):[];
   const [limit,more]=useState(8);
   return <div className="camp-page br-page">
     <header className="camp-row">
@@ -154,19 +163,36 @@ export function BookRoom({offline=false}:{offline?:boolean}){
     <section className="camp-paper br-hero">
       <small>{offline?'OFFLINE LIBRARY':'MY READING LIST'}</small>
       <h1>{offline?'หนังสือในเครื่อง':'อ่านอะไรดีวันนี้'}</h1>
-      <p>{offline?'เก็บเป็นรายเล่มได้ทั้งภาพ ตัวอ่าน PDF และเสียงแต่ละหน้า ครั้งแรกจะโหลดโปรแกรมอ่านและพจนานุกรมเพิ่ม ใช้ได้ในเบราว์เซอร์นี้':
+      <p>{offline?'เก็บไว้ในเบราว์เซอร์นี้เพื่ออ่านตอนไม่มีเน็ต เลือกเรื่องที่มีเสียงอ่านทุกหน้า หรือ PDF พร้อมเสียงแบบฝึก ครั้งแรกจะโหลดตัวอ่านและพจนานุกรมเพิ่ม':
         'แนะนำจากระดับการอ่าน คำที่ถึงคิวทวน และหมวดที่คุณชอบ ลองบทสั้นก่อน แล้วค่อยขยับไปอ่านเล่มยาว'}</p>
       {!offline&&<div className="br-buttons">{['','A1','A2','B1','B2','C1'].map(k=><button className="camp-quiet" key={k} aria-pressed={level===k} onClick={()=>choose(k)}>{k||'แนะนำ'}</button>)}</div>}
     </section>
     {offline&&<><h2>เก็บแล้ว {local.length} เล่ม</h2>
-      {!local.length&&<p>ยังไม่มีไฟล์ในเครื่อง เลือกเล่มจากรายการด้านล่างได้เลย</p>}
+      {online&&!local.length&&<p>ยังไม่มีไฟล์ในเครื่อง เลือกเล่มจากรายการด้านล่างได้เลย</p>}
       {local.map(b=><LocalRow key={b.id} book={b} state={packs.get(b.id)}/>)}
-      <h2>เลือกจาก {NARRATED_BOOKS.length} เล่มที่มีเสียง</h2>
-      {NARRATED_BOOKS.filter(b=>!packs.has(b.id)).sort((a,b)=>Number(!!b.original)-Number(!!a.original)||Number(!!b.pdf)-Number(!!a.pdf)).slice(0,limit).map(b=><LocalRow key={b.id} book={b}/>)}
-      {limit+local.length<NARRATED_BOOKS.length&&<button className="camp-quiet" onClick={()=>more(limit+12)}>ดูเพิ่ม</button>}
+      {!online?<p role="status">ออฟไลน์อยู่ เปิดเล่มที่เก็บแล้วได้ทันที เมื่อเชื่อมต่ออีกครั้งจึงจะเลือกเก็บเล่มใหม่ได้</p>:<>
+      <h2>เลือกเก็บได้ {offlineBooks.length} เล่ม</h2>
+      <div className="folio-tools">
+        <div className="br-library-search" role="search" aria-label="ค้นหาชุดออฟไลน์">
+          <label className="folio-search"><Icon name="search" size={19}/><input type="search" placeholder="ค้นหาเล่มที่ยังไม่ได้เก็บ" aria-label="ค้นหาชุดออฟไลน์"
+            value={query} onChange={e=>{search(e.target.value);more(8)}}/></label>
+          <select aria-label="หมวดหนังสือ" value={topic} onChange={e=>{filter(e.target.value);more(8)}}>
+            <option value="">ทุกหมวด</option>{offlineGenres.map(g=><option key={g} value={g}>{GENRES[g]}</option>)}
+          </select>
+          <select aria-label="เสียงที่ต้องการ" value={mode} onChange={e=>{show(e.target.value);more(8)}}>
+            <option value="">เสียงทุกแบบ</option>
+            <option value="story">อ่านทั้งเรื่อง · {NARRATED_BOOKS.length}</option>
+            <option value="pdf">เสียงแบบฝึก · {offlineBooks.length-NARRATED_BOOKS.length}</option>
+          </select>
+        </div>
+        <small aria-live="polite">พบ {available.length} เล่ม {(!available.length||query||topic||mode)&&<button className="camp-link" onClick={()=>{show('');search('');filter('');more(8)}}>ล้างตัวกรอง</button>}</small>
+      </div>
+      {available.slice(0,limit).map(b=><LocalRow key={b.id} book={b}/>)}
+      {limit<available.length&&<button className="camp-quiet" onClick={()=>more(limit+12)}>ดูเพิ่ม</button>}
+      </>}
     </>}
     {!offline&&list.map(({book:b,fit,reason})=><article className="camp-paper br-recommend" key={b.id}>
-      <button type="button" className="br-cover" onClick={()=>go(bookUrl(b.id))} aria-label={'อ่าน '+b.title}><Cover book={b}/></button>
+      <button type="button" className="br-cover" onClick={()=>go(bookUrl(b.id))} aria-label={'อ่าน '+b.title}><span className="camp-book"><Cover book={b}/></span></button>
       <div><small>{b.level} · {GENRES[b.category]}</small><h2 lang="en">{b.title}</h2>
         <p>{reason}</p><p lang="en">{b.hook}</p>
         {fit&&fit.percent!==null&&<small>คุ้นแล้วจากสมุดศัพท์ {fit.known} จาก {fit.total} คำ{b.pdf&&b.pdf.document!=='picture'?'ในตัวอย่าง':''}</small>}
@@ -177,8 +203,8 @@ export function BookRoom({offline=false}:{offline?:boolean}){
 }
 function LocalRow({book:b,state}:{book:Book;state?:PackState}){
   return <article className="camp-paper br-local">
-    <button type="button" className="br-cover" onClick={()=>go(bookUrl(b.id))} aria-label={'อ่าน '+b.title}><Cover book={b}/></button>
-    <div><small>{b.level} · {b.pages} หน้า</small>
+    <button type="button" className="br-cover" onClick={()=>go(bookUrl(b.id))} aria-label={'อ่าน '+b.title}><span className="camp-book"><Cover book={b}/></span></button>
+    <div><small>{b.level} · {b.pages} หน้า · {b.pdf?.collection?'PDF และเสียงแบบฝึก':'เสียงอ่านทั้งเรื่อง'}</small>
       <h2 lang="en">{b.title}</h2><button className="camp-link" onClick={()=>go(bookUrl(b.id))}>เปิดอ่าน<Icon name="next" size={14}/></button></div>
     <OfflineControl book={b} state={state}/>
   </article>

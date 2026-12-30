@@ -7,6 +7,7 @@ import { stagePublicFiles } from './scripts/site-media.mjs';
 import { writePracticeMedia } from './scripts/practice-media.mjs';
 // @ts-ignore deployment-only media list
 import { writeBookMedia } from './scripts/book-media.mjs';
+import openHost from './content/open-host.json';
 import voiceHost from './content/voice-host.json';
 import { printDesign } from './src/libraryPrint';
 import editions from './content/editions.json';
@@ -28,7 +29,7 @@ function contentSecurityPolicy(mode: string) {
     "img-src 'self' data: blob: https://i.ytimg.com https://*.googleusercontent.com https://www.gstatic.com",
     "font-src 'self' data:",
     `media-src 'self' blob: data: ${voices} ${notion} ${video}`.trim(),
-    `connect-src 'self' ${voices} https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com ${notion} ${publishers} ${video}`.trim(),
+    `connect-src 'self' ${openHost.origin} ${voices} https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com ${notion} ${publishers} ${video}`.trim(),
     `frame-src https://www.youtube-nocookie.com https://www.youtube.com https://accounts.google.com https://www.google.com https://www.recaptcha.net ${auth}`.trim(),
     "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'",
   ].join('; ');

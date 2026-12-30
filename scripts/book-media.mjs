@@ -1,5 +1,5 @@
-// Build the offline allowlist from our own editions and the publisher-approved picture PDFs.
-// The general PDF catalogue is deliberately not an input to the browser's download function.
+// Only originals and reviewed editions with explicit educational or open rights are eligible for offline study.
+import {openEdition,openPdfPath} from '../src/openEdition.ts';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
@@ -22,6 +22,7 @@ export function writeBookMedia(dir,bundle) {
     }
   };
   for(const c of Object.values(bundle)){
+    if(/^assets\/library-print-[abcd]-[\w-]+\.webp$/.test(c.fileName))add(c.fileName);
     if(c.type==='chunk'&&names.has(c.name)||c.fileName.endsWith('.mjs')&&c.fileName.includes('pdf.worker.min'))add(c.fileName);
   }
   for(const folder of ['standard_fonts','wasm'])for(const name of readdirSync(join(dir,'pdfjs',folder)))add('pdfjs/'+folder+'/'+name);
@@ -54,6 +55,15 @@ export function writeBookMedia(dir,bundle) {
     const files=[prefix+'.pdf',...readerJobs([b]).map(f=>f.out.slice('public/'.length))];
     for(let i=2;i<b.pages;i++)files.push(prefix+'/'+i+'.webm');
     packs[b.id]=list(files);
+  }
+  for(const b of json('content/editions.json').filter(b=>b.pdf.collection)){
+    if(!openEdition(b))throw Error('Unapproved edition '+b.id);
+    const files=readerJobs([b]).map(f=>f.out.slice('public/'.length));
+    if(b.cover)files.push('books/'+b.cover);
+    packs[b.id]={
+      [openPdfPath(b.id)]:[b.pdf.bytes,'sha256-'+Buffer.from(b.pdf.sha256,'hex').toString('base64')],
+      ...list(files),
+    };
   }
   writeFileSync(join(dir,'reading-media.json'),JSON.stringify({entry:practice.entry,common:list(common),packs}));
 }

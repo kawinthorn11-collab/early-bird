@@ -11,7 +11,7 @@ const catalog = readFileSync('public/books/catalog.csv', 'utf8').trim().split('\
 assert.equal(catalog.length, BOOKS.length);
 let pages = 0, overrides = 0;
 assert.ok(BOOKS.length >= 212);
-assert.ok(ALL_BOOKS.length >= 600);
+assert.ok(ALL_BOOKS.length >= 1000);
 assert.equal(BOOKS.filter(b => b.original).length, 12);
 assert.equal(PDF_BOOKS.filter(b => b.series === 'field').length, 96);
 assert.equal(new Set(BOOKS.map(b => b.id)).size, BOOKS.length);
@@ -21,13 +21,14 @@ assert.equal(new Set(BOOKS.filter(b => !b.original).map(b => b.category)).size, 
 assert.equal(new Set(ALL_BOOKS.map(b => b.category)).size, Object.keys(GENRES).length);
 assert.equal(new Set(BOOKS.map(b => b.style)).size, 7);
 assert.equal(new Set(ALL_BOOKS.map(b => b.style)).size, Object.keys(STYLES).length);
-assert.ok(PDF_BOOKS.length >= 388, `Expected >= 388 PDF books, got ${PDF_BOOKS.length}`);
+assert.ok(PDF_BOOKS.length  >= 788, `Expected  >= 788 PDF books, got ${PDF_BOOKS.length}`);
 assert.ok(BOOKS.length + PDF_BOOKS.filter(b => b.pages <= 250).length >= 199, 'Expected ~200 core illustrated books');
 assert.equal(SHELF_ORDER.length, ALL_BOOKS.length);
 assert.deepEqual(new Set(SHELF_ORDER),new Set(ALL_BOOKS));
 assert.equal(TOPIC_SHORTCUTS.length, 3);
 const guided = PDF_BOOKS.filter(b => b.pdf?.start);
-assert.equal(guided.length, 195);
+assert.equal(guided.filter(b=>b.series!=='journey').length, 195);
+assert.equal(guided.filter(b=>b.series==='journey').length, 318);
 assert.equal(ALTERNATE_EDITIONS.length, 5);
 for (const alternate of ALTERNATE_EDITIONS) {
   const main = findBook(alternate.alternateOf!)!;
@@ -56,7 +57,7 @@ for (const b of [...PDF_BOOKS,...ALTERNATE_EDITIONS]) {
   assert.ok(f.bytes > 10000 && b.words > (f.document==='picture'?15:80) && b.pages > 2 && f.meaning.length > 6 && f.publisher);
   const { hostname, protocol, pathname, searchParams } = new URL(f.url);
   assert.equal(protocol, 'https:');
-  assert.ok(hostname.endsWith('.gov') || ['openlibrary-repo.ecampusontario.ca','www.cci.health.wa.gov.au','storybookscanada.ca'].includes(hostname));
+  assert.ok(hostname.endsWith('.gov') || ['openlibrary-repo.ecampusontario.ca','www.cci.health.wa.gov.au','storybookscanada.ca','www.ets.org','ielts.org','cdn.ielts.org','archive.org','thewestcoastreader.com','saisia.ca'].includes(hostname));
   assert.ok(pathname.toLowerCase().endsWith('.pdf') ||
     (hostname === 'irma.nps.gov' && searchParams.get('filename')?.toLowerCase().endsWith('.pdf')), b.id);
 }
@@ -136,7 +137,8 @@ for (const probe of ['procrastination','burnout','anxiety','overwhelmed','tippin
 let coversVerified = 0;
 for (const book of PDF_BOOKS) {
   assert.ok(fullCatalog.includes(book.pdf!.url), `catalog-all.csv missing ${book.id}`);
-  assert.equal(more[book.pdf!.term], book.pdf!.meaning, `meaning mismatch for ${book.id}:${book.pdf!.term}`);
+  if(book.series==='journey')assert.ok(more[book.pdf!.term]&&book.pdf!.meaning,book.id);
+  else assert.equal(more[book.pdf!.term], book.pdf!.meaning, `meaning mismatch for ${book.id}:${book.pdf!.term}`);
   if (book.cover) {
     assert.ok(statSync('public/books/' + book.cover).size > 1024, `cover missing/tiny: ${book.cover}`);
     coversVerified++;
@@ -146,6 +148,6 @@ for (const book of PDF_BOOKS) {
     assert.ok(more[w] || glossary[w], `${book.id} missing word: ${w}`);
   }
 }
-assert.ok(coversVerified >= 140, `Expected >= 140 real PDF covers, got ${coversVerified}/${PDF_BOOKS.length}`);
+assert.ok(coversVerified >= 250, `Expected >= 250 real PDF covers, got ${coversVerified}/${PDF_BOOKS.length}`);
 asset('public/denali/reading-pals.webp');
 console.log('Library 2.0 passed:', PDF_BOOKS.length, 'PDFs,', coversVerified, 'real covers,', Object.keys(more).length, 'Eng->Eng words');

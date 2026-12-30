@@ -55,6 +55,17 @@ def vocab(pages,full,term=''):
     ordered=sorted(sorted(count),key=score,reverse=True)
     if not full:ordered=[t for t in ordered if len(t)>2 and t not in trivial][:95]
     return {w:locations[w]for w in ordered}
+# Two scans use decorative hand lettering. These individual page references were
+# checked against the plates and apply only to the exact scans below.
+checked={
+    'pdf-art-ia22':('ab65afcb709beb00c146a0a0cd1f930bdda8b0b0c3a78b2aa68ac858a91e023a',
+        dict(apple=9,bed=47,bit=11,cut=13,dealt=15,eat=17,fought=19,got=21,had=23,jumped=25,
+            knelt=27,large=47,longed=29,mourned=31,nodded=33,opened=35,peeped=37,pie=9,
+            quartered=39,ran=41,sang=43,slice=47,took=45)),
+    'pdf-art-ia57':('6230735f45c11103010306c0fa75d7faa2f2c4b244859443117afd90b2665da4',
+        dict(away=17,brought=28,called=20,day=9,hearts=5,king=20,knave=13,made=5,
+            queen=5,steal=32,stole=13,summer=9,tarts=5,took=17))
+}
 def add(b):
     uid=b['id']
     f=b.get('pdf')
@@ -63,6 +74,12 @@ def add(b):
         pages=load(path)['pages']
         result=vocab(enumerate(pages,2 if f else 1),True)
         index[uid]={"kind":"story","words":result}
+        return
+    if uid in checked:
+        digest,result=checked[uid]
+        first,last_page=min(result.values()),max(result.values())
+        if digest!=f['sha256'] or first<1 or last_page>b['pages']:raise ValueError(uid+' check plates again')
+        index[uid]={"kind":"sample","words":result,"first":first,"last":last_page,"digest":digest}
         return
     path=cache/(uid+'.pdf')
     cached=last.get(uid,{})
@@ -81,6 +98,8 @@ def add(b):
             if sum(len(s)for _,s in pages)>=11000:break
         if not pages:return
         result=vocab(pages,False,f['term'])
+        if f.get('url','').startswith('https://archive.org/'):
+            result={w:n for w,n in result.items() if w in dictionary or w.rstrip('s') in dictionary or w==f['term']}
         if len(result)>=8:
             index[uid]={"kind":"sample","words":result,"first":pages[0][0],"last":pages[-1][0],"digest":f['sha256']}
 for b in load("content/library.json")+load("content/editions.json"):add(b)

@@ -1,4 +1,4 @@
-import {savedWords,wordKey,sentenceAt,inkTokens,bookMeanings, type Book,type Edition} from './reading';
+import {savedWords,wordKey,sentenceAt,inkTokens,bookSenseIndex,matchingSense, type Book,type Edition} from './reading';
 import {lookupGloss,type Gloss} from './readerGloss';
 import {estimateRecall} from './wordMemory';
 import {todayISO} from './dates';
@@ -20,15 +20,20 @@ export function wordProfile(p:Progress,day=todayISO()){
   }
   // One spelling can refer to several meanings. Keep the estimate conservative.
   for(const key of due)known.delete(key);
-  return {known,due,seen};
+  return {known,due,seen,senses:bookSenseIndex(p)};
 }
-export function coverage(profile:ReturnType<typeof wordProfile>,sample?:WordSample){
+export function coverage(profile:ReturnType<typeof wordProfile>,sample?:WordSample,book?:Book){
   if(!sample)return;
   const words=Object.keys(sample.words);
   if(!words.length)return;
-  const known=words.filter(w=>profile.known.has(w)).length;
-  const revise=words.filter(w=>profile.due.has(w)).length;
-  const seen=words.filter(w=>profile.seen.has(w)).length;
+  // A book can introduce another meaning of a familiar spelling. Only score the
+  // headword when its reviewed sense matches a card, e.g. magic vs spelling a name.
+  const f=book?.pdf,term=f&&wordKey(f.term);
+  const cards=term&&profile.senses.get(term);
+  const skip=cards&&book&&f&&!matchingSense(cards,book.id,f.start??1,f.meaning)?term:undefined;
+  const known=words.filter(w=>w!==skip&&profile.known.has(w)).length;
+  const revise=words.filter(w=>w!==skip&&profile.due.has(w)).length;
+  const seen=words.filter(w=>w!==skip&&profile.seen.has(w)).length;
   return {known,revise,seen,total:words.length,unknown:words.length-seen,
     percent:seen?Math.round(known*100/words.length):null};
 }
@@ -44,7 +49,7 @@ export function pickBooks(books:Book[],p:Progress,index:BookIndex,target?:string
   }
   const today=Number(day.replaceAll('-',''));
   const rows=books.map((b,i)=>{
-    const mark=p.books?.[b.id],sample=index[b.id],fit=coverage(profile,sample);
+    const mark=p.books?.[b.id],sample=index[b.id],fit=coverage(profile,sample,b);
     const gap=Math.abs(order.indexOf(level)-order.indexOf(b.level));
     const familiar=fit?.percent??0;
     const revisit=fit?.revise??0;
@@ -71,8 +76,8 @@ export function readingWords(p:Progress,b:Book,sample:WordSample|undefined,gloss
   const keep=(w:WordExample)=>{
     const k=wordKey(w.word);
     if(!w.meaning||items.some(x=>wordKey(x.word)===k))return;
-    const seen=!!bookMeanings(p,w.word,b.id,w.page!,w.meaning,w.book?w.wordAt:undefined).current;
-    items.push({...w,seen,due:profile.due.has(k)});
+    const match=matchingSense(profile.senses.get(k),b.id,w.page!,w.meaning,w.book?w.wordAt:undefined);
+    items.push({...w,seen:!!match,due:match?dueHighlight(match):!profile.senses.has(k)&&profile.due.has(k)});
   };
   if(b.pdf)keep({book:b.id,page:b.pdf.start??1,word:b.pdf.term,meaning:b.pdf.meaning,sentence:b.hook});
   if(sample){

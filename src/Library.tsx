@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import './book-room-plus.css';
 import { useStore } from './store';
 import { go, listState, openFromList, scrollStudy, studyY } from './ui';
-import { BOOKS, needsPublisherReader, TOPIC_SHORTCUTS } from './bookCatalog';
-import { defaults, workshopFormats, workshopFormat, sections, shelves, shelfItems, searchBooks, onShelf, type Filters, type Shelf } from './bookSearch';
+import { BOOKS, JOURNEY_TOPICS, JOURNEY_BOOKS, needsPublisherReader, TOPIC_SHORTCUTS } from './bookCatalog';
+import { defaults, examGroups, examFilter, workshopFormats, workshopFormat, sections, shelves, shelfItems, searchBooks, onShelf, type Filters, type Shelf } from './bookSearch';
 import { bookUrl, GENRES, readMinutes, savedWords, STYLES, type Book } from './reading';
 import { todayISO } from './dates';
 import { Cover, Favorite, LoanShelf } from './BookControls';
@@ -33,16 +33,17 @@ function ShelfBook({ book, eager, open }: { book: Book; eager: boolean; open: ()
   </article>;
 }
 
-const primary: Shelf[] = ['all', 'workshop', 'denali', 'audio', 'pdf', 'favorite', 'reading'];
+const primary: Shelf[] = ['all', 'journey', 'workshop', 'denali', 'audio', 'pdf', 'favorite', 'reading'];
 const levels = [...new Set(BOOKS.map(b => b.level))].sort();
 
 export function Library({ subject, format }: { subject?: string; format?:string }) {
   const { p } = useStore();
   const { status, loans } = useLoans();
   const [entry] = useState(() => listState('/books', {
-    ...defaults, shelf: subject === 'workshop' ? 'workshop' as const : defaults.shelf,
+    ...defaults, shelf: subject === 'journey' ? 'journey' as const : subject === 'workshop' ? 'workshop' as const : defaults.shelf,
+    exam: subject==='journey'?examGroups.find(([key])=>key===format)?.[0]:undefined,
     format: subject==='workshop' ? workshopFormats.find(([k])=>k===format)?.[0] : undefined,
-    genre: subject && Object.hasOwn(GENRES, subject) ? subject : '',
+    genre: subject==='journey'?JOURNEY_TOPICS.find(t=>t.key===format)?.key??'':subject && Object.hasOwn(GENRES, subject) ? subject : '',
   }));
   const [f, set] = useState<Filters>(() => ({
     ...entry.filters, shelf: shelves.includes(entry.filters.shelf) ? entry.filters.shelf : 'all',
@@ -58,7 +59,14 @@ export function Library({ subject, format }: { subject?: string; format?:string 
   const change = (patch: Partial<Filters>) => {
     const next = { ...f, limit: defaults.limit, ...patch };
     if (next.shelf!=='workshop') next.format='';
-    const topic = next.shelf === 'workshop' ? 'workshop'+(next.format?'/'+next.format:'') : next.genre;
+    if (next.shelf!=='journey') next.exam='';
+    else {
+      if(!JOURNEY_TOPICS.some(t=>t.key===next.genre))next.genre='';
+      if(patch.genre!==undefined)next.exam='';
+      if(patch.exam)next.genre='';
+    }
+    const sub=next.exam||next.genre;
+    const topic = next.shelf==='journey'?'journey'+(sub?'/'+sub:''):next.shelf === 'workshop' ? 'workshop'+(next.format?'/'+next.format:'') : next.genre;
     history.replaceState({ ...history.state, ebList: { shelf: '/books', filters: next } }, '', '#/books' + (topic ? '/' + topic : ''));
     set(next);
   };
@@ -98,7 +106,7 @@ export function Library({ subject, format }: { subject?: string; format?:string 
         </select>
         <select aria-label="หมวดหนังสือ" value={f.genre} onChange={e => change({ genre:e.target.value })}>
           <option value="">ทุกหมวด</option>
-          {Object.entries(GENRES).map(([key,v]) => <option key={key} value={key}>{v}</option>)}
+          {Object.entries(GENRES).filter(([k])=>f.shelf!=='journey'||JOURNEY_TOPICS.some(x=>x.key===k)).map(([key,v]) => <option key={key} value={key}>{v}</option>)}
         </select>
         <button type="button" className="camp-quiet folio-refine" aria-label="ตัวกรองเพิ่มเติม" aria-expanded={more}
           aria-controls="folio-more" onClick={() => expand(v => !v)}>
@@ -127,25 +135,37 @@ export function Library({ subject, format }: { subject?: string; format?:string 
       </div>
 
       <nav className="folio-tabs" aria-label="เลือกชั้นหนังสือ">
-        <button className="folio-listen" onClick={()=>openFromList('/books',f,'/books/listen',{phrase:f.q})}>
-          <Icon name="headset" size={17}/>ค้นประโยค
-        </button>
         {primary.map(k => <button key={k} aria-pressed={f.shelf === k} onClick={() => change({ shelf:k })}>
           {k === 'favorite' && <Icon name="heart" size={16}/>}
           {k === 'audio' && <Icon name="headset" size={16}/>}
-          {sections[k]} {['denali','workshop','reading'].includes(k) && <span>{count(k)}</span>}
+          {sections[k]} {['denali','journey','workshop','reading'].includes(k) && <span>{count(k)}</span>}
         </button>)}
+        <button className="folio-listen" onClick={()=>openFromList('/books',f,'/books/listen',{phrase:f.q})}>
+          <Icon name="headset" size={17}/>ค้นประโยค
+        </button>
       </nav>
     </section>
 
     <section className="folio-results" aria-label="ผลการค้นหาหนังสือ">
       <div className="camp-row">
-        <h2 aria-live="polite" aria-atomic="true">{f.q ? 'ผลการค้นหา' : f.genre ? GENRES[f.genre as keyof typeof GENRES] : f.shelf === 'all' ? 'เลือกเล่มที่อยากอ่าน' : sections[f.shelf]}
+        <h2 aria-live="polite" aria-atomic="true">{f.q ? 'ผลการค้นหา' : f.exam ? examGroups.find(([k])=>k===f.exam)?.[1] : f.genre ? GENRES[f.genre as keyof typeof GENRES] : f.shelf === 'all' ? 'เลือกเล่มที่อยากอ่าน' : sections[f.shelf]}
           <small> {list.length} เล่ม</small>
         </h2>
         {filtered ? <button className="camp-link" onClick={() => change(defaults)}><Icon name="close" size={15}/>ล้างตัวกรอง</button>
           : <small>แตะปกเพื่ออ่าน · ระดับภาษาโดยประมาณ</small>}
       </div>
+      {f.shelf==='journey' && <div className="br-collection">
+        <div className="br-subjects" role="group" aria-label="เลือกหมวดในชั้นมาใหม่">
+          {JOURNEY_TOPICS.map(({key,count})=><button type="button" key={key} aria-pressed={f.genre===key}
+            onClick={()=>change({genre:f.genre===key?'':key})}>{GENRES[key]} <span>{count}</span></button>)}
+        </div>
+        <div className="br-exams" role="group" aria-label="ตัวอย่างจากผู้จัดสอบ">
+          {examGroups.map(([key,label])=><button className="camp-link" key={key} aria-pressed={f.exam===key}
+            onClick={()=>change({exam:f.exam===key?'':key})}>{label} <span>{JOURNEY_BOOKS.filter(b=>examFilter(b,key)).length}</span></button>)}
+        </div>
+        <p className="folio-workshop">{f.exam?'PDF จากผู้จัดสอบโดยตรง · เสียงแบบฝึกและคำถามในเว็บเขียนแยกสำหรับฝึกภาษา':
+          'แตะปกเพื่อเริ่มที่หน้าฝึก · ระดับภาษาโดยประมาณ'}{status==='visitor'&&list.some(needsPublisherReader)?' · PDF ↗ เปิดที่เว็บผู้จัดทำ':''}</p>
+      </div>}
       {f.shelf === 'workshop' && <div className="folio-editions" role="group" aria-label="เลือกประเภท PDF">
         {workshopFormats.map(([key,label])=>{
           const matches=formats.filter(b=>workshopFormat(b)===key).length;

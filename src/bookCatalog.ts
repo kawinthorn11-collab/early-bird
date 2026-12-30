@@ -29,11 +29,12 @@ export function needsPublisherReader(book:Book) {
   return !!book.pdf?.prefersRelay;
 }
 
-export const isTextbookRef = (b: Book) => !!b.pdf && b.pages > 250;
+export const isTextbookRef = (b: Book) => !!b.pdf && !['illustrated','fiction'].includes(b.category) && b.pages > 250;
 export const isMicroWarmup = (b: Book) => !b.pdf && !b.original && b.words < 80;
 export const isVisualMagazine = (b: Book) =>
   !!b.pdf && (
     b.pdf.document === 'picture'
+    || b.category === 'illustrated'
     || b.style === 'magazine'
     || b.style === 'recipe'
     || b.category === 'alaska'
@@ -50,9 +51,24 @@ export const DENALI_STORIES = PICTURE_BOOKS.filter(b => b.original);
 export const FIELD_EDITION = PDF_BOOKS.filter(b => b.series === 'field');
 export const WORKSHOP_BOOKS = PDF_BOOKS.filter(b => b.series === 'workshop')
   .sort((a,b)=>(b.volume??1)-(a.volume??1));
+// One hand-picked starting point per interest. Mix shelves so an unfiltered
+// search offers a picture, an everyday exchange and a work topic immediately.
+const entrances=[
+  'pdf-art-ia24','pdf-talk-sas67','pdf-guest-ee10','pdf-story-ia25',
+  'pdf-money-saving-this-that','pdf-study-examt1','pdf-road-park-klgo0',
+  'pdf-grow-va23','pdf-mind-wa-self-compassion34','pdf-trade-ref2564',
+];
+const newPdfs=PDF_BOOKS.filter(b=>b.series==='journey');
+const byTopic=entrances.map(id=>newPdfs.find(b=>b.id===id)!).map(first=>
+  [first,...newPdfs.filter(b=>b.category===first.category&&b!==first)
+    .sort((a,b)=>a.level.localeCompare(b.level)||Number(needsPublisherReader(a))-Number(needsPublisherReader(b))||a.pages-b.pages)]);
+export const JOURNEY_BOOKS=Array.from({length:Math.max(...byTopic.map(row=>row.length))},(_,i)=>
+  byTopic.flatMap(row=>i<row.length?[row[i]]:[])).flat();
+export const JOURNEY_TOPICS=byTopic.map(row=>({key:row[0].category,count:row.length}));
 export const isFieldPick = (b: Book) => b.original || b.series === 'field';
 const featuredIds = [
-  '9101', '9102', '9103', '9104', '9105', '9106',
+  '9101', 'pdf-art-ia24', '9102', 'pdf-talk-sas67', '9103', 'pdf-story-ia25',
+  '9104', '9105', '9106',
   'pdf-supper', 'pdf-denali-tracks', 'pdf-cat-search', 'pdf-workplace-skills',
   'pdf-lake-clark', 'pdf-speak-up', 'pdf-each-payday', 'pdf-food-beverage-esl',
   '9107', '9108', '9109', '9110', '9111', '9112',

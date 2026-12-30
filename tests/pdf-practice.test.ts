@@ -24,7 +24,8 @@ for(const b of WORKSHOP_BOOKS) {
 
 const collection=[...PDF_BOOKS,...ALTERNATE_EDITIONS];
 const prints=PDF_BOOKS.filter(b=>!b.cover || b.jacket).map(printDesign);
-assert.equal(prints.length,277);
+assert.equal(PDF_BOOKS.filter(b=>b.series!=='journey'&&(!b.cover||b.jacket)).length,277);
+assert.equal(prints.length,277+290);
 for(const {sheet,tint,position} of prints) {
   assert.match(sheet,/^[abcd]$/);
   assert.ok(tint>=0 && tint<=2);
