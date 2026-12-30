@@ -1,0 +1,98 @@
+/* Small study blocks, with room for long English responses and Thai combining marks. */
+.day-page{width:min(100%,720px);margin:auto;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.day-page :where(button,textarea,summary){touch-action:manipulation}
+.day-page :where(h1,h2,button){text-wrap:pretty}
+.day-strip,.day-actions,.day-builder header,.day-chips,.day-notes span,.day-listen,.day-ai summary,.day-strip-copy span,.day-resume{display:flex;align-items:center;gap:10px}
+.day-strip,.day-builder header{justify-content:space-between}
+.day-actions,.day-chips,.day-listen,.day-extra,.day-end{flex-wrap:wrap}
+.day-strip{flex-wrap:wrap;background:linear-gradient(108deg,var(--l-card),var(--l-hero));gap:16px}
+.day-strip-copy{flex:1 1 245px}
+.day-strip-copy span,.day-notes span,.day-resume,.day-track{font:550 17px/1.48 var(--font-head);color:var(--l-green)}
+.day-strip-copy p,.day-fine,.day-page small,.day-ai p,.voice-try small{color:var(--l-muted);font:400 14px/1.6 var(--font-body)}
+.day-strip-copy p{margin-top:4px;font-size:15px}
+.day-actions>*{min-width:0}
+.day-strip .day-actions{flex:0 1 auto}
+.day-block,.day-builder,.day-round,.day-choices,.day-input,.day-feedback,.day-prompt,.day-track{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+:root[data-look] .camp-page .day-resume{padding:14px 20px;background:var(--l-tag);color:var(--l-green);box-shadow:none;text-align:left}
+.day-resume span{display:flex;flex:1;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.day-builder,.day-round{gap:20px}
+.day-builder header>div:first-child{flex:1;min-width:0}
+.day-builder header p,.day-notes p,.day-feedback p,.day-input span{color:var(--l-muted)}
+.day-eyebrow,.day-skill{font:600 13px/1.6 var(--font-head);letter-spacing:.05em;color:var(--l-green)}
+.day-skill{letter-spacing:0;font-size:14px;border-radius:10px;background:var(--l-tag);padding:4px 12px}
+.day-times,.day-score{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+:root[data-look] .camp-page :is(.day-chips,.day-times,.day-choices)>button{
+  background:var(--l-card);box-shadow:none;border:1px solid var(--l-line);color:var(--l-ink);border-radius:14px;
+  display:flex;align-items:center;justify-content:center;font:500 15px/1.48 var(--font-head);min-height:44px;padding:9px 14px}
+:root[data-look] .camp-page .day-times>button{flex-direction:column;gap:0;padding:10px 2px;line-height:1.25}
+.day-times b,.day-score b{font:600 25px/1.3 var(--font-head)}
+.day-times small{margin-top:4px;font-size:13px}
+:root[data-look] .camp-page :is(.day-times,.day-chips)>button[aria-pressed=true]{
+  color:var(--l-green);border-color:var(--l-green);background:var(--l-tag);box-shadow:inset 0 0 0 1px var(--l-green)}
+.day-notes,.day-prompt,.day-feedback{border-radius:16px;background:var(--l-snow-bg);padding:17px}
+.day-notes span{color:var(--l-snow-ink)}
+.day-notes p{margin-top:6px}
+.day-builder>.day-actions>*{flex:1 1 auto}
+.day-block>.day-actions>*{flex:1 1 auto}
+.day-ai{border-top:1px solid var(--l-line);padding-top:10px}
+.day-ai summary{color:var(--l-green);cursor:pointer;min-height:44px;font:500 15px/1.6 var(--font-head)}
+.day-ai summary>:last-child{margin-left:auto}
+.day-ai summary::-webkit-details-marker{display:none}
+.day-track{gap:6px;font-size:15px}
+.day-track progress{width:100%;height:9px;border:0;border-radius:6px;overflow:hidden;background:var(--l-line);accent-color:var(--l-green)}
+.day-track progress::-webkit-progress-bar{background:var(--l-line)}
+.day-track progress::-webkit-progress-value{background:var(--l-green);border-radius:6px}
+.day-round .day-prompt:empty{display:none}
+.day-round .day-prompt h1,.day-line{font:550 clamp(20px,2vw,25px)/1.52 var(--font-head);letter-spacing:-.01em;white-space:pre-line}
+.day-round h2{font-size:19px}
+.day-listen,.day-extra{gap:6px 14px}
+:root[data-look] .day-page button.eb-play{min-height:44px;padding:8px 13px;display:inline-flex;align-items:center;gap:7px;
+  width:fit-content;background:var(--l-card);color:var(--l-green);border:1px solid var(--l-line);border-radius:12px;box-shadow:none;font:500 15px/1.55 var(--font-head)}
+:root[data-look] .day-page :is(button.eb-play[aria-pressed=true],.voice-try [aria-pressed=true]){background:#0e6251;color:#fff}
+:root[data-look] .camp-page .day-choices>button{text-align:left;justify-content:start;gap:12px;min-height:58px;font:500 17px/1.5 var(--font-body);padding:13px 14px}
+.day-choices>button>span{display:grid;place-items:center;background:var(--l-paper);color:var(--l-muted);border-radius:9px;min-width:30px;height:30px;font:500 14px/1.3 var(--font-head)}
+:root[data-look] .camp-page .day-choices>button[data-mark=yes],.day-feedback[data-mark=yes]{border-color:var(--l-green);background:var(--l-tag);opacity:1}
+:root[data-look] .camp-page .day-choices>button[data-mark=no],.day-feedback[data-mark=no]{background:var(--l-heart-bg);border-color:var(--l-red);opacity:1}
+:root[data-look] .camp-page .day-choices>button[data-mark=other]{opacity:1;color:var(--l-muted)}
+.day-feedback:focus{outline:0}
+.day-feedback .day-actions{margin-top:4px}
+.day-feedback strong{font:600 18px/1.45 var(--font-head)}
+.day-feedback .day-model{color:var(--l-ink);font:550 20px/1.5 var(--font-head)}
+.day-input textarea{width:100%;min-width:0;resize:vertical;border:1px solid var(--l-line);background:var(--l-card);border-radius:12px;padding:14px;
+  color:var(--l-ink);font:400 18px/1.55 var(--font-body)}
+.day-extra :last-child{margin-left:auto}
+.day-extra :last-child,.day-end small{color:var(--l-muted)}
+.day-finish{justify-items:center;text-align:center;gap:17px}
+.day-score{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--l-tag);padding:16px 7px;border-radius:14px}
+.day-score span{display:grid;gap:3px;font-size:14px}
+.day-score span+span{border-left:1px solid var(--l-line)}
+.day-score b{color:var(--l-green)}
+.voice-try{display:grid;gap:8px}
+.voice-try meter{max-width:42%;height:18px}
+@media(hover:hover){
+  :root[data-look] .camp-page :is(.day-chips,.day-times,.day-choices)>button:enabled:hover{border-color:var(--l-green);background:var(--l-tag)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .day-round,.day-feedback,.day-finish{animation:day-in .26s ease-out both}
+  .day-track progress::-webkit-progress-value{transition:width .32s ease}
+  @keyframes day-in{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+@media(max-width:635px){
+  .day-strip .day-actions,.day-finish .day-actions{width:100%}
+  .day-strip .day-actions>*,.day-finish .day-actions>*{flex:1 1 auto}
+  .day-times{gap:5px}
+  .day-times b,.day-score b{font-size:22px}
+  .day-builder header>:last-child{max-width:29%}
+  .day-actions,.day-chips{gap:8px}
+  :root[data-look] :is(.day-page,.day-strip) .day-actions button{padding-inline:11px;font-size:15px}
+  :root[data-look] .camp-page .day-chips>button{padding:8px 12px;font-size:14px}
+  .day-page .day-notes,.day-prompt,.day-feedback{padding:13px}
+  .day-end small{font-size:13px}
+}
+@media(max-width:400px){
+  .day-times small{display:none}
+  .day-builder h1{font-size:22px}
+  .day-builder header p{font-size:14px}
+  .day-actions{gap:7px}
+  .day-score span{font-size:13px}
+}

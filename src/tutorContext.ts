@@ -1,3 +1,4 @@
+import {independent,recentEvidence,skills,type Skill} from './journey';
 // What Mr.Pete may know about the learner: a short, factual summary of progress, sent with each question.
 // No name, email or account details: the summary goes to an outside model provider.
 import { episodeById, mocks, TRACKS } from './studyOutline';
@@ -32,6 +33,14 @@ export function tutorContext(p: Progress, from = '', date: ISODate = todayISO())
       ? `Today's lesson is finished: ${describe(t.now)}.${t.next ? ` Next (tomorrow): ${describe(t.next)}.` : ''}`
       : `Today's lesson, not finished yet: ${describe(t.now)}.${t.next ? ` After it: ${describe(t.next)}.` : ''}`,
   ];
+  const checked=recentEvidence(p,7,date).filter(e=>!['skip','self'].includes(e.help));
+  if(checked.length){
+    const grades=(Object.keys(skills) as Skill[]).flatMap(s=>{
+      const rows=checked.filter(e=>e.skill===s);
+      return rows.length?[s+' '+rows.filter(e=>e.ok&&independent(e)).length+'/'+rows.length]:[];
+    });
+    lines.push('Last 7 days, independent successes / checked attempts (speaking and writing use key terms only): '+grades.join(', ')+'.');
+  }
   const { shiftDone, medals, overall, chapter, stations } = computeDenaliReadiness(p);
   const due = dueStages(p, date);
   const story = ['Preparing in Bangkok for Denali', 'First Shift at 49th State Brewing', 'Denali Aurora Celebration'][chapter-1];

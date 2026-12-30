@@ -5,6 +5,7 @@ import { Icon } from './Icon';
 import { SavedDrills, useDownloads } from './SavedDrills';
 import { Companion } from './Companion';
 import { asset } from './audio';
+import {PersonalStart} from './DaySetup';
 import { TodayLesson, ShortPractices } from './TodayLesson';
 import { FREE_DAYS, useSignedIn } from './membership';
 import { continueAt, LESSON_STOPS } from './path';
@@ -125,6 +126,7 @@ export function Lodge({ extras, unitId }: { extras: ReactNode; unitId?: string }
     <TodayLesson next={core} draft={courseDraft(p, core.id)}
       gated={signed === false && core.day > FREE_DAYS} done={!!p.b2?.eps[core.id]} />
     {p.campusRuns && Object.values(p.campusRuns).some(r=>r.draft) && <Suspense fallback={null}><CampusResume/></Suspense>}
+    <PersonalStart/>
     <ShortPractices id={core.kind === 'ep' && (signed || core.day <= FREE_DAYS) ? core.id : undefined} />
     <SavedDrills signed={signed} ids={downloads}/>
     <div className="camp-overview">

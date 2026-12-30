@@ -19,6 +19,7 @@ const uniq = <T,>(list: T[], key: (x: T) => string) => [...new Map(list.map((x) 
 /** Attempts are kept to the newest few thousand so one synced record stays well under Firestore's 1 MB. */
 export const MAX_ATTEMPTS = 4000;
 
+import {joinJourney} from './journey';
 export function mergeProgress(a: Progress, b: Progress): Progress {
   a = currentProgress(a);
   b = currentProgress(b);
@@ -114,6 +115,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     return JSON.stringify(x) >= JSON.stringify(y) ? x : y;
   });
   if (a.bookWords || b.bookWords) out.bookWords = byKey(a.bookWords, b.bookWords, (x, y) => maxBy(x, y, v => v.at));
+  if(a.journey||b.journey)out.journey=joinJourney(a.journey,b.journey);
   if (a.recall || b.recall) out.recall = byKey(a.recall, b.recall, (x, y) => maxBy(x, y, v => v.at));
   if (a.practice || b.practice) out.practice = practice;
   const toeic = uniq([...(a.toeic ?? []), ...(b.toeic ?? [])], (r) => `${r.test}|${r.date}|${r.mode}|${r.total}|${r.listening}|${r.reading}|${r.minutes}`).sort((x, y) => x.date.localeCompare(y.date));

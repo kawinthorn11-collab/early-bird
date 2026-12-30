@@ -1,0 +1,23 @@
+.skill-page .skill-invite{background:linear-gradient(145deg,var(--l-hero),var(--l-card) 73%)}
+.skill-chart>.camp-row{flex-wrap:wrap;gap:8px}
+:root[data-look] .camp-page .skill-chart .day-chips button{font-size:14px;padding:8px 11px;min-width:58px;border-radius:10px}
+.skill-lines summary{display:grid;grid-template-columns:auto 76px 1fr auto auto;align-items:center;gap:12px;cursor:pointer;
+  font:500 16px/1.55 var(--font-head);min-height:58px}
+.skill-lines summary::-webkit-details-marker{display:none}
+.skill-lines svg{color:var(--l-green)}
+.skill-lines details+details{border-top:1px solid var(--l-line)}
+.skill-lines details[open] summary svg:last-child{transform:rotate(180deg)}
+.skill-lines summary b{font-size:15px;font-variant-numeric:tabular-nums;min-width:55px;text-align:right}
+.skill-bar{height:10px;border-radius:8px;background:var(--l-line);overflow:hidden}
+.skill-bar i{display:block;height:100%;background:var(--l-green);border-radius:8px}
+.skill-notes{display:grid;gap:10px;background:var(--l-paper);padding:14px;border-radius:14px;margin-bottom:14px;color:var(--l-muted);font-size:15px}
+.skill-bands,.skill-recall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.skill-bands span,.skill-recall div{display:grid;text-align:center;padding:9px 3px;border-radius:12px;background:var(--l-card);color:var(--l-ink)}
+.skill-bands [data-pass=true],.skill-recall div{background:var(--l-tag);color:var(--l-green)}
+.skill-recall{grid-template-columns:1fr 1fr}
+.skill-recall strong{font:600 19px/1.6 var(--font-head)}
+:root[data-look] .camp-page .skill-tip{display:flex;align-items:center;gap:8px;text-align:left;padding:13px;
+  background:var(--l-snow-bg);color:var(--l-snow-ink);box-shadow:none;border:0;border-radius:14px;font:500 15px/1.6 var(--font-head)}
+.skill-tip svg:last-child{margin-left:auto}
+@media(max-width:455px){.skill-lines summary{font-size:15px;gap:8px;grid-template-columns:auto 68px 1fr auto auto}.skill-lines summary b{min-width:42px}
+.skill-page .day-chips{gap:5px}.skill-page .camp-row h2{font-size:18px}}

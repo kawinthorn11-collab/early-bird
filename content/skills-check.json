@@ -1,0 +1,2409 @@
+{
+ "listen": [
+  {
+   "band": "A2",
+   "id": "shuttle",
+   "passage": "The airport shuttle leaves at eight. Please be outside the hotel at seven forty-five.",
+   "prompt": "When should you be outside?",
+   "answer": "At 7:45",
+   "other": [
+    "At 8:00",
+    "At 8:45"
+   ],
+   "tip": "แยกเวลานัดออกจากเวลารถออก"
+  },
+  {
+   "band": "A2",
+   "id": "counter",
+   "passage": "Can I get two teas, please? One with milk, and one without.",
+   "prompt": "How many teas need milk?",
+   "answer": "One",
+   "other": [
+    "Two",
+    "None"
+   ],
+   "tip": "ฟังคำว่า one with และ one without"
+  },
+  {
+   "band": "A2",
+   "id": "key",
+   "passage": "I left my room key on the desk. Can you bring it to the kitchen?",
+   "prompt": "Where is the key now?",
+   "answer": "On the desk",
+   "other": [
+    "In the kitchen",
+    "In a bag"
+   ],
+   "tip": "left บอกจุดที่วางไว้ ส่วน bring it to บอกปลายทาง"
+  },
+  {
+   "band": "A2",
+   "id": "boot",
+   "passage": "Your black boots are by the door. The brown ones are mine.",
+   "prompt": "Which boots belong to you?",
+   "answer": "The black pair",
+   "other": [
+    "The brown pair",
+    "Both pairs"
+   ],
+   "tip": "your กับ mine บอกเจ้าของต่างกัน"
+  },
+  {
+   "band": "A2",
+   "id": "picnic",
+   "passage": "It's raining, so let's eat in the car. We can walk later.",
+   "prompt": "What will they do first?",
+   "answer": "Have a meal",
+   "other": [
+    "Go for a walk",
+    "Buy a ticket"
+   ],
+   "tip": "later บอกว่าสิ่งนั้นยังไม่เกิด"
+  },
+  {
+   "band": "A2",
+   "id": "cafe",
+   "passage": "We close at six on weekdays and at four on Sundays. It's Sunday today.",
+   "prompt": "When does the café close today?",
+   "answer": "At four",
+   "other": [
+    "At six",
+    "At noon"
+   ],
+   "tip": "จับคู่วันกับเวลาที่ถูกต้อง"
+  },
+  {
+   "band": "A2",
+   "id": "linen",
+   "passage": "The clean towels are on the top shelf, above the sheets.",
+   "prompt": "What is below the towels?",
+   "answer": "The sheets",
+   "other": [
+    "The soap",
+    "The top shelf"
+   ],
+   "tip": "ลองวาดตำแหน่งของสองสิ่งในใจ"
+  },
+  {
+   "band": "A2",
+   "id": "bills",
+   "passage": "I'd like to pay by card. I'll leave the tip in cash.",
+   "prompt": "How will the guest pay for the meal?",
+   "answer": "By card",
+   "other": [
+    "With cash",
+    "With a voucher"
+   ],
+   "tip": "แยกค่าอาหารกับเงินทิป"
+  },
+  {
+   "band": "B1",
+   "id": "shift",
+   "passage": "I can cover your Friday lunch shift, but not the evening one. You'll have to ask Jo about that.",
+   "prompt": "What still needs arranging?",
+   "answer": "Cover for Friday evening",
+   "other": [
+    "A replacement for Friday lunch",
+    "A lunch break for Jo"
+   ],
+   "tip": "จับความหมายของ that จากประโยคก่อนหน้า"
+  },
+  {
+   "band": "B1",
+   "id": "gate",
+   "passage": "The flight to Anchorage will board at gate eleven instead of seven. The departure time hasn't changed.",
+   "prompt": "What should passengers do differently?",
+   "answer": "Go to a different gate",
+   "other": [
+    "Take a later flight",
+    "Check in again"
+   ],
+   "tip": "instead of บอกสิ่งที่ถูกเปลี่ยน"
+  },
+  {
+   "band": "B1",
+   "id": "allergy",
+   "passage": "It's a peanut allergy, not just a preference. Could you check whether the sauce contains peanuts before I order?",
+   "prompt": "What does the guest need first?",
+   "answer": "Verified ingredient information",
+   "other": [
+    "A less spicy sauce",
+    "A side of peanuts"
+   ],
+   "tip": "ต้องถามผู้รับผิดชอบเรื่องส่วนผสมและการปนเปื้อนก่อนเสมอ"
+  },
+  {
+   "band": "B1",
+   "id": "museum",
+   "passage": "Our tickets cover the exhibition, but the guided tour costs extra. Let's skip the tour and explore on our own.",
+   "prompt": "What have they decided?",
+   "answer": "Visit without a guide",
+   "other": [
+    "Pay for a guided tour",
+    "Cancel the visit"
+   ],
+   "tip": "ฟังการตัดสินใจหลังคำว่า let's"
+  },
+  {
+   "band": "B1",
+   "id": "refill",
+   "passage": "We don't need more coffee, thanks. A little hot water for the tea would be great, though.",
+   "prompt": "What should the server bring?",
+   "answer": "Hot water",
+   "other": [
+    "Another pot of coffee",
+    "A cold drink"
+   ],
+   "tip": "though ท้ายประโยคส่งสัญญาณคำขอที่ต่างออกไป"
+  },
+  {
+   "band": "B1",
+   "id": "hike",
+   "passage": "The bridge is under repair. Take the longer riverside path, and allow an extra twenty minutes.",
+   "prompt": "Why should hikers leave early?",
+   "answer": "The alternative route takes longer",
+   "other": [
+    "The bridge will close at noon",
+    "The river is too deep to cross"
+   ],
+   "tip": "allow extra time คือเผื่อเวลา"
+  },
+  {
+   "band": "B1",
+   "id": "delivery",
+   "passage": "If the bread doesn't arrive by ten, call the bakery. Until then, we have enough for breakfast.",
+   "prompt": "It is 9:30 and the bread is still missing. What should you do?",
+   "answer": "Wait until ten",
+   "other": [
+    "Call immediately",
+    "Cancel breakfast"
+   ],
+   "tip": "แยกเงื่อนไขจากสิ่งที่เกิดตอนนี้"
+  },
+  {
+   "band": "B1",
+   "id": "lease",
+   "passage": "The rent includes heating and water. We'll split the internet bill, but you'll need to pay for your own phone.",
+   "prompt": "Which expense will the roommates share separately?",
+   "answer": "Internet",
+   "other": [
+    "Heating",
+    "Phone service"
+   ],
+   "tip": "split กับ included ในที่นี้มีผลกับค่าใช้จ่ายต่างกัน"
+  },
+  {
+   "band": "B2",
+   "id": "deposit",
+   "passage": "The hold on your card may look like a charge, but it should disappear within three business days, provided the equipment is returned intact.",
+   "prompt": "What determines whether the temporary hold is released as described?",
+   "answer": "The condition of the returned equipment",
+   "other": [
+    "The time of the original booking",
+    "The type of card used"
+   ],
+   "tip": "provided เป็นคำบอกเงื่อนไข ให้ฟังสิ่งที่ตามมา"
+  },
+  {
+   "band": "B2",
+   "id": "patio",
+   "passage": "I'd love to keep the patio open, but given the wind advisory, I'd rather disappoint a few guests now than move everyone halfway through dinner.",
+   "prompt": "What will the speaker most likely do?",
+   "answer": "Close the patio before dinner",
+   "other": [
+    "Wait until dinner is underway",
+    "Seat everyone outdoors"
+   ],
+   "tip": "ฟังการตัดสินใจจริงหลัง but และ rather than"
+  },
+  {
+   "band": "B2",
+   "id": "waitlist",
+   "passage": "Had we known the party would be this small, we could have seated them earlier. As it stands, the next table won't be ready for another quarter of an hour.",
+   "prompt": "What can the host offer now?",
+   "answer": "A table in about fifteen minutes",
+   "other": [
+    "Immediate seating",
+    "A larger table in an hour"
+   ],
+   "tip": "แยกสมมติฐานในอดีตกับสถานการณ์จริง"
+  },
+  {
+   "band": "B2",
+   "id": "supply",
+   "passage": "Despite the supplier's assurance that the shipment is on its way, I'd hold off on advertising the special until we've actually unpacked it.",
+   "prompt": "Why delay the announcement?",
+   "answer": "To confirm the supplies are physically available",
+   "other": [
+    "To wait for the supplier to send a promise",
+    "To change the price of the special"
+   ],
+   "tip": "hold off on สื่อว่าชะลอไว้ก่อน"
+  },
+  {
+   "band": "B2",
+   "id": "feedback",
+   "passage": "The service wasn't slow, exactly. What bothered us was being told three different things about how long the wait would be.",
+   "prompt": "What is the main complaint?",
+   "answer": "Inconsistent information",
+   "other": [
+    "The length of the meal",
+    "A missing reservation"
+   ],
+   "tip": "ประโยคแรกแก้ความเข้าใจ ส่วนสิ่งที่กังวลตามหลัง what bothered us"
+  },
+  {
+   "band": "B2",
+   "id": "payroll",
+   "passage": "The adjustment won't show up on the statement you just received. It'll be reflected in the next one, even though the hours were worked last month.",
+   "prompt": "Where should the employee check for the correction?",
+   "answer": "The next statement",
+   "other": [
+    "The current statement",
+    "Last month's schedule"
+   ],
+   "tip": "แยกเวลาที่ทำงานออกจากรอบแสดงผล"
+  },
+  {
+   "band": "B2",
+   "id": "priority",
+   "passage": "Unless the host says otherwise, keep the two smaller tables separate. Combining them now would leave us with nowhere to seat the next two reservations.",
+   "prompt": "What is the default action?",
+   "answer": "Leave the tables as they are",
+   "other": [
+    "Push the tables together",
+    "Cancel two bookings"
+   ],
+   "tip": "unless บอกข้อยกเว้น ลองนึกถึงสิ่งที่ต้องทำเมื่อไม่มีข้อยกเว้น"
+  },
+  {
+   "band": "B2",
+   "id": "wildlife",
+   "passage": "We were told the road could reopen as early as noon. That's hardly a guarantee, so I've booked us seats on the evening train just in case.",
+   "prompt": "What is the train booking for?",
+   "answer": "A backup if the road stays closed",
+   "other": [
+    "A confirmed change to the road schedule",
+    "A trip that must end before noon"
+   ],
+   "tip": "just in case บอกเจตนาเตรียมแผนสำรอง"
+  }
+ ],
+ "read": [
+  {
+   "band": "A2",
+   "id": "bus",
+   "passage": "Staff bus • Stop 1 at 6:10. Stop 2 at 6:25. Bring your staff pass.",
+   "prompt": "What do riders need to bring?",
+   "answer": "An employee pass",
+   "other": [
+    "A room key",
+    "A train ticket"
+   ],
+   "tip": "staff หมายถึงพนักงาน"
+  },
+  {
+   "band": "A2",
+   "id": "label",
+   "passage": "Oat milk • Opened on Monday. Use by Thursday. Keep cold.",
+   "prompt": "Where should this carton be kept?",
+   "answer": "In the fridge",
+   "other": [
+    "On a sunny shelf",
+    "By the oven"
+   ],
+   "tip": "สังเกตคำสั่งเรื่องอุณหภูมิ"
+  },
+  {
+   "band": "A2",
+   "id": "laundry",
+   "passage": "Laundry room • Washers are free. Dryers cost two dollars per load.",
+   "prompt": "What can you do at no cost?",
+   "answer": "Wash your clothes",
+   "other": [
+    "Dry your clothes",
+    "Buy detergent"
+   ],
+   "tip": "free ในป้ายนี้หมายถึงไม่มีค่าใช้จ่าย"
+  },
+  {
+   "band": "A2",
+   "id": "bag",
+   "passage": "Lost bag • Small, blue, with a yellow star. Please leave it at reception.",
+   "prompt": "Who should receive the bag?",
+   "answer": "The front desk team",
+   "other": [
+    "A bus driver",
+    "A cook"
+   ],
+   "tip": "reception เป็นจุดต้อนรับ"
+  },
+  {
+   "band": "A2",
+   "id": "snack",
+   "passage": "Lunch special • Soup with bread, $7. Add a drink for $2.",
+   "prompt": "How much is soup with bread and a drink?",
+   "answer": "Nine dollars",
+   "other": [
+    "Seven dollars",
+    "Five dollars"
+   ],
+   "tip": "add a drink คือเพิ่มเครื่องดื่มเข้าไป"
+  },
+  {
+   "band": "A2",
+   "id": "hours",
+   "passage": "Office hours • Monday to Thursday, 9 am to 5 pm. Closed Friday.",
+   "prompt": "When can you visit?",
+   "answer": "Thursday at noon",
+   "other": [
+    "Friday at ten",
+    "Monday at six in the evening"
+   ],
+   "tip": "ตรวจทั้งวันและเวลาเปิด"
+  },
+  {
+   "band": "A2",
+   "id": "locker",
+   "passage": "Team note • Please use locker 8 today. Locker 3 has a broken lock.",
+   "prompt": "Which locker should you use today?",
+   "answer": "Number eight",
+   "other": [
+    "Number three",
+    "Neither locker"
+   ],
+   "tip": "ให้หาคำสั่งในประโยคแรก"
+  },
+  {
+   "band": "A2",
+   "id": "map",
+   "passage": "Turn left at the post office. The bank is next to the bookshop.",
+   "prompt": "What is beside the bank?",
+   "answer": "The bookshop",
+   "other": [
+    "The station",
+    "The park"
+   ],
+   "tip": "next to และ beside มีความหมายใกล้กัน"
+  },
+  {
+   "band": "B1",
+   "id": "returns",
+   "passage": "Returns are accepted within 14 days with a receipt. Unworn clearance items can only be exchanged.",
+   "prompt": "What can a customer with an unworn clearance item and a receipt request after a week?",
+   "answer": "An exchange",
+   "other": [
+    "A cash refund",
+    "Free repairs"
+   ],
+   "tip": "คำว่า only จำกัดสิ่งที่ทำได้"
+  },
+  {
+   "band": "B1",
+   "id": "volunteer",
+   "passage": "The trail cleanup is open to everyone. Gloves are provided. Volunteers should bring water and sturdy shoes.",
+   "prompt": "Which item can a volunteer leave at home?",
+   "answer": "Gloves",
+   "other": [
+    "Water",
+    "Sturdy shoes"
+   ],
+   "tip": "provided คือผู้จัดเตรียมให้"
+  },
+  {
+   "band": "B1",
+   "id": "timesheet",
+   "passage": "Submit hours by noon on Tuesday. Late entries will be included in the following pay period.",
+   "prompt": "What happens to an entry sent at 2 pm on Tuesday?",
+   "answer": "It moves to a later pay period",
+   "other": [
+    "It is deleted",
+    "It receives a bonus"
+   ],
+   "tip": "following แปลว่าถัดไป"
+  },
+  {
+   "band": "B1",
+   "id": "queue",
+   "passage": "If your group is incomplete, please check in with the host. We will hold your place in line for ten minutes.",
+   "prompt": "A friend is five minutes late. What should the rest of the group do?",
+   "answer": "Speak to the host now",
+   "other": [
+    "Join the end of the line again",
+    "Enter the dining room directly"
+   ],
+   "tip": "การรักษาคิวต้องเริ่มจากการแจ้งพนักงาน"
+  },
+  {
+   "band": "B1",
+   "id": "bank",
+   "passage": "To activate your card, use the secure app or visit a branch. Our staff will never request your PIN by email.",
+   "prompt": "Which action follows the bank's instructions?",
+   "answer": "Activate the card at a branch",
+   "other": [
+    "Reply with the PIN",
+    "Send the PIN to the manager"
+   ],
+   "tip": "ดูวิธีอนุญาตในประโยคแรกและสิ่งที่ควรหลีกเลี่ยง"
+  },
+  {
+   "band": "B1",
+   "id": "classroom",
+   "passage": "The seminar has moved online. Use the link in your course calendar. The room listed on the printed timetable is out of date.",
+   "prompt": "Where is the correct meeting information?",
+   "answer": "In the course calendar",
+   "other": [
+    "On the printed timetable",
+    "On the classroom door"
+   ],
+   "tip": "out of date บอกว่าข้อมูลเก่าแล้ว"
+  },
+  {
+   "band": "B1",
+   "id": "fridge",
+   "passage": "Unmarked food will be removed at closing. Label each container with your initials and the date, even if you plan to return tomorrow.",
+   "prompt": "What should you put on a container?",
+   "answer": "Your initials and the date",
+   "other": [
+    "Your room number only",
+    "Your full address"
+   ],
+   "tip": "even if ย้ำว่ากฎยังใช้แม้จะกลับมาพรุ่งนี้"
+  },
+  {
+   "band": "B1",
+   "id": "kayak",
+   "passage": "Morning tours last three hours. Arrive 20 minutes before your booked departure for a safety briefing. The 9 am tour is full.",
+   "prompt": "When should a guest booked for 10 am arrive?",
+   "answer": "9:40 am",
+   "other": [
+    "10:20 am",
+    "9:00 am"
+   ],
+   "tip": "นับเวลาย้อนจากรอบที่จองไว้"
+  },
+  {
+   "band": "B2",
+   "id": "claim",
+   "passage": "Reimbursement is available for travel between assigned sites. Ordinary commuting is excluded, even if public transportation is temporarily unavailable. Requests without receipts will be returned.",
+   "prompt": "Which request meets both conditions?",
+   "answer": "A documented taxi ride between two assigned work sites",
+   "other": [
+    "A bus ride from home with a receipt",
+    "A trip between sites without proof of payment"
+   ],
+   "tip": "ตรวจทั้งประเภทการเดินทางและหลักฐาน"
+  },
+  {
+   "band": "B2",
+   "id": "buffer",
+   "passage": "The host may release a booking fifteen minutes after the scheduled arrival unless the guest has called ahead. A call extends the grace period by ten minutes but does not reserve a particular table.",
+   "prompt": "A guest with a 7 pm booking calls ahead and arrives at 7:20. What follows from the policy?",
+   "answer": "The booking is within the extended period",
+   "other": [
+    "A specific table must be waiting",
+    "The booking automatically expired at 7:15"
+   ],
+   "tip": "เวลาก่อนยกเลิกยาวขึ้น แต่ไม่มีการรับประกันโต๊ะเฉพาะ"
+  },
+  {
+   "band": "B2",
+   "id": "forecast",
+   "passage": "Visitor numbers rose 12 percent, yet average spending per visitor fell. The report gives no figures for the size of the decrease or for operating costs.",
+   "prompt": "Which conclusion is supported?",
+   "answer": "More visitors came, but the effect on profit is uncertain",
+   "other": [
+    "Profit rose by exactly 12 percent",
+    "Total revenue definitely decreased"
+   ],
+   "tip": "แยกจำนวนผู้มาใช้บริการ ค่าใช้จ่ายต่อคน และกำไร"
+  },
+  {
+   "band": "B2",
+   "id": "waiver",
+   "passage": "Participation in the workshop is voluntary for returning staff. Anyone assigned to supervise new hires must attend, irrespective of prior experience.",
+   "prompt": "Which employee is required to attend?",
+   "answer": "A returning employee training new staff",
+   "other": [
+    "A returning employee with no supervisory role",
+    "A former employee visiting as a guest"
+   ],
+   "tip": "irrespective of ตัดปัจจัยประสบการณ์ออก"
+  },
+  {
+   "band": "B2",
+   "id": "draft",
+   "passage": "The revised schedule is provisional until Friday. Please flag conflicts now. After approval, changes require an agreed swap and written confirmation from the shift lead.",
+   "prompt": "What should an employee who spots a problem on Wednesday do?",
+   "answer": "Report the conflict before approval",
+   "other": [
+    "Wait for the schedule to become final",
+    "Treat a verbal swap as final approval"
+   ],
+   "tip": "เปรียบเทียบขั้นตอนก่อนและหลังยืนยันตาราง"
+  },
+  {
+   "band": "B2",
+   "id": "training",
+   "passage": "Although the new ordering system cut entry errors in half during the pilot, the trial excluded peak hours. The team will run a second trial before rolling it out.",
+   "prompt": "Why is another trial justified?",
+   "answer": "The first results may not apply during busy periods",
+   "other": [
+    "The system increased entry errors",
+    "The original trial covered every shift"
+   ],
+   "tip": "ดูขอบเขตของหลักฐานหลัง although"
+  },
+  {
+   "band": "B2",
+   "id": "booking",
+   "passage": "Room rates are refundable up to 48 hours before arrival. The separate booking fee is nonrefundable unless the lodge cancels the reservation.",
+   "prompt": "A guest cancels three days in advance. Which payment will the lodge keep?",
+   "answer": "The booking fee only",
+   "other": [
+    "The entire room rate",
+    "Neither payment"
+   ],
+   "tip": "กฎค่าห้องกับค่าจองต่างกัน ต้องดูว่าใครเป็นผู้ยกเลิก"
+  },
+  {
+   "band": "B2",
+   "id": "relief",
+   "passage": "An employee may leave the desk once a replacement arrives. If relief is delayed, notify the lead immediately rather than leaving the station unattended, even at the end of a scheduled shift.",
+   "prompt": "Your shift is over and no one has arrived. What is the appropriate response?",
+   "answer": "Remain at the desk and contact the lead",
+   "other": [
+    "Leave a note and go home",
+    "Wait until tomorrow to report it"
+   ],
+   "tip": "relief ในบริบทนี้คือคนที่มารับช่วงงาน"
+  }
+ ],
+ "words": [
+  {
+   "id": "words-01",
+   "band": "A2",
+   "passage": "Could I get a refill of water?",
+   "prompt": "What does “refill” mean here?",
+   "answer": "More of the same drink",
+   "other": [
+    "A meal to take home",
+    "A smaller glass"
+   ],
+   "tip": "refill · More of the same drink"
+  },
+  {
+   "id": "words-02",
+   "band": "A2",
+   "passage": "Is that seat vacant?",
+   "prompt": "What does “vacant” mean here?",
+   "answer": "Free for someone to use",
+   "other": [
+    "Already paid for",
+    "Difficult to move"
+   ],
+   "tip": "vacant · Free for someone to use"
+  },
+  {
+   "id": "words-03",
+   "band": "A2",
+   "passage": "Please keep your receipt after you pay.",
+   "prompt": "What does “receipt” mean here?",
+   "answer": "A record of a payment",
+   "other": [
+    "A list of open shifts",
+    "An invitation to dinner"
+   ],
+   "tip": "receipt · A record of a payment"
+  },
+  {
+   "id": "words-04",
+   "band": "A2",
+   "passage": "Please meet me at the front entrance.",
+   "prompt": "What does “entrance” mean here?",
+   "answer": "A place to go in",
+   "other": [
+    "A place to cook",
+    "A place to park a bus"
+   ],
+   "tip": "entrance · A place to go in"
+  },
+  {
+   "id": "words-05",
+   "band": "A2",
+   "passage": "It's chilly outside. Take a jacket.",
+   "prompt": "What does “chilly” mean here?",
+   "answer": "A little cold",
+   "other": [
+    "Very noisy",
+    "Bright and hot"
+   ],
+   "tip": "chilly · A little cold"
+  },
+  {
+   "id": "words-06",
+   "band": "A2",
+   "passage": "Can I borrow your pen for a minute?",
+   "prompt": "What does “borrow” mean here?",
+   "answer": "Use something and give it back",
+   "other": [
+    "Buy something new",
+    "Give someone a present"
+   ],
+   "tip": "borrow · Use something and give it back"
+  },
+  {
+   "id": "words-07",
+   "band": "A2",
+   "passage": "The staff room is upstairs.",
+   "prompt": "What does “upstairs” mean here?",
+   "answer": "On a higher floor",
+   "other": [
+    "Under the building",
+    "Across the street"
+   ],
+   "tip": "upstairs · On a higher floor"
+  },
+  {
+   "id": "words-08",
+   "band": "A2",
+   "passage": "Would you like a side of fries?",
+   "prompt": "What does “side” mean here?",
+   "answer": "A small dish served with a meal",
+   "other": [
+    "An extra place to sit",
+    "A page of the menu"
+   ],
+   "tip": "side · A small dish served with a meal"
+  },
+  {
+   "id": "words-09",
+   "band": "B1",
+   "passage": "The manager says dessert is on the house tonight.",
+   "prompt": "What does “on the house” mean here?",
+   "answer": "The restaurant will pay for it",
+   "other": [
+    "It will be delivered to your home",
+    "It is served outdoors"
+   ],
+   "tip": "on the house · The restaurant will pay for it"
+  },
+  {
+   "id": "words-10",
+   "band": "B1",
+   "passage": "We're short-staffed because two servers called in sick.",
+   "prompt": "What does “short-staffed” mean here?",
+   "answer": "We have fewer workers than we need",
+   "other": [
+    "The dining room is too small",
+    "The shifts have become shorter"
+   ],
+   "tip": "short-staffed · We have fewer workers than we need"
+  },
+  {
+   "id": "words-11",
+   "band": "B1",
+   "passage": "We've run out of clean glasses for now.",
+   "prompt": "What does “run out of” mean here?",
+   "answer": "We have none left",
+   "other": [
+    "We have ordered too many",
+    "We have moved them outside"
+   ],
+   "tip": "run out of · We have none left"
+  },
+  {
+   "id": "words-12",
+   "band": "B1",
+   "passage": "I'll help straighten out the error on your bill.",
+   "prompt": "What does “straighten out” mean here?",
+   "answer": "Correct a problem",
+   "other": [
+    "Fold a document",
+    "Turn off a machine"
+   ],
+   "tip": "straighten out · Correct a problem"
+  },
+  {
+   "id": "words-13",
+   "band": "B1",
+   "passage": "Could you cover my shift on Monday?",
+   "prompt": "What does “cover” mean here?",
+   "answer": "Work in my place",
+   "other": [
+    "Hide my timesheet",
+    "Pay for my food"
+   ],
+   "tip": "cover · Work in my place"
+  },
+  {
+   "id": "words-14",
+   "band": "B1",
+   "passage": "Could you drop off these keys at reception?",
+   "prompt": "What does “drop off” mean here?",
+   "answer": "Leave them at a place",
+   "other": [
+    "Throw them away",
+    "Make a copy of them"
+   ],
+   "tip": "drop off · Leave them at a place"
+  },
+  {
+   "id": "words-15",
+   "band": "B1",
+   "passage": "The report is due by noon.",
+   "prompt": "What does “due” mean here?",
+   "answer": "It must be submitted by then",
+   "other": [
+    "It was cancelled earlier",
+    "It can only be opened at noon"
+   ],
+   "tip": "due · It must be submitted by then"
+  },
+  {
+   "id": "words-16",
+   "band": "B1",
+   "passage": "Could you hold on while I check the schedule?",
+   "prompt": "What does “hold on” mean here?",
+   "answer": "Wait a moment",
+   "other": [
+    "Grab a timetable",
+    "Call someone else"
+   ],
+   "tip": "hold on · Wait a moment"
+  },
+  {
+   "id": "words-17",
+   "band": "B2",
+   "passage": "We have a tentative agreement, subject to final approval.",
+   "prompt": "What does “tentative” mean here?",
+   "answer": "Still open to change",
+   "other": [
+    "Guaranteed to continue",
+    "Impossible to discuss"
+   ],
+   "tip": "tentative · Still open to change"
+  },
+  {
+   "id": "words-18",
+   "band": "B2",
+   "passage": "Can we accommodate a party of eight at short notice?",
+   "prompt": "What does “accommodate” mean here?",
+   "answer": "Find a way to meet their needs",
+   "other": [
+    "Require them to leave",
+    "Take their names off the list"
+   ],
+   "tip": "accommodate · Find a way to meet their needs"
+  },
+  {
+   "id": "words-19",
+   "band": "B2",
+   "passage": "There is a discrepancy between the cash count and the sales record.",
+   "prompt": "What does “discrepancy” mean here?",
+   "answer": "A difference that needs explaining",
+   "other": [
+    "A promise of a refund",
+    "A sudden increase in prices"
+   ],
+   "tip": "discrepancy · A difference that needs explaining"
+  },
+  {
+   "id": "words-20",
+   "band": "B2",
+   "passage": "The hotel agreed to waive the late fee.",
+   "prompt": "What does “waive” mean here?",
+   "answer": "Choose not to charge it",
+   "other": [
+    "Collect it twice",
+    "Delay publishing it"
+   ],
+   "tip": "waive · Choose not to charge it"
+  },
+  {
+   "id": "words-21",
+   "band": "B2",
+   "passage": "Extra staff will help clear the backlog of orders.",
+   "prompt": "What does “backlog” mean here?",
+   "answer": "Work still waiting to be done",
+   "other": [
+    "A list of completed tasks",
+    "A plan for reducing costs"
+   ],
+   "tip": "backlog · Work still waiting to be done"
+  },
+  {
+   "id": "words-22",
+   "band": "B2",
+   "passage": "We cannot rule out a further delay.",
+   "prompt": "What does “rule out” mean here?",
+   "answer": "Exclude something as a possibility",
+   "other": [
+    "Make a rule public",
+    "Prove an outcome is certain"
+   ],
+   "tip": "rule out · Exclude something as a possibility"
+  },
+  {
+   "id": "words-23",
+   "band": "B2",
+   "passage": "Thank you for rearranging the meeting at short notice.",
+   "prompt": "What does “at short notice” mean here?",
+   "answer": "With little time to prepare",
+   "other": [
+    "Without telling anyone",
+    "In a meeting that ended early"
+   ],
+   "tip": "at short notice · With little time to prepare"
+  },
+  {
+   "id": "words-24",
+   "band": "B2",
+   "passage": "Online orders account for nearly half of our sales.",
+   "prompt": "What does “account for” mean here?",
+   "answer": "Make up a share of a total",
+   "other": [
+    "Disagree with a calculation",
+    "Pay another person's bill"
+   ],
+   "tip": "account for · Make up a share of a total"
+  }
+ ],
+ "form": [
+  {
+   "id": "form-01",
+   "band": "A2",
+   "passage": "There ____ two clean cups by the sink.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "are",
+   "other": [
+    "is",
+    "be"
+   ],
+   "tip": "two clean cups เป็นพหูพจน์ จึงใช้ there are"
+  },
+  {
+   "id": "form-02",
+   "band": "A2",
+   "passage": "She ____ breakfast at six every day.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "serves",
+   "other": [
+    "serve",
+    "serving"
+   ],
+   "tip": "กิจวัตรกับ she ใช้กริยาเติม s"
+  },
+  {
+   "id": "form-03",
+   "band": "A2",
+   "passage": "We ____ the bus yesterday.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "missed",
+   "other": [
+    "miss",
+    "are missing"
+   ],
+   "tip": "yesterday ระบุอดีตที่จบแล้ว"
+  },
+  {
+   "id": "form-04",
+   "band": "A2",
+   "passage": "I'd like ____ water, please.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "some",
+   "other": [
+    "a",
+    "many"
+   ],
+   "tip": "water เป็นนามนับไม่ได้ ใช้ some เมื่อต้องการน้ำปริมาณหนึ่ง"
+  },
+  {
+   "id": "form-05",
+   "band": "A2",
+   "passage": "Can you ____ me the menu?",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "show",
+   "other": [
+    "to show",
+    "shows"
+   ],
+   "tip": "หลัง can ใช้กริยารูปพื้นฐาน"
+  },
+  {
+   "id": "form-06",
+   "band": "A2",
+   "passage": "My shift starts ____ nine o'clock.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "at",
+   "other": [
+    "on",
+    "in"
+   ],
+   "tip": "เวลาเป็นจุดใช้ at"
+  },
+  {
+   "id": "form-07",
+   "band": "A2",
+   "passage": "Is this ____ apron, Pete?",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "your",
+   "other": [
+    "yours",
+    "you"
+   ],
+   "tip": "เมื่อมีคำนามตามหลัง ใช้ your"
+  },
+  {
+   "id": "form-08",
+   "band": "A2",
+   "passage": "The lobby is ____ than the kitchen.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "quieter",
+   "other": [
+    "quietest",
+    "most quiet"
+   ],
+   "tip": "than ใช้เปรียบเทียบสองสิ่ง"
+  },
+  {
+   "id": "form-09",
+   "band": "B1",
+   "passage": "We've lived here ____ the beginning of May.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "since",
+   "other": [
+    "for",
+    "during"
+   ],
+   "tip": "since ตามด้วยจุดเริ่มต้น ส่วน for ตามด้วยระยะเวลา"
+  },
+  {
+   "id": "form-10",
+   "band": "B1",
+   "passage": "If the bus is late, I ____ you.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "will call",
+   "other": [
+    "called",
+    "was calling"
+   ],
+   "tip": "เงื่อนไขอนาคตที่เป็นไปได้ใช้ if + present แล้วตามด้วย will"
+  },
+  {
+   "id": "form-11",
+   "band": "B1",
+   "passage": "The rooms ____ every morning by our team.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "are cleaned",
+   "other": [
+    "clean",
+    "is cleaning"
+   ],
+   "tip": "ห้องเป็นฝ่ายถูกทำความสะอาด ใช้ are กับกริยาช่องสาม"
+  },
+  {
+   "id": "form-12",
+   "band": "B1",
+   "passage": "Would you mind ____ the door?",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "closing",
+   "other": [
+    "close",
+    "to close"
+   ],
+   "tip": "หลัง mind ใช้กริยารูป ing"
+  },
+  {
+   "id": "form-13",
+   "band": "B1",
+   "passage": "I was carrying a tray when the alarm ____.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "rang",
+   "other": [
+    "has rung",
+    "ring"
+   ],
+   "tip": "เหตุการณ์สั้นที่แทรกขณะทำอย่างอื่นใช้ past simple"
+  },
+  {
+   "id": "form-14",
+   "band": "B1",
+   "passage": "Could you tell me where the office ____?",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "is",
+   "other": [
+    "does",
+    "be"
+   ],
+   "tip": "คำถามซ้อนเรียงประธานก่อนกริยา"
+  },
+  {
+   "id": "form-15",
+   "band": "B1",
+   "passage": "We need someone ____ speaks English and Thai.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "who",
+   "other": [
+    "which",
+    "where"
+   ],
+   "tip": "อนุประโยคที่ขยายคนใช้ who"
+  },
+  {
+   "id": "form-16",
+   "band": "B1",
+   "passage": "This soup isn't hot ____ to serve.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "enough",
+   "other": [
+    "too",
+    "so"
+   ],
+   "tip": "enough อยู่หลังคำคุณศัพท์"
+  },
+  {
+   "id": "form-17",
+   "band": "B2",
+   "passage": "Had I known about the delay, I ____ the guests earlier.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "would have informed",
+   "other": [
+    "will inform",
+    "would inform tomorrow"
+   ],
+   "tip": "เงื่อนไขย้อนอดีตที่ไม่ได้เกิดขึ้น ใช้ would have + กริยาช่องสาม"
+  },
+  {
+   "id": "form-18",
+   "band": "B2",
+   "passage": "Not until the last guest left ____ the doors.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "did we lock",
+   "other": [
+    "we locked",
+    "we did lock"
+   ],
+   "tip": "เมื่อวลีปฏิเสธอยู่ต้นประโยค ให้สลับกริยาช่วยกับประธานในประโยคหลัก"
+  },
+  {
+   "id": "form-19",
+   "band": "B2",
+   "passage": "The supervisor suggested that each employee ____ a separate form.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "complete",
+   "other": [
+    "completing",
+    "to complete"
+   ],
+   "tip": "หลัง suggest that ในรูปแนะนำอย่างเป็นทางการใช้กริยารูปพื้นฐาน"
+  },
+  {
+   "id": "form-20",
+   "band": "B2",
+   "passage": "Despite ____ short of staff, we finished on time.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "being",
+   "other": [
+    "we were",
+    "be"
+   ],
+   "tip": "despite ตามด้วยนามหรือกริยารูป ing"
+  },
+  {
+   "id": "form-21",
+   "band": "B2",
+   "passage": "By the time the delivery arrived, the kitchen ____ for the night.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "had already closed",
+   "other": [
+    "has already closed",
+    "will already close"
+   ],
+   "tip": "เหตุการณ์ที่เกิดก่อนอีกเหตุการณ์ในอดีตใช้ past perfect"
+  },
+  {
+   "id": "form-22",
+   "band": "B2",
+   "passage": "The guest, ____ luggage was missing, spoke to the manager.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "whose",
+   "other": [
+    "whom",
+    "which"
+   ],
+   "tip": "ใช้ whose เชื่อมความเป็นเจ้าของกับ luggage"
+  },
+  {
+   "id": "form-23",
+   "band": "B2",
+   "passage": "Only after checking the invoice ____ the error.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "did she notice",
+   "other": [
+    "she noticed",
+    "she had noticed"
+   ],
+   "tip": "only after ที่ขึ้นต้นประโยคทำให้สลับกริยาช่วยในประโยคหลัก"
+  },
+  {
+   "id": "form-24",
+   "band": "B2",
+   "passage": "I'd rather you ____ the figures again before signing tomorrow.",
+   "prompt": "Which choice completes the sentence?",
+   "answer": "checked",
+   "other": [
+    "have checked",
+    "will check"
+   ],
+   "tip": "would rather ตามด้วยอีกประธานและ past simple ใช้บอกความต้องการสำหรับปัจจุบันหรืออนาคต"
+  }
+ ],
+ "speak": [
+  {
+   "id": "speak-01",
+   "band": "A2",
+   "passage": "",
+   "prompt": "Ask a guest if they want water or tea.",
+   "answer": "Would you like water or tea?",
+   "required": [
+    [
+     "water"
+    ],
+    [
+     "tea"
+    ],
+    [
+     "or"
+    ]
+   ],
+   "minWords": 4,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-02",
+   "band": "A2",
+   "passage": "",
+   "prompt": "Tell a coworker that the keys are on the desk.",
+   "answer": "The keys are on the desk.",
+   "required": [
+    [
+     "key",
+     "keys"
+    ],
+    [
+     "on"
+    ],
+    [
+     "desk"
+    ]
+   ],
+   "minWords": 4,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-03",
+   "band": "A2",
+   "passage": "",
+   "prompt": "Ask where the bus stop is.",
+   "answer": "Where is the bus stop?",
+   "required": [
+    [
+     "where"
+    ],
+    [
+     "bus"
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "minWords": 4,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-04",
+   "band": "A2",
+   "passage": "",
+   "prompt": "Order two coffees politely.",
+   "answer": "Could I have two coffees, please?",
+   "required": [
+    [
+     "two",
+     "2"
+    ],
+    [
+     "coffee",
+     "coffees"
+    ],
+    [
+     "please",
+     "could",
+     "may"
+    ]
+   ],
+   "minWords": 4,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-05",
+   "band": "A2",
+   "passage": "",
+   "prompt": "Say your name is Sam and you are from Thailand.",
+   "answer": "I'm Sam and I'm from Thailand.",
+   "required": [
+    [
+     "sam"
+    ],
+    [
+     "from"
+    ],
+    [
+     "thailand"
+    ]
+   ],
+   "minWords": 4,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-06",
+   "band": "A2",
+   "passage": "",
+   "prompt": "Ask for a menu in English.",
+   "answer": "Could I see a menu in English?",
+   "required": [
+    [
+     "menu",
+     "menus"
+    ],
+    [
+     "english"
+    ],
+    [
+     "could",
+     "may",
+     "please",
+     "can"
+    ]
+   ],
+   "minWords": 4,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-07",
+   "band": "A2",
+   "passage": "",
+   "prompt": "Tell a guest breakfast starts at seven.",
+   "answer": "Breakfast starts at seven.",
+   "required": [
+    [
+     "breakfast"
+    ],
+    [
+     "seven",
+     "7"
+    ],
+    [
+     "starts",
+     "start",
+     "begins",
+     "begin",
+     "at"
+    ]
+   ],
+   "minWords": 4,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-08",
+   "band": "A2",
+   "passage": "",
+   "prompt": "Thank a friend for the ride home.",
+   "answer": "Thanks for the ride home.",
+   "required": [
+    [
+     "thank",
+     "thanks"
+    ],
+    [
+     "ride",
+     "lift",
+     "driving",
+     "taking"
+    ],
+    [
+     "home"
+    ]
+   ],
+   "minWords": 4,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-09",
+   "band": "B1",
+   "passage": "",
+   "prompt": "Tell a guest the soup is sold out and offer salad instead.",
+   "answer": "We're out of soup today. Would you like a salad?",
+   "required": [
+    [
+     "soup"
+    ],
+    [
+     "out",
+     "unavailable",
+     "no more",
+     "don't have",
+     "do not have"
+    ],
+    [
+     "salad"
+    ]
+   ],
+   "minWords": 7,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-10",
+   "band": "B1",
+   "passage": "",
+   "prompt": "Apologize for the delay and say you will check with the kitchen.",
+   "answer": "I'm sorry about the wait. I'll check with the kitchen.",
+   "required": [
+    [
+     "sorry",
+     "apologize",
+     "apologies"
+    ],
+    [
+     "check",
+     "ask",
+     "contact"
+    ],
+    [
+     "kitchen",
+     "chef",
+     "cook"
+    ]
+   ],
+   "minWords": 7,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-11",
+   "band": "B1",
+   "passage": "",
+   "prompt": "Ask a coworker to cover your Saturday shift because you have a class.",
+   "answer": "Could you cover my Saturday shift? I have a class.",
+   "required": [
+    [
+     "saturday"
+    ],
+    [
+     "shift",
+     "cover",
+     "work"
+    ],
+    [
+     "class",
+     "course",
+     "lecture"
+    ]
+   ],
+   "minWords": 7,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-12",
+   "band": "B1",
+   "passage": "",
+   "prompt": "Confirm an order for a burger without onions and an iced tea.",
+   "answer": "That's one burger with no onions and an iced tea.",
+   "required": [
+    [
+     "burger",
+     "hamburger"
+    ],
+    [
+     "without onions",
+     "no onions",
+     "hold the onions",
+     "without onion",
+     "no onion"
+    ],
+    [
+     "tea"
+    ]
+   ],
+   "minWords": 7,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-13",
+   "band": "B1",
+   "passage": "",
+   "prompt": "Explain that the last shuttle leaves at nine and suggest leaving now.",
+   "answer": "The last shuttle leaves at nine, so let's leave now.",
+   "required": [
+    [
+     "last"
+    ],
+    [
+     "shuttle",
+     "bus"
+    ],
+    [
+     "nine",
+     "9"
+    ],
+    [
+     "now",
+     "right away"
+    ]
+   ],
+   "minWords": 7,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-14",
+   "band": "B1",
+   "passage": "",
+   "prompt": "Ask a guest to repeat their room number more slowly.",
+   "answer": "Could you repeat your room number a little more slowly?",
+   "required": [
+    [
+     "room"
+    ],
+    [
+     "number"
+    ],
+    [
+     "repeat",
+     "again",
+     "say"
+    ],
+    [
+     "slow",
+     "slowly",
+     "slower"
+    ]
+   ],
+   "minWords": 7,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-15",
+   "band": "B1",
+   "passage": "",
+   "prompt": "Tell your manager that a glass broke and ask for help.",
+   "answer": "A glass broke by the counter. Could you help me?",
+   "required": [
+    [
+     "glass"
+    ],
+    [
+     "broke",
+     "broken",
+     "shattered"
+    ],
+    [
+     "help",
+     "assist",
+     "hand"
+    ]
+   ],
+   "minWords": 7,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-16",
+   "band": "B1",
+   "passage": "",
+   "prompt": "Say the card reader is down and offer to try a different one.",
+   "answer": "This card reader isn't working. I can try another one.",
+   "required": [
+    [
+     "card",
+     "reader"
+    ],
+    [
+     "down",
+     "not working",
+     "isn't working",
+     "broken",
+     "out of order"
+    ],
+    [
+     "another",
+     "other",
+     "different"
+    ]
+   ],
+   "minWords": 7,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-17",
+   "band": "B2",
+   "passage": "",
+   "prompt": "Respond to a guest with a nut allergy. Say you will check with the chef and ask about cross-contact.",
+   "answer": "I'll check with the chef about the nuts and ask about cross-contact before we proceed.",
+   "required": [
+    [
+     "chef",
+     "kitchen",
+     "manager"
+    ],
+    [
+     "check",
+     "ask",
+     "verify"
+    ],
+    [
+     "cross contact",
+     "cross contamination",
+     "shared equipment",
+     "shared fryer",
+     "shared utensils"
+    ]
+   ],
+   "minWords": 10,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-18",
+   "band": "B2",
+   "passage": "",
+   "prompt": "A guest wants a quiet table. Offer a booth now or a window table in ten minutes.",
+   "answer": "I can offer a booth now or a window table in ten minutes.",
+   "required": [
+    [
+     "booth"
+    ],
+    [
+     "now",
+     "immediately"
+    ],
+    [
+     "window"
+    ],
+    [
+     "ten",
+     "10"
+    ]
+   ],
+   "minWords": 10,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-19",
+   "band": "B2",
+   "passage": "",
+   "prompt": "Your roommate is upset about noise. Acknowledge it and propose headphones after ten.",
+   "answer": "I'm sorry about the noise. I'll use headphones after ten from now on.",
+   "required": [
+    [
+     "sorry",
+     "understand",
+     "hear you",
+     "apologize"
+    ],
+    [
+     "noise",
+     "loud",
+     "headphones"
+    ],
+    [
+     "headphones",
+     "earphones",
+     "earbuds"
+    ],
+    [
+     "ten",
+     "10"
+    ]
+   ],
+   "minWords": 10,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-20",
+   "band": "B2",
+   "passage": "",
+   "prompt": "Explain that you cannot approve a refund yourself but will contact the manager.",
+   "answer": "I can't authorize a refund myself, but I can ask the manager to help.",
+   "required": [
+    [
+     "can't",
+     "cannot",
+     "not able",
+     "unable",
+     "not authorized",
+     "can not"
+    ],
+    [
+     "refund"
+    ],
+    [
+     "manager",
+     "supervisor"
+    ],
+    [
+     "ask",
+     "contact",
+     "call",
+     "get",
+     "talk",
+     "speak"
+    ]
+   ],
+   "minWords": 10,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-21",
+   "band": "B2",
+   "passage": "",
+   "prompt": "A customer missed the shuttle. Suggest a taxi and offer to check the fare before booking.",
+   "answer": "A taxi is another option. I can check the fare before we book it.",
+   "required": [
+    [
+     "taxi",
+     "cab"
+    ],
+    [
+     "check",
+     "confirm",
+     "find out"
+    ],
+    [
+     "fare",
+     "cost",
+     "price",
+     "rate"
+    ],
+    [
+     "before",
+     "first"
+    ]
+   ],
+   "minWords": 10,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-22",
+   "band": "B2",
+   "passage": "",
+   "prompt": "Your guest may miss a tour. Offer to pack the meal and check the wait time with the kitchen.",
+   "answer": "I can pack the meal to go and check the wait time with the kitchen.",
+   "required": [
+    [
+     "pack",
+     "to go",
+     "takeout",
+     "box"
+    ],
+    [
+     "check",
+     "confirm",
+     "ask"
+    ],
+    [
+     "time",
+     "wait",
+     "long"
+    ],
+    [
+     "kitchen",
+     "chef",
+     "cook"
+    ]
+   ],
+   "minWords": 10,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-23",
+   "band": "B2",
+   "passage": "",
+   "prompt": "Ask whether a shift change is permanent or temporary and request written confirmation.",
+   "answer": "Is this change permanent or temporary? Could you confirm it in writing?",
+   "required": [
+    [
+     "permanent",
+     "for good"
+    ],
+    [
+     "temporary",
+     "just this week"
+    ],
+    [
+     "writing",
+     "written",
+     "email",
+     "text"
+    ]
+   ],
+   "minWords": 10,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  },
+  {
+   "id": "speak-24",
+   "band": "B2",
+   "passage": "",
+   "prompt": "A guest disputes a charge. Offer to compare the bill to the original order before taking payment.",
+   "answer": "I'll compare the bill with your original order before taking payment.",
+   "required": [
+    [
+     "compare",
+     "check",
+     "review"
+    ],
+    [
+     "bill",
+     "receipt",
+     "check"
+    ],
+    [
+     "order"
+    ],
+    [
+     "before",
+     "first"
+    ]
+   ],
+   "minWords": 10,
+   "tip": "ตัววัดใช้คำจากการถอดเสียง ลองฟังตัวอย่างแล้วพูดให้ได้ใจความเดิม"
+  }
+ ],
+ "write": [
+  {
+   "id": "write-01",
+   "band": "A2",
+   "passage": "",
+   "prompt": "Write a note saying the staff meeting is in room three.",
+   "answer": "The meeting is in room three.",
+   "required": [
+    [
+     "meeting"
+    ],
+    [
+     "room"
+    ],
+    [
+     "three",
+     "3"
+    ]
+   ],
+   "minWords": 4,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-02",
+   "band": "A2",
+   "passage": "",
+   "prompt": "Ask a friend to bring a blue jacket.",
+   "answer": "Can you bring a blue jacket?",
+   "required": [
+    [
+     "bring",
+     "get",
+     "take"
+    ],
+    [
+     "blue"
+    ],
+    [
+     "jacket",
+     "coat"
+    ]
+   ],
+   "minWords": 4,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-03",
+   "band": "A2",
+   "passage": "",
+   "prompt": "Tell your team the shop opens at ten.",
+   "answer": "The shop opens at ten.",
+   "required": [
+    [
+     "shop",
+     "store"
+    ],
+    [
+     "opens",
+     "open",
+     "opening"
+    ],
+    [
+     "ten",
+     "10"
+    ]
+   ],
+   "minWords": 4,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-04",
+   "band": "A2",
+   "passage": "",
+   "prompt": "Write that lunch is ready in the kitchen.",
+   "answer": "Lunch is ready in the kitchen.",
+   "required": [
+    [
+     "lunch"
+    ],
+    [
+     "ready"
+    ],
+    [
+     "kitchen"
+    ]
+   ],
+   "minWords": 4,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-05",
+   "band": "A2",
+   "passage": "",
+   "prompt": "Ask to borrow a pen politely.",
+   "answer": "May I borrow a pen, please?",
+   "required": [
+    [
+     "pen"
+    ],
+    [
+     "borrow",
+     "use"
+    ],
+    [
+     "may",
+     "can",
+     "could",
+     "please"
+    ]
+   ],
+   "minWords": 4,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-06",
+   "band": "A2",
+   "passage": "",
+   "prompt": "Tell your coworker you are on the bus.",
+   "answer": "I am on the bus.",
+   "required": [
+    [
+     "i",
+     "i'm"
+    ],
+    [
+     "on"
+    ],
+    [
+     "bus"
+    ]
+   ],
+   "minWords": 4,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-07",
+   "band": "A2",
+   "passage": "",
+   "prompt": "Invite a friend to have coffee on Sunday.",
+   "answer": "Would you like coffee on Sunday?",
+   "required": [
+    [
+     "coffee"
+    ],
+    [
+     "sunday"
+    ],
+    [
+     "would",
+     "let's",
+     "shall",
+     "want",
+     "can",
+     "do"
+    ]
+   ],
+   "minWords": 4,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-08",
+   "band": "A2",
+   "passage": "",
+   "prompt": "Say that you need one clean towel.",
+   "answer": "I need one clean towel.",
+   "required": [
+    [
+     "need",
+     "like",
+     "have"
+    ],
+    [
+     "one",
+     "1",
+     "a"
+    ],
+    [
+     "clean"
+    ],
+    [
+     "towel"
+    ]
+   ],
+   "minWords": 4,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-09",
+   "band": "B1",
+   "passage": "",
+   "prompt": "Write a message to report that the heater in room five is broken.",
+   "answer": "The heater in room five is not working. Could you check it?",
+   "required": [
+    [
+     "heater",
+     "heating"
+    ],
+    [
+     "five",
+     "5"
+    ],
+    [
+     "broken",
+     "not working",
+     "isn't working",
+     "doesn't work",
+     "stopped working"
+    ]
+   ],
+   "minWords": 7,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-10",
+   "band": "B1",
+   "passage": "",
+   "prompt": "Ask for Friday off and offer to work on Sunday instead.",
+   "answer": "May I have Friday off? I can work on Sunday instead.",
+   "required": [
+    [
+     "friday"
+    ],
+    [
+     "off",
+     "free",
+     "leave"
+    ],
+    [
+     "sunday"
+    ],
+    [
+     "work",
+     "cover",
+     "swap"
+    ]
+   ],
+   "minWords": 7,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-11",
+   "band": "B1",
+   "passage": "",
+   "prompt": "Tell a guest the café closes at four but the shop stays open until six.",
+   "answer": "The café closes at four, but the shop is open until six.",
+   "required": [
+    [
+     "cafe",
+     "café",
+     "coffee shop"
+    ],
+    [
+     "four",
+     "4"
+    ],
+    [
+     "shop",
+     "store"
+    ],
+    [
+     "six",
+     "6"
+    ]
+   ],
+   "minWords": 7,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-12",
+   "band": "B1",
+   "passage": "",
+   "prompt": "Email your instructor to request the slides from Monday's class.",
+   "answer": "Could you please share the slides from Monday's class with me?",
+   "required": [
+    [
+     "monday",
+     "monday's"
+    ],
+    [
+     "slides",
+     "presentation"
+    ],
+    [
+     "send",
+     "share",
+     "get",
+     "have",
+     "receive"
+    ]
+   ],
+   "minWords": 7,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-13",
+   "band": "B1",
+   "passage": "",
+   "prompt": "Tell the team there are only five clean aprons and ask them to wash more.",
+   "answer": "We only have five clean aprons. Can you wash more?",
+   "required": [
+    [
+     "five",
+     "5"
+    ],
+    [
+     "apron",
+     "aprons"
+    ],
+    [
+     "wash",
+     "launder",
+     "laundry"
+    ]
+   ],
+   "minWords": 7,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-14",
+   "band": "B1",
+   "passage": "",
+   "prompt": "Report a wallet found near reception and say it is in the office.",
+   "answer": "I found a wallet near reception. It's now in the office.",
+   "required": [
+    [
+     "wallet"
+    ],
+    [
+     "reception",
+     "front desk"
+    ],
+    [
+     "office"
+    ]
+   ],
+   "minWords": 7,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-15",
+   "band": "B1",
+   "passage": "",
+   "prompt": "Explain that you missed the bus and will arrive fifteen minutes late.",
+   "answer": "I missed the bus and will be fifteen minutes late.",
+   "required": [
+    [
+     "bus"
+    ],
+    [
+     "missed"
+    ],
+    [
+     "fifteen",
+     "15"
+    ],
+    [
+     "late",
+     "behind"
+    ]
+   ],
+   "minWords": 7,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-16",
+   "band": "B1",
+   "passage": "",
+   "prompt": "Ask the hotel to confirm a reservation for two nights in June.",
+   "answer": "Could you confirm my reservation for two nights in June?",
+   "required": [
+    [
+     "confirm",
+     "check"
+    ],
+    [
+     "two",
+     "2"
+    ],
+    [
+     "nights"
+    ],
+    [
+     "june"
+    ]
+   ],
+   "minWords": 7,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-17",
+   "band": "B2",
+   "passage": "",
+   "prompt": "Write a handover note explaining that a delivery was delayed, and ask the next shift to call the supplier at noon.",
+   "answer": "The delivery is delayed. Please call the supplier at noon to confirm the new time.",
+   "required": [
+    [
+     "delivery",
+     "shipment",
+     "order"
+    ],
+    [
+     "delayed",
+     "late",
+     "hasn't arrived",
+     "not arrived"
+    ],
+    [
+     "call",
+     "contact",
+     "phone"
+    ],
+    [
+     "supplier",
+     "vendor"
+    ],
+    [
+     "noon",
+     "12",
+     "midday"
+    ]
+   ],
+   "minWords": 10,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-18",
+   "band": "B2",
+   "passage": "",
+   "prompt": "Explain that the receipt shows six hours but you worked eight. Request a review without blaming anyone.",
+   "answer": "My receipt shows six hours, but I worked eight. Could you please review the record?",
+   "required": [
+    [
+     "six",
+     "6"
+    ],
+    [
+     "eight",
+     "8"
+    ],
+    [
+     "hour",
+     "hours"
+    ],
+    [
+     "check",
+     "review",
+     "verify",
+     "look into"
+    ]
+   ],
+   "minWords": 10,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-19",
+   "band": "B2",
+   "passage": "",
+   "prompt": "Ask for a quieter room because of construction, and state that moving tomorrow would be fine.",
+   "answer": "Could we move to a quieter room because of the construction? Tomorrow would be fine.",
+   "required": [
+    [
+     "quiet",
+     "quieter",
+     "less noisy"
+    ],
+    [
+     "construction",
+     "building work"
+    ],
+    [
+     "tomorrow"
+    ],
+    [
+     "room",
+     "move"
+    ]
+   ],
+   "minWords": 10,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-20",
+   "band": "B2",
+   "passage": "",
+   "prompt": "Summarize a trial in which sales rose but costs also rose. Explain why profit is uncertain.",
+   "answer": "Sales rose, but costs also rose, so the effect on profit is unclear.",
+   "required": [
+    [
+     "sales",
+     "revenue"
+    ],
+    [
+     "costs",
+     "expenses"
+    ],
+    [
+     "increased",
+     "rose",
+     "went up",
+     "grew",
+     "higher"
+    ],
+    [
+     "profit"
+    ],
+    [
+     "unclear",
+     "uncertain",
+     "unknown",
+     "cannot",
+     "can't",
+     "not sure"
+    ]
+   ],
+   "minWords": 10,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-21",
+   "band": "B2",
+   "passage": "",
+   "prompt": "Write a polite notice about a wet floor and direct guests to the side entrance until the area is dry.",
+   "answer": "The floor is wet. Please use the side entrance until the area is dry.",
+   "required": [
+    [
+     "floor"
+    ],
+    [
+     "wet",
+     "slippery"
+    ],
+    [
+     "side entrance",
+     "side door"
+    ],
+    [
+     "dry",
+     "safe"
+    ]
+   ],
+   "minWords": 10,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-22",
+   "band": "B2",
+   "passage": "",
+   "prompt": "Explain that a booking can be changed free of charge if the guest calls by Thursday.",
+   "answer": "You can change your booking for free if you call by Thursday.",
+   "required": [
+    [
+     "booking",
+     "reservation"
+    ],
+    [
+     "free",
+     "no charge",
+     "without charge",
+     "no fee"
+    ],
+    [
+     "call",
+     "phone",
+     "contact"
+    ],
+    [
+     "thursday"
+    ]
+   ],
+   "minWords": 10,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-23",
+   "band": "B2",
+   "passage": "",
+   "prompt": "Decline overtime on Tuesday because of an exam and offer to stay late on Wednesday.",
+   "answer": "I can't stay late on Tuesday because of an exam, but I can help on Wednesday.",
+   "required": [
+    [
+     "tuesday"
+    ],
+    [
+     "exam",
+     "test"
+    ],
+    [
+     "wednesday"
+    ],
+    [
+     "late",
+     "overtime",
+     "extra hours"
+    ]
+   ],
+   "minWords": 10,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  },
+  {
+   "id": "write-24",
+   "band": "B2",
+   "passage": "",
+   "prompt": "Write to a manager proposing a second checkout line during lunch to reduce the wait.",
+   "answer": "Could we open a second checkout line at lunch to reduce the wait?",
+   "required": [
+    [
+     "second",
+     "another",
+     "extra"
+    ],
+    [
+     "checkout",
+     "line",
+     "register",
+     "till"
+    ],
+    [
+     "lunch"
+    ],
+    [
+     "wait",
+     "queues",
+     "queue",
+     "delay",
+     "delays"
+    ]
+   ],
+   "minWords": 10,
+   "tip": "ตรวจเฉพาะคำบอกใจความและความยาว ลองเทียบความสุภาพและความชัดเจนกับตัวอย่าง"
+  }
+ ]
+}

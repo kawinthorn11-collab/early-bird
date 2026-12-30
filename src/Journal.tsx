@@ -136,6 +136,7 @@ export function Journal() {
         <Icon name={icon} size={23}/><span><b>{n}</b><small>{title}</small></span>
       </button>)}
     </div>
+    <button className="eb-tool" onClick={()=>go('/skills')}><Icon name="target"/> ผลฝึก 6 ทักษะ · ทวน 7 และ 30 วัน <Icon name="arrow" size={16}/></button>
     <div className="journal-layout">
       <div className="journal-left">
         <ReviewPlan/>
