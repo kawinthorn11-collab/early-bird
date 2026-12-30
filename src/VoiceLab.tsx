@@ -1,3 +1,4 @@
+import {Companion} from './Companion';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {Icon} from './Icon';
 import {go} from './ui';
@@ -132,7 +133,7 @@ function VoicePractice({line,storage}:{line:VoiceLine;storage:string|null}){
       </div>}
     </section>
     <section className="camp-paper day-block lab-mic" aria-label="บันทึกเสียง">
-      <div className="camp-row"><b className="day-eyebrow">02 · ลองพูดตาม</b>
+      <div className="camp-row"><b className="day-eyebrow camp-cheer"><Companion pose={take&&!busy?'win':'mic'} size={53}/>02 · ลองพูดตาม</b>
         <button className="camp-link" disabled={busy||decoding} onClick={()=>file.current?.click()}>เปิดไฟล์เสียง</button>
         <input type="file" ref={file} hidden accept="audio/*,.webm,.m4a,.ogg,.wav,.mp3" onChange={e=>{
           const upload=e.target.files?.[0];e.target.value='';

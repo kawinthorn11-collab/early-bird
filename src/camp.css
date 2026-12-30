@@ -628,3 +628,17 @@
   .camp-picks button:nth-child(3) .camp-book {animation-delay:70ms}
   .camp-picks button:nth-child(4) .camp-book {animation-delay:105ms}
 }
+
+.camp-cheer{display:inline-flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}
+.camp-cheer .camp-buddy,.reader-studio-tools>.camp-buddy{flex:none}
+.reader-studio-tools>.camp-buddy img{animation:none}
+@media(prefers-reduced-motion:no-preference){
+  .camp-traveller[data-welcome=true] button.camp-pat{animation:campWelcome 1s var(--camp-timing)}
+}
+@keyframes campWelcome{
+  0%{transform:translateX(92%) rotate(8deg)}
+  26%{transform:translate(60%,-11%)}
+  45%{transform:translate(41%,0)}
+  63%{transform:translate(15%,-13%) rotate(-5deg)}
+  78%{transform:translate(-2%,0)}90%{transform:translate(1%,-4%)}100%{transform:none}
+}

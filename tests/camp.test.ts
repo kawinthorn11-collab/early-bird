@@ -30,7 +30,7 @@ for (const [id] of AVATARS) {
     drawn.add(file.toString('base64'));
   }
 }
-assert.equal(drawn.size,27);
+assert.equal(drawn.size,39);
 assert.equal(CAMP_MUSIC.length,3);
 for (const song of CAMP_MUSIC) {
   assert.ok(TRACKS[song].name_th);

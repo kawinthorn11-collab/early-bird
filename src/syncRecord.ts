@@ -1,3 +1,4 @@
+import {validNest} from './nestProgress';
 import {validCinema} from './cinemaProgress';
 import {validShelf} from './shelfProgress';
 import {validLife} from './lifeProgress';
@@ -28,6 +29,7 @@ async function readRecord(raw:unknown):Promise<Stored> {
   if(p.life!==undefined&&!validLife(p.life))throw invalid;
   if(p.shelf!==undefined&&!validShelf(p.shelf))throw invalid;
   if(p.cinema!==undefined&&!validCinema(p.cinema))throw invalid;
+  if(p.nest!==undefined&&!validNest(p.nest))throw invalid;
   if(p.journey!==undefined&&!validJourney(p.journey))throw invalid;
   if((version!==undefined && version!==p.round) ||
     (p.round!==undefined && (!Number.isSafeInteger(p.round) || Number(p.round)<1)) ||

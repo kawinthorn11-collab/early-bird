@@ -1,3 +1,4 @@
+import {roomSource} from './roomWords';
 import {filmSource} from './cinemaLines';
 // Everything the learner has finished, as rows for the Notion log. Derived from progress every time, so nothing done
 // in the app is missed and each activity has one stable key; progress remembers which keys Notion already has.
@@ -103,6 +104,13 @@ export function activitiesOf(p: Progress, animal?: string): Activity[] {
       continue;
     }
     if (card.scene !== undefined) {
+      const item=roomSource(card.scene);
+      if(item){
+        out.push({key:'word:'+key,kind:'คำศัพท์',title:item.card.word,date:todayISO(card.saved),at:card.saved,
+          detail:item.title+' · '+item.card.sentence,path:item.path,due:todayISO(card.saved),
+          next:'ฟังคำใบ้แล้วชี้สิ่งของในห้อง'});
+        continue;
+      }
       const screen=filmSource(card.scene);
       if(screen){
         out.push({key:'word:'+key,kind:'คำศัพท์',title:screen.card.word,date:todayISO(card.saved),at:card.saved,

@@ -140,12 +140,12 @@ function LessonRoom({ep}:{ep:Episode}) {
           <h1>{ep.title_th}</h1>
           <p>{missed.length ? 'มี ' + missed.length + ' ข้อให้ทวน เก็บไว้ในรอบทบทวนแล้ว' : 'ถูกครบทุกข้อ ลองใช้วลีที่ได้ยินแต่งประโยคเองดูนะ'}</p>
         </div>
-        <Companion size={135} pose={score[0]/score[1]>=.8?'win':'hello'}/>
+        <Companion size={135} pose={first||score[0]/score[1]>=.8?'win':'hug'}/>
       </div>
       <div className="camp-report-stats">
         <span><Icon name="target" size={18}/> ดีที่สุด {prev?.best ?? 0}%</span>
         {first && <span><Icon name="reward" size={18}/> โบนัสจบด่าน +{60 + score[0]*5} XP</span>}
-        {first && <button className="camp-link" onClick={()=>go('/pet')}><Icon name="paw" size={17}/> ได้{DISH[ep.track][1]} <Icon name="next" size={15}/></button>}
+        {first && <button className="camp-link" onClick={()=>go('/pet/food')}><Icon name="paw" size={17}/> ได้{DISH[ep.track][1]} <Icon name="next" size={15}/></button>}
       </div>
       <div className="camp-report-actions">
         {missed.length > 0 && <button className="camp-quiet" aria-controls="lesson-retry" aria-expanded={retry}

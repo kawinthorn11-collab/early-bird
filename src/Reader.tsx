@@ -582,6 +582,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
               </small>
             </div>
             <div className="reader-studio-tools">
+              <Companion size={37} pose={autoPlaying?'listen':'read'}/>
               <div className="reader-settings-wrap" ref={settingsRef}>
                 <button
                   type="button"

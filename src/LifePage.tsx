@@ -129,7 +129,7 @@ function LifeTurn({c,r,mode,setMode}:{c:Chapter;r:LifeAttempt;mode:LifeMethod;se
       <div className="life-scene">
         <img className="life-back" src={asset(panorama(c.scene))} alt=""/>
         <span>{c.location}</span>
-        <Companion pose={r.turn===0?'listen':c.scene==='menu'?'server':'hello'} size={119}/>
+        <Companion pose={failure?'hug':busy?'mic':r.turn===0?'listen':c.scene==='menu'?'server':'hello'} size={119}/>
       </div>
       <div className="camp-row"><b className="day-eyebrow">{c.person}</b><span className="day-skill">{c.level}</span></div>
       {r.turn===0&&<p className="day-fine">{c.goal}</p>}

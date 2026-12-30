@@ -20,6 +20,17 @@ export function earnedFood(p: Pick<Progress, 'b2' | 'days' | 'placement' | 'toei
     if (ep) { const [emoji, th] = DISH[ep.track]; out.push({ id: `ep:${id}`, emoji, th, pts: r.best >= 80 ? 2 : 1, date: r.done }); }
     else if (mockById(id)) out.push({ id: `mock:${id}`, emoji: '🎂', th: 'เค้กข้อสอบจำลอง', pts: r.best >= 80 ? 6 : 4, date: r.done });
   }
+  // One treat per activity type and calendar day. Replaying is always allowed.
+  for (const [date,d] of Object.entries(p.days)){
+    const daily=(id:string,emoji:string,th:string)=>out.push({id:'room:'+id+':'+date,emoji,th,pts:1,date});
+    if(d.done.includes('nest-find'))daily('find','🍓','สตรอว์เบอร์รีนักฟัง');
+    if(d.done.includes('journey'))daily('journey','🍪','คุกกี้แผนวันนี้');
+    if(d.done.includes('reading'))daily('reading','🍎','แอปเปิลนักอ่าน');
+    if(d.done.includes('word-review'))daily('recall','🍇','องุ่นทวนศัพท์');
+    if(d.done.some(k=>k.startsWith('lab:')))daily('lab','🥕','แครอทฝึกเสียง');
+    if(d.done.some(k=>k.startsWith('life:')))daily('life','🥪','แซนด์วิชเดนาลี');
+    if(d.done.some(k=>k.startsWith('film-retell-')))daily('film','🍿','ป๊อปคอร์นนักเล่า');
+  }
   for (const [date, d] of Object.entries(p.days)) for (const k of d.done) {
     if (k === 'mini-snack') out.push({ id: `mini:${date}`, emoji:'🧁', th:'มัฟฟินเดนาลี', pts:2, date });
     else if (k.startsWith('clip-')) out.push({ id: `clip:${k.slice(5)}`, emoji: '🥛', th: 'นมคลิปฝึก', pts: 1, date });

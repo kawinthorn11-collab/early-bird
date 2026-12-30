@@ -44,7 +44,7 @@ export function CoursePractice({ id, draft, items, onDone }: Props) {
       <span>ถูก {right}</span>
     </div>
     {answered && <div key={q.id + '-cheer'} className="camp-quiz-cheer" role="status">
-      <Companion pose={combo ? 'win' : 'read'} size={62}/>
+      <Companion pose={combo ? 'win' : 'hug'} size={62}/>
       <span>{combo > 1 ? 'ถูกติดต่อกัน ' + combo + ' ข้อ' : combo === 1 ? 'เก็บได้อีกข้อแล้ว' : 'ฟังตัวอย่างแล้วลองพูดตาม'}</span>
     </div>}
     <QuestionCard key={q.id} q={shown} selected={answered?order.indexOf(picks[cursor]):null} onAnswered={(ok,idx)=>{

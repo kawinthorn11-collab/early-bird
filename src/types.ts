@@ -141,6 +141,7 @@ export type CoachMemoryState = {
 };
 
 export type Progress = {
+  nest?:import('./nestProgress').NestState;
   cinema?:import('./cinemaProgress').CinemaState;
   shelf?:import('./shelfProgress').ShelfProgress;
   life?:import('./lifeProgress').LifeProgress;

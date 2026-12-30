@@ -13,6 +13,7 @@ import { pictureJobs } from './tts/picture-jobs.mjs';
 import { readerJobs } from './tts/reader-jobs.mjs';
 import { focusRecordings } from './practice-media.mjs';
 import { sharedVoice } from '../src/voiceFile.ts';
+import {roomVoices} from './rooms/voices.mjs';
 import {cinemaVoices} from './cinema/voices.mjs';
 import { echoJobs } from './tts/echo-jobs.mjs';
 
@@ -26,6 +27,12 @@ for (const name of Object.values(json(join(dir, 'audio/manifest.json')))) expect
 for(const {id} of json('content/cinema.json')){
   for(const suffix of ['mp4','webp','vtt'])expected.add('cinema/'+id+'.'+suffix);
 }
+for(const {id} of json('content/rooms.json')){
+  expected.add('camp/rooms/'+id+'.webp');
+  if(id!=='aurora')expected.add('camp/rooms/'+id+'-night.webp');
+}
+for(const id of ['tea','shelf','lantern','player','plant','leaf','sun','rose','lake'])expected.add('camp/rooms/'+id+'.webp');
+for(const job of roomVoices())expected.add(job.out.slice('public/'.length));
 for(const job of cinemaVoices())expected.add(job.out.slice('public/'.length));
 const {gloss,words,index} = termSupport();
 if (JSON.stringify(json('content/campus-voices.json'))!==JSON.stringify(index)) {
@@ -39,7 +46,7 @@ if (JSON.stringify(json('content/story-voices.json'))!==JSON.stringify(story.ind
 }
 for (const {out} of [...story.gloss.values(),...story.words.values()]) expected.add(out.slice('public/'.length));
 for (const pet of ['pig', 'shiba', 'husky']) {
-  for (const pose of ['hello', 'hike', 'listen', 'read', 'win', 'hungry', 'menu', 'server', 'chef']) {
+  for (const pose of ['hello', 'hike', 'listen', 'read', 'win', 'hungry', 'menu', 'server', 'chef', 'mic', 'hug', 'sleep', 'parka']) {
     for (const folder of ['camp','thumbs']) expected.add(folder + '/' + pet + '-' + pose + '.webp');
   }
 }

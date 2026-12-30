@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Icon, type SymbolName } from './Icon';
-import { PetPage, PetSidekick, PetStatusPill } from './Pet';
+import { PetSidekick, PetStatusPill } from './Pet';
 import { LoanDesk } from './LoanDesk';
 import { useTheme } from './useTheme';
 import { useStore, level, syncMessage } from './store';
@@ -21,6 +21,7 @@ const AdvisorPage = lazy(() => import('./AdvisorPage').then((m) => ({ default: m
 const B2Page = lazy(() => import('./B2Page').then((m) => ({ default: m.B2Page })));
 const MockPage = lazy(() => import('./B2Page').then((m) => ({ default: m.MockPage })));
 const PortfolioPage = lazy(() => import('./Portfolio').then((m) => ({ default: m.PortfolioPage })));
+const PetPage = lazy(()=>import('./PetHome'));
 const TodayPage = lazy(() => import('./Today').then((m) => ({ default: m.TodayPage })));
 const PathPage = lazy(() => import('./CourseMap').then((m) => ({ default: m.PathPage })));
 const CourseReview = lazy(() => import('./CourseReview'));
@@ -308,7 +309,7 @@ export default function App() {
     case 'clip': page = <ClipPage key={b} id={b} />; break;
     case 'clips': page = <ClipsPage />; break;
     case 'placement': page = <PlacementPage />; break;
-    case 'pet': page = <PetPage />; break;
+    case 'pet': page = <PetPage key={h} target={b} word={c}/>; break;
     case 'friends': page = <FriendsPage />; break;
     case 'games': page = b==='orders' ? <OrderCounter key={h} chosen={c}/> : b ? <GamePage key={b} id={b} /> : <GamesHub />; break;
     case 'toeic': page = b ? <ToeicExam key={`${b}/${c}`} id={b} mode={(c?.split('?')[0] ?? 'full') as never} /> : <ToeicHome />; break;

@@ -1,3 +1,4 @@
+import {validNest} from './nestProgress';
 import {validCinema} from './cinemaProgress';
 import {validShelf} from './shelfProgress';
 import {validLife} from './lifeProgress';
@@ -137,6 +138,7 @@ export async function backupEntries(json:string) {
   if(progress.life!==undefined&&!validLife(progress.life))throw invalid;
   if(progress.shelf!==undefined&&!validShelf(progress.shelf))throw invalid;
   if(progress.cinema!==undefined&&!validCinema(progress.cinema))throw invalid;
+  if(progress.nest!==undefined&&!validNest(progress.nest))throw invalid;
   if(progress.journey!==undefined&&!validJourney(progress.journey))throw invalid;
   if (progress.campusRuns!==undefined && !validCampusRuns(progress.campusRuns)) throw invalid;
   entries.push([PROGRESS_KEY,currentProgress(progress as Progress)]);

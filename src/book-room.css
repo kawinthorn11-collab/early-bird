@@ -355,3 +355,10 @@
   .eb-word-popover { padding: 14px 15px 16px; }
   .sprint-grades { gap: 7px; }
 }
+
+@media(max-width:460px){
+  .reader-studio-title :is(strong,small){white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+}
+@media(max-width:355px){
+  .reader-studio-tools>.camp-buddy{max-width:29px}
+}

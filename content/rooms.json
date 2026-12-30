@@ -1,0 +1,268 @@
+[
+  {
+    "id": "bedroom",
+    "title": "ห้องนอน",
+    "en": "Bangkok bedroom",
+    "place": "กรุงเทพฯ",
+    "need": 0,
+    "line": "Every big trip starts in a small room.",
+    "th": "การเดินทางไกลเริ่มจากห้องเล็ก ๆ",
+    "items": [
+      {
+        "word": "clock",
+        "label": "นาฬิกา",
+        "x": 13,
+        "y": 24,
+        "clue": "What tells us the time?",
+        "sentence": "I checked the clock before class.",
+        "meaning": "a thing that shows the time"
+      },
+      {
+        "word": "window",
+        "label": "หน้าต่าง",
+        "x": 50,
+        "y": 20,
+        "clue": "Where can we look out at the city?",
+        "sentence": "Open the window and let some fresh air in.",
+        "meaning": "an opening in a wall with glass in it"
+      },
+      {
+        "word": "pillow",
+        "label": "หมอน",
+        "x": 82,
+        "y": 48,
+        "clue": "What do you rest your head on at night?",
+        "sentence": "I put a soft pillow on my bed.",
+        "meaning": "a soft support for your head in bed"
+      }
+    ]
+  },
+  {
+    "id": "study",
+    "title": "โต๊ะอ่านหนังสือ",
+    "en": "Study corner",
+    "place": "กรุงเทพฯ",
+    "need": 1,
+    "line": "One small idea is enough for today.",
+    "th": "วันนี้ได้สักหนึ่งเรื่องก็พอ",
+    "items": [
+      {
+        "word": "lamp",
+        "label": "โคมไฟ",
+        "x": 16,
+        "y": 33,
+        "clue": "What gives us light when we study at night?",
+        "sentence": "Could you turn on the desk lamp?",
+        "meaning": "a device that gives light"
+      },
+      {
+        "word": "calendar",
+        "label": "ปฏิทิน",
+        "x": 85,
+        "y": 22,
+        "clue": "Where can you check the date of your next class?",
+        "sentence": "Circle Friday on the calendar.",
+        "meaning": "a chart that shows days, weeks and months"
+      },
+      {
+        "word": "pencil",
+        "label": "ดินสอ",
+        "x": 79,
+        "y": 52,
+        "clue": "I need to write a note. What can I use?",
+        "sentence": "May I borrow your pencil?",
+        "meaning": "a writing tool with a thin stick of dark material inside"
+      }
+    ]
+  },
+  {
+    "id": "library",
+    "title": "ห้องสมุด",
+    "en": "Library",
+    "place": "กรุงเทพฯ",
+    "need": 3,
+    "line": "A good story can take us anywhere.",
+    "th": "เรื่องดี ๆ พาเราไปได้ทุกที่",
+    "items": [
+      {
+        "word": "shelf",
+        "label": "ชั้นวาง",
+        "x": 14,
+        "y": 31,
+        "clue": "Where do the books belong?",
+        "sentence": "Put the books back on the top shelf.",
+        "meaning": "a flat board used for storing things"
+      },
+      {
+        "word": "globe",
+        "label": "ลูกโลก",
+        "x": 73,
+        "y": 40,
+        "clue": "Can you find Alaska on this round map?",
+        "sentence": "We found our destination on the globe.",
+        "meaning": "a ball with a map of the world on it"
+      },
+      {
+        "word": "ladder",
+        "label": "บันไดพาด",
+        "x": 90,
+        "y": 29,
+        "clue": "How can we reach the highest books?",
+        "sentence": "Be careful when you climb the ladder.",
+        "meaning": "a set of steps between two long supports"
+      }
+    ]
+  },
+  {
+    "id": "terminal",
+    "title": "สนามบิน",
+    "en": "Departure gate",
+    "place": "สุวรรณภูมิ",
+    "need": 6,
+    "line": "We are one flight closer to Alaska.",
+    "th": "อีกเที่ยวบินเดียวก็ใกล้อะแลสกาขึ้นแล้ว",
+    "items": [
+      {
+        "word": "plane",
+        "label": "เครื่องบิน",
+        "x": 63,
+        "y": 29,
+        "clue": "What carries people through the sky?",
+        "sentence": "Our plane leaves in thirty minutes.",
+        "meaning": "a vehicle with wings that flies through the air"
+      },
+      {
+        "word": "suitcase",
+        "label": "กระเป๋าเดินทาง",
+        "x": 15,
+        "y": 65,
+        "clue": "Where did we pack our clothes?",
+        "sentence": "My suitcase is too heavy to carry.",
+        "meaning": "a case for carrying clothes on a trip"
+      },
+      {
+        "word": "gate",
+        "label": "ประตูขึ้นเครื่อง",
+        "x": 19,
+        "y": 15,
+        "clue": "Look for the sign that tells us where to board.",
+        "sentence": "Please go to gate D twelve.",
+        "meaning": "the place at an airport where you get on a plane"
+      }
+    ]
+  },
+  {
+    "id": "cabin",
+    "title": "กระท่อมใน Alaska",
+    "en": "Mountain cabin",
+    "place": "อะแลสกา",
+    "need": 10,
+    "line": "We made it to the mountains.",
+    "th": "เราเดินทางมาถึงภูเขาแล้ว",
+    "items": [
+      {
+        "word": "fireplace",
+        "label": "เตาผิง",
+        "x": 16,
+        "y": 51,
+        "clue": "Where can we warm our hands?",
+        "sentence": "We sat by the fireplace after our hike.",
+        "meaning": "a place inside a room for a fire"
+      },
+      {
+        "word": "peak",
+        "label": "ยอดเขา",
+        "x": 53,
+        "y": 20,
+        "clue": "Look outside. Which part of the mountain is highest?",
+        "sentence": "There is fresh snow on the peak.",
+        "meaning": "the pointed top of a mountain"
+      },
+      {
+        "word": "boots",
+        "label": "รองเท้าบูต",
+        "x": 86,
+        "y": 65,
+        "clue": "What should you wear on your feet in the snow?",
+        "sentence": "Leave your wet boots by the door.",
+        "meaning": "strong shoes that cover the ankles or legs"
+      }
+    ]
+  },
+  {
+    "id": "diner",
+    "title": "ร้านอาหารที่ Denali",
+    "en": "Dinner service",
+    "place": "Healy · Alaska",
+    "need": 16,
+    "line": "A friendly welcome is part of the meal.",
+    "th": "การต้อนรับอย่างอบอุ่นเป็นส่วนหนึ่งของมื้อนี้",
+    "items": [
+      {
+        "word": "menu",
+        "label": "เมนู",
+        "x": 15,
+        "y": 26,
+        "clue": "Where can I see what food you serve?",
+        "sentence": "Would you like to see the menu?",
+        "meaning": "a list of food and drinks you can order"
+      },
+      {
+        "word": "counter",
+        "label": "เคาน์เตอร์",
+        "x": 74,
+        "y": 61,
+        "clue": "Where do guests stand to pick up their orders?",
+        "sentence": "You can pay at the counter.",
+        "meaning": "a long surface where staff serve customers"
+      },
+      {
+        "word": "cup",
+        "label": "ถ้วย",
+        "x": 80,
+        "y": 34,
+        "clue": "What do we pour hot coffee into?",
+        "sentence": "Can I get you another cup of coffee?",
+        "meaning": "a small open container for drinking"
+      }
+    ]
+  },
+  {
+    "id": "aurora",
+    "title": "ห้องใต้แสงเหนือ",
+    "en": "Northern lights",
+    "place": "Denali · Alaska",
+    "need": 24,
+    "line": "Look how far we have come together.",
+    "th": "มองดูสิว่าเราเดินทางมาไกลแค่ไหนแล้ว",
+    "items": [
+      {
+        "word": "northern lights",
+        "label": "แสงเหนือ",
+        "x": 48,
+        "y": 18,
+        "clue": "Which colors are dancing across the sky?",
+        "sentence": "We saw the northern lights from our window.",
+        "meaning": "bands of colored light in the sky near the North Pole"
+      },
+      {
+        "word": "telescope",
+        "label": "กล้องดูดาว",
+        "x": 81,
+        "y": 40,
+        "clue": "What helps you see distant stars more clearly?",
+        "sentence": "Look through the telescope to see the stars.",
+        "meaning": "a tool that makes faraway things look closer"
+      },
+      {
+        "word": "blanket",
+        "label": "ผ้าห่ม",
+        "x": 15,
+        "y": 60,
+        "clue": "What can we wrap around us to stay warm?",
+        "sentence": "We shared a warm blanket and watched the sky.",
+        "meaning": "a large warm cover used on a bed"
+      }
+    ]
+  }
+]

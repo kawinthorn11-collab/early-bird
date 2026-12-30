@@ -1,5 +1,6 @@
 import { useEffect, useState, type ComponentType } from 'react';
 import { Icon } from './Icon';
+import {petStatus} from './petCare';
 import { Companion } from './Companion';
 import { useStore } from './store';
 import { asset } from './audio';
@@ -42,7 +43,11 @@ export function TodayLesson({ next, draft, gated, done }: {
   const lesson = episodeById(next.id);
   const heading = lessonHeading(next.id, next.title);
   const [playing, setPlaying] = useState(false);
-  const { s } = useStore();
+  const { s,p } = useStore();
+  const hour=new Date().getHours(),late=hour>=22||hour<6;
+  const returning=petStatus(p).daysMissed>=2;
+  const manual=p.nest?.look?.value;
+  const pose=manual&&manual!=='auto'?manual:(manual?undefined:s.petStyle)??(late?'sleep':'hike');
   const action = gated ? 'เข้าสู่ระบบเรียนต่อ' : draft ? 'เรียนต่อ' : done ? 'ทบทวนบทเรียน' : lesson ? 'เริ่มบทเรียน' : 'เริ่มสอบจำลอง';
   return <section className="camp-hero" aria-labelledby="today-lesson-title">
     <img className="camp-vista" src={asset('camp/denali.webp')}
@@ -63,8 +68,8 @@ export function TodayLesson({ next, draft, gated, done }: {
         {lesson && !gated && <Preview key={next.id} id={next.id} onChange={setPlaying} />}
       </div>
     </div>
-    <div className="camp-traveller">
-      <Companion pose={playing || s.music ? 'listen' : s.petStyle ?? 'hike'} size={260} interactive/>
+    <div className="camp-traveller" data-welcome={returning}>
+      <Companion pose={playing || s.music ? 'listen' : returning?'hello':pose} size={260} interactive/>
     </div>
   </section>;
 }

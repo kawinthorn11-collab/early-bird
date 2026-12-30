@@ -1,3 +1,4 @@
+import {Companion} from './Companion';
 import {useEffect,useRef,useState} from 'react';
 import {useStore} from './store';
 import {skills,evidenceId,type Evidence,type StudyPlan} from './journey';
@@ -69,7 +70,7 @@ export function DayRound({plan,card,result,next,startAudio}:{plan:StudyPlan;card
   const feedbackLabel=result?.help==='skip'?'ไว้ลองอีกที':result?.help==='self'?'ลองเทียบกับตัวอย่าง':result?.ok?(card.required?'พบคำสำคัญครบ':'ได้ใจความแล้ว'):'ลองดูจุดนี้';
   return <article className="camp-paper day-round" key={evidenceId(plan)}>
     <div className="camp-row">
-      <b className="day-eyebrow">{card.label}</b>
+      <b className="day-eyebrow camp-cheer"><Companion pose={skill==='speak'?'mic':listening?'listen':'read'} size={39}/>{card.label}</b>
       <span className="day-skill">{skills[skill]}{assessment&&card.band?' · '+card.band:''}</span>
     </div>
     <div className="day-prompt">
@@ -108,7 +109,7 @@ export function DayRound({plan,card,result,next,startAudio}:{plan:StudyPlan;card
       <button className="camp-link" onClick={()=>send('',true)}>ข้ามข้อนี้</button>
     </div>}
     {result&&<div ref={feedback} tabIndex={-1} className="day-feedback" data-mark={result.ok?'yes':'no'}>
-      <div className="camp-row"><strong>{feedbackLabel}</strong><small>{helps[result.help]}</small></div>
+      <div className="camp-row"><strong className="camp-cheer"><Companion pose={result.help==='skip'||!result.ok?'hug':result.help==='self'?'read':'win'} size={49}/>{feedbackLabel}</strong><small>{helps[result.help]}</small></div>
       {!card.choices&&<>
         {chosen&&<p lang="en"><small>{speaking?'ได้ยิน':'คุณตอบ'} · </small>{chosen}</p>}
         <p lang="en" className="day-model">{card.answer}</p>

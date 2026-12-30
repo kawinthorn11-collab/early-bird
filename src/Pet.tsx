@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from './store';
 import { PET_LEVELS, feedPet, grownPoints, pantry, petLevel, petStatus, type Food, type PetMood } from './petCare';
-import { avatarSrc, companionName, POSES, type PetPose } from './avatars';
+import { avatarSrc, companionName } from './avatars';
 import { AvatarPicker, Companion } from './Companion';
-import { sfx, asset } from './audio';
-import { todayISO } from './dates';
+import { sfx } from './audio';
 import { celebrate, go } from './ui';
 import { Icon } from './Icon';
 
-function useCompanion() {
+export function useCompanion() {
   const { p, s, update } = useStore();
   const food = pantry(p);
   const lv = petLevel(grownPoints(p));
@@ -45,7 +44,7 @@ export function PetStatusPill() {
   </button>;
 }
 
-function Growth({ level }: { level:ReturnType<typeof petLevel> }) {
+export function Growth({ level }: { level:ReturnType<typeof petLevel> }) {
   return <div className="camp-growth">
     <div><b>Lv. {level.level}</b>
       <span>{level.next ? level.points + ' / ' + level.next.need + ' แต้ม' : 'เลเวลสูงสุด'}</span>
@@ -91,7 +90,7 @@ export function PetSidekick({ moodOverride, cheer, onQuickFeed }: {
   </aside>;
 }
 
-function LevelUp({ level, close }: { level:number; close:()=>void }) {
+export function LevelUp({ level, close }: { level:number; close:()=>void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => { dialog.current?.showModal(); }, []);
   return <dialog className="camp-level-up" ref={dialog} aria-labelledby="lvup-h" onClose={close}>
@@ -100,91 +99,6 @@ function LevelUp({ level, close }: { level:number; close:()=>void }) {
     <p>{PET_LEVELS[level - 1].reward.th}</p>
     <form method="dialog"><button className="camp-action">รับรางวัล</button></form>
   </dialog>;
-}
-
-export function PetPage() {
-  const { p, s, setSettings, update } = useStore();
-  const { food, lv, name, feed, reaction, status } = useCompanion();
-  const [levelUp, setLevelUp] = useState<number>();
-  const preferred = s.petStyle ?? 'hello';
-  const pose = reaction ? 'win' : !s.petStyle && food.length && status.needsCare ? 'hungry' : preferred;
-  const atDiner = (['menu','server','chef'] as PetPose[]).includes(preferred);
-  const give = (list: Food[]) => setLevelUp(feed(list));
-  return <div className="camp-room camp-page">
-    <div className="camp-heading">
-      <div><span className="camp-cap">DENALI / COMPANIONS</span><h1>เพื่อนร่วมเรียน</h1></div>
-      <button className="camp-link" onClick={() => go('/')}><Icon name="left" size={17}/> กลับหน้าหลัก</button>
-    </div>
-    <div className="camp-room-grid">
-      <section className="camp-pet-home camp-paper">
-        <div className="camp-pet-view" data-frame={lv.frame} data-rank={Math.floor((lv.level-1)/5)}>
-          <img className="camp-vista" src={asset(atDiner ? 'camp/scenes/shift.webp' : 'camp/denali.webp')} alt=""/>
-          <p className="camp-bubble" role="status">{reaction ? 'อร่อยมาก! +' + reaction.total + ' แต้ม' : status.headline}</p>
-          <Companion size={248} pose={pose} interactive />
-          {reaction && <i className="camp-bite" aria-hidden="true">{reaction.dish.emoji}</i>}
-          {lv.level >= 15 && <i className="camp-award" aria-hidden="true">{lv.level >= 25 ? '👑' : '🎓'}</i>}
-        </div>
-        <div className="camp-room-info">
-          <div className="camp-row"><h2>{name}</h2><span>{lv.title || lv.stage}</span></div>
-          <Growth level={lv}/>
-          {lv.next && <p>อีก {lv.next.need - lv.points} แต้มจะได้{lv.next.reward.th}</p>}
-          {!!lv.stickers.length && <p aria-label="สติกเกอร์ที่สะสม">{lv.stickers.join(' ')}</p>}
-          <label>ชื่อเล่น<input value={p.pet?.name ?? ''} placeholder={companionName(s.avatar)} maxLength={20}
-            onChange={e => { const value = e.target.value; update(pp => { (pp.pet ??= { ate: [] }).name = value; }); }}/></label>
-        </div>
-      </section>
-      <div className="camp-stack">
-        <section className="camp-paper camp-custom" aria-labelledby="camp-custom-title">
-          <h2 id="camp-custom-title">เลือกเพื่อน</h2>
-          <p>เปลี่ยนเพื่อนได้ทุกเมื่อ ชื่อ เลเวล และอาหารยังอยู่ครบ</p>
-          <AvatarPicker/>
-          <h3>ท่าประจำตัว</h3>
-          <div className="camp-poses" role="group" aria-label="ท่าประจำตัว">
-            {(Object.keys(POSES) as PetPose[]).map(k => <button key={k} aria-pressed={k === preferred}
-              onClick={() => setSettings({ petStyle:k })} title={POSES[k]}>
-              <img src={avatarSrc(s.avatar, k, true)} alt="" width={62} height={62}/>
-              <span>{POSES[k]}</span>
-            </button>)}
-          </div>
-          <p>ท่านี้จะแสดงที่หน้าหลัก ระหว่างเรียนเพื่อนจะเปลี่ยนท่าตามกิจกรรม</p>
-        </section>
-        <section className="camp-paper camp-pantry" aria-labelledby="pantry-h">
-          <div className="camp-row"><h2 id="pantry-h">ตู้อาหาร</h2><b>{food.length} จาน</b></div>
-          {food.length > 0 ?
-            <>
-              <div className="camp-dishes">{food.slice(0, 24).map(f => <button key={f.id} disabled={!!reaction}
-                onClick={() => give([f])} title={f.th} aria-label={'ป้อน' + f.th + ' ได้ ' + f.pts + ' แต้ม'}>
-                <span aria-hidden="true">{f.emoji}</span><small>+{f.pts}</small>
-              </button>)}</div>
-              {food.length > 24 && <p>และอีก {food.length - 24} จาน</p>}
-              <button className="camp-action" onClick={() => give(food)} disabled={!!reaction}>ป้อนทั้งหมด (+{food.reduce((sum, f) => sum + f.pts, 0)} แต้ม)</button>
-            </> :
-            <p>{reaction || p.pet?.lastFed === todayISO() ? 'อิ่มแล้ว ขอบคุณนะ' : 'จบบทเรียนหรือเล่นเกมเพื่อรับของว่าง'}</p>}
-          <div className="camp-row">
-            <button className="camp-link" onClick={() => go('/games/orders')}><Icon name="cutlery" size={18}/> ฟังแล้วเสิร์ฟ</button>
-            <button className="camp-link" onClick={() => go('/ear')}><Icon name="headset" size={18}/> เกมฝึกฟัง</button>
-            <button className="camp-link" onClick={() => go('/shift-loop')}><Icon name="clock" size={18}/> ฝึก 90 วินาที</button>
-          </div>
-          <details><summary>จะได้อาหารตอนไหน</summary>
-            <ul>
-              <li>จบบทเรียนได้ 1 แต้ม ถ้าคะแนนถึง 80% ได้ 2 แต้ม</li>
-              <li>จบรอบฝึกสั้นได้มัฟฟิน 2 แต้มวันละครั้ง</li>
-              <li>จบมินิเกมได้ขนม 1 แต้มต่อเกมต่อวัน</li>
-              <li>ฝึกคลิปครบได้ 1 แต้มต่อคลิป วัดระดับได้ 3 แต้ม</li>
-              <li>ข้อสอบจำลองได้ 4–6 แต้ม สอบ TOEIC ครึ่งชุดได้ 5 แต้ม เต็มชุดได้ 10 แต้ม</li>
-            </ul>
-          </details>
-        </section>
-      </div>
-    </div>
-    <details className="camp-paper camp-rewards"><summary>รางวัลทั้งหมด · {PET_LEVELS.length} เลเวล</summary>
-      <ol>{PET_LEVELS.map(l => <li key={l.level} data-got={l.level <= lv.level}>
-        <Icon name={l.level <= lv.level ? 'check' : 'lock'} size={15}/>
-        <b>Lv. {l.level}</b><span>{l.reward.th}</span><small>{l.need} แต้ม</small>
-      </li>)}</ol>
-    </details>
-    {levelUp && <LevelUp level={levelUp} close={() => setLevelUp(undefined)}/>}
-  </div>;
 }
 
 export function FoodEarned({ emoji, th }: { emoji: string; th: string }) {

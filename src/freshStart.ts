@@ -1,3 +1,4 @@
+import {validNest} from './nestProgress';
 import { earnedFood } from './petCare';
 import type { Progress } from './types';
 
@@ -31,6 +32,7 @@ export function currentProgress(saved?: Progress): Progress {
   const id = (key: string) => /^r[1-9]\d*:/.test(key) ? key : `r${saved.round ?? 1}:${key}`;
   const food = earnedFood(old).map(dish => ({ ...dish, id: id(dish.id) }));
   const next = emptyProgress();
+  if(old.nest&&validNest(old.nest))next.nest=structuredClone(old.nest);
   if (old.pet || food.length) {
     next.pet = {
       ...old.pet,
