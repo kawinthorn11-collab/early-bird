@@ -106,7 +106,12 @@
   .listen-preview .sample-meta b {font-size:13px}
 }
 
-.local-drills .local-actions {gap:10px}
+.local-drills .local-actions {gap:10px;flex-wrap:wrap}
+@media(max-width:760px){
+  .camp-page .local-drills{grid-template-columns:minmax(0,1fr)}
+  .local-drills .local-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  :root[data-look] .local-drills .local-actions button{justify-content:center;white-space:normal;min-width:0}
+}
 :root[data-look] .local-drills .camp-quiet {padding:9px 13px;gap:6px}
 :root[data-look] .local-drills .local-remove {min-width:44px;margin-left:auto;color:var(--l-muted)}
 @media(max-width:640px) {

@@ -1,3 +1,4 @@
+import sounds from '../content/voice-sounds.json';
 import { APP_CACHE, DRILL_CACHE, DRILL_CHANGED, listDrillFiles, practiceUrl, preparePractice, recordedIds, saveRecordings } from './drillCache';
 import { minuteLessons, minuteVoice } from './minutePractice';
 import { courseVoice, meaningVoice } from './lessonMedia';
@@ -6,6 +7,8 @@ import { echoFile } from './echoPractice';
 import { episodeById } from './studyOutline';
 import { avatarSrc, type AvatarId } from './avatars';
 
+// The 18 short examples are shared by every lesson. Store one copy with the first pack.
+export const labSamples=Object.values(sounds).map(s=>'denali/sounds/'+s.word+'.webm');
 function baseFiles(id:string) {
   if (!Object.hasOwn(minuteLessons,id)) return [];
   return [courseVoice(id),meaningVoice(id),minuteVoice(id,'prompt'),minuteVoice(id,'reply'),
@@ -41,13 +44,17 @@ async function storeDrill(id:string,avatar:AvatarId) {
   for (const r of await ui.keys()) missing.delete(r.url);
   if (missing.size) await ui.addAll([...missing]);
   const cache=await caches.open(DRILL_CACHE);
-  await saveRecordings(cache,drillFiles(id),manifest.audio);
+  const saved=await listDrillFiles();
+  const examples=labSamples.filter(f=>!saved.has(f));
+  await saveRecordings(cache,[...drillFiles(id),...examples],manifest.audio);
   dispatchEvent(new Event(DRILL_CHANGED));
 }
 
 async function dropDrill(id:string) {
   const files=await listDrillFiles();
-  const remove=removableFiles(id,recordedIds(files));
+  const ids=recordedIds(files);
+  const remove=removableFiles(id,ids);
+  if(!ids.some(other=>other!==id))remove.push(...labSamples);
   const cache=await caches.open(DRILL_CACHE);
   for (const path of remove) await cache.delete(practiceUrl(path));
   dispatchEvent(new Event(DRILL_CHANGED));
@@ -71,7 +78,9 @@ export async function refreshDrills() {
   return serialize(async()=>{
     // Inspect storage inside the lock. Don't restore a pack another tab just deleted.
     const files=await listDrillFiles();
-    const missing=readyDrills(files).map(focusVoice).filter((f):f is string=>!!f && !files.has(f));
+    const ready=readyDrills(files);
+    if(!ready.length)return;
+    const missing=[...ready.map(focusVoice),...labSamples].filter((f):f is string=>!!f && !files.has(f));
     if (!missing.length) return;
     const cache=await caches.open(DRILL_CACHE);
     for (let i=0;i<missing.length;i+=8) await saveRecordings(cache,missing.slice(i,i+8),audio);

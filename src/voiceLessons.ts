@@ -2,7 +2,7 @@ import {rounds,shiftAudio} from './microPractice';
 import {courseVoice,fieldNotes} from './lessonMedia';
 import {minuteLessons} from './minutePractice';
 import {episodeById} from './studyOutline';
-import {tokens} from './speech';
+import {soundCards} from './soundFocus';
 
 export type VoiceLine={id:string;title:string;line:string;src:string;groups:string[];stress:string;link:string;ending:string;course?:string};
 const tips:Record<string,[string,string,string,string]>={
@@ -19,17 +19,17 @@ const tips:Record<string,[string,string,string,string]>={
   check:['Can we get | the check, please?','GET · CHECK','get the · พูดสองคำต่อเนื่องโดยไม่เติมเสียงอะ','check จบสั้น ๆ ด้วย /k/'],
   napkins:['Could we get | some more napkins?','MORE · NAP-kins','some more · คงริมฝีปากปิดช่วงเสียง m','napkins ลงท้ายด้วย /nz/'],
 };
-function points(line:string,focus:string){
-  const word=tokens(line);
-  const start=word.findIndex((s,i)=>/[bcdfghjklmnpqrstvwxyz]$/.test(s)&&/^[aeiou]/.test(word[i+1]??''));
-  const stress=focus||word.slice(-2).join(' ');
-  return {stress,link:start<0?'ฟังตำแหน่งหยุด แล้วพูดทีละกลุ่ม':word[start]+'‿'+word[start+1]+' · ฟังว่าสองคำนี้เชื่อมกันอย่างไร',
-    ending:'ฟังคำสุดท้าย “'+word.at(-1)+'” แล้วลองเลียนจังหวะท้ายประโยค'};
+function points(id:string,src:string,line:string,focus:string){
+  const cards=soundCards({id,line,src});
+  const beat=cards.find(c=>c.feature==='stress'),pair=cards.find(c=>c.feature==='link'),last=cards.find(c=>c.feature==='end');
+  return {stress:beat?beat.target+' · '+beat.readout:focus?'ลองเน้นคำว่า '+focus:'เลือกคำที่สื่อใจความแล้วเน้นคำนี้',
+    link:pair?.readout??'ฟังตำแหน่งหยุด แล้วพูดทีละกลุ่ม',
+    ending:last?last.target+' · '+last.readout:'ลองเลียนจังหวะท้ายประโยค'};
 }
 export const lines:VoiceLine[]=[...rounds.map(r=>{
   const tip=tips[r.id];
-  const guide=tip?{stress:tip[1],link:tip[2],ending:tip[3]}:points(r.line,'');
+  const guide=tip?{stress:tip[1],link:tip[2],ending:tip[3]}:points(r.id,shiftAudio(r.id,'line'),r.line,'');
   return {id:r.id,title:r.goal,line:r.line,src:shiftAudio(r.id,'line'),groups:tip?tip[0].split('|').map(s=>s.trim()):[r.line],...guide};
 }),...Object.entries(fieldNotes).map(([id,note])=>({
-  id,title:episodeById(id)?.title_th??id,line:note.line,src:courseVoice(id),groups:minuteLessons[id]?.chunks??[note.line],course:id,...points(note.line,note.focus),
+  id,title:episodeById(id)?.title_th??id,line:note.line,src:courseVoice(id),groups:minuteLessons[id]?.chunks??[note.line],course:id,...points(id,courseVoice(id),note.line,note.focus),
 }))];

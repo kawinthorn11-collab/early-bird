@@ -14,6 +14,7 @@ import {BOOKS,findBook} from './bookCatalog';
 import {pickBooks,type BookIndex} from './bookMatch';
 import {exampleKey,savedWords} from './reading';
 import {lines} from './voiceLessons';
+import {soundSummary,reviewCard,soundRoute,soundLabels} from './soundFocus';
 import {lifeChapters} from './denaliLife';
 import {rounds} from './microPractice';
 import type {Progress} from './types';
@@ -93,6 +94,10 @@ export function makeReport(p:Progress,day=todayISO(),index:BookIndex={}){
   for(const e of evidence)if(!e.ok&&e.help!=='self')topics.set(e.topic,(topics.get(e.topic)??0)+1);
   const repeats=[...topics.entries()].filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]).flatMap(([key,n])=>{
     const [type,id]=key.split(':');
+    if(type==='phonics'){
+      const c=reviewCard(lines,key);
+      return c?[action('ทวน'+soundLabels[c.feature]+' · '+c.target+' · พลาด '+n+' ครั้ง',soundRoute(c))]:[];
+    }
     if(type==='course'&&episodeById(id))return [action(episodeById(id)!.title_th+' · ลองอีกครั้งหลังพลาด '+n+' ครั้ง','/ep/'+id)];
     const life=type==='life'&&lifeChapters.find(c=>c.id===id);
     if(life)return [action(life.label+' · พลาด '+n+' ครั้ง · ฝึกใหม่ตั้งแต่ประโยคแรก','/life/'+life.id)];
@@ -106,7 +111,11 @@ export function makeReport(p:Progress,day=todayISO(),index:BookIndex={}){
   const sourceIds=evidence.flatMap(e=>/^(?:voice|course|scene):/.test(e.topic)?[e.topic.split(':')[1]]:[]);
   const voiceIds=[...new Set([...sourceIds,...thisWeek.filter(a=>a.kind==='บทเรียน').map(a=>a.key.slice(3))])];
   const practice=voiceIds.flatMap(id=>lines.filter(l=>l.id===id)).slice(0,3);
+  const sounds=soundSummary(evidence);
+  const repeat=reviewCard(lines,sounds.retry);
   const speech=[
+    ...(sounds.n?[line('แยกเสียงได้เองตั้งแต่ครั้งแรก '+sounds.got+' / '+sounds.n+' ครั้งใน 7 วัน','/lab')]:[]),
+    ...(repeat?[action('ลองฟัง'+soundLabels[repeat.feature]+'อีกครั้ง · '+repeat.target,soundRoute(repeat))]:[]),
     line('ฝึกพูดแบบประเมินตนเอง '+week.self+' ครั้ง · ไม่มีการส่งไฟล์เสียง','/lab'),
     ...(practice.length?practice:[lines[0]]).map(l=>action((practice.length?'กลับมาพูด':'ลองเริ่ม')+' · “'+label(l.line,190)+'” · '+label(l.stress,65),'/lab/'+l.id)),
     action('ลองพูดโดยปิดประโยค แล้วเทียบจังหวะกับต้นแบบ','/lab'),

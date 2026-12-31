@@ -21,7 +21,7 @@ export function CounterReport({p,period=7,link=true}:{p:Progress;period?:7|30;li
       {([['ฟังครั้งเดียวเข้าใจ',now.once],['ตามทันตอนเปลี่ยนออร์เดอร์',now.orders],['ขอให้ลูกค้าอธิบายเพิ่ม',now.request]] as const).map(([label,stat])=>
         <div key={label}><dt>{label}</dt><dd>{stat.n?stat.right+' / '+stat.n:'ยังไม่ลอง'}</dd>
           {stat.n>0&&<dd className="counter-meter"><span style={{width:stat.pct+'%'}}/></dd>}</div>)}
-    </dl><small>บรรทัดแรกนับข้อฟังที่ตรวจได้ทุกโหมด อีกสองบรรทัดนับเฉพาะกะฝึกงาน รวมข้อที่ใช้ตัวช่วยไว้ในตัวหาร</small>
+    </dl><small>บรรทัดแรกนับข้อฟังที่ตรวจได้ ยกเว้นแบบฝึกแยกเสียงที่เห็นคำ อีกสองบรรทัดนับเฉพาะกะฝึกงาน รวมข้อที่ใช้ตัวช่วยไว้ในตัวหาร</small>
     <details className="counter-timing">
       <summary>ใช้เวลาคิดนานแค่ไหนและพูดต่อเนื่องได้นานเท่าไร</summary>
       <dl className="counter-rates">

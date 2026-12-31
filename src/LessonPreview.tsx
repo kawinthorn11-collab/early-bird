@@ -83,6 +83,9 @@ export default function LessonPreview({id,close}:{id:string;close:()=>void}) {
             <Icon name="check" size={19}/><span>ถูกแล้ว · <span lang="en">{note.correct}</span></span>
           </h3>
           <EchoLine id={id}/>
+          {(online||ids.includes(id))&&<button type="button" className="camp-link" onClick={()=>open('/lab/'+id+'/ear')}>
+            <Icon name="wave" size={17}/>ฟังแยกเสียงจากประโยคนี้
+          </button>}
           <CourseMeaning id={id} note={note}/>
           <PictureTalk key={id} id={id}/>
         </> : <>

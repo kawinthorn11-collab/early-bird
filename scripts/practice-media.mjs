@@ -28,19 +28,23 @@ export function writePracticeMedia(dir,bundle) {
     for (const path of chunk.viteMetadata?.importedCss??[]) include(path);
   };
   let entry;
-  const roots=new Set(['Today','PracticeHub','Tutor','ReplyPage','MePage','SettingsPage','Phrases','CampusResume','CourseMap','Episode','LessonPreview','WalkRadio','EarGame','MinuteLesson','Account','drillMedia','index.esm','index.esm2017']);
+  const roots=new Set(['Today','PracticeHub','Tutor','VoiceLab','ReplyPage','MePage','SettingsPage','Phrases','CampusResume','CourseMap','Episode','LessonPreview','WalkRadio','EarGame','MinuteLesson','Account','drillMedia','index.esm','index.esm2017']);
   for (const item of Object.values(bundle)) {
     if (item.type==='chunk') {
       if (item.isEntry) entry=item.fileName;
       if (item.isEntry || roots.has(item.name)) include(item.fileName);
     } else if (item.fileName.endsWith('.woff2') && /-(latin|thai)-/.test(item.fileName)) include(item.fileName);
   }
+  // A module worker is fetched separately, never via an inline blob under our CSP.
+  const matcher=Object.keys(bundle).find(path=>/^assets\/voiceMatch\.worker-[\w-]+\.js$/.test(path));
+  if(!matcher)throw Error('Missing offline voice matcher');
+  include(matcher);
   if (!entry) throw Error('Missing app entry');
-  for (const screen of ['Today','Episode','LessonPreview','WalkRadio','MinuteLesson']) {
+  for (const screen of ['Today','Episode','LessonPreview','WalkRadio','MinuteLesson','VoiceLab']) {
     if (![...shell].some(k=>bundle[k]?.name===screen)) throw Error('Missing offline screen '+screen);
   }
   const recordings=focusRecordings();
-  for (const folder of ['echo','denali/course','denali/meanings','denali/minute']) {
+  for (const folder of ['echo','denali/course','denali/meanings','denali/minute','denali/sounds']) {
     for (const name of readdirSync(join(dir,folder))) {
       if (!name.endsWith('.webm')) continue;
       recordings.add(folder+'/'+name);

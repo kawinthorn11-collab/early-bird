@@ -15,6 +15,8 @@ import {deviceKey} from './checkpoints';
 import {useMemberKey,useSignedIn,FREE_DAYS} from './membership';
 import {LESSON_STOPS} from './path';
 import {useSpokenWord,SpokenLine} from './SpokenLine';
+import {SoundPractice} from './SoundPractice';
+import {soundHistory} from './soundFocus';
 import {localDrillVoice} from './drillCache';
 import './day.css';
 import './voice-lab.css';
@@ -28,9 +30,11 @@ function Wave({data,title}:{data:Signal;title:string}){
     </svg>
   </div>;
 }
-function VoicePractice({line,storage}:{line:VoiceLine;storage:string|null}){
+function VoicePractice({line,storage,retry,seq}:{line:VoiceLine;storage:string|null;retry?:string;seq:number}){
   const {update}=useStore();
   const [data,model]=useState<Signal>();
+  const [reference,hold]=useState<Blob>();
+  const [hints,read]=useState(false);
   const [take,record]=useState<{signal:Signal;blob:Blob;words:string;id:string}>();
   const [clip,setClip]=useState<SpokenClip>();
   const [text,write]=useState('');
@@ -59,7 +63,7 @@ function VoicePractice({line,storage}:{line:VoiceLine;storage:string|null}){
       const blob=local??await fetch(asset(line.src),{signal:ac.signal}).then(r=>r.blob());
       if(!blob)return;
       const signal=await decodeTake(blob);
-      if(alive)model(signal);
+      if(alive){model(signal);hold(blob)}
     })().catch(()=>{});
     if(storage)void idbGet<TakeLog[]>(storage).then(rows=>{if(alive)load(rows??[])}).catch(()=>{if(alive)warn('อ่านรายการในเครื่องไม่ได้')});
     return()=>{alive=false;token.current++;ac.abort();stopAll()};
@@ -127,10 +131,13 @@ function VoicePractice({line,storage}:{line:VoiceLine;storage:string|null}){
         <Listen line={line.line} src={line.src} onProgress={follow} title="ฟังต้นแบบ"/>
         <Listen line={line.line} src={line.src} onProgress={follow} slow title="ฟังช้า"/>
       </div>}
-      {!hide&&<div className="lab-notes">
+      {!hide&&!busy&&!decoding&&!take&&<SoundPractice line={line} retry={retry} seq={seq} hints={hints}/>}
+      {!hide&&<details className="lab-clues" onToggle={e=>{if(e.currentTarget.open)read(true)}}>
+        <summary>คำใบ้สำหรับพูดตาม</summary>
+        <div className="lab-notes">
         {line.groups.length>1&&<p lang="en">{line.groups.map((g,i)=><span key={i}>{g}</span>)}</p>}
         <p><b>เน้น</b> {line.stress}</p><p><b>เชื่อม</b> {line.link}</p><p><b>ท้ายคำ</b> {line.ending}</p>
-      </div>}
+      </div></details>}
     </section>
     <section className="camp-paper day-block lab-mic" aria-label="บันทึกเสียง">
       <div className="camp-row"><b className="day-eyebrow camp-cheer"><Companion pose={take&&!busy?'win':'mic'} size={53}/>02 · ลองพูดตาม</b>
@@ -171,6 +178,8 @@ function VoicePractice({line,storage}:{line:VoiceLine;storage:string|null}){
         <p>{info.tip}</p>
       </div>
       <small>การถอดคำอาจคลาดเคลื่อน ระบบนี้วัดเวลาและเทียบคำ ไม่มีคะแนนสำเนียงหรือคะแนนสอบ</small>
+      {!busy&&!decoding&&<SoundPractice key={take.id} line={line} take={take.blob} model={reference}
+        retry={seq?retry:undefined} seq={seq} hints={hints} missing={info.missing} gaps={!!data&&take.signal.gaps>data.gaps}/>}
       <button className="camp-action" onClick={done}>บันทึกรอบฝึก</button>
       <div className="day-actions">
         {storage&&<button className="camp-quiet" disabled={saving||history.some(x=>x.id===take.id)} onClick={remember}>{repeat.some(x=>x.day===today)?'แทนเสียงวันนี้':'เก็บเทียบรายเดือน'}</button>}
@@ -189,16 +198,23 @@ function VoicePractice({line,storage}:{line:VoiceLine;storage:string|null}){
     </section>}
   </>;
 }
-export default function VoiceLab({initial}:{initial?:string}){
+export default function VoiceLab({initial,point}:{initial?:string;point?:string}){
   const signed=useSignedIn(),member=useMemberKey();
-  const {syncing}=useStore();
+  const {p,syncing}=useStore();
+  const history=soundHistory(p);
+  const [review,revisit]=useState({topic:point,seq:0});
   const [query,search]=useState('');
   const [topic,select]=useState(initial??'welcome');
   const available=useMemo(()=>signed?lines:lines.filter(x=>!x.course||LESSON_STOPS.some(s=>s.id===x.course&&s.day<=FREE_DAYS)),[signed]);
+  const next=available.find(l=>l.id===history.pending);
   const line=available.find(l=>l.id===topic)??available[0];
   const raw=deviceKey(member);
   const key=raw?'userclip:'+raw:null;
   const choices=available.filter(item=>[item.title,item.line,item.id].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+  const open=(id:string,retryTopic?:string)=>{
+    stopAll();search('');select(id);revisit(old=>({topic:retryTopic,seq:old.seq+1}));
+  };
+  useEffect(()=>{select(initial??'welcome');revisit({topic:point,seq:0});search('')},[initial,point]);
   return <div className="camp-page day-page lab-page">
     <header className="camp-row"><button className="camp-link" onClick={()=>go('/shift')}><Icon name="left"/>ฝึกพูด</button><a href="#/voice-progress">เสียงจากบทเรียน</a></header>
     <div><b className="day-eyebrow">SPEAKING LAB</b><h1>ห้องฝึกพูด</h1>
@@ -206,15 +222,22 @@ export default function VoiceLab({initial}:{initial?:string}){
     <section className="camp-paper day-block">
       <label className="day-input"><span>เลือกประโยค · {available.length} รายการ</span>
         <input type="search" value={query} placeholder="ค้นหา water หรือหัวข้อภาษาไทย" onChange={e=>search(e.target.value)}/></label>
-      <select aria-label="ประโยคฝึก" value={line.id} onChange={e=>{select(e.target.value);search('');stopAll()}}>
+      <select aria-label="ประโยคฝึก" value={line.id} onChange={e=>open(e.target.value)}>
         {!choices.includes(line)&&<option value={line.id}>{line.title}</option>}
         {choices.map(x=><option key={x.id} value={x.id}>{x.course?x.id+' · ':''}{x.title}</option>)}
       </select>
       {!!query&&<div className="lab-matches">{choices.length?choices.slice(0,4).map(x=>
-        <button className="camp-link" key={x.id} onClick={()=>{stopAll();select(x.id);search('')}}>{x.line}</button>):<p>ยังไม่พบในประโยคที่เปิดให้ฝึก</p>}</div>}
+        <button className="camp-link" key={x.id} onClick={()=>open(x.id)}>{x.line}</button>):<p>ยังไม่พบในประโยคที่เปิดให้ฝึก</p>}</div>}
+      {line.course&&<button className="camp-link" onClick={()=>go('/ep/'+line.course)}>กลับด่าน {line.course} <Icon name="next" size={16}/></button>}
+      {history.n>0&&<div className="lab-recent">
+        <small>แยกเสียงถูกตั้งแต่ครั้งแรกโดยไม่ใช้ตัวช่วย {history.got} / {history.n} ครั้ง · 14 วัน</small>
+        {next&&<button className="camp-link" onClick={()=>open(next.id,history.retry)}>ทวนจุดที่เคยฟังซ้ำหรือพลาด · {next.title}</button>}
+      </div>}
+      {signed===false&&topic!==line.id&&lines.some(l=>l.id===topic&&l.course)&&
+        <small role="status">ด่าน {topic} ต้องเข้าสู่ระบบก่อน ตอนนี้กำลังแสดงประโยคตัวอย่าง</small>}
       {signed===false&&<small><a href="#/account">เข้าสู่ระบบ</a> เพื่อฝึกครบทั้ง 246 ด่านหลักและ 60 สถานการณ์</small>}
     </section>
-    <VoicePractice key={line.id+'-'+(key??'')} line={line} storage={key}/>
+    <VoicePractice key={line.id+'-'+(key??'')} line={line} retry={line.id===topic?review.topic:undefined} seq={review.seq} storage={key}/>
     {syncing&&<small>กำลังซิงก์ผลฝึก</small>}
   </div>;
 }

@@ -38,7 +38,7 @@ function measures(rows:Evidence[]){
   const stories=rows.filter(e=>category(e,'retell')&&e.help==='self'&&!e.typed&&e.spanMs);
   return {
     orders:independentRate(orders),request:independentRate(requests),
-    once:independentRate(checked.filter(e=>e.skill==='listen')),
+    once:independentRate(checked.filter(e=>e.skill==='listen'&&!e.topic.startsWith('phonics:'))),
     helped:orders.filter(r=>r.help!=='first'&&r.ok).length,
     voice:metric(requests,false),keys:metric(requests,true),
     story:{n:stories.length,best:stories.length?Math.max(...stories.map(v=>v.spanMs!)):null},

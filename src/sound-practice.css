@@ -1,0 +1,47 @@
+/* Speaking Lab • clips, contrast words and a private comparison. */
+.lab-recent,.ear-practice,.ear-prompt,.ear-question,.ear-body,.ear-compare,.ear-more,.ear-sliders,.ear-options>div{
+  min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+.ear-practice{scroll-margin-top:88px;gap:0;background:var(--l-paper);border:1px solid var(--l-line);border-radius:19px;overflow:hidden}
+:root[data-look] .lab-page button.ear-open{display:flex;align-items:center;gap:12px;background:var(--l-tag);color:var(--l-green);
+  padding:15px 17px;border:0;border-radius:0;box-shadow:none;width:100%;text-align:left;line-height:1.6}
+.ear-open>span{display:grid;flex:1;min-width:0}
+.ear-open b,.ear-question b,.ear-compare b{font:550 17px/1.45 var(--font-head)}
+.ear-open svg{flex:none}
+.ear-open[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.ear-body{gap:16px;padding:16px}
+.ear-tabs{gap:6px}
+:root[data-look] .lab-page .ear-tabs>button{padding:8px 10px;flex:auto}
+.ear-pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;color:var(--l-muted);font-size:15px}
+.lab-page .ear-pick select{flex:1 1 130px;padding:8px 10px}
+.ear-prompt{justify-items:center;background:var(--l-snow-bg);color:var(--l-snow-ink);padding:14px;border-radius:16px}
+.ear-prompt>b{font:550 clamp(26px,4vw,36px)/1.25 var(--font-head);text-align:center}
+.ear-prompt .day-listen{justify-content:center}
+.ear-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ear-options>div{justify-items:center;gap:6px}
+:root[data-look] .lab-page .ear-options .camp-quiet{width:100%;min-width:0;min-height:52px;font:550 19px/1.3 var(--font-head);padding:8px;gap:6px}
+:root[data-look] .lab-page .ear-options button:disabled{opacity:.62}
+:root[data-look] .lab-page .ear-options button[data-mark]{opacity:1;background:var(--l-tag);border-color:var(--l-green);color:var(--l-green)}
+:root[data-look] .lab-page .ear-options button[data-mark=no]{background:var(--l-heart-bg);border-color:var(--l-red);color:var(--l-red)}
+.ear-options.stress{grid-template-columns:repeat(auto-fit,minmax(min(92px,100%),1fr))}
+:root[data-look] .lab-page .ear-options.stress .camp-quiet{flex-direction:column;font-size:15px;padding:10px 4px}
+.ear-beats{display:inline-flex;align-items:center;gap:4px;min-height:24px}
+.ear-beats i{border-radius:20px;background:currentColor;width:7px;height:8px;opacity:.55}
+.ear-beats i[data-accent=true]{height:23px;width:10px;opacity:1}
+.ear-body .day-feedback p{margin-block:5px}
+.ear-more,.ear-compare,.lab-recent{border-top:1px solid var(--l-line);padding-top:12px}
+.ear-more,.ear-compare{justify-items:start}
+.ear-more p[lang=en]{font:500 19px/1.55 var(--font-head)}
+.ear-compare .camp-row,.ear-sliders,.ear-bar{width:100%}
+.ear-compare .camp-row{flex-wrap:wrap;font-variant-numeric:tabular-nums;font-size:15px}
+.ear-bar{position:relative;height:12px;border-radius:6px;background:var(--l-line);overflow:hidden}
+.ear-bar i{position:absolute;top:0;background:var(--l-green);height:100%;border-radius:6px;min-width:2px}
+.lab-page .ear-sliders input{width:100%;min-height:34px;display:block;accent-color:var(--l-green)}
+.lab-page .lab-clues summary{padding-block:9px;color:var(--l-green);cursor:pointer;font:500 15px/1.6 var(--font-head)}
+.lab-page .ear-practice :focus-visible,.lab-clues summary:focus-visible{outline:3px solid var(--l-green);outline-offset:2px}
+.lab-page .ear-open:focus-visible{outline-offset:-4px}
+@media(max-width:440px){.ear-body{padding:12px;gap:14px}.ear-prompt{padding:14px 6px}.ear-options{gap:6px}.ear-practice{margin-inline:-6px}}
+@media(max-width:360px){:root[data-look] .lab-page button.ear-open{gap:8px;padding:12px}.ear-body{padding:10px}.ear-open small{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){
+  .ear-open svg:last-child{transition:transform .22s ease}
+  .ear-body{animation:day-in .23s ease-out both}
+}

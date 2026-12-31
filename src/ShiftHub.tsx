@@ -10,7 +10,7 @@ import { go } from './ui';
 
 const kinds = ['ทั้งหมด', ...new Set(rounds.map(r => r.category))];
 const tools = [
-  ['wave','ห้องฝึกพูด','อัดเสียง · เทียบจังหวะและคำ','/lab'],
+  ['wave','ห้องฝึกพูด','ฟังแยกเสียง · อัดและเทียบทีละคำ','/lab'],
   ['mountain','เส้นทางสู่ Denali','17 ตอน · เลือกบทสนทนาเอง','/life'],
   ['headset','ฟังแล้วเลือก','30 วินาที · 1 ฉาก','/shift-loop/rescue'],
   ['cutlery','ฟังแล้วเสิร์ฟ','จัดถาดและทวนออเดอร์','/games/orders'],

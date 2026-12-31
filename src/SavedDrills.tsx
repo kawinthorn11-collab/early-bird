@@ -109,6 +109,9 @@ export function SavedDrills({signed,ids}:{signed:boolean|null; ids:string[]}) {
       {confirm!==id && !locked && <button type="button" className="camp-quiet" onClick={()=>go('/radio/drills/'+id)}>
         <Icon name="wave" size={17}/>ฟังต่อเนื่อง
       </button>}
+      {confirm!==id&&!locked&&<button type="button" className="camp-quiet" onClick={()=>go('/lab/'+id+'/ear')}>
+        <Icon name="headset" size={17}/>แยกเสียง
+      </button>}
       {confirm===id ? <button type="button" className="eb-link" onClick={()=>ask('')}>ยกเลิก</button> :
       <button type="button" className="camp-action" disabled={locked && !online} onClick={()=>go(minutePath(id))}>
         <Icon name={locked?'lock':'play'} filled size={16}/>{locked?'เข้าสู่ระบบ':'ฝึก 1 นาที'}
