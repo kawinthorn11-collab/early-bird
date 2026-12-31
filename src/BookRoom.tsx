@@ -1,3 +1,4 @@
+import {useBookIndex,loadBookData as load} from './useBookIndex';
 import {useEffect,useMemo,useState} from 'react';
 import {asset,stopAll} from './audio';
 import {useOnline} from './connection';
@@ -8,7 +9,7 @@ import {canStoreDrills} from './drillCache';
 import {bookUrl,readMinutes,saveWord,GENRES,type Book,type Edition} from './reading';
 import {Cover} from './BookControls';
 import {BOOKS,NARRATED_BOOKS,JOURNEY_BOOKS} from './bookCatalog';
-import {wordProfile,coverage,pickBooks,readingWords,type BookIndex} from './bookMatch';
+import {wordProfile,coverage,pickBooks,readingWords} from './bookMatch';
 import {PACK_CHANGED,bytesIn,keepReading,removeReading,readingPacks,packable,readerMedia,type PackState} from './readingCache';
 import {Listen} from './Listen';
 import {cardWord,cardDefinition} from './wordAudio';
@@ -17,22 +18,6 @@ import './book-room-plus.css';
 
 const offlineBooks=[...JOURNEY_BOOKS.filter(packable),...NARRATED_BOOKS];
 const offlineGenres=[...new Set(offlineBooks.map(b=>b.category))];
-let library:BookIndex|undefined;
-async function load<T>(file:string){
-  const r=await fetch(asset('books/'+file+'.json'));
-  if(!r.ok)throw Error('Unavailable');
-  return r.json() as Promise<T>;
-}
-function useBookIndex(){
-  const [data,set]=useState(library);
-  useEffect(()=>{
-    if(data)return;
-    let active=true;
-    load<BookIndex>('reading-index').then(v=>{library=v;if(active)set(v)}).catch(()=>{if(active)set({})});
-    return ()=>{active=false};
-  },[data]);
-  return data;
-}
 function usePacks(){
   const [saved,set]=useState(new Map<string,PackState>());
   useEffect(()=>{

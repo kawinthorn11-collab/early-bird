@@ -18,6 +18,7 @@ export const MORE: { to: string; mark: SymbolName; label: string; note: string }
   { to: '/couple', mark: 'heart', label: 'เรียนเป็นคู่', note: 'สลับบทสนทนา ส่งคำศัพท์ และเก็บตราไป Alaska ด้วยกัน' },
   { to: '/friends', mark: 'group', label: 'เพื่อน', note: 'แอดเพื่อนด้วยรหัส ดูอันดับสัปดาห์นี้' },
   { to: '/pet', mark: 'paw', label: 'สัตว์เลี้ยงของฉัน', note: 'ป้อนอาหารจากบทเรียน เลเวลและรางวัล' },
+  { to: '/journal/os', mark: 'journal', label: 'สมุดเรียน 7 วัน', note: 'สรุปส่วนตัว ขอคำแนะนำจาก AI เลือกส่ง 11 หมวดไป Notion' },
   { to: '/journal', mark:'journal', label:'บันทึกการเรียน', note:'ทวนด่าน ดูเหรียญ และบันทึกลง Notion' },
   { to: '/account', mark: 'user', label: 'บัญชีและข้อมูลส่วนตัว', note: 'เข้าสู่ระบบ เชื่อม Notion และสำรองข้อมูล' },
   { to: '/path/roles/denali', mark:'cutlery', label:'กะแรกที่เดนาลี', note:'7 งานในร้าน ตั้งแต่สัมภาษณ์ รับออร์เดอร์ จนถึงปิดร้าน' },

@@ -17,8 +17,8 @@ import { findBook } from './bookCatalog';
 import { rounds, units, guideId, finalId, practicePath } from './microPractice';
 import type { Progress } from './types';
 
-export const ACTIVITY_KINDS = ['บทเรียน', 'ข้อสอบจำลอง', 'คลิปฝึก', 'วัดระดับ', 'TOEIC', 'สัตว์เลี้ยง', 'อ่านหนังสือ', 'คำศัพท์', 'ฝึกใช้ภาษา', 'ทวนศัพท์', 'ผ่านหน่วย'] as const;
-export type ActivityKind = (typeof ACTIVITY_KINDS)[number];
+import type {ActivityKind} from './notionPolicy';
+export {ACTIVITY_KINDS,type ActivityKind} from './notionPolicy';
 export type Activity = { key: string; kind: ActivityKind; title: string; date: ISODate; score?: number; level?: string; day?: number; detail?: string; path?: string; next?:string; due?:ISODate; minutes?:number; at?:number };
 
 export function activitiesOf(p: Progress, animal?: string): Activity[] {

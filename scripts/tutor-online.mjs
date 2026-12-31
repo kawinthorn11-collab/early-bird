@@ -10,7 +10,11 @@ if (!/^TUTOR_TOKEN=/m.test(env)) appendFileSync('.env', `\nTUTOR_TOKEN=${randomB
 const token = readFileSync('.env', 'utf8').match(/^TUTOR_TOKEN=(.*)$/m)?.[1].trim() ?? '';
 
 if (token.length < 32) throw new Error('TUTOR_TOKEN must contain at least 32 characters');
-const local = 'http://127.0.0.1:5191';
+// A replacement gateway may be verified on a second loopback port while
+// the old tunnel keeps serving traffic. No change to the default local port.
+const port = Number(process.env.TUTOR_PORT || '5191');
+if(!Number.isInteger(port)||port<1024||port>65535)throw new Error('Invalid TUTOR_PORT');
+const local = 'http://127.0.0.1:'+port;
 let state;
 function status(value) {
   if (state === value) return;
@@ -42,7 +46,7 @@ const quit = (code = 0) => {
 };
 process.on('SIGINT', () => quit()); process.on('SIGTERM', () => quit());
 
-kids.push(spawn(process.execPath, ['server/tutor-gateway.mjs'], { stdio: 'inherit', env: {...process.env, TUTOR_PORT: '5191', TUTOR_TOKEN: token} }));
+kids.push(spawn(process.execPath, ['server/tutor-gateway.mjs'], { stdio: 'inherit', env: {...process.env, TUTOR_PORT: String(port), TUTOR_TOKEN: token} }));
 const tunnel = spawn('cloudflared', ['tunnel', '--no-autoupdate', '--url', local], {
   stdio: ['ignore', 'ignore', 'pipe'],
   env: { ...process.env, TUNNEL_EDGE_IP_VERSION: process.env.TUNNEL_EDGE_IP_VERSION || '4' },

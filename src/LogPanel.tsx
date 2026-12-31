@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import { activitiesOf, unlogged } from './notionActivity';
 import { useStore } from './store';
-import { buildWeeklyReview, shareableCorrections } from './denaliReview';
+import {go} from './ui';
+import {acceptsKind,effectiveKinds} from './notionPolicy';
+import {NotionControls} from './NotionControls';
+import { computeDenaliReadiness } from './denaliReview';
 import { Icon } from './Icon';
 import { applyNotionReviews, notionWordReviews } from './notionReviews';
 import { addDays, thaiDate, todayISO } from './dates';
@@ -15,7 +18,6 @@ import {
   getPulledNotionNotes,
   pauseNotion,
   pullFromNotion,
-  pushWeeklyReviewToNotion,
   tableLink,
   type NotionLink,
   type PulledNotionItem,
@@ -26,15 +28,10 @@ export function LogPanel({ link }: { link: NotionLink }) {
   const { p, update } = useStore();
   const [state, status] = useState<LogStatus>(logStatus);
   const [looking, setLooking] = useState(false);
-  const [weeklyBusy, setWeeklyBusy] = useState(false);
-  const [includeWords, words] = useState(true);
-  const [includeCorrections, examples] = useState(false);
   const [pullBusy, setPullBusy] = useState(false);
   const [pulled, setPulled] = useState<PulledNotionItem[]>(() => getPulledNotionNotes());
   const [feedback, setFeedback] = useState('');
-  const [weeklyUrl, setWeeklyUrl] = useState<string | null>(null);
-
-  useEffect(() => { setFeedback(''); setWeeklyUrl(null); }, [link.t, link.db]);
+  useEffect(() => { setFeedback(''); }, [link.t, link.db]);
 
   const inspect = async () => {
     setLooking(true); setFeedback('');
@@ -44,21 +41,6 @@ export function LogPanel({ link }: { link: NotionLink }) {
     } catch {
       if (sameLink(link)) setFeedback('ตรวจไม่ได้ในตอนนี้ เช็กอินเทอร์เน็ตแล้วลองอีกครั้ง');
     } finally { setLooking(false); }
-  };
-
-  const sendWeekly = async () => {
-    setWeeklyBusy(true); setFeedback(''); setWeeklyUrl(null);
-    try {
-      if (!sameLink(link)) return;
-      const res = await pushWeeklyReviewToNotion(report, link);
-      if (sameLink(link) && res) {
-        setWeeklyUrl(res.url ?? tableLink(res.page));
-        examples(false);
-        setFeedback('บันทึกสรุป 7 วันใน Notion แล้ว');
-      }
-    } catch (e) {
-      if (sameLink(link)) setFeedback((e as Error).message || 'ส่งสรุปรายสัปดาห์ไม่สำเร็จ ลองอีกครั้ง');
-    } finally { setWeeklyBusy(false); }
   };
 
   const pullNotes = async () => {
@@ -80,14 +62,13 @@ export function LogPanel({ link }: { link: NotionLink }) {
     } finally { setPullBusy(false); }
   };
 
-  const all = activitiesOf(p);
-  const todo = unlogged(p, undefined, link.db);
+  const all = activitiesOf(p).filter(a=>acceptsKind(link,a.kind));
+  const missing = unlogged(p, undefined, link.db);
+  const todo = missing.filter(a=>acceptsKind(link,a.kind));
   const today = todayISO();
   const week = all.filter(a => a.date >= addDays(today, -6) && a.date <= today);
   const kinds = new Set(week.map(x => x.kind));
-  const report = buildWeeklyReview(p,{includeWords, includeCorrections, today});
-  const canInclude = shareableCorrections(p).length > 0;
-  const wordCount = Object.values(p.bookWords ?? {}).filter(w=>'word' in w).length;
+  const report = computeDenaliReadiness(p);
   const busy = state === 'syncing';
 
   useEffect(() => {
@@ -101,13 +82,14 @@ export function LogPanel({ link }: { link: NotionLink }) {
     {link.db ? <>
       <div className="eb-between"><a className="eb-link" href={tableLink(link.db)} target="_blank" rel="noreferrer">เปิดสมุด Notion ↗</a>
         <span>ส่งแล้ว {all.length - todo.length}/{all.length}</span></div>
-      <progress max={Math.max(1, all.length)} value={all.length - todo.length} aria-label="กิจกรรมที่บันทึกใน Notion แล้ว" />
-      <p className="acc-note" role="status">{link.paused ? 'พักการส่งอยู่' : !todo.length ? 'อัปเดตครบแล้ว (พร้อมบล็อกสรุปและลิงก์กลับในแต่ละหน้า)' :
+      <NotionControls key={link.db} link={link} missing={missing}/>
+      {!!all.length&&<progress max={Math.max(1, all.length)} value={all.length - todo.length} aria-label="กิจกรรมที่บันทึกใน Notion แล้ว" />}
+      <p className="acc-note" role="status">{link.paused ? 'พักการส่งอยู่' : !effectiveKinds(link).length?'ยังไม่เปิดบันทึกอัตโนมัติ':!todo.length ? 'อัปเดตครบแล้ว (พร้อมบล็อกสรุปและลิงก์กลับในแต่ละหน้า)' :
         state === 'failed' ? 'ยังส่งไม่สำเร็จ ระบบจะลองใหม่เมื่อออนไลน์ ความคืบหน้ายังอยู่ในแอป' : busy ? 'กำลังส่งกิจกรรม…' : 'รอส่ง ' + todo.length + ' รายการ'}</p>
 
       <div className="denali-score">
-        <div><strong>เป้าหมายฝึกเดนาลี</strong><b>{report.readiness}%</b></div>
-        <small>{report.chapter}</small>
+        <div><strong>เป้าหมายฝึกเดนาลี</strong><b>{report.overall}%</b></div>
+        <small>{report.chapterTitle}</small>
         {report.stations.map(st => <div key={st.label}>
           <span>{st.label.split(' (')[0]}</span>
           <progress max={100} value={st.pct} aria-label={st.label} />
@@ -121,41 +103,16 @@ export function LogPanel({ link }: { link: NotionLink }) {
         <div>{[...kinds].map(k => <span key={k}>{k} {week.filter(a => a.kind === k).length}</span>)}</div>
       </div>}
 
-      <details className="week-preview" onToggle={e=>{if (!e.currentTarget.open) examples(false);}}>
-        <summary><Icon name="journal" size={19}/> ดูสรุปก่อนส่งเข้า Notion <Icon name="down" size={17}/></summary>
-        <div>
-          <strong>{thaiDate(addDays(today,-6),false)} – {thaiDate(today,false)}</strong>
-          <p>ฝึก {report.minutes} นาที · เรียนต่อเนื่อง {report.streak} วัน</p>
-          <p>แนบเป้าหมายสะสมทั้ง 5 ด้านด้านบน พร้อมแผนฝึกวันละ 5 นาที</p>
-          <ol>{report.plan.map(step=><li key={step}>{step}</li>)}</ol>
-          {!!wordCount && <label>
-            <input type="checkbox" disabled={weeklyBusy} checked={includeWords} onChange={e=>words(e.target.checked)}/>
-            แนบศัพท์ล่าสุด {Math.min(6,wordCount)} คำ
-          </label>}
-          {!!report.words.length && <ul lang="en">{report.words.map((w,i)=><li key={i}><b>{w.word}</b> · {w.meaning}</li>)}</ul>}
-          {canInclude && <label>
-            <input type="checkbox" disabled={weeklyBusy} checked={includeCorrections} onChange={e=>examples(e.target.checked)}/>
-            แนบประโยคที่แก้แล้วจาก Mr.Pete
-          </label>}
-          {!!report.mistakes.length && <ul>{report.mistakes.map((m,i)=><li key={i}>
-            {m.pattern} · {m.count} ครั้ง<br/><b lang="en">{m.fix}</b>
-          </li>)}</ul>}
-          <small>เมื่อกดส่ง ระบบจะสร้างหน้าใหม่ในสมุดที่เชื่อมไว้</small>
-          <button className="eb-primary" disabled={weeklyBusy || busy || pullBusy} onClick={sendWeekly}>
-            {weeklyBusy ? 'กำลังส่งรายงาน…' : 'ส่งสรุปนี้เข้า Notion'}
-          </button>
-        </div>
-      </details>
-
+      <button type="button" className="eb-tool" onClick={()=>go('/journal/os')}>
+        <Icon name="journal" size={18}/>รายงาน 7 วัน · เลือกหมวดก่อนส่ง
+      </button>
       <div className="eb-actions">
-        <button className="eb-tool" disabled={pullBusy || busy || weeklyBusy} onClick={pullNotes}>
+        <button className="eb-tool" disabled={pullBusy || busy} onClick={pullNotes}>
           {pullBusy ? 'กำลังดึง…' : 'ดึงโน้ตและรายการทวน'}
         </button>
       </div>
-      <p className="acc-note">ตรวจ 30 หน้าที่แก้ไขล่าสุด คำถึงกำหนดที่เพิ่งติ๊กทวนจะนัดถัดไปอีก 7 วันนับจากวันที่แก้ไขใน Notion</p>
+      <p className="acc-note">ตรวจ 30 หน้าที่แก้ไขล่าสุด คำที่ถึงกำหนดและเพิ่งติ๊กทวนจะได้วันทวนใหม่ตามประวัติของคำนั้น</p>
       {feedback && <p className="acc-note log-result" role="status">{feedback}</p>}
-      {weeklyUrl && <p className="acc-note"><a className="eb-link" href={weeklyUrl} target="_blank" rel="noreferrer">เปิดหน้ารายงานรายสัปดาห์ใน Notion ↗</a></p>}
-
       {!!pulled.length && <details>
         <summary>โน้ตและรายการทวนที่ดึงมาจาก Notion ({pulled.length})</summary>
         {pulled.slice(0, 8).map(item => <p key={item.id} className="acc-note">
@@ -169,7 +126,7 @@ export function LogPanel({ link }: { link: NotionLink }) {
         {todo.length > 20 && <small>แสดง 20 รายการแรก</small>}
       </details>}
 
-      <p className="acc-note">ระบบส่งกิจกรรมและลิงก์กลับมาฝึกอัตโนมัติ ประโยคที่แก้แล้วจะส่งเมื่อเลือกแนบในสรุปเท่านั้น ระบบไม่ส่งคำตอบดิบ เสียงอัด หรือประวัติแชต</p>
+      <p className="acc-note">ส่งเฉพาะรายการที่เปิดไว้ คำตอบส่วนตัว เสียงอัด และประวัติแชตจะอยู่ในแอป</p>
       <div className="eb-actions">
         <button className="eb-tool" disabled={looking || busy} onClick={inspect}>{looking ? 'กำลังตรวจ…' : 'ตรวจการเชื่อมต่อ'}</button>
         {!link.paused && !!todo.length && <button className="eb-tool" disabled={busy} onClick={() => dispatchEvent(new Event(NOTION_NOW))}>ส่งตอนนี้</button>}

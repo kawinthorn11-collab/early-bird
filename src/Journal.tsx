@@ -8,6 +8,7 @@ import { useStore } from './store';
 import { todayISO, thaiDate } from './dates';
 import { activitiesOf, receipt, type Activity } from './notionActivity';
 import { NotionCard } from './Account';
+import {acceptsKind} from './notionPolicy';
 import { useNotion } from './notion';
 import { go } from './ui';
 import { checkPath, dueStages, earned, finalId, nextInUnit, recommendedUnit, rounds, stagePath, unitPath, units } from './microPractice';
@@ -66,6 +67,7 @@ function ReviewPlan() {
 }
 
 function Timeline({list,db}:{list:Activity[];db?:string|null}) {
+  const target=useNotion();
   const {p}=useStore();
   const [kind,setKind]=useState('');
   const [limit,setLimit]=useState(8);
@@ -93,7 +95,7 @@ function Timeline({list,db}:{list:Activity[];db?:string|null}) {
         <details>
           <summary>
             <i><Icon name={marks[a.kind]} size={20}/></i>
-            <span><small>{a.kind}{a.level?' · '+a.level:''}{a.score!=null?' · '+a.score+'%':''}{db && (sent?' · ส่งแล้ว':' · รอส่ง')}</small><b>{a.title}</b></span>
+            <span><small>{a.kind}{a.level?' · '+a.level:''}{a.score!=null?' · '+a.score+'%':''}{db && (sent?' · ส่งแล้ว':!target||!acceptsKind(target,a.kind)?' · เก็บในแอป':target.paused?' · พักส่ง':' · รอส่ง')}</small><b>{a.title}</b></span>
             <Icon name="down" size={17}/>
           </summary>
           <div className="journal-detail">
@@ -136,6 +138,7 @@ export function Journal() {
         <Icon name={icon} size={23}/><span><b>{n}</b><small>{title}</small></span>
       </button>)}
     </div>
+    <button className="eb-tool" onClick={()=>go('/journal/os')}><Icon name="journal"/>สมุด 7 วัน · รายงาน AI และ Notion <Icon name="arrow" size={16}/></button>
     <button className="eb-tool" onClick={()=>go('/skills')}><Icon name="target"/> ผลฝึก 6 ทักษะ · ทวน 7 และ 30 วัน <Icon name="arrow" size={16}/></button>
     <div className="journal-layout">
       <div className="journal-left">

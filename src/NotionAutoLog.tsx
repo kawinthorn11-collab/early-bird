@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from './store';
 import { logActivity, notionLink, NotionFailure, sameLink, useNotion } from './notion';
+import {autoAllowed,effectiveKinds} from './notionPolicy';
 import { companionName } from './avatars';
 import { studyStreak } from './streak';
 import { todayISO } from './dates';
@@ -20,6 +21,7 @@ const report=(value:LogStatus)=>{
 export function NotionAutoLog() {
   const { p, s, ready, update } = useStore();
   const link = useNotion();
+  const policy=link?effectiveKinds(link).join('|'):'';
   const latest = useRef(p); latest.current = p;
   const busy = useRef(false);
   const [retry, setRetry] = useState(0);
@@ -35,9 +37,9 @@ export function NotionAutoLog() {
   useEffect(()=>{
     attempts.current=0; retryAt.current=0;
     report('ready');
-  },[link?.t,link?.db,link?.paused]);
+  },[link?.t,link?.db,policy,link?.paused]);
   useEffect(() => {
-    if (!ready || !link?.db || link.paused || busy.current) return;
+    if (!ready || !link?.db || !policy || link.paused || busy.current) return;
     const db=link.db;
     const delay=Math.max(expedite.current?30:6000,retryAt.current-Date.now(),rateLimit.current-Date.now());
     const timer=setTimeout(async()=>{
@@ -52,12 +54,12 @@ export function NotionAutoLog() {
         // path, especially for readers who haven't connected a notebook.
         const { markLogged, receipt, unlogged } = await import('./notionActivity');
         if (!sameLink(link) || notionLink()?.paused) return;
-        const todo = unlogged(latest.current,animal,db).slice(0,BATCH);
+        const todo = unlogged(latest.current,animal,db).filter(a=>autoAllowed(link,a.kind)).slice(0,BATCH);
         if(!todo.length) return;
         if(!navigator.onLine) { failed=true; return; }
         report('syncing');
         for(const a of todo) {
-          if(!sameLink(link) || notionLink()?.paused) break;
+          if(!sameLink(link) || !autoAllowed(notionLink(),a.kind)) break;
           if(latest.current.notionLogged?.includes(receipt(a.key,db))) continue;
           const streak = a.date===todayISO() ? studyStreak(latest.current).current : undefined;
           if(!(await logActivity(a,streak))) break;
@@ -67,7 +69,7 @@ export function NotionAutoLog() {
           retryAt.current=0;
           await new Promise(resolve=>setTimeout(resolve,GAP_MS));
         }
-        more=unlogged(latest.current,animal,db).length>0;
+        more=unlogged(latest.current,animal,db).some(a=>autoAllowed(notionLink(),a.kind));
       } catch(e) {
         failed=true;
         const after=e instanceof NotionFailure?e.retryAfter:0;
@@ -77,10 +79,10 @@ export function NotionAutoLog() {
         busy.current=false;
         const active=sameLink(link) && !notionLink()?.paused;
         report(active && failed ? 'failed' : 'ready');
-        if(!active || more || (failed && navigator.onLine)) setRetry(n=>n+1);
+        if(!active || more || policy!==effectiveKinds(notionLink()??{autoKinds:[]}).join('|') || (failed && navigator.onLine)) setRetry(n=>n+1);
       }
     },delay);
     return ()=>clearTimeout(timer);
-  },[ready,link?.t,link?.db,link?.paused,p,retry,s.avatar]);
+  },[ready,link?.t,link?.db,policy,link?.paused,p,retry,s.avatar]);
   return null;
 }

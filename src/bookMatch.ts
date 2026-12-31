@@ -38,7 +38,7 @@ export function coverage(profile:ReturnType<typeof wordProfile>,sample?:WordSamp
     percent:seen?Math.round(known*100/words.length):null};
 }
 const order=['A1','A2','B1','B2','C1','C2'];
-export function pickBooks(books:Book[],p:Progress,index:BookIndex,target?:string,day=todayISO()){
+export function pickBooks(books:Book[],p:Progress,index:BookIndex,target?:string,day=todayISO(),unopenedOnly=false){
   const profile=wordProfile(p,day);
   const last=p.placement?.at(-1)?.level;
   const level=target??(last&&order.includes(last)?last:'A2');
@@ -64,7 +64,7 @@ export function pickBooks(books:Book[],p:Progress,index:BookIndex,target?:string
   const selected:typeof rows=[];
   // Give the learner a variety of formats. Do not let a large genre crowd out the rest.
   for(const kind of ['short','illustrated','reference','other','other','other'] as const){
-    const row=rows.find(({book:b})=>!selected.some(x=>x.book.category===b.category||x.book.id===b.id)&&
+    const row=rows.find(({book:b})=>(!unopenedOnly||(!p.books?.[b.id]?.finished&&!p.books?.[b.id]?.page))&&!selected.some(x=>x.book.category===b.category||x.book.id===b.id)&&
       (kind==='short'?!b.pdf:kind==='illustrated'?b.pdf?.document==='picture':kind==='reference'?!!b.pdf&&b.pdf.document!=='picture'&&b.pages<100:true));
     if(row)selected.push(row);
   }

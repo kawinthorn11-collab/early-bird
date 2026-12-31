@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { useStore, syncMessage } from './store';
 import { activitiesOf, markLogged } from './notionActivity';
+import {autoAllowed} from './notionPolicy';
 import { LogPanel } from './LogPanel';
 import { downloadBackup } from './db';
 import { memberStats, bangkokDay, type MemberRow } from './adminStats';
@@ -214,7 +215,7 @@ export function NotionCard({ onSkip }: { onSkip?: () => void }) {
 /** Where Notion's consent page sends the learner back. */
 export function NotionDonePage({ payload }: { payload: string }) {
   const [res] = useState(() => finishNotion(payload));
-  const say = { ok: ['🎉', 'เชื่อม Notion แล้ว', 'ทุกอย่างที่ทำเสร็จในแอป แอปจะเขียนลง "Early Bird Learning Log" ให้เอง รวมถึงที่ทำไปแล้วก่อนเชื่อม'], nodb: ['⚠️', 'เชื่อมแล้ว แต่ไม่พบตารางบันทึก', 'ลองเชื่อมใหม่ และเลือก "ใช้เทมเพลตของ Early Bird" ในหน้าของ Notion'], cancel: ['🙂', 'ยังไม่ได้เชื่อม', 'เชื่อมทีหลังได้ที่ เพิ่มเติม → บัญชีและข้อมูลส่วนตัว'], error: ['😕', 'เชื่อมไม่สำเร็จ', 'ลองอีกครั้งในอีกสักครู่'] }[res];
+  const say = { ok: ['🎉', 'เชื่อม Notion แล้ว', 'เลือกประเภทกิจกรรมที่จะบันทึกอัตโนมัติในหน้าบันทึกการเรียน หรือส่งเฉพาะรายงานที่เลือกเองได้'], nodb: ['⚠️', 'เชื่อมแล้ว แต่ไม่พบตารางบันทึก', 'ลองเชื่อมใหม่ และเลือก "ใช้เทมเพลตของ Early Bird" ในหน้าของ Notion'], cancel: ['🙂', 'ยังไม่ได้เชื่อม', 'เชื่อมทีหลังได้ที่ เพิ่มเติม → บัญชีและข้อมูลส่วนตัว'], error: ['😕', 'เชื่อมไม่สำเร็จ', 'ลองอีกครั้งในอีกสักครู่'] }[res];
   return (
     <div className="gate">
       <section className="gate-card">
@@ -232,25 +233,27 @@ export function NotionDonePage({ payload }: { payload: string }) {
 export function NotionAfterLesson({ entry, logKey }: { entry: LogEntry; logKey?: string }) {
   const link = useNotion();
   const { p, update } = useStore();
+  const kind=logKey?.startsWith('ep:')?'บทเรียน':logKey?.startsWith('mock:')?'ข้อสอบจำลอง':entry.kind;
+  const allowed=autoAllowed(link,kind);
   const [page, setPage] = useState<string | null>(null);
   const [state, setState] = useState<'saving' | 'saved' | 'failed' | 'noted'>('saving');
   const [feeling, setFeeling] = useState('');
   const [note, setNote] = useState('');
   useEffect(() => {
-    if (!link?.db || link.paused) return;
+    if (!link?.db || !allowed) return;
     const db=link.db;
     const a=logKey ? activitiesOf(p).find(item=>item.key===logKey) : undefined;
     let mounted=true;
     setPage(null); setState('saving');
-    const data=a?{...asLog(a,entry.streak),minutes:entry.minutes}:{...entry,key:logKey};
+    const data=a?{...asLog(a,entry.streak),minutes:entry.minutes}:{...entry,key:logKey,kind};
     logToNotion(data).then(id=>{
       if (!sameLink(link)) return;
       if (id && logKey) update(pp=>markLogged(pp,logKey,db));
       if (mounted) { setPage(id); setState(id?'saved':'failed'); }
     }).catch(() => { if(mounted) setState('failed'); });
     return ()=>{mounted=false;};
-  }, [link?.t, link?.db, link?.paused,logKey]);
-  if (!notionReady || !link?.db || link.paused) return null;
+  }, [link?.t, link?.db, allowed,logKey]);
+  if (!notionReady || !link?.db || !allowed) return null;
   return (
     <div className="notion-after">
       <p className="notion-status">{state === 'saving' ? '📒 กำลังบันทึกลง Notion…' : state === 'failed' ? '😕 บันทึกลง Notion ไม่สำเร็จ ความคืบหน้าในแอปยังอยู่ครบ' : '📒 บันทึกลง Notion แล้ว ✅'}</p>
@@ -340,7 +343,8 @@ export function PrivacyPage() {
           <li>เมื่อใช้งานแบบผู้เยี่ยมชม ความคืบหน้าอยู่ในเบราว์เซอร์นี้ ถ้าใช้เครื่องร่วมกัน ผู้ใช้เครื่องเดียวกันอาจเปิดดูข้อมูลในเครื่องได้</li>
           <li>ถ้าเข้าสู่ระบบ เซิร์ฟเวอร์ (Firebase) เก็บรหัสสมาชิก วันที่สมัคร จำนวนวันที่เข้ามาเรียน และสำเนาความคืบหน้าการเรียนเพื่อซิงก์ข้ามเครื่อง (บทที่เรียน คะแนน คำตอบที่พิมพ์ ประวัติการฝึก หน้าที่อ่าน คำศัพท์และประโยคที่จด XP สัตว์เลี้ยง ผลวัดระดับ ชื่อเล่น อวาตาร์) อ่านได้เฉพาะบัญชีของคุณ การยืนยันตัวตนทำโดย Google เราไม่เห็นรหัสผ่าน มหาวิทยาลัย สาขา ชั้นปี และเป้าหมายในหน้าบัญชีเก็บในเครื่อง</li>
           <li>ถ้าเปิดระบบเพื่อน (ไม่บังคับ) เซิร์ฟเวอร์เก็บเพิ่ม: ชื่อเล่น อวาตาร์ ระดับภาษา เลเวลและชื่อสัตว์เลี้ยง วันติดกัน จำนวนวันที่เรียนสัปดาห์นี้ XP รหัสเพื่อน คำขอเป็นเพื่อน และรายชื่อเพื่อน กฎของเซิร์ฟเวอร์ให้อ่านได้เฉพาะเพื่อนที่คุณกดรับ ปิดระบบเพื่อนแล้วโปรไฟล์และรหัสถูกลบ</li>
-          <li>ถ้าเชื่อม Notion แอปเขียนประวัติกิจกรรมลงตารางที่เชื่อม รวมถึงหนังสือที่อ่านจบ คำและประโยคจากหนังสือ วันที่ทวน ชื่อสถานการณ์และหน่วยที่ผ่าน นัดทวนครั้งถัดไป และลิงก์กลับไปฝึก ดูตัวอย่างรายงาน 7 วันและเลือกแนบประโยคที่แก้แล้วได้ก่อนกดส่ง ระบบไม่ส่งคำตอบดิบ เสียง หรือประวัติแชตไป Notion เก็บโทเค็นกับโน้ตที่ดึงมาล่าสุดในเบราว์เซอร์ของคุณ ตัวกลาง (Cloudflare Worker) ส่งต่อคำขอให้ Notion โดยไม่เก็บอะไรไว้</li>
+          <li>เมื่อเชื่อม Notion ใหม่ คุณเลือกได้ว่าจะส่งกิจกรรมชนิดใดอัตโนมัติจากเครื่องนี้ รวมถึงรายการย้อนหลัง เช่น ชื่อบท ผลฝึก ชื่อหนังสือ คำและประโยคตัวอย่าง วันนัดทวน และลิงก์กลับไปฝึก การเชื่อมเดิมยังใช้ตัวเลือกเดิม ปรับหรือพักส่งได้ในหน้าบันทึกการเรียน</li>
+          <li>สมุด 7 วันให้เลือกหมวดและดูตัวอย่างก่อนสั่งส่งเอง รายงานไม่รวมคำตอบดิบ เสียงอัด ห้องเรียนคู่ หรือแชตส่วนตัว ถ้ากดขอแผนจาก AI จะส่งเฉพาะสถิติรวมให้ Mr.Pete และแนบคำแนะนำได้ในหมวดสรุป 7 วัน เบราว์เซอร์เก็บโทเค็นและโน้ตที่ดึงมาล่าสุด ตัวกลาง Cloudflare Worker ส่งต่อคำขอให้ Notion โดยไม่บันทึกเนื้อหารายงาน</li>
           <li>ห้องเรียนคู่เก็บรหัสสมาชิก ชื่อเล่นที่กรอก สัตว์ที่เลือก แผนและผลฝึกร่วมใน Cloudflare D1 แยกจากเพื่อน ข้อความและเสียงส่งเฉพาะรายการที่กดยืนยัน บัตรในห้องเก็บ 20 ใบล่าสุด เสียงเข้าถึงได้ 24 ชั่วโมงและล้างไฟล์เมื่อใช้งานระบบต่อ เจ้าของถอนรายการได้ การออกจากคู่หรือลบบัญชีของใครคนหนึ่งจะลบห้องร่วมของทั้งสองคน</li>
           <li>ห้องสมุดบันทึกรหัสสมาชิก รหัสเล่ม เลขรายการ และเวลายืมคืนใน Cloudflare D1 เพื่อจำกัด 3 เล่มต่อบัญชี ระยะเวลา 7 วันต่อเล่ม คืนแล้วลบรายการทันที เมื่อครบกำหนดช่องยืมจะว่างอัตโนมัติและรายการหมดอายุจะถูกล้างเมื่อระบบรับคำขอถัดไป</li>
           <li>รายการคลิปแสดงรูปปกจาก YouTube เมื่อกดเล่น ระบบจึงโหลดตัวเล่นของ YouTube หรือวิดีโอจาก VOA ตามที่เลือก คลิปที่กดเก็บในเครื่องอยู่ในเบราว์เซอร์ของเครื่องนั้นและกดลบได้จากหน้าคลิป</li>

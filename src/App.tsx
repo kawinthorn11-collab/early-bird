@@ -78,6 +78,7 @@ const Reader = lazy(() => import('./Reader').then((m) => ({ default: m.Reader })
 const Words = lazy(() => import('./Words').then((m) => ({ default: m.Words })));
 const Guide = lazy(() => import('./Guide').then((m) => ({ default: m.Guide })));
 const Checkpoint = lazy(() => import('./Checkpoint').then((m) => ({ default: m.Checkpoint })));
+const JourneyBook = lazy(()=>import('./JourneyBook'));
 const Journal = lazy(() => import('./Journal').then((m) => ({ default: m.Journal })));
 const Micro = lazy(() => import('./Micro').then((m) => ({ default: m.Micro })));
 const Shift = lazy(() => import('./Shift').then((m) => ({ default: m.Shift })));
@@ -282,7 +283,7 @@ export default function App() {
     case 'unit': page = <TodayPage unit={b} />; break;
     case 'guide': page = <Guide key={b} id={b} />; break;
     case 'check': page = <Checkpoint key={b} id={b} />; break;
-    case 'journal': page = <Journal />; break;
+    case 'journal': page = b==='os'?<JourneyBook/>:<Journal />; break;
     case 'path': page = b === 'review' ? <CourseReview /> : b === 'roles' ? <RoleShelf selected={c} jobKey={d} /> : b === 'videos' ? <VideoShelf selected={c} /> : <PathPage key={b} listing={b === 'find'} weekParam={Number(b === 'find' ? c : b)} />; break;
     case 'cinema': page=<Cinema key={h} id={b} anchor={c}/>;break;
     case 'books': page = b==='queue'?<StoryQueue/>:b==='smart'||b==='offline'?<BookRoom key={b} offline={b==='offline'}/>:b==='listen' || b==='phrases' ? <ListeningLibrary key={h} practice={b==='phrases'} start={c}/> : <Library key={b+'-'+c} subject={b} format={c} />; break;

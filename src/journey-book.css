@@ -1,0 +1,115 @@
+/* Weekly notebook and selective sharing. */
+:root[data-look][data-route=journal] .docked .logbook-page{--gap:18px;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.logbook-page :where(ol,ul){list-style:none;padding:0}
+.logbook-page .camp-paper{padding:clamp(16px,2vw,24px)}
+.logbook-page p{line-height:1.6;text-wrap:pretty}
+.logbook-page a{color:var(--l-green);font-weight:600;text-underline-offset:.19em}
+.logbook-page summary{cursor:pointer;list-style:none}
+.logbook-page summary::-webkit-details-marker{display:none}
+.logbook-page :is(summary,button,a){touch-action:manipulation}
+.logbook-page .camp-link{padding:6px 0;min-height:40px}
+.logbook-head,.logbook-stats,.logbook-head p,.logbook-chart ol,.logbook-lines a,.logbook-open,.logbook-coach summary{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.logbook-head{justify-content:space-between}
+.logbook-head>button{flex:none}
+.logbook-caption{display:block;font:600 13px/1.5 var(--font-head);color:var(--l-green);letter-spacing:.055em}
+.logbook-hint,.logbook-page small,.logbook-index>p{color:var(--l-muted);font-size:14px}
+.logbook-panels,.logbook-preview,.logbook-sections,.logbook-picks{display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.logbook-panels,.logbook-picks{align-items:stretch}
+.logbook-chart,.logbook-coach,.logbook-preview>aside{display:grid;align-content:start;align-items:start;grid-template-columns:minmax(0,1fr);gap:12px;position:relative}
+.logbook-stats{gap:6px 20px;color:var(--l-muted);font-size:15px}
+.logbook-stats b{font:600 clamp(29px,3vw,38px)/1.1 var(--font-head);letter-spacing:-.03em;color:var(--l-ink);vertical-align:baseline}
+.logbook-chart ol{padding:4px 0;flex-wrap:nowrap;gap:clamp(5px,1.3vw,15px)}
+.logbook-chart li{flex:1;display:grid;gap:5px;justify-items:center;font:500 12px/1.4 var(--font-head);color:var(--l-muted);min-width:0}
+.logbook-chart li strong{font:500 13px/1.4 var(--font-head)}
+.logbook-chart li div{width:min(100%,34px);height:72px;border-radius:8px;background:var(--l-paper);display:flex;align-items:flex-end}
+.logbook-chart li i{background:var(--l-line);width:100%;border-radius:7px;transform-origin:bottom}
+.logbook-chart li[data-active=true] i{background:var(--l-green)}
+.logbook-chart li:last-child i{background:var(--camp-gold)}
+.logbook-chart li:last-child span{color:var(--l-green);font-weight:600}
+.logbook-chart .logbook-hint{border-top:1px solid var(--l-line);padding-top:10px}
+.logbook-page .logbook-coach{background:linear-gradient(130deg,var(--l-tag),var(--l-hero));border-color:color-mix(in srgb,var(--l-green),transparent 83%);align-content:center;overflow:hidden}
+.logbook-coach>img{position:absolute;width:clamp(73px,23%,132px);right:4%;top:7%;pointer-events:none;filter:drop-shadow(0 10px 9px #04452c15)}
+.logbook-coach>h2{font-size:clamp(21px,2.2vw,28px);line-height:1.3;letter-spacing:-.02em}
+.logbook-coach>:is(h2,p:not(.logbook-advice)){padding-right:25%}
+.logbook-coach>.camp-action{justify-self:start}
+.logbook-coach summary{font:500 14px/1.4 var(--font-head);min-height:42px;color:var(--l-green);gap:7px;flex-wrap:nowrap}
+.logbook-coach summary>svg{flex:none}
+.logbook-coach summary:after{content:"+";font-size:20px;margin-left:auto}
+.logbook-coach details[open] summary:after{content:"−"}
+.logbook-coach details{border-top:1px solid color-mix(in srgb,var(--l-green),transparent 77%);padding-top:4px}
+.logbook-coach details p,.logbook-scores{font-size:14px;line-height:1.55;margin-bottom:8px}
+.logbook-scores{display:grid;gap:5px;padding:10px;background:var(--l-card);border-radius:12px}
+.logbook-advice{font:500 17px/1.5 var(--font-body);padding:11px;background:var(--l-card);border-radius:12px}
+.logbook-picks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.logbook-picks .camp-paper{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.logbook-picks .logbook-head{width:100%}
+.logbook-picks .camp-link{margin-top:auto}
+.logbook-picks .eb-play{border-radius:12px}
+.logbook-picks .camp-paper p{font-size:16px}
+.logbook-picks .camp-paper .camp-link{font-size:15px}
+.logbook-picks p[lang=en]{font-size:17px}
+.logbook-picks .logbook-next{display:grid;grid-template-columns:min(33%,82px) minmax(0,1fr);gap:14px;align-items:center}
+.logbook-next h3{margin-bottom:6px}
+.logbook-next .camp-book .lib-cover{height:100%;width:100%}
+.logbook-index{scroll-margin:16px}
+.logbook-index>p{margin-block:6px}
+.logbook-sections{gap:8px 16px;margin-block:16px}
+.logbook-part{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start;background:var(--l-card);border:1px solid var(--l-line);border-radius:15px;padding-inline:3px 12px}
+.logbook-part[data-selected=true]{border-color:var(--l-green);background:color-mix(in srgb,var(--l-tag),var(--l-card) 44%)}
+.logbook-part label{display:grid;place-items:center;min-height:70px;cursor:pointer}
+.logbook-part input{margin:0;width:21px;height:21px;accent-color:var(--camp-pin);cursor:pointer}
+.logbook-part summary{min-height:70px;padding-block:8px;display:grid;grid-template-columns:36px minmax(0,1fr) 18px;gap:9px;align-items:center;font:500 16px/1.44 var(--font-head)}
+.logbook-part summary>span:first-child{display:grid;place-items:center;color:var(--l-green);width:36px;height:36px;border-radius:12px;background:var(--l-tag)}
+.logbook-part:nth-child(3n+2) summary>span:first-child{background:var(--camp-coral);color:var(--l-ink)}
+.logbook-part:nth-child(3n+3) summary>span:first-child{background:var(--camp-wash);color:var(--l-ink)}
+.logbook-part details[open] summary>svg{rotate:180deg}
+.logbook-part summary small{display:block;font:400 13px/1.4 var(--camp-copy);letter-spacing:0}
+.logbook-lines{margin-block:3px 12px}
+.logbook-part .logbook-lines{margin-left:-32px}
+.logbook-lines li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--l-line);padding:10px 0;font:400 15px/1.6 var(--camp-copy)}
+.logbook-lines a{flex:none;gap:2px;text-decoration:none;min-height:40px;font:500 14px/1.4 var(--font-head)}
+.logbook-lines li>span{flex:1}
+.logbook-lines li[data-task=true]>span:before{content:"";display:inline-block;width:11px;height:11px;border:1px solid var(--l-muted);border-radius:4px;margin-right:7px}
+.logbook-confirm{padding-block:11px;border-top:1px solid var(--l-line)}
+.logbook-confirm p{font-size:14px}
+.logbook-confirm button:disabled{opacity:.57}
+.logbook-preview{grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr)}
+.logbook-preview>aside{position:sticky;top:12px}
+.logbook-preview h1{margin-block:5px}
+.logbook-preview-part{margin-block:24px 10px}
+.logbook-preview-part .logbook-hint{margin-bottom:8px}
+.logbook-open{padding:12px 0}
+@media(prefers-reduced-motion:no-preference){
+  .logbook-chart li i{animation:logbook-grow .42s var(--camp-timing)}
+  @keyframes logbook-grow{from{scale:1 .05}}
+  .logbook-part summary>svg{transition:rotate .2s var(--camp-timing)}
+}
+@media(max-width:980px){
+  .logbook-picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .logbook-picks>section:last-child{grid-column:1/-1}
+}
+@media(max-width:820px){
+  .logbook-panels,.logbook-sections,.logbook-preview{grid-template-columns:minmax(0,1fr)}
+  .logbook-preview>aside{position:static}
+}
+@media(max-width:570px){
+  :root[data-look][data-route=journal] .docked .logbook-page{--gap:13px}
+  .logbook-picks{grid-template-columns:minmax(0,1fr)}
+  .logbook-chart li div{height:50px}
+  .logbook-page .camp-paper{padding:15px}
+  .logbook-page .logbook-confirm .camp-action{width:100%}
+  .logbook-caption{font-size:12px}
+  .logbook-chart h2{font-size:18px}
+  .logbook-part{grid-template-columns:40px minmax(0,1fr);padding-inline:1px 9px}
+  .logbook-part summary{grid-template-columns:31px minmax(0,1fr) 17px;gap:7px;font-size:15px}
+  .logbook-part summary>span:first-child{width:31px;height:31px;border-radius:10px}
+  .logbook-part label{min-height:70px}
+}
+@media(max-width:365px){
+  .logbook-page .camp-paper{padding:13px}
+  .logbook-chart ol{gap:3px}
+  .logbook-part summary{grid-template-columns:minmax(0,1fr) 16px}
+  .logbook-part summary>span:first-child{display:none}
+  .logbook-lines li{flex-wrap:wrap;gap:4px}
+  .logbook-lines li>span{flex-basis:100%}
+}

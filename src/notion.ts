@@ -1,6 +1,7 @@
 // Optional Notion learning log. The app talks to Notion only through our Worker (worker/index.js), because
 // Notion's API cannot be called from a browser. The learner's Notion token stays in this browser.
 import { useEffect, useState } from 'react';
+import {autoAllowed,effectiveKinds,type ActivityKind} from './notionPolicy';
 import { STUDY_ROUND } from './freshStart';
 import type { Activity } from './notionActivity';
 import { useSignedIn, watchUser } from './membership';
@@ -10,7 +11,7 @@ const PROXY = (import.meta.env.VITE_NOTION_PROXY as string | undefined)?.replace
 export const notionReady = !!PROXY;
 
 type Choice = { id: string; date?: string };
-export type NotionLink = { t: string; db: string | null; ws: string; choices?: Choice[]; templateId?: string; owner?: string; paused?: boolean };
+export type NotionLink = { t: string; db: string | null; ws: string; choices?: Choice[]; templateId?: string; owner?: string; paused?: boolean; autoKinds?:ActivityKind[] };
 const KEY = 'eb-notion', EVENT = 'eb-notion', PULL_KEY = 'eb-notion-pulled';
 const owner = () => localStorage.getItem('eb-signed-in') ? localStorage.getItem('eb-sync-uid') ?? 'pending' : 'guest';
 const read = (): NotionLink | null => { try { return JSON.parse(localStorage.getItem(KEY) ?? 'null'); } catch { return null; } };
@@ -49,6 +50,12 @@ export function useNotion() {
   return mine;
 }
 
+export function setAutoKinds(expected:NotionLink,picks:ActivityKind[]){
+  const l=notionLink();
+  if(!l?.db||!sameLink(expected,l))return false;
+  setLink({...l,autoKinds:effectiveKinds({autoKinds:picks})});
+  return true;
+}
 export const pauseNotion = (paused: boolean) => {
   const l = notionLink();
   if (l) setLink({ ...l, paused });
@@ -82,7 +89,7 @@ export function finishNotion(payload: string): 'ok' | 'cancel' | 'error' | 'nodb
     const b64 = data.replace(/-/g, '+').replace(/_/g, '/');
     const l = JSON.parse(decodeURIComponent(escape(atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4))))) as NotionLink;
     if (!l.t) return 'error';
-    setLink({ ...l, owner: owner() });
+    setLink({ ...l, owner: owner(), autoKinds:[] });
     return l.db ? 'ok' : 'nodb';
   } catch { return 'error'; }
 }
@@ -143,7 +150,7 @@ export async function checkLog(link: NotionLink):Promise<string> {
 const sending = new Map<string,Promise<string|null>>();
 export async function logToNotion(entry: LogEntry): Promise<string | null> {
   const start=notionLink();
-  if (!PROXY || !start || start.paused) return null;
+  if (!PROXY || !start || !autoAllowed(start,entry.kind)) return null;
   if (!start.db && !(await findNotionTable())) return null;
   const link=notionLink();
   if (!link?.db || link.paused || link.t!==start.t || link.owner!==start.owner) return null;
@@ -152,7 +159,7 @@ export async function logToNotion(entry: LogEntry): Promise<string | null> {
   const waiting=key && sending.get(key);
   if (waiting) return waiting;
   const post=async () => {
-    if (!sameLink(link) || notionLink()?.paused) return null;
+    if (!sameLink(link) || !autoAllowed(notionLink(),entry.kind)) return null;
     const ctrl=new AbortController();
     const timer=setTimeout(()=>ctrl.abort(),30000);
     try {
