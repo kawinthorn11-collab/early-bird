@@ -6,6 +6,7 @@ import { todayISO, type ISODate } from './dates';
 import { bangkokDay, type MemberRow } from './adminStats';
 
 import { accountReady, fb } from './firebase';
+import {clearPair} from './coupleApi';
 import { loanRequest } from './loans';
 export { accountReady, fb };
 
@@ -98,7 +99,7 @@ export function useSignedIn(): boolean | null {
   return state;
 }
 
-/** The signed-in email, so the learner can see which account a device syncs with. */
+/** Opaque per-account key. Never share it as a nickname or an invite. */
 export function useMemberKey() {
   const signed = useSignedIn();
   const [uid, set] = useState<string | null>(null);
@@ -145,6 +146,7 @@ export async function deleteMyAccount(friendCode?: string): Promise<'done' | 'si
   await (a as { authStateReady?: () => Promise<void> }).authStateReady?.();
   const u = a.currentUser;
   if (!u) return 'signedout';
+  await clearPair(u.uid);
   await loanRequest(u.uid, { action: 'clear' });
   const all = async (q: ReturnType<typeof store.query> | ReturnType<typeof store.collection>) => Promise.all((await store.getDocs(q)).docs.map((d) => store.deleteDoc(d.ref)));
   const reqs = store.collection(db, 'requests');

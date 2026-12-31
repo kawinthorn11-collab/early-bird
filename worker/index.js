@@ -1,6 +1,7 @@
 import countByUnit from '../content/campus-term-counts.json';
 import storySets from '../content/story-rounds.json';
 import firstShift from '../content/b2/first-shift.json';
+import { couple } from './couple.js';
 import { circulation, publisherPdf } from './library.js';
 
 // Early Bird ↔ Notion proxy (Cloudflare Worker). Notion's API cannot be called from a browser, so this does
@@ -550,6 +551,21 @@ export default {
     if (await tooMany(env, req.headers.get('CF-Connecting-IP') ?? 'unknown')) return json({ error: 'too many requests' }, 429, { ...h, 'Retry-After': '60' });
     if (stream) return focusAudio(req, env, h);
     if (url.pathname === '/tutor') return tutor(req, env, h);
+    if (url.pathname === '/couple') {
+      const headers = { ...h, 'Cache-Control': 'private, no-store' };
+      const uid = await firebaseUser(req, env);
+      if (!uid) return json({ error:'signin' },401,headers);
+      if (Number(req.headers.get('Content-Length')) > 524288) return json({error:'size'},413,headers);
+      const body = await req.arrayBuffer();
+      if (body.byteLength > 524288) return json({error:'size'},413,headers);
+      let action;
+      try { action = JSON.parse(new TextDecoder().decode(body)); }
+      catch { return json({error:'request'},400,headers); }
+      try {
+        const reply = await couple(env.LIBRARY,uid,action);
+        return json(reply,reply.error?409:200,headers);
+      } catch { return json({error:'offline'},503,headers); }
+    }
     if (url.pathname === '/library') {
       const headers = { ...h, 'Cache-Control': 'private, no-store' };
       const uid = await firebaseUser(req, env);

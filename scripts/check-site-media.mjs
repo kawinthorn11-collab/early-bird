@@ -13,6 +13,7 @@ import { pictureJobs } from './tts/picture-jobs.mjs';
 import { readerJobs } from './tts/reader-jobs.mjs';
 import { focusRecordings } from './practice-media.mjs';
 import { sharedVoice } from '../src/voiceFile.ts';
+import {pairVoices} from './tts/couple-voices.mjs';
 import {roomVoices} from './rooms/voices.mjs';
 import {cinemaVoices} from './cinema/voices.mjs';
 import { echoJobs } from './tts/echo-jobs.mjs';
@@ -32,7 +33,7 @@ for(const {id} of json('content/rooms.json')){
   if(id!=='aurora')expected.add('camp/rooms/'+id+'-night.webp');
 }
 for(const id of ['tea','shelf','lantern','player','plant','leaf','sun','rose','lake'])expected.add('camp/rooms/'+id+'.webp');
-for(const job of roomVoices())expected.add(job.out.slice('public/'.length));
+for(const job of [...roomVoices(),...pairVoices()])expected.add(job.out.slice('public/'.length));
 for(const job of cinemaVoices())expected.add(job.out.slice('public/'.length));
 const {gloss,words,index} = termSupport();
 if (JSON.stringify(json('content/campus-voices.json'))!==JSON.stringify(index)) {

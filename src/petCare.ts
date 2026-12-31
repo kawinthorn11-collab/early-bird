@@ -23,6 +23,7 @@ export function earnedFood(p: Pick<Progress, 'b2' | 'days' | 'placement' | 'toei
   // One treat per activity type and calendar day. Replaying is always allowed.
   for (const [date,d] of Object.entries(p.days)){
     const daily=(id:string,emoji:string,th:string)=>out.push({id:'room:'+id+':'+date,emoji,th,pts:1,date});
+    if(d.done.includes('pair-mission'))daily('pair','🍐','ลูกแพร์คู่หู');
     if(d.done.includes('nest-find'))daily('find','🍓','สตรอว์เบอร์รีนักฟัง');
     if(d.done.includes('journey'))daily('journey','🍪','คุกกี้แผนวันนี้');
     if(d.done.includes('reading'))daily('reading','🍎','แอปเปิลนักอ่าน');

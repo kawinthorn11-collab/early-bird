@@ -193,6 +193,8 @@ export default function PetPage({target,word}:{target?:string;word?:string}){
         {panel==='album'&&<PetAlbum key={zoom??'all'} start={zoom} points={pts} visit={id=>{change('rooms');choose(place(id)!)}}/>}
       </aside>
     </div>
+    <div className="camp-paper nest-bar"><div><h2>ชวนคู่หูมาพักด้วยกัน</h2><p>ซ้อมสลับบท ส่งของขวัญ แล้วปลดล็อกห้องใหม่ด้วยกัน</p></div>
+      <button className="camp-quiet" onClick={()=>go('/couple')}><Icon name="heart" size={17}/>เรียนเป็นคู่</button></div>
     <details className="camp-paper camp-rewards"><summary>รางวัลทั้งหมด · {PET_LEVELS.length} เลเวล</summary>
       <ol>{PET_LEVELS.map(l=><li key={l.level} data-got={l.level<=lv.level}>
         <Icon name={l.level<=lv.level?'check':'lock'} size={15}/>

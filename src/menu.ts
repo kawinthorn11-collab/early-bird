@@ -15,6 +15,7 @@ export const MORE: { to: string; mark: SymbolName; label: string; note: string }
   { to: '/tutor', mark: 'headset', label: 'ถาม Mr.Pete', note: 'ติวเตอร์ AI ตอบเรื่องเรียนและปรึกษาเรื่องชีวิต' },
   { to: '/games', mark: 'game', label: 'มินิเกม', note: 'ฟังแล้วเสิร์ฟ จับคู่ เรียงประโยค ฟังแล้วพิมพ์ แข่งเวลา' },
   { to: '/toeic', mark: 'pdf', label: 'ข้อสอบจำลอง TOEIC', note: 'เต็มชุด 200 ข้อ จับเวลาเหมือนสอบจริง' },
+  { to: '/couple', mark: 'heart', label: 'เรียนเป็นคู่', note: 'สลับบทสนทนา ส่งคำศัพท์ และเก็บตราไป Alaska ด้วยกัน' },
   { to: '/friends', mark: 'group', label: 'เพื่อน', note: 'แอดเพื่อนด้วยรหัส ดูอันดับสัปดาห์นี้' },
   { to: '/pet', mark: 'paw', label: 'สัตว์เลี้ยงของฉัน', note: 'ป้อนอาหารจากบทเรียน เลเวลและรางวัล' },
   { to: '/journal', mark:'journal', label:'บันทึกการเรียน', note:'ทวนด่าน ดูเหรียญ และบันทึกลง Notion' },

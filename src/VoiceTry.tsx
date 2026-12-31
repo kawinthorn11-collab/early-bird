@@ -5,7 +5,7 @@ import {Icon} from './Icon';
 
 export type SpokenClip=Awaited<ReturnType<ReturnType<typeof useRecorder>['stop']>>;
 /** Press to start, press to stop. A hidden tab, timeout, or unmount always releases the mic. */
-export function VoiceTry({clip,onClip,onBusy,recognize=false,limit=40}:{clip?:SpokenClip;onClip:(clip?:SpokenClip)=>void;onBusy?:(v:boolean)=>void;recognize?:boolean;limit?:number}){
+export function VoiceTry({clip,onClip,onBusy,recognize=false,limit=40,canType=true}:{canType?:boolean;clip?:SpokenClip;onClip:(clip?:SpokenClip)=>void;onBusy?:(v:boolean)=>void;recognize?:boolean;limit?:number}){
   const mic=useRecorder(recognize);
   const [message,warn]=useState('');
   const [busy,lock]=useState(false);
@@ -18,9 +18,9 @@ export function VoiceTry({clip,onClip,onBusy,recognize=false,limit=40}:{clip?:Sp
     try{
       const take=await mic.stop();
       if(!mounted.current)return;
-      if(!hasVoice(take)){warn('ยังไม่ได้ยินเสียงชัด ลองพูดใกล้ไมค์ขึ้นหรือเลือกพิมพ์');return}
+      if(!hasVoice(take)){warn('ยังไม่ได้ยินเสียงชัด ลองพูดใกล้ไมค์ขึ้น'+(canType?'หรือเลือกพิมพ์':'หรือพูดเองโดยไม่อัดเสียง'));return}
       onClip(take);
-    }catch{warn('เก็บเสียงไม่สำเร็จ ลองพิมพ์คำตอบแทนได้')}
+    }catch{warn(canType?'เก็บเสียงไม่สำเร็จ ลองพิมพ์คำตอบแทนได้':'เก็บเสียงไม่สำเร็จ พูดเองโดยไม่อัดเสียงได้')}
     finally{stopping.current=false;if(mounted.current){lock(false);onBusy?.(false)}}
   };
   useEffect(()=>{
@@ -47,6 +47,6 @@ export function VoiceTry({clip,onClip,onBusy,recognize=false,limit=40}:{clip?:Sp
         <Icon name="play" size={15} filled/>ฟังตัวเอง · {Math.round(clip.seconds)} วิ</button>}
     </div>
     {!mic.rec&&!clip&&<small>{recognize?'ระบบรู้จำเสียงของเบราว์เซอร์อาจส่งเสียงไปประมวลผลภายนอก':'อัดและฟังเฉพาะบนเครื่อง'} · สูงสุด {limit} วินาที</small>}
-    {(message||mic.err)&&<p role="alert">{message||'เปิดไมค์ไม่ได้ ลองตรวจสิทธิ์ไมค์หรือเลือกพิมพ์'}</p>}
+    {(message||mic.err)&&<p role="alert">{message||'เปิดไมค์ไม่ได้ ลองตรวจสิทธิ์ไมค์'+(canType?'หรือเลือกพิมพ์':'หรือพูดเองโดยไม่อัดเสียง')}</p>}
   </div>;
 }

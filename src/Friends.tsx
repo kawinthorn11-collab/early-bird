@@ -63,7 +63,7 @@ export function FriendsPage() {
   const remove = async (f: Friend) => { if (!confirm(`ลบ ${f.profile?.name ?? 'เพื่อนคนนี้'} ออกจากรายชื่อ? เขาจะไม่เห็นข้อมูลของคุณอีก`)) return; await removeFriend(f.uid); refresh(); };
   const copy = () => { navigator.clipboard?.writeText(s.friendCode ?? '').then(() => setMsg('📋 คัดลอกรหัสแล้ว')); };
 
-  const head = <><h1 className="sb-page-h">เพื่อน</h1><p className="sb-page-sub">แอดเพื่อนด้วยรหัส 6 ตัว แล้วดูกันว่าสัปดาห์นี้ใครเรียนสม่ำเสมอที่สุด</p></>;
+  const head = <><h1 className="sb-page-h">เพื่อน</h1><p className="sb-page-sub">แอดเพื่อนด้วยรหัส 6 ตัว แล้วดูกันว่าสัปดาห์นี้ใครเรียนสม่ำเสมอที่สุด</p><button className="camp-quiet" onClick={()=>go('/couple')}>เรียนเป็นคู่ · ห้องส่วนตัวสองคน</button></>;
   if (!accountReady) return <div className="fr">{head}<p className="pet-empty">ระบบบัญชียังไม่เปิดใช้</p></div>;
   if (signed === null) return <div className="fr">{head}<p className="center pad">กำลังตรวจบัญชี…</p></div>;
   if (!signed) return <div className="fr">{head}<section className="pt-card"><p>ต้องเข้าสู่ระบบก่อนถึงจะแอดเพื่อนได้</p><button className="primary" onClick={() => go('/account')}>เข้าสู่ระบบ</button></section></div>;

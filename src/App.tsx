@@ -7,6 +7,7 @@ import { useStore, level, syncMessage } from './store';
 import { ErrorBoundary } from './ErrorBoundary';
 import { FocusFlowBar } from './StudyFocus';
 const MemoryPage=lazy(()=>import('./MemoryPage'));
+const CouplePage=lazy(()=>import('./CouplePage'));
 const VoiceLab=lazy(()=>import('./VoiceLab'));
 const LifePage=lazy(()=>import('./LifePage'));
 const SkillPage=lazy(()=>import('./SkillPage'));
@@ -130,7 +131,7 @@ function XpChip({ xp }: { xp: number }) {
 
 /** Shared navigation across the phone dock and desktop rail. */
 const TABS: { path: string; icon: SymbolName; label: string; match: string[] }[] = [
-  { path: '', icon: 'home', label: 'วันนี้', match: ['', 'unit', 'more', 'pet', 'portfolio', 'notion-done', 'account', 'settings', 'friends', 'plan', 'calendar', 'privacy', 'admin'] },
+  { path: '', icon: 'home', label: 'วันนี้', match: ['', 'unit', 'more', 'pet', 'portfolio', 'notion-done', 'account', 'settings', 'friends', 'couple', 'plan', 'calendar', 'privacy', 'admin'] },
   { path: 'path', icon: 'trail', label: 'บทเรียน', match: ['path', 'b2', 'clips', 'toeic', 'games', 'ep', 'mock', 'clip', 'course', 'lesson', 'advisor', 'learn', 'run', 'daily', 'placement', 'videos', 'video', 'vocab', 'guide', 'check'] },
   { path: 'shift', icon: 'speech', label: 'ฟังพูด', match: ['ear', 'shift', 'shift-loop', 'radio', 'mini', 'speak', 'survival', 'interview', 'builder', 'tutor', 'calm', 'voice-progress'] },
   { path: 'books', icon: 'book', label: 'ห้องสมุด', match: ['books', 'read', 'words','cinema'] },
@@ -159,6 +160,7 @@ const HUB_ITEMS: { to: string; icon: SymbolName; label: string; hint: string }[]
   { to: '/plan', icon: 'path', label: 'แผนเรียน BU 4 ปี', hint: 'วิชาลงทะเบียน & ปฏิทิน' },
   { to: '/plan/week', icon: 'clock', label: 'ตารางเรียน BU', hint: 'ดูเวลาและห้องเรียนสำหรับรุ่น 1/1' },
   { to: '/calendar', icon: 'calendar', label: 'ปฏิทินการศึกษา', hint: 'วันเปิดภาคและกำหนดการ' },
+  { to: '/couple', icon: 'heart', label: 'เรียนเป็นคู่', hint: 'ฝึกบทสนทนาและเก็บตราเดินทาง' },
   { to: '/friends', icon: 'group', label: 'เพื่อน & แฟ้มผลงาน', hint: 'อันดับเพื่อนและพอร์ตยื่นทุน' },
   { to: '/settings', icon: 'filter', label: 'ตั้งค่าเสียงและธีม', hint: 'เสียง ธีม และเครื่องมืออื่น' },
 ];
@@ -310,6 +312,7 @@ export default function App() {
     case 'clips': page = <ClipsPage />; break;
     case 'placement': page = <PlacementPage />; break;
     case 'pet': page = <PetPage key={h} target={b} word={c}/>; break;
+    case 'couple': page=<CouplePage key={h} demo={b==='demo'}/>;break;
     case 'friends': page = <FriendsPage />; break;
     case 'games': page = b==='orders' ? <OrderCounter key={h} chosen={c}/> : b ? <GamePage key={b} id={b} /> : <GamesHub />; break;
     case 'toeic': page = b ? <ToeicExam key={`${b}/${c}`} id={b} mode={(c?.split('?')[0] ?? 'full') as never} /> : <ToeicHome />; break;
@@ -338,7 +341,7 @@ export default function App() {
   const shortcut = ['calendar','advisor','course'].includes(route) ? 'plan' : route;
   const activeShortcut = route === 'settings' || SHORTCUTS.some(t=>t.path===shortcut);
   const practice = isFocusRoute || ['words', 'tutor'].includes(route);
-  const hideTutorFab = ['cinema','memory','lab','life','session','skills','plan','calendar','advisor','ear', 'read', 'home', 'unit', 'journal', 'books', 'tutor', 'more', 'account', 'privacy', 'path', 'pet', 'ep', 'mock', 'toeic', 'placement', 'games', 'lesson', 'run', 'settings', 'friends', 'course', 'interview', 'daily', 'survival', 'calm', 'shift', 'shift-loop', 'radio'].includes(route);
+  const hideTutorFab = ['couple','cinema','memory','lab','life','session','skills','plan','calendar','advisor','ear', 'read', 'home', 'unit', 'journal', 'books', 'tutor', 'more', 'account', 'privacy', 'path', 'pet', 'ep', 'mock', 'toeic', 'placement', 'games', 'lesson', 'run', 'settings', 'friends', 'course', 'interview', 'daily', 'survival', 'calm', 'shift', 'shift-loop', 'radio'].includes(route);
   const mountFloatingSidekick = inFocusStudio && !['cinema','life','session','skills','course', 'read', 'ear', 'ep', 'shift-loop', 'shift', 'radio', 'games'].includes(route);
 
   return (

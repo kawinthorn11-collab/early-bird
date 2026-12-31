@@ -1,0 +1,905 @@
+[
+  {
+    "id": "change",
+    "title": "A different side",
+    "th": "เปลี่ยนเครื่องเคียง",
+    "roles": [
+      "พนักงาน",
+      "ลูกค้า"
+    ],
+    "goal": "รับคำขอให้เปลี่ยนของในจาน แล้วทวนให้ตรงกัน",
+    "level": "A2",
+    "lines": [
+      "Are you ready to order?",
+      "Yes, I'd like the fish sandwich.",
+      "That comes with fries.",
+      "Could I get a salad instead?",
+      "Of course. Would you like the dressing on the side?",
+      "Yes, please. That would be great."
+    ],
+    "questions": [
+      {
+        "ask": "What will replace the fries?",
+        "options": [
+          "Soup",
+          "A salad",
+          "A sandwich"
+        ],
+        "key": 1,
+        "cue": 3
+      },
+      {
+        "ask": "What does “on the side” mean here?",
+        "options": [
+          "At a corner table",
+          "With no dressing at all",
+          "Served separately"
+        ],
+        "key": 2,
+        "cue": 4
+      }
+    ],
+    "focus": "instead",
+    "tip": "วางท้ายประโยคเพื่อขอเปลี่ยนของ ลองสลับ salad เป็น soup แล้วพูดอีกครั้ง"
+  },
+  {
+    "id": "gate",
+    "title": "A new gate",
+    "th": "เปลี่ยนประตูขึ้นเครื่อง",
+    "roles": [
+      "เจ้าหน้าที่",
+      "ผู้โดยสาร"
+    ],
+    "goal": "จับข้อมูลที่เปลี่ยนไป แล้วถามเวลาขึ้นเครื่อง",
+    "level": "A2",
+    "lines": [
+      "May I see your boarding pass?",
+      "Here you go. Am I at the right gate?",
+      "Your flight now leaves from gate twelve.",
+      "Is that far from here?",
+      "It's a five-minute walk. Boarding starts at six.",
+      "Thanks. I have plenty of time."
+    ],
+    "questions": [
+      {
+        "ask": "When does boarding start?",
+        "options": [
+          "At twelve",
+          "At six",
+          "At five"
+        ],
+        "key": 1,
+        "cue": 4
+      },
+      {
+        "ask": "How far away is the gate?",
+        "options": [
+          "Twelve minutes on foot",
+          "One stop by bus",
+          "Five minutes on foot"
+        ],
+        "key": 2,
+        "cue": 4
+      }
+    ],
+    "focus": "a five-minute walk",
+    "tip": "พูดระยะทางเป็นเวลา เมื่อ minute ขยาย walk ให้ใช้รูปเอกพจน์"
+  },
+  {
+    "id": "allergy",
+    "title": "Before we order",
+    "th": "แจ้งเรื่องอาหารที่แพ้",
+    "roles": [
+      "ลูกค้า",
+      "พนักงาน"
+    ],
+    "goal": "บอกสิ่งที่แพ้และขอให้ตรวจสอบกับครัว",
+    "level": "B1",
+    "lines": [
+      "Before we order, I have a peanut allergy.",
+      "Thank you for telling me. Which dish are you considering?",
+      "I'd like the noodles, but I'm unsure about the sauce.",
+      "I'll check the ingredients with the chef.",
+      "Could you also ask about shared equipment?",
+      "Absolutely. I'll come back before taking your order."
+    ],
+    "questions": [
+      {
+        "ask": "What will the server do first?",
+        "options": [
+          "Recommend the noodles",
+          "Take payment",
+          "Check with the chef"
+        ],
+        "key": 2,
+        "cue": 3
+      },
+      {
+        "ask": "What extra concern does the guest raise?",
+        "options": [
+          "Shared equipment",
+          "The portion size",
+          "The price of the sauce"
+        ],
+        "key": 0,
+        "cue": 4
+      }
+    ],
+    "focus": "I’ll check with…",
+    "tip": "เมื่อยังไม่แน่ใจ ให้บอกว่าจะถามใครก่อน อย่าเดาเรื่องสารก่อภูมิแพ้"
+  },
+  {
+    "id": "room",
+    "title": "Two people, one room",
+    "th": "ตกลงเวลาอยู่ห้องพัก",
+    "roles": [
+      "เพื่อนร่วมห้อง",
+      "เพื่อนร่วมห้องอีกคน"
+    ],
+    "goal": "ตกลงเวลาพักโดยเสนอวิธีที่ทำได้จริง",
+    "level": "A2",
+    "lines": [
+      "What time do you start tomorrow?",
+      "At seven. I need to get up early.",
+      "Would it help if I turned the lights off at ten?",
+      "Yes, but you can keep your reading lamp on.",
+      "Great. I'll use my headphones too.",
+      "Thanks. I'll set a quiet alarm."
+    ],
+    "questions": [
+      {
+        "ask": "What time does the early shift start?",
+        "options": [
+          "Ten",
+          "Six",
+          "Seven"
+        ],
+        "key": 2,
+        "cue": 1
+      },
+      {
+        "ask": "What can stay on?",
+        "options": [
+          "A reading lamp",
+          "The main lights",
+          "A loud speaker"
+        ],
+        "key": 0,
+        "cue": 3
+      }
+    ],
+    "focus": "Would it help if I…?",
+    "tip": "เสนอความช่วยเหลือแบบเปิดโอกาสให้อีกฝ่ายปฏิเสธได้ ลองเน้นคำว่า help"
+  },
+  {
+    "id": "shift",
+    "title": "Cover my shift",
+    "th": "ขอสลับกะ",
+    "roles": [
+      "เพื่อนร่วมงาน",
+      "คนรับกะ"
+    ],
+    "goal": "ขอสลับกะ เสนอวันทดแทน แล้วขอหัวหน้าอนุมัติ",
+    "level": "B1",
+    "lines": [
+      "Could you cover my Friday evening shift?",
+      "I can, if you take my Saturday morning.",
+      "That works for me. What time would I start?",
+      "Eight sharp. Please arrive ten minutes early.",
+      "All right. I'll clear it with our manager first.",
+      "Let me know once it's approved."
+    ],
+    "questions": [
+      {
+        "ask": "When should the Saturday worker arrive?",
+        "options": [
+          "At seven fifty",
+          "At eight ten",
+          "At eight thirty"
+        ],
+        "key": 0,
+        "cue": 3
+      },
+      {
+        "ask": "Who needs to approve the swap?",
+        "options": [
+          "The customer",
+          "The manager",
+          "The cashier"
+        ],
+        "key": 1,
+        "cue": 4
+      }
+    ],
+    "focus": "eight sharp",
+    "tip": "sharp ต่อท้ายเวลาแปลว่าตรงเวลาเป๊ะ แยกเวลาเริ่มงานกับเวลาที่ควรไปถึง"
+  },
+  {
+    "id": "lost",
+    "title": "The missing suitcase",
+    "th": "หากระเป๋าที่สนามบิน",
+    "roles": [
+      "เจ้าหน้าที่",
+      "ผู้เดินทาง"
+    ],
+    "goal": "บอกลักษณะกระเป๋าและถามวิธีติดตาม",
+    "level": "A2",
+    "lines": [
+      "Can you describe your suitcase?",
+      "It's blue with a yellow strap.",
+      "Does it have a name tag?",
+      "Yes. My last name is on the back.",
+      "Please keep this number to track your bag.",
+      "Thanks. I'll check again tonight."
+    ],
+    "questions": [
+      {
+        "ask": "What color is the strap?",
+        "options": [
+          "Yellow",
+          "Blue",
+          "Red"
+        ],
+        "key": 0,
+        "cue": 1
+      },
+      {
+        "ask": "Why keep the number?",
+        "options": [
+          "To find the gate",
+          "To track the bag",
+          "To book another seat"
+        ],
+        "key": 1,
+        "cue": 4
+      }
+    ],
+    "focus": "blue with a yellow strap",
+    "tip": "เริ่มจากสีหลักแล้วใช้ with เพิ่มจุดสังเกต ลองเปลี่ยนเป็นกระเป๋าของตัวเอง"
+  },
+  {
+    "id": "split",
+    "title": "Two checks",
+    "th": "ขอแยกบิล",
+    "roles": [
+      "พนักงาน",
+      "ลูกค้า"
+    ],
+    "goal": "ตกลงวิธีแบ่งค่าอาหารและเครื่องดื่ม",
+    "level": "B1",
+    "lines": [
+      "Can I bring you anything else?",
+      "Just the check, please. Could we split it?",
+      "Certainly. Shall I divide the total in half?",
+      "Actually, we want to pay for our own meals.",
+      "What about the shared dessert?",
+      "Please put that on my check."
+    ],
+    "questions": [
+      {
+        "ask": "Who pays for the dessert?",
+        "options": [
+          "Both guests equally",
+          "The person speaking to the server",
+          "The restaurant"
+        ],
+        "key": 1,
+        "cue": 5
+      },
+      {
+        "ask": "How are the meals paid for?",
+        "options": [
+          "The bill is divided in half",
+          "One guest pays for everything",
+          "Each guest pays for their own"
+        ],
+        "key": 2,
+        "cue": 3
+      }
+    ],
+    "focus": "Could we split it?",
+    "tip": "ถามเรื่องแยกบิลก่อน แล้วค่อยบอกว่าจะแบ่งเท่ากันหรือจ่ายคนละรายการ"
+  },
+  {
+    "id": "trail",
+    "title": "Last bus back",
+    "th": "คุยกับเจ้าหน้าที่ก่อนออกเดิน",
+    "roles": [
+      "นักเดินทาง",
+      "เจ้าหน้าที่อุทยาน"
+    ],
+    "goal": "เปรียบเทียบเวลาเดินกับรถเที่ยวสุดท้ายก่อนตัดสินใจ",
+    "level": "B1",
+    "lines": [
+      "Can we finish the lake trail before the last bus?",
+      "The full loop takes four hours at a steady pace.",
+      "Our bus leaves in three hours.",
+      "Then I'd turn back at the first viewpoint.",
+      "How long would that round trip take?",
+      "About ninety minutes, which leaves you a buffer."
+    ],
+    "questions": [
+      {
+        "ask": "Why avoid the full loop?",
+        "options": [
+          "The lake is closed",
+          "It takes too long",
+          "There is no viewpoint"
+        ],
+        "key": 1,
+        "cue": 1
+      },
+      {
+        "ask": "What does a buffer mean here?",
+        "options": [
+          "A place to wait for a bus",
+          "A faster route",
+          "Time left over for delays"
+        ],
+        "key": 2,
+        "cue": 5
+      }
+    ],
+    "focus": "leave a buffer",
+    "tip": "เผื่อเวลาให้เหตุการณ์ที่คาดไม่ถึง ลองเทียบเวลากลับรถกับเวลาเดินทั้งรอบ"
+  },
+  {
+    "id": "tip",
+    "title": "Reading the receipt",
+    "th": "ดูค่าบริการในใบเสร็จ",
+    "roles": [
+      "ลูกค้า",
+      "พนักงาน"
+    ],
+    "goal": "ถามความหมายของค่าบริการอย่างสุภาพ",
+    "level": "B1",
+    "lines": [
+      "Could you explain this extra line on the receipt?",
+      "That's the service charge for large groups.",
+      "Is it already included in the total?",
+      "Yes. The amount at the bottom includes it.",
+      "So I can leave the tip line blank?",
+      "That's right. An additional tip is optional."
+    ],
+    "questions": [
+      {
+        "ask": "What does the extra line show?",
+        "options": [
+          "A second meal",
+          "A discount",
+          "A service charge"
+        ],
+        "key": 2,
+        "cue": 1
+      },
+      {
+        "ask": "What can the guest choose to do?",
+        "options": [
+          "Leave an extra tip",
+          "Remove the entire bill",
+          "Skip the sales tax"
+        ],
+        "key": 0,
+        "cue": 5
+      }
+    ],
+    "focus": "Is it already included?",
+    "tip": "ใช้ already ถามว่าราคารวมรายการนี้ไว้แล้วหรือยัง ลองเน้นเสียงที่ included"
+  },
+  {
+    "id": "study",
+    "title": "Office hours",
+    "th": "คุยกับอาจารย์หลังเลิกคลาส",
+    "roles": [
+      "นักศึกษา",
+      "อาจารย์"
+    ],
+    "goal": "ขอตัวอย่างเพื่อแก้ย่อหน้าให้ชัดขึ้น",
+    "level": "B1",
+    "lines": [
+      "Could we talk about the feedback on my draft?",
+      "Your main idea is clear, but the second paragraph needs evidence.",
+      "Would an example from my interview work?",
+      "Yes, as long as you explain how it supports your claim.",
+      "May I bring a revised paragraph on Thursday?",
+      "Of course. Stop by after lunch."
+    ],
+    "questions": [
+      {
+        "ask": "What is missing from the second paragraph?",
+        "options": [
+          "A title",
+          "An interview date",
+          "Evidence"
+        ],
+        "key": 2,
+        "cue": 1
+      },
+      {
+        "ask": "When will the student return?",
+        "options": [
+          "Thursday after lunch",
+          "Thursday before lunch",
+          "Friday morning"
+        ],
+        "key": 0,
+        "cue": 5
+      }
+    ],
+    "focus": "as long as…",
+    "tip": "หลังวลีนี้คือเงื่อนไข ลองอธิบายว่าตัวอย่างช่วยสนับสนุนความคิดหลักอย่างไร"
+  },
+  {
+    "id": "refill",
+    "title": "A little more",
+    "th": "ถามแขกเรื่องเติมน้ำ",
+    "roles": [
+      "พนักงาน",
+      "ลูกค้า"
+    ],
+    "goal": "ฟังรายละเอียดสั้น ๆ และแยกเครื่องดื่มที่แขกต้องการ",
+    "level": "A2",
+    "lines": [
+      "Would you like some more coffee?",
+      "No, thanks. Could I have some water?",
+      "Sure. Would you like ice?",
+      "Just a little, please.",
+      "I'll bring a glass and a pitcher for the table.",
+      "That sounds perfect. Thank you."
+    ],
+    "questions": [
+      {
+        "ask": "What does the guest want?",
+        "options": [
+          "Water",
+          "More coffee",
+          "Tea"
+        ],
+        "key": 0,
+        "cue": 1
+      },
+      {
+        "ask": "How much ice?",
+        "options": [
+          "None",
+          "A little",
+          "A full glass"
+        ],
+        "key": 1,
+        "cue": 3
+      }
+    ],
+    "focus": "Just a little, please.",
+    "tip": "ตอบเรื่องปริมาณสั้น ๆ ได้เมื่อรู้จากคำถามก่อนหน้าว่ากำลังพูดถึงอะไร"
+  },
+  {
+    "id": "wrong",
+    "title": "Fixing an order",
+    "th": "แก้ออเดอร์ผิด",
+    "roles": [
+      "ลูกค้า",
+      "พนักงาน"
+    ],
+    "goal": "แจ้งความผิดพลาด ขอโทษ และเสนอทางแก้ที่ชัดเจน",
+    "level": "A2",
+    "lines": [
+      "Excuse me, I ordered the soup, not the salad.",
+      "I'm sorry about that. Let me check your order.",
+      "Thank you. We're in a bit of a hurry.",
+      "The soup will be ready in five minutes.",
+      "That's fine. Could you bring some bread first?",
+      "Of course. I'll be right back."
+    ],
+    "questions": [
+      {
+        "ask": "What was ordered?",
+        "options": [
+          "Soup",
+          "Salad",
+          "Only bread"
+        ],
+        "key": 0,
+        "cue": 0
+      },
+      {
+        "ask": "What should arrive first?",
+        "options": [
+          "The check",
+          "The bread",
+          "The salad"
+        ],
+        "key": 1,
+        "cue": 4
+      }
+    ],
+    "focus": "Let me check…",
+    "tip": "รับฟังสิ่งที่ผิดก่อน แล้วเสนอขั้นตอนแก้ไข ลองสลับสิ่งที่สั่งกับสิ่งที่ได้"
+  },
+  {
+    "id": "payday",
+    "title": "Understanding a pay stub",
+    "th": "อ่านสลิปเงินเดือน",
+    "roles": [
+      "พนักงานใหม่",
+      "ผู้ดูแลเงินเดือน"
+    ],
+    "goal": "แยกชั่วโมงในรอบนี้ออกจากชั่วโมงที่จะจ่ายรอบหน้า",
+    "level": "B2",
+    "lines": [
+      "My pay stub lists fewer hours than I expected.",
+      "Which shifts do you think are missing?",
+      "I stayed late on Sunday to cover a coworker.",
+      "Our pay period ended on Saturday night.",
+      "So those extra hours will appear on my next check?",
+      "Exactly. Keep a record in case anything still looks off."
+    ],
+    "questions": [
+      {
+        "ask": "Why are some hours missing?",
+        "options": [
+          "The worker arrived late",
+          "They fall in the next pay period",
+          "The shift was canceled"
+        ],
+        "key": 1,
+        "cue": 3
+      },
+      {
+        "ask": "What does the worker agree will happen?",
+        "options": [
+          "A new pay period ends tonight",
+          "They will work an extra Saturday",
+          "Sunday's hours will appear on the next check"
+        ],
+        "key": 2,
+        "cue": 4
+      }
+    ],
+    "focus": "pay period",
+    "tip": "แยกรอบตัดยอดออกจากวันรับเงิน ฟังวันที่สิ้นสุดรอบก่อนดูชั่วโมงที่หายไป"
+  },
+  {
+    "id": "directions",
+    "title": "Getting downtown",
+    "th": "ถามทางไปร้านขายของ",
+    "roles": [
+      "ผู้เดินทาง",
+      "คนท้องถิ่น"
+    ],
+    "goal": "ฟังชื่อจุดสังเกตและทวนทางเลี้ยว",
+    "level": "A2",
+    "lines": [
+      "How do I get to the grocery store?",
+      "Walk past the bank and turn left at the bakery.",
+      "Left at the bank?",
+      "No, go past the bank first.",
+      "Got it. Is the store on the right?",
+      "Yes, right across from the library."
+    ],
+    "questions": [
+      {
+        "ask": "Where do you turn left?",
+        "options": [
+          "At the bank",
+          "At the bakery",
+          "At the store"
+        ],
+        "key": 1,
+        "cue": 1
+      },
+      {
+        "ask": "What is across from the store?",
+        "options": [
+          "A station",
+          "The airport",
+          "The library"
+        ],
+        "key": 2,
+        "cue": 5
+      }
+    ],
+    "focus": "go past…",
+    "tip": "แยกจุดที่ต้องเดินผ่านออกจากจุดที่ต้องเลี้ยว ลองใช้นิ้วลากเส้นไปตามคำบอก"
+  },
+  {
+    "id": "cleanup",
+    "title": "Closing time",
+    "th": "แบ่งงานปิดร้าน",
+    "roles": [
+      "หัวหน้ากะ",
+      "พนักงาน"
+    ],
+    "goal": "ฟังลำดับงานก่อนเลิกกะแล้วทวนกลับ",
+    "level": "A2",
+    "lines": [
+      "Could you wipe down the tables first?",
+      "Sure. Should I sweep the floor next?",
+      "Yes. I'll take care of the register.",
+      "Where do I put the dirty towels?",
+      "In the blue bin by the sink.",
+      "Got it. Tables first, then the floor."
+    ],
+    "questions": [
+      {
+        "ask": "What comes after the tables?",
+        "options": [
+          "Counting the money",
+          "Cleaning the sink",
+          "Sweeping the floor"
+        ],
+        "key": 2,
+        "cue": 5
+      },
+      {
+        "ask": "Where do the towels go?",
+        "options": [
+          "In a blue bin",
+          "In the register",
+          "On a table"
+        ],
+        "key": 0,
+        "cue": 4
+      }
+    ],
+    "focus": "first, then…",
+    "tip": "ทวนงานตามลำดับด้วย first และ then ก่อนลงมือ ลองสลับเป็นงานในห้องของตัวเอง"
+  },
+  {
+    "id": "interview",
+    "title": "First interview",
+    "th": "สัมภาษณ์งานบริการ",
+    "roles": [
+      "ผู้สัมภาษณ์",
+      "ผู้สมัคร"
+    ],
+    "goal": "ยกเหตุการณ์จริงแล้วอธิบายผลลัพธ์",
+    "level": "B2",
+    "lines": [
+      "Tell me about a time you handled a complaint.",
+      "A guest was upset because her order was taking too long.",
+      "How did you respond?",
+      "I apologized, checked with the kitchen and gave her a realistic time.",
+      "What was the outcome?",
+      "She appreciated the update and decided to stay."
+    ],
+    "questions": [
+      {
+        "ask": "Why was the guest upset?",
+        "options": [
+          "Her bill was wrong",
+          "She had no seat",
+          "The food was delayed"
+        ],
+        "key": 2,
+        "cue": 1
+      },
+      {
+        "ask": "What made the guest stay?",
+        "options": [
+          "A clear update",
+          "A free meal",
+          "A new table"
+        ],
+        "key": 0,
+        "cue": 5
+      }
+    ],
+    "focus": "What was the outcome?",
+    "tip": "ตอบสัมภาษณ์เป็นสามช่วง สถานการณ์ สิ่งที่ทำ และผลที่เกิดขึ้น"
+  },
+  {
+    "id": "hike",
+    "title": "A change in the weather",
+    "th": "ปรับแผนเมื่ออากาศเปลี่ยน",
+    "roles": [
+      "เพื่อนร่วมทริป",
+      "เพื่อนที่วางแผนเดินป่า"
+    ],
+    "goal": "เสนอทางเลือกที่ปลอดภัยและหาข้อตกลง",
+    "level": "B1",
+    "lines": [
+      "The forecast says it might snow this afternoon.",
+      "In that case, let's skip the long hike.",
+      "Would you rather visit the park center?",
+      "That sounds good. We could ask about tomorrow instead.",
+      "Should I cancel our ride to the trail?",
+      "Yes, please. I'll check when the center opens."
+    ],
+    "questions": [
+      {
+        "ask": "What changed their plans?",
+        "options": [
+          "The weather forecast",
+          "A late bus",
+          "A park closure"
+        ],
+        "key": 0,
+        "cue": 0
+      },
+      {
+        "ask": "What will they do instead?",
+        "options": [
+          "Take the long hike",
+          "Visit the park center",
+          "Wait at the trail"
+        ],
+        "key": 1,
+        "cue": 2
+      }
+    ],
+    "focus": "In that case…",
+    "tip": "รับข้อมูลใหม่แล้วเสนอแผนสำรอง ลองเปลี่ยนสภาพอากาศเป็นฝนตก"
+  },
+  {
+    "id": "sellout",
+    "title": "Sold out",
+    "th": "เสนอเมนูทดแทน",
+    "roles": [
+      "พนักงาน",
+      "ลูกค้า"
+    ],
+    "goal": "แจ้งว่าอาหารหมดและเสนอทางเลือกตามความชอบ",
+    "level": "A2",
+    "lines": [
+      "I'm afraid we're out of the tomato soup.",
+      "Do you have any other soups today?",
+      "We have chicken soup and mushroom soup.",
+      "Which one is creamy?",
+      "The mushroom soup is made with cream.",
+      "I'll have a small bowl of that, please."
+    ],
+    "questions": [
+      {
+        "ask": "What ran out?",
+        "options": [
+          "Tomato soup",
+          "Chicken soup",
+          "Cream"
+        ],
+        "key": 0,
+        "cue": 0
+      },
+      {
+        "ask": "Which soup does the guest choose?",
+        "options": [
+          "Tomato soup",
+          "Mushroom soup",
+          "Chicken soup"
+        ],
+        "key": 1,
+        "cue": 4
+      }
+    ],
+    "focus": "We’re out of…",
+    "tip": "บอกว่าของหมดชั่วคราว ตามด้วยสิ่งที่ยังมีให้เลือก"
+  },
+  {
+    "id": "bus",
+    "title": "The last shuttle",
+    "th": "เช็กเวลารถรับส่งหลังเลิกงาน",
+    "roles": [
+      "พนักงานใหม่",
+      "เพื่อนร่วมงาน"
+    ],
+    "goal": "ยืนยันเวลาและแยกวันธรรมดากับวันหยุด",
+    "level": "B1",
+    "lines": [
+      "Does the last shuttle still leave at nine?",
+      "Only on weekdays. Today is Saturday.",
+      "What time should I be at the stop, then?",
+      "By eight fifteen. The shuttle leaves at eight thirty.",
+      "Could you show me where to wait?",
+      "Sure. It's right outside the main entrance."
+    ],
+    "questions": [
+      {
+        "ask": "What time does the shuttle leave today?",
+        "options": [
+          "Eight fifteen",
+          "Eight thirty",
+          "Nine"
+        ],
+        "key": 1,
+        "cue": 3
+      },
+      {
+        "ask": "Where is the stop?",
+        "options": [
+          "Behind the kitchen",
+          "By the side door",
+          "Outside the main entrance"
+        ],
+        "key": 2,
+        "cue": 5
+      }
+    ],
+    "focus": "by eight fifteen",
+    "tip": "by บอกเวลาช้าที่สุดที่ควรไปถึง แยกจากเวลารถออกจริง"
+  },
+  {
+    "id": "budget",
+    "title": "Saving for the trip",
+    "th": "ตกลงงบเที่ยวร่วมกัน",
+    "roles": [
+      "ผู้วางแผน",
+      "เพื่อนร่วมทริป"
+    ],
+    "goal": "กันงบฉุกเฉินก่อนเลือกกิจกรรม",
+    "level": "B2",
+    "lines": [
+      "We have a hundred dollars left for the weekend.",
+      "Let's set aside thirty in case something comes up.",
+      "That leaves seventy. Is that enough for the tour?",
+      "It costs forty each, so we'd be ten short.",
+      "How about a picnic and a walk instead?",
+      "Great idea. We can keep the extra money for next week."
+    ],
+    "questions": [
+      {
+        "ask": "Why save thirty dollars?",
+        "options": [
+          "To buy tour tickets",
+          "For unexpected costs",
+          "For picnic supplies"
+        ],
+        "key": 1,
+        "cue": 1
+      },
+      {
+        "ask": "Why skip the tour?",
+        "options": [
+          "It is too far away",
+          "The tour is fully booked",
+          "Two tickets exceed the available budget"
+        ],
+        "key": 2,
+        "cue": 3
+      }
+    ],
+    "focus": "We’d be ten short.",
+    "tip": "ฟังจำนวนเงินที่ขาด ลองคำนวณเงินเหลือหลังกันเงินสำรองแล้วเทียบราคาสองใบ"
+  },
+  {
+    "id": "aurora",
+    "title": "One more minute",
+    "th": "คืนแรกใต้แสงเหนือ",
+    "roles": [
+      "คนชวนดูท้องฟ้า",
+      "เพื่อนที่กำลังง่วง"
+    ],
+    "goal": "ฟังความรู้สึกและตอบรับโดยไม่กดดันกัน",
+    "level": "B1",
+    "lines": [
+      "Can you see that green glow over the trees?",
+      "I can, but I'm too tired to stay out much longer.",
+      "Let's give it one more minute, then head inside.",
+      "Wait, it's getting brighter now!",
+      "Do you want me to take a picture?",
+      "Just one. Then let's put our phones away and watch."
+    ],
+    "questions": [
+      {
+        "ask": "Why might they go inside?",
+        "options": [
+          "It has started raining",
+          "Their phones are dead",
+          "One person is tired"
+        ],
+        "key": 2,
+        "cue": 1
+      },
+      {
+        "ask": "What do they decide about photos?",
+        "options": [
+          "Take one and put their phones away",
+          "Make a long video",
+          "Take no pictures at all"
+        ],
+        "key": 0,
+        "cue": 5
+      }
+    ],
+    "focus": "Let’s give it one more minute.",
+    "tip": "ขอรออีกนิดแบบมีขอบเขต ลองเปลี่ยนเป็นระยะเวลาที่คุณอยากขอจริง ๆ"
+  }
+]
