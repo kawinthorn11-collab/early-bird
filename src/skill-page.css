@@ -1,6 +1,6 @@
 .skill-page .skill-invite{background:linear-gradient(145deg,var(--l-hero),var(--l-card) 73%)}
-.skill-chart>.camp-row{flex-wrap:wrap;gap:8px}
-:root[data-look] .camp-page .skill-chart .day-chips button{font-size:14px;padding:8px 11px;min-width:58px;border-radius:10px}
+.skill-window{flex-wrap:wrap;gap:8px;padding:4px 2px 0}
+:root[data-look] .camp-page .skill-window .day-chips button{font-size:14px;padding:8px 11px;min-width:58px;border-radius:10px}
 .skill-lines summary{display:grid;grid-template-columns:auto 76px 1fr auto auto;align-items:center;gap:12px;cursor:pointer;
   font:500 16px/1.55 var(--font-head);min-height:58px}
 .skill-lines summary::-webkit-details-marker{display:none}

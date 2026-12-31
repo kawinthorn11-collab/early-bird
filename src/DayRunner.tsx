@@ -14,6 +14,7 @@ import './day.css';
 export function PlanSummary({plan}:{plan:StudyPlan}){
   const {p}=useStore();
   const check=plan.mode==='check';
+  const resume=p.journey?.short?.id===plan.id&&p.journey.plan&&!p.journey.plan.closed?p.journey.plan:null;
   const results=resultsOf(p,plan);
   const attempts=results.filter(x=>x.help!=='skip');
   const first=ratio(attempts.filter(independent));
@@ -35,7 +36,8 @@ export function PlanSummary({plan}:{plan:StudyPlan}){
     </div>
     <p>{again?'แนะนำให้ทวนการ'+skills[again.skill]+'อีกครั้ง':focus?'รอบถัดไปลองเน้นการ'+skills[focus]:'พอแค่นี้ก็ได้ พรุ่งนี้ค่อยฝึกต่อ'}</p>
     <div className="day-actions">
-      <button className="camp-action" onClick={()=>go('/skills')}>ดูผลแต่ละทักษะ</button>
+      {resume?<button className="camp-action" data-start-audio onClick={()=>go('/session/run')}>กลับรอบหลัก · ข้อ {resume.cursor+1}</button>:
+        <button className="camp-action" onClick={()=>go('/skills')}>ดูผลแต่ละทักษะ</button>}
       <button className="camp-quiet" onClick={()=>go('/')}>กลับหน้าวันนี้</button>
     </div>
     {!check&&<button className="camp-link" onClick={()=>go(path)}>{path==='/session'?'จัดรอบต่อไป':'ทวนจุดที่พลาด'}<Icon name="arrow" size={16}/></button>}
@@ -84,9 +86,9 @@ export function RunPlan({plan,make=activity}:{plan:StudyPlan;make?:(p:Progress,t
     </>}
   </div>;
 }
-export default function DayRunner(){
+export default function DayRunner({short=false}:{short?:boolean}){
   const {p}=useStore();
-  const plan=p.journey?.plan;
+  const plan=short?p.journey?.short:p.journey?.plan;
   if(!plan)return <div className="camp-page day-page"><button className="camp-action" onClick={()=>go('/session')}>จัดรอบฝึกวันนี้</button></div>;
   return <RunPlan plan={plan}/>;
 }

@@ -1,4 +1,5 @@
 import {useStore,level} from './store';
+import {practiceRhythm} from './practiceRhythm';
 import {studyStreak,studyDays} from './streak';
 import {todayISO,thaiDate,addDays} from './dates';
 import {Icon,type SymbolName} from './Icon';
@@ -26,6 +27,7 @@ export default function MePage(){
   const learner=s.name?.trim()||'ตัวฉัน';
   const name=p.pet?.name?.trim()||companionName(s.avatar);
   const status=petStatus(p,day);
+  const rhythm=practiceRhythm(p.journey?.log,day);
   const goal=s.dailyMinutes??0;
   const complete=goal>0&&minutes>=goal;
   const lessons=LESSON_STOPS.filter(step=>!!p.b2?.eps[step.id]).length;
@@ -65,6 +67,12 @@ export default function MePage(){
           <a className="camp-action" href="#/session">เลือกรอบฝึก <Icon name="arrow" size={17}/></a>
           <details>
             <summary>เวลาเรียนและเป้าหมายของฉัน</summary>
+            {rhythm.window&&<div className="routine-tip">
+              <b>คุณฝึกบ่อยช่วง {rhythm.window.from}–{rhythm.window.to} น.</b>
+              <p>ฝึกช่วงนี้ {rhythm.window.days} จาก {rhythm.active} วันที่มีกิจกรรมใน 28 วันล่าสุด ตามเวลาเครื่องนี้</p>
+              {!s.focusRoutine&&<button type="button" className="camp-quiet"
+                onClick={()=>setSettings({focusRoutine:rhythm.window!.time})}>ใช้เวลา {rhythm.window.time} น.</button>}
+            </div>}
             <label>อยากเริ่มเรียนตอนกี่โมง
               <input type="time" value={s.focusRoutine??''} onChange={e=>setSettings({focusRoutine:e.target.value})}/>
             </label>

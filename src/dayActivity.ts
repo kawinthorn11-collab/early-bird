@@ -1,5 +1,6 @@
 import {followup, nextVoice} from './shiftSession';
 import {rounds, shiftAudio} from './microPractice';
+import {guestClip,isGuestVoice} from './guestPractice';
 import {minuteLessons,minuteVoice} from './minutePractice';
 import {courseVoice,fieldNotes} from './lessonMedia';
 import {exampleKey,savedWords,clozeSentence,reviewWordGrade} from './reading';
@@ -9,7 +10,7 @@ import {campusRecording} from './campusAudio';
 import {episodeById} from './studyOutline';
 import {addXp,markDone} from './store';
 import {todayISO} from './dates';
-import {evidenceId, noteEvidence, resultFor, type Evidence, type PlanTask, type StudyPlan, type Band} from './journey';
+import {activeRun,evidenceId, noteEvidence, resultFor, type Evidence, type PlanTask, type StudyPlan, type Band} from './journey';
 import type {Progress,WordExample} from './types';
 
 export type Activity={
@@ -49,7 +50,8 @@ export function activity(p:Progress,task:PlanTask,seed:string):Activity|undefine
     }
     if(skill==='form')return {...base,prompt:r.answer.replace(new RegExp(q.answer.replace(/[.*+?^$\{\}()|[\]\\]/g,'\\$&'),'i'),'____'),
       cue:q.explain,answer:q.answer,choices:arrange([q.answer,...q.distractors],seed),tip:r.answer+' · '+q.explain,model:shiftAudio(r.id,'answer')};
-    return {...base,prompt:'What does the guest mean?',answer:q.intent,
+    const guest=skill==='listen'&&isGuestVoice(task.guest)?task.guest:undefined;
+    return {...base,...(guest&&{src:guestClip(ref,guest)}),prompt:'What does the guest mean?',answer:q.intent,
       choices:arrange([q.intent,...q.others],seed),cue:r.hint};
   }
   if(kind==='campus'){
@@ -82,8 +84,8 @@ export function evaluateAnswer(a:Activity,value:string) {
   }
   return {ok:a.choices?a.answer===value:got===normalize(a.answer),missing:[]};
 }
-export function submitStep(p:Progress,plan:StudyPlan,ok:boolean,help:Evidence['help'],band?:Band,at=Date.now(),typed=false){
-  const active=plan.mode==='check'?p.journey?.check:p.journey?.plan;
+export function submitStep(p:Progress,plan:StudyPlan,ok:boolean,help:Evidence['help'],band?:Band,at=Date.now(),typed=false,heardGuest=false){
+  const active=activeRun(p,plan);
   if(!active||active.id!==plan.id||active.closed||active.cursor!==plan.cursor||resultFor(p,plan))return false;
   const task=plan.tasks[plan.cursor];
   if(!task)return false;
@@ -91,6 +93,8 @@ export function submitStep(p:Progress,plan:StudyPlan,ok:boolean,help:Evidence['h
   // An id for a private mistake or a saved meaning may itself contain text.
   const topic=['fix','word'].includes(task.kind)?task.kind:task.kind+':'+task.ref;
   const entry:Evidence={at,day,ok,help,...(typed&&{typed}),id:evidenceId(plan),topic,skill:task.skill,kind:plan.mode==='check'?'check':'day',...(band&&{band})};
+  if(heardGuest&&task.kind==='scene'&&task.skill==='listen'&&isGuestVoice(task.guest)
+    &&entry.kind==='day'&&!['skip','self'].includes(help))entry.guest=task.guest;
   if(!noteEvidence(p,entry))return false;
   active.at=at;
   if(help==='skip')return true;

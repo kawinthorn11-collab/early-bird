@@ -13,6 +13,7 @@ import { pictureJobs } from './tts/picture-jobs.mjs';
 import { readerJobs } from './tts/reader-jobs.mjs';
 import { focusRecordings } from './practice-media.mjs';
 import { sharedVoice } from '../src/voiceFile.ts';
+import {guestVoices} from './tts/guest-voices.mjs';
 import {soundVoices} from './tts/voice-samples.mjs';
 import {shiftVoices} from './tts/shift-voices.mjs';
 import {chapterVoices} from './tts/chapter-voices.mjs';
@@ -69,7 +70,7 @@ for(const id of scenes){
   expected.add('camp/chapters/'+id+'.webp');
 }
 expected.add('cmudict-LICENSE.txt');
-for(const {out} of [...shiftVoices(),...soundVoices()])expected.add(out.slice('public/'.length));
+for(const {out} of [...shiftVoices(),...soundVoices(),...guestVoices()])expected.add(out.slice('public/'.length));
 for(const {out} of chapterVoices())expected.add(out.slice('public/'.length));
 for (const track of ['cafe', 'sky', 'trail']) expected.add('camp/' + track + '.mp3');
 for (const scene of ['grammar', 'ielts', 'shift', 'slang', 'sound', 'talk', 'toeic', 'vocab']) expected.add('camp/scenes/' + scene + '.webp');

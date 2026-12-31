@@ -117,3 +117,35 @@
 @media(max-width:380px){
  :root[data-look] .today-pace [aria-pressed]{font-size:12px;min-height:43px}
 }
+
+/* Revisit a guest's line after answering. Alternate voices never affect the attempt. */
+.guest-style,.guest-again b,.guest-picker summary,.guest-report summary{
+  display:flex;align-items:center;gap:8px;color:var(--l-green);font:550 15px/1.65 var(--font-head)}
+.guest-style{color:var(--l-snow-ink);margin-bottom:6px}
+.guest-again{display:grid;gap:7px;border-top:1px solid var(--l-line);padding:12px 0 4px;margin-top:8px}
+.guest-again+.day-actions{padding-top:9px}
+.guest-picker,.guest-report details{padding:10px 14px;border:1px solid var(--l-line);border-radius:16px}
+.guest-picker summary,.guest-report summary{min-height:36px;cursor:pointer;list-style:none}
+:is(.guest-picker,.guest-report) summary::-webkit-details-marker{display:none}
+:is(.guest-picker,.guest-report) summary::after{content:'';margin-left:auto;border:solid currentColor;border-width:0 2px 2px 0;height:7px;width:7px;transform:rotate(45deg)}
+:is(.guest-picker,.guest-report details)[open] summary::after{transform:rotate(225deg)}
+.guest-picker .day-chips,.guest-report details small{margin:10px 0}
+.guest-picker .day-chips>button{flex:1 0 auto}
+.guest-report details small{display:block}
+.guest-report dl,.guest-report dd{margin:0}
+.guest-report dl{display:grid;gap:14px}
+.guest-report dl>div{display:grid;align-items:center;grid-template-columns:1fr auto;gap:5px 8px}
+.guest-report dt,.guest-report dd{font:500 16px/1.5 var(--font-head)}
+.guest-report dd{color:var(--l-green);font-variant-numeric:tabular-nums}
+.guest-report .guest-meter{grid-column:1/-1;background:var(--l-line);height:8px;border-radius:12px}
+.guest-meter i{border-radius:inherit;display:block;height:100%;background:var(--l-green)}
+.guest-report .guest-assisted{grid-column:1/-1;color:var(--l-muted);font:400 14px/1.55 var(--font-body)}
+.guest-report .camp-quiet{justify-self:start;text-decoration:none}
+@media(max-width:410px){
+  .guest-picker .day-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  :root[data-look] .camp-page .guest-picker .day-chips>button{min-width:0;padding:8px 3px;font-size:14px;white-space:normal}
+}
+.day-rhythm{padding:0 5px}
+.day-rhythm summary{color:var(--l-green);font:500 15px/1.6 var(--font-head);cursor:pointer}
+.day-rhythm p{padding-top:8px}
+.day-rhythm small{display:block}

@@ -73,7 +73,7 @@ assert.ok(reasonFor(advice,'service').includes('เปลี่ยนใจ'));
 const profile=defaultProfile();
 for(const aim of ['service','sound'] as const){
   const run=planFor(p,profile,aim,3,false,undefined,now);
-  assert.deepEqual(run.tasks[0],{kind:'scene',ref:first.ref,skill:'listen'});
+  assert.deepEqual(run.tasks[0],{kind:'scene',ref:first.ref,skill:'listen',guest:'us'});
   assert.equal(run.tasks[2].ref,first.ref);
 }
 assert.ok(!planFor(p,profile,'class',10,true).tasks[0].ref.startsWith('counter:'));

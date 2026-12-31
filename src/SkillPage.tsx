@@ -1,5 +1,6 @@
 import {useMemo,useState} from 'react';
 import {Icon,type SymbolName} from './Icon';
+import {GuestReport} from './GuestReport';
 import {CounterReport} from './CounterReport';
 import {Companion} from './Companion';
 import {go} from './ui';
@@ -47,13 +48,15 @@ export default function SkillPage({run}:{run:boolean}){
       </div>
       <p className="day-fine">วัดจากการตอบครั้งแรกโดยไม่เปิดคำใบ้ ข้อพูดและเขียนตรวจคำสำคัญและความยาว ลองพูดหรือเลือกพิมพ์แทนได้</p>
     </section>
-    <CounterReport p={p} period={period}/>
-    <section className="camp-paper day-block skill-chart">
-      <div className="camp-row"><h2>ตอบเองได้แค่ไหน</h2>
-        <div role="group" aria-label="ช่วงเวลา" className="day-chips">
-          {([7,30] as const).map(d=><button key={d} aria-pressed={period===d} onClick={()=>set(d)}>{d} วัน</button>)}
-        </div>
+    <div className="camp-row skill-window"><h2>ผลฝึกย้อนหลัง</h2>
+      <div role="group" aria-label="ช่วงเวลาของรายงานทั้งหมด" className="day-chips">
+        {([7,30] as const).map(d=><button key={d} aria-pressed={period===d} onClick={()=>set(d)}>{d} วัน</button>)}
       </div>
+    </div>
+    <CounterReport p={p} period={period}/>
+    <GuestReport p={p} period={period}/>
+    <section className="camp-paper day-block skill-chart">
+      <h2>ตอบเองได้แค่ไหน</h2>
       {report.weak&&<button className="skill-tip" onClick={()=>go(target[report.weak!])}><Icon name="target" size={19}/>รอบต่อไป ลองเน้น{skills[report.weak]}<Icon name="arrow" size={17}/></button>}
       <div className="skill-lines">
       {report.rows.map(row=><details key={row.skill}>

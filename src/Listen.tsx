@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { speak, stopAll, type AudioRange, type Voice } from './audio';
 
-export function Listen({ line, src, range, voice = 'will', slow = false, title, onListen, onProgress, onEnded, onUnavailable, playOnOpen }: {
-  playOnOpen?:boolean;
+export function Listen({ line, src, range, recordingOnly, voice = 'will', slow = false, title, onListen, onProgress, onEnded, onUnavailable, playOnOpen }: {
+  playOnOpen?:boolean; recordingOnly?:boolean;
   line: string; src?: string; range?: AudioRange; voice?: Voice; slow?: boolean; title?: string; onListen?: () => void; onEnded?: () => void; onUnavailable?: () => void; onProgress?: (seconds:number|null)=>void;
 }) {
   const [playing, set] = useState(false);
@@ -22,7 +22,7 @@ export function Listen({ line, src, range, voice = 'will', slow = false, title, 
     set(true);
     try {
       await speak(line, voice, {
-        slow, src, range, onProgress, onStart: () => { if (run.current === id) onListen?.(); },
+        slow, src, range, recordingOnly, onProgress, onStart: () => { if (run.current === id) onListen?.(); },
         onEnded: () => { if (run.current === id) onEnded?.(); },
         onUnavailable: () => { if (run.current === id) { warn(true); onUnavailable?.(); } },
       });

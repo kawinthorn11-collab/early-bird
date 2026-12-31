@@ -1,3 +1,5 @@
+import {practiceRhythm} from './practiceRhythm';
+import {guestReport,guestSequence,guestLabels,type GuestVoice} from './guestPractice';
 import {counterFocus,counterReport} from './counterStats';
 import {addDays, todayISO} from './dates';
 import {continueAt, LESSON_STOPS} from './path';
@@ -30,6 +32,7 @@ export function daySignals(p:Progress,day=todayISO(),now=Date.now()){
   const mistakes=fixesFor(p);
   const counter=counterReport(p,7,day).now;
   const focus=counterFocus(recent);
+  const guests=guestReport(recentEvidence(p,28,day),day);
   const books=Object.values(p.books??{});
   const inWeek=(v:string)=>v>=addDays(day,-6)&&v<=day;
   return {weak:weak??(top.misses>=2?top.skill:undefined),counts,
@@ -41,14 +44,14 @@ export function daySignals(p:Progress,day=todayISO(),now=Date.now()){
     booksFinished:books.filter(m=>m.finished&&inWeek(m.finished)).length,
     clips:new Set(done.filter(v=>v.startsWith('clip-'))).size,
     filmRetells:new Set(done.filter(v=>v.startsWith('film-retell-'))).size,
-    counter,focus:focus&&rounds.some(stage=>stage.id===focus.ref)?focus:undefined,
+    rhythm:practiceRhythm(p.journey?.log,day,now),counter,guests,focus:focus&&rounds.some(stage=>stage.id===focus.ref)?focus:undefined,
     spoken:recent.filter(e=>e.skill==='speak'&&!e.typed&&e.help!=='skip').length};
 }
 export type DaySignals=ReturnType<typeof daySignals>;
 export function suggestedAim(info:DaySignals):Aim{
   if(info.difficult||info.words>=3||info.weak==='words')return 'library';
   if(info.focus)return 'service';
-  if(info.weak==='listen')return 'sound';
+  if(info.weak==='listen'||info.guests.focus||info.guests.retry)return 'sound';
   if(info.bu)return 'class';
   if(info.weak==='read'||info.weak==='write')return 'exams';
   return 'service';
@@ -58,21 +61,26 @@ export function reasonFor(info:DaySignals,aim:Aim){
   if((aim==='service'||aim==='sound')&&info.focus)return info.focus.target==='order'
     ?'รอบก่อนยังติดตอนลูกค้าเปลี่ยนใจ ลองฟังว่าต้องแก้อะไรในออร์เดอร์'
     :'ฝึกถามกลับเมื่อลูกค้าพูดไม่ชัด เริ่มจากฟังคำขออีกครั้ง';
+  if(aim==='service'||aim==='sound'){
+    if(info.guests.retry)return 'เริ่มจากสถานการณ์ที่เคยฟังซ้ำหรือพลาด แล้วลองจับใจความอีกครั้ง';
+    if(info.guests.focus)return 'ลองฟังเสียง'+guestLabels[info.guests.focus]+'เพิ่มอีกนิด จากผลการฟังครั้งแรกใน 28 วัน';
+  }
   if(aim==='class')return info.bu?'เหลือบท BU ที่เริ่มไว้ '+info.bu+' บท':'เริ่มจากวิชาในแผนเทอมนี้ของ BU';
   if(aim==='sound'&&info.weak==='listen')return 'รอบก่อนยังต้องฟังซ้ำ วันนี้ลองจับใจความก่อนเปิดบทพูด';
   if(aim==='exams')return 'ฝึกจับประเด็นจากโจทย์ TOEIC และ IELTS ในเส้นทางหลัก';
   if(aim==='service'&&info.recall)return 'มี '+info.recall+' เรื่องถึงรอบทวน ลองฟังลูกค้าอีกครั้ง';
   if(info.repeat>1)return 'มีรูปประโยคที่เคยพลาด '+info.repeat+' ครั้ง ลองตอบใหม่ในรอบนี้';
   if(info.weak)return 'รอบนี้เพิ่มการ'+skills[info.weak]+'จากผลฝึกล่าสุด';
-  if(aim==='sound')return 'เริ่มด้วยเสียงจริง แล้วค่อยเปิดดูประโยค';
+  if(aim==='sound')return 'ลองฟังก่อน แล้วค่อยเปิดดูประโยค';
   if(aim==='library')return 'ฝึกเดาความหมายในประโยคด้วยภาษาอังกฤษ';
   return info.spoken?'ลองรับออร์เดอร์ใหม่ แล้วตอบด้วยคำของตัวเอง':'ฟังลูกค้าที่ร้าน แล้วลองตอบสั้น ๆ หนึ่งประโยค';
 }
 export function planPrompt(info:DaySignals,aim:Aim,duration:Duration){
   // Strict, numeric context. Never attach dialogue, typed answers, BU timetable, email or names.
-  const {weak,counts,words,difficult,recall,due,repairs,repeat,bu,booksOpened,booksFinished,clips,filmRetells,spoken,counter}=info;
+  const {weak,counts,words,difficult,recall,due,repairs,repeat,bu,booksOpened,booksFinished,clips,filmRetells,spoken,counter,guests}=info;
   return 'Select the one skill most useful for the next input-first English practice. Respect the chosen goal. Low first-try accuracy and repeated misses matter more than volume. Return ONLY one JSON object {"focus":"listen","reason":"first"}. focus must be listen, read, form, words, speak or write. reason must be first, recall, output or balance. Never include a sample answer. '+
     JSON.stringify({minutes:duration,goal:aim,weak,counts:counts.map(({skill,correct,tried,misses})=>({skill,correct,tried,misses})),words,difficult,recall,due,repairs,repeat,bu,booksOpened,booksFinished,clips,filmRetells,spoken,
+      guestListening:guests.stats.map(({voice,n,right,used})=>({voice,heard:n,first:right,assisted:used})),
       orderChanges:{answered:counter.orders.n,first:counter.orders.right},clarifications:{answered:counter.request.n,first:counter.request.right}});
 }
 export const planReasons={first:'เน้นตอบให้ได้ตั้งแต่ครั้งแรก',recall:'วนกลับไปดูสิ่งที่เคยพลาด',output:'ลองใช้สิ่งที่ได้ฟังด้วยตัวเอง',balance:'สลับทักษะให้สมดุล'};
@@ -86,7 +94,7 @@ export function parsePlan(text:string) {
   return null;
 }
 const byFresh=(a:string[],used:Set<string>)=>[...new Set(a)].sort((x,y)=>Number(used.has(x))-Number(used.has(y)));
-export function planFor(p:Progress,profile:Profile,aim:Aim,duration:Duration,signed:boolean,ai?:Skill,now=Date.now()):StudyPlan {
+export function planFor(p:Progress,profile:Profile,aim:Aim,duration:Duration,signed:boolean,ai?:Skill,now=Date.now(),prefer?:GuestVoice):StudyPlan {
   const day=todayISO(now);
   const info=daySignals(p,day,now);
   const focus=ai??info.weak??({sound:'listen',library:'words',class:'read',exams:'read',service:'speak'} as const)[aim];
@@ -100,14 +108,23 @@ export function planFor(p:Progress,profile:Profile,aim:Aim,duration:Duration,sig
   const courses=[...new Set([...pending,...(aim==='exams'||recent.has('course:'+next.id)?[]:[next.id]),...freshCourse])].filter(id=>allowed.some(s=>s.id===id));
   const due=dueStages(p,day).map(x=>x.id.replace(/^(table|shift|mini)-/,'')).filter(id=>rounds.some(r=>r.id===id));
   const order=rounds.slice().sort((a,b)=>Number(!!p.recall?.[a.id])-Number(!!p.recall?.[b.id]));
-  const rehearsal=(aim==='service'||aim==='sound')&&info.focus?.ref;
-  const scenes=[...new Set([...(rehearsal?[rehearsal]:[]),...due,...byFresh(order.map(r=>r.id),new Set([...recent].map(t=>t.replace(/^scene:/,''))))])];
+  const hasGuests=aim==='service'||aim==='sound';
+  const rehearsal=hasGuests&&info.focus?.ref;
+  const repeat=hasGuests&&info.guests.retry&&rounds.some(r=>r.id===info.guests.retry)?info.guests.retry:undefined;
+  const scenes=[...new Set([...(rehearsal?[rehearsal]:[]),...(repeat?[repeat]:[]),...due,...byFresh(order.map(r=>r.id),new Set([...recent].map(t=>t.replace(/^scene:/,''))))])];
   const terms=myPlan(profile);
   const active=terms.find(t=>t.start<=day&&t.end>=day)??terms.find(t=>t.end>=day)??terms.at(-1);
   const campus=[...new Set([...Object.keys(p.campusRuns??{}).filter(k=>p.campusRuns?.[k].draft),
     ...(active?.items??[]).flatMap(item=>unitIds(itemCode(item)??'')).sort((a,b)=>Number(!!p.units[a])-Number(!!p.units[b]))])];
   const words=savedWords(p).filter(w=>w.due<=day&&exampleKey(w).length<=350&&clozeSentence(w.sentence,w.word,'wordAt' in w?w.wordAt:undefined))
     .sort((x,y)=>Number(!!y.difficult)-Number(!!x.difficult)||x.due.localeCompare(y.due));
+  // A detour must not give away an upcoming question in the paused plan.
+  const paused=p.journey?.plan;
+  if(duration===.5&&paused&&!paused.closed&&paused.duration!==.5){
+    const saved=new Set(paused.tasks.slice(paused.cursor).map(t=>t.kind+':'+t.ref));
+    for(const [kind,items] of [['scene',scenes],['course',courses],['campus',campus]] as const)
+      items.sort((a,b)=>Number(saved.has(kind+':'+a))-Number(saved.has(kind+':'+b)));
+  }
   const fixes=fixesFor(p);
   const tasks:PlanTask[]=[];
   const total=taskCount(duration);
@@ -121,7 +138,7 @@ export function planFor(p:Progress,profile:Profile,aim:Aim,duration:Duration,sig
     const type=n===0?'listen':focus==='read'&&n%2?'read':focus==='words'&&n%2?'words':'listen';
     return push('course',ref,type);
   };
-  if(rehearsal)push('scene',scenes[scene++],'listen');else input(0);
+  if(hasGuests)push('scene',scenes[scene++],'listen');else input(0);
   while(tasks.length<total){
     const i=tasks.length;
     const last=tasks.at(-1)!;
@@ -145,6 +162,11 @@ export function planFor(p:Progress,profile:Profile,aim:Aim,duration:Duration,sig
     }else if(i===1&&focus==='form'){
       push('scene',scenes[scene++],'form');
     }else input(i);
+  }
+  if(hasGuests){
+    const encounters=tasks.filter(t=>t.kind==='scene'&&t.skill==='listen');
+    const voices=guestSequence(info.guests,encounters.length,prefer);
+    encounters.forEach((t,i)=>{t.guest=voices[i]});
   }
   return {id:newPlanId(now),at:now,created:now,duration,aim,tasks,cursor:0,mode:ai?'ai':'local'};
 }

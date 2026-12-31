@@ -120,3 +120,6 @@
 @media(max-width:359px){
  :root[data-look] .hub-skills a:first-child{flex-direction:column}
 }
+.me-goal .routine-tip{display:grid;gap:6px;background:var(--l-tag);border-radius:16px;padding:15px;margin-top:8px}
+.me-goal .routine-tip b{font:550 16px/1.55 var(--font-head);color:var(--l-green)}
+.me-goal .routine-tip button{justify-self:start}

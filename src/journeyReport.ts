@@ -4,6 +4,7 @@ import {activitiesOf,type Activity} from './notionActivity';
 import {comparison,drills,focusRoute,inRange,weekFacts,type WeekAdvice,type WeekFacts} from './notionWeek';
 import {areas,type Area,type DeckLine,type DeckPart} from './notionDeck';
 import {skills} from './journey';
+import {guestReport,guestLabels} from './guestPractice';
 import {counterReport,elapsedLabel} from './counterStats';
 import {latestCampus} from './campusProgress';
 import {timetable} from './timetable';
@@ -163,7 +164,10 @@ export function makeReport(p:Progress,day=todayISO(),index:BookIndex={}){
   const stop=lifeChapters.find(c=>!p.life?.[c.id]?.mask)??lifeChapters.at(-1)!;
   const shift=rounds.find(r=>p.recall?.[r.id]?.difficult)??rounds.find(r=>!p.recall?.[r.id])??rounds[0];
   const counter=counterReport(p,7,day).now;
+  const guests=guestReport(evidence,day);
   const road=[
+    ...(guests.n?[line('ฟังลูกค้าครั้งแรกได้เอง · '+guests.stats.filter(s=>s.n)
+      .map(s=>guestLabels[s.voice]+' '+s.right+'/'+s.n).join(' · '),'/session/voices')]:[]),
     ...(counter.orders.n?[line('ตามทันตอนลูกค้าเปลี่ยนออร์เดอร์เอง '+counter.orders.right+'/'+counter.orders.n+' ครั้งใน 7 วัน','/skills')]:[]),
     ...(counter.request.n?[line('ขอรายละเอียดได้เอง '+counter.request.right+'/'+counter.request.n+' ครั้งใน 7 วัน','/skills')]:[]),
     ...(counter.story.best?[line('ช่วงเล่าเรื่องต่อเนื่องยาวสุดประมาณ '+elapsedLabel(counter.story.best)+' ใน 7 วัน','/skills')]:[]),

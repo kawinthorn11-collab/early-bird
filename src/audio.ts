@@ -99,7 +99,7 @@ export async function hasFile(voice: Voice, text: string, slow = false) {
 /** `alt`: another voice whose recorded file may be used when `voice` has none (before falling back to the browser voice). */
 export type AudioRange = readonly [startCs:number, endCs:number];
 export type RateControl = { current?: (value:number)=>void };
-type SpeakOpts = { rateControl?: RateControl; range?: AudioRange; onUnavailable?:()=>void; onEnded?:()=>void; src?: string; onProgress?: (seconds:number|null)=>void; slow?: boolean; lang?: 'en' | 'th'; rate?: number; onStart?: (seconds: number) => void; alt?: Voice };
+type SpeakOpts = { recordingOnly?:boolean; rateControl?: RateControl; range?: AudioRange; onUnavailable?:()=>void; onEnded?:()=>void; src?: string; onProgress?: (seconds:number|null)=>void; slow?: boolean; lang?: 'en' | 'th'; rate?: number; onStart?: (seconds: number) => void; alt?: Voice };
 // Reading metadata tells us a duration, not whether the browser let the learner hear it.
 // The same player handles lesson recordings, quiz examples and the portable classroom.
 function playRecording(a:HTMLAudioElement, file:string, rate:number, opts:SpeakOpts, local?:Blob) {
@@ -206,6 +206,8 @@ export async function speak(text: string, voice: Voice = 'reader', opts: SpeakOp
     if (result==='done' || epoch!==audioEpoch) return;
     if (result==='unavailable') {opts.onUnavailable?.();return;}
   }
+  // A voice-specific question cannot silently substitute a different voice.
+  if (opts.recordingOnly && opts.src) { opts.onUnavailable?.(); return; }
   const m = await loadManifest();
   if (epoch !== audioEpoch) return;
   const has = (v: Voice) => m[audioKey(v, text, opts.slow)] ?? (opts.slow ? m[audioKey(v, text)] : undefined);

@@ -1,7 +1,8 @@
+import {guestVoices,guestLabels,guestClip} from './guestPractice';
 import {Companion} from './Companion';
 import {useEffect,useRef,useState} from 'react';
 import {useStore} from './store';
-import {skills,evidenceId,type Evidence,type StudyPlan} from './journey';
+import {activeRun,skills,evidenceId,type Evidence,type StudyPlan} from './journey';
 import {type Activity,submitStep,evaluateAnswer} from './dayActivity';
 import {exampleKey,saveWord} from './reading';
 import {Icon} from './Icon';
@@ -29,7 +30,7 @@ export function DayRound({plan,card,result,next,startAudio}:{plan:StudyPlan;card
   const markAid=(audio:boolean,assisted:boolean)=>{
     if(audio)heard(n=>n+1);
     update(d=>{
-      const run=plan.mode==='check'?d.journey?.check:d.journey?.plan;
+      const run=activeRun(d,plan);
       if(!run||run.id!==plan.id||run.cursor!==plan.cursor||sent.current||result)return;
       if(audio)run.played=(run.played??0)+1;
       if(assisted)run.assisted=true;
@@ -37,7 +38,7 @@ export function DayRound({plan,card,result,next,startAudio}:{plan:StudyPlan;card
     });
   };
   const feedback=useRef<HTMLDivElement>(null);
-  const {skill}=plan.tasks[plan.cursor];
+  const {skill,guest}=plan.tasks[plan.cursor];
   const assessment=plan.mode==='check';
   const speaking=skill==='speak'&&!type;
   const output=skill==='write'||skill==='speak';
@@ -61,7 +62,7 @@ export function DayRound({plan,card,result,next,startAudio}:{plan:StudyPlan;card
     const help=skip?'skip':self?'self':hint||plan.assisted||slow||reveal||error?'hint':listened>1?'replay':'first';
     const ok=!skip&&(self||attempt.ok);
     if(!skip){miss(self?[]:attempt.missing);pick(value);if(ok)sfx('ok')}
-    update(d=>{submitStep(d,plan,ok,help,card?.band,Date.now(),skill==='speak'&&type)});
+    update(d=>{submitStep(d,plan,ok,help,card?.band,Date.now(),skill==='speak'&&type,complete)});
   };
   const proceed=<button className="camp-action" data-start-audio onClick={next}>{n===plan.tasks.length?'ดูผลรอบนี้':'ต่อไป'} <Icon name="arrow" size={17}/></button>;
   if(!card)return <div className="camp-paper day-block">
@@ -74,12 +75,13 @@ export function DayRound({plan,card,result,next,startAudio}:{plan:StudyPlan;card
       <span className="day-skill">{skills[skill]}{assessment&&card.band?' · '+card.band:''}</span>
     </div>
     <div className="day-prompt">
+      {guest&&<span className="guest-style"><Icon name="wave" size={16}/>เสียง{guestLabels[guest]}</span>}
       {listening&&!reveal&&!result?<h1>ฟังแล้วจับใจความ</h1>:card.passage&&<p className="day-line" lang="en">{card.passage}</p>}
       {card.src&&!busy&&<div className="day-listen">
-        <Listen line={card.passage} src={card.src} title={listened?'ฟังอีกครั้ง':'ฟังประโยค'}
+        <Listen line={card.passage} src={card.src} recordingOnly={!!guest} title={listened?'ฟังอีกครั้ง':'ฟังประโยค'}
           onListen={()=>markAid(true,false)} onEnded={()=>finish(true)} onUnavailable={()=>warn(true)}
           playOnOpen={startAudio&&listening&&!result}/>
-        {!assessment&&<Listen line={card.passage} src={card.src} title="ฟังช้า" slow onListen={()=>{markAid(true,true);slowed(true)}} onEnded={()=>finish(true)} onUnavailable={()=>warn(true)}/>}
+        {!assessment&&<Listen line={card.passage} src={card.src} recordingOnly={!!guest} title="ฟังช้า" slow onListen={()=>{markAid(true,true);slowed(true)}} onEnded={()=>finish(true)} onUnavailable={()=>warn(true)}/>}
         {listening&&!reveal&&!result&&<button className="camp-link" onClick={()=>{markAid(false,true);show(true)}}>{error?'อ่านแทน':'เปิดบทพูด'}</button>}
       </div>}
       {!open&&<p className="day-fine" aria-live="polite">ฟังให้จบ ตัวเลือกจะปรากฏตรงนี้</p>}
@@ -117,6 +119,12 @@ export function DayRound({plan,card,result,next,startAudio}:{plan:StudyPlan;card
       </>}
       {!!missing.length&&<p>ลองเติมใจความเรื่อง {missing.join(' · ')}</p>}
       <p>{card.tip}</p>
+      {guest&&result.help!=='skip'&&<div className="guest-again">
+        <b>ประโยคเดิม ลองฟังอีกเสียง</b>
+        <div className="day-listen">{guestVoices.filter(key=>key!==guest).map(key=><Listen key={key}
+          recordingOnly src={guestClip(card.task.ref,key)} title={guestLabels[key]} line={card.passage}/>)}</div>
+        <small>ฟังเทียบกี่ครั้งก็ได้ ผลครั้งแรกยังอยู่</small>
+      </div>}
       <div className="day-actions">
         {proceed}
         {card.example&&<button className="camp-link" disabled={!!saved&&'word' in saved} onClick={()=>update(d=>saveWord(d,card.example!))}>

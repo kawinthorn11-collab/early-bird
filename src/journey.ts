@@ -1,3 +1,4 @@
+import {isGuestVoice,type GuestVoice} from './guestPractice';
 import {daysBetween, isISODate, todayISO, type ISODate} from './dates';
 import type {Progress} from './types';
 
@@ -9,7 +10,7 @@ export const levels=['A2','B1','B2'] as const;
 export type Band=typeof levels[number];
 export const durations=[0.5,3,10,25,60] as const;
 export type Duration=typeof durations[number];
-export type PlanTask={kind:'course'|'scene'|'fix'|'word'|'campus'|'check'|'story'|'film';ref:string;skill:Skill};
+export type PlanTask={kind:'course'|'scene'|'fix'|'word'|'campus'|'check'|'story'|'film';ref:string;skill:Skill;guest?:GuestVoice};
 export type StudyPlan={
   id:string;at:number;created:number;aim:Aim;duration:Duration;tasks:PlanTask[];
   cursor:number;closed?:boolean;played?:number;assisted?:boolean;mode:'local'|'ai'|'check';
@@ -17,9 +18,9 @@ export type StudyPlan={
 // A single immutable result per prompt. Speech and the learner's words stay out of the log.
 export type Evidence={
   id:string;at:number;day:ISODate;topic:string;skill:Skill;band?:Band;
-  typed?:boolean;startMs?:number;spanMs?:number;talkMs?:number;ok:boolean;help:'first'|'replay'|'hint'|'self'|'skip';kind:'day'|'check'|'life'|'voice'|'memory'|'story'|'film'|'counter';
+  typed?:boolean;guest?:GuestVoice;startMs?:number;spanMs?:number;talkMs?:number;ok:boolean;help:'first'|'replay'|'hint'|'self'|'skip';kind:'day'|'check'|'life'|'voice'|'memory'|'story'|'film'|'counter';
 };
-export type Journey={plan?:StudyPlan;check?:StudyPlan;log?:Evidence[];pref?:{at:number;aim:Aim;duration:Duration}};
+export type Journey={plan?:StudyPlan;short?:StudyPlan;check?:StudyPlan;log?:Evidence[];pref?:{at:number;aim:Aim;duration:Duration}};
 const kinds=['course','scene','fix','word','campus','check','story','film'];
 const id=(s:unknown,n=160)=>typeof s==='string'&&s.length>0&&s.length<=n;
 const at=(t:unknown)=>Number.isSafeInteger(t)&&Number(t)>=0;
@@ -27,7 +28,8 @@ function validPlan(plan:StudyPlan){
   return !!plan && id(plan.id,64) && at(plan.created)&&at(plan.at) && Object.hasOwn(goals,plan.aim)
     && durations.includes(plan.duration) && ['local','ai','check'].includes(plan.mode)
     && Array.isArray(plan.tasks) && plan.tasks.length>0 && plan.tasks.length<=80
-    && plan.tasks.every(t=>t&&kinds.includes(t.kind)&&id(t.ref,350)&&Object.hasOwn(skills,t.skill))
+    && plan.tasks.every(t=>t&&kinds.includes(t.kind)&&id(t.ref,350)&&Object.hasOwn(skills,t.skill)
+      &&(t.guest===undefined||t.kind==='scene'&&t.skill==='listen'&&isGuestVoice(t.guest)&&/^[a-z0-9-]+$/.test(t.ref)))
     && Number.isInteger(plan.cursor) && plan.cursor>=0 && plan.cursor<=plan.tasks.length
     && (plan.played===undefined||at(plan.played)) && (plan.assisted===undefined||typeof plan.assisted==='boolean')
     && (plan.closed===undefined || typeof plan.closed==='boolean');
@@ -49,10 +51,13 @@ export function validJourney(v:unknown):v is Journey {
   const j=v as Journey;
   if(!j || typeof j!=='object' || Array.isArray(j))return false;
   if(j.plan!==undefined&&(!validPlan(j.plan)||j.plan.mode==='check'))return false;
+  if(j.short!==undefined&&(!validPlan(j.short)||j.short.mode!=='local'||j.short.duration!==.5
+    ||j.short.tasks.length!==1||j.short.tasks[0].skill!=='listen'||j.short.id===j.plan?.id||j.short.id===j.check?.id))return false;
   if(j.check!==undefined&&(!validPlan(j.check)||j.check.mode!=='check'))return false;
   if(j.pref!==undefined && !(j.pref && at(j.pref.at) && Object.hasOwn(goals,j.pref.aim) && durations.includes(j.pref.duration)))return false;
   return j.log===undefined || Array.isArray(j.log)&&j.log.length<=LOG_LIMIT&&j.log.every(e=>!!e&&id(e.id)&&at(e.at)&&isISODate(e.day)
     &&id(e.topic,256)&&Object.hasOwn(skills,e.skill)&&(e.band===undefined||levels.includes(e.band))&&typeof e.ok==='boolean'&&(e.typed===undefined||typeof e.typed==='boolean')
+    &&(e.guest===undefined||isGuestVoice(e.guest)&&e.kind==='day'&&e.skill==='listen'&&/^scene:[a-z0-9-]+$/.test(e.topic))
     && ['first','replay','hint','self','skip'].includes(e.help)&&['day','check','life','voice','memory','story','film','counter'].includes(e.kind)&&validTiming(e));
 }
 const newer=<T extends {at:number}>(a?:T,b?:T)=>!a?b:!b?a:
@@ -78,8 +83,9 @@ function joinLog(a:Evidence[]=[],b:Evidence[]=[]){
 }
 export function joinJourney(a?:Journey,b?:Journey):Journey{
   const plan=joinPlan(a?.plan,b?.plan),check=joinPlan(a?.check,b?.check),pref=newer(a?.pref,b?.pref);
+  const short=joinPlan(a?.short,b?.short);
   const log=joinLog(a?.log,b?.log);
-  return {...(plan&&{plan}),...(check&&{check}),...(pref&&{pref}),...(log.length?{log}:{})};
+  return {...(plan&&{plan}),...(short&&{short}),...(check&&{check}),...(pref&&{pref}),...(log.length?{log}:{})};
 }
 export function noteEvidence(p:Progress,e:Evidence) {
   const j=p.journey??={};
@@ -89,8 +95,13 @@ export function noteEvidence(p:Progress,e:Evidence) {
 export const evidenceId=(plan:StudyPlan,index=plan.cursor)=>plan.id+'.'+index;
 export const resultFor=(p:Progress,plan:StudyPlan,index=plan.cursor)=>p.journey?.log?.find(e=>e.id===evidenceId(plan,index));
 export const resultsOf=(p:Progress,plan:StudyPlan)=>p.journey?.log?.filter(e=>e.id.startsWith(plan.id+'.'))??[];
+// A single 30-second visit uses a separate slot, including across sync and reload.
+export function activeRun(p:Progress,plan:StudyPlan){
+  const j=p.journey;
+  return plan.mode==='check'?j?.check:j?.short?.id===plan.id?j.short:j?.plan;
+}
 export function reachNext(p:Progress,plan:StudyPlan,at=Date.now()) {
-  const run=plan.mode==='check'?p.journey?.check:p.journey?.plan;
+  const run=activeRun(p,plan);
   if(!run||run.id!==plan.id||run.closed||run.cursor!==plan.cursor||!resultFor(p,run))return false;
   run.at=at;run.cursor++;delete run.played;delete run.assisted;
   if(run.cursor===run.tasks.length)run.closed=true;
