@@ -15,7 +15,7 @@ const ids=restaurantPhrases.map(x=>x.scene);
 const jobs=transferVoices() as {text:string;out:string;voice:string}[];
 assert.equal(encounters.length,60);
 assert.equal(new Set(encounters.map(e=>normalize(e.line))).size,60);
-assert.equal(jobs.length,120);
+assert.equal(jobs.length,180);
 assert.equal(new Set(jobs.map(j=>j.voice)).size,3);
 assert.deepEqual(new Set(jobs.map(j=>j.out.slice(7))),new Set(transferRecordings));
 const prompts=new Set<string>();
@@ -26,10 +26,10 @@ for(const {source,line,reply,other,why} of encounters){
   assert.notEqual(normalize(line),normalize(source.sentence));
   assert.notEqual(normalize(reply),normalize(other));
   assert([line,reply,other,why].every(s=>s.length>8&&s.trim()===s&&!/[ก-๙]/u.test(s)));
-  for(const part of ['line','reply'] as const){
+  for(const part of ['line','reply','another'] as const){
     const path='public/'+transferAudio(source.scene,part);
     const job=jobs.find(j=>j.out===path)!;
-    assert.equal(pair[part].replaceAll('’',"'"),job.text);
+    assert.equal((part==='another'?pair.coach.another:pair[part]).replaceAll('’',"'"),job.text);
     assert(readFileSync(path).length>2400);
     assert(!prompts.has(job.text));
     prompts.add(job.text);
@@ -52,8 +52,8 @@ for(const {source,line,reply,other,why} of encounters){
   assert.equal(order.length,60);
   assert.deepEqual(new Set(order),new Set(ids));
 }
-assert.deepEqual(transferSummary(results),{first:60,help:0,again:0});
-assert.deepEqual(transferSummary(['again','help','first']),{first:1,help:1,again:1});
+assert.deepEqual(transferSummary(results),{first:60,help:0,self:0,guided:0,again:0});
+assert.deepEqual(transferSummary(['again','help','first']),{first:1,help:1,self:0,guided:0,again:1});
 assert.deepEqual(p,initial);
 const cards=encounters.slice(7,13).map(e=>e.source);
 for(const card of cards)saveWord(p,card);
@@ -72,4 +72,4 @@ assert.deepEqual(p,before);
 p.bookWords![exampleKey(cards[0])]={removed:true,at:Date.now()};
 assert.equal(guestWords(p).all.length,5);
 assert.deepEqual(new Set(transferOrder(p,undefined,date).slice(0,5)),new Set(cards.slice(1).map(c=>c.scene)));
-console.log('Phrase transfer • 60 new contexts, 120 recordings, 1200 option orders, saved-word priority, opt-in saving and retry counts');
+console.log('Phrase transfer • 60 new contexts, 180 recordings, 1200 option orders, saved-word priority, opt-in saving and retry counts');

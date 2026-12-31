@@ -4,7 +4,7 @@ import {useStore} from './store';
 import {Icon} from './Icon';
 import {companionId} from './avatars';
 import {canStoreDrills,DRILL_CHANGED,listDrillFiles,preparePractice} from './drillCache';
-import {coreReady,packSize,storedGuests} from './guestPack';
+import {conversations,coreReady,packSize,storedGuests} from './guestPack';
 
 const noFiles=new Set<string>();
 const supported=()=>canStoreDrills()&&!!document.createElement('audio').canPlayType('audio/webm; codecs="opus"');
@@ -33,12 +33,12 @@ export function useGuestDownload(){
     return ()=>{serial++;removeEventListener(DRILL_CHANGED,lookup);removeEventListener('focus',lookup)};
   },[online]);
   return {count:state.count,ready:state.ready,online,complete:state.ready&&state.count===packSize,
-    checked:state.checked,canPlay:(file:string)=>online||state.files.has(file)};
+    checked:state.checked,hasDialogs:state.ready&&conversations.every(f=>state.files.has(f)),canPlay:(file:string)=>online||state.files.has(file)};
 }
 
 export function GuestDownload(){
   const {s}=useStore();
-  const {count,ready,online,complete}=useGuestDownload();
+  const {count,ready,online,complete,hasDialogs}=useGuestDownload();
   const [available]=useState(supported);
   const [busy,work]=useState<'save'|'stop'|'remove'>();
   const [done,report]=useState(0);
@@ -72,9 +72,10 @@ export function GuestDownload(){
     {busy&&busy!=='remove'&&<progress aria-label="จำนวนไฟล์ที่เก็บแล้ว" max={packSize} value={done}/>}
     <small>{confirm?'ลบเฉพาะเสียงลูกค้าในเบราว์เซอร์นี้ ผลฝึกและด่านอื่นยังอยู่':
       complete?'ไปที่ “วันนี้” แล้วกด “ฟังลูกค้า” ได้แม้ไม่มีเน็ต':
+        hasDialogs?'เพิ่มเสียงตอบอีกสำนวนได้อีก '+(packSize-count)+' ไฟล์ ชุดเดิมยังใช้ได้':
         ready?'เพิ่มเสียงสำหรับสถานการณ์ใหม่อีก '+(packSize-count)+' ไฟล์ได้เมื่อมีเน็ต เสียงเดิมยังใช้ได้':
         !online?'เชื่อมต่ออินเทอร์เน็ตเพื่อเก็บไฟล์ที่เหลือ':
-          'เสียงประมาณ 5.3 MB รวมทวนวลี แยกเสียง และบทสนทนาใหม่ ครั้งแรกจะเก็บหน้าฝึกกับภาพด้วย'}</small>
+          'เสียงประมาณ 6.1 MB รวมทวนวลี แยกเสียง และบทสนทนาพร้อมคำตอบสองแบบ ครั้งแรกจะเก็บหน้าฝึกกับภาพด้วย'}</small>
     <div className="day-actions">
       {busy?busy!=='remove'&&<button type="button" className="camp-link" disabled={busy==='stop'} onClick={()=>{
         work('stop');controller.current?.abort();
@@ -83,7 +84,7 @@ export function GuestDownload(){
         <button className="camp-link" onClick={()=>void change(true)}>ยืนยันลบชุดเสียงลูกค้า</button>
       </>:<>
         {!complete&&<button className="camp-quiet" disabled={!online} onClick={()=>void change()}>
-          {count===packSize?'เตรียมหน้าฝึก':ready?'เก็บเสียงสถานการณ์ใหม่':count?'เก็บเสียงต่อ':'เก็บเสียงลูกค้า'}</button>}
+          {count===packSize?'เตรียมหน้าฝึก':hasDialogs?'เก็บเสียงตอบอีกแบบ':ready?'เก็บเสียงสถานการณ์ใหม่':count?'เก็บเสียงต่อ':'เก็บเสียงลูกค้า'}</button>}
         {!!count&&<button className="camp-link" onClick={()=>{tell('');ask(true)}}><Icon name="trash" size={16}/>ลบชุดเสียงลูกค้า</button>}
       </>}
     </div>

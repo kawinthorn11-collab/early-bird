@@ -21,7 +21,7 @@
 .transfer-end li+li{border-top:1px solid var(--l-line)}
 .transfer-end b{font:600 22px/1.3 var(--font-head);color:var(--l-green)}
 .transfer-end .day-actions,.transfer-intro .day-actions{row-gap:10px}
-.transfer-turn .day-feedback .day-actions .camp-action{flex:1}
+.transfer-turn .day-feedback>.day-actions .camp-action{flex:1}
 .transfer-turn .day-feedback .transfer-why{font:500 16px/1.55 var(--font-body);color:var(--l-ink)}
 @media(max-width:420px){
  .transfer-turn .day-feedback{padding:12px}
@@ -36,3 +36,33 @@
 .transfer-progress progress{width:100%;height:9px;accent-color:var(--l-green)}
 .transfer-end .day-actions:empty{display:none}
 .transfer-intro .day-block{border-top:1px solid var(--l-line);padding-top:12px}
+
+.transfer-turn fieldset.day-listen{padding:0;border:none;margin:0;min-inline-size:0}
+.transfer-intro .own-select,.own-reply .own-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.own-reply .own-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+:root[data-look] .transfer-page :is(.own-tools,.own-select)>button{gap:6px;padding:9px 4px}
+.own-reply{gap:13px}
+.own-reply p,.own-starter,.own-reflect>p,.own-draft p{font:400 17px/1.58 var(--font-body);color:var(--l-ink)}
+.own-reply label,.own-reply strong,.own-starter b{font:500 16px/1.55 var(--font-head);color:var(--l-green)}
+.own-reply>.day-actions{justify-content:space-between}
+.own-reply>.day-actions button:only-child{margin-left:auto}
+.own-starter{border-left:3px solid var(--l-green);padding:8px 14px;background:var(--l-tag);border-radius:0 12px 12px 0}
+.own-reply :is(button,textarea),.own-reflect button{scroll-margin-block:90px}
+.transfer-turn .day-feedback[data-mark=self]{background:none;padding:0}
+.transfer-turn .day-feedback[data-mark=self] .transfer-dialog>div:first-child,.own-draft{background:var(--l-paper)}
+.own-draft{border-radius:14px;padding:10px 14px}
+.own-draft p{white-space:pre-wrap}
+.own-clip{justify-self:end}
+.own-reflect{display:grid;gap:7px;border-radius:16px;background:var(--l-tag);padding:14px}
+.own-reflect .day-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,126px),1fr))}
+.own-reflect .day-actions button{min-height:48px}
+:root[data-look] .transfer-page .own-reflect .camp-quiet{border-color:var(--l-green)}
+.transfer-turn .day-feedback .transfer-source+.transfer-source{margin-top:-4px}
+.transfer-end li b{flex-shrink:0}
+@media(max-width:380px){
+ .own-select svg,.own-tools svg{display:none}
+ .own-reflect{padding:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .own-starter,.own-reply,.own-reflect{animation:day-in .22s ease both}
+}

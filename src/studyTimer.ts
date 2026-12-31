@@ -14,7 +14,7 @@ export function studySurface(hash:string){
     return '.lab-sample,.lab-mic,.lab-results,.ear-practice';
   }
   if(hash==='#/memory'||hash==='#/memory/guests')return '.memory-turn';
-  if(/^#\/memory\/guests\/try(?:\/[\w-]+)?$/.test(hash))return '.transfer-turn';
+  if(/^#\/memory\/guests\/(?:try|reply)(?:\/[\w-]+)?$/.test(hash))return '.transfer-turn';
   if(/^#\/cinema\/[\w-]+(?:\/\d+)?$/.test(hash))return '.film-room';
   if(/^#\/couple(?:\/demo)?$/.test(hash))return '.duet-line';
   if(/^#\/write(?:\/[\w-]+)?$/.test(hash))return '.reply-task';

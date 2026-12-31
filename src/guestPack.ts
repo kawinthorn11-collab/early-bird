@@ -11,8 +11,12 @@ export const guestExtras=rounds.flatMap(({id})=>
   (['line','answer','meaning'] as const).map(part=>shiftAudio(id,part)));
 // Preserve the original 378-file pack and keep it playable during an upgrade.
 export const guestCore=[...guestReadings,...guestExtras,...labSamples];
-export const transferRecordings=rounds.flatMap(({id})=>
+export const conversations=rounds.flatMap(({id})=>
   (['line','reply'] as const).map(part=>transferAudio(id,part)));
+// Append the second voice after the 498 previously available recordings so a
+// partial download always makes the prompts and first replies available first.
+export const otherReplies=rounds.map(({id})=>transferAudio(id,'another'));
+export const transferRecordings=[...conversations,...otherReplies];
 const owned=[...guestReadings,...guestExtras,...transferRecordings];
 export const guestFiles=[...guestCore,...transferRecordings];
 export const coreReady=(files:Set<string>)=>guestCore.every(file=>files.has(file));

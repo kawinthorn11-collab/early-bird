@@ -223,7 +223,7 @@ export default function App() {
   const tutorFrom = useRef('');
   const route = a.replace(/[^a-z0-9-]/g, '') || 'home';
   const rolePractice = route === 'path' && b === 'roles' && !!c && (c !== 'denali' || !!d);
-  const isFocusRoute = (route==='memory'&&b==='guests'&&c==='try') || (route==='cinema'&&!!b) || (route==='life'&&!!b) || (route==='skills'&&b==='shift') || (route==='session'&&b==='short') || (['session','skills'].includes(route)&&b==='run') || (route==='course' && !!c) || (route === 'games' && !!b) || (FOCUS_ROUTES.has(route) && (route !== 'shift' || !!b)) || rolePractice;
+  const isFocusRoute = (route==='memory'&&b==='guests'&&(c==='try'||c==='reply')) || (route==='cinema'&&!!b) || (route==='life'&&!!b) || (route==='skills'&&b==='shift') || (route==='session'&&b==='short') || (['session','skills'].includes(route)&&b==='run') || (route==='course' && !!c) || (route === 'games' && !!b) || (FOCUS_ROUTES.has(route) && (route !== 'shift' || !!b)) || rolePractice;
   const inFocusStudio = isFocusRoute && !showFocusNav;
 
   useEffect(() => {
@@ -268,7 +268,7 @@ export default function App() {
     case 'privacy': page = <PrivacyPage />; break;
     case 'admin': page = <AdminPage />; break;
     case 'run': page = <QuickRun />; break;
-    case 'memory': page=b!=='guests'?<MemoryPage/>:c==='try'?<ReplyChallenge key={d} initial={d}/>:<MemoryDeck/>;break;
+    case 'memory': page=b!=='guests'?<MemoryPage/>:c==='try'||c==='reply'?<ReplyChallenge key={c+'/'+d} initial={d} own={c==='reply'}/>:<MemoryDeck/>;break;
     case 'lab': page=<VoiceLab initial={b} fromListening={c==='ear'&&d==='listen'} point={c==='ear'?'ear':c&&d?'phonics:'+c+':'+b+':'+d:undefined}/>;break;
     case 'life': page=<LifePage id={b}/>;break;
     case 'skills': page=b==='shift'?<CounterShift/>:<SkillPage run={b==='run'}/>;break;
