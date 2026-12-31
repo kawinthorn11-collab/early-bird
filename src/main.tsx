@@ -1,3 +1,4 @@
+import {registerInstall} from './install';
 import { createRoot } from 'react-dom/client';
 import '@fontsource/mali/thai-500.css';
 import '@fontsource/mali/latin-500.css';
@@ -31,6 +32,7 @@ import './camp.css';
 import './camp-library.css';
 import './camp-course.css';
 import './camp-tools.css';
+import './access.css';
 
 document.documentElement.dataset.look = '3d';
 
@@ -38,7 +40,10 @@ document.documentElement.dataset.look = '3d';
 // (stops clickjacking: another site overlaying invisible buttons on this one).
 const framed = (() => { try { return window.top !== window.self; } catch { return true; } })();
 if (framed) document.getElementById('root')!.textContent = 'Early Bird เปิดได้จากเว็บของตัวเองเท่านั้น';
-else createRoot(document.getElementById('root')!).render(<StoreProvider><App /></StoreProvider>);
+else {
+  registerInstall();
+  createRoot(document.getElementById('root')!).render(<StoreProvider><App /></StoreProvider>);
+}
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   addEventListener('load', () => navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { updateViaCache: 'none' })

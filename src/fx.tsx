@@ -96,7 +96,7 @@ export function useSpotlight() {
       raf = 0;
       const e = pending;
       pending = null;
-      if (!e || !hoverMq.matches || reduceMq.matches || document.querySelector('.app-shell.docked')) { park(); return; }
+      if (!e || !hoverMq.matches || reducedMotion() || document.querySelector('.app-shell.docked')) { park(); return; }
       const el = (e.target as Element | null)?.closest?.<HTMLElement>('.fx-glow') ?? null;
       if (el !== last) park();
       if (!el) return;
@@ -106,7 +106,7 @@ export function useSpotlight() {
       last = el;
     };
     const move = (e: PointerEvent) => {
-      if (!hoverMq.matches || reduceMq.matches) return;
+      if (!hoverMq.matches || reducedMotion()) return;
       pending = e;
       if (!raf) raf = requestAnimationFrame(flush);
     };
@@ -140,7 +140,7 @@ export function useTilt() {
       raf = 0;
       const e = pending;
       pending = null;
-      if (!e || !hoverMq.matches || reduceMq.matches || document.documentElement.dataset.look !== '3d' || document.querySelector('.app-shell.docked')) {
+      if (!e || !hoverMq.matches || reducedMotion() || document.documentElement.dataset.look !== '3d' || document.querySelector('.app-shell.docked')) {
         flat();
         return;
       }
@@ -154,7 +154,7 @@ export function useTilt() {
       last = el;
     };
     const move = (e: PointerEvent) => {
-      if (!hoverMq.matches || reduceMq.matches) return;
+      if (!hoverMq.matches || reducedMotion()) return;
       pending = e;
       if (!raf) raf = requestAnimationFrame(flush);
     };

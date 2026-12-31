@@ -73,7 +73,7 @@ export function SoundHint() {
   if (s.music || seen) return null;
   return (
     <div className="xmas-hint">
-      <button onClick={() => setSettings({ music: true, musicTrack: 'xmas', xmasHintYear: year })}>เปิดเพลงคริสต์มาส<br />เบา ๆ</button>
+      <button onClick={() => setSettings({ music: true, adaptiveMusic:false, musicTrack: 'xmas', xmasHintYear: year })}>เปิดเพลงคริสต์มาส<br />เบา ๆ</button>
       <button className="xmas-hint-x" aria-label="ปิดคำแนะนำ" onClick={() => setSettings({ xmasHintYear: year })}>×</button>
     </div>
   );

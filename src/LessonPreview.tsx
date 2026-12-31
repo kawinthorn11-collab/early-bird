@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { asset, sfx, stopAll } from './audio';
 import { Icon } from './Icon';
 import { Listen } from './Listen';
+import { PictureTalk } from './PictureTalk';
 import { Companion } from './Companion';
 import { courseVoice, fieldNotes } from './lessonMedia';
 import { episodeById } from './studyOutline';
@@ -83,6 +84,7 @@ export default function LessonPreview({id,close}:{id:string;close:()=>void}) {
           </h3>
           <EchoLine id={id}/>
           <CourseMeaning id={id} note={note}/>
+          <PictureTalk key={id} id={id}/>
         </> : <>
           <p className="sample-kicker" role="status">
             <Icon name="headset" size={18}/>

@@ -7,24 +7,14 @@
 }
 :root[data-look] .cw-inner .cw-intro {display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
 .camp-chapter {
-  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,65%) 1fr;
-  align-items:center;gap:10px;overflow:hidden;min-height:181px;border-radius:23px 23px 0 0;
-  margin:calc(var(--stage-pad) * -1) calc(var(--stage-pad) * -1) 8px;
-  padding:25px var(--stage-pad);background:var(--l-card);--wash:var(--l-card);
+  display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);
+  align-items:center;gap:20px;min-height:175px;padding-bottom:6px;
 }
-.camp-scene-photo {width:100%;height:100%;position:absolute;inset:0;z-index:-2;object-fit:cover;object-position:82% 56%}
-.camp-chapter::after {
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(90deg,var(--wash) 2%,color-mix(in srgb,var(--wash) 98%,transparent) 34%,color-mix(in srgb,var(--wash) 87%,transparent) 55%,transparent 77%);
-}
-.camp-chapter .cw-lead {max-width:98%}
+.camp-chapter .cw-lead {overflow-wrap:anywhere}
 :root[data-look] .course-room .camp-chapter .cw-lead h1 {
   text-align:left;margin:5px 0;font:600 clamp(26px,2.65vw,35px)/1.35 var(--font-head);letter-spacing:-.025em;color:var(--l-ink);text-wrap:pretty
 }
 .camp-chapter .cw-lead p {color:color-mix(in srgb,var(--l-ink) 81%,transparent);font:600 18px/1.45 var(--font-body)}
-:root[data-look] .camp-lesson-pal.cw-scene-art {position:absolute;display:flex;align-items:flex-end;justify-content:center;right:12%;bottom:5px;
-  height:auto;max-height:none;width:17.8%;aspect-ratio:auto;z-index:0}
-.camp-lesson-pal .camp-buddy {filter:drop-shadow(0 5px 5px #12231e35)}
 :root[data-look] .cw-track{gap:7px;margin-bottom:9px}
 :root[data-look] .cw-track button {align-content:center;gap:7px;min-height:49px}
 :root[data-look] .cw-track button:disabled{opacity:1;color:var(--l-muted)}
@@ -91,10 +81,8 @@
   :root[data-look][data-route=ep] .app-shell main.wrap:has(.course-room){padding:10px 12px 26px}
   :root[data-look] .course-room[data-subject]{--stage-pad:14px}
   :root[data-look] .course-room[data-subject] .cw-card{border-radius:20px}
-  .camp-chapter{min-height:152px;padding-block:16px;border-radius:19px 19px 0 0;margin-bottom:0;grid-template-columns:68% 1fr}
-  :root[data-look] .camp-lesson-pal.cw-scene-art {right:3%;width:29%;max-width:126px;bottom:6%}
-  .camp-chapter .camp-scene-photo{object-position:79% center}
-  .camp-chapter:after{background:linear-gradient(90deg,var(--wash) 4%,color-mix(in srgb,var(--wash) 96%,transparent) 39%,color-mix(in srgb,var(--wash) 83%,transparent) 61%,transparent 90%)}
+  .camp-chapter{grid-template-columns:minmax(0,1fr);gap:12px;min-height:0;padding:0}
+  .camp-chapter .pic-invite {width:min(100%,430px);justify-self:center}
   :root[data-look] .course-room .camp-chapter .cw-lead h1{font-size:clamp(21px,5.8vw,26px);text-wrap:balance;margin:5px 0}
   .camp-chapter .cw-lead p{font-size:15px}
   :root[data-look] .cw-track{margin:0 0 5px;gap:4px}

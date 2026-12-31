@@ -428,6 +428,9 @@
 [data-on=true] .camp-bars i:nth-child(2n){animation-delay:-.55s}
 [data-on=true] .camp-bars i:nth-child(3){animation-delay:-.23s}
 @keyframes campEq{from{scale:1 .37}to{scale:1 1.08}}
+.camp-adaptive{display:flex;align-items:center;gap:11px;min-height:44px;cursor:pointer;padding:10px 0;border-bottom:1px solid var(--l-line);color:var(--l-ink);font:500 15px/1.4 var(--font-head)}
+.camp-adaptive small{display:block;color:var(--l-muted);font:400 14px/1.5 var(--camp-copy)}
+.camp-adaptive input{width:20px;height:20px;accent-color:var(--camp-pin);flex:none}
 :root[data-look] dialog.camp-songs {padding:0;margin:auto;width:min(435px,calc(100vw - 24px));max-height:calc(100dvh - 36px);border:0;border-radius:23px;background:var(--l-card);color:var(--l-ink);box-shadow:0 24px 80px #08192142;overscroll-behavior:contain;white-space:normal;text-align:left}
 .camp-songs::backdrop{background:#061a2080;backdrop-filter:blur(6px)}
 .camp-songs .camp-page{padding:19px 23px 25px;gap:14px}

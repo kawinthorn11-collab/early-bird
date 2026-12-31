@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { FOCUS_EVENT, TRACKS, CAMP_MUSIC, type TrackId } from './music';
 import { useStore } from './store';
 import { Icon } from './Icon';
+import { trackFor } from './ambience';
 import { avatarSrc } from './avatars';
 
 const CHOICES = [...CAMP_MUSIC, 'focus'] as const;
@@ -16,16 +17,25 @@ export const trackName = (id: TrackId) => id === 'focus' ? 'เสียงโ�
 export function MusicControls({ more = false }: { more?: boolean }) {
   const { s, setSettings } = useStore();
   const active = s.music && s.musicVol > 0;
+  const selected=trackFor(s,location.hash);
   const pick = (track: TrackId) => {
-    if (active && s.musicTrack === track) setSettings({ music: false });
-    else setSettings({ music: true, musicTrack:track, musicVol:s.musicVol || 0.35 });
+    if (active && !s.adaptiveMusic && s.musicTrack === track) setSettings({ music: false });
+    else setSettings({ music: true, adaptiveMusic:false, musicTrack:track, musicVol:s.musicVol || 0.35 });
   };
   const extra = (Object.keys(TRACKS) as TrackId[]).filter(id => !CHOICES.some(t => t === id));
   const volume = Math.round((s.musicVol || .35) * 100);
   return <>
+    <label className="camp-adaptive">
+      <input type="checkbox" checked={!!s.adaptiveMusic} onChange={e=>setSettings(e.target.checked
+        ? {adaptiveMusic:true,music:true,musicVol:s.musicVol||.35}
+        : {adaptiveMusic:false,musicTrack:selected})}/>
+      <span>เปิดและเปลี่ยนเพลงตามกิจกรรม<small>เกมใช้มาริมบา · สนทนาใช้กีตาร์ · อ่านใช้เปียโน</small>
+        {s.adaptiveMusic&&<small>เลือกเพลงด้านล่างเพื่อล็อกไว้เพลงเดียว</small>}
+      </span>
+    </label>
     <div className="camp-tracks">
       {CHOICES.map(id => {
-        const playing = active && id === s.musicTrack;
+        const playing = active && id === selected;
         return <button type="button" key={id} aria-pressed={playing} onClick={() => pick(id)}>
           <i><Icon name={playing ? 'wave' : 'play'} size={18} filled={!playing}/></i>
           <span><b>{trackName(id)}</b><small>{INFO[id]}</small></span>
@@ -34,12 +44,12 @@ export function MusicControls({ more = false }: { more?: boolean }) {
       })}
     </div>
     {more && <label className="pref-field">เสียงอื่น ๆ
-      <select value={extra.includes(s.musicTrack) ? s.musicTrack : ''}
+      <select value={extra.includes(selected) ? selected : ''}
         onChange={e => pick(e.target.value as TrackId)}>
         <option value="" disabled>บรรยากาศธรรมชาติและเพลงตามฤดูกาล</option>
         {extra.map(id => <option key={id} value={id}>{trackName(id)}</option>)}
       </select>
-      {extra.includes(s.musicTrack) && <small>{TRACKS[s.musicTrack].note_th}</small>}
+      {extra.includes(selected) && <small>{TRACKS[selected].note_th}</small>}
     </label>}
     <label className="camp-volume">
       <span>ความดัง</span>
@@ -55,7 +65,7 @@ export function FocusAudioPill() {
   const dialog = useRef<HTMLDialogElement>(null);
   const title = useId();
   const active = s.music && s.musicVol > 0;
-  const name = trackName(s.musicTrack);
+  const name = trackName(trackFor(s,location.hash));
   return <>
     <button type="button" className="camp-sound" data-on={active} aria-haspopup="dialog"
       aria-label={'เพลงประกอบ · ' + (active ? name : 'ปิด')} title="เพลงประกอบและระดับเสียง"
@@ -72,14 +82,15 @@ export function FocusAudioPill() {
         </div>
         <div className="camp-record">
           <img loading="lazy" src={avatarSrc(s.avatar,'listen', true)} alt="" width={82} height={82}/>
-          <div><strong>{active ? name : 'เลือกเพลงที่อยากฟัง'}</strong>
+          <div><strong>{active?name:s.focusAuto?'เริ่มเพลงเมื่อแตะเรียน':'เลือกเพลงที่อยากฟัง'}</strong>
             <p>เพลงจะเบาลงตอนฟังเสียงอ่าน และเงียบตอนใช้ไมค์</p>
           </div>
         </div>
         <MusicControls/>
+        {s.focusAuto&&!active&&<button className="camp-link" onClick={()=>setSettings({music:false})}>ปิดเล่นอัตโนมัติ</button>}
         <div className="camp-row">
-          <button type="button" className="camp-quiet" onClick={() => setSettings({music:false})}
-            disabled={!active && !s.focusAuto}>{active ? 'ปิดเพลง' : s.focusAuto ? 'ปิดเล่นอัตโนมัติ' : 'ปิดเสียงอยู่'}</button>
+          <button type="button" className="camp-quiet"
+            onClick={() => setSettings({music:!active,musicVol:s.musicVol||.35})}>{active?'ปิดเพลง':'เปิดเพลง'}</button>
           <button type="button" className="camp-action" onClick={() => dialog.current?.close()}>กลับไปเรียน</button>
         </div>
       </div>
@@ -100,7 +111,7 @@ export function SoundStatus({ practice }: { practice: boolean }) {
   }, []);
   useEffect(() => {
     if (s.music) set(false);
-    if (!practice || s.music || s.focusAuto !== true) return;
+    if (!practice || s.music || s.musicVol<=0 || s.focusAuto !== true) return;
     const start = (e: Event) => {
       if (!e.isTrusted || !(e.target as HTMLElement).closest('[data-start-audio]')) return;
       setSettings({ music: true });

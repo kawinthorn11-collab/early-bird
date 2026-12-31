@@ -84,6 +84,7 @@ export function PathPage({weekParam,listing=false}:{weekParam?:number; listing?:
   return <div className="path-lodge wayfinder">
     <header className="way-header"><div className="way-title"><h1>บทเรียน</h1>
         <span>{resultCount} / {LESSON_STOPS.length} ด่าน</span>
+        <a className="path-bu" href="#/plan"><Icon name="path" size={18}/>หลักสูตร BU<Icon name="next" size={14}/></a>
       </div>
       <CourseTabs active={listing?'find':'map'} week={week}/>
     </header>
@@ -110,7 +111,7 @@ export function PathPage({weekParam,listing=false}:{weekParam?:number; listing?:
           <nav className="week-nav" aria-label="เลือกสัปดาห์">
             <button className="eb-tool" disabled={week<=1} aria-label="สัปดาห์ก่อนหน้า" onClick={()=>openWeek(week-1)}><Icon name="left" size={19}/></button>
             <select aria-label="สัปดาห์" value={week} onChange={e=>openWeek(+e.target.value)}>
-              {COURSE_WEEKS.map(n=><option key={n} value={n}>สัปดาห์ {n}/{COURSE_WEEKS.length} · ผ่าน {countWeek(n)}/{PATH.filter(s=>s.week===n).length}</option>)}
+              {COURSE_WEEKS.map(n=><option key={n} value={n}>สัปดาห์ {n} / {COURSE_WEEKS.length}{countWeek(n)===PATH.filter(s=>s.week===n).length?' ✓':''}</option>)}
             </select>
             <button className="eb-tool" disabled={week>=COURSE_WEEKS.length} aria-label="สัปดาห์ถัดไป" onClick={()=>openWeek(week+1)}><Icon name="arrow" size={19}/></button>
             {week!==next.week && <button className="eb-link way-back" onClick={()=>openWeek(next.week)}>กลับสัปดาห์ที่ {next.week}</button>}

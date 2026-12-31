@@ -1,5 +1,7 @@
 import { defineConfig, loadEnv as viteEnv } from 'vite';
 import react from '@vitejs/plugin-react';
+// @ts-ignore PostCSS plugin shared with CSS fixture tests
+import {scalableType} from './scripts/scalable-type.mjs';
 import { cpSync } from 'node:fs';
 // @ts-ignore build script in plain Node
 import { stagePublicFiles } from './scripts/site-media.mjs';
@@ -36,6 +38,7 @@ function contentSecurityPolicy(mode: string) {
 }
 
 export default defineConfig(({ mode }) => ({
+  css:{postcss:{plugins:[scalableType]}},
   plugins: [
     react(),
     {

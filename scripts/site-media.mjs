@@ -78,6 +78,7 @@ export async function stagePublicFiles(dir) {
   mkdirSync(resolve(dir,'thumbs'),{recursive:true});
   const thumbs = [
     ['camp/denali.webp','denali',1152],
+    ...['aurora','dawn','snow','sunset'].map(key=>['camp/light/'+key+'.webp','light-'+key,1152]),
     ...json('content/library.json').map(b => ['books/'+b.id+'/0.jpg',b.id,300]),
     ...readdirSync(resolve(source,'camp')).filter(f=>/^(pig|shiba|husky)-.*\.webp$/.test(f))
       .map(f=>['camp/'+f,f.slice(0,-5),190]),

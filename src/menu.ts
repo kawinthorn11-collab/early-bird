@@ -2,6 +2,9 @@ import type { SymbolName } from './Icon';
 import { TITLE_COUNT } from './homeShelf';
 
 export const MORE: { to: string; mark: SymbolName; label: string; note: string }[] = [
+  { to: '/write', mark:'edit', label:'เขียนตอบที่ร้าน', note:'ฟังเสียง 60 สถานการณ์ แล้วลองเขียนคำตอบของตัวเอง' },
+  { to: '/practice', mark:'headset', label:'ฝึกภาษา', note:'เลือกฟัง พูด อ่าน เขียน เกม หรือซ้อมกับ AI' },
+  { to: '/me', mark:'user', label:'ตัวฉัน', note:'ดูผลการเรียน เป้าหมาย และเพื่อนร่วมทาง' },
   { to: '/mini', mark: 'coffee', label: 'ฝึก 3 นาที', note: 'ฟัง เติมคำ ตอบลูกค้า แล้วทวนข้อที่พลาด' },
   { to: '/books', mark: 'book', label: 'ห้องสมุด', note: `หนังสือภาษาอังกฤษ ${TITLE_COUNT} เล่ม · ยืมได้ 7 วัน` },
   { to: '/placement', mark: 'target', label: 'วัดระดับภาษา', note: 'หาจุดเริ่มของคุณด้วยแบบทดสอบ 40 ข้อ' },

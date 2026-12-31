@@ -1,5 +1,7 @@
 // A shared set of small outline marks for Early Bird's navigation and study controls.
 const paths = {
+  moon:'M20.7 14.3A9.2 9.2 0 0 1 9.7 3.2a9.2 9.2 0 1 0 11 11.1Z',
+  edit:'m14 5 5 5M4 20l1-5L16 4a2.9 2.9 0 1 1 4 4L9 19l-5 1Zm9 0h7',
   film:'M3 3h18v18H3zM7 3v18M17 3v18M3 8h4M17 8h4M3 15h4M17 15h4M7 12h10',
   pause:'M8 5v14M16 5v14',
   caption:'M3 5h18v14H3zM6 11h4m3 0h5m-12 4h7m3 0h2',

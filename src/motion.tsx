@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
-export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const reducedMotion = () => (typeof document !== 'undefined' && document.documentElement.dataset.motion === 'reduce') ||
+  (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 const ANSWER = 'au:answer';
 /** Lets characters elsewhere on the page react to a right or wrong answer without threading props through every quiz. */

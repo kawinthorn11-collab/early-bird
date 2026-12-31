@@ -55,6 +55,7 @@ export function unlockAudio() {
 if (typeof window !== 'undefined') for (const ev of ['click', 'touchend']) addEventListener(ev, unlockAudio, { capture: true });
 
 let current: HTMLAudioElement | null = null;
+export const learningAudioPlaying=()=>!!current&&!current.paused&&!current.ended&&current.readyState>=3&&current.src!==SILENT;
 let audioEpoch = 0;
 let releaseAudio: (() => void) | null = null;
 export function stopAll() {

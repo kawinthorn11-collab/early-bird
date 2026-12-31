@@ -7,6 +7,8 @@ import { downloadBackup, downloadJson, idbGet, importAll, putTogether } from './
 import {type Checkpoint, deviceKey, checkpointJson} from './checkpoints';
 import { signOutNow, useSignedIn, useMemberKey } from './membership';
 import { sfx, setSfx, HAS_SERVER } from './audio';
+import {trackFor} from './ambience';
+import {ScenePicker,DisplayComfort} from './Daylight';
 import { MusicControls, trackName } from './FocusSound';
 import { Companion } from './Companion';
 import { Icon } from './Icon';
@@ -28,7 +30,7 @@ function SoundPanel() {
       <Companion size={85} pose="listen" interactive/>
       <div aria-live="polite">
         <small>{active ? 'กำลังเล่น' : s.focusAuto ? 'เล่นเมื่อเริ่มเรียน' : 'เพลงที่เลือกไว้'}</small>
-        <strong>{trackName(s.musicTrack)}</strong>
+        <strong>{trackName(trackFor(s,location.hash))}</strong>
         {s.focusAuto && !active && <button className="camp-link" onClick={() => setSettings({music:false})}>ปิดเล่นอัตโนมัติ</button>}
       </div>
       <span className="camp-bars" aria-hidden="true"><i/><i/><i/><i/><i/></span>
@@ -59,6 +61,9 @@ function DisplayPanel() {
         {s.theme===key && <Icon name="check" size={17}/>}
       </button>)}
     </div>
+    <h3>ภาพหน้าแรก</h3>
+    <ScenePicker/>
+    <DisplayComfort/>
     <div className="pref-fields">
       <label className="pref-field">รูปแบบบทเรียน
         <select value={s.look ?? '3d'} onChange={e => setSettings({look:e.target.value as Settings['look']})}>

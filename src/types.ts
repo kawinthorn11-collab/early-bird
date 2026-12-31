@@ -68,6 +68,13 @@ export type Settings = {
   /** Friends turned on, and this learner's friend code. */
   friendsOn?: boolean;
   friendCode?: string;
+  /** Local display and listening preferences, independent of study progress. */
+  sky?: import('./ambience').Sky;
+  textScale?: 100|112|125;
+  still?: boolean;
+  adaptiveMusic?: boolean;
+  dailyMinutes?: 0|3|10|25|60;
+  nightPaper?: boolean;
   readingSize?: number;
   wideLines?: boolean;
   easyPaper?: boolean;

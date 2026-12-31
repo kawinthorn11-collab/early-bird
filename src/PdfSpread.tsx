@@ -529,7 +529,7 @@ export default function PdfSpread({ book, localCopy, onOpen, page, scale, onRead
               {blind ? (
                 <button className="ink-blind" onClick={() => hide(false)}>ฟังแล้วพูดตาม · แตะเพื่อดูข้อความ</button>
               ) : (
-                <p lang="en" className="ink-line" style={{ fontSize: (19 * scale) + 'px' }}>{renderText(snippet)}</p>
+                <p lang="en" className="ink-line" style={{ fontSize: (19 * scale/16) + 'rem' }}>{renderText(snippet)}</p>
               )}
             </div>
             {blocks.length > 1 && (

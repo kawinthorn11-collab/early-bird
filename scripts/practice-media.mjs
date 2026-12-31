@@ -28,7 +28,7 @@ export function writePracticeMedia(dir,bundle) {
     for (const path of chunk.viteMetadata?.importedCss??[]) include(path);
   };
   let entry;
-  const roots=new Set(['Today','Phrases','CampusResume','CourseMap','Episode','LessonPreview','WalkRadio','EarGame','MinuteLesson','Account','drillMedia','index.esm','index.esm2017']);
+  const roots=new Set(['Today','PracticeHub','ReplyPage','MePage','SettingsPage','Phrases','CampusResume','CourseMap','Episode','LessonPreview','WalkRadio','EarGame','MinuteLesson','Account','drillMedia','index.esm','index.esm2017']);
   for (const item of Object.values(bundle)) {
     if (item.type==='chunk') {
       if (item.isEntry) entry=item.fileName;

@@ -20,7 +20,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   if (url.pathname.endsWith('.pdf') || url.pathname.endsWith('.webm')) return;
-  const shell = req.mode === 'navigate' || req.url.endsWith('/audio/manifest.json') || url.pathname.endsWith('.json') || url.pathname.endsWith('.csv');
+  const shell = req.mode === 'navigate' || req.url.endsWith('/audio/manifest.json') || url.pathname.endsWith('.json') || url.pathname.endsWith('.csv') || url.pathname.endsWith('.webmanifest');
   e.respondWith(shell ? networkFirst(req) : cacheFirst(req));
 });
 async function networkFirst(req) {

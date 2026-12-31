@@ -124,7 +124,7 @@ export function Journal() {
   const stats:[SymbolName,string,number|string,string][]=[
     ['paw','น้องสัตว์เลี้ยง',petStatus(p).shortLabel,'/pet'],
     ['trail','บทหลัก',LESSON_STOPS.filter(stop=>p.b2?.eps[stop.id]).length,'/path'],
-    ['mountain','เดนาลี',passed,'/'],
+    ['mountain','เดนาลี',passed,'/shift'],
     ['book','อ่านจบ',Object.values(p.books??{}).filter(m=>m.finished).length,'/books'],
     ['save','คำที่เก็บ',savedWords(p).length,'/words'],
   ];

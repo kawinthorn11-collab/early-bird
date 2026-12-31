@@ -1,6 +1,7 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {useStore} from './store';
 import {Icon} from './Icon';
+import {todayISO} from './dates';
 import {go} from './ui';
 import {Companion} from './Companion';
 import {useSignedIn} from './membership';
@@ -31,16 +32,31 @@ function useSession(){
 export function PersonalStart(){
   const {pending,info,suggested,start,prior}=useSession();
   const aim=pending?.aim??(info.difficult||info.weak?suggested:prior?.aim??suggested);
-  const time=pending?.duration??prior?.duration??3;
-  return <section className="camp-paper day-strip" aria-label="แผนฝึกส่วนตัว">
+  const {p,s}=useStore();
+  const done=p.days[todayISO()]?.min??0;
+  const left=s.dailyMinutes?Math.max(0,s.dailyMinutes-done):undefined;
+  const remaining=left===undefined?undefined:[...durations].reverse().find(t=>t<=left);
+  const [choice,select]=useState<Duration>();
+  const time=pending?.duration??choice??remaining??prior?.duration??3;
+  return <section className="camp-paper day-strip today-plan" aria-label="แผนฝึกส่วนตัว">
     <div className="day-strip-copy">
       <span><Icon name="target" size={18}/>รอบของคุณ · {goals[aim]}</span>
       <p>{pending?'ทำแล้ว '+pending.cursor+' จาก '+pending.tasks.length+' ช่วง · กลับมาต่อได้เลย':reasonFor(info,aim)}</p>
+      {(s.dailyMinutes||s.focusRoutine)?<a className="day-remaining" href="#/me">
+        {left===0?'ถึงเป้าวันนี้แล้ว':left!==undefined?'อีก '+left+' นาทีถึงเป้า':'เวลาเรียน'}
+        {s.focusRoutine?' · '+s.focusRoutine:''}<Icon name="next" size={14}/>
+      </a>:null}
     </div>
-    <div className="day-actions">
-      <button className="camp-action" data-start-audio onClick={()=>pending?go('/session/run'):start(aim,time)}>
-        <Icon name="play" filled size={16}/>{pending?'ฝึกต่อ':'เริ่ม '+durationLabel(time)}</button>
-      <button className="camp-quiet" onClick={()=>go('/session')}><Icon name="clock" size={16}/>{pending?'ปรับแผน':'เลือกเวลา'}</button>
+    <div className="today-pace">
+      {!pending&&<div role="group" aria-label="เลือกระยะเวลาฝึก">
+        {durations.map(n=><button key={n} type="button" aria-label={n===.5?'30 วินาที':durationLabel(n)}
+          aria-pressed={time===n} onClick={()=>select(n)}>{durationLabel(n)}</button>)}
+      </div>}
+      <div className="day-actions">
+        <button className="camp-action" data-start-audio onClick={()=>pending?go('/session/run'):start(aim,time)}>
+          <Icon name="play" filled size={16}/>{pending?'ฝึกต่อ':'เริ่ม '+durationLabel(time)}</button>
+        <button className="camp-quiet" onClick={()=>go('/session')}><Icon name="filter" size={16}/>ปรับแผน</button>
+      </div>
     </div>
   </section>;
 }

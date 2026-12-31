@@ -1,0 +1,182 @@
+{
+  "host": {
+    "alt": "พีทกับพั้นช์อยู่ที่โต๊ะต้อนรับข้างประตูร้าน",
+    "question": "What would you say to guests as they walk in?",
+    "answer": "Welcome in! How many people are in your party?"
+  },
+  "order": {
+    "alt": "พีทเปิดเมนูให้ดู พั้นช์เตรียมจดรายการ",
+    "question": "A guest is still looking at the menu. What could you ask?",
+    "answer": "Would you like a few more minutes to decide?"
+  },
+  "refill": {
+    "alt": "พีทกำลังรินเครื่องดื่ม พั้นช์ถือถาดขนม",
+    "question": "What is Pete doing with the pitcher?",
+    "answer": "He's pouring a drink into a glass."
+  },
+  "resolve": {
+    "alt": "ทั้งคู่ก้มดูใบเสร็จที่เคาน์เตอร์ด้วยสีหน้ากังวล",
+    "question": "A guest says the total is wrong. How could you respond?",
+    "answer": "I'm sorry about that. Let me check the bill for you."
+  },
+  "kitchen": {
+    "alt": "พีทส่งจานอาหารให้พั้นช์จากครัว",
+    "question": "What comes with the burger on the plate?",
+    "answer": "It comes with a side of fries."
+  },
+  "patio": {
+    "alt": "ทั้งคู่นั่งคุยกันบนระเบียงที่มองเห็นภูเขา",
+    "question": "How can you tell the drinks are hot?",
+    "answer": "I can see steam rising from both mugs."
+  },
+  "airport": {
+    "alt": "พีทชี้ไปนอกกระจกสนามบิน พั้นช์ถือเอกสารเดินทาง",
+    "question": "What can you see beyond the plane?",
+    "answer": "There are snowy mountains in the distance."
+  },
+  "bus": {
+    "alt": "ทั้งคู่รอรถที่ป้ายตอนเย็น พีทก้มมองข้อมือ",
+    "question": "Why might Pete be checking his watch?",
+    "answer": "He might be worried about getting to work on time."
+  },
+  "rail": {
+    "alt": "พั้นช์ยกมือโบกข้างพีทที่สถานีรถไฟ",
+    "question": "How would you describe the train to a friend?",
+    "answer": "It's a long blue train with a yellow stripe."
+  },
+  "hike": {
+    "alt": "ทั้งคู่สะพายเป้เดินป่า กางแผนที่ด้วยกัน",
+    "question": "What could you ask if you were on this hike?",
+    "answer": "Which trail takes us down to the river?"
+  },
+  "lodge": {
+    "alt": "พั้นช์อยู่หลังเคาน์เตอร์ที่พัก พีทมาพร้อมกระเป๋าเดินทาง",
+    "question": "What is Punch handing the guest?",
+    "answer": "She's giving him a key to his room."
+  },
+  "market": {
+    "alt": "พีทถือถุงผัก พั้นช์เลือกผลไม้ที่ตลาด",
+    "question": "How would you ask the price of the apples?",
+    "answer": "How much are these apples per pound?"
+  },
+  "lecture": {
+    "alt": "พีทกำลังจดในห้องเรียน พั้นช์ยกมือขึ้น",
+    "question": "How could Punch ask for a simpler explanation?",
+    "answer": "Could you give us an example, please?"
+  },
+  "speech": {
+    "alt": "พั้นช์ขึ้นพูดบนเวที พีทนั่งฟังอยู่ด้านหน้า",
+    "question": "How could Punch invite questions at the end of her talk?",
+    "answer": "What would you like to know more about?"
+  },
+  "exam": {
+    "alt": "ทั้งคู่นั่งทำข้อสอบแยกโต๊ะ มีนาฬิกาติดผนัง",
+    "question": "What would you ask if you couldn't see the clock?",
+    "answer": "How much time do we have left?"
+  },
+  "library": {
+    "alt": "ทั้งคู่กำลังอ่านหนังสือเล่มใหญ่ในห้องสมุด",
+    "question": "What do you think the book is about?",
+    "answer": "It might be about mountains. I can see two big peaks."
+  },
+  "campus": {
+    "alt": "ทั้งคู่สะพายเป้ ถือสมุด และโบกมือให้กันที่มหาวิทยาลัย",
+    "question": "You meet another student before class. How do you start a conversation?",
+    "answer": "Hi, I'm Pete. What are you studying?"
+  },
+  "podcast": {
+    "alt": "ทั้งคู่สวมหูฟัง นั่งหน้าไมโครโฟนในห้องอัดเสียง",
+    "question": "What could you say if you missed the last few words?",
+    "answer": "Could you repeat the last part a little more slowly?"
+  },
+  "rain": {
+    "alt": "ทั้งคู่อยู่ใต้ร่มเดียวกันข้างโต๊ะปิกนิกที่เปียกฝน",
+    "question": "How could you suggest a change of plans?",
+    "answer": "It's pouring. Let's eat inside instead."
+  },
+  "snow": {
+    "alt": "ทั้งคู่สวมเสื้อหนาและผ้าพันคอ มองดูหิมะที่กำลังตก",
+    "question": "Describe one difference between their outfits.",
+    "answer": "Pete is wearing a red scarf, and Punch is wearing a yellow one."
+  },
+  "cafe": {
+    "alt": "พีทกับพั้นช์กำลังคุยกันที่โต๊ะริมหน้าต่าง",
+    "question": "What did the two friends get for lunch?",
+    "answer": "It looks like they both got toasted sandwiches."
+  },
+  "phone": {
+    "alt": "พั้นช์ตาโตขณะดูจอมือถือที่พีทยื่นให้ดู",
+    "question": "How does Punch seem to feel about the news?",
+    "answer": "She looks surprised. Her eyes are wide open."
+  },
+  "cabin": {
+    "alt": "ทั้งคู่นั่งมองท้องฟ้ายามค่ำผ่านหน้าต่างกระท่อม",
+    "question": "How would you describe the sky to someone back home?",
+    "answer": "There are green and purple lights above the mountains."
+  },
+  "bakery": {
+    "alt": "ทั้งคู่สวมผ้ากันเปื้อนทำขนม มีแป้งติดแก้ม",
+    "question": "What is Pete using to flatten the dough?",
+    "answer": "He's rolling it out with a rolling pin."
+  },
+  "chart": {
+    "alt": "พีทชี้กราฟแท่ง พั้นช์กำลังจดบันทึก",
+    "question": "Which bar is the tallest on this chart?",
+    "answer": "The orange bar on the far right is the tallest."
+  },
+  "interview": {
+    "alt": "พีทกับพั้นช์จับมือกันที่โต๊ะสัมภาษณ์งาน",
+    "question": "How could you end an interview politely?",
+    "answer": "Thank you for your time. I look forward to hearing from you."
+  },
+  "parcels": {
+    "alt": "พีทถือกล่อง พั้นช์ถือกระดานจดใกล้รถส่งของ",
+    "question": "Where are the boxes in relation to the van?",
+    "answer": "Some are stacked beside the van, and others are still inside."
+  },
+  "office": {
+    "alt": "พั้นช์ใช้แล็ปท็อป พีทถือกระดาษข้างเครื่องพิมพ์",
+    "question": "The printer is out of paper. What could you ask Pete to do?",
+    "answer": "Pete, could you refill the paper tray?"
+  },
+  "roster": {
+    "alt": "ทั้งคู่มองตารางเวรที่ติดกระดาษสีหลายแผ่น",
+    "question": "You need Friday off. How could you ask a coworker for help?",
+    "answer": "Could you cover my shift on Friday? I can take yours on Sunday."
+  },
+  "science": {
+    "alt": "พั้นช์ส่องต้นอ่อนด้วยแว่นขยาย พีทจดสิ่งที่สังเกตเห็น",
+    "question": "What are the two students doing in the lab?",
+    "answer": "Punch is looking closely at a plant while Pete takes notes."
+  },
+  "bike": {
+    "alt": "ทั้งคู่สวมหมวกกันน็อก ปั่นจักรยานใกล้สวนในเมือง",
+    "question": "How would you describe the route to a friend?",
+    "answer": "The path goes past some trees, with the city in the background."
+  },
+  "bridge": {
+    "alt": "ทั้งคู่มองไปทางสะพานไม้ที่ทอดข้ามลำธาร",
+    "question": "How would you give directions to the cabin?",
+    "answer": "Cross the wooden bridge and follow the path."
+  },
+  "city": {
+    "alt": "ทั้งคู่กางแผนที่ข้างถนนในเมืองที่มีรถติด",
+    "question": "Why might the two friends decide to walk?",
+    "answer": "The traffic is heavy, so walking could be faster."
+  },
+  "till": {
+    "alt": "ทั้งคู่ตรวจใบเสร็จและยอดเงินที่เคาน์เตอร์",
+    "question": "What might they be checking at the end of their shift?",
+    "answer": "They're probably checking that the receipts add up."
+  },
+  "sleep": {
+    "alt": "พีทฟุบหลับบนโต๊ะข้างกองหนังสือ พั้นช์ถือนาฬิกา",
+    "question": "What might have happened the night before?",
+    "answer": "Pete may have stayed up late studying for an exam."
+  },
+  "study": {
+    "alt": "ทั้งคู่นั่งคุยกัน มีกระดาษแผนผังความคิดบนโต๊ะ",
+    "question": "How would you invite a classmate to share another idea?",
+    "answer": "What else could we add to our plan?"
+  }
+}

@@ -601,6 +601,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                       {typeSize}
                     </div>
                     <label className="reader-set-check"><input type="checkbox" checked={!!s.wideLines} onChange={e=>setSettings({wideLines:e.target.checked})}/>เพิ่มระยะบรรทัด</label>
+                    <label className="reader-set-check"><input type="checkbox" checked={!!s.nightPaper} onChange={e=>setSettings({nightPaper:e.target.checked})}/>โหมดอ่านกลางคืน</label>
                     <label className="reader-set-check"><input type="checkbox" checked={!!s.easyPaper} onChange={e=>setSettings({easyPaper:e.target.checked})}/>กระดาษถนอมสายตา</label>
                     {!book.pdf && (
                       <>
@@ -762,7 +763,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                         <Listen line={pgText} src={pgSound} onProgress={follow(pgNum)} title="ฟังหน้านี้" />
                         <Listen line={pgText} src={pgSound} onProgress={follow(pgNum)} slow />
                       </div>
-                      <p lang="en" data-page-text={pgNum} className="ink-line" style={{ fontSize: `calc(${scale} * clamp(${pgText.length > 280 ? 18 : 21}px, 2.3vw, ${pgText.length > 280 ? 21 : 27}px))` }}>
+                      <p lang="en" data-page-text={pgNum} className="ink-line" style={{ fontSize: `calc(var(--eb-zoom,1) * ${scale} * clamp(${pgText.length > 280 ? 18 : 21}px, 2.3vw, ${pgText.length > 280 ? 21 : 27}px))` }}>
                         <Ink text={pgText} book={id} page={pgNum} context={context} usages={detail.usages?.[pgNum]} onWord={choice => wordInfo({ ...choice, page: pgNum })} />
                       </p>
                       <div className="ink-type">
@@ -855,7 +856,7 @@ function OpenBook({ book, detail, start, preview }: { book: Book; detail?: Editi
                     key={page}
                     data-page-text={page}
                     className="ink-line"
-                    style={{ fontSize: `calc(${scale} * clamp(${text.length > 280 ? 18 : 21}px, 2.4vw, ${text.length > 280 ? 21 : 29}px))` }}
+                    style={{ fontSize: `calc(var(--eb-zoom,1) * ${scale} * clamp(${text.length > 280 ? 18 : 21}px, 2.4vw, ${text.length > 280 ? 21 : 29}px))` }}
                   >
                     <Ink text={text} book={id} page={page} context={context} found={target} usages={detail?.usages?.[page]} onWord={wordInfo} />
                   </p>

@@ -105,3 +105,12 @@
  .journal-title .eb-link {min-height:28px;}
  .review-banner img { width:28%; }
 }
+
+@media(max-width:620px){
+ :root[data-look] .journal-page .journal-numbers{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px;padding-top:0}
+ :root[data-look] .journal-numbers button:first-child{grid-column:1/-1;flex-direction:row;padding:13px 10px;border-bottom:1px solid var(--l-line);gap:12px}
+ :root[data-look] .journal-numbers button:first-child span{display:flex;align-items:center;gap:10px;justify-content:center}
+ :root[data-look] .journal-numbers button:first-child b{font-size:17px;line-height:1.4}
+ :root[data-look] .journal-numbers button:nth-child(2){border-left:0}
+ :root[data-look] .journal-numbers button small{font-size:12px;white-space:normal}
+}

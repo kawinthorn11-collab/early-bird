@@ -13,6 +13,7 @@ import { pictureJobs } from './tts/picture-jobs.mjs';
 import { readerJobs } from './tts/reader-jobs.mjs';
 import { focusRecordings } from './practice-media.mjs';
 import { sharedVoice } from '../src/voiceFile.ts';
+import {chapterVoices} from './tts/chapter-voices.mjs';
 import {pairVoices} from './tts/couple-voices.mjs';
 import {roomVoices} from './rooms/voices.mjs';
 import {cinemaVoices} from './cinema/voices.mjs';
@@ -51,6 +52,21 @@ for (const pet of ['pig', 'shiba', 'husky']) {
     for (const folder of ['camp','thumbs']) expected.add(folder + '/' + pet + '-' + pose + '.webp');
   }
 }
+for(const key of ['aurora','dawn','snow','sunset']){
+  expected.add('camp/light/'+key+'.webp');
+  expected.add('thumbs/light-'+key+'.webp');
+}
+const assignments=json('content/chapter-scenes.json');
+const stories=json('content/picture-talk.json');
+const lessonIds=Object.keys(json('content/b2/fieldwork.json')).sort();
+if(lessonIds.length!==246||JSON.stringify(lessonIds)!==JSON.stringify(Object.keys(assignments).sort()))throw Error('Lesson art coverage');
+const scenes=new Set(Object.values(assignments));
+if(scenes.size!==36||Object.keys(stories).length!==scenes.size)throw Error('Scene coverage');
+for(const id of scenes){
+  if(!stories[id]?.question||!stories[id].answer||!stories[id].alt)throw Error('Picture talk '+id);
+  expected.add('camp/chapters/'+id+'.webp');
+}
+for(const {out} of chapterVoices())expected.add(out.slice('public/'.length));
 for (const track of ['cafe', 'sky', 'trail']) expected.add('camp/' + track + '.mp3');
 for (const scene of ['grammar', 'ielts', 'shift', 'slang', 'sound', 'talk', 'toeic', 'vocab']) expected.add('camp/scenes/' + scene + '.webp');
 

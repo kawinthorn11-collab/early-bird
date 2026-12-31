@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { type Episode, TRACKS, type Step } from './lessonScript';
 import type { MCQ } from './types';
-import { asset, speak, sfx, stopAll } from './audio';
+import { speak, sfx, stopAll } from './audio';
 import { Icon } from './Icon';
 import { go, scrollStudy } from './ui';
 import { Listen } from './Response';
@@ -9,6 +9,7 @@ import { useStore } from './store';
 import { lessonHeading, minutePath, stageNumber, weekRoute, LESSON_STOPS } from './path';
 import { COURSE_STEPS, courseDraft, freshRun, saveRun, stepTo, type CourseStep } from './courseProgress';
 import { clipDuration, clipTime, courseVoice, fieldNotes, type FieldNote } from './lessonMedia';
+import { PictureTalk } from './PictureTalk';
 import { Companion } from './Companion';
 import { ListenFirst } from './ListenFirst';
 import { listenAgain } from './lessonExamples';
@@ -137,14 +138,13 @@ export function CourseStage({ep, items, openClass, sheet, finish}:Props) {
       <div key={step} className="cw-inner">
         {step===0 ? <div className="cw-intro">
           <div className="camp-chapter">
-            <img src={asset('camp/scenes/' + ep.track + '.webp')} alt="" className="camp-scene-photo"/>
             <div className="cw-lead">
-            <span className="eb-kicker">{TRACKS[ep.track].th} · สัปดาห์ที่ {ep.week}</span>
-            <h1 id="cw-title" title={ep.title_th}>{heading}</h1>
-            <p lang="en">{ep.title_en}</p>
-            {prev && <small>เคยผ่านแล้ว · คะแนนสูงสุด {prev.best}%</small>}
-          </div>
-            <div className="cw-scene-art camp-lesson-pal"><Companion pose={inputReady ? 'hello' : 'listen'} size={145} /></div>
+              <span className="eb-kicker">{TRACKS[ep.track].th} · สัปดาห์ที่ {ep.week}</span>
+              <h1 id="cw-title" title={ep.title_th}>{heading}</h1>
+              <p lang="en">{ep.title_en}</p>
+              {prev && <small>เคยผ่านแล้ว · คะแนนสูงสุด {prev.best}%</small>}
+            </div>
+            <PictureTalk key={id} id={id}/>
           </div>
           <ListenFirst key={id} file={courseVoice(id)} line={note.line} question={note.question} onListen={ready} onRead={ready} accent={note}/>
           {longGoal

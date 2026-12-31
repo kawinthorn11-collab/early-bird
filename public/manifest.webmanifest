@@ -30,5 +30,28 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "id": "./",
+  "shortcuts": [
+    {
+      "name": "จัดรอบเรียน",
+      "short_name": "จัดรอบเรียน",
+      "url": "./#/session"
+    },
+    {
+      "name": "ฝึกภาษา",
+      "short_name": "ฝึกภาษา",
+      "url": "./#/practice"
+    },
+    {
+      "name": "ห้องสมุด",
+      "short_name": "ห้องสมุด",
+      "url": "./#/books"
+    },
+    {
+      "name": "สมุด 7 วัน",
+      "short_name": "สมุด 7 วัน",
+      "url": "./#/journal/os"
+    }
   ]
 }

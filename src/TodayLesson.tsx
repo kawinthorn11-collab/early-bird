@@ -3,7 +3,7 @@ import { Icon } from './Icon';
 import {petStatus} from './petCare';
 import { Companion } from './Companion';
 import { useStore } from './store';
-import { asset } from './audio';
+import {ChangeScene,Landscape,useVista} from './Daylight';
 import { episodeById } from './studyOutline';
 import { lessonHeading, stageTitle, type Stop } from './path';
 import { progressLabel, type CourseDraft } from './courseProgress';
@@ -44,16 +44,15 @@ export function TodayLesson({ next, draft, gated, done }: {
   const heading = lessonHeading(next.id, next.title);
   const [playing, setPlaying] = useState(false);
   const { s,p } = useStore();
-  const hour=new Date().getHours(),late=hour>=22||hour<6;
+  const mode=useVista();
   const returning=petStatus(p).daysMissed>=2;
   const manual=p.nest?.look?.value;
-  const pose=manual&&manual!=='auto'?manual:(manual?undefined:s.petStyle)??(late?'sleep':'hike');
+  const selected=manual&&manual!=='auto'?manual:(manual?undefined:s.petStyle);
+  const pose=selected??(s.music?'listen':returning?'hello':mode==='aurora'?'sleep':mode==='snow'?'parka':mode==='dawn'?'hello':'hike');
   const action = gated ? 'เข้าสู่ระบบเรียนต่อ' : draft ? 'เรียนต่อ' : done ? 'ทบทวนบทเรียน' : lesson ? 'เริ่มบทเรียน' : 'เริ่มสอบจำลอง';
-  return <section className="camp-hero" aria-labelledby="today-lesson-title">
-    <img className="camp-vista" src={asset('camp/denali.webp')}
-      srcSet={import.meta.env.PROD ? asset('thumbs/denali.webp') + ' 1152w, ' + asset('camp/denali.webp') + ' 2172w' : undefined}
-      sizes="(max-width: 620px) 560px, (min-width: 1250px) 1120px, 100vw"
-      alt="" width="2172" height="724" />
+  return <section className="camp-hero" data-vista={mode} aria-labelledby="today-lesson-title">
+    <Landscape mode={mode}/>
+    <ChangeScene mode={mode}/>
     <div className="camp-intro">
       <button className="camp-tag" type="button" onClick={() => go('/path')} title="ดูเส้นทางทั้งหมด">
         <Icon name="trail" size={17}/> {stageTitle(next)} <span>·</span> {next.note} <Icon name="next" size={14}/>
@@ -69,7 +68,7 @@ export function TodayLesson({ next, draft, gated, done }: {
       </div>
     </div>
     <div className="camp-traveller" data-welcome={returning}>
-      <Companion pose={playing || s.music ? 'listen' : returning?'hello':pose} size={260} interactive/>
+      <Companion pose={playing?'listen':pose} size={260} interactive/>
     </div>
   </section>;
 }
@@ -85,7 +84,7 @@ export function ShortPractices({ id }: { id?:string }) {
   return <section className="camp-practice" aria-labelledby="camp-short-title">
     <div className="camp-row">
       <h2 id="camp-short-title">ฝึกรอบสั้น</h2>
-      <button className="camp-link" onClick={() => go('/shift-loop/rescue')}>มีแค่ 30 วินาที <Icon name="arrow" size={17}/></button>
+      <button className="camp-link" onClick={() => go('/practice')}>ดูวิธีฝึกทั้งหมด <Icon name="arrow" size={17}/></button>
     </div>
     <div className="camp-games">
       {picks.map(item => <button className="camp-paper camp-game" key={item.to} data-icon={item.icon}
