@@ -1,3 +1,4 @@
+import {useStudyDay} from './useStudyDay';
 import {useEffect,useRef,useState} from 'react';
 import {go,scrollStudy} from './ui';
 import {Icon} from './Icon';
@@ -132,7 +133,7 @@ export default function MemoryDeck({source=guestAudio}:{source?:AudioSource}){
   const [run,change]=useState<Round>();
   const [browse,toggle]=useState(false);
   const [filter,select]=useState(-1);
-  const day=todayISO();
+  const day=useStudyDay();
   const guest=guestWords(p,day);
   const all=restaurant?guest.all:savedWords(p).sort(wordPriority);
   const due=restaurant?guest.due:all.filter(w=>w.due<=day&&w.memory?.last!==day);
@@ -183,6 +184,9 @@ export default function MemoryDeck({source=guestAudio}:{source?:AudioSource}){
           </button>}
           {run&&<button className="camp-quiet" onClick={()=>prep()}>ดูภาพรวม</button>}
         </div>}
+        {restaurant&&<a className="guest-notebook" href={'#/memory/guests/try'+(run&&rows[0]?.scene?'/'+rows[0].scene:'')}>
+          <Icon name="speech" size={18}/><span>วลีเดิม เรื่องใหม่</span><small>ฝึกตอบ</small><Icon name="next" size={16}/>
+        </a>}
         {!restaurant&&!run&&!!guest.all.length&&<a className="camp-link" href="#/memory/guests">
           <Icon name="headset" size={17}/>เฉพาะวลีจากร้าน · {guest.all.length} คำ <Icon name="next" size={16}/>
         </a>}
@@ -211,6 +215,7 @@ export default function MemoryDeck({source=guestAudio}:{source?:AudioSource}){
               <p lang="en">{w.meaning}</p><blockquote lang="en">{w.sentence}</blockquote>
               <Play card={w} source={source}/>
               {estimate!=null&&<small>โอกาสที่ยังจำได้โดยประมาณ {estimate}%</small>}
+              {restaurant&&<a className="guest-lab" href={'#/memory/guests/try/'+w.scene}><Icon name="speech" size={17}/>ลองใช้วลีนี้ในเรื่องใหม่<Icon name="next" size={16}/></a>}
               {!run&&<button className="camp-quiet" onClick={()=>prep({items:[w],warm:true,answers:[]})}>ซ้อมคำนี้โดยคงวันทวนเดิม</button>}
             </div>
           </details>

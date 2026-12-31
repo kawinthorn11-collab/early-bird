@@ -1,6 +1,7 @@
 import {guestClip,guestVoices} from './guestPractice';
 import sounds from '../content/voice-sounds.json';
 import {rounds,shiftAudio} from './microPractice';
+import {transferAudio} from './shiftAudio';
 import {saveRecordings, type DrillManifest} from './drillCache';
 
 // The speaking lab uses the same 18 short contrasts in both download types.
@@ -8,8 +9,14 @@ export const labSamples=Object.values(sounds).map(s=>'denali/sounds/'+s.word+'.w
 export const guestReadings=rounds.flatMap(({id})=>guestVoices.map(v=>guestClip(id,v)));
 export const guestExtras=rounds.flatMap(({id})=>
   (['line','answer','meaning'] as const).map(part=>shiftAudio(id,part)));
-const owned=[...guestReadings,...guestExtras];
-export const guestFiles=[...owned,...labSamples];
+// Preserve the original 378-file pack and keep it playable during an upgrade.
+export const guestCore=[...guestReadings,...guestExtras,...labSamples];
+export const transferRecordings=rounds.flatMap(({id})=>
+  (['line','reply'] as const).map(part=>transferAudio(id,part)));
+const owned=[...guestReadings,...guestExtras,...transferRecordings];
+export const guestFiles=[...guestCore,...transferRecordings];
+export const coreReady=(files:Set<string>)=>guestCore.every(file=>files.has(file));
+
 export const hasGuestFiles=(files:Set<string>)=>owned.some(file=>files.has(file));
 export const storedGuests=(files:Set<string>)=>hasGuestFiles(files)?guestFiles.filter(f=>files.has(f)):[];
 export function removableGuests(files:Set<string>,keepExamples:boolean){

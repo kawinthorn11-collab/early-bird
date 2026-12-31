@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {listeningPlan,taskCount} from '../src/dayPlan';
-import {guestFiles,guestReadings,guestExtras,labSamples,keepGuestAudio,packSize,storedGuests,removableGuests} from '../src/guestPack';
+import {guestFiles,guestReadings,guestCore,coreReady,transferRecordings,guestExtras,labSamples,keepGuestAudio,packSize,storedGuests,removableGuests} from '../src/guestPack';
 import {guestVoices,guestClip} from '../src/guestPractice';
 import {guestSupport} from '../scripts/practice-media.mjs';
 import {emptyProgress} from '../src/freshStart';
@@ -15,20 +15,27 @@ const at=new Date(2026,11,31,14).getTime();
 const hashes:Record<string,string>={};
 let size=0;
 for(const f of guestFiles){
-  assert.match(f,/^denali\/(?:guests|shift|sounds)\/[a-z0-9-]+\.webm$/);
+  assert.match(f,/^denali\/(?:guests|shift|sounds|transfer)\/[a-z0-9-]+\.webm$/);
   const bytes=readFileSync('public/'+f);size+=bytes.length;
   hashes[f]='sha256-'+createHash('sha256').update(bytes).digest('base64');
 }
-assert.equal(new Set(guestFiles).size,378);
-assert.equal(packSize,378);
+assert.equal(new Set(guestFiles).size,498);
+assert.equal(packSize,498);
+assert.equal(transferRecordings.length,120);
+assert.equal(guestCore.length,378);
+const oldPack=new Set(guestCore);
+assert(coreReady(oldPack));
+assert.equal(storedGuests(oldPack).length,378);
+assert(!coreReady(new Set([...guestCore.slice(1),...transferRecordings])));
+
 assert.equal(guestReadings.length,180);
 assert.deepEqual(new Set(guestExtras),new Set(guestSupport()));
 assert.equal(storedGuests(new Set(labSamples)).length,0);
 const withCourse=new Set([...guestFiles,'denali/course/C01.webm']);
 for(const file of removableGuests(withCourse,true))withCourse.delete(file);
 assert.deepEqual(withCourse,new Set([...labSamples,'denali/course/C01.webm']));
-assert.equal(removableGuests(new Set(guestFiles),false).length,378);
-assert(size<4_000_000);
+assert.equal(removableGuests(new Set(guestFiles),false).length,498);
+assert(size<5_500_000);
 const shelf=emptyProgress();
 for(const scene of rounds){
   const task={kind:'scene' as const,skill:'listen' as const,guest:'uk' as const,ref:scene.id};
@@ -82,6 +89,11 @@ const cache={async addAll(input:RequestInfo[]|Iterable<RequestInfo>){
     saved.add(f);
   }
 }};
+const upgrades:string[]=[];
+await keepGuestAudio({async addAll(requests){
+  for(const item of Array.from(requests) as Request[])upgrades.push(item.url.slice(url('').length));
+}},oldPack,hashes,()=>{},new AbortController().signal,url);
+assert.deepEqual(upgrades,transferRecordings);
 const controller=new AbortController();
 await keepGuestAudio(cache,saved,hashes,n=>{if(n>=24)controller.abort()},controller.signal,url);
 assert.equal(storedGuests(saved).length,24);

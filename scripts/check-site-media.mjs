@@ -14,6 +14,7 @@ import { readerJobs } from './tts/reader-jobs.mjs';
 import { focusRecordings,guestSupport } from './practice-media.mjs';
 import { sharedVoice } from '../src/voiceFile.ts';
 import {guestVoices} from './tts/guest-voices.mjs';
+import {transferVoices} from './tts/transfer-voices.mjs';
 import {soundVoices} from './tts/voice-samples.mjs';
 import {shiftVoices} from './tts/shift-voices.mjs';
 import {chapterVoices} from './tts/chapter-voices.mjs';
@@ -70,7 +71,7 @@ for(const id of scenes){
   expected.add('camp/chapters/'+id+'.webp');
 }
 expected.add('cmudict-LICENSE.txt');
-for(const {out} of [...shiftVoices(),...soundVoices(),...guestVoices()])expected.add(out.slice('public/'.length));
+for(const {out} of [...shiftVoices(),...soundVoices(),...guestVoices(),...transferVoices()])expected.add(out.slice('public/'.length));
 for(const {out} of chapterVoices())expected.add(out.slice('public/'.length));
 for (const track of ['cafe', 'sky', 'trail']) expected.add('camp/' + track + '.mp3');
 for (const scene of ['grammar', 'ielts', 'shift', 'slang', 'sound', 'talk', 'toeic', 'vocab']) expected.add('camp/scenes/' + scene + '.webp');
@@ -148,7 +149,7 @@ for(const b of eligible){
   }
 }
 console.log('Verified '+eligible.length+' book packs.');
-const recordings=[...expected].filter(p=>/^(?:echo|denali\/(?:course|meanings|minute|sounds|guests))\/.+\.webm$/.test(p));
+const recordings=[...expected].filter(p=>/^(?:echo|denali\/(?:course|meanings|minute|sounds|guests|transfer))\/.+\.webm$/.test(p));
 recordings.push(...focusRecordings(),...guestSupport());
 if (!recordings.length || Object.keys(practice.audio).length!==recordings.length) throw Error('Incomplete practice audio manifest');
 for (const path of recordings) {

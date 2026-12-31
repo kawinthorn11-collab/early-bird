@@ -4,38 +4,41 @@ import {useStore} from './store';
 import {Icon} from './Icon';
 import {companionId} from './avatars';
 import {canStoreDrills,DRILL_CHANGED,listDrillFiles,preparePractice} from './drillCache';
-import {packSize,storedGuests} from './guestPack';
+import {coreReady,packSize,storedGuests} from './guestPack';
 
+const noFiles=new Set<string>();
 const supported=()=>canStoreDrills()&&!!document.createElement('audio').canPlayType('audio/webm; codecs="opus"');
 
 export function useGuestDownload(){
   const online=useOnline();
-  const [state,set]=useState({count:0,ready:false});
+  const [state,set]=useState({count:0,ready:false,files:noFiles,checked:false});
   useEffect(()=>{
-    if(!supported())return;
+    if(!supported()){set({count:0,ready:false,files:noFiles,checked:true});return}
     let serial=0;
     const lookup=async()=>{
       const token=++serial;
       try{
-        const count=storedGuests(await listDrillFiles()).length;
+        const files=await listDrillFiles();
+        const count=storedGuests(files).length;
         if(token!==serial)return;
         // Warm the current screens on return visits after a release. The
         // offline path succeeds only if this build is already present.
-        const ready=count===packSize&&await preparePractice().then(()=>true,()=>false);
-        if(serial===token)set({count,ready});
-      }catch{if(serial===token)set({count:0,ready:false})}
+        const ready=coreReady(files)&&await preparePractice().then(()=>true,()=>false);
+        if(serial===token)set({count,ready,files,checked:true});
+      }catch{if(serial===token)set({count:0,ready:false,files:noFiles,checked:true})}
     };
     void lookup();
     addEventListener(DRILL_CHANGED,lookup);
     addEventListener('focus',lookup);
     return ()=>{serial++;removeEventListener(DRILL_CHANGED,lookup);removeEventListener('focus',lookup)};
   },[online]);
-  return {...state,online};
+  return {count:state.count,ready:state.ready,online,complete:state.ready&&state.count===packSize,
+    checked:state.checked,canPlay:(file:string)=>online||state.files.has(file)};
 }
 
 export function GuestDownload(){
   const {s}=useStore();
-  const {count,ready,online}=useGuestDownload();
+  const {count,ready,online,complete}=useGuestDownload();
   const [available]=useState(supported);
   const [busy,work]=useState<'save'|'stop'|'remove'>();
   const [done,report]=useState(0);
@@ -64,13 +67,14 @@ export function GuestDownload(){
   };
   return <section className="guest-download" aria-label="เก็บเสียงลูกค้าออฟไลน์">
     <div className="camp-row"><strong><Icon name={ready?'check':'download'} size={17}/>
-      {busy==='remove'?'กำลังลบเสียง':busy?'กำลังเก็บเสียง':ready?'พร้อมฝึกออฟไลน์':'ฟังได้แม้ไม่มีเน็ต'}</strong>
+      {busy==='remove'?'กำลังลบเสียง':busy?'กำลังเก็บเสียง':complete?'พร้อมฝึกออฟไลน์':ready?'ชุดเดิมใช้ออฟไลน์ได้':'ฟังได้แม้ไม่มีเน็ต'}</strong>
       <small>{busy&&busy!=='remove'?done:count} / {packSize} ไฟล์</small></div>
     {busy&&busy!=='remove'&&<progress aria-label="จำนวนไฟล์ที่เก็บแล้ว" max={packSize} value={done}/>}
     <small>{confirm?'ลบเฉพาะเสียงลูกค้าในเบราว์เซอร์นี้ ผลฝึกและด่านอื่นยังอยู่':
-      ready?'ไปที่ “วันนี้” แล้วกด “ฟังลูกค้า” ได้แม้ไม่มีเน็ต':
+      complete?'ไปที่ “วันนี้” แล้วกด “ฟังลูกค้า” ได้แม้ไม่มีเน็ต':
+        ready?'เพิ่มเสียงสำหรับสถานการณ์ใหม่อีก '+(packSize-count)+' ไฟล์ได้เมื่อมีเน็ต เสียงเดิมยังใช้ได้':
         !online?'เชื่อมต่ออินเทอร์เน็ตเพื่อเก็บไฟล์ที่เหลือ':
-          'เสียง 3.9 MB รวมตัวอย่างตอบ ทวนวลี และแยกเสียง ครั้งแรกจะเก็บหน้าฝึกกับภาพด้วย'}</small>
+          'เสียงประมาณ 5.3 MB รวมทวนวลี แยกเสียง และบทสนทนาใหม่ ครั้งแรกจะเก็บหน้าฝึกกับภาพด้วย'}</small>
     <div className="day-actions">
       {busy?busy!=='remove'&&<button type="button" className="camp-link" disabled={busy==='stop'} onClick={()=>{
         work('stop');controller.current?.abort();
@@ -78,8 +82,8 @@ export function GuestDownload(){
         <button className="camp-link" onClick={()=>ask(false)}>ยกเลิก</button>
         <button className="camp-link" onClick={()=>void change(true)}>ยืนยันลบชุดเสียงลูกค้า</button>
       </>:<>
-        {!ready&&<button className="camp-quiet" disabled={!online} onClick={()=>void change()}>
-          {count===packSize?'เตรียมหน้าฝึก':count?'เก็บเสียงต่อ':'เก็บเสียงลูกค้า'}</button>}
+        {!complete&&<button className="camp-quiet" disabled={!online} onClick={()=>void change()}>
+          {count===packSize?'เตรียมหน้าฝึก':ready?'เก็บเสียงสถานการณ์ใหม่':count?'เก็บเสียงต่อ':'เก็บเสียงลูกค้า'}</button>}
         {!!count&&<button className="camp-link" onClick={()=>{tell('');ask(true)}}><Icon name="trash" size={16}/>ลบชุดเสียงลูกค้า</button>}
       </>}
     </div>

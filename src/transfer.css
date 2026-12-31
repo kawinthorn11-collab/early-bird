@@ -1,0 +1,31 @@
+.transfer-page .camp-link{text-decoration:none}
+.transfer-page>.day-actions{justify-content:space-between}
+.transfer-intro .day-block,.transfer-end{gap:9px}
+.transfer-intro .listening-room>div,.transfer-end .listening-room>div{max-width:67%}
+.transfer-intro .day-block p,.transfer-turn blockquote{color:var(--l-ink)}
+.transfer-page blockquote{margin:0;padding-left:14px;border-left:3px solid var(--l-green)}
+.transfer-dialog{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.transfer-dialog>div{display:grid;gap:6px;justify-items:start;background:var(--l-card);border:1px solid var(--l-line);padding:13px 15px;border-radius:5px 17px 17px 17px;margin-right:6%}
+.transfer-dialog>div+div{border-radius:17px 5px 17px 17px;margin:0 0 0 6%;background:var(--l-snow-bg)}
+.transfer-dialog p{font:500 17px/1.48 var(--font-body);color:var(--l-ink)}
+.transfer-dialog mark{background:#ffdf93;color:#163332;border-radius:4px;padding:0 2px}
+.transfer-dialog .eb-play{min-height:42px}
+.transfer-source{border-top:1px solid var(--l-line)}
+.transfer-source summary{position:relative;list-style:none;cursor:pointer;padding:12px 21px 12px 0;font:500 16px/1.5 var(--font-head);color:var(--l-green)}
+.transfer-source summary::-webkit-details-marker{display:none}
+.transfer-source summary::after{position:absolute;right:0;top:12px;content:"＋"}
+.transfer-source[open] summary::after{content:"−"}
+.transfer-source :is(p,blockquote,.day-listen){margin:9px 0}
+.transfer-end ul{margin:0;padding:0;list-style:none}
+.transfer-end li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;color:var(--l-ink)}
+.transfer-end li+li{border-top:1px solid var(--l-line)}
+.transfer-end b{font:600 22px/1.3 var(--font-head);color:var(--l-green)}
+.transfer-end .day-actions,.transfer-intro .day-actions{row-gap:10px}
+.transfer-turn .day-feedback .day-actions .camp-action{flex:1}
+.transfer-turn .day-feedback .transfer-why{font:500 16px/1.55 var(--font-body);color:var(--l-ink)}
+@media(max-width:420px){
+ .transfer-turn .day-feedback{padding:12px}
+ .transfer-dialog>div{padding:10px 12px}
+ .transfer-dialog p{font-size:16px}
+ .transfer-intro .day-actions button{flex-basis:130px}
+}

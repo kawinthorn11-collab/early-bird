@@ -33,7 +33,7 @@ export function writePracticeMedia(dir,bundle) {
     for (const path of chunk.viteMetadata?.importedCss??[]) include(path);
   };
   let entry;
-  const roots=new Set(['Today','PracticeHub','Tutor','VoiceLab','ReplyPage','MePage','SettingsPage','Phrases','CampusResume','CourseMap','Episode','LessonPreview','DaySetup','DayRunner','SkillPage','MemoryDeck','WalkRadio','EarGame','MinuteLesson','Account','drillMedia','index.esm','index.esm2017']);
+  const roots=new Set(['Today','PracticeHub','Tutor','VoiceLab','ReplyPage','MePage','SettingsPage','Phrases','CampusResume','CourseMap','Episode','LessonPreview','DaySetup','DayRunner','SkillPage','MemoryDeck','ReplyChallenge','WalkRadio','EarGame','MinuteLesson','Account','drillMedia','index.esm','index.esm2017']);
   for (const item of Object.values(bundle)) {
     if (item.type==='chunk') {
       if (item.isEntry) entry=item.fileName;
@@ -45,11 +45,11 @@ export function writePracticeMedia(dir,bundle) {
   if(!matcher)throw Error('Missing offline voice matcher');
   include(matcher);
   if (!entry) throw Error('Missing app entry');
-  for (const screen of ['Today','Episode','LessonPreview','WalkRadio','MinuteLesson','VoiceLab','DaySetup','DayRunner','SkillPage','MemoryDeck']) {
+  for (const screen of ['Today','Episode','LessonPreview','WalkRadio','MinuteLesson','VoiceLab','DaySetup','DayRunner','SkillPage','MemoryDeck','ReplyChallenge']) {
     if (![...shell].some(k=>bundle[k]?.name===screen)) throw Error('Missing offline screen '+screen);
   }
   const recordings=focusRecordings();
-  for (const folder of ['echo','denali/course','denali/meanings','denali/minute','denali/sounds','denali/guests']) {
+  for (const folder of ['echo','denali/course','denali/meanings','denali/minute','denali/sounds','denali/guests','denali/transfer']) {
     for (const name of readdirSync(join(dir,folder))) {
       if (!name.endsWith('.webm')) continue;
       recordings.add(folder+'/'+name);

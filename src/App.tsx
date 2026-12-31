@@ -8,6 +8,7 @@ import { useTheme } from './useTheme';
 import { useStore, level, syncMessage } from './store';
 import { ErrorBoundary } from './ErrorBoundary';
 import { FocusFlowBar } from './StudyFocus';
+const ReplyChallenge=lazy(()=>import('./ReplyChallenge'));
 const MemoryDeck=lazy(()=>import('./MemoryDeck'));
 const MemoryPage=lazy(()=>import('./MemoryPage'));
 const CouplePage=lazy(()=>import('./CouplePage'));
@@ -222,7 +223,7 @@ export default function App() {
   const tutorFrom = useRef('');
   const route = a.replace(/[^a-z0-9-]/g, '') || 'home';
   const rolePractice = route === 'path' && b === 'roles' && !!c && (c !== 'denali' || !!d);
-  const isFocusRoute = (route==='cinema'&&!!b) || (route==='life'&&!!b) || (route==='skills'&&b==='shift') || (route==='session'&&b==='short') || (['session','skills'].includes(route)&&b==='run') || (route==='course' && !!c) || (route === 'games' && !!b) || (FOCUS_ROUTES.has(route) && (route !== 'shift' || !!b)) || rolePractice;
+  const isFocusRoute = (route==='memory'&&b==='guests'&&c==='try') || (route==='cinema'&&!!b) || (route==='life'&&!!b) || (route==='skills'&&b==='shift') || (route==='session'&&b==='short') || (['session','skills'].includes(route)&&b==='run') || (route==='course' && !!c) || (route === 'games' && !!b) || (FOCUS_ROUTES.has(route) && (route !== 'shift' || !!b)) || rolePractice;
   const inFocusStudio = isFocusRoute && !showFocusNav;
 
   useEffect(() => {
@@ -267,7 +268,7 @@ export default function App() {
     case 'privacy': page = <PrivacyPage />; break;
     case 'admin': page = <AdminPage />; break;
     case 'run': page = <QuickRun />; break;
-    case 'memory': page=b==='guests'?<MemoryDeck/>:<MemoryPage/>;break;
+    case 'memory': page=b!=='guests'?<MemoryPage/>:c==='try'?<ReplyChallenge key={d} initial={d}/>:<MemoryDeck/>;break;
     case 'lab': page=<VoiceLab initial={b} fromListening={c==='ear'&&d==='listen'} point={c==='ear'?'ear':c&&d?'phonics:'+c+':'+b+':'+d:undefined}/>;break;
     case 'life': page=<LifePage id={b}/>;break;
     case 'skills': page=b==='shift'?<CounterShift/>:<SkillPage run={b==='run'}/>;break;
@@ -308,7 +309,7 @@ export default function App() {
   const tab = tabFor(a);
   const practice = isFocusRoute || ['words', 'tutor'].includes(route);
   const hideTutorFab = ['practice','me','write','couple','cinema','memory','lab','life','session','skills','plan','calendar','advisor','ear', 'read', 'home', 'unit', 'journal', 'books', 'tutor', 'more', 'account', 'privacy', 'path', 'pet', 'ep', 'mock', 'toeic', 'placement', 'games', 'lesson', 'run', 'settings', 'friends', 'course', 'interview', 'daily', 'survival', 'calm', 'shift', 'shift-loop', 'radio'].includes(route);
-  const mountFloatingSidekick = inFocusStudio && !['cinema','life','session','skills','course', 'read', 'ear', 'ep', 'shift-loop', 'shift', 'radio', 'games'].includes(route);
+  const mountFloatingSidekick = inFocusStudio && !['memory','cinema','life','session','skills','course', 'read', 'ear', 'ep', 'shift-loop', 'shift', 'radio', 'games'].includes(route);
 
   return (
     <ErrorBoundary scope="app" resetKey={h}>

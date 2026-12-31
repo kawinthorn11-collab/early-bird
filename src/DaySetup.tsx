@@ -1,3 +1,4 @@
+import {useStudyDay} from './useStudyDay';
 import {GuestNotebookLink} from './GuestNotebookLink';
 import {GuestDownload} from './GuestDownload';
 import {guestVoices,guestLabels,type GuestVoice} from './guestPractice';
@@ -18,7 +19,8 @@ const timeNames=['แวะฟัง','สั้น ๆ','กำลังดี'
 function useSession(){
   const {p,s,update}=useStore();
   const signed=useSignedIn();
-  const info=useMemo(()=>daySignals(p),[p]);
+  const day=useStudyDay();
+  const info=useMemo(()=>daySignals(p,day),[p,day]);
   const suggested=suggestedAim(info);
   const plan=p.journey?.plan;
   const pending=plan&&!plan.closed&&plan.cursor<plan.tasks.length?plan:null;
@@ -161,7 +163,9 @@ export default function DaySetup({listening=false}:{listening?:boolean}){
         }}><Icon name="play" filled size={18}/>{replace?'เริ่มรอบใหม่แทน':'เริ่ม '+durationLabel(time)}</button>
         {(!listening||replace)&&<button className="camp-quiet" onClick={()=>replace?confirm(false):go('/radio')}><Icon name={replace?'left':'headset'} size={17}/>{replace?'ยกเลิก':'ฟังอย่างเดียว'}</button>}
       </div>
-      {listening?<><GuestNotebookLink/><GuestDownload/></>:time!==.5&&<details className="day-ai">
+      {listening?<><GuestNotebookLink/>
+        <a className="guest-lab" href="#/memory/guests/try"><Icon name="speech" size={18}/>วลีเดิม เรื่องใหม่ · ลองฟังแล้วตอบ<Icon name="next" size={16}/></a>
+        <GuestDownload/></>:time!==.5&&<details className="day-ai">
         <summary><Icon name="speech"/>ให้ Mr.Pete ช่วยเลือกทักษะ<Icon name="down" size={16}/></summary>
         <p>เมื่อกดขอคำแนะนำ จะส่งความยาวรอบ เป้าหมาย จำนวนครั้งที่ฝึกหรือพลาด รวมถึงสถิติการอ่าน ดูคลิป และฟังลูกค้าแต่ละเสียง ผ่าน 9Router ไปยัง NVIDIA NIM โดยเว้นชื่อ ข้อความแชต และเสียงส่วนตัวไว้</p>
         {!TUTOR_API||(!HAS_SERVER&&!signed)?<a href="#/account">เข้าสู่ระบบเพื่อขอคำแนะนำ</a>:

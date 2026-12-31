@@ -18,6 +18,11 @@ export const todayISO = (t: number | Date = Date.now()): ISODate => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 
+export function nextLocalDay(now:number){
+  const midnight=new Date(now);
+  return midnight.setHours(24,0,0,0);
+}
+
 const MONTHS_TH = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 /** 16 ส.ค. 2570 (Buddhist-era year, as BU's own calendar prints it). */
 export const thaiDate = (d: ISODate, withYear = true) => {
