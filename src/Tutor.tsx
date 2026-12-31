@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { HAS_SERVER, TUTOR_API, TUTOR_HEAR, TUTOR_VOICE, playBlob, speak, stopAll } from './audio';
 import { idToken } from './membership';
+import { useOnline } from './connection';
 import { go } from './ui';
 import { Icon, type SymbolName } from './Icon';
 import { Companion } from './Companion';
+import { LocalCoach } from './LocalCoach';
 import { CoachPanel } from './CoachPanel';
 import { topicSummary } from './coachTopics';
 import { tutorLesson } from './tutorContext';
@@ -95,6 +97,10 @@ function Chat({ uid, temporary, from }: { uid: string; temporary: boolean; from:
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [slow, setSlow] = useState(false);
+  const [quota,reportQuota] = useState<number>();
+  const [local,setLocal]=useState(false);
+  const [failedQuery,setFailedQuery]=useState('');
+  const online=useOnline();
   const [talk, setTalk] = useState(false);
   const [phase, setPhase] = useState<Phase>('idle');
   const end = useRef<HTMLDivElement>(null);
@@ -115,6 +121,14 @@ function Chat({ uid, temporary, from }: { uid: string; temporary: boolean; from:
 
   // the live site's Mr.Pete is for signed-in learners only (the Worker checks); the local dev server is not
   const guest = !HAS_SERVER && uid === 'guest';
+  const unavailable = guest || !TUTOR_API || !online;
+  useEffect(()=>{
+    if(!online){
+      if(talkRef.current)endTalk();
+      stop.current?.abort();
+      setLocal(true);
+    }
+  },[online]);
   const to = (ph: Phase) => { phaseRef.current = ph; setPhase(ph); };
 
   // Hydrate 3-layer memory from synced Progress.coachMemory (cross-device Mac <-> iPhone)
@@ -124,7 +138,7 @@ function Chat({ uid, temporary, from }: { uid: string; temporary: boolean; from:
     const merged = hydrateCoachMemoryFromProgress(uid, p.coachMemory);
     if ((merged.clearedAt ?? 0) > (memoryRef.current.clearedAt ?? 0)) {
       stop.current?.abort();
-      setMsgs([]); setQ(''); setErr(''); setSaved('');
+      setMsgs([]); setQ(''); setErr(''); setFailedQuery(''); setSaved('');
     }
     memoryRef.current = merged;
     setProfile(merged);
@@ -161,7 +175,7 @@ function Chat({ uid, temporary, from }: { uid: string; temporary: boolean; from:
   useEffect(() => {
     if (lesson && msgs === initial.messages) return;
     if (msgs.length) end.current?.scrollIntoView({ block: 'end' });
-  }, [msgs, err, slow, lesson, initial]);
+  }, [msgs, err, slow, lesson, initial,local]);
   const awaiting = busy && msgs.at(-1)?.role === 'assistant' && !msgs.at(-1)?.content;
   useEffect(() => {
     if (!awaiting) { setSlow(false); return; }
@@ -172,7 +186,7 @@ function Chat({ uid, temporary, from }: { uid: string; temporary: boolean; from:
 
   async function ask(text: string, voice = false, onText?: (sofar: string) => void, retry = false): Promise<string> {
     const t = text.trim();
-    if (!t || guest || busyRef.current) return '';
+    if (!t || unavailable || busyRef.current || !navigator.onLine) return '';
     const next = nextQuestion(msgsRef.current, t, retry);
     const allowTopic = !temporary && memoryRef.current.remember;
     const allowCorrection = !temporary && memoryRef.current.corrections && !STARTERS.some(s => s.message === t);
@@ -180,7 +194,11 @@ function Chat({ uid, temporary, from }: { uid: string; temporary: boolean; from:
     setMsgs([...next, { role: 'assistant', content: '' }]);
     if (!retry) setQ('');
     setErr(''); setBusy(true); busyRef.current = true;
+    setLocal(false); setFailedQuery('');
     const ac = new AbortController(); stop.current = ac;
+    let expired=false;
+    const expire=()=>{expired=true;ac.abort()};
+    let timer=window.setTimeout(expire,35000);
     let out = '';
     try {
       const token = HAS_SERVER ? null : await idToken();
@@ -196,11 +214,14 @@ function Chat({ uid, temporary, from }: { uid: string; temporary: boolean; from:
         )),
         signal: ac.signal,
       });
+      const remaining=r.headers.get('X-Tutor-Remaining');
+      if(remaining!==null&&/^\d+$/.test(remaining))reportQuota(Number(remaining));
       if (!r.ok || !r.body) throw new Error((await r.json().catch(() => null))?.error ?? `HTTP ${r.status}`);
       const rd = r.body.getReader(); const dec = new TextDecoder();
       for (;;) {
         const { done, value } = await rd.read();
         if (done) break;
+        window.clearTimeout(timer);timer=window.setTimeout(expire,20000);
         out += dec.decode(value, { stream: true });
         if (ac.signal.aborted) throw new DOMException('Stopped', 'AbortError');
         setMsgs([...next, { role: 'assistant', content: out }]);
@@ -223,14 +244,15 @@ function Chat({ uid, temporary, from }: { uid: string; temporary: boolean; from:
         setSaved(summary ? 'เก็บหัวข้อไว้ฝึกต่อในความจำแล้ว' : learned ? 'เก็บประโยคที่แก้ไว้ให้ทวนแล้ว' : '');
       }
     } catch (e) {
-      if ((e as Error).name !== 'AbortError') {
+      if (expired||(e as Error).name !== 'AbortError') {
         const reason = (e as Error).message;
-        setErr(/[ก-๙]/.test(reason) ? reason : 'ติดต่อ Mr.Pete ไม่ได้ในตอนนี้ ลองตรวจอินเทอร์เน็ตแล้วส่งอีกครั้ง');
+        setFailedQuery(t);
+        setErr(expired?'Mr.Pete ใช้เวลาตอบนาน ลองแบบฝึกด้านล่างได้เลย':/[ก-๙]/.test(reason) ? reason : 'ติดต่อ Mr.Pete ไม่ได้ในตอนนี้ ลองตรวจอินเทอร์เน็ตแล้วส่งอีกครั้ง');
       }
       if (temporary || clearedAt === memoryRef.current.clearedAt) {
         setMsgs(out.trim() ? [...next, {role:'assistant',content:out,skipTopic:true}] : next);
       }
-    } finally { setBusy(false); busyRef.current = false; stop.current = null; }
+    } finally { window.clearTimeout(timer); setBusy(false); busyRef.current = false; stop.current = null; }
     return out;
   }
 
@@ -326,7 +348,7 @@ function Chat({ uid, temporary, from }: { uid: string; temporary: boolean; from:
     if (talkRef.current && turnRef.current === turn) listen();
   }
 
-  function startTalk() { setErr(''); talkRef.current = true; setTalk(true); listen(); }
+  function startTalk() { setErr(''); setFailedQuery(''); talkRef.current = true; setTalk(true); listen(); }
   function endTalk() {
     talkRef.current = false; setTalk(false); turnRef.current++;
     stopAll(); stop.current?.abort();
@@ -369,26 +391,26 @@ function Chat({ uid, temporary, from }: { uid: string; temporary: boolean; from:
               syncLocalToCloud();
             }
             setSaved(topic ? 'เก็บหัวข้อไว้ฝึกต่อในความจำแล้ว' : '');
-            setMsgs([]); setErr(''); setQ('');
+            setMsgs([]); setErr(''); setFailedQuery(''); setQ('');
           }}>เริ่มคุยใหม่</button>}
         </div>
 
-        <div className="tutor-mode">
+        {!unavailable && <div className="tutor-mode">
           <a aria-current={!temporary ? 'page' : undefined} href="#/tutor">แชตหลัก</a>
           <a aria-current={temporary ? 'page' : undefined} href="#/tutor/quick">ซ้อมชั่วคราว</a>
           <div role="group" aria-label="รูปแบบการตอบ" className="tutor-speed">
             <button type="button" aria-pressed={tier==='fast'} onClick={() => setTier('fast')}>ตอบไว</button>
             <button type="button" aria-pressed={tier==='coach'} onClick={() => setTier('coach')}>ติวละเอียด</button>
           </div>
-        </div>
+        </div>}
 
-        {temporary && <p className="eb-note">AI เห็นเฉพาะแชตนี้ ออกจากหน้าแล้วข้อความจะหายไป ไม่นับเวลาและวันเรียน ใช้โควตาตามปกติ</p>}
+        {temporary && !unavailable && <p className="eb-note">AI เห็นเฉพาะแชตนี้ ออกจากหน้าแล้วข้อความจะหายไป ไม่นับเวลาและวันเรียน ใช้โควตาตามปกติ</p>}
 
         {!temporary && <CoachPanel panel={memoryPanel} memory={memory} uid={uid}
-          guest={uid==='guest'} busy={busy || talk} hasDraft={!!q.trim()} remember={remember}
+          guest={uid==='guest'} busy={busy || talk} hasDraft={unavailable||!!q.trim()} remember={remember}
           clear={() => {
             clearCoachMemory(uid); syncLocalToCloud();
-            setMsgs([]); setQ(''); setErr(''); setSaved('ล้างแชตและความจำแล้ว');
+            setMsgs([]); setQ(''); setErr(''); setFailedQuery(''); setSaved('ล้างแชตและความจำแล้ว');
           }}
           sync={()=>{syncLocalToCloud();setSaved('');}}
           practice={draft=>{
@@ -398,17 +420,19 @@ function Chat({ uid, temporary, from }: { uid: string; temporary: boolean; from:
           }}/>}
         {lesson && <div className="coach-lesson">
           <a href={from}><Icon name="left" size={16}/><span>กลับไปเรียน · {lesson.title_th}</span></a>
-          {!guest && <button type="button" disabled={busy || talk || !!q.trim()} onClick={()=>{
+          {!unavailable && <button type="button" disabled={busy || talk || !!q.trim()} onClick={()=>{
             setQ('Help me practice ' + lesson.title_en + ' (' + lesson.level + '). Give one short example in English. Ask me one question and wait.');
             composer.current?.focus();
           }}><Icon name="speech" size={17}/> เตรียมคำถามจากด่านนี้</button>}
         </div>}
+        {!unavailable&&!HAS_SERVER&&<p className="tutor-quota">{quota===undefined?'ใช้ AI ได้ 80 ครั้งต่อวัน':('โควตาล่าสุดเหลือ '+quota+' ครั้ง')} · เริ่มใหม่เที่ยงคืนตามเวลาไทย</p>}
         {saved && <p role="status" className="eb-note">{saved}</p>}
         {!TUTOR_API && <p className="tutor-off">แอปชุดนี้ยังไม่ได้เชื่อม Mr.Pete</p>}
-        {guest && <p className="tutor-off">Mr.Pete ใช้ได้เมื่อเข้าสู่ระบบ (ฟรี ใช้บัญชี Google ได้เลย) <button className="link" onClick={() => go('/account')}>เข้าสู่ระบบ →</button></p>}
+        {!online&&<p className="tutor-off" role="status">ออฟไลน์อยู่ ลองอ่านแทน หรือฟังเสียงที่บันทึกไว้ในเครื่องได้</p>}
+        {guest && online && <p className="tutor-off">ฝึกได้ทันที หรือคุยกับ AI ฟรีเมื่อ <button className="link" onClick={() => go('/account')}>เข้าสู่ระบบ →</button></p>}
 
         <div className="tutor-log" aria-live="polite">
-          {!msgs.length && (
+          {!msgs.length && !unavailable && (
             <div className="tutor-hi">
               <p>{q.trim() ? (temporary ? 'Send or clear your draft first' : 'ส่งหรือล้างข้อความที่พิมพ์ไว้ก่อนเลือกหัวข้อ') : temporary ? 'ลองคุยเป็นภาษาอังกฤษสักรอบ' : 'เริ่มฝึกเรื่องไหนดีครับ'}</p>
               <div className="tutor-chips" lang={temporary ? 'en' : 'th'}>
@@ -446,10 +470,14 @@ function Chat({ uid, temporary, from }: { uid: string; temporary: boolean; from:
           ))}
           {slow && awaiting && <p role="status" className="tutor-wait">กำลังรอคำตอบจาก Mr.Pete · พิมพ์คำถามถัดไปไว้ก่อนได้</p>}
           {err && <p className="tutor-err" role="alert">{err}</p>}
-          {!talk && !busy && msgs.at(-1)?.role === 'user' && <div className="eb-actions tutor-again">
+          {!unavailable && !talk && !busy && msgs.at(-1)?.role === 'user' && <div className="eb-actions tutor-again">
             <button className="eb-tool" onClick={() => ask(msgs.at(-1)!.content, false, undefined, true)}>ลองส่งคำถามเดิมอีกครั้ง</button>
             <small>ใช้โควตาเมื่อกดส่งอีกครั้ง</small>
           </div>}
+          {!busy&&!talk&&!err&&!unavailable&&<button type="button" className="camp-link quick-local-retry" aria-expanded={local}
+            onClick={()=>setLocal(!local)}><Icon name="book" size={17}/> {local?'ปิดแบบฝึก':'ฝึกจากบทเรียนโดยไม่ใช้ AI'}</button>}
+          {!busy&&!talk&&(unavailable||!!err||local)&&<LocalCoach signed={uid!=='guest'}
+            from={lesson?lesson.id:undefined} failed={err?failedQuery:undefined}/>}
           <div ref={end} />
         </div>
       </div>
@@ -464,7 +492,7 @@ function Chat({ uid, temporary, from }: { uid: string; temporary: boolean; from:
           {rec.err && <p className="tutor-err">{rec.err}</p>}
           <button onClick={endTalk}>จบการคุย</button>
         </div>
-      ) : (
+      ) : !unavailable&&(
         <form className="tutor-box" onSubmit={(e) => { e.preventDefault(); ask(q); }}>
           {canTalk && <button type="button" className="tutor-mic" onClick={startTalk} disabled={!TUTOR_API || busy || guest} aria-label="คุยกับ Mr.Pete ด้วยเสียง" title={TUTOR_HEAR ? 'คุยด้วยเสียง' : 'คุยด้วยเสียงฟรี (Web Speech)'}><Icon name="speak" size={21}/></button>}
           <textarea ref={composer} value={q} rows={2} placeholder={temporary ? 'Type a reply…' : 'ถามหรือซ้อมตอบเป็นอังกฤษ…'} aria-label="คำถามถึง Mr.Pete" maxLength={2000} disabled={!TUTOR_API || guest}
@@ -475,7 +503,7 @@ function Chat({ uid, temporary, from }: { uid: string; temporary: boolean; from:
             : <button type="submit" className="primary" disabled={!q.trim() || !TUTOR_API || guest}>ส่ง</button>}
         </form>
       )}
-      <p className="small muted tutor-terms">คำถามส่งให้ AI ซึ่งอาจตอบผิดได้ · <a href="#/privacy">ความเป็นส่วนตัว</a></p>
+      {!unavailable&&<p className="small muted tutor-terms">คำถามส่งให้ AI ซึ่งอาจตอบผิดได้ · <a href="#/privacy">ความเป็นส่วนตัว</a></p>}
     </div>
   );
 }

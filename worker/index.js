@@ -2,6 +2,7 @@ import countByUnit from '../content/campus-term-counts.json';
 import storySets from '../content/story-rounds.json';
 import firstShift from '../content/b2/first-shift.json';
 import { reportPage } from './notionJourney.js';
+import { TUTOR_LIMIT, takeQuestion, tutorInput } from './tutorQuota.js';
 import { couple } from './couple.js';
 import { circulation, publisherPdf } from './library.js';
 
@@ -369,27 +370,42 @@ async function tutor(req, env, h) {
   if (!hasTunnel && !hasCloud) return json({ error: ASLEEP }, 503, h);
   const uid = await firebaseUser(req, env);
   if (!uid) return json({ error: 'เข้าสู่ระบบก่อนนะครับ แล้วค่อยคุยกับ Mr.Pete', signin: true }, 401, h);
+  if (Number(req.headers.get('content-length'))>60000) return json({ error:'too long' },413,h);
   const body = await req.arrayBuffer();
   if (body.byteLength > 60000) return json({ error: 'too long' }, 413, h);
+  const input=tutorInput(body);
+  if(!input)return json({error:'bad request'},400,h);
+  const day=bangkokDay();
+  h={...h,'Cache-Control':'private, no-store'};
+  let used;
+  try{used=await takeQuestion(env.LIBRARY,uid,day)}
+  catch{return json({error:'ตรวจโควตาไม่ได้ชั่วคราว ลองฝึกจากบทเรียนก่อนได้ครับ'},503,h)}
+  h['X-Tutor-Remaining']=String(used===null?0:TUTOR_LIMIT-used);
+  h['Access-Control-Expose-Headers']='X-Tutor-Remaining, Retry-After';
+  if(used===null){
+    const midnight=Date.parse(day+'T00:00:00+07:00')+86400000;
+    return json({error:'วันนี้ใช้ Mr.Pete ครบ '+TUTOR_LIMIT+' ครั้งแล้ว เริ่มใหม่ตอนเที่ยงคืนตามเวลาไทยครับ'},429,
+      {...h,'Retry-After':String(Math.max(1,Math.ceil((midnight-Date.now())/1000)))});
+  }
   if (hasTunnel) {
-    let wait=3500;
-    if(hasCloud){
-      try { if(JSON.parse(new TextDecoder().decode(body))?.task==='weekly')wait=39000; }
-      catch { return json({error:'bad request'},400,h); }
-    }
+    const wait=input.weekly?39000:hasCloud?8000:28000;
+    const controller=new AbortController();
+    // Bound connection time only. A successful stream can keep playing after the deadline.
+    const timer=setTimeout(()=>controller.abort(),wait);
     let r;
     try {
       const init = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-tutor-token': env.TUTOR_TOKEN, 'x-tutor-uid': uid },
         body,
-        ...(hasCloud ? { signal: AbortSignal.timeout(wait) } : {}),
+        signal:controller.signal,
       };
       r = await fetch(`${env.TUTOR_URL.replace(/\/$/, '')}/tutor`, init);
     } catch {
       return hasCloud ? tutorCloudFallback(body, env, h) : json({ error: ASLEEP }, 503, h);
-    }
-    if (r.status >= 500 && !(r.headers.get('content-type') ?? '').includes('json')) {
+    } finally { clearTimeout(timer); }
+    if (r.status >= 500) {
+      await r.body?.cancel().catch(()=>{});
       return hasCloud ? tutorCloudFallback(body, env, h) : json({ error: ASLEEP }, 503, h);
     }
     return new Response(r.body, { status: r.status, headers: { 'Content-Type': r.headers.get('content-type') ?? 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', ...h } });

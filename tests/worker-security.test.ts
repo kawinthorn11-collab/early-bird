@@ -38,7 +38,12 @@ const jwt = async (claims: object, kid = 'k1', key = kp.privateKey) => {
   const head = enc({ alg: 'RS256', kid }), body = enc({ aud: 'earlybu', iss: 'https://securetoken.google.com/earlybu', sub: 'user-1', iat: now - 10, exp: now + 3600, ...claims });
   return `${head}.${body}.${enc(new Uint8Array(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(`${head}.${body}`))))}`;
 };
-const tEnv = { ...env, FIREBASE_PROJECT_ID: 'earlybu', TUTOR_URL: 'https://t.example/', TUTOR_TOKEN: 'x'.repeat(40) };
+let quotaCalls=0;
+const allowance={
+  prepare:()=>({bind:()=>({})}),
+  batch:async()=>[{}, {results:++quotaCalls<=80?[{used:quotaCalls}]:[]}],
+};
+const tEnv = { ...env, LIBRARY:allowance, FIREBASE_PROJECT_ID: 'earlybu', TUTOR_URL: 'https://t.example/', TUTOR_TOKEN: 'x'.repeat(40) };
 let sent: Headers | null = null;
 globalThis.fetch = async (u: unknown, init?: RequestInit) => {
   if (String(u).includes('securetoken@system')) return new Response(JSON.stringify({ keys: [pub] }));
@@ -53,6 +58,8 @@ assert.equal((await ask(tEnv, await jwt({ exp: now - 5 }))).status, 401, 'an exp
 assert.equal((await ask(tEnv, await jwt({ aud: 'another-project', iss: 'https://securetoken.google.com/another-project' }))).status, 401, 'another Firebase project is refused');
 assert.equal((await ask(tEnv, await jwt({ sub: '' }))).status, 401, 'a token without a user is refused');
 r = await ask(tEnv, await jwt({}));
+assert.equal(quotaCalls,1,'only a valid question consumes a turn');
+assert.equal(r.headers.get('X-Tutor-Remaining'),'79');
 assert.equal(await r.text(), 'Hello', 'a signed-in learner gets the answer streamed back');
 assert.equal(r.headers.get('Access-Control-Allow-Origin'), APP);
 assert.equal(sent!.get('x-tutor-token'), 'x'.repeat(40), 'the gateway token is added by the Worker');
@@ -61,5 +68,37 @@ assert.equal((await ask(tEnv, await jwt({}), 'https://evil.example')).status, 40
 assert.equal((await w.fetch(new Request('https://proxy.test/tutor/voice', { method: 'POST', headers: { Origin: APP, 'CF-Connecting-IP': '192.0.2.8', Authorization: `Bearer ${await jwt({})}` }, body: '{}' }), tEnv)).status, 400, 'the voice routes are gone');
 globalThis.fetch = async (u: unknown) => (String(u).includes('securetoken@system') ? new Response(JSON.stringify({ keys: [pub] })) : new Response('<html>tunnel gone</html>', { status: 530, headers: { 'content-type': 'text/html' } }));
 assert.equal((await ask(tEnv, await jwt({}))).status, 503, 'a dead tunnel reads as asleep');
+const configured={...tEnv,NVIDIA_API_KEY:'only-a-test-value'};
+let forwarded=0;
+globalThis.fetch=async(u:unknown)=>{
+  if(String(u).includes('securetoken@system'))return new Response(JSON.stringify({keys:[pub]}));
+  forwarded++;
+  if(String(u).startsWith('https://t.example'))return new Response('{}',{status:503,headers:{'content-type':'application/json'}});
+  return new Response('data: {"choices":[{"delta":{"content":"Ready."}}]}\n\ndata: [DONE]\n\n');
+};
+const beforeFallback=quotaCalls;
+const backup=await ask(configured,await jwt({}));
+assert.equal(await backup.text(),'Ready.');
+assert.equal(quotaCalls,beforeFallback+1);
+assert.equal(forwarded,2);
+assert.equal(backup.headers.get('x-tutor-source'),'nvidia-nim-cloud');
+const beforeBad=quotaCalls;
+const malformed=await w.fetch(new Request('https://proxy.test/tutor',{method:'POST',headers:{
+  Origin:APP,'CF-Connecting-IP':'192.0.2.7',Authorization:'Bearer '+await jwt({}),
+},body:'{"messages":[]}'}),configured);
+assert.equal(malformed.status,400);
+assert.equal(quotaCalls,beforeBad);
+assert.equal((await ask({...configured,LIBRARY:undefined},await jwt({}))).status,503);
+assert.equal(forwarded,2);
+quotaCalls=79;
+const last=await ask({...configured,TUTOR_URL:''},await jwt({}));
+assert.equal(last.status,200);
+assert.equal(last.headers.get('x-tutor-remaining'),'0');
+assert.equal(await last.text(),'Ready.');
+const empty=await ask(configured,await jwt({}));
+assert.equal(empty.status,429);
+assert.equal(empty.headers.get('x-tutor-remaining'),'0');
+assert.ok(Number(empty.headers.get('retry-after'))>=1&&Number(empty.headers.get('retry-after'))<=86400);
+assert.equal(forwarded,3);
 globalThis.fetch = prev;
 console.log('worker security tests passed');
