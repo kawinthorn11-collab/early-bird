@@ -29,3 +29,10 @@
  .transfer-dialog p{font-size:16px}
  .transfer-intro .day-actions button{flex-basis:130px}
 }
+
+.transfer-filter{display:flex;align-items:center;flex-wrap:wrap;gap:7px 13px;color:var(--l-green);font:500 16px/1.5 var(--font-head)}
+:root[data-look] .transfer-filter select{width:auto;flex:1 1 192px;min-width:0;max-width:100%;border:1px solid var(--l-line);color:var(--l-ink);background-color:var(--l-snow-bg);padding:9px 10px;font:500 16px/1.5 var(--font-head);border-radius:13px;min-height:46px}
+.transfer-progress{display:grid;gap:5px}
+.transfer-progress progress{width:100%;height:9px;accent-color:var(--l-green)}
+.transfer-end .day-actions:empty{display:none}
+.transfer-intro .day-block{border-top:1px solid var(--l-line);padding-top:12px}

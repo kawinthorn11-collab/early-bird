@@ -1,359 +1,419 @@
 {
   "welcome": {
+    "topic": "trip",
     "line": "Can I get tickets for two on the next boat?",
     "reply": "Sure. Two tickets for the next trip.",
     "other": "Sure. One ticket for the second trip.",
     "why": "“For two” tells you how many people are traveling. “Next” tells you which boat."
   },
   "menus": {
+    "topic": "table",
     "line": "I dropped my fork. Could I get another one?",
     "reply": "Of course. Here's a clean fork.",
     "other": "Of course. I'll take your plate away.",
     "why": "“One” means a fork here. They need a replacement."
   },
   "name": {
+    "topic": "people",
     "line": "My hotel reservation is under Kim, with a K.",
     "reply": "Thanks. I'll look for Kim on the guest list.",
     "other": "Thanks. I'll cancel the room for Kim.",
     "why": "“Under Kim” gives the name on the booking."
   },
   "wait": {
+    "topic": "table",
     "line": "Is the wait shorter if we eat at the counter?",
     "reply": "Yes. Two seats are ready there now.",
     "other": "Yes. The meal costs less there.",
     "why": "A shorter wait saves time. The guest asks about seating."
   },
   "view": {
+    "topic": "trip",
     "line": "Can I move to the empty seat by the window on this bus?",
     "reply": "Yes, that window seat is free.",
     "other": "Yes, there's a seat by the aisle in the front row.",
     "why": "Follow “by” to find the spot they want."
   },
   "water": {
+    "topic": "team",
     "line": "We have six runners. Can you bring six glasses of water to the finish line?",
     "reply": "I'll take a full glass to each runner.",
     "other": "I'll leave one bottle at the starting line.",
     "why": "Match the six glasses to the six runners at the finish."
   },
   "ice": {
+    "topic": "food",
     "line": "Could I get my iced tea with lemon and very little ice?",
     "reply": "One cold tea with lemon and just a little ice.",
     "other": "One hot tea with lemon and extra sugar.",
     "why": "“Very little ice” still means a cold drink."
   },
   "onions": {
+    "topic": "food",
     "line": "Could you pack the sandwich without the sauce?",
     "reply": "Sure. I'll leave the sauce off.",
     "other": "Sure. I'll spread extra sauce on it.",
     "why": "“Without” tells you which ingredient to leave out."
   },
   "recommend": {
+    "topic": "trip",
     "line": "Which short walk would you recommend for a rainy day?",
     "reply": "I'd try the covered path beside the hotel.",
     "other": "My walk took three hours yesterday.",
     "why": "The visitor wants a suggestion that works in the rain."
   },
   "together": {
+    "topic": "table",
     "line": "The photographer is ready. Do you need another minute to get dressed?",
     "reply": "Yes, please. I just need my jacket.",
     "other": "Yes, please. One more photo of the group.",
     "why": "“Another minute” gives you more time to get ready."
   },
   "check": {
+    "topic": "table",
     "line": "Can you bring the check with our dessert? Our bus is coming.",
     "reply": "I'll bring the bill and the dessert together.",
     "other": "I'll bring the bill later, after you've finished dessert.",
     "why": "Listen for “with” to get the timing right."
   },
   "napkins": {
+    "topic": "trip",
     "line": "Could you put some more ice in the cooler before we leave?",
     "reply": "I'll put some extra ice in the cooler now.",
     "other": "Sure. I'll empty it when we get back.",
     "why": "They want extra ice before the trip starts."
   },
   "refill": {
+    "topic": "issue",
     "line": "We're almost out of clean towels in the locker room.",
     "reply": "I'll bring a fresh stack right over.",
     "other": "Thanks. I'll send our spare towels to another building.",
     "why": "“Almost out of” means there are very few left."
   },
   "clear": {
+    "topic": "table",
     "line": "Everyone else is ready to go, but I'm still eating.",
     "reply": "Take your time. We'll wait for you.",
     "other": "Great. I'll take your food away now.",
     "why": "“Still” means the meal is continuing for this person."
   },
   "box": {
+    "topic": "table",
     "line": "Can I save the rest of this pizza for my roommate?",
     "reply": "Sure. I'll put the slices that are left in a box.",
     "other": "Sure. I'll heat up the whole pizza for you to finish here.",
     "why": "“The rest” means the part they haven't eaten."
   },
   "split": {
+    "topic": "table",
     "line": "Can we split the check three ways? We each have a card.",
     "reply": "I'll divide the total into three equal parts.",
     "other": "I'll put the whole amount on one card.",
     "why": "“Three ways” tells you how many payments they want."
   },
   "repeat": {
+    "topic": "food",
     "line": "I'll have the usual today, but in a larger cup.",
     "reply": "Your regular coffee in a bigger cup. Got it.",
     "other": "I'll choose a different drink in a small cup.",
     "why": "The drink stays the same. Only the size changes."
   },
   "sold": {
+    "topic": "food",
     "line": "Could I try the soup of the day before I order a bowl?",
     "reply": "I'll ask if we can bring a small taste of today's soup.",
     "other": "I'll put in an order for two full bowls right away.",
     "why": "“Try” and “before” tell you they want a taste first."
   },
   "late": {
+    "topic": "issue",
     "line": "We've been in line for quite a while. Is this the line for tickets?",
     "reply": "Yes. I'm sorry you've had such a long wait.",
     "other": "Yes. It looks like you just arrived.",
     "why": "The question is about tickets, and the guest has already waited a long time."
   },
   "allergy": {
+    "topic": "food",
     "line": "My friend has a nut allergy. Who can check the ingredients in this cake?",
     "reply": "I'll ask the kitchen manager to check with you.",
     "other": "I'll tell you when the cake was baked.",
     "why": "The guest asked for a check first. Offer to involve the kitchen before serving."
   },
   "wrong": {
+    "topic": "issue",
     "line": "I picked up someone else's backpack by mistake. Is mine still here?",
     "reply": "Let's check the name tags together.",
     "other": "I'm glad you found your own bag.",
     "why": "“By mistake” signals a mix-up. The bag belongs to another person."
   },
   "bill": {
+    "topic": "issue",
     "line": "I paid for one bus pass, but I was charged twice.",
     "reply": "Let's check both payments for the same pass.",
     "other": "Here are the two passes you ordered.",
     "why": "The rider bought one pass. The payment appears two times."
   },
   "tray": {
+    "topic": "team",
     "line": "Can you put the cups on the blue tray and leave it by the sink?",
     "reply": "The blue one by the sink. Got it.",
     "other": "I'll put them on the red one at the door.",
     "why": "Listen for two details, the color and the place."
   },
   "shift": {
+    "topic": "team",
     "line": "My shift ends at six. Could you pick me up after work?",
     "reply": "I can meet you outside at six fifteen.",
     "other": "I'll meet you before work at five.",
     "why": "“Ends” and “after” tell you the ride should be later than six."
   },
   "cover": {
+    "topic": "team",
     "line": "Could you watch my section while I help a guest outside?",
     "reply": "Sure. I'll take care of your tables until you get back.",
     "other": "Sure. I'll come outside with you.",
     "why": "Someone needs to stay and look after the tables."
   },
   "training": {
+    "topic": "table",
     "line": "I placed a takeout order online. Where do I pick it up?",
     "reply": "Online orders are ready at the side counter.",
     "other": "I'll show you to your table for dinner.",
     "why": "“Pick it up” means the customer is here to collect food."
   },
   "rush": {
+    "topic": "team",
     "line": "After you clear those tables, please bring me the clean menus.",
     "reply": "I'll take the dishes away first, then get the menus.",
     "other": "I'll bring the menus first, then take the dishes away.",
     "why": "“After” makes the order of the two jobs important."
   },
   "first": {
+    "topic": "people",
     "line": "It's my first summer here. Does it always stay light this late?",
     "reply": "Welcome! It stays light quite late in summer.",
     "other": "Welcome back! How was your summer here last year?",
     "why": "This is the first summer the speaker has spent here."
   },
   "where": {
+    "topic": "people",
     "line": "I grew up in Seoul. Where are you from?",
     "reply": "I'm from Bangkok. I grew up near the river.",
     "other": "I'm going to the train station now.",
     "why": "The speaker just shared a hometown and is asking about yours."
   },
   "hike": {
+    "topic": "trip",
     "line": "We just got back from the lake. Can we leave our wet boots here?",
     "reply": "Sure. Leave your boots on the rubber mat by the door.",
     "other": "Have a good trip to the lake tomorrow.",
     "why": "“Got back” tells you the trip has already ended."
   },
   "photo": {
+    "topic": "people",
     "line": "Would you mind holding the door while I carry these boxes?",
     "reply": "Of course. I'll hold it open for you.",
     "other": "Of course. I'll close it before you come through.",
     "why": "The person is asking for help while both hands are full."
   },
   "highchair": {
+    "topic": "table",
     "line": "Could you bring a high chair for the little one at the end of the table?",
     "reply": "I'll bring a seat for your child to that end of the table.",
     "other": "I'll bring a tall glass for the adult next to you.",
     "why": "Listen for who needs the seat and where it goes."
   },
   "patio": {
+    "topic": "table",
     "line": "Is there a shady spot on the patio for our dog?",
     "reply": "There's an outdoor table under an umbrella.",
     "other": "There's an indoor table in the sun.",
     "why": "A patio is outside. “Shady” means the spot is out of direct sunlight."
   },
   "dressing": {
+    "topic": "food",
     "line": "Can I get the gravy on the side so my fries stay crispy?",
     "reply": "I'll put it in a separate cup.",
     "other": "I'll pour the gravy over the fries.",
     "why": "The guest wants to add the gravy when they're ready."
   },
   "swap": {
+    "topic": "food",
     "line": "Could I get fruit instead of toast with my eggs?",
     "reply": "Sure. Eggs with fruit and no toast.",
     "other": "Sure. Eggs with toast and no fruit.",
     "why": "The item before “instead of” is the one they want."
   },
   "shuttle": {
+    "topic": "trip",
     "line": "If we miss the last shuttle tonight, can we book a taxi here?",
     "reply": "Yes. The front desk can help you call a cab.",
     "other": "You can take the shuttle later tonight instead.",
     "why": "“Last” means there is no later shuttle tonight. A cab is a taxi."
   },
   "vegan": {
+    "topic": "food",
     "line": "Does this soup contain dairy? Could you check with the cook?",
     "reply": "I'll ask the cook about milk, butter and cream.",
     "other": "I'll ask the cook how long the soup takes.",
     "why": "The question is about ingredients. Check with the person who made it."
   },
   "menuchange": {
+    "topic": "food",
     "line": "I saw salmon on the menu yesterday. Can I still order it today?",
     "reply": "I'll check whether we can serve salmon today.",
     "other": "I can tell you how much it cost yesterday.",
     "why": "“Still” asks whether yesterday's choice is available now."
   },
   "spicy": {
+    "topic": "food",
     "line": "Could you make the curry less spicy and keep the same portion size?",
     "reply": "I'll ask for a milder curry in the usual size.",
     "other": "I'll ask for a smaller bowl with extra chili.",
     "why": "Change the heat level and keep the amount of food the same."
   },
   "describe": {
+    "topic": "food",
     "line": "What does the berry sauce taste like? Is it sweet or sour?",
     "reply": "It's a little sweet with a sharp lemon flavor.",
     "other": "It's dark red and comes in a small cup.",
     "why": "A taste question calls for flavor words. The color and size describe appearance."
   },
   "prep": {
+    "topic": "team",
     "line": "Can you set the tables for breakfast before you fill the coffee pots?",
     "reply": "I'll put the plates and forks out first.",
     "other": "I'll fill all the coffee pots first.",
     "why": "“Before” tells you to prepare the tables first."
   },
   "stock": {
+    "topic": "team",
     "line": "How are we doing on paper cups for the afternoon rush?",
     "reply": "We have two full boxes left.",
     "other": "The afternoon rush usually starts around two.",
     "why": "The speaker wants to know how many cups are available."
   },
   "break": {
+    "topic": "trip",
     "line": "The tour leaves at three fifteen. Can you be at the gate by three?",
     "reply": "Yes. I'll be there at two fifty.",
     "other": "Yes. I'll arrive at three ten.",
     "why": "“By three” gives a deadline. Two fifty is ten minutes early."
   },
   "handoff": {
+    "topic": "team",
     "line": "The kids have their drinks, but the adults still need coffee.",
     "reply": "I'll bring coffee for the adults.",
     "other": "I'll bring the kids another round of drinks.",
     "why": "Listen after “but” to hear what is missing."
   },
   "machine": {
+    "topic": "team",
     "line": "We're out of paper in the receipt printer at the front desk.",
     "reply": "I'll get a fresh roll for the printer.",
     "other": "I'll get more pens for the sign-in sheet.",
     "why": "A receipt printer uses a roll of paper to print payment records."
   },
   "bus": {
+    "topic": "trip",
     "line": "Is there a grocery store within walking distance of the cabins?",
     "reply": "Yes. There's one five minutes away on foot.",
     "other": "Yes. There's one an hour away by car.",
     "why": "“On foot” is another way to say “walking.”"
   },
   "luggage": {
+    "topic": "people",
     "line": "Would it be possible to check out at noon instead of eleven tomorrow?",
     "reply": "Let me check whether we can extend your stay until noon.",
     "other": "I can book your checkout for ten in the morning.",
     "why": "The guest is asking politely for extra time before leaving."
   },
   "directions": {
+    "topic": "trip",
     "line": "I need to meet my group at the museum. Which bus goes there?",
     "reply": "The number four stops right outside the museum.",
     "other": "The airport express goes straight to the airport.",
     "why": "The museum is the place the speaker needs to reach."
   },
   "lost": {
+    "topic": "issue",
     "line": "I found a watch and turned it in at the front desk this morning.",
     "reply": "Thanks. I'll tell the owner where to pick it up.",
     "other": "Thanks. Are you still wearing the watch now?",
     "why": "“Turned it in” means the finder handed the watch to someone there."
   },
   "ride": {
+    "topic": "trip",
     "line": "Could you give me a ride to work? My bike has a flat tire.",
     "reply": "Sure. I can pick you up in my car.",
     "other": "Sure. We can take your bike together.",
     "why": "A ride here means traveling in someone else's vehicle."
   },
   "delay": {
+    "topic": "trip",
     "line": "We've only got ten minutes before boarding. Which snack is ready now?",
     "reply": "The fruit cups are ready to go.",
     "other": "The fresh pies take twenty minutes.",
     "why": "Compare the time they have with the time the food takes."
   },
   "cancel": {
+    "topic": "table",
     "line": "Can we share an appetizer while we decide on our main courses?",
     "reply": "Yes. I'll bring one starter with two small plates.",
     "other": "Yes. I'll bring two main courses right now.",
     "why": "“Share” means one dish for both people. A starter is an appetizer."
   },
   "complaint": {
+    "topic": "people",
     "line": "Can we sit right by the stage? We'd love to see the band up close.",
     "reply": "Two seats in the front row just opened up.",
     "other": "Two seats at the back are far from the band.",
     "why": "“Right by” means very close. Listen for “up close” as a second clue."
   },
   "refund": {
+    "topic": "issue",
     "line": "Both payments went through. Can you reverse one of the charges?",
     "reply": "I'll ask the manager to review the duplicate payment.",
     "other": "I'll ask the manager to cancel both payments.",
     "why": "“One of” means a single payment should be reviewed for a refund."
   },
   "manager": {
+    "topic": "issue",
     "line": "I'd rather speak with the supervisor in private. Is there a quiet place?",
     "reply": "I'll ask the supervisor to meet you in the side room.",
     "other": "I'll invite the whole team to join us at the counter.",
     "why": "“In private” means the person wants to speak away from the group."
   },
   "event": {
+    "topic": "people",
     "line": "Two guests might arrive late. Can we start the tour without them?",
     "reply": "I'll check whether the rest of you can leave on time.",
     "other": "I'll mark both guests as having canceled the tour.",
     "why": "“Might” shows the delay is possible. Both guests still plan to come."
   },
   "local": {
+    "topic": "food",
     "line": "Do these carrots come from local farms? I'd love to know where they're grown.",
     "reply": "I'll ask which nearby farm supplied them.",
     "other": "I'll ask when the carrots were cooked.",
     "why": "“Local” is about where the food comes from."
   },
   "tour": {
+    "topic": "trip",
     "line": "We have just an hour in town. Is there a short tour we can take?",
     "reply": "The thirty-minute walk gives you time to get back.",
     "other": "There's a two-hour trip leaving now.",
     "why": "The visitors have sixty minutes, including time to return."
   },
   "feedback": {
+    "topic": "team",
     "line": "Could you give me some feedback on how I greeted the guests?",
     "reply": "Your welcome was warm. Try speaking a little more slowly.",
     "other": "The first guests arrived at seven this morning.",
     "why": "Feedback describes what worked and suggests a way to improve."
   },
   "farewell": {
+    "topic": "people",
     "line": "The birthday note was such a lovely surprise. Thanks for making it special.",
     "reply": "You're very welcome. I'm glad you liked the note.",
     "other": "Of course. What time should I write the note tomorrow?",

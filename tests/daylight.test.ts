@@ -49,11 +49,11 @@ assert.equal(trackFor({musicTrack:'focus',adaptiveMusic:false},'/books'),'focus'
 assert.equal(trackFor({musicTrack:'focus',adaptiveMusic:true},'/books'),'sky');
 assert.equal(reducedMotion(),false);
 
-for(const route of ['#/','#/me','#/practice','#/practice/write','#/books','#/life','#/session','#/skills','#/journal/os','#/cinema','#/settings','#/pet','#/tutor/quick','#/couple/other']){
+for(const route of ['#/','#/me','#/practice','#/practice/write','#/books','#/life','#/session','#/session/voices','#/memory/guests/setup','#/memory/guests/try/a/b','#/lab/G01/link/bad','#/skills','#/journal/os','#/cinema','#/settings','#/pet','#/tutor/quick','#/couple/other']){
   assert.equal(isPracticeRoute(route),false,route);
   assert.equal(studySecond(route,100,true,true,true),false,route);
 }
-for(const route of ['#/lab','#/lab/G03','#/life/arrival','#/session/run','#/skills/run','#/cinema/window/4','#/read/9101/3','#/couple/demo','#/memory','#/write/welcome']){
+for(const route of ['#/lab','#/lab/G03','#/lab/G03/ear','#/lab/welcome/ear/listen','#/lab/G01/end/4','#/lab/napkins/link/2','#/lab/G03/stress/0','#/session/short','#/memory/guests','#/memory/guests/try','#/memory/guests/try/napkins','#/life/arrival','#/session/run','#/skills/run','#/cinema/window/4','#/read/9101/3','#/couple/demo','#/memory','#/write/welcome']){
   assert.ok(studySurface(route));
   assert.equal(studySecond(route,5000,false,true,true),true);
   assert.equal(studySecond(route,120000,false,true,true),false);
@@ -61,6 +61,10 @@ for(const route of ['#/lab','#/lab/G03','#/life/arrival','#/session/run','#/skil
   assert.equal(studySecond(route,0,true,false,true),false);
   assert.equal(studySecond(route,0,true,true,false),false);
 }
+assert.equal(studySurface('#/session/short'),'.day-round');
+assert.equal(studySurface('#/memory/guests'),'.memory-turn');
+assert.equal(studySurface('#/memory/guests/try/napkins'),'.transfer-turn');
+assert.match(studySurface('#/lab/napkins/ear/listen'),/ear-practice/);
 assert.equal(studySecond('#/books/queue',1,false,true,true),false);
 assert.equal(studySecond('#/books/queue',Infinity,true,true,true),true);
 

@@ -35,3 +35,41 @@ export function transferSummary(results:TransferResult[]){
   const help=results.filter(x=>x==='help').length;
   return {first,help,again:results.length-first-help};
 }
+
+export const transferTopics={
+  all:'รวมทุกเรื่อง',saved:'วลีที่เก็บไว้',table:'บริการที่โต๊ะ',food:'อาหารและเครื่องดื่ม',
+  team:'ทำงานเป็นทีม',trip:'เที่ยวและเดินทาง',people:'ที่พักและผู้คน',issue:'รับมือปัญหา',
+} as const;
+export type TransferTopic=keyof typeof transferTopics;
+export const topicKeys=Object.keys(transferTopics) as TransferTopic[];
+
+// Keep a short, per-tab list of public scene IDs. Never persist replies, transcripts or results.
+type TabStore=Pick<Storage,'getItem'|'setItem'>;
+const key=(member:string)=>'eb-practice-phrases-1/'+member;
+export function recentScenes(member:string|null,day:string,storage?:TabStore):string[]{
+  if(!member)return [];
+  try{
+    const record=JSON.parse((storage??sessionStorage).getItem(key(member))??'null');
+    if(!record||record.day!==day||!Array.isArray(record.ids)||record.ids.length>encounters.length)return [];
+    return Array.from(new Set<string>(record.ids.filter((id:unknown)=>typeof id==='string'&&byId.has(id))));
+  }catch{return []}
+}
+export function rememberScene(member:string|null,day:string,id:string,storage?:TabStore){
+  if(!member||!byId.has(id))return;
+  try{
+    const ids=recentScenes(member,day,storage).filter(s=>s!==id);
+    (storage??sessionStorage).setItem(key(member),JSON.stringify({day,ids:[...ids,id]}));
+  }catch{/* A blocked tab store must not stop offline practice. */}
+}
+
+// Prefer unseen items, then the least recently practiced. Explicit links always start
+// with the requested scene, even if it was already heard in another topic.
+export function topicQueue(order:string[],saved:Set<string>,topic:TransferTopic,recent:string[],target?:string){
+  const choices=order.filter(id=>topic==='all'||(topic==='saved'?saved.has(id):encounter(id)?.topic===topic));
+  const available=new Set(choices);
+  const seen=new Set(recent.filter(id=>available.has(id)));
+  const remaining=choices.filter(id=>!seen.has(id));
+  let ids=remaining.length?remaining:Array.from(seen);
+  if(target&&available.has(target))ids=[target,...ids.filter(id=>id!==target)];
+  return {ids,done:seen.size,total:choices.length};
+}

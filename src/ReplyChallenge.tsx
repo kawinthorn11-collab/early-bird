@@ -1,5 +1,8 @@
 import {useEffect,useRef,useState} from 'react';
-import {go,scrollStudy} from './ui';
+import {useMemberKey} from './membership';
+import {useStudyDay} from './useStudyDay';
+import {todayISO} from './dates';
+import {scrollStudy} from './ui';
 import {Icon} from './Icon';
 import {DinerHeader} from './DinerHeader';
 import {Listen} from './Listen';
@@ -9,16 +12,20 @@ import {useGuestDownload} from './GuestDownload';
 import {guestWords,matchesPhrase} from './guestWords';
 import {exampleKey,saveWord,clozeSentence} from './reading';
 import {shiftAudio,transferAudio} from './shiftAudio';
-import {encounter,transferOrder,transferOptions,transferResult,transferSummary,type Encounter,type TransferResult} from './transferRound';
+import {
+  encounter,transferOrder,transferOptions,transferResult,transferSummary,
+  topicKeys,transferTopics,recentScenes,rememberScene,topicQueue,
+  type Encounter,type TransferResult,type TransferTopic,
+} from './transferRound';
 import './day.css';
 import './transfer.css';
 
 const labels={first:'ตอบเองถูก',help:'ถูกเมื่อใช้ตัวช่วย',again:'ลองอีกครั้ง'};
 type TurnResult={id:string;mark:TransferResult};
-type SetOfTurns={ids:string[];answers:TurnResult[];retry:boolean;offset:number};
+type SetOfTurns={ids:string[];answers:TurnResult[];retry:boolean;next:string[]};
 
-function Exchange({pair,step,total,retry,advance,audio}:{
-  audio:ReturnType<typeof useGuestDownload>;pair:Encounter;step:number;total:number;retry:boolean;advance:(result:TurnResult)=>void;
+function Exchange({pair,step,total,retry,advance,audio,member}:{
+  member:string|null;audio:ReturnType<typeof useGuestDownload>;pair:Encounter;step:number;total:number;retry:boolean;advance:(result:TurnResult)=>void;
 }){
   const {p,update}=useStore();
   const {line,reply,why,source}=pair;
@@ -38,6 +45,7 @@ function Exchange({pair,step,total,retry,advance,audio}:{
   const pick=(text:string)=>{
     if(answer||(!heard&&!caption))return;
     stopAll();choose(text);sfx(text===reply?'ok':'no');
+    rememberScene(member,todayISO(),scene);
   };
   return <section className="camp-paper day-round transfer-turn">
     <label className="day-track">
@@ -95,49 +103,78 @@ function Exchange({pair,step,total,retry,advance,audio}:{
   </section>;
 }
 
-function Introduction({begin,audio}:{begin:(size:number)=>void;audio:ReturnType<typeof useGuestDownload>}){
+function Introduction({begin,audio,member,target}:{
+  begin:(ids:string[],size:number)=>void;audio:ReturnType<typeof useGuestDownload>;
+  member:string|null;target?:string;
+}){
   const {p}=useStore();
   const {online,complete,checked}=audio;
-  const count=guestWords(p).all.length;
+  const day=useStudyDay();
+  const [topic,select]=useState<TransferTopic>('all');
+  const saved=new Set(guestWords(p,day).all.map(w=>w.scene!));
+  const order=transferOrder(p,target,day);
+  const recent=recentScenes(member,day);
+  const active=topic==='saved'&&!saved.size?'all':topic;
+  const {ids,done,total}=topicQueue(order,saved,active,recent,active==='all'?target:undefined);
+  const count=Math.min(3,ids.length);
   return <section className="camp-paper day-builder transfer-intro">
     <DinerHeader pose="listen">
       <span className="day-eyebrow">DENALI · PRACTICE</span>
       <h1>วลีเดิม เรื่องใหม่</h1>
-      <p>ฟังแล้วลองตอบเอง</p>
-      <small>60 สถานการณ์ · ไม่ต้องใช้ไมค์</small>
+      <p>{active==='all'?'ฟังแล้วลองตอบเอง':transferTopics[active]}</p>
+      <small>{total} สถานการณ์ · ไม่ต้องใช้ไมค์</small>
     </DinerHeader>
     <div className="day-actions">
-      <button data-start-audio className="camp-action" onClick={()=>begin(3)}>เริ่ม 3 ข้อ <Icon name="next" size={16}/></button>
-      <button data-start-audio className="camp-quiet" onClick={()=>begin(1)}>ลองข้อเดียว</button>
+      <button data-start-audio className="camp-action" onClick={()=>begin(ids,count)}>
+        {done===total?'ฝึกซ้ำ':done?'ฝึกต่อ':'เริ่ม'} {count} ข้อ <Icon name="next" size={16}/>
+      </button>
+      {count>1&&<button data-start-audio className="camp-quiet" onClick={()=>begin(ids,1)}>ลองข้อเดียว</button>}
     </div>
+    <div className="transfer-filter">
+      <label htmlFor="transfer-topic">เลือกหมวด</label>
+      <select id="transfer-topic" value={active} onChange={e=>select(e.target.value as TransferTopic)}>
+        {topicKeys.filter(t=>t!=='saved'||saved.size).map(t=><option key={t} value={t}>
+          {transferTopics[t]} ({topicQueue(order,saved,t,recent).total})
+        </option>)}
+      </select>
+    </div>
+    {!!done&&<div className="transfer-progress" role="status">
+      <progress value={done} max={total} aria-label="สถานการณ์ที่ลองแล้วในหมวดนี้"/>
+      <small>วันนี้ลองแล้ว {done}/{total} เรื่องในแท็บนี้{done===total?' · ฝึกซ้ำได้ทุกเมื่อ':''}</small>
+    </div>}
     <div className="day-block">
-      <h2>{count?'ฝึกต่อจากสมุดศัพท์':'ฝึกตอบนอกบท'}</h2>
-      <p>ได้ยินคำเดิมในเรื่องใหม่ ลองพูดในใจแล้วเลือกคำตอบภาษาอังกฤษ หลังตอบจะมีเสียงตัวอย่างและคำอธิบายให้อ่านทุกข้อ</p>
-      <small>รอบนี้ไม่เปลี่ยนวันทวนหรือ XP ถ้าฟังซ้ำหรือเปิดประโยคจะนับว่าใช้ตัวช่วย</small>
+      <h2>{saved.size&&active==='all'?'ฝึกต่อจากสมุดศัพท์':'ฝึกตอบนอกบท'}</h2>
+      <p>ลองตอบในใจแล้วเลือกประโยคภาษาอังกฤษ หลังตอบจะมีเสียงตัวอย่างและคำอธิบายให้อ่าน</p>
+      <small>ฟังซ้ำหรือเปิดประโยคจะนับว่าใช้ตัวช่วย รอบนี้ไม่เปลี่ยนวันทวนหรือ XP</small>
       {!online&&checked&&!complete&&<small>ถ้ายังไม่ได้เก็บเสียงชุดใหม่ กดเปิดประโยคเพื่ออ่านแทนได้</small>}
     </div>
   </section>;
 }
 
 export default function ReplyChallenge({initial}:{initial?:string}){
-  const {p}=useStore();
+  const member=useMemberKey();
+  return <PracticeSession key={member??'pending'} member={member} initial={initial}/>;
+}
+
+function PracticeSession({initial,member}:{initial?:string;member:string|null}){
   const audio=useGuestDownload();
-  const [order]=useState(()=>transferOrder(p,initial));
+  const [target,focus]=useState(initial);
   const [round,change]=useState<SetOfTurns>();
   const index=round?.answers.length??0;
   const now=encounter(round?.ids[index]);
   const advance=(next?:SetOfTurns)=>{stopAll();change(next);scrollStudy()};
   useEffect(()=>{scrollStudy();return ()=>stopAll()},[]);
-  const begin=(size:number,offset=0)=>{
-    const ids=order.slice(offset,offset+size);
-    advance({ids,answers:[],retry:false,offset:offset+ids.length});
+  const begin=(order:string[],size:number)=>{
+    if(!order.length)return;
+    focus(undefined);
+    advance({ids:order.slice(0,size),answers:[],retry:false,next:order.slice(size)});
   };
   const missed=round?.answers.filter(t=>t.mark!=='first').map(t=>t.id)??[];
   const counts=transferSummary(round?.answers.map(t=>t.mark)??[]);
-  const left=order.length-(round?.offset??0);
+  const left=round?.next.length??0;
   return <div className="camp-page day-page transfer-page">
-    {!round?<Introduction begin={begin} audio={audio}/>:now?
-      <Exchange audio={audio} key={now.source.scene} pair={now} step={index} total={round.ids.length} retry={round.retry}
+    {!round?<Introduction begin={begin} audio={audio} member={member} target={target}/>:now?
+      <Exchange audio={audio} member={member} key={now.source.scene} pair={now} step={index} total={round.ids.length} retry={round.retry}
         advance={result=>advance({...round,answers:[...round.answers,result]})}/>:<>
       <section className="camp-paper day-builder transfer-end">
         <DinerHeader pose={missed.length?'read':'win'}>
@@ -153,9 +190,9 @@ export default function ReplyChallenge({initial}:{initial?:string}){
         <div className="day-actions">
           {!!missed.length&&<button data-start-audio className="camp-action" onClick={()=>advance({...round,ids:missed,answers:[],retry:true})}>
             ซ้อมข้อที่ยังติด {missed.length} ข้อ</button>}
-          {!!left&&<button data-start-audio className={missed.length?'camp-quiet':'camp-action'} onClick={()=>begin(3,round.offset)}>เรื่องถัดไป {Math.min(left,3)} ข้อ</button>}
-          {!left&&<button className="camp-quiet" onClick={()=>go('/memory/guests')}>กลับไปทวนวลี</button>}
+          {!!left&&<button data-start-audio className={missed.length?'camp-quiet':'camp-action'} onClick={()=>begin(round.next,3)}>เรื่องถัดไป {Math.min(left,3)} ข้อ</button>}
         </div>
+        <button className="camp-link" onClick={()=>advance()}><Icon name="left" size={16}/>เลือกหมวดอื่น</button>
       </section>
       <section className="camp-paper day-block">
         <h2>วลีในรอบนี้</h2>

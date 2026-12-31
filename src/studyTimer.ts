@@ -9,9 +9,12 @@ import {todayISO} from './dates';
 // be on screen for a minute to count, not just a matching hash.
 export function studySurface(hash:string){
   if(hash==='#/skills/shift')return '.counter-turn';
-  if(/^#\/(session\/run|skills\/run|life\/[\w-]+)$/.test(hash))return '.day-round';
-  if(/^#\/lab(?:\/[\w-]+)?$/.test(hash))return '.lab-sample,.lab-mic,.lab-results';
-  if(hash==='#/memory')return '.memory-turn';
+  if(/^#\/(session\/(?:run|short)|skills\/run|life\/[\w-]+)$/.test(hash))return '.day-round';
+  if(/^#\/lab(?:\/[\w-]+(?:\/(?:ear(?:\/listen)?|(?:end|link|stress)\/\d+))?)?$/.test(hash)){
+    return '.lab-sample,.lab-mic,.lab-results,.ear-practice';
+  }
+  if(hash==='#/memory'||hash==='#/memory/guests')return '.memory-turn';
+  if(/^#\/memory\/guests\/try(?:\/[\w-]+)?$/.test(hash))return '.transfer-turn';
   if(/^#\/cinema\/[\w-]+(?:\/\d+)?$/.test(hash))return '.film-room';
   if(/^#\/couple(?:\/demo)?$/.test(hash))return '.duet-line';
   if(/^#\/write(?:\/[\w-]+)?$/.test(hash))return '.reply-task';
