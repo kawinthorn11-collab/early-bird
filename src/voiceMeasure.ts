@@ -1,13 +1,13 @@
 import {tokens,unheard} from './speech';
 import {wavePath} from './wordCues';
 
-export type Signal={bars:string;length:number;talk:number;gaps:number;clipped:boolean;quiet:boolean;gapsAt:number[]};
+export type Signal={bars:string;length:number;talk:number;gaps:number;clipped:boolean;quiet:boolean;gapsAt:number[];onset:number;longest:number;flat:boolean};
 const clamp=(n:number,min:number,max:number)=>Math.min(max,Math.max(min,n));
 /** Level envelopes use decoded samples, in 20 ms frames. Skip the leading and
  * trailing room tone. Internal pauses count only when bounded by speech. */
-export function envelope(audio:Float32Array,rate:number):Signal{
+export function envelope(audio:Float32Array,rate:number,narrative=false):Signal{
   const duration=audio.length/rate;
-  if(!Number.isFinite(duration)||duration<.32||duration>46||rate<8000)throw Error('duration');
+  if(!Number.isFinite(duration)||duration<.32||duration>(narrative?121:46)||rate<8000)throw Error('duration');
   const size=Math.max(1,Math.round(rate*.02)), frames:number[]=[];
   let clips=0;
   for(let i=0;i<audio.length;i+=size){
@@ -30,11 +30,13 @@ export function envelope(audio:Float32Array,rate:number):Signal{
   const first=active.findIndex(Boolean),last=active.lastIndexOf(true);
   if(first<0||last-first<6)throw Error('silent');
   const gapsAt:number[]=[];
-  let gap=0;
+  let gap=0,segment=first,longest=0;
   for(let i=first;i<=last;i++){
     if(!active[i])gap++;
     else{
       if(gap>=23)gapsAt.push(Math.round((i-gap)*20)/1000);
+      // A natural breath can separate phrases. Only a longer break splits a retelling.
+      if(gap>=75){longest=Math.max(longest,i-gap-segment);segment=i}
       gap=0;
     }
   }
@@ -43,15 +45,16 @@ export function envelope(audio:Float32Array,rate:number):Signal{
     const rms=Math.max(...frames.slice(a,end));
     return clamp(Math.round(35*Math.sqrt(rms/high)),1,35).toString(36);
   }).join('');
-  return {length:duration,talk:(last-first+1)*size/rate,gaps:gapsAt.length,gapsAt,bars,
+  longest=Math.max(longest,last+1-segment);
+  return {onset:first*size/rate,longest:longest*size/rate,flat:low>high*.62,length:duration,talk:(last-first+1)*size/rate,gaps:gapsAt.length,gapsAt,bars,
     clipped:clips/audio.length>.002,quiet:high<.018};
 }
 export const voiceWave=(data:Signal)=>wavePath(data.bars);
-export async function decodeTake(blob:Blob) {
+export async function decodeTake(blob:Blob,narrative=false) {
   if(!blob.size||blob.size>6_000_000)throw Error('size');
   const context=new OfflineAudioContext(1,1,24000);
   const buffer=await context.decodeAudioData(await blob.arrayBuffer());
-  return envelope(buffer.getChannelData(0),buffer.sampleRate);
+  return envelope(buffer.getChannelData(0),buffer.sampleRate,narrative);
 }
 const easyTokens=(s:string)=>tokens(s.toLowerCase().replace(/[’]/g,"'").replaceAll("i'm","i am").replaceAll("i'd","i would")
   .replaceAll("we'll","we will").replaceAll("it's","it is").replaceAll("can't","cannot")

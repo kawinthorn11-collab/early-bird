@@ -16,6 +16,7 @@ type Feature={art:string;name:string;lead:string;to:string;cta:string;label:stri
 const features:Record<Exclude<Topic,'start'>,Feature>={
   listen:{art:'cinema/platform.webp',name:'ฟังรอบแรกแบบปิดซับ',lead:'จับให้ได้ว่าเกิดอะไรขึ้น แล้วค่อยเปิดซับเช็กคำที่ได้ยิน',to:'/cinema/platform',cta:'เปิดหนังสั้น',label:'ENGLISH CINEMA',
     options:[
+      ['/skills/shift','cutlery','ลูกค้าเปลี่ยนใจ','ฟังแยกโต๊ะ ขอรายละเอียด แล้วเล่าเรื่อง'],
       ['/radio','wave','วิทยุเดนาลี','ฟังต่อเนื่องขณะเดินทาง'],
       ['/ear','headset','ฟังแล้วเลือก','ลองจับใจความใน 3 ข้อ'],
       ['/books/queue','book','ฟังเป็นเรื่อง','เรียงคิวเรื่องสั้นได้เอง'],

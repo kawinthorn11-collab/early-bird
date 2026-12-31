@@ -5,7 +5,7 @@ import {Icon} from './Icon';
 
 export type SpokenClip=Awaited<ReturnType<ReturnType<typeof useRecorder>['stop']>>;
 /** Press to start, press to stop. A hidden tab, timeout, or unmount always releases the mic. */
-export function VoiceTry({clip,onClip,onBusy,recognize=false,limit=40,canType=true}:{canType?:boolean;clip?:SpokenClip;onClip:(clip?:SpokenClip)=>void;onBusy?:(v:boolean)=>void;recognize?:boolean;limit?:number}){
+export function VoiceTry({clip,onClip,onBusy,recognize=false,limit=40,canType=true,autoTake=0,showTime=false}:{autoTake?:number;showTime?:boolean;canType?:boolean;clip?:SpokenClip;onClip:(clip?:SpokenClip)=>void;onBusy?:(v:boolean)=>void;recognize?:boolean;limit?:number}){
   const mic=useRecorder(recognize);
   const [message,warn]=useState('');
   const [busy,lock]=useState(false);
@@ -38,6 +38,20 @@ export function VoiceTry({clip,onClip,onBusy,recognize=false,limit=40,canType=tr
     if(ok)onClip(undefined);else onBusy?.(false);
     lock(false);
   };
+  const lastAuto=useRef(0);
+  const [elapsed,setTime]=useState(0);
+  useEffect(()=>{
+    if(!autoTake||autoTake<=lastAuto.current)return;
+    lastAuto.current=autoTake;
+    void begin();
+  },[autoTake]);
+  useEffect(()=>{
+    if(!showTime||!mic.rec)return;
+    const start=performance.now();
+    setTime(0);
+    const timer=setInterval(()=>setTime(Math.floor((performance.now()-start)/1000)),500);
+    return ()=>clearInterval(timer);
+  },[showTime,mic.rec]);
   return <div className="voice-try">
     <div className="day-actions">
       <button type="button" className="camp-quiet" disabled={busy} aria-pressed={mic.rec} onClick={mic.rec?stop:begin}>
@@ -46,6 +60,7 @@ export function VoiceTry({clip,onClip,onBusy,recognize=false,limit=40,canType=tr
       {clip&&!mic.rec&&<button type="button" className="camp-link" onClick={()=>{stopAll();void playBlob(clip.blob).catch(()=>warn('เปิดเสียงที่อัดไว้ไม่ได้'))}}>
         <Icon name="play" size={15} filled/>ฟังตัวเอง · {Math.round(clip.seconds)} วิ</button>}
     </div>
+    {showTime&&mic.rec&&<small><b role="status">พูดได้เลย</b> · {elapsed} / {limit} วิ</small>}
     {!mic.rec&&!clip&&<small>{recognize?'ระบบรู้จำเสียงของเบราว์เซอร์อาจส่งเสียงไปประมวลผลภายนอก':'อัดและฟังเฉพาะบนเครื่อง'} · สูงสุด {limit} วินาที</small>}
     {(message||mic.err)&&<p role="alert">{message||'เปิดไมค์ไม่ได้ ลองตรวจสิทธิ์ไมค์'+(canType?'หรือเลือกพิมพ์':'หรือพูดเองโดยไม่อัดเสียง')}</p>}
   </div>;

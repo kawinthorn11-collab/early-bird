@@ -49,7 +49,7 @@ globalThis.fetch = async (u: unknown, init?: RequestInit) => {
   if (String(u).includes('securetoken@system')) return new Response(JSON.stringify({ keys: [pub] }));
   sent = new Headers(init?.headers); return new Response('Hello', { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8' } });
 };
-const ask = (e: object, token?: string, origin = APP) => w.fetch(new Request('https://proxy.test/tutor', { method: 'POST', headers: { Origin: origin, 'CF-Connecting-IP': '192.0.2.7', 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify({ messages: [{ role: 'user', content: 'hi' }] }) }), e);
+const ask = (e: object, token?: string, origin = APP, task = 'coach') => w.fetch(new Request('https://proxy.test/tutor', { method: 'POST', headers: { Origin: origin, 'CF-Connecting-IP': '192.0.2.7', 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify({ task, messages: [{ role: 'user', content: 'hi' }] }) }), e);
 assert.equal((await ask(env, await jwt({}))).status, 503, 'Mr.Pete is asleep when no tunnel is set');
 assert.equal((await ask(tEnv)).status, 401, 'no sign-in, no Mr.Pete');
 const other = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
@@ -91,7 +91,8 @@ assert.equal(quotaCalls,beforeBad);
 assert.equal((await ask({...configured,LIBRARY:undefined},await jwt({}))).status,503);
 assert.equal(forwarded,2);
 quotaCalls=79;
-const last=await ask({...configured,TUTOR_URL:''},await jwt({}));
+const last=await ask({...configured,TUTOR_URL:''},await jwt({}),APP,'fast');
+assert.equal(last.headers.get('x-tutor-model'),'nvidia/nemotron-3.5-lightning-30b-a3b');
 assert.equal(last.status,200);
 assert.equal(last.headers.get('x-tutor-remaining'),'0');
 assert.equal(await last.text(),'Ready.');

@@ -8,6 +8,7 @@ import {todayISO} from './dates';
 // Several hubs and their exercises share a URL. An active task must also
 // be on screen for a minute to count, not just a matching hash.
 export function studySurface(hash:string){
+  if(hash==='#/skills/shift')return '.counter-turn';
   if(/^#\/(session\/run|skills\/run|life\/[\w-]+)$/.test(hash))return '.day-round';
   if(/^#\/lab(?:\/[\w-]+)?$/.test(hash))return '.lab-sample,.lab-mic,.lab-results';
   if(hash==='#/memory')return '.memory-turn';

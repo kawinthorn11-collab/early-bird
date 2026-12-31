@@ -17,7 +17,7 @@ export type StudyPlan={
 // A single immutable result per prompt. Speech and the learner's words stay out of the log.
 export type Evidence={
   id:string;at:number;day:ISODate;topic:string;skill:Skill;band?:Band;
-  typed?:boolean;ok:boolean;help:'first'|'replay'|'hint'|'self'|'skip';kind:'day'|'check'|'life'|'voice'|'memory'|'story'|'film';
+  typed?:boolean;startMs?:number;spanMs?:number;talkMs?:number;ok:boolean;help:'first'|'replay'|'hint'|'self'|'skip';kind:'day'|'check'|'life'|'voice'|'memory'|'story'|'film'|'counter';
 };
 export type Journey={plan?:StudyPlan;check?:StudyPlan;log?:Evidence[];pref?:{at:number;aim:Aim;duration:Duration}};
 const kinds=['course','scene','fix','word','campus','check','story','film'];
@@ -33,6 +33,18 @@ function validPlan(plan:StudyPlan){
     && (plan.closed===undefined || typeof plan.closed==='boolean');
 }
 export const LOG_LIMIT=1800;
+function validTiming(e:Evidence){
+  if(e.kind!=='counter')return e.startMs===undefined&&e.spanMs===undefined&&e.talkMs===undefined;
+  const parts=/^counter:(order|clarify|retell):([a-z]{1,32}):[a-z]{1,32}$/.exec(e.topic);
+  if(!parts||e.id!==['counter',e.day,parts[2],parts[1]].join('.')||!e.band)return false;
+  const step=parts[1];
+  if(step==='order'?(e.skill!=='listen'||e.typed):e.skill!==(e.typed?'write':'speak'))return false;
+  if((step==='retell')!==(e.help==='self'))return false;
+  if(e.startMs!==undefined&&(step!=='clarify'||e.help!=='first'||!e.ok||!at(e.startMs)||e.startMs>45000))return false;
+  if(e.spanMs===undefined&&e.talkMs===undefined)return true;
+  return step==='retell'&&!e.typed&&e.talkMs!==undefined&&e.spanMs!==undefined&&at(e.talkMs)&&at(e.spanMs)
+    &&e.talkMs>=1000&&e.talkMs<=120000&&e.spanMs>0&&e.spanMs<=e.talkMs;
+}
 export function validJourney(v:unknown):v is Journey {
   const j=v as Journey;
   if(!j || typeof j!=='object' || Array.isArray(j))return false;
@@ -41,7 +53,7 @@ export function validJourney(v:unknown):v is Journey {
   if(j.pref!==undefined && !(j.pref && at(j.pref.at) && Object.hasOwn(goals,j.pref.aim) && durations.includes(j.pref.duration)))return false;
   return j.log===undefined || Array.isArray(j.log)&&j.log.length<=LOG_LIMIT&&j.log.every(e=>!!e&&id(e.id)&&at(e.at)&&isISODate(e.day)
     &&id(e.topic,256)&&Object.hasOwn(skills,e.skill)&&(e.band===undefined||levels.includes(e.band))&&typeof e.ok==='boolean'&&(e.typed===undefined||typeof e.typed==='boolean')
-    && ['first','replay','hint','self','skip'].includes(e.help)&&['day','check','life','voice','memory','story','film'].includes(e.kind));
+    && ['first','replay','hint','self','skip'].includes(e.help)&&['day','check','life','voice','memory','story','film','counter'].includes(e.kind)&&validTiming(e));
 }
 const newer=<T extends {at:number}>(a?:T,b?:T)=>!a?b:!b?a:
   a.at!==b.at?a.at>b.at?a:b:JSON.stringify(a)>JSON.stringify(b)?a:b;

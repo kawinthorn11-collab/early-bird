@@ -1,0 +1,134 @@
+import assert from 'node:assert/strict';
+import {statSync} from 'node:fs';
+import {emptyProgress} from '../src/freshStart';
+import {studySurface} from '../src/studyTimer';
+import {rounds} from '../src/microPractice';
+import {counterHelp,counterSrc,clarify,currentStep,nextTicket,orderChoices,orderLines,recorded,suggestedLevel,tickets,keyDelay} from '../src/shiftCheck';
+import {counterResult,counterReport,counterFocus} from '../src/counterStats';
+import {addDays,todayISO} from '../src/dates';
+import {levels,noteEvidence,joinJourney,validJourney} from '../src/journey';
+import {planFor,planPrompt,suggestedAim,daySignals,reasonFor} from '../src/dayPlan';
+import {defaultProfile} from '../src/profileDefaults';
+import {makeReport} from '../src/journeyReport';
+import {envelope} from '../src/voiceMeasure';
+
+assert.equal(studySurface('#/skills/shift'),'.counter-turn');
+const day=todayISO(), now=new Date(day+'T12:00:00').getTime();
+assert.equal(tickets.length,24);
+assert.equal(new Set(tickets.map(x=>x.id)).size,tickets.length);
+const files=new Set<string>();
+for(const [i,level] of levels.entries()){
+  const rooms=tickets.filter(x=>x.level===level);
+  assert.equal(rooms.length,8);
+  const positions=new Set<number>();
+  for(const s of rooms){
+    assert.ok(rounds.some(x=>x.id===s.ref),s.id);
+    assert.equal(new Set(s.options).size,3);
+    assert.equal(s.lines.length,2+i);
+    const lines=orderLines(s);
+    assert.equal(new Set(lines.map(l=>l.table)).size,i?2:1);
+    assert.equal(new Set(lines.map(l=>l.voice)).size,i?2:1);
+    assert.equal(lines.findIndex(l=>l.table!==s.table),s.otherAt);
+    const main=lines.filter(l=>l.table===s.table);
+    assert.equal(main.at(-1)!.line,s.lines.at(-1));
+    assert.deepEqual(main.map(l=>l.line),s.lines.filter((_,k)=>!i||k!==1));
+    for(const row of lines)files.add(row.src);
+    for(const part of ['ask','model','reply'] as const)files.add(counterSrc(s,part));
+    assert.equal(clarify(s.model,s),'detail');
+    for(const q of ['Could you repeat that, please?', 'Can you say it again?', 'Pardon me?', 'I did not catch that.', 'Would you mind saying that again?'])assert.equal(clarify(q,s),'again',q);
+    for(const q of ['Sure, I can do that.','yes','I will repeat your order','Please do not repeat it','I would like it again','I never asked you to repeat','What a nice place!','????','ขออีกครั้ง'])assert.equal(clarify(q,s),'try',q);
+    for(const q of ['What do you mean?','Which one did you mean?','What exactly would you like?'])assert.equal(clarify(q,s),'detail',q);
+    positions.add(orderChoices(s,day).indexOf(s.options[0]));
+    assert.deepEqual(orderChoices(s,day).sort(),s.options.slice().sort());
+  }
+  if(i)assert.equal(new Set(rooms.map(r=>r.otherAt)).size,2+i);
+  assert.ok(positions.size>=2);
+}
+assert.equal(files.size,144);
+for(const file of files)assert.ok(statSync('public/'+file).size>1250,file);
+assert.equal(counterHelp(false,1),'first');
+assert.equal(counterHelp(true,1),'hint');
+assert.equal(counterHelp(false,2),'replay');
+assert.equal(keyDelay(1200,1355,true),155);
+assert.equal(keyDelay(1200,1355,false),undefined);
+assert.equal(keyDelay(1200,60000,true),undefined);
+assert.equal(keyDelay(undefined,5500,true),undefined);
+assert.equal(keyDelay(3000,2000,true),undefined);
+
+const p=emptyProgress(),first=tickets[0];
+assert.equal(suggestedLevel(p),'A2');
+const a=counterResult(first,{step:'order',ok:false,help:'first'},now);
+assert.ok(noteEvidence(p,a));
+assert.ok(!noteEvidence(p,{...a,ok:true}));
+assert.equal(recorded(p,first,'order')?.ok,false);
+assert.equal(currentStep(p,first),'clarify');
+assert.equal(nextTicket(p,'A2').id,first.id);
+assert.equal(validJourney(p.journey),true);
+assert.equal(validJourney({log:[{...a,startMs:1}]}),false);
+assert.equal(joinJourney(p.journey,{log:[{...a,at:now+2,ok:true}]}).log?.[0].ok,false);
+const advice=daySignals(p,day,now);
+assert.equal(advice.focus?.ref,first.ref);
+assert.equal(suggestedAim(advice),'service');
+assert.ok(reasonFor(advice,'service').includes('เปลี่ยนใจ'));
+const profile=defaultProfile();
+for(const aim of ['service','sound'] as const){
+  const run=planFor(p,profile,aim,3,false,undefined,now);
+  assert.deepEqual(run.tasks[0],{kind:'scene',ref:first.ref,skill:'listen'});
+  assert.equal(run.tasks[2].ref,first.ref);
+}
+assert.ok(!planFor(p,profile,'class',10,true).tasks[0].ref.startsWith('counter:'));
+const miss=counterResult(first,{step:'clarify',typed:true,ok:false,help:'first',startMs:1250},now+1);
+assert.ok(!('startMs'in miss));
+noteEvidence(p,miss);
+assert.notEqual(nextTicket(p,'A2').id,first.id);
+assert.equal(daySignals(p).focus?.ref,'repeat');
+assert.equal(planFor(p,profile,'service',.5,false).tasks[0].ref,'repeat');
+assert.equal(counterFocus([miss,{...miss,topic:'scene:repeat',kind:'day',ok:true}]),undefined);
+const assist=counterResult(tickets[1],{step:'clarify',typed:true,ok:true,help:'hint',startMs:232},now);
+assert.ok(!('startMs'in assist));
+const voice=counterResult(first,{step:'retell',ok:true,help:'self',talkMs:45600,spanMs:18300},now);
+const write=counterResult(tickets[2],{step:'retell',ok:true,typed:true,help:'self',talkMs:8000,spanMs:5000},now);
+assert.ok(!('spanMs'in write));
+assert.ok(!validJourney({log:[{...voice,spanMs:50000}]}));
+assert.ok(!validJourney({log:[{...voice,talkMs:999999}]}));
+assert.ok(!validJourney({log:[{...write,spanMs:1}]}));
+noteEvidence(p,voice);noteEvidence(p,write);
+for(const [index,startMs] of [1100,1900,1000,5100].entries()){
+  noteEvidence(p,counterResult(tickets[index+1],{step:'clarify',ok:true,help:'first',typed:true,startMs},now+5+index*2));
+  noteEvidence(p,counterResult(tickets[index+1],{step:'order',ok:true,help:index===1?'replay':'first'},now+4+index*2));
+}
+const earlier=new Date(addDays(day,-8)+'T12:00:00').valueOf();
+noteEvidence(p,counterResult(first,{step:'clarify',ok:true,help:'first',startMs:1900},earlier));
+noteEvidence(p,counterResult(tickets[6],{step:'clarify',ok:true,help:'first',startMs:1300},now));
+assert.equal(suggestedLevel(p),'B1');
+const review=counterReport(p,7,day);
+assert.deepEqual(review.now.orders,{right:3,n:5,pct:60});
+assert.deepEqual(review.now.keys,{n:4,ms:1500});
+assert.deepEqual(review.now.voice,{n:1,ms:1300});
+assert.deepEqual(review.now.story,{n:1,best:18300});
+assert.deepEqual(review.before.voice,{n:1,ms:1900});
+assert.equal(review.now.once.n,5);
+assert.equal(review.now.helped,1);
+assert.equal(counterReport(p,30,day).now.voice.ms,1600);
+assert.ok(validJourney(p.journey));
+const body=planPrompt(daySignals(p,day,now),'service',10);
+assert.match(body,/orderChanges/);
+for(const forbidden of ['18300',first.id,first.model,'1300','45600'])assert.ok(!body.includes(forbidden));
+const report=JSON.stringify(makeReport(p,day).sections);
+assert.ok(report.includes('ตามทันตอนลูกค้าเปลี่ยนออร์เดอร์เอง 3/5'));
+assert.ok(!report.includes(first.model));
+const hz=16000;
+const sound=new Float32Array(hz*8);
+for(const [start,end] of [[.4,1.2],[2.2,3.7],[5.3,7.1]]){
+  for(let j=Math.round(start*hz);j<Math.round(end*hz);j++)sound[j]=.2*Math.sin(j*.5);
+}
+const signal=envelope(sound,hz,true);
+assert.ok(Math.abs(signal.onset-.4)<.023);
+assert.ok(Math.abs(signal.longest-3.3)<.023);
+assert.equal(signal.gaps,2);
+assert.ok(!signal.flat);
+const hum=new Float32Array(hz*62).fill(.1);
+assert.throws(()=>envelope(hum,hz));
+assert.ok(envelope(hum,hz,true).flat);
+assert.throws(()=>envelope(new Float32Array(hz*122),hz,true));
+console.log('Counter shifts · 24 tickets, 144 voices, interruption, separate metrics, opt-in and next plan OK');

@@ -1,3 +1,4 @@
+import {counterFocus,counterReport} from './counterStats';
 import {addDays, todayISO} from './dates';
 import {continueAt, LESSON_STOPS} from './path';
 import {episodeById} from './studyOutline';
@@ -27,18 +28,26 @@ export function daySignals(p:Progress,day=todayISO(),now=Date.now()){
   const pending=Object.values(p.srs).filter(r=>r.due<=now);
   const done=Object.entries(p.days).filter(([d])=>d>=addDays(day,-6)&&d<=day).flatMap(([,v])=>v.done);
   const mistakes=fixesFor(p);
+  const counter=counterReport(p,7,day).now;
+  const focus=counterFocus(recent);
+  const books=Object.values(p.books??{});
+  const inWeek=(v:string)=>v>=addDays(day,-6)&&v<=day;
   return {weak:weak??(top.misses>=2?top.skill:undefined),counts,
     difficult:words.filter(x=>x.due<=day&&x.difficult).length,
     words:words.filter(x=>x.due<=day).length,recall:dueStages(p,day).length,
     due:pending.length,repairs:mistakes.length,repeat:mistakes[0]?.count??0,
     bu:Object.values(p.campusRuns??{}).filter(x=>x.draft).length,
-    pages:Object.values(p.books??{}).filter(m=>todayISO(m.at)>=addDays(day,-6)).length,
-    clips:done.filter(v=>v.startsWith('clip-')).length,finished:done.filter(v=>v.startsWith('journey:')).length,
+    booksOpened:books.filter(m=>inWeek(todayISO(m.at))).length,
+    booksFinished:books.filter(m=>m.finished&&inWeek(m.finished)).length,
+    clips:new Set(done.filter(v=>v.startsWith('clip-'))).size,
+    filmRetells:new Set(done.filter(v=>v.startsWith('film-retell-'))).size,
+    counter,focus:focus&&rounds.some(stage=>stage.id===focus.ref)?focus:undefined,
     spoken:recent.filter(e=>e.skill==='speak'&&!e.typed&&e.help!=='skip').length};
 }
 export type DaySignals=ReturnType<typeof daySignals>;
 export function suggestedAim(info:DaySignals):Aim{
   if(info.difficult||info.words>=3||info.weak==='words')return 'library';
+  if(info.focus)return 'service';
   if(info.weak==='listen')return 'sound';
   if(info.bu)return 'class';
   if(info.weak==='read'||info.weak==='write')return 'exams';
@@ -46,6 +55,9 @@ export function suggestedAim(info:DaySignals):Aim{
 }
 export function reasonFor(info:DaySignals,aim:Aim){
   if(aim==='library'&&info.words)return 'มีศัพท์ครบกำหนด '+info.words+' คำ'+(info.difficult?' · เคยติด '+info.difficult+' คำ':'');
+  if((aim==='service'||aim==='sound')&&info.focus)return info.focus.target==='order'
+    ?'รอบก่อนยังติดตอนลูกค้าเปลี่ยนใจ ลองฟังว่าต้องแก้อะไรในออร์เดอร์'
+    :'ฝึกถามกลับเมื่อลูกค้าพูดไม่ชัด เริ่มจากฟังคำขออีกครั้ง';
   if(aim==='class')return info.bu?'เหลือบท BU ที่เริ่มไว้ '+info.bu+' บท':'เริ่มจากวิชาในแผนเทอมนี้ของ BU';
   if(aim==='sound'&&info.weak==='listen')return 'รอบก่อนยังต้องฟังซ้ำ วันนี้ลองจับใจความก่อนเปิดบทพูด';
   if(aim==='exams')return 'ฝึกจับประเด็นจากโจทย์ TOEIC และ IELTS ในเส้นทางหลัก';
@@ -58,9 +70,10 @@ export function reasonFor(info:DaySignals,aim:Aim){
 }
 export function planPrompt(info:DaySignals,aim:Aim,duration:Duration){
   // Strict, numeric context. Never attach dialogue, typed answers, BU timetable, email or names.
-  const {weak,counts,words,difficult,recall,due,repairs,repeat,bu,pages,clips,spoken}=info;
+  const {weak,counts,words,difficult,recall,due,repairs,repeat,bu,booksOpened,booksFinished,clips,filmRetells,spoken,counter}=info;
   return 'Select the one skill most useful for the next input-first English practice. Respect the chosen goal. Low first-try accuracy and repeated misses matter more than volume. Return ONLY one JSON object {"focus":"listen","reason":"first"}. focus must be listen, read, form, words, speak or write. reason must be first, recall, output or balance. Never include a sample answer. '+
-    JSON.stringify({minutes:duration,goal:aim,weak,counts:counts.map(({skill,correct,tried,misses})=>({skill,correct,tried,misses})),words,difficult,recall,due,repairs,repeat,bu,pages,clips,spoken});
+    JSON.stringify({minutes:duration,goal:aim,weak,counts:counts.map(({skill,correct,tried,misses})=>({skill,correct,tried,misses})),words,difficult,recall,due,repairs,repeat,bu,booksOpened,booksFinished,clips,filmRetells,spoken,
+      orderChanges:{answered:counter.orders.n,first:counter.orders.right},clarifications:{answered:counter.request.n,first:counter.request.right}});
 }
 export const planReasons={first:'เน้นตอบให้ได้ตั้งแต่ครั้งแรก',recall:'วนกลับไปดูสิ่งที่เคยพลาด',output:'ลองใช้สิ่งที่ได้ฟังด้วยตัวเอง',balance:'สลับทักษะให้สมดุล'};
 export function parsePlan(text:string) {
@@ -87,7 +100,8 @@ export function planFor(p:Progress,profile:Profile,aim:Aim,duration:Duration,sig
   const courses=[...new Set([...pending,...(aim==='exams'||recent.has('course:'+next.id)?[]:[next.id]),...freshCourse])].filter(id=>allowed.some(s=>s.id===id));
   const due=dueStages(p,day).map(x=>x.id.replace(/^(table|shift|mini)-/,'')).filter(id=>rounds.some(r=>r.id===id));
   const order=rounds.slice().sort((a,b)=>Number(!!p.recall?.[a.id])-Number(!!p.recall?.[b.id]));
-  const scenes=[...new Set([...due,...byFresh(order.map(r=>r.id),new Set([...recent].map(t=>t.replace(/^scene:/,''))))])];
+  const rehearsal=(aim==='service'||aim==='sound')&&info.focus?.ref;
+  const scenes=[...new Set([...(rehearsal?[rehearsal]:[]),...due,...byFresh(order.map(r=>r.id),new Set([...recent].map(t=>t.replace(/^scene:/,''))))])];
   const terms=myPlan(profile);
   const active=terms.find(t=>t.start<=day&&t.end>=day)??terms.find(t=>t.end>=day)??terms.at(-1);
   const campus=[...new Set([...Object.keys(p.campusRuns??{}).filter(k=>p.campusRuns?.[k].draft),
@@ -107,11 +121,13 @@ export function planFor(p:Progress,profile:Profile,aim:Aim,duration:Duration,sig
     const type=n===0?'listen':focus==='read'&&n%2?'read':focus==='words'&&n%2?'words':'listen';
     return push('course',ref,type);
   };
-  input(0);
+  if(rehearsal)push('scene',scenes[scene++],'listen');else input(0);
   while(tasks.length<total){
     const i=tasks.length;
     const last=tasks.at(-1)!;
-    if(i===1&&total===3&&ai&&['read','form','words','listen'].includes(ai)){
+    if(i===1&&rehearsal&&(!ai||ai==='form'||ai==='speak'||ai==='write')){
+      push('scene',rehearsal,'form');
+    }else if(i===1&&total===3&&ai&&['read','form','words','listen'].includes(ai)){
       if(ai==='form')push('scene',scenes[scene++],ai);
       else push('course',courses[course++%courses.length],ai);
     }else if(i%4===2&&last.kind!=='fix'&&last.kind!=='word'){

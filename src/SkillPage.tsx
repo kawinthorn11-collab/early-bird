@@ -1,5 +1,6 @@
 import {useMemo,useState} from 'react';
 import {Icon,type SymbolName} from './Icon';
+import {CounterReport} from './CounterReport';
 import {Companion} from './Companion';
 import {go} from './ui';
 import {useStore} from './store';
@@ -46,6 +47,7 @@ export default function SkillPage({run}:{run:boolean}){
       </div>
       <p className="day-fine">วัดจากการตอบครั้งแรกโดยไม่เปิดคำใบ้ ข้อพูดและเขียนตรวจคำสำคัญและความยาว ลองพูดหรือเลือกพิมพ์แทนได้</p>
     </section>
+    <CounterReport p={p} period={period}/>
     <section className="camp-paper day-block skill-chart">
       <div className="camp-row"><h2>ตอบเองได้แค่ไหน</h2>
         <div role="group" aria-label="ช่วงเวลา" className="day-chips">

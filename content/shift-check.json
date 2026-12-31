@@ -1,0 +1,626 @@
+[
+  {
+    "id": "lemon",
+    "ref": "ice",
+    "title": "น้ำมะนาวของใคร",
+    "level": "A2",
+    "table": 2,
+    "other": 0,
+    "voice": "will",
+    "second": "george",
+    "lines": [
+      "Could I get a lemonade with ice, please?",
+      "Actually, no ice in that lemonade. Thanks."
+    ],
+    "question": "How should the lemonade be served?",
+    "options": [
+      "Without ice",
+      "With extra ice",
+      "With the usual ice"
+    ],
+    "why": "ได้ยิน actually แล้วรอฟังสิ่งที่เปลี่ยน ลูกค้าตัดน้ำแข็งออก แต่ยังเอาน้ำมะนาวอยู่",
+    "follow": "Could I get the small one for my son, too?",
+    "model": "Which drink would he like?",
+    "reply": "A small apple juice for him, please.",
+    "otherAt": -1
+  },
+  {
+    "id": "fries",
+    "ref": "swap",
+    "title": "เครื่องเคียงจานใหม่",
+    "level": "A2",
+    "table": 5,
+    "other": 0,
+    "voice": "george",
+    "second": "will",
+    "lines": [
+      "I will have the chicken sandwich with fries.",
+      "Can I have a salad instead of the fries?"
+    ],
+    "question": "What should you put on the ticket?",
+    "options": [
+      "Chicken sandwich and salad",
+      "Chicken sandwich and fries",
+      "Fries and salad only"
+    ],
+    "why": "ในประโยค A instead of B ให้จด A แทน B ครั้งนี้จึงเปลี่ยนเฉพาะเครื่องเคียง",
+    "follow": "Could you put that on the side?",
+    "model": "Sorry, what would you like on the side?",
+    "reply": "Just the salad dressing on the side, please.",
+    "otherAt": -1
+  },
+  {
+    "id": "cocoa",
+    "ref": "menuchange",
+    "title": "พักหลังเดินเทรล",
+    "level": "A2",
+    "table": 4,
+    "other": 0,
+    "voice": "liam",
+    "second": "brian",
+    "lines": [
+      "A hot chocolate and a slice of pie, please.",
+      "Wait, just the hot chocolate. No pie today."
+    ],
+    "question": "What is the final order?",
+    "options": [
+      "Only a hot chocolate",
+      "Only a slice of pie",
+      "A hot chocolate and a slice of pie"
+    ],
+    "why": "just ในที่นี้จำกัดให้เหลืออย่างเดียว จากนั้นลูกค้าบอกชัดว่าไม่รับพาย",
+    "follow": "Can you make it the way you did last time?",
+    "model": "Could you tell me how you would like it?",
+    "reply": "With a little cinnamon and no cream, please.",
+    "otherAt": -1
+  },
+  {
+    "id": "sauce",
+    "ref": "dressing",
+    "title": "ซอสบนโต๊ะริมหน้าต่าง",
+    "level": "A2",
+    "table": 7,
+    "other": 0,
+    "voice": "brian",
+    "second": "liam",
+    "lines": [
+      "Can I have the sauce on my burger?",
+      "On second thought, put the sauce on the side."
+    ],
+    "question": "Where does the sauce go?",
+    "options": [
+      "In a separate cup",
+      "On the burger",
+      "No sauce at all"
+    ],
+    "why": "on second thought บอกว่าเปลี่ยนใจ ส่วน on the side คือแยกมาให้ ไม่ได้เอาออกทั้งหมด",
+    "follow": "And could I get another one of those?",
+    "model": "Which item do you mean?",
+    "reply": "Another cup of sauce for my friend.",
+    "otherAt": -1
+  },
+  {
+    "id": "check",
+    "ref": "split",
+    "title": "มื้อเย็นของสองคน",
+    "level": "A2",
+    "table": 3,
+    "other": 0,
+    "voice": "will",
+    "second": "george",
+    "lines": [
+      "One check for both of us, please.",
+      "Actually, can we pay separately?"
+    ],
+    "question": "How would they like to pay?",
+    "options": [
+      "On separate checks",
+      "Together on one check",
+      "With a gift card"
+    ],
+    "why": "separately หมายถึงต่างคนต่างจ่าย อย่าออกบิลเดียวตามคำขอแรก",
+    "follow": "Can you put the extra one on my check?",
+    "model": "Sorry, which extra item should I put on your check?",
+    "reply": "The extra side of fries. Thank you.",
+    "otherAt": -1
+  },
+  {
+    "id": "onions",
+    "ref": "onions",
+    "title": "เบอร์เกอร์ของใคร",
+    "level": "A2",
+    "table": 6,
+    "other": 0,
+    "voice": "george",
+    "second": "will",
+    "lines": [
+      "One burger with onions and pickles, please.",
+      "Sorry, no onions. Keep the pickles."
+    ],
+    "question": "What goes on the burger?",
+    "options": [
+      "Pickles but no onions",
+      "Onions but no pickles",
+      "Onions and pickles"
+    ],
+    "why": "no ตัดหัวหอมออก ส่วน keep ให้คงแตงกวาดองไว้ ฟังคำที่ตามหลังแต่ละคำแยกกัน",
+    "follow": "Could I get a bit more of that?",
+    "model": "What would you like more of?",
+    "reply": "A few more pickles would be great.",
+    "otherAt": -1
+  },
+  {
+    "id": "patio",
+    "ref": "patio",
+    "title": "โต๊ะเย็นวันศุกร์",
+    "level": "A2",
+    "table": 8,
+    "other": 0,
+    "voice": "liam",
+    "second": "brian",
+    "lines": [
+      "We would like a table outside for three.",
+      "It looks cold. Can we sit inside instead?"
+    ],
+    "question": "What kind of table do they need now?",
+    "options": [
+      "Inside for three",
+      "Outside for three",
+      "Inside for two"
+    ],
+    "why": "inside แทน outside แต่ไม่มีใครเปลี่ยนจำนวนที่นั่ง จึงยังเก็บโต๊ะสามที่",
+    "follow": "Could we sit by the one over there?",
+    "model": "Which table would you like?",
+    "reply": "The table by the window, please.",
+    "otherAt": -1
+  },
+  {
+    "id": "wrap",
+    "ref": "box",
+    "title": "กลับไปที่พัก",
+    "level": "A2",
+    "table": 9,
+    "other": 0,
+    "voice": "brian",
+    "second": "liam",
+    "lines": [
+      "Two wraps to eat here, please.",
+      "Actually, can I get both wraps to go?"
+    ],
+    "question": "How should the wraps be served?",
+    "options": [
+      "Pack both to go",
+      "Serve both here",
+      "Pack just one to go"
+    ],
+    "why": "both หมายถึงทั้งสองชิ้น และ to go บอกให้ห่อกลับ",
+    "follow": "Could you add the usual thing inside?",
+    "model": "Sorry, what should I add to the wraps?",
+    "reply": "Just a little more lettuce, please.",
+    "otherAt": -1
+  },
+  {
+    "id": "salmon",
+    "ref": "swap",
+    "title": "กะบ่ายที่เดนาลี",
+    "level": "B1",
+    "table": 3,
+    "other": 8,
+    "voice": "will",
+    "second": "george",
+    "lines": [
+      "Salmon with rice for me, please.",
+      "Could we get the soup and some bread?",
+      "For that salmon, make it potatoes instead of rice."
+    ],
+    "question": "What goes with the salmon?",
+    "options": [
+      "Potatoes",
+      "Rice",
+      "Bread"
+    ],
+    "why": "make it potatoes ใช้เปลี่ยนเครื่องเคียงของปลา อีกโต๊ะต่างหากที่ขอขนมปัง",
+    "follow": "Could I have some of that sauce you mentioned?",
+    "model": "Which sauce would you like with the salmon?",
+    "reply": "The lemon sauce you told me about.",
+    "otherAt": 1
+  },
+  {
+    "id": "drinks",
+    "ref": "ice",
+    "title": "คิวเครื่องดื่ม",
+    "level": "B1",
+    "table": 2,
+    "other": 5,
+    "voice": "george",
+    "second": "will",
+    "lines": [
+      "Two iced teas for us, both with lemon.",
+      "A lemonade without ice would be great.",
+      "On our teas, leave the lemon out of just one."
+    ],
+    "question": "How should you serve the two iced teas?",
+    "options": [
+      "One with lemon, one without",
+      "Both with lemon",
+      "Both without ice"
+    ],
+    "why": "just one มีผลกับชาหนึ่งแก้วเท่านั้น ส่วนคำขอไม่ใส่น้ำแข็งเป็นของอีกโต๊ะ",
+    "follow": "Could you make the other one sweet?",
+    "model": "Do you mean the tea with lemon or the one without?",
+    "reply": "The one with lemon should be sweet.",
+    "otherAt": 0
+  },
+  {
+    "id": "bread",
+    "ref": "box",
+    "title": "อาหารกลับบ้าน",
+    "level": "B1",
+    "table": 7,
+    "other": 1,
+    "voice": "liam",
+    "second": "brian",
+    "lines": [
+      "We will have three bowls of soup here.",
+      "Could I get my sandwich in a box?",
+      "About that soup, make one to go and leave the other two here."
+    ],
+    "question": "How many bowls should be served at the table?",
+    "options": [
+      "Two",
+      "One",
+      "Three"
+    ],
+    "why": "one to go คือหนึ่งที่ห่อกลับ อีกสองที่ทานในร้าน แยกจากแซนด์วิชของอีกโต๊ะ",
+    "follow": "Can you pack an extra with that?",
+    "model": "Could you tell me what extra item you need?",
+    "reply": "One more bread roll for the soup to go.",
+    "otherAt": 2
+  },
+  {
+    "id": "size",
+    "ref": "menuchange",
+    "title": "แก้วใหญ่หรือเล็ก",
+    "level": "B1",
+    "table": 4,
+    "other": 6,
+    "voice": "brian",
+    "second": "liam",
+    "lines": [
+      "I will take a large coffee and a small orange juice.",
+      "Two small coffees and the check, please.",
+      "Could you switch those sizes for us? Small coffee and large juice."
+    ],
+    "question": "What should you bring to the guest who ordered juice?",
+    "options": [
+      "Small coffee and large juice",
+      "Large coffee and small juice",
+      "Two small coffees"
+    ],
+    "why": "switch those sizes คือสลับขนาด เครื่องดื่มสองอย่างยังอยู่ในบิลเดิม",
+    "follow": "Can you leave that part out of mine?",
+    "model": "Sorry, what should I leave out?",
+    "reply": "No sugar in my coffee, please.",
+    "otherAt": 1
+  },
+  {
+    "id": "count",
+    "ref": "highchair",
+    "title": "ครอบครัวมาถึงแล้ว",
+    "level": "B1",
+    "table": 6,
+    "other": 9,
+    "voice": "will",
+    "second": "george",
+    "lines": [
+      "A table for four and a high chair, if possible.",
+      "There are five of us. A booth would be nice.",
+      "We brought a stroller, so we no longer need the high chair. Still four people."
+    ],
+    "question": "What does the family with the stroller need?",
+    "options": [
+      "A table for four, no high chair",
+      "A table for four and a high chair",
+      "A booth for five"
+    ],
+    "why": "no longer ยกเลิกเฉพาะเก้าอี้เด็ก ลูกค้าย้ำว่ายังคงเป็นสี่คน",
+    "follow": "Is there somewhere I can leave this?",
+    "model": "What would you like to leave here?",
+    "reply": "Just the folded stroller while we eat.",
+    "otherAt": 2
+  },
+  {
+    "id": "sides",
+    "ref": "dressing",
+    "title": "สลัดก่อนมื้อเย็น",
+    "level": "B1",
+    "table": 5,
+    "other": 3,
+    "voice": "george",
+    "second": "will",
+    "lines": [
+      "Two side salads with the dressing on top.",
+      "No dressing on my salad at all, thanks.",
+      "For those two side salads, put both dressings on the side after all."
+    ],
+    "question": "What do you do with the dressing for the pair of salads?",
+    "options": [
+      "Serve both dressings separately",
+      "Put the dressing on top of both",
+      "Leave out all the dressing"
+    ],
+    "why": "after all ท้ายประโยคนี้คือเปลี่ยนใจ ให้แยกน้ำสลัดทั้งคู่ อีกโต๊ะจึงจะไม่รับน้ำสลัด",
+    "follow": "Could you bring one extra for us to share?",
+    "model": "Which item would you like an extra portion of?",
+    "reply": "Another small cup of dressing.",
+    "otherAt": 0
+  },
+  {
+    "id": "timing",
+    "ref": "together",
+    "title": "เสิร์ฟจานไหนก่อน",
+    "level": "B1",
+    "table": 8,
+    "other": 4,
+    "voice": "liam",
+    "second": "brian",
+    "lines": [
+      "Could we have everything at the same time?",
+      "Bring my burger whenever it is ready.",
+      "Actually, please bring our soup first and save the fish for later."
+    ],
+    "question": "Which dish should reach the group first?",
+    "options": [
+      "The soup",
+      "The fish",
+      "The burger"
+    ],
+    "why": "first เทียบกับ later ทำให้รู้ลำดับใหม่ ส่วน whenever it is ready เป็นคำขออีกโต๊ะ",
+    "follow": "We need to leave by then. Is that possible?",
+    "model": "What time do you need to leave?",
+    "reply": "We have to head out by six thirty.",
+    "otherAt": 1
+  },
+  {
+    "id": "separate",
+    "ref": "split",
+    "title": "แยกบิลกลุ่มเพื่อน",
+    "level": "B1",
+    "table": 1,
+    "other": 7,
+    "voice": "brian",
+    "second": "liam",
+    "lines": [
+      "Three separate checks for us, please.",
+      "We are in a hurry. Just one check here.",
+      "Could the two of us pay together and leave the third check separate?"
+    ],
+    "question": "How many checks does the group of three need now?",
+    "options": [
+      "Two checks",
+      "Three checks",
+      "One check"
+    ],
+    "why": "รวมสองคนไว้ด้วยกันและอีกคนแยก ทำให้เหลือสองบิล คำว่า just one check เป็นอีกโต๊ะ",
+    "follow": "Can we put that first thing on the shared check?",
+    "model": "Which item goes on the shared check?",
+    "reply": "The basket of bread we ordered first.",
+    "otherAt": 0
+  },
+  {
+    "id": "changes",
+    "ref": "menuchange",
+    "title": "ก่อนปิดครัว",
+    "level": "B2",
+    "table": 9,
+    "other": 4,
+    "voice": "will",
+    "second": "george",
+    "lines": [
+      "Let me start with the soup and a turkey sandwich, both to go.",
+      "Could you wrap up my burger and leave the fries here?",
+      "Actually, I have a few minutes. I will eat the soup here.",
+      "On second thought, keep the sandwich here as well. Nothing to go for me."
+    ],
+    "question": "What should you pack for the guest who ordered soup?",
+    "options": [
+      "Nothing",
+      "Only the sandwich",
+      "Both soup and sandwich"
+    ],
+    "why": "as well ทำให้แซนด์วิชมาทานในร้านด้วย สุดท้ายลูกค้าสรุป nothing to go ส่วนเบอร์เกอร์เป็นของอีกโต๊ะ",
+    "follow": "Would it be possible to swap that for the other kind?",
+    "model": "Which item would you like to swap?",
+    "reply": "The turkey sandwich. Can I get a chicken one instead?",
+    "otherAt": 1
+  },
+  {
+    "id": "pickles",
+    "ref": "onions",
+    "title": "ออร์เดอร์คนละจาน",
+    "level": "B2",
+    "table": 8,
+    "other": 3,
+    "voice": "george",
+    "second": "will",
+    "lines": [
+      "Two burgers, both with onions and pickles. One is for my daughter.",
+      "I will have a chicken wrap, no onions, and a side of fries.",
+      "Please hold the onions on both of our burgers and the pickles on hers.",
+      "Hang on. She would like the onions after all. Leave mine as it is."
+    ],
+    "question": "Which toppings does the daughter want now?",
+    "options": [
+      "Onions only",
+      "Pickles only",
+      "Neither onions nor pickles"
+    ],
+    "why": "hers ชี้ไปที่จานลูกสาว คำขอล่าสุดคืนเฉพาะหัวหอมให้จานนั้น จึงยังไม่มีแตงกวาดอง",
+    "follow": "Could we get a side of those for her, though?",
+    "model": "Which side would she like?",
+    "reply": "A small side of fries for her, please.",
+    "otherAt": 2
+  },
+  {
+    "id": "soup",
+    "ref": "swap",
+    "title": "มื้อกลางวันระหว่างเดินทาง",
+    "level": "B2",
+    "table": 2,
+    "other": 7,
+    "voice": "liam",
+    "second": "brian",
+    "lines": [
+      "For the fish, could you do rice instead of fries? A cup of soup as well, please.",
+      "We just need two portions of fries. Could we have them before the rest?",
+      "Actually, change the rice to a side salad and skip the soup.",
+      "You know what, keep the soup. The salad is still good."
+    ],
+    "question": "What should come with the fish?",
+    "options": [
+      "Salad and soup",
+      "Rice and soup",
+      "Salad without soup"
+    ],
+    "why": "skip ยกเลิกซุปชั่วคราว แต่ keep the soup คืนซุปในคำขอท้ายสุด สลัดแทนข้าวแล้ว",
+    "follow": "Can you bring one of those out first?",
+    "model": "Should I bring the soup or the salad first?",
+    "reply": "The soup first, while it is hot.",
+    "otherAt": 0
+  },
+  {
+    "id": "pickup",
+    "ref": "box",
+    "title": "มารับที่เคาน์เตอร์",
+    "level": "B2",
+    "table": 5,
+    "other": 1,
+    "voice": "brian",
+    "second": "liam",
+    "lines": [
+      "Could I order four sandwiches to pick up at six? Two chicken and two cheese.",
+      "Can I move my order for two salads to six fifteen?",
+      "I need to change one of those chicken sandwiches to cheese, if it is not too late.",
+      "And let us make it half past six for the sandwiches instead."
+    ],
+    "question": "Which pickup ticket belongs to the sandwich order?",
+    "options": [
+      "6:30 · one chicken, three cheese",
+      "6:15 · one chicken, three cheese",
+      "6:30 · two chicken, two cheese"
+    ],
+    "why": "เปลี่ยนไก่หนึ่งชิ้นเป็นชีส ทำให้เหลือไก่หนึ่ง ชีสสาม ส่วน half past six คือหกโมงครึ่ง",
+    "follow": "Can I put the whole thing under the other name?",
+    "model": "What name should I put on the order?",
+    "reply": "Please put it under Kelly.",
+    "otherAt": 3
+  },
+  {
+    "id": "birthday",
+    "ref": "split",
+    "title": "บิลวันเกิด",
+    "level": "B2",
+    "table": 4,
+    "other": 9,
+    "voice": "will",
+    "second": "george",
+    "lines": [
+      "One check for the entire table, including the cake and all the drinks.",
+      "Separate checks over here, please. I will cover the appetizers.",
+      "Come to think of it, can I pay for the cake and drinks separately from dinner?",
+      "Leave the drinks with dinner after all. Just put the cake on my own check."
+    ],
+    "question": "What should appear on the birthday guest’s separate check?",
+    "options": [
+      "The cake alone",
+      "The cake and the drinks",
+      "The appetizers alone"
+    ],
+    "why": "leave the drinks with dinner ย้ายเครื่องดื่มกลับบิลหลัก จึงแยกเฉพาะเค้ก ส่วน appetizers เป็นคำขออีกโต๊ะ",
+    "follow": "Would you mind bringing it after that?",
+    "model": "Sorry, when should I bring the check?",
+    "reply": "After we finish the cake, please.",
+    "otherAt": 2
+  },
+  {
+    "id": "window",
+    "ref": "patio",
+    "title": "ฝนเริ่มตก",
+    "level": "B2",
+    "table": 6,
+    "other": 2,
+    "voice": "george",
+    "second": "will",
+    "lines": [
+      "We have a table for six outside, and we would love to stay on the patio.",
+      "Could the four of us move closer to a window, away from the door?",
+      "It looks like rain. Can our group of six move inside, preferably by a window?",
+      "Two friends just canceled. Make that four, and any indoor table is fine."
+    ],
+    "question": "What does the group that was outside need now?",
+    "options": [
+      "An indoor table for four, anywhere",
+      "An indoor window table for six",
+      "An outdoor table for four"
+    ],
+    "why": "make that four คือแก้จำนวนคนเหลือสี่ any indoor table หมายถึงไม่จำเป็นต้องริมหน้าต่าง",
+    "follow": "Could we bring that in with us?",
+    "model": "What would you like to bring inside?",
+    "reply": "Our backpacks, if there is enough room.",
+    "otherAt": 1
+  },
+  {
+    "id": "coffee",
+    "ref": "refill",
+    "title": "ช่วงของหวาน",
+    "level": "B2",
+    "table": 1,
+    "other": 8,
+    "voice": "liam",
+    "second": "brian",
+    "lines": [
+      "We would like refills on all three coffees. Make one of them decaf.",
+      "Just a pot of hot water. I am going to reuse my tea bag.",
+      "Actually, skip one of the regular coffees. My friend has to leave.",
+      "The two of us who are staying will both take decaf, if you have it."
+    ],
+    "question": "Which refills does the coffee table need?",
+    "options": [
+      "Two decaf coffees",
+      "One regular and one decaf",
+      "Three decaf coffees"
+    ],
+    "why": "skip one เหลือสองแก้ว จากนั้น both take decaf เปลี่ยนสองแก้วที่เหลือเป็นแบบไม่มีคาเฟอีน",
+    "follow": "Could I have a little extra in mine this time?",
+    "model": "A little extra of what, please?",
+    "reply": "Just a bit more milk than usual.",
+    "otherAt": 3
+  },
+  {
+    "id": "supper",
+    "ref": "together",
+    "title": "เย็นก่อนขึ้นรถ",
+    "level": "B2",
+    "table": 7,
+    "other": 5,
+    "voice": "brian",
+    "second": "liam",
+    "lines": [
+      "Could you bring the soup right away and hold the main dishes for ten minutes?",
+      "Can I get my pasta in a box and pay now? My ride is here.",
+      "We just got a call about our bus. Please bring the main dishes with the soup instead.",
+      "Actually, pack the main dishes to go. We still have time for soup here."
+    ],
+    "question": "What is the last request from the group taking the bus?",
+    "options": [
+      "Serve soup here and pack the mains",
+      "Serve soup and mains together here",
+      "Pack the soup and serve the mains"
+    ],
+    "why": "คำขอสุดท้ายเปลี่ยนวิธีเสิร์ฟจานหลักเป็นห่อกลับ แต่กลุ่มนี้ยังทานซุปที่โต๊ะ",
+    "follow": "Can you put them all in the same one?",
+    "model": "Do you mean the same bag or the same box?",
+    "reply": "The same bag, but separate boxes, please.",
+    "otherAt": 2
+  }
+]

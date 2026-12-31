@@ -95,8 +95,8 @@ export function FocusFlowBar({
   const mins = Math.floor(elapsedSec / 60);
   const secs = elapsedSec % 60;
   const timerText = mins > 0
-    ? `จดจ่อ ${mins} นาที`
-    : `จดจ่อ ${String(secs).padStart(2, '0')} วิ`;
+    ? `${mins} นาที`
+    : `${String(secs).padStart(2, '0')} วิ`;
   const exitTo = exit ?? EXIT_TARGET[route] ?? '/';
 
   return (
@@ -112,7 +112,7 @@ export function FocusFlowBar({
       <div className="focus-flow-right">
         <span className="focus-timer-pill" role="timer" aria-live="off" title="เวลาโฟกัสรอบนี้">
           <i className="focus-live-dot" aria-hidden="true" />
-          <span>{timerText}</span>
+          <span><span className="focus-time-label">จดจ่อ </span>{timerText}</span>
         </span>
         <FocusAudioPill />
         <button

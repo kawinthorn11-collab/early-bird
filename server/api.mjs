@@ -112,17 +112,17 @@ async function translate(text, model) {
 
 // Send personal memory only to the configured NVIDIA NIM models via 9Router.
 const DEFAULT_COACH_MODEL = 'nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b';
-const DEFAULT_FAST_MODEL = 'nvidia/meta/llama-3.1-8b-instruct';
+const DEFAULT_FAST_MODEL = 'nvidia/nvidia/nemotron-3.5-lightning-30b-a3b';
 const configuredModels = (envVar, fallback) => (envVar || fallback)
   .split(',').map(s => s.trim()).filter(s => s.startsWith('nvidia/'));
 
-/** 3-tier model selection by task: fast/meaning -> low-latency 8B, coach -> 120B, weekly -> strategist. */
+/** 3-tier model selection by task: fast/meaning -> Lightning, coach -> Super, weekly -> strategist. */
 export function tutorModelsFor(task = 'coach') {
   const coach = configuredModels(process.env.TUTOR_MODELS, DEFAULT_COACH_MODEL);
   const fast = configuredModels(process.env.TUTOR_FAST_MODELS, DEFAULT_FAST_MODEL);
   if (task === 'fast' || task === 'meaning') return [...new Set([...fast, ...coach])];
   if (task === 'weekly') return [...new Set([...configuredModels(process.env.TUTOR_WEEKLY_MODELS, ''), ...coach])];
-  return coach;
+  return process.env.TUTOR_MODELS ? coach : [...new Set([...coach, ...fast])];
 }
 /** NVIDIA's Nemotron thinks out loud by default; disable for crisp low-latency tutoring unless explicitly requested. */
 const noThinking = (model, task = 'coach') => (model.startsWith('nvidia/') && task !== 'weekly' ? { chat_template_kwargs: { enable_thinking: false } } : {});
@@ -182,7 +182,7 @@ export async function tutor(req, res) {
     let sent = false;
     // The weekly report may wait longer for NIM. Chat and short lookup deadlines stay unchanged.
     const ac = new AbortController();
-    const slow = setTimeout(() => ac.abort(new Error('no answer in time')), rawTask === 'weekly' ? 35000 : rawTask === 'fast' || rawTask === 'meaning' ? 8000 : 12000);
+    const slow = setTimeout(() => ac.abort(new Error('no answer in time')), rawTask === 'weekly' ? 35000 : rawTask === 'fast' || rawTask === 'meaning' ? 8000 : 10000);
     try {
       const r = await fetch(`${ROUTER}/chat/completions`, {
         method: 'POST', headers: routerHeaders(),
@@ -213,7 +213,7 @@ export async function tutor(req, res) {
       errors.push(`${model} ${err.message}`);
     }
   }
-  console.warn(`[Mr.Pete] no model answered: ${errors.join('; ')}`);
+  console.warn('[Mr.Pete] No response from '+errors.length+' configured models.');
   if (!process.env.NINEROUTER_API_KEY) return send(res, 503, { error: '9Router ต้องใช้ API key ใส่ NINEROUTER_API_KEY ใน .env' });
   return send(res, 503, { error: errors.every((e) => / 429$/.test(e))
     ? 'วันนี้ Mr.Pete ตอบครบโควต้าฟรีของโมเดลแล้ว ลองใหม่อีกครั้งภายหลังนะครับ'

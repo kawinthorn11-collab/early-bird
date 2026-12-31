@@ -13,6 +13,7 @@ import { pictureJobs } from './tts/picture-jobs.mjs';
 import { readerJobs } from './tts/reader-jobs.mjs';
 import { focusRecordings } from './practice-media.mjs';
 import { sharedVoice } from '../src/voiceFile.ts';
+import {shiftVoices} from './tts/shift-voices.mjs';
 import {chapterVoices} from './tts/chapter-voices.mjs';
 import {pairVoices} from './tts/couple-voices.mjs';
 import {roomVoices} from './rooms/voices.mjs';
@@ -66,6 +67,7 @@ for(const id of scenes){
   if(!stories[id]?.question||!stories[id].answer||!stories[id].alt)throw Error('Picture talk '+id);
   expected.add('camp/chapters/'+id+'.webp');
 }
+for(const {out} of shiftVoices())expected.add(out.slice('public/'.length));
 for(const {out} of chapterVoices())expected.add(out.slice('public/'.length));
 for (const track of ['cafe', 'sky', 'trail']) expected.add('camp/' + track + '.mp3');
 for (const scene of ['grammar', 'ielts', 'shift', 'slang', 'sound', 'talk', 'toeic', 'vocab']) expected.add('camp/scenes/' + scene + '.webp');

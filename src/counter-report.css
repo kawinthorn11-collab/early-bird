@@ -1,0 +1,18 @@
+.counter-report .camp-action{justify-self:start}
+.counter-report h2{font-size:clamp(20px,4vw,24px)}
+.counter-rates{display:grid;gap:14px;margin:0}
+.counter-rates>div{display:grid;grid-template-columns:1fr auto;gap:5px 12px;align-items:center}
+.counter-rates dt,.counter-rates dd{margin:0;line-height:1.5}
+.counter-rates dt{font:500 16px/1.6 var(--font-body)}
+.counter-rates dd{font:600 17px/1.5 var(--font-head);color:var(--l-green)}
+.counter-rates dd.counter-change{grid-column:1/-1;font:400 14px/1.5 var(--font-body);color:var(--l-muted)}
+.counter-meter{grid-column:1/-1;height:6px;background:var(--l-line);border-radius:8px}
+.counter-meter>span{display:block;height:100%;background:var(--l-green);border-radius:inherit}
+.counter-timing{border-top:1px solid var(--l-line);padding-top:7px}
+.counter-timing>summary{cursor:pointer;padding:11px 0;font:550 16px/1.55 var(--font-head)}
+.counter-timing small{display:block;margin-top:10px}
+@media(max-width:359px){
+  .counter-page .counter-rates>div{grid-template-columns:1fr;gap:0}
+  .counter-page .day-builder .camp-buddy{max-width:66px}
+}
+@media(max-width:410px){.counter-timing .counter-rates>div{grid-template-columns:1fr;gap:0}}

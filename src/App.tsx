@@ -10,6 +10,7 @@ import { ErrorBoundary } from './ErrorBoundary';
 import { FocusFlowBar } from './StudyFocus';
 const MemoryPage=lazy(()=>import('./MemoryPage'));
 const CouplePage=lazy(()=>import('./CouplePage'));
+const CounterShift=lazy(()=>import('./CounterShift'));
 const VoiceLab=lazy(()=>import('./VoiceLab'));
 const LifePage=lazy(()=>import('./LifePage'));
 const SkillPage=lazy(()=>import('./SkillPage'));
@@ -220,7 +221,7 @@ export default function App() {
   const tutorFrom = useRef('');
   const route = a.replace(/[^a-z0-9-]/g, '') || 'home';
   const rolePractice = route === 'path' && b === 'roles' && !!c && (c !== 'denali' || !!d);
-  const isFocusRoute = (route==='cinema'&&!!b) || (route==='life'&&!!b) || (['session','skills'].includes(route)&&b==='run') || (route==='course' && !!c) || (route === 'games' && !!b) || (FOCUS_ROUTES.has(route) && (route !== 'shift' || !!b)) || rolePractice;
+  const isFocusRoute = (route==='cinema'&&!!b) || (route==='life'&&!!b) || (route==='skills'&&b==='shift') || (['session','skills'].includes(route)&&b==='run') || (route==='course' && !!c) || (route === 'games' && !!b) || (FOCUS_ROUTES.has(route) && (route !== 'shift' || !!b)) || rolePractice;
   const inFocusStudio = isFocusRoute && !showFocusNav;
 
   useEffect(() => {
@@ -268,7 +269,7 @@ export default function App() {
     case 'memory': page=<MemoryPage/>;break;
     case 'lab': page=<VoiceLab initial={b}/>;break;
     case 'life': page=<LifePage id={b}/>;break;
-    case 'skills': page=<SkillPage run={b==='run'}/>;break;
+    case 'skills': page=b==='shift'?<CounterShift/>:<SkillPage run={b==='run'}/>;break;
     case 'session': page=b==='run'?<DayRunner/>:<DaySetup/>;break;
     case 'daily': page = <DailyPage />; break;
     case 'b2': page = <B2Page />; break;

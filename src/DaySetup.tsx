@@ -121,7 +121,7 @@ export default function DaySetup(){
       </div>
       {time!==.5&&<details className="day-ai">
         <summary><Icon name="speech"/>ให้ Mr.Pete ช่วยเลือกทักษะ<Icon name="down" size={16}/></summary>
-        <p>เมื่อกดขอคำแนะนำ จะส่งเวลา เป้าหมายที่เลือก และจำนวนครั้งที่ฝึกหรือพลาดแต่ละทักษะ ผ่าน 9Router ไปยัง NVIDIA NIM โดยเว้นชื่อ ข้อความแชต และเสียงส่วนตัวไว้</p>
+        <p>เมื่อกดขอคำแนะนำ จะส่งเวลา เป้าหมายที่เลือก จำนวนครั้งที่ฝึกหรือพลาด รวมถึงสถิติการอ่าน ดูคลิป และรับออร์เดอร์ ผ่าน 9Router ไปยัง NVIDIA NIM โดยเว้นชื่อ ข้อความแชต และเสียงส่วนตัวไว้</p>
         {!TUTOR_API||(!HAS_SERVER&&!signed)?<a href="#/account">เข้าสู่ระบบเพื่อขอคำแนะนำ</a>:
           <button className="camp-link" onClick={state==='waiting'?revise:consult}>{state==='waiting'?'กำลังจัดแผน · ยกเลิก':advice?'ขอคำแนะนำอีกครั้ง':'ขอคำแนะนำ AI'}</button>}
         <p aria-live="polite">{state==='offline'?'ยังติดต่อผู้ช่วยไม่ได้ แผนจากประวัติบนเครื่องพร้อมเริ่มได้เลย':advice?'ปรับแผนให้แล้ว · '+skills[advice.focus]+' · '+planReasons[advice.reason]:''}</p>

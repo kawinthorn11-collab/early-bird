@@ -264,7 +264,7 @@ const WORKER_MODES = {
 
 function nimModelsFor(env, task = 'coach') {
   const coach = (env.NVIDIA_COACH_MODEL || 'nvidia/nemotron-3.5-super-vl-120b-a12b').split(',').map(s => s.trim()).filter(Boolean);
-  const fast = (env.NVIDIA_FAST_MODEL || 'meta/llama-3.1-8b-instruct').split(',').map(s => s.trim()).filter(Boolean);
+  const fast = (env.NVIDIA_FAST_MODEL || 'nvidia/nemotron-3.5-lightning-30b-a3b').split(',').map(s => s.trim()).filter(Boolean);
   if (task === 'fast' || task === 'meaning') return [...new Set([...fast, ...coach])];
   return coach;
 }

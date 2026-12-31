@@ -10,6 +10,7 @@ export const MORE: { to: string; mark: SymbolName; label: string; note: string }
   { to: '/placement', mark: 'target', label: 'วัดระดับภาษา', note: 'หาจุดเริ่มของคุณด้วยแบบทดสอบ 40 ข้อ' },
   { to: '/session', mark: 'clock', label: 'จัดรอบเรียน', note: 'เริ่มจาก 30 วินาทีถึง 1 ชั่วโมง เลือกเป้าหมายของวันนี้' },
   { to: '/skills', mark: 'target', label: 'เช็ก 6 ทักษะ', note: 'วัดระดับ A2 ถึง B2 และทวนหลัง 7 กับ 30 วัน' },
+  { to: '/skills/shift', mark: 'cutlery', label: 'กะฝึกงานที่ Denali', note: 'ฟังออร์เดอร์สองโต๊ะ ถามกลับ แล้วเล่าเรื่องหลังเลิกงาน' },
   { to: '/life', mark: 'trail', label: 'เส้นทางสู่ Denali', note: 'สวมบทตั้งแต่สมัครงานจนจบฤดูที่อลาสกา' },
   { to: '/lab', mark: 'wave', label: 'ห้องฝึกพูด', note: 'เทียบเสียงต้นฉบับกับเสียงของเรา' },
   { to: '/memory', mark: 'layers', label: 'ทวนตามความจำ', note: 'ฝึกศัพท์ทีละความหมาย ตั้งแต่อ่านรู้เรื่องจนใช้เองได้' },

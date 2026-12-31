@@ -461,6 +461,13 @@
  [data-on=true] .camp-bars i,.camp-songs[open] .camp-page{animation:none}
 }
 
+@media(max-width:365px) {
+  :root[data-look] .focus-flow-right{flex-shrink:0;gap:6px}
+  :root[data-look] .focus-flow-bar .focus-exit-btn{padding-inline:9px}
+  :root[data-look] .focus-timer-pill{padding-inline:8px}
+  .focus-time-label{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+}
+
 /* Listening studio */
 :root[data-look] .app-shell .focus-flow-bar {background:var(--l-card);border-bottom:1px solid var(--l-line);min-height:63px}
 :root[data-look] .focus-flow-bar :is(.focus-nav-toggle,.focus-exit-btn) {border:1px solid var(--l-line);min-height:42px;font:500 14px/1.4 var(--font-head)}

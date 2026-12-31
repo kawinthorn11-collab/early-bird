@@ -4,6 +4,7 @@ import {activitiesOf,type Activity} from './notionActivity';
 import {comparison,drills,focusRoute,inRange,weekFacts,type WeekAdvice,type WeekFacts} from './notionWeek';
 import {areas,type Area,type DeckLine,type DeckPart} from './notionDeck';
 import {skills} from './journey';
+import {counterReport,elapsedLabel} from './counterStats';
 import {latestCampus} from './campusProgress';
 import {timetable} from './timetable';
 import {unitHeading,outlines} from './courseOutline';
@@ -152,7 +153,11 @@ export function makeReport(p:Progress,day=todayISO(),index:BookIndex={}){
   const past=lifeChapters.filter(c=>p.life?.[c.id]?.mask);
   const stop=lifeChapters.find(c=>!p.life?.[c.id]?.mask)??lifeChapters.at(-1)!;
   const shift=rounds.find(r=>p.recall?.[r.id]?.difficult)??rounds.find(r=>!p.recall?.[r.id])??rounds[0];
+  const counter=counterReport(p,7,day).now;
   const road=[
+    ...(counter.orders.n?[line('ตามทันตอนลูกค้าเปลี่ยนออร์เดอร์เอง '+counter.orders.right+'/'+counter.orders.n+' ครั้งใน 7 วัน','/skills')]:[]),
+    ...(counter.request.n?[line('ขอรายละเอียดได้เอง '+counter.request.right+'/'+counter.request.n+' ครั้งใน 7 วัน','/skills')]:[]),
+    ...(counter.story.best?[line('ช่วงเล่าเรื่องต่อเนื่องยาวสุดประมาณ '+elapsedLabel(counter.story.best)+' ใน 7 วัน','/skills')]:[]),
     line('ผ่าน '+past.length+' จาก '+lifeChapters.length+' ฉากใน Denali Life · ฝึกงานร้านอาหาร '+rounds.filter(r=>p.recall?.[r.id]).length+' จาก '+rounds.length+' สถานการณ์','/life'),
     action('ลองตัดสินใจในฉาก '+stop.label+' · '+stop.goal,'/life/'+stop.id),
     action('ฟังแล้วตอบลูกค้า · “'+shift.line+'”','/shift/'+shift.id),
