@@ -2,6 +2,7 @@ import { useStore } from './store';
 import { DenaliPhoto } from './Denali';
 import { Trail } from './Trail';
 import { Icon } from './Icon';
+import { useGuestDownload } from './GuestDownload';
 import { SavedDrills, useDownloads } from './SavedDrills';
 import { Companion } from './Companion';
 import { asset } from './audio';
@@ -59,6 +60,7 @@ export function Lodge({ extras, unitId }: { extras: ReactNode; unitId?: string }
   const [showExtras, revealExtras] = useState(false);
   const signed = useSignedIn();
   const downloads=useDownloads();
+  const guests=useGuestDownload();
   // Pick the home layout once. A signal change must not unmount an open preview or discard an answer.
   const [travel,showTravel]=useState(()=>!navigator.onLine);
   const day = todayISO();
@@ -101,7 +103,11 @@ export function Lodge({ extras, unitId }: { extras: ReactNode; unitId?: string }
     );
   }
 
-  if (travel && downloads.length) return <div className="camp-page local-today">
+  const savedListening=guests.ready&&<section className="camp-paper local-guests" data-offline={!guests.online}>
+    <div><h2>ฟังลูกค้าให้ทัน</h2><p>เก็บไว้แล้ว 60 สถานการณ์ · 3 แบบ</p></div>
+    <button className="camp-action" onClick={()=>go('/session/voices')}><Icon name="headset" size={18}/>ฟังลูกค้า</button>
+  </section>;
+  if (travel && (downloads.length||guests.ready)) return <div className="camp-page local-today">
     <section className="camp-hero">
       <img className="camp-vista" src={asset('thumbs/denali.webp')} alt=""/>
       <div className="camp-intro">
@@ -111,6 +117,7 @@ export function Lodge({ extras, unitId }: { extras: ReactNode; unitId?: string }
       </div>
       <div className="camp-traveller"><Companion pose="listen" size={205}/></div>
     </section>
+    {savedListening}
     <SavedDrills signed={signed} ids={downloads}/>
     <div className="local-note">
       <p>คำตอบจะเก็บไว้ในเครื่อง{signed?' และซิงก์กับบัญชีเมื่อเชื่อมต่ออีกครั้ง':''}</p>
@@ -128,6 +135,7 @@ export function Lodge({ extras, unitId }: { extras: ReactNode; unitId?: string }
     {p.campusRuns && Object.values(p.campusRuns).some(r=>r.draft) && <Suspense fallback={null}><CampusResume/></Suspense>}
     <PersonalStart/>
     <ShortPractices id={core.kind === 'ep' && (signed || core.day <= FREE_DAYS) ? core.id : undefined} />
+    {savedListening}
     <SavedDrills signed={signed} ids={downloads}/>
     <div className="camp-overview">
       <div className="camp-stack">

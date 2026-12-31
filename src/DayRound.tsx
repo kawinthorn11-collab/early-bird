@@ -4,7 +4,8 @@ import {useEffect,useRef,useState} from 'react';
 import {useStore} from './store';
 import {activeRun,skills,evidenceId,type Evidence,type StudyPlan} from './journey';
 import {type Activity,submitStep,evaluateAnswer} from './dayActivity';
-import {exampleKey,saveWord} from './reading';
+import {shiftAudio} from './shiftAudio';
+import {clozeSentence,exampleKey,saveWord} from './reading';
 import {Icon} from './Icon';
 import {Listen} from './Listen';
 import {VoiceTry,type SpokenClip} from './VoiceTry';
@@ -45,6 +46,7 @@ export function DayRound({plan,card,result,next,startAudio}:{plan:StudyPlan;card
   const listening=skill==='listen'&&!!card?.src;
   const open=!listening||complete||reveal||!!result;
   const saved=card?.example&&p.bookWords?.[exampleKey(card.example)];
+  const phrase=guest&&result&&card?.example?clozeSentence(card.passage,card.example.word):null;
   const n=plan.cursor+1;
   useEffect(()=>{scrollStudy();return ()=>stopAll()},[]);
   useEffect(()=>{
@@ -76,7 +78,8 @@ export function DayRound({plan,card,result,next,startAudio}:{plan:StudyPlan;card
     </div>
     <div className="day-prompt">
       {guest&&<span className="guest-style"><Icon name="wave" size={16}/>เสียง{guestLabels[guest]}</span>}
-      {listening&&!reveal&&!result?<h1>ฟังแล้วจับใจความ</h1>:card.passage&&<p className="day-line" lang="en">{card.passage}</p>}
+      {listening&&!reveal&&!result?<h1>ฟังแล้วจับใจความ</h1>:card.passage&&<p className="day-line" lang="en">
+        {phrase?<>{phrase.before}<mark>{phrase.match}</mark>{phrase.after}</>:card.passage}</p>}
       {card.src&&!busy&&<div className="day-listen">
         <Listen line={card.passage} src={card.src} recordingOnly={!!guest} title={listened?'ฟังอีกครั้ง':'ฟังประโยค'}
           onListen={()=>markAid(true,false)} onEnded={()=>finish(true)} onUnavailable={()=>warn(true)}
@@ -124,11 +127,21 @@ export function DayRound({plan,card,result,next,startAudio}:{plan:StudyPlan;card
         <div className="day-listen">{guestVoices.filter(key=>key!==guest).map(key=><Listen key={key}
           recordingOnly src={guestClip(card.task.ref,key)} title={guestLabels[key]} line={card.passage}/>)}</div>
         <small>ฟังเทียบกี่ครั้งก็ได้ ผลครั้งแรกยังอยู่</small>
+        {card.example&&card.reply&&<details className="guest-explain">
+          <summary>จำวลี <b lang="en">{card.example.word}</b> แล้วลองตอบ</summary>
+          <p lang="en">{card.example.meaning}</p>
+          <Listen line={card.example.meaning} src={shiftAudio(card.task.ref,'meaning')} title="ฟังความหมาย" recordingOnly/>
+          <details>
+            <summary>ลองพูดเองก่อน แล้วเปิดดูตัวอย่าง</summary>
+            <p lang="en">{card.reply}</p>
+            <Listen line={card.reply} src={shiftAudio(card.task.ref,'answer')} title="ฟังตัวอย่างตอบ" recordingOnly/>
+          </details>
+        </details>}
       </div>}
       <div className="day-actions">
         {proceed}
-        {card.example&&<button className="camp-link" disabled={!!saved&&'word' in saved} onClick={()=>update(d=>saveWord(d,card.example!))}>
-          <Icon name="save" size={17}/>{saved&&'word' in saved?'เก็บแล้ว':'เก็บวลี'}</button>}
+        {card.example&&(!guest||result.help!=='skip')&&<button className="camp-link" disabled={!!saved&&'word' in saved} onClick={()=>update(d=>saveWord(d,card.example!))}>
+          <Icon name="save" size={17}/>{saved&&'word' in saved?'เก็บแล้ว':guest?'เก็บ '+card.example.word:'เก็บวลี'}</button>}
       </div>
     </div>}
   </article>;

@@ -1,5 +1,6 @@
+import {GuestDownload} from './GuestDownload';
 import {guestVoices,guestLabels,type GuestVoice} from './guestPractice';
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {useEffect,useMemo,useRef,useState,type CSSProperties} from 'react';
 import {useStore} from './store';
 import {Icon} from './Icon';
 import {todayISO} from './dates';
@@ -7,10 +8,16 @@ import {go} from './ui';
 import {Companion} from './Companion';
 import {useSignedIn} from './membership';
 import {TUTOR_API,HAS_SERVER} from './audio';
-import {daySignals,durationLabel,planFor,planReasons,reasonFor,suggestedAim,taskCount,type parsePlan} from './dayPlan';
+import {practiceUrl} from './drillCache';
+import {daySignals,durationLabel,listeningPlan,planFor,planReasons,reasonFor,suggestedAim,taskCount,type parsePlan} from './dayPlan';
 import {durations,goals,skills,resultFor,type Aim,type Duration,type Skill} from './journey';
 import './day.css';
 
+// CSS custom property URLs resolve against the compiled stylesheet under assets/.
+const dinerArt=()=>({
+  '--diner-day':'url("'+practiceUrl('camp/rooms/diner.webp')+'")',
+  '--diner-night':'url("'+practiceUrl('camp/rooms/diner-night.webp')+'")',
+} as CSSProperties);
 const timeNames=['แวะฟัง','สั้น ๆ','กำลังดี','ตั้งใจ','จัดเต็ม'];
 function useSession(){
   const {p,s,update}=useStore();
@@ -19,13 +26,15 @@ function useSession(){
   const suggested=suggestedAim(info);
   const plan=p.journey?.plan;
   const pending=plan&&!plan.closed&&plan.cursor<plan.tasks.length?plan:null;
-  const start=(aim:Aim,duration:Duration,ai?:Skill,prefer?:GuestVoice)=>{
+  const start=(aim:Aim,duration:Duration,ai?:Skill,prefer?:GuestVoice,listening=false)=>{
     const separate=duration===.5&&!!pending&&pending.duration!==.5;
-    const fresh=planFor(p,s.profile,aim,duration,signed===true,separate?undefined:ai,Date.now(),prefer);
+    const fresh=listening||separate&&aim==='sound'
+      ?listeningPlan(p,duration,prefer)
+      :planFor(p,s.profile,aim,duration,signed===true,separate?undefined:ai,Date.now(),prefer);
     update(draft=>{
       const j=draft.journey??={};
       if(separate)j.short=fresh;
-      else {j.plan=fresh;j.pref={aim,duration,at:fresh.at}}
+      else {j.plan=fresh;if(!listening)j.pref={aim,duration,at:fresh.at}}
     });
     go(separate?'/session/short':'/session/run');
   };
@@ -110,9 +119,14 @@ export default function DaySetup({listening=false}:{listening?:boolean}){
       <button className="camp-link" onClick={()=>go('/skills')}>ผลฝึกของฉัน<Icon name="next" size={16}/></button></header>
     {pending&&<button className="camp-paper day-resume" onClick={()=>go('/session/run')}>
       <Icon name="play" filled/><span>ฝึกต่อ · {goals[pending.aim]}<small>{finished===pending.tasks.length?'ครบทุกช่วงแล้ว':'อีก '+(pending.tasks.length-finished)+' ช่วง'}</small></span><Icon name="next"/></button>}
-    <section className="camp-paper day-builder">
-      <header><div><span className="day-eyebrow">DAILY PRACTICE</span><h1>วันนี้มีแรงแค่ไหน</h1>
-        <p>เริ่มจากฟังทีละประโยค พักได้ทุกเมื่อ</p></div><Companion pose={time>=25?'hike':time===.5?'listen':'hello'} size={115}/></header>
+    <section className="camp-paper day-builder" data-guests={listening}>
+      {listening?<header className="listening-room" style={dinerArt()}>
+        <div><span className="day-eyebrow">DENALI · LISTENING</span><h1>ฟังลูกค้าให้ทัน</h1>
+          <p>ฟังแล้วเลือกความหมาย<br/>จากนั้นลองเทียบเสียง</p>
+          {info.guests.situations>0&&<small>ฟังแล้ว {info.guests.situations}/60 เรื่องใน 28 วัน</small>}
+        </div><Companion pose="listen" size={115}/>
+      </header>:<header><div><span className="day-eyebrow">DAILY PRACTICE</span><h1>วันนี้มีแรงแค่ไหน</h1>
+        <p>เริ่มจากฟังทีละประโยค พักได้ทุกเมื่อ</p></div><Companion pose={time>=25?'hike':time===.5?'listen':'hello'} size={115}/></header>}
       <div className="day-times" role="group" aria-label="เลือกเวลาฝึกโดยประมาณ">
         {durations.map((d,i)=><button key={d} type="button" aria-label={d===.5?'30 วินาที':durationLabel(d)} aria-pressed={time===d} onClick={()=>{revise();duration(d)}}>
           <b>{d===.5?30:d}</b><span>{d===.5?'วิ':'นาที'}</span><small>{timeNames[i]}</small></button>)}
@@ -123,11 +137,11 @@ export default function DaySetup({listening=false}:{listening?:boolean}){
         <small>นับข้อในรอบเดียวกันที่ห่างกันไม่เกิน 5 นาที เลือกเวลาอื่นได้ทุกครั้ง</small>
         {time!==pace.duration&&<button className="camp-link" onClick={()=>{revise();duration(pace.duration)}}>เลือก {durationLabel(pace.duration)}</button>}
       </details>}
-      <div className="day-block"><h2>อยากฝึกเรื่องไหน</h2>
+      {!listening&&<div className="day-block"><h2>อยากฝึกเรื่องไหน</h2>
         <div className="day-chips" role="group" aria-label="เป้าหมาย">
           {(Object.keys(goals) as Aim[]).map(g=><button key={g} aria-pressed={g===aim} onClick={()=>{revise();choose(g)}}>{goals[g]}</button>)}
         </div>
-      </div>
+      </div>}
       {(aim==='service'||aim==='sound')&&<details className="guest-picker" open={picking} onToggle={e=>expand(e.currentTarget.open)}>
         <summary><Icon name="wave" size={17}/>เสียงลูกค้า · {prefer?guestLabels[prefer]:'สลับอัตโนมัติ'}</summary>
         <div className="day-chips" role="group" aria-label="เสียงลูกค้า">
@@ -135,24 +149,24 @@ export default function DaySetup({listening=false}:{listening?:boolean}){
           {guestVoices.map(key=><button key={key} aria-pressed={key===prefer}
             onClick={()=>{revise();voice(key)}}>{guestLabels[key]}</button>)}
         </div>
-        <small>{info.guests.focus&&!prefer?'รอบนี้เน้นเสียง'+guestLabels[info.guests.focus]+'จากผล 28 วัน · ':''}ใช้เสียงสังเคราะห์สำหรับรอบนี้ หลังตอบฟังเทียบได้ครบสามแบบ</small>
+        <small>{info.guests.focus&&!prefer?'รอบนี้เน้นเสียง'+guestLabels[info.guests.focus]+'จากผล 28 วัน · ':''}{listening?'เสียงสังเคราะห์ 2 สำเนียง แบบเร็วใช้เสียงอเมริกัน':'ใช้เสียงสังเคราะห์ หลังตอบฟังเทียบได้ทั้ง 3 แบบ'}</small>
       </details>}
-      <div className="day-notes">
+      {listening?<p className="guest-format"><Icon name="headset" size={18}/>{count} ข้อ · ไม่ต้องใช้ไมค์{time>=25?' · มีช่วงพัก':''}</p>:<div className="day-notes">
         <span><Icon name="target"/>{advice?'Mr.Pete แนะนำ · '+skills[advice.focus]:goals[aim]+' · '+count+' ช่วง'}</span>
         <p>{description}</p>
         {freeExam&&<a href="#/account">เข้าสู่ระบบ</a>}
         <p>{time===.5?'ฟังหนึ่งครั้ง แล้วเลือกความหมาย':time===3?'ฟัง → ลองนึก → ตอบสั้น ๆ':'ฟังและอ่านเป็นหลัก สลับพูดหรือเขียน'+(time>=25?' พร้อมช่วงพัก':'')}</p>
-      </div>
+      </div>}
       {separate&&<small>แวะฟังได้เลย รอบหลักจะค้างไว้ให้ที่ข้อเดิม</small>}
       {pending&&replace&&<p role="alert">เริ่มรอบนี้แทนรอบที่ค้างไว้หรือเปล่า ผลข้อที่ทำไปแล้วยังอยู่</p>}
       <div className="day-actions">
         <button className="camp-action" data-start-audio onClick={()=>{
           if(pending&&!separate&&!replace)return confirm(true);
-          start(aim,time,advice?.focus,prefer);
+          start(aim,time,advice?.focus,prefer,listening);
         }}><Icon name="play" filled size={18}/>{replace?'เริ่มรอบใหม่แทน':'เริ่ม '+durationLabel(time)}</button>
-        <button className="camp-quiet" onClick={()=>replace?confirm(false):go('/radio')}><Icon name={replace?'left':'headset'} size={17}/>{replace?'ยกเลิก':'ฟังอย่างเดียว'}</button>
+        {(!listening||replace)&&<button className="camp-quiet" onClick={()=>replace?confirm(false):go('/radio')}><Icon name={replace?'left':'headset'} size={17}/>{replace?'ยกเลิก':'ฟังอย่างเดียว'}</button>}
       </div>
-      {time!==.5&&<details className="day-ai">
+      {listening?<GuestDownload/>:time!==.5&&<details className="day-ai">
         <summary><Icon name="speech"/>ให้ Mr.Pete ช่วยเลือกทักษะ<Icon name="down" size={16}/></summary>
         <p>เมื่อกดขอคำแนะนำ จะส่งความยาวรอบ เป้าหมาย จำนวนครั้งที่ฝึกหรือพลาด รวมถึงสถิติการอ่าน ดูคลิป และฟังลูกค้าแต่ละเสียง ผ่าน 9Router ไปยัง NVIDIA NIM โดยเว้นชื่อ ข้อความแชต และเสียงส่วนตัวไว้</p>
         {!TUTOR_API||(!HAS_SERVER&&!signed)?<a href="#/account">เข้าสู่ระบบเพื่อขอคำแนะนำ</a>:
@@ -160,6 +174,7 @@ export default function DaySetup({listening=false}:{listening?:boolean}){
         <p aria-live="polite">{state==='offline'?'ยังติดต่อผู้ช่วยไม่ได้ แผนจากประวัติบนเครื่องพร้อมเริ่มได้เลย':advice?'ปรับแผนให้แล้ว · '+skills[advice.focus]+' · '+planReasons[advice.reason]:''}</p>
       </details>}
     </section>
+    {listening&&<button className="camp-link" onClick={()=>go('/session')}>จัดแผนสลับฟัง พูด และเขียน <Icon name="next" size={16}/></button>}
     <p className="day-fine">เวลาเป็นค่าประมาณ ไม่มีการหักคะแนนเมื่อพัก</p>
   </div>;
 }

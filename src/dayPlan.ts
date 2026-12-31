@@ -94,6 +94,38 @@ export function parsePlan(text:string) {
   return null;
 }
 const byFresh=(a:string[],used:Set<string>)=>[...new Set(a)].sort((x,y)=>Number(used.has(x))-Number(used.has(y)));
+function sceneOrder(p:Progress,day:string,info:DaySignals,recent:Set<string>,hasGuests:boolean){
+  const due=dueStages(p,day).map(x=>x.id.replace(/^(table|shift|mini)-/,'')).filter(id=>rounds.some(r=>r.id===id));
+  const order=rounds.slice().sort((a,b)=>Number(!!p.recall?.[a.id])-Number(!!p.recall?.[b.id]));
+  const rehearsal=hasGuests&&info.focus?.ref;
+  const repeat=hasGuests&&info.guests.retry&&rounds.some(r=>r.id===info.guests.retry)?info.guests.retry:undefined;
+  const scenes=[...new Set([...(rehearsal?[rehearsal]:[]),...(repeat?[repeat]:[]),...due,...byFresh(order.map(r=>r.id),new Set([...recent].map(t=>t.replace(/^scene:/,''))))])];
+  return {scenes,rehearsal};
+}
+
+function keepPausedQuestions(p:Progress,duration:Duration,kind:PlanTask['kind'],items:string[]){
+  // A detour must not give away an upcoming question in the paused plan.
+  const paused=p.journey?.plan;
+  if(duration!==.5||!paused||paused.closed||paused.duration===.5)return;
+  const saved=new Set(paused.tasks.slice(paused.cursor).filter(t=>t.kind===kind).map(t=>t.ref));
+  items.sort((a,b)=>Number(saved.has(a))-Number(saved.has(b)));
+}
+
+// The dedicated listening room stays within its public audio pack at every duration.
+export function listeningPlan(p:Progress,duration:Duration,prefer?:GuestVoice,now=Date.now()):StudyPlan{
+  const day=todayISO(now);
+  const info=daySignals(p,day,now);
+  const recent=new Set(recentEvidence(p,5,day).map(e=>e.topic));
+  const {scenes}=sceneOrder(p,day,info,recent,true);
+  // Rotate away from today's scenes, including the current focus after its first test.
+  const heard=new Set(recentEvidence(p,1,day).filter(t=>t.guest).map(t=>t.topic));
+  scenes.sort((a,b)=>Number(heard.has('scene:'+a))-Number(heard.has('scene:'+b)));
+  keepPausedQuestions(p,duration,'scene',scenes);
+  const voices=guestSequence(info.guests,taskCount(duration),prefer);
+  const tasks:PlanTask[]=voices.map((guest,i)=>({kind:'scene',skill:'listen',ref:scenes[i],guest}));
+  return {id:newPlanId(now),at:now,created:now,duration,aim:'sound',tasks,cursor:0,mode:'local'};
+}
+
 export function planFor(p:Progress,profile:Profile,aim:Aim,duration:Duration,signed:boolean,ai?:Skill,now=Date.now(),prefer?:GuestVoice):StudyPlan {
   const day=todayISO(now);
   const info=daySignals(p,day,now);
@@ -106,25 +138,17 @@ export function planFor(p:Progress,profile:Profile,aim:Aim,duration:Duration,sig
   const pending=Object.values(p.srs).filter(s=>s.due<=now).flatMap(x=>allowed.filter(s=>x.qid.startsWith(s.id+'-')).map(s=>s.id));
   const freshCourse=byFresh([...priority,...allowed].map(s=>s.id),new Set([...recent].map(t=>t.replace(/^course:/,''))));
   const courses=[...new Set([...pending,...(aim==='exams'||recent.has('course:'+next.id)?[]:[next.id]),...freshCourse])].filter(id=>allowed.some(s=>s.id===id));
-  const due=dueStages(p,day).map(x=>x.id.replace(/^(table|shift|mini)-/,'')).filter(id=>rounds.some(r=>r.id===id));
-  const order=rounds.slice().sort((a,b)=>Number(!!p.recall?.[a.id])-Number(!!p.recall?.[b.id]));
   const hasGuests=aim==='service'||aim==='sound';
-  const rehearsal=hasGuests&&info.focus?.ref;
-  const repeat=hasGuests&&info.guests.retry&&rounds.some(r=>r.id===info.guests.retry)?info.guests.retry:undefined;
-  const scenes=[...new Set([...(rehearsal?[rehearsal]:[]),...(repeat?[repeat]:[]),...due,...byFresh(order.map(r=>r.id),new Set([...recent].map(t=>t.replace(/^scene:/,''))))])];
+  const {scenes,rehearsal}=sceneOrder(p,day,info,recent,hasGuests);
   const terms=myPlan(profile);
   const active=terms.find(t=>t.start<=day&&t.end>=day)??terms.find(t=>t.end>=day)??terms.at(-1);
   const campus=[...new Set([...Object.keys(p.campusRuns??{}).filter(k=>p.campusRuns?.[k].draft),
     ...(active?.items??[]).flatMap(item=>unitIds(itemCode(item)??'')).sort((a,b)=>Number(!!p.units[a])-Number(!!p.units[b]))])];
   const words=savedWords(p).filter(w=>w.due<=day&&exampleKey(w).length<=350&&clozeSentence(w.sentence,w.word,'wordAt' in w?w.wordAt:undefined))
     .sort((x,y)=>Number(!!y.difficult)-Number(!!x.difficult)||x.due.localeCompare(y.due));
-  // A detour must not give away an upcoming question in the paused plan.
-  const paused=p.journey?.plan;
-  if(duration===.5&&paused&&!paused.closed&&paused.duration!==.5){
-    const saved=new Set(paused.tasks.slice(paused.cursor).map(t=>t.kind+':'+t.ref));
-    for(const [kind,items] of [['scene',scenes],['course',courses],['campus',campus]] as const)
-      items.sort((a,b)=>Number(saved.has(kind+':'+a))-Number(saved.has(kind+':'+b)));
-  }
+  keepPausedQuestions(p,duration,'scene',scenes);
+  keepPausedQuestions(p,duration,'course',courses);
+  keepPausedQuestions(p,duration,'campus',campus);
   const fixes=fixesFor(p);
   const tasks:PlanTask[]=[];
   const total=taskCount(duration);

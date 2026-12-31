@@ -1,5 +1,6 @@
 import {followup, nextVoice} from './shiftSession';
 import {rounds, shiftAudio} from './microPractice';
+import cues from '../content/shift-listening.json';
 import {guestClip,isGuestVoice} from './guestPractice';
 import {minuteLessons,minuteVoice} from './minutePractice';
 import {courseVoice,fieldNotes} from './lessonMedia';
@@ -15,7 +16,7 @@ import type {Progress,WordExample} from './types';
 
 export type Activity={
   label:string;prompt:string;passage:string;cue:string;src?:string;
-  answer:string;choices?:string[];tip:string;model?:string;example?:WordExample;
+  answer:string;choices?:string[];tip:string;model?:string;example?:WordExample;reply?:string;
   band?:Band;required?:string[][];minWords?:number;task:PlanTask;
 };
 import {normalize,arrange} from './answerTools';
@@ -42,16 +43,20 @@ export function activity(p:Progress,task:PlanTask,seed:string):Activity|undefine
     const r=rounds.find(x=>x.id===ref);
     if(!r)return;
     const label='Denali · '+r.category, q=r.quiz;
+    const speaker=r.category==='ทำงานเป็นทีม'?'coworker':'guest';
     const base={label,task,passage:r.line,src:shiftAudio(r.id,'line'),tip:q.listenHint};
     if(output){
       const next=followup(r);
-      return {...base,prompt:'What would you say to the guest?',cue:next.hint,
+      return {...base,prompt:'What would you say to the '+speaker+'?',cue:next.hint,
         passage:next.line,src:nextVoice(r.id,'line'),answer:next.answer,model:nextVoice(r.id,'answer'),tip:next.hint};
     }
     if(skill==='form')return {...base,prompt:r.answer.replace(new RegExp(q.answer.replace(/[.*+?^$\{\}()|[\]\\]/g,'\\$&'),'i'),'____'),
       cue:q.explain,answer:q.answer,choices:arrange([q.answer,...q.distractors],seed),tip:r.answer+' · '+q.explain,model:shiftAudio(r.id,'answer')};
     const guest=skill==='listen'&&isGuestVoice(task.guest)?task.guest:undefined;
-    return {...base,...(guest&&{src:guestClip(ref,guest)}),prompt:'What does the guest mean?',answer:q.intent,
+    const cue=cues[r.id as keyof typeof cues];
+    const example={scene:r.id,word:cue.focus,meaning:cue.meaning,sentence:r.line};
+    return {...base,...(guest&&{src:guestClip(ref,guest),example,reply:r.answer}),
+      prompt:'What does the '+speaker+' mean?',answer:q.intent,
       choices:arrange([q.intent,...q.others],seed),cue:r.hint};
   }
   if(kind==='campus'){

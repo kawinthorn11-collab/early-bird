@@ -39,7 +39,7 @@ export function guestReport(history:Evidence[],day:string){
   const open=[...lastByScene.values()].filter(e=>e.day<day&&!unassisted(e)).sort((a,b)=>a.at-b.at);
   const retry=open[0]?.topic.slice('scene:'.length);
   const last=rows.at(-1)?.guest;
-  return {stats,focus,retry,open:open.length,enough,last,n:rows.length};
+  return {stats,focus,retry,open:open.length,enough,last,n:rows.length,situations:lastByScene.size};
 }
 export type GuestReport=ReturnType<typeof guestReport>;
 

@@ -11,7 +11,7 @@ import { termJobs } from './tts/term-jobs.mjs';
 import { campusJobs } from './tts/campus-jobs.mjs';
 import { pictureJobs } from './tts/picture-jobs.mjs';
 import { readerJobs } from './tts/reader-jobs.mjs';
-import { focusRecordings } from './practice-media.mjs';
+import { focusRecordings,guestSupport } from './practice-media.mjs';
 import { sharedVoice } from '../src/voiceFile.ts';
 import {guestVoices} from './tts/guest-voices.mjs';
 import {soundVoices} from './tts/voice-samples.mjs';
@@ -148,8 +148,8 @@ for(const b of eligible){
   }
 }
 console.log('Verified '+eligible.length+' book packs.');
-const recordings=[...expected].filter(p=>/^(?:echo|denali\/(?:course|meanings|minute|sounds))\/.+\.webm$/.test(p));
-recordings.push(...focusRecordings());
+const recordings=[...expected].filter(p=>/^(?:echo|denali\/(?:course|meanings|minute|sounds|guests))\/.+\.webm$/.test(p));
+recordings.push(...focusRecordings(),...guestSupport());
 if (!recordings.length || Object.keys(practice.audio).length!==recordings.length) throw Error('Incomplete practice audio manifest');
 for (const path of recordings) {
   const digest='sha256-'+createHash('sha256').update(readFileSync(join(dir,path))).digest('base64');

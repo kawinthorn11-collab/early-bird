@@ -267,7 +267,7 @@ export default function App() {
     case 'admin': page = <AdminPage />; break;
     case 'run': page = <QuickRun />; break;
     case 'memory': page=<MemoryPage/>;break;
-    case 'lab': page=<VoiceLab initial={b} point={c==='ear'?'ear':c&&d?'phonics:'+c+':'+b+':'+d:undefined}/>;break;
+    case 'lab': page=<VoiceLab initial={b} fromListening={c==='ear'&&d==='listen'} point={c==='ear'?'ear':c&&d?'phonics:'+c+':'+b+':'+d:undefined}/>;break;
     case 'life': page=<LifePage id={b}/>;break;
     case 'skills': page=b==='shift'?<CounterShift/>:<SkillPage run={b==='run'}/>;break;
     case 'session': page=b==='run'||b==='short'?<DayRunner key={b} short={b==='short'}/>:<DaySetup key={b} listening={b==='voices'}/>;break;

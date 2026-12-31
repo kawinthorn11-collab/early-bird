@@ -198,7 +198,7 @@ function VoicePractice({line,storage,retry,seq}:{line:VoiceLine;storage:string|n
     </section>}
   </>;
 }
-export default function VoiceLab({initial,point}:{initial?:string;point?:string}){
+export default function VoiceLab({initial,point,fromListening}:{initial?:string;point?:string;fromListening?:boolean}){
   const signed=useSignedIn(),member=useMemberKey();
   const {p,syncing}=useStore();
   const history=soundHistory(p);
@@ -216,7 +216,7 @@ export default function VoiceLab({initial,point}:{initial?:string;point?:string}
   };
   useEffect(()=>{select(initial??'welcome');revisit({topic:point,seq:0});search('')},[initial,point]);
   return <div className="camp-page day-page lab-page">
-    <header className="camp-row"><button className="camp-link" onClick={()=>go('/shift')}><Icon name="left"/>ฝึกพูด</button><a href="#/voice-progress">เสียงจากบทเรียน</a></header>
+    <header className="camp-row"><button className="camp-link" onClick={()=>go(fromListening?'/session/voices':'/shift')}><Icon name="left"/>{fromListening?'ฟังลูกค้า':'ฝึกพูด'}</button><a href="#/voice-progress">เสียงจากบทเรียน</a></header>
     <div><b className="day-eyebrow">SPEAKING LAB</b><h1>ห้องฝึกพูด</h1>
       <p>ฟังต้นแบบ อัดเสียง แล้วเลือกฝึกข้อต่อไป</p></div>
     <section className="camp-paper day-block">
