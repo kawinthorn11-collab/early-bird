@@ -7,7 +7,8 @@ import {Icon} from './Icon';
 import {DinerHeader} from './DinerHeader';
 import {OwnReply,OwnPlayback,type Attempt} from './OwnReply';
 import {Listen} from './Listen';
-import {stopAll,sfx} from './audio';
+import {asset,stopAll,sfx} from './audio';
+import {sheetFile,sheetLocation,sheetPages} from './transferWorkbook';
 import {useStore} from './store';
 import {useGuestDownload} from './GuestDownload';
 import {guestWords,matchesPhrase} from './guestWords';
@@ -134,6 +135,20 @@ function Exchange({pair,step,total,retry,advance,audio,member,mode,setMode}:{
   </section>;
 }
 
+function Workbook({topic,scene}:{topic:TransferTopic;scene?:string}){
+  const {page,number}=sheetLocation(topic,scene);
+  const href=asset(sheetFile);
+  return <div className="reply-workbook">
+    <a className="workbook-open" href={href+'#page='+page} target="_blank" rel="noopener">
+      <Icon name="pdf" size={21}/><span>ใบฝึก A4 · {number?'ข้อ '+number+' หน้า '+page:topic==='all'?'ครบ '+sheetPages+' หน้า':'เริ่มหน้า '+page}
+        <small>กรอกใน PDF · สแกน QR เพื่อฟัง</small></span>
+    </a>
+    <a className="workbook-save" href={href} download="Early-Bird-Denali.pdf" aria-label="ดาวน์โหลดใบฝึก A4 ทั้งเล่ม" title="ดาวน์โหลดทั้งเล่ม">
+      <Icon name="download" size={19}/>
+    </a>
+  </div>;
+}
+
 function Introduction({begin,audio,member,target,mode,setMode}:{
   mode:ReplyMode;setMode:(next:ReplyMode)=>void;
   begin:(ids:string[],size:number)=>void;audio:ReturnType<typeof useGuestDownload>;
@@ -185,6 +200,7 @@ function Introduction({begin,audio,member,target,mode,setMode}:{
       <small>{own?'ขอคำขึ้นต้น ดูตัวเลือก ฟังซ้ำ หรือเปิดประโยคได้':'ฟังซ้ำหรือเปิดประโยคได้'} ระบบจะแยกข้อที่ใช้ตัวช่วยให้ซ้อมซ้ำ โดยไม่เปลี่ยนวันทวนหรือ XP</small>
       {!online&&checked&&!complete&&<small>{hasDialogs?'ตอนนี้ฟังคำตอบแบบแรกได้ ส่วนอีกสำนวนเปิดอ่านได้เลย':'ถ้ายังไม่ได้เก็บเสียงชุดใหม่ กดเปิดประโยคเพื่ออ่านแทนได้'}</small>}
     </div>
+    {online&&<Workbook topic={active} scene={active==='saved'?ids[0]:active==='all'?target:undefined}/>}
   </section>;
 }
 
@@ -244,6 +260,7 @@ function PracticeSession({initial,member,own}:{initial?:string;member:string|nul
             <p lang="en">{line}</p>{audio.canPlay(transferAudio(id,'line'))&&<Listen recordingOnly line={line} src={transferAudio(id,'line')} title="ฟังอีกครั้ง"/>}
             <p lang="en">{reply}</p>{audio.canPlay(transferAudio(id,'reply'))&&<Listen recordingOnly line={reply} src={transferAudio(id,'reply')} title="ฟังตัวอย่างตอบ"/>}
             <p lang="en">{coach.another}</p>{audio.canPlay(transferAudio(id,'another'))&&<Listen recordingOnly line={coach.another} src={transferAudio(id,'another')} title="ฟังอีกสำนวน"/>}
+            {audio.online&&<Workbook topic="all" scene={id}/>}
           </details>;
         })}
       </section>

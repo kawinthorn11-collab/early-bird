@@ -66,3 +66,13 @@
 @media(prefers-reduced-motion:no-preference){
  .own-starter,.own-reply,.own-reflect{animation:day-in .22s ease both}
 }
+
+.reply-workbook{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 44px;gap:7px;padding:10px 12px;border-radius:14px;background:var(--l-snow-bg)}
+.reply-workbook a{min-height:44px;display:flex;align-items:center;gap:12px;color:var(--l-snow-ink);font:500 15px/1.5 var(--font-head);text-decoration:none}
+.reply-workbook a:focus-visible{outline:3px solid var(--l-green);outline-offset:2px}
+.reply-workbook svg{flex-shrink:0}
+.reply-workbook small{display:block;line-height:1.45;margin-top:1px}
+.reply-workbook .workbook-save{justify-content:center;border-radius:12px;background:var(--l-card);border:1px solid var(--l-line);color:var(--l-green)}
+.transfer-source .reply-workbook{margin:14px 0 6px}
+@media(hover:hover){.reply-workbook a:hover{color:var(--l-green);text-decoration:underline;text-underline-offset:3px}}
+@media(max-width:370px){.reply-workbook .workbook-open svg{display:none}}

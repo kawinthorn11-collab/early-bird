@@ -1,0 +1,26 @@
+[
+  {"topic":"trip","name":"เที่ยวและเดินทาง","sets":[
+    {"name":"Getting around","scenes":{"welcome":"At the ferry dock","view":"A seat on the bus","shuttle":"After the last shuttle","bus":"Near the cabins","directions":"At the bus stop","ride":"A call before work"}},
+    {"name":"A day off","scenes":{"recommend":"A rainy morning","napkins":"Packing a cooler","hike":"Back from the lake","break":"Meeting the group","delay":"Boarding soon","tour":"A short visit"}}
+  ]},
+  {"topic":"table","name":"บริการที่โต๊ะ","sets":[
+    {"name":"Looking after guests","scenes":{"wait":"At the host stand","patio":"Outdoor seating","highchair":"A family arrives","menus":"An accident at lunch","cancel":"Before the main course","clear":"One person stays behind"}},
+    {"name":"Wrapping up","scenes":{"together":"Getting ready for a photo","training":"Collecting an order","box":"After sharing a pizza","check":"A bus to catch","split":"A group of friends"}}
+  ]},
+  {"topic":"food","name":"อาหารและเครื่องดื่ม","sets":[
+    {"name":"Taking an order","scenes":{"ice":"A cold drink","repeat":"A regular customer","onions":"A packed lunch","swap":"A breakfast order","dressing":"Keeping fries crispy","spicy":"A curry order"}},
+    {"name":"Before you promise","scenes":{"sold":"A customer deciding","menuchange":"Yesterday's special","local":"Where food comes from","describe":"Explaining a flavor","vegan":"A question for the cook","allergy":"Checking a dessert"}}
+  ]},
+  {"topic":"team","name":"ทำงานเป็นทีม","sets":[
+    {"name":"Before the rush","scenes":{"prep":"Opening the restaurant","stock":"Checking supplies","tray":"Clearing a station","machine":"At the front desk","rush":"Two jobs to do"}},
+    {"name":"Helping each other","scenes":{"cover":"A coworker steps out","handoff":"An unfinished order","water":"Volunteering at a race","shift":"An evening pickup","feedback":"Coaching a new teammate"}}
+  ]},
+  {"topic":"people","name":"ที่พักและผู้คน","sets":[
+    {"name":"Settling in","scenes":{"name":"Looking up a booking","luggage":"A request for tomorrow","first":"Summer in Alaska","where":"Meeting someone new"}},
+    {"name":"Small acts of kindness","scenes":{"photo":"Helping with boxes","complaint":"At a concert","event":"A tour about to start","farewell":"A birthday surprise"}}
+  ]},
+  {"topic":"issue","name":"รับมือปัญหา","sets":[
+    {"name":"Finding a solution","scenes":{"refill":"A locker room request","late":"A long wait","wrong":"A mix-up with bags","lost":"At the lost and found"}},
+    {"name":"Tricky conversations","scenes":{"bill":"Checking a receipt","refund":"Following up on a charge","manager":"A sensitive conversation"}}
+  ]}
+]

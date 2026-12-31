@@ -25,7 +25,7 @@ import { echoJobs } from './tts/echo-jobs.mjs';
 
 const dir = process.argv[2] ?? 'dist';
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
-const expected = new Set(['index.html', 'audio/focus-freq.mp3', 'books/meanings.json',
+const expected = new Set(['index.html', 'sheets/denali-replies.pdf', 'audio/focus-freq.mp3', 'books/meanings.json',
   'thumbs/denali.webp', 'camp/pete-punch-study.webp', 'camp/pete-punch-aurora.webp', 'denali/pete-punch.webp',
   'denali/interior.webp', 'denali/Pete-Punch-Phone.png',
   'books/english-plus.json', 'books/listening.json', 'books/catalog-all.csv', 'camp/denali.webp', 'pdfjs/LICENSE']);
