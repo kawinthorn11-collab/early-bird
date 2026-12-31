@@ -7,6 +7,7 @@ import {sfx,stopAll} from './audio';
 import {daySignals,durationLabel} from './dayPlan';
 import {goals,skills,evidenceId,reachNext,resultFor,resultsOf,ratio,independent,type StudyPlan,type PlanTask} from './journey';
 import {activity,type Activity} from './dayActivity';
+import {GuestNotebookLink} from './GuestNotebookLink';
 import {DayRound} from './DayRound';
 import type {Progress} from './types';
 import './day.css';
@@ -45,6 +46,7 @@ export function PlanSummary({plan}:{plan:StudyPlan}){
         <button className="camp-action" onClick={()=>go('/skills')}>ดูผลแต่ละทักษะ</button>}
       <button className="camp-quiet" onClick={()=>go('/')}>กลับหน้าวันนี้</button>
     </div>
+    {!!heard.length&&<GuestNotebookLink/>}
     {pick&&<a className="guest-lab" href={'#/lab/'+pick.ref+'/ear/listen'}>
       <Icon name="wave" size={19}/>{practise?.ok&&practise.help==='first'?'ลองแยกเสียงจากรอบนี้':'แยกเสียงประโยคที่ยังติด'} <Icon name="next" size={16}/>
     </a>}

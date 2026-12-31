@@ -13,3 +13,19 @@
 .memory-turn blockquote,.memory-rows blockquote{margin:0;border-left:3px solid var(--l-green);padding:4px 0 4px 13px}
 .memory-turn .day-notes label{display:block;margin-top:10px;cursor:pointer}
 @media(max-width:510px){.memory-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.phrase-recall{display:grid;gap:12px}
+.phrase-recall .day-listen{align-items:center}
+:root[data-look] .memory-page .memory-rows details{padding:4px 14px;box-shadow:none;border-radius:14px}
+.memory-page a.camp-link,.memory-page a.camp-action{text-decoration:none}
+.memory-page .memory-start .day-actions{row-gap:12px}
+.memory-rows summary>div{min-width:0}
+@media(max-width:420px){.memory-rows summary{flex-wrap:wrap;row-gap:0;padding-block:6px}}
+
+.memory-outcomes{list-style:none;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}
+.memory-outcomes li{background:var(--l-snow-bg);color:var(--l-snow-ink);font:500 15px/1.5 var(--font-head);border-radius:12px;padding:8px 14px}
+.memory-outcomes b{font-weight:600;color:var(--l-green);margin-left:5px}
+.memory-browse{width:100%}
+.memory-page .memory-start .listening-room{min-height:165px}
+.memory-start .listening-room>div{max-width:68%}
+.memory-start .listening-room h1{line-height:1.35}

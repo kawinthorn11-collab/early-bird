@@ -202,3 +202,11 @@
 .guest-explain summary::-webkit-details-marker{display:none}
 .guest-explain summary::after{content:'';position:absolute;right:3px;top:17px;border:solid currentColor;border-width:0 2px 2px 0;height:7px;width:7px;transform:rotate(45deg)}
 .guest-again details[open]>summary::after{transform:rotate(225deg)}
+
+.camp-page .guest-notebook{
+  width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-height:48px;
+  background:var(--l-snow-bg);color:var(--l-snow-ink);text-decoration:none;text-align:left;border-radius:14px;
+  padding:10px 14px;font:500 16px/1.55 var(--font-head)}
+.guest-notebook span{flex:1 0 auto}
+.guest-notebook small{font-size:14px;color:inherit}
+.guest-notebook svg:last-child{margin-left:auto}

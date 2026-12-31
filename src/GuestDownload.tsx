@@ -70,7 +70,7 @@ export function GuestDownload(){
     <small>{confirm?'ลบเฉพาะเสียงลูกค้าในเบราว์เซอร์นี้ ผลฝึกและด่านอื่นยังอยู่':
       ready?'ไปที่ “วันนี้” แล้วกด “ฟังลูกค้า” ได้แม้ไม่มีเน็ต':
         !online?'เชื่อมต่ออินเทอร์เน็ตเพื่อเก็บไฟล์ที่เหลือ':
-          'เสียง 3.9 MB รวมคำอธิบาย ตัวอย่างตอบ และแบบฝึกแยกเสียง ครั้งแรกจะเก็บหน้าฝึกและภาพเพิ่มด้วย'}</small>
+          'เสียง 3.9 MB รวมตัวอย่างตอบ ทวนวลี และแยกเสียง ครั้งแรกจะเก็บหน้าฝึกกับภาพด้วย'}</small>
     <div className="day-actions">
       {busy?busy!=='remove'&&<button type="button" className="camp-link" disabled={busy==='stop'} onClick={()=>{
         work('stop');controller.current?.abort();

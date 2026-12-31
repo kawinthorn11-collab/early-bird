@@ -47,6 +47,7 @@ export function estimateRecall(m?:WordMemory,day=todayISO()){
   if(!validWordMemory(m)||day<=m.last)return;
   return Math.round(100*algo.retrievability(initial(m,day),anchor(day)));
 }
+export const assistedReview=(grade:Grade,method:ReviewAction)=>grade==='hard'&&method!=='rate';
 export function scheduleWord(card:BookWord,grade:Grade,method:ReviewAction,day=todayISO()){
   const prior=validWordMemory(card.memory)?card.memory:undefined;
   if(prior&&prior.last>=day)return prior;
@@ -55,15 +56,19 @@ export function scheduleWord(card:BookWord,grade:Grade,method:ReviewAction,day=t
   // A lapse always returns tomorrow. Subsequent intervals react to difficulty and actual elapsed days.
   // Until learners can actively use a word, keep practice opportunities close together.
   const limit=method==='meaning'?3:method==='context'?5:!prior?.applied&&method==='recall'?7:method==='use'?14:180;
-  const gap=grade==='again'?1:!prior?(grade==='easy'?3:1):Math.max(1,Math.min(limit,next.scheduled_days));
+  // A replay or revealed answer is practice, not evidence for a higher level.
+  // Keep the same task for tomorrow. A manual Hard rating still follows FSRS.
+  const helped=assistedReview(grade,method);
+  const gap=grade==='again'||helped?1:!prior?(grade==='easy'?3:1):Math.max(1,Math.min(limit,next.scheduled_days));
   const m:WordMemory={...prior,s:next.stability,d:next.difficulty,gap,n:next.reps,miss:next.lapses,last:day,since:prior?.since??day};
-  if(grade==='again'){
+  if(grade==='again'||helped){
+    if(helped&&!prior&&card.stage>0)m.recognized=true;
     m.retained=false;
     return m;
   }
   m.recognized=true;
   if(method==='context'||method==='recall'||method==='use')m.understood=true;
-  if(method==='recall'&&grade!=='hard'){
+  if(method==='recall'){
     m.recalled=(prior?.recalled??0)+1;
     if(prior?.applied&&daysBetween(prior.applied,day)>=7&&daysBetween(prior.last,day)>=7)m.retained=true;
   }

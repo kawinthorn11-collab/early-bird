@@ -1,6 +1,6 @@
 import {followup, nextVoice} from './shiftSession';
 import {rounds, shiftAudio} from './microPractice';
-import cues from '../content/shift-listening.json';
+import {restaurantPhrase} from './guestWords';
 import {guestClip,isGuestVoice} from './guestPractice';
 import {minuteLessons,minuteVoice} from './minutePractice';
 import {courseVoice,fieldNotes} from './lessonMedia';
@@ -53,9 +53,7 @@ export function activity(p:Progress,task:PlanTask,seed:string):Activity|undefine
     if(skill==='form')return {...base,prompt:r.answer.replace(new RegExp(q.answer.replace(/[.*+?^$\{\}()|[\]\\]/g,'\\$&'),'i'),'____'),
       cue:q.explain,answer:q.answer,choices:arrange([q.answer,...q.distractors],seed),tip:r.answer+' · '+q.explain,model:shiftAudio(r.id,'answer')};
     const guest=skill==='listen'&&isGuestVoice(task.guest)?task.guest:undefined;
-    const cue=cues[r.id as keyof typeof cues];
-    const example={scene:r.id,word:cue.focus,meaning:cue.meaning,sentence:r.line};
-    return {...base,...(guest&&{src:guestClip(ref,guest),example,reply:r.answer}),
+    return {...base,...(guest&&{src:guestClip(ref,guest),example:restaurantPhrase(r.id),reply:r.answer}),
       prompt:'What does the '+speaker+' mean?',answer:q.intent,
       choices:arrange([q.intent,...q.others],seed),cue:r.hint};
   }

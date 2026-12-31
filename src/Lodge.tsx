@@ -2,6 +2,7 @@ import { useStore } from './store';
 import { DenaliPhoto } from './Denali';
 import { Trail } from './Trail';
 import { Icon } from './Icon';
+import {GuestNotebookLink} from './GuestNotebookLink';
 import { useGuestDownload } from './GuestDownload';
 import { SavedDrills, useDownloads } from './SavedDrills';
 import { Companion } from './Companion';
@@ -106,6 +107,7 @@ export function Lodge({ extras, unitId }: { extras: ReactNode; unitId?: string }
   const savedListening=guests.ready&&<section className="camp-paper local-guests" data-offline={!guests.online}>
     <div><h2>ฟังลูกค้าให้ทัน</h2><p>เก็บไว้แล้ว 60 สถานการณ์ · 3 แบบ</p></div>
     <button className="camp-action" onClick={()=>go('/session/voices')}><Icon name="headset" size={18}/>ฟังลูกค้า</button>
+    {!guests.online&&<GuestNotebookLink/>}
   </section>;
   if (travel && (downloads.length||guests.ready)) return <div className="camp-page local-today">
     <section className="camp-hero">

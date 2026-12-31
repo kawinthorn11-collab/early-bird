@@ -2,7 +2,7 @@ import { wholeToken } from './storyTiming';
 import { practiceCredit } from './dialoguePractice';
 import { addDays, todayISO } from './dates';
 import { addXp, markDone, SRS_DAYS } from './store';
-import {scheduleWord,type ReviewAction,type Grade} from './wordMemory';
+import {assistedReview,scheduleWord,type ReviewAction,type Grade} from './wordMemory';
 import type { BookMark, BookWord, Progress, WordExample } from './types';
 
 export const GENRES = {
@@ -185,10 +185,12 @@ export function reviewWordGrade(
   const today = todayISO();
   if (!card || !('word' in card) || card.due > today) return;
   card.at = Date.now();
-  const gain=grade==='easy'?2:1;
-  card.stage = grade==='again' ? 0 : Math.min(card.stage+gain,SRS_DAYS.length+1);
-  card.difficult = grade==='again';
   const memory=scheduleWord(card,grade,method,today);
+  if(!assistedReview(grade,method)){
+    const gain=grade==='easy'?2:1;
+    card.stage = grade==='again' ? 0 : Math.min(card.stage+gain,SRS_DAYS.length+1);
+    card.difficult = grade==='again';
+  }
   // Same-date imports may reopen a completed card. Preserve their legacy due sequence,
   // but do not feed the same day into the memory model twice.
   const sameDay=card.memory?.last===today;

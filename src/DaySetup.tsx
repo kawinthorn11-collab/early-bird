@@ -1,6 +1,7 @@
+import {GuestNotebookLink} from './GuestNotebookLink';
 import {GuestDownload} from './GuestDownload';
 import {guestVoices,guestLabels,type GuestVoice} from './guestPractice';
-import {useEffect,useMemo,useRef,useState,type CSSProperties} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import {useStore} from './store';
 import {Icon} from './Icon';
 import {todayISO} from './dates';
@@ -8,16 +9,11 @@ import {go} from './ui';
 import {Companion} from './Companion';
 import {useSignedIn} from './membership';
 import {TUTOR_API,HAS_SERVER} from './audio';
-import {practiceUrl} from './drillCache';
+import {DinerHeader} from './DinerHeader';
 import {daySignals,durationLabel,listeningPlan,planFor,planReasons,reasonFor,suggestedAim,taskCount,type parsePlan} from './dayPlan';
 import {durations,goals,skills,resultFor,type Aim,type Duration,type Skill} from './journey';
 import './day.css';
 
-// CSS custom property URLs resolve against the compiled stylesheet under assets/.
-const dinerArt=()=>({
-  '--diner-day':'url("'+practiceUrl('camp/rooms/diner.webp')+'")',
-  '--diner-night':'url("'+practiceUrl('camp/rooms/diner-night.webp')+'")',
-} as CSSProperties);
 const timeNames=['แวะฟัง','สั้น ๆ','กำลังดี','ตั้งใจ','จัดเต็ม'];
 function useSession(){
   const {p,s,update}=useStore();
@@ -120,12 +116,11 @@ export default function DaySetup({listening=false}:{listening?:boolean}){
     {pending&&<button className="camp-paper day-resume" onClick={()=>go('/session/run')}>
       <Icon name="play" filled/><span>ฝึกต่อ · {goals[pending.aim]}<small>{finished===pending.tasks.length?'ครบทุกช่วงแล้ว':'อีก '+(pending.tasks.length-finished)+' ช่วง'}</small></span><Icon name="next"/></button>}
     <section className="camp-paper day-builder" data-guests={listening}>
-      {listening?<header className="listening-room" style={dinerArt()}>
-        <div><span className="day-eyebrow">DENALI · LISTENING</span><h1>ฟังลูกค้าให้ทัน</h1>
+      {listening?<DinerHeader>
+        <span className="day-eyebrow">DENALI · LISTENING</span><h1>ฟังลูกค้าให้ทัน</h1>
           <p>ฟังแล้วเลือกความหมาย<br/>จากนั้นลองเทียบเสียง</p>
           {info.guests.situations>0&&<small>ฟังแล้ว {info.guests.situations}/60 เรื่องใน 28 วัน</small>}
-        </div><Companion pose="listen" size={115}/>
-      </header>:<header><div><span className="day-eyebrow">DAILY PRACTICE</span><h1>วันนี้มีแรงแค่ไหน</h1>
+      </DinerHeader>:<header><div><span className="day-eyebrow">DAILY PRACTICE</span><h1>วันนี้มีแรงแค่ไหน</h1>
         <p>เริ่มจากฟังทีละประโยค พักได้ทุกเมื่อ</p></div><Companion pose={time>=25?'hike':time===.5?'listen':'hello'} size={115}/></header>}
       <div className="day-times" role="group" aria-label="เลือกเวลาฝึกโดยประมาณ">
         {durations.map((d,i)=><button key={d} type="button" aria-label={d===.5?'30 วินาที':durationLabel(d)} aria-pressed={time===d} onClick={()=>{revise();duration(d)}}>
@@ -166,7 +161,7 @@ export default function DaySetup({listening=false}:{listening?:boolean}){
         }}><Icon name="play" filled size={18}/>{replace?'เริ่มรอบใหม่แทน':'เริ่ม '+durationLabel(time)}</button>
         {(!listening||replace)&&<button className="camp-quiet" onClick={()=>replace?confirm(false):go('/radio')}><Icon name={replace?'left':'headset'} size={17}/>{replace?'ยกเลิก':'ฟังอย่างเดียว'}</button>}
       </div>
-      {listening?<GuestDownload/>:time!==.5&&<details className="day-ai">
+      {listening?<><GuestNotebookLink/><GuestDownload/></>:time!==.5&&<details className="day-ai">
         <summary><Icon name="speech"/>ให้ Mr.Pete ช่วยเลือกทักษะ<Icon name="down" size={16}/></summary>
         <p>เมื่อกดขอคำแนะนำ จะส่งความยาวรอบ เป้าหมาย จำนวนครั้งที่ฝึกหรือพลาด รวมถึงสถิติการอ่าน ดูคลิป และฟังลูกค้าแต่ละเสียง ผ่าน 9Router ไปยัง NVIDIA NIM โดยเว้นชื่อ ข้อความแชต และเสียงส่วนตัวไว้</p>
         {!TUTOR_API||(!HAS_SERVER&&!signed)?<a href="#/account">เข้าสู่ระบบเพื่อขอคำแนะนำ</a>:
